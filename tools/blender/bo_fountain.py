@@ -27,6 +27,7 @@ FOOT = PAVE + 0.02  # the pedestal stands on the basin's floor
 BOWL_R = 0.55  # the bowl's inside
 FLOOR = FOOT + 1.70  # the bowl's floor (inside)
 LIP = FOOT + 1.75  # its rim
+BOWL_FACE = LIP + 0.003  # the bowl brimful: its water just over the rim, spilling over the lips
 
 
 # True: the figure being built is turned so its length (drawn along y) lies south-west to north-east, across the
@@ -122,9 +123,25 @@ def stream(b, pts, times, speeds, r, sides=6, into=None):
     faces = b.tube_path([_pt(p) for p in pts], radius, "water", sides=sides, stage=0.99, caps=False)
     built = [_turn(p) for p in pts]
     b.water(faces, along=_along_time(built, times), total=times[-1])
+    b.smooth.update(faces)  # water is round: shaded smooth
     if into:
-        SOURCES[into].append(built[-1][:2])
+        SOURCES[into].append(built[-1])
     return faces
+
+
+def aimed(b, p0, direction, p1, r, n=10, sides=6, into="basin"):
+    """A jet leaving p0 along `direction` (where the mouth looks) that falls on p1: its speed from that (the
+    angle fixed, v^2 = g D^2 / (2 cos^2 a (D tan a - dz))), its flight free."""
+    d = _norm3(direction)
+    hx, hy = p1[0] - p0[0], p1[1] - p0[1]
+    D = math.hypot(hx, hy)
+    hl = math.hypot(d[0], d[1]) or 1e-6
+    ca, ta = hl, d[2] / hl
+    drop = p1[2] - p0[2]
+    v = math.sqrt(G_ACC * D * D / (2 * ca * ca * max(D * ta - drop, 0.02)))
+    v0 = (hx / D * v * ca, hy / D * v * ca, v * d[2])
+    pts, times, speeds, _ = flight(p0, v0, p1[2], n)
+    return stream(b, pts, times, speeds, r, sides, into)
 
 
 def jet(b, p0, p1, height, r, n=10, sides=6, into="basin"):
@@ -140,19 +157,24 @@ def jet(b, p0, p1, height, r, n=10, sides=6, into="basin"):
 
 def _pools(b, story):
     """The pools' faces, rippling from where their streams fall in (SOURCES): the basin's and the bowl's."""
-    for name, r, z in (("basin", R_IN - 0.005, POOL), ("bowl", BOWL_R - 0.012, FLOOR + 0.03)):
+    for name, r, z in (("basin", R_IN - 0.005, POOL), ("bowl", BOWL_R + 0.035, BOWL_FACE)):
         if name == "bowl" and story == "lion":
             continue
         src = SOURCES[name]
         if src:
-            angs = [math.atan2(y - CY, x - CX) for x, y in src]
-            radius = sum(math.dist((x, y), (CX, CY)) for x, y in src) / len(src)
+            angs = [math.atan2(y - CY, x - CX) for x, y, _ in src]
+            radius = sum(math.dist((x, y), (CX, CY)) for x, y, _ in src) / len(src)
             first = min(a % (2 * math.pi) for a in angs)
             spec = ((t(CX), t(CY)), min(len(src), 8), radius, first)
         else:
             spec = ((t(CX), t(CY)), 0, 0.0, 0.0)
         sides = (32 if name == "basin" else 24) if b.detail else (16 if name == "basin" else 12)
         b.water(_disc(b, r, z, "water", 0.99, sides=sides), pool=spec)
+        if b.detail:  # light spray where each stream falls in
+            import random
+            rng = random.Random(b.name + " spray " + name)
+            for x, y, zz in src:
+                b.spray((t(x), t(y), t(z + 0.004)), rng, n=16 if name == "basin" else 10, size=0.012)
 
 
 def _basin(b, rng):
@@ -211,13 +233,22 @@ def _pedestal(b, rng, story):
             stage=0.45, tint=0.6, shape=lips if b.detail else None, top="marble")
     # The spill: from each lip the overflow leaves at about 0.45 m/s and falls freely to the basin (1.3 m: 0.5 s,
     # 4.9 m/s at the bottom, so it thins to half its width), from inside the lip, its start hidden in the rim.
+    # The bowl is brimful (BOWL_FACE): at each lip the water runs over the rim's top and leaves its outer edge
+    # at 0.35 m/s, then falls freely to the basin.
     n = 8 if b.detail else 4
     for k in range(n):
         a = 2 * math.pi * k / n
-        r0 = (BOWL_R + 0.04) * 1.06 - 0.025
-        p0 = (CX + r0 * math.cos(a), CY + r0 * math.sin(a), LIP - 0.012)
-        pts, times, speeds, _ = flight(p0, (0.45 * math.cos(a), 0.45 * math.sin(a), 0.03), POOL, 8 if b.detail else 4)
-        stream(b, pts, times, speeds, 0.032 if b.detail else 0.042, sides=6 if b.detail else 4, into="basin")
+        ca, sa = math.cos(a), math.sin(a)
+        r_in, r0 = BOWL_R + 0.005, (BOWL_R + 0.04) * 1.06
+        th = 0.024 if b.detail else 0.034
+        p0 = (CX + r0 * ca, CY + r0 * sa, LIP + th * 0.4)
+        pts, times, speeds, _ = flight(p0, (0.35 * ca, 0.35 * sa, 0.0), POOL, 8 if b.detail else 4)
+        over = (r0 - r_in) / 0.3  # the time to run over the rim's top
+        pts = [(CX + r_in * ca, CY + r_in * sa, BOWL_FACE), (CX + (r_in + r0) / 2 * ca, CY + (r_in + r0) / 2 * sa,
+                                                           LIP + th * 0.55)] + pts
+        times = [0.0, over / 2] + [over + tt for tt in times]
+        speeds = [0.25, 0.3] + speeds
+        stream(b, pts, times, speeds, th, sides=8 if b.detail else 4, into="basin")
 
 
 @finishing
@@ -235,7 +266,7 @@ def _lion_head(b, x, y, z, ux, uy, size):
 
     def r(a, e, f):  # a across, e up, f forward (a unit direction): metres from the middle
         # A boxy skull (a superellipsoid: flatter in front and on the sides than a ball), wider than deep.
-        q = 2.7
+        q = 2.3
         base = 1.0 / ((abs(a) / 0.122) ** q + (abs(e) / 0.13) ** q + (abs(f) / 0.088) ** q) ** (1.0 / q)
         front = max(f, 0.0)
         d = 0.068 * K.bump3(a, e, f, 0, -0.4, 0.9, 0.13, 0.09, 0.12) * front  # the long, broad, blunt muzzle
@@ -257,19 +288,22 @@ def _lion_head(b, x, y, z, ux, uy, size):
         rr = r(a, e, f) if dist is None else dist
         return tuple(c[k] + (u[k] * a + v[k] * e + w[k] * f) * rr for k in range(3)), (a, e, f)
 
-    K.blob(b, c, u, v, w, r, "bronze", rings=18 if b.detail else 6, segs=26 if b.detail else 8, tint=0.5)
+    K.blob(b, c, u, v, w, r, "bronze", rings=26 if b.detail else 6, segs=34 if b.detail else 8, tint=0.5)
     if b.detail:
-        for side in (-1, 1):  # the eyes in their sockets, a dark pupil each
+        for side in (-1, 1):  # the eyes: inlaid, deep in their sockets under the brows, looking ahead
             p, dn = world(0.36 * side, 0.2, 0.9, None)
-            eye = tuple(p[k] - w[k] * 0.012 * S for k in range(3))
-            K.blob(b, eye, u, v, w, lambda a, e, f: S / math.sqrt((a / 0.027) ** 2 + (e / 0.018) ** 2 + (f / 0.02) ** 2),
-                   "bronze", rings=8, segs=10, tint=0.8)  # almond-shaped, under the brow
-            pupil = tuple(eye[k] + w[k] * 0.017 * S + v[k] * 0.002 * S for k in range(3))
-            K.blob(b, pupil, u, v, w, lambda a, e, f: 0.011 * S, "dark_wood", rings=5, segs=8, tint=0.2)
-        p, _ = world(0, -0.16, 0.98, None)  # the nose: a broad pad, darker, its nostrils at the sides
-        K.blob(b, tuple(p[k] - w[k] * 0.006 * S for k in range(3)), u, v, w,
-               lambda a, e, f: S / math.sqrt((a / 0.042) ** 2 + (e / 0.024) ** 2 + (f / 0.02) ** 2), "bronze",
-               rings=8, segs=12, tint=0.2)
+            eye_at = tuple(p[k] - w[k] * 0.003 * S for k in range(3))  # its front just out of the socket
+            look = _norm3(tuple(w[k] + u[k] * 0.18 * side for k in range(3)))
+            K.eye(b, eye_at, look, v, 0.036 * S, iris="ochre", lid="bronze", at=_pt)
+        p, _ = world(0, -0.15, 0.98, None)  # the nose: a pad wider at the top, darker, two nostrils
+        nose = tuple(p[k] - w[k] * 0.008 * S for k in range(3))
+        K.blob(b, nose, u, v, w,
+               lambda a, e, f: S / math.sqrt((a / (0.026 + 0.008 * max(e, 0.0))) ** 2 + (e / 0.017) ** 2 + (f / 0.014) ** 2),
+               "bronze", rings=8, segs=14, tint=0.22)
+        for side in (-1, 1):
+            nos = tuple(nose[k] + u[k] * 0.012 * S * side - v[k] * 0.006 * S + w[k] * 0.009 * S for k in range(3))
+            K.blob(b, nos, u, v, w, lambda a, e, f: S / math.sqrt((a / 0.007) ** 2 + (e / 0.004) ** 2 + (f / 0.004) ** 2),
+                   "dark_wood", rings=4, segs=6, tint=0.1)
         p, _ = world(0, -0.74, 0.66, None)  # the mouth dark inside
         inside = tuple(p[k] - w[k] * 0.022 * S for k in range(3))
         K.blob(b, inside, u, v, w, lambda a, e, f: 0.028 * S, "dark_wood", rings=6, segs=8, tint=0.15)
@@ -298,8 +332,8 @@ def _lion_head(b, x, y, z, ux, uy, size):
             fs = b.tube_path([_pt(p) for p in pts], lambda f, th=th: t(th * S * (1.0 - 0.45 * f ** 2)), "bronze",
                              sides=8 if b.detail else 4, stage=0.9, tint=0.35 + 0.25 * ((k * 7) % 5) / 4)
             b.smooth.update(fs)
-    p, dn = world(0, -0.74, 0.66, None)
-    return tuple(p[k] + w[k] * 0.01 * S for k in range(3))
+    p, dn = world(0, -0.72, 0.68, None)
+    return tuple(p[k] - w[k] * 0.012 * S for k in range(3))  # inside the open mouth: the water comes out of it
 
 
 @finishing
@@ -328,9 +362,10 @@ def lion_heads(b, rng):
         a = k * math.pi / 2 + math.pi / 2  # the first to the south, toward the camera
         ux, uy = round(math.cos(a)), round(math.sin(a))
         mouth = _lion_head(b, CX + ux * hw, CY + uy * hw, FOOT + 1.05, ux, uy, 1.25)
-        land = (CX + ux * 1.0, CY + uy * 1.0, POOL)
-        jet(b, mouth, land, 0.1, 0.03 if b.detail else 0.04, n=10 if b.detail else 5, sides=6 if b.detail else 4,
-            into="basin")
+        land = (CX + ux * 1.02, CY + uy * 1.02, POOL)
+        look = (ux * math.cos(math.radians(12)), uy * math.cos(math.radians(12)), -math.sin(math.radians(12)))
+        aimed(b, mouth, look, land, 0.028 if b.detail else 0.04, n=12 if b.detail else 5, sides=8 if b.detail else 4,
+              into="basin")  # out of the mouth the way it looks, a little down
     zt = FOOT + top + 0.1
     b.lathe(t(CX), t(CY), t(zt), [(t(0.12), 0), (t(0.16), t(0.1)), (t(0.13), t(0.3)), (t(0.03), t(0.46))],
             "bronze", sides=14 if b.detail else 6, stage=0.9, smooth=3 if b.detail else 0,
@@ -353,7 +388,7 @@ def dolphin(b, rng):
     tail in the water, its snout forward and down; the jet from its mouth arching into the bowl."""
     import bo_sculpt as K
     z0 = FLOOR
-    P0, P1, P2 = (CX, CY - 0.4, z0 + 0.02), (CX, CY - 0.3, z0 + 0.78), (CX, CY + 0.3, z0 + 0.5)
+    P0, P1, P2 = (CX, CY - 0.4, z0 + 0.02), (CX, CY - 0.3, z0 + 0.72), (CX, CY + 0.24, z0 + 0.8)
     n = 26 if b.detail else 9
     spine = []
     for k in range(n):  # a quadratic curve from the tail to the beak's tip
@@ -394,15 +429,16 @@ def dolphin(b, rng):
     outline = [(a, e) for a, e in half] + [(-a, e) for a, e in reversed(half[1:-1])]
     K.plate(b, [tuple(p[i] + sd[i] * a - tg[i] * e for i in range(3)) for a, e in outline], d, 0.016, "bronze",
             tint=0.45, at=_pt)
-    if b.detail:  # the eyes, low on the head's sides
-        p, (tg, d, sd) = at_f(0.86)
+    if b.detail:  # the eyes: inlaid, low on the head's sides behind the corner of the mouth, looking out
+        p, (tg, d, sd) = at_f(0.855)
         for s_ in (-1, 1):
-            e = tuple(p[i] + sd[i] * s_ * _table(W, 0.86) * 0.92 - d[i] * 0.01 for i in range(3))
-            K.blob(b, e, sd, d, tg, lambda a, ee, f: 0.009, "dark_wood", rings=4, segs=6, tint=0.2, at=_pt)
+            e = tuple(p[i] + sd[i] * s_ * _table(W, 0.855) * 0.97 - d[i] * 0.012 for i in range(3))
+            look = _norm3(tuple(sd[i] * s_ + tg[i] * 0.35 for i in range(3)))
+            K.eye(b, e, look, d, 0.018, iris="wood", lid="bronze", at=_pt)
     tip, (tg, d, sd) = at_f(1.0)
-    mouth = tuple(tip[i] + tg[i] * 0.01 for i in range(3))
-    jet(b, mouth, (CX + 0.02, CY + 0.47, z0 + 0.03), 0.12, 0.022 if b.detail else 0.032, n=10 if b.detail else 5,
-        sides=6 if b.detail else 4, into="bowl")
+    mouth = tuple(tip[i] - tg[i] * 0.006 for i in range(3))  # from the mouth at the beak's tip, the way it points
+    aimed(b, mouth, tg, (CX, CY + 0.47, BOWL_FACE), 0.02 if b.detail else 0.03, n=12 if b.detail else 5,
+          sides=8 if b.detail else 4, into="bowl")
 
 
 def _norm3(a):
@@ -447,9 +483,12 @@ def amphora(b, rng):
     b.box(t(min(c0[0], c1[0])), t(min(c0[1], c1[1])), t(z0 - 0.02), t(abs(c1[0] - c0[0])), t(abs(c1[1] - c0[1])), t(0.2),
           "marble", stage=0.9, tint=0.4)
     # The pour: over the tipped lip at about 0.6 m/s, falling freely into the bowl.
-    p0 = (mouth[0], mouth[1] + 0.03, mouth[2] - 0.02)
-    pts, times, speeds, _ = flight(p0, (0.0, 0.6, 0.05), z0 + 0.03, 8 if b.detail else 4)
-    stream(b, pts, times, speeds, 0.042 if b.detail else 0.05, sides=6 if b.detail else 4, into="bowl")
+    # The pour: the water leaves over the mouth's lower lip (forward and down from the axis), at 0.5 m/s along
+    # the axis's lean, and falls freely into the bowl.
+    below = (0.0, math.cos(tilt), -math.sin(tilt))  # in the mouth's plane, toward its lowest point
+    lip = tuple(mouth[i] + below[i] * 0.07 for i in range(3))
+    pts, times, speeds, _ = flight(lip, (0.0, 0.5 * math.sin(tilt), 0.0), BOWL_FACE, 8 if b.detail else 4)
+    stream(b, pts, times, speeds, 0.04 if b.detail else 0.05, sides=8 if b.detail else 4, into="bowl")
 
 
 def _lerp(vals, f):
@@ -466,7 +505,7 @@ def plain_jet(b, rng):
             sides=10 if b.detail else 6, stage=0.9)
     for k in range(4):
         a = k * math.pi / 2 + math.pi / 4
-        jet(b, (CX, CY, z0 + 0.12), (CX + 0.4 * math.cos(a), CY + 0.4 * math.sin(a), z0 + 0.03), 0.22,
+        jet(b, (CX, CY, z0 + 0.12), (CX + 0.4 * math.cos(a), CY + 0.4 * math.sin(a), BOWL_FACE), 0.22,
             0.012 if b.detail else 0.025, n=8 if b.detail else 4, sides=5 if b.detail else 4, into="bowl")
 
 

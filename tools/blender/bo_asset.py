@@ -80,6 +80,7 @@ PALETTE_SIZE = 64  # UV0.x = (index + 0.5) / PALETTE_SIZE; room for the Atlantea
 
 FOUNDATION, WALLS, ROOF, SCAFFOLD = 0.0, 1.0 / 3.0, 2.0 / 3.0, 1.0
 STILL, LOOP, FLOW, ROTATE = 0.0, 0.25, 0.5, 1.0  # kinds of animated part (alpha); LOOP: a work loop's group
+SPRAY = 0.625  # a drop of spray: flies in a loop from where water falls (Builder.spray)
 
 
 def footprint(building_id):
@@ -422,6 +423,32 @@ class Builder:
                 else:
                     g = c[1]
                 loop[self.col] = (c[0], g, c[2], FLOW)
+        return faces
+
+    def spray(self, at, rng, n=10, size=0.007, up=(0.5, 1.1), out=(0.15, 0.45)):
+        """Light spray where water falls (owner, 2026-11-28): n drops at `at` (tiles), each a tiny closed body
+        that the shader throws up and out in free flight and lets fall back, again and again (building.gdshader,
+        SPRAY): its velocity in m/s, across in the Pivot layer (x, y south; V flipped by glTF), up in the mask's
+        G / 8, its phase in UV.y as 30 + phase (read -29 - it). Each drop its own speed and direction."""
+        faces = []
+        for _ in range(n):
+            a = rng.uniform(0, 2 * math.pi)
+            h, vz = rng.uniform(*out), rng.uniform(*up)
+            phase = rng.random()
+            r = size * M * rng.uniform(0.7, 1.3)
+            c = (at[0], -at[1], at[2])
+            vs = [self.bm.verts.new((c[0] + dx * r, c[1] + dy * r, c[2] + dz * r))
+                  for dx, dy, dz in ((1, 0, -0.4), (-0.5, 0.87, -0.4), (-0.5, -0.87, -0.4), (0, 0, 1))]
+            fs = [self.bm.faces.new((vs[0], vs[1], vs[2])), self.bm.faces.new((vs[0], vs[3], vs[1])),
+                  self.bm.faces.new((vs[1], vs[3], vs[2])), self.bm.faces.new((vs[2], vs[3], vs[0]))]
+            self._tag(fs, "water", 0.99, False, False, STILL, (0, 0))
+            for f in fs:
+                for loop in f.loops:
+                    c_ = loop[self.col]
+                    loop[self.col] = (c_[0], min(vz / 8.0, 0.49), c_[2], SPRAY)
+                    loop[self.uv].uv = (loop[self.uv].uv[0], 30.0 + phase)
+                    loop[self.pivot].uv = (h * math.cos(a), h * math.sin(a))
+            faces += fs
         return faces
 
     def tube_path(self, points, radius, part, sides=8, stage=WALLS, tint=0.5, caps=True):

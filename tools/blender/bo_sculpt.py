@@ -128,3 +128,29 @@ def plate(b, outline, normal, thick, part, stage=0.9, tint=0.5, at=_tiles):
         faces.append(b.bm.faces.new((top[j], bot[j], bot[k], top[k])))
     b._tag(faces, part, stage, False, False, A.STILL, (0, 0), tint)
     return faces
+
+
+def eye(b, c, fwd, up, size, iris="ochre", lid="bronze", at=_tiles):
+    """An inlaid eye, as the ancient bronzes had them (white stone in a bronze face, a coloured iris, a dark
+    pupil): an almond eyeball at c looking along `fwd`, the iris and pupil on its front, an upper lid over it
+    and a smaller lower one, in the face's metal. `size` its half width (m)."""
+    side = _norm(_cross(up, fwd))
+    up = _norm(_cross(fwd, side))
+    blob(b, c, side, up, fwd, lambda a, e, f: size / math.sqrt(a * a + (e / 0.62) ** 2 + (f / 0.55) ** 2),
+         "marble", rings=8, segs=12, tint=0.78, at=at)
+    front = tuple(c[i] + fwd[i] * size * 0.46 for i in range(3))
+    blob(b, front, side, up, fwd, lambda a, e, f: size / math.sqrt((a / 0.46) ** 2 + (e / 0.46) ** 2 + (f / 0.12) ** 2),
+         iris, rings=6, segs=12, tint=0.6, at=at)
+    pupil = tuple(c[i] + fwd[i] * size * 0.53 for i in range(3))
+    blob(b, pupil, side, up, fwd, lambda a, e, f: size / math.sqrt((a / 0.2) ** 2 + (e / 0.2) ** 2 + (f / 0.08) ** 2),
+         "dark_wood", rings=5, segs=8, tint=0.08, at=at)
+    for top, reach, th in ((1, 0.66, 0.2), (-1, 0.5, 0.13)):  # the lids: arcs over and under the eyeball
+        pts = []
+        for k in range(7):
+            a = math.pi * (0.06 + 0.88 * k / 6)
+            x, e = math.cos(a), math.sin(a) * reach * top
+            pts.append(tuple(c[i] + side[i] * x * size * 1.02 + up[i] * e * size + fwd[i] * size * 0.18 * math.sin(a)
+                             for i in range(3)))
+        fs = b.tube_path([at(q) for q in pts], lambda f: t(th * size * (0.45 + 0.55 * math.sin(math.pi * f))), lid,
+                         sides=6, stage=0.9, tint=0.4)
+        b.smooth.update(fs)

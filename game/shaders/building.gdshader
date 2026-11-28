@@ -131,8 +131,8 @@ void vertex() {
 	}
 	// Running water (FLOW, alpha 0.5: a fountain's jets, sheets and pools) is there only while the building
 	// works (owner, 2026-11-28: a working fountain, on a road, is full; without it the basin stands dry).
-	if (abs(COLOR.a - 0.5) < 0.1 && working < 0.5) {
-		shown = false;
+	if ((abs(COLOR.a - 0.5) < 0.1 || abs(COLOR.a - 0.625) < 0.05) && working < 0.5) {
+		shown = false;  // running water and its spray
 	}
 	v_hidden = shown ? 0.0 : 1.0;
 	vec3 rest = VERTEX;
@@ -159,6 +159,14 @@ void vertex() {
 		mat4 m = baked(loop_frames, int(round(UV2.x)), f0, (f0 + 1) % loop_len, f - float(f0));
 		VERTEX = (m * vec4(VERTEX, 1.0)).xyz;
 		NORMAL = normalize(mat3(m) * NORMAL + vec3(0.0, 1e-6, 0.0));
+	}
+	if (abs(COLOR.a - 0.625) < 0.05) {  // a drop of spray (Builder.spray): thrown up and out, falling back, in a loop
+		vec2 across = vec2(UV2.x, 1.0 - UV2.y);  // m/s, x and south (glTF flips V)
+		float up = COLOR.g * 8.0;
+		float life = max(2.0 * up / 9.81, 0.05);  // until it is back down where it rose
+		float phase = -UV.y - 29.0;
+		float tt = fract(TIME / life + phase) * life;
+		VERTEX += vec3(across.x * tt, up * tt - 4.905 * tt * tt, across.y * tt) * 0.5;  // metres to tiles
 	}
 	if (COLOR.a > 0.75 && working > 0.5) {  // an animated part turns about its pivot (UV2, x and z in tiles)
 		vec2 pivot = vec2(UV2.x, 1.0 - UV2.y);  // glTF stores V flipped
@@ -249,13 +257,15 @@ void fragment() {
 	//     shows the sky by Fresnel (a steep look sees into the water, a glancing one the sky), foam at the falls,
 	//     the sun's glint in light().
 	v_water = 0.0;
-	if (part == WATER && abs(v_mask.a - 0.5) < 0.1) {
+	if (part == WATER && (abs(v_mask.a - 0.5) < 0.1 || abs(v_mask.a - 0.625) < 0.05)) {
 		v_water = 1.0;
 		float code = -UV.y;
 		vec3 clear = pow(vec3(0.20, 0.50, 0.64), vec3(2.2));
 		vec3 sky = pow(vec3(0.74, 0.86, 0.96), vec3(2.2));
 		vec3 foam = pow(vec3(0.93, 0.97, 1.0), vec3(2.2));
-		if (code < 8.5) {
+		if (code > 28.5) {  // a drop of spray: white, glinting
+			base = foam;
+		} else if (code < 8.5) {
 			float tau = max(code - 1.0, 0.0);
 			float flight = v_mask.g * 8.0;
 			float left = TIME - tau;  // when this water left the spout
@@ -265,6 +275,9 @@ void fragment() {
 			float white = 0.18 + 0.5 * air * smoothstep(0.4, 0.8, 0.6 * n1 + 0.4 * n2)
 				+ 0.7 * smoothstep(flight - 0.06, flight, tau);
 			base = mix(clear, foam, clamp(white, 0.0, 1.0));
+			// A clear round stream: its edges catch the sky (Fresnel), its middle shows deeper through it.
+			float edge = pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 2.0);
+			base = mix(base * 0.85, mix(sky, foam, 0.4), edge * 0.65);
 		} else {
 			float x = code - 9.0;
 			float count = floor(x + 0.001);
