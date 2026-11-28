@@ -325,6 +325,46 @@ def tiled_roof(b, x, y, w, d, z, rise, rng, along_x=True, overhang=0.35, stage=(
     def ridge(at):
         return rp(sides[-1], min(max(at - (x0 if along_x else y0), 0.0), run_len), 1.0)[2]
 
+    def walled_gables():
+        """The gables walled up into the bed under the tiles along the bowed slopes (11 cm under the slope's
+        line: above the beds' straight rows, below the pans' troughs; in the far view into its plates), so no gap
+        shows under the roof from either side and no wall pokes through it (2026-11-28: gaps under the roofs)."""
+        under = 0.11 if b.detail else -0.02
+        span_full = span
+        f_wall = overhang / span_full
+        for along in (overhang, run_len - overhang):
+            outline = []
+            for side in sorted(sides):
+                n = 20 if b.detail else 3  # the far view: one point a row of its plates
+                fs = [f_wall + (1.0 - f_wall) * k / n for k in range(n + 1)]
+                pts = []
+                for f in fs:
+                    p = rp(side, along, f)
+                    pts.append((p[0], p[1], max(z, p[2] - under)))
+                if side > 0:
+                    pts.reverse()
+                outline.append(pts)
+            if shed:
+                pts = outline[0]
+                foot_hi = (pts[-1][0], pts[-1][1], z) if sides[0] < 0 else (pts[0][0], pts[0][1], z)
+                if sides[0] < 0:
+                    poly = [(pts[0][0], pts[0][1], z)] + pts + [foot_hi]
+                else:
+                    poly = [foot_hi] + pts + [(pts[-1][0], pts[-1][1], z)]
+            else:
+                a, c = outline
+                poly = [(a[0][0], a[0][1], z)] + a + c[1:] + [(c[-1][0], c[-1][1], z)]
+            poly = [q for i, q in enumerate(poly) if i == 0 or (abs(q[0] - poly[i - 1][0]) + abs(q[1] - poly[i - 1][1]) + abs(q[2] - poly[i - 1][2])) > 1e-6]
+            # A fan of triangles from the middle of the gable's foot: the bowed outline is concave, one n-gon of it
+            # would not show (2026-11-28, a hole in the gables); both windings kept as built (seen from both sides).
+            hub = tuple((poly[0][k] + poly[-1][k]) / 2 for k in range(3))
+            for qa, qb in zip(poly, poly[1:]):
+                tri = [tuple(t(v) for v in q) for q in (hub, qa, qb)]
+                if sum(abs(tri[1][k] - tri[0][k]) + abs(tri[2][k] - tri[0][k]) for k in range(3)) < 1e-6:
+                    continue
+                faces = b.poly(tri, gable, stage=s0, plaster=True) + b.poly(list(reversed(tri)), gable, stage=s0, plaster=True)
+                b.two_sided.update(faces)
+
     if not b.detail:  # the far view: each slope a sheet on the same bow, curve and eaves as the tiles (a thin
         # slab of the tiles' height over it), so the roof does not change shape when the view switches
         for side in sides:  # 6 x 4 thick plates on the bow, as thick as the tiles stand (13 cm to the cover tiles)
@@ -337,7 +377,7 @@ def tiled_roof(b, x, y, w, d, z, rise, rng, along_x=True, overhang=0.35, stage=(
                     ax = tuple(t((c[1][k] - c[0][k] + c[3][k] - c[2][k]) / 4 * 1.04) for k in range(3))
                     ay = tuple(t((c[2][k] - c[0][k] + c[3][k] - c[1][k]) / 4 * 1.04) for k in range(3))
                     b.obox(tuple(t(v) for v in mid), ax, ay, tuple(t(n[k] * 0.066) for k in range(3)), tiles, stage=s0)
-        _gables(b, x, y, w, d, z, rise, along_x, gable, s0, sides)
+        walled_gables()
         return ridge
     pan_w, exposed, tile_len, thick = 0.46, 0.34, 0.44, 0.022
     rows = max(2, int(math.ceil(slope / exposed)))
@@ -461,41 +501,7 @@ def tiled_roof(b, x, y, w, d, z, rise, rng, along_x=True, overhang=0.35, stage=(
             n = _roof_normal(span, rise, along_x, side)
             b.obox((t(p[0] - n[0] * 0.06), t(p[1] - n[1] * 0.06), t(p[2] - 0.07)), half_w,
                    (0, t(0.08), 0) if along_x else (t(0.08), 0, 0), (0, 0, t(0.04)), "dark_wood", stage=s0)
-    # The gables walled up to the underside of the bowed slopes, so no gap shows under the tiles and no wall
-    # pokes through them.
-    span_full = span
-    f_wall = overhang / span_full
-    for along in (overhang, run_len - overhang):
-        outline = []
-        for side in sorted(sides):
-            fs = [f_wall + (1.0 - f_wall) * k / 10 for k in range(11)]
-            pts = []
-            for f in fs:
-                p = rp(side, along, f)
-                pts.append((p[0], p[1], max(z, p[2] - 0.15)))
-            if side > 0:
-                pts.reverse()
-            outline.append(pts)
-        if shed:
-            pts = outline[0]
-            foot_hi = (pts[-1][0], pts[-1][1], z) if sides[0] < 0 else (pts[0][0], pts[0][1], z)
-            if sides[0] < 0:
-                poly = [(pts[0][0], pts[0][1], z)] + pts + [foot_hi]
-            else:
-                poly = [foot_hi] + pts + [(pts[-1][0], pts[-1][1], z)]
-        else:
-            a, c = outline
-            poly = [(a[0][0], a[0][1], z)] + a + c[1:] + [(c[-1][0], c[-1][1], z)]
-        poly = [q for i, q in enumerate(poly) if i == 0 or (abs(q[0] - poly[i - 1][0]) + abs(q[1] - poly[i - 1][1]) + abs(q[2] - poly[i - 1][2])) > 1e-6]
-        # A fan of triangles from the middle of the gable's foot: the bowed outline is concave, one n-gon of it
-        # would not show (2026-11-28, a hole in the gables); both windings kept as built (seen from both sides).
-        hub = tuple((poly[0][k] + poly[-1][k]) / 2 for k in range(3))
-        for qa, qb in zip(poly, poly[1:]):
-            tri = [tuple(t(v) for v in q) for q in (hub, qa, qb)]
-            if sum(abs(tri[1][k] - tri[0][k]) + abs(tri[2][k] - tri[0][k]) for k in range(3)) < 1e-6:
-                continue
-            faces = b.poly(tri, gable, stage=s0, plaster=True) + b.poly(list(reversed(tri)), gable, stage=s0, plaster=True)
-            b.two_sided.update(faces)
+    walled_gables()
     return ridge
 
 
@@ -911,11 +917,11 @@ def pergola(b, x0, y0, x1, y1, z, rng, name="pergola"):
     b.prop(name, t(x0), t(y0), t(z), t(x1), t(y1), t(z + 0.2))  # on the posts
     for px in (x0 + 0.04, x1 - 0.04):
         b.log((t(px), t(y1 - 0.04), 0), (t(px), t(y1 - 0.04), t(z)), t(0.04), sides=10 if b.detail else 4, stage=0.85)
-    b.log((t(x0), t(y1 - 0.04), t(z + 0.03)), (t(x1), t(y1 - 0.04), t(z + 0.03)), t(0.035), sides=8, stage=0.86)
+    b.log((t(x0), t(y1 - 0.04), t(z + 0.03)), (t(x1), t(y1 - 0.04), t(z + 0.03)), t(0.035), sides=8 if b.detail else 6, stage=0.86)
     n = 4
     for i in range(n):
         px = x0 + 0.08 + (x1 - x0 - 0.16) * i / (n - 1)
-        b.log((t(px), t(y0 + 0.01), t(z + 0.09)), (t(px), t(y1), t(z + 0.09)), t(0.022), sides=6, stage=0.87)
+        b.log((t(px), t(y0 + 0.01), t(z + 0.09)), (t(px), t(y1), t(z + 0.09)), t(0.022), sides=6 if b.detail else 4, stage=0.87)
     if not b.detail:
         b.box(t(x0), t(y0), t(z + 0.1), t(x1 - x0), t(y1 - y0), t(0.06), "leaves", stage=0.9)
         return

@@ -77,6 +77,7 @@ Te same grupy i kolory koloruje minimapa miasta, gdy powstanie (decyzja właści
 | Skrzydło wisi 30 cm nad ziemią | brak cokołu | `check_props` (podparcie brył), `test_checks.py` |
 | Skrzynka z kwiatami odstaje od ściany, drąg nie sięga słupka | odstęp większy niż tynk | `check_props` (rekwizyt musi dotykać czegoś, co stoi) |
 | Dziura w szczycie | wklęsły wielokąt pod łukowym dachem nie wyświetla się | szczyt z wachlarza trójkątów (`tiled_roof`) |
+| Szczelina między szczytem a dachem (poziomy 3-7, spichlerze; z jednej lub obu stron) | szczyt kończył się 15 cm pod linią połaci, proste rzędy podkładu (cięciwy łuku) i proste trójkąty `_gables` w widoku z daleka zostawiały prześwit pod wygiętym dachem | szczyt wymurowany po łuku połaci (`walled_gables` w `tiled_roof`): z bliska 21 punktów, 11 cm pod linią połaci (nad podkładem, pod korytami dachówek), z daleka 4 punkty, 2 cm w płyty; zrzuty szczytów z przodu i z tyłu w obu widokach |
 | Cegły przebijają tynk po wygięciu | płaski tynk bez wierzchołków nie gnie się z cegłami | zagęszczenie długich krawędzi przed `_wonk` |
 | Prześwit pod dachówkami | otwarte końce koryt na okapie i pod kalenicą | pas zaprawy w pierwszym i ostatnim rzędzie |
 | Deska wystaje ponad dachówki | prosta obróbka na wygiętej połaci | obróbka w odcinkach po łuku |
