@@ -222,33 +222,84 @@ def _pedestal(b, rng, story):
 
 @finishing
 def _lion_head(b, x, y, z, ux, uy, size):
-    """A bronze lion's head on a wall facing (ux, uy): a ruff of mane, the face, the muzzle, ears; its mouth
-    open over the jet. Returns the mouth."""
-    def at(d, side=0.0, up=0.0):
-        return (x + ux * d - uy * side, y + uy * d + ux * side, z + up)
-    sides = 14 if b.detail else 6
-    b.tube_path([_pt(at(d)) for d in (0.0, 0.035 * size, 0.07 * size)], lambda f: t(size * 0.17 * (1.0 - 0.3 * f)),
-                "bronze", sides=sides, stage=0.9, tint=0.55)  # the mane
-    if b.detail:  # its locks: a ring of tufts round the face
-        for k in range(10):
-            a = 2 * math.pi * k / 10
-            c = at(0.05 * size, 0.17 * size * math.cos(a), 0.17 * size * math.sin(a))
-            b.tube_path([_pt(c), _pt((c[0] + ux * 0.04 * size, c[1] + uy * 0.04 * size, c[2]))],
-                        lambda f: t(size * 0.045 * (1.0 - 0.6 * f)), "bronze", sides=6, stage=0.9, tint=0.45)
-    b.tube_path([_pt(at(d, 0, -0.01 * size)) for d in (0.06 * size, 0.12 * size, 0.17 * size)],
-                lambda f: t(size * 0.1 * (1.0 - 0.4 * f)), "bronze", sides=sides, stage=0.9, tint=0.4)  # the face
-    b.tube_path([_pt(at(d, 0, -0.05 * size)) for d in (0.15 * size, 0.24 * size)],
-                lambda f: t(size * 0.055 * (1.0 - 0.3 * f)), "bronze", sides=10 if b.detail else 5, stage=0.9,
-                tint=0.35)  # the muzzle
+    """A bronze lion's head on a wall facing (ux, uy), as Greek spring houses had them (sculpted, R-018: realism
+    built up): a head of its own shape (a skull wider than deep, a long heavy muzzle with whisker pads, the
+    nose's bridge and pad, brows over deep sockets, heavy jowls, the jaw open on the water), eyes in the
+    sockets, the mouth dark inside, rounded ears, a mane of locks in two layers curling back to the wall and a
+    longer beard under the chin. Returns where the water leaves the mouth."""
+    import bo_sculpt as K
+    S = size
+    w, u, v = (ux, uy, 0.0), (-uy, ux, 0.0), (0.0, 0.0, 1.0)
+    c = (x + ux * 0.085 * S, y + uy * 0.085 * S, z)  # its middle: the back of the head sunk in the wall
+    bp = K.bump
+
+    def r(a, e, f):  # a across, e up, f forward (a unit direction): metres from the middle
+        # A boxy skull (a superellipsoid: flatter in front and on the sides than a ball), wider than deep.
+        q = 2.7
+        base = 1.0 / ((abs(a) / 0.122) ** q + (abs(e) / 0.13) ** q + (abs(f) / 0.088) ** q) ** (1.0 / q)
+        front = max(f, 0.0)
+        d = 0.068 * K.bump3(a, e, f, 0, -0.4, 0.9, 0.13, 0.09, 0.12) * front  # the long, broad, blunt muzzle
+        d += 0.016 * (K.bump3(a, e, f, 0.2, -0.47, 0.86, 0.02, 0.025, 0.05)
+                      + K.bump3(a, e, f, -0.2, -0.47, 0.86, 0.02, 0.025, 0.05))  # whisker pads
+        d += 0.02 * math.exp(-a * a / 0.02) * math.exp(-(e - 0.05) ** 2 / 0.08) * front  # the bridge, broad
+        d += 0.026 * (K.bump3(a, e, f, 0.3, 0.36, 0.86, 0.035, 0.012, 0.05)
+                      + K.bump3(a, e, f, -0.3, 0.36, 0.86, 0.035, 0.012, 0.05))  # heavy brows over the eyes
+        d -= 0.022 * (bp(a, e, f, 0.36, 0.2, 0.9, 0.012) + bp(a, e, f, -0.36, 0.2, 0.9, 0.012))  # sockets
+        d -= 0.05 * K.bump3(a, e, f, 0, -0.74, 0.66, 0.07, 0.02, 0.04)  # the mouth open wide
+        d += 0.012 * K.bump3(a, e, f, 0, -0.88, 0.45, 0.06, 0.012, 0.03)  # the lower lip
+        d += 0.026 * (bp(a, e, f, 0.66, -0.3, 0.6, 0.07) + bp(a, e, f, -0.66, -0.3, 0.6, 0.07))  # jowls
+        d += 0.014 * K.bump3(a, e, f, 0, 0.62, 0.7, 0.12, 0.05, 0.1)  # the forehead's swell
+        return (base + d) * S
+
+    def world(a, e, f, dist):
+        n = math.sqrt(a * a + e * e + f * f)
+        a, e, f = a / n, e / n, f / n
+        rr = r(a, e, f) if dist is None else dist
+        return tuple(c[k] + (u[k] * a + v[k] * e + w[k] * f) * rr for k in range(3)), (a, e, f)
+
+    K.blob(b, c, u, v, w, r, "bronze", rings=18 if b.detail else 6, segs=26 if b.detail else 8, tint=0.5)
     if b.detail:
-        for s_ in (-1, 1):
-            e = at(0.07 * size, 0.12 * size * s_, 0.12 * size)
-            b.lathe(t(e[0]), t(e[1]), t(e[2]), [(t(0.03 * size), 0), (t(0.012 * size), t(0.05 * size))], "bronze",
-                    sides=6, stage=0.9)
-            eye = at(0.165 * size, 0.045 * size * s_, 0.03 * size)
-            b.lathe(t(eye[0]), t(eye[1]), t(eye[2] - 0.008), [(t(0.012 * size), 0), (t(0.012 * size), t(0.016))],
-                    "dark_wood", sides=6, stage=0.9)
-    return at(0.25 * size, 0, -0.08 * size)
+        for side in (-1, 1):  # the eyes in their sockets, a dark pupil each
+            p, dn = world(0.36 * side, 0.2, 0.9, None)
+            eye = tuple(p[k] - w[k] * 0.012 * S for k in range(3))
+            K.blob(b, eye, u, v, w, lambda a, e, f: S / math.sqrt((a / 0.027) ** 2 + (e / 0.018) ** 2 + (f / 0.02) ** 2),
+                   "bronze", rings=8, segs=10, tint=0.8)  # almond-shaped, under the brow
+            pupil = tuple(eye[k] + w[k] * 0.017 * S + v[k] * 0.002 * S for k in range(3))
+            K.blob(b, pupil, u, v, w, lambda a, e, f: 0.011 * S, "dark_wood", rings=5, segs=8, tint=0.2)
+        p, _ = world(0, -0.16, 0.98, None)  # the nose: a broad pad, darker, its nostrils at the sides
+        K.blob(b, tuple(p[k] - w[k] * 0.006 * S for k in range(3)), u, v, w,
+               lambda a, e, f: S / math.sqrt((a / 0.042) ** 2 + (e / 0.024) ** 2 + (f / 0.02) ** 2), "bronze",
+               rings=8, segs=12, tint=0.2)
+        p, _ = world(0, -0.74, 0.66, None)  # the mouth dark inside
+        inside = tuple(p[k] - w[k] * 0.022 * S for k in range(3))
+        K.blob(b, inside, u, v, w, lambda a, e, f: 0.028 * S, "dark_wood", rings=6, segs=8, tint=0.15)
+    for side in (-1, 1):  # the ears: rounded, a little cupped forward
+        p, _ = world(0.55 * side, 0.74, 0.12, None)
+        K.blob(b, p, u, v, w, lambda a, e, f: S / math.sqrt((a / 0.03) ** 2 + (e / 0.036) ** 2 + (f / 0.015) ** 2),
+               "bronze", rings=8 if b.detail else 4, segs=10 if b.detail else 6, tint=0.45)
+    # The mane: locks rooted round the face, each tapering, swept out and back to the wall, its tip curled; the
+    # lower ones longer, falling as a beard.
+    layers = ((20, 1.0, 0.05, 0.06, 0.04, 0.0), (16, 1.08, -0.3, 0.085, 0.048, 0.5)) if b.detail else \
+        ((10, 1.04, -0.1, 0.075, 0.05, 0.0),)  # thick rounded locks behind the face, a halo (Greek spouts)
+    for n, ring, fz, L, th, off in layers:
+        for k in range(n):
+            ang = 2 * math.pi * (k + off) / n
+            ca, sa = math.cos(ang), math.sin(ang)
+            root, _ = world(ca * ring, sa * ring * 1.05, fz, None)
+            root = tuple(root[q] - (u[q] * ca + v[q] * sa) * 0.012 * S for q in range(3))
+            LL = L * S * (1.35 if sa < -0.3 else 1.0)
+            rad = tuple(u[q] * ca + v[q] * sa for q in range(3))
+            tan = tuple(-u[q] * sa + v[q] * ca for q in range(3))
+            pts = []
+            for f, out, back, curl, drop in ((0.0, 0.0, 0.0, 0.0, 0.0), (0.35, 0.45, 0.2, 0.12, 0.03),
+                                              (0.7, 0.75, 0.5, 0.4, 0.08), (1.0, 0.8, 0.8, 0.75, 0.15)):
+                pts.append(tuple(root[q] + rad[q] * out * LL - w[q] * back * LL + tan[q] * curl * LL * 0.5
+                                 - v[q] * drop * LL * (0.6 if sa < 0 else 0.2) for q in range(3)))
+            fs = b.tube_path([_pt(p) for p in pts], lambda f, th=th: t(th * S * (1.0 - 0.45 * f ** 2)), "bronze",
+                             sides=8 if b.detail else 4, stage=0.9, tint=0.35 + 0.25 * ((k * 7) % 5) / 4)
+            b.smooth.update(fs)
+    p, dn = world(0, -0.74, 0.66, None)
+    return tuple(p[k] + w[k] * 0.01 * S for k in range(3))
 
 
 @finishing
@@ -286,42 +337,81 @@ def lion_heads(b, rng):
             shape=(lambda a: 1.0 + 0.1 * abs(math.sin(6 * a))) if b.detail else None)
 
 
+def _table(rows, f):
+    """A value at f from a table of (f, value) rows, linear between them."""
+    for (f0, v0), (f1, v1) in zip(rows, rows[1:]):
+        if f <= f1:
+            return v0 + (v1 - v0) * (f - f0) / max(f1 - f0, 1e-9)
+    return rows[-1][1]
+
+
 @finishing
 def dolphin(b, rng):
-    """A bronze dolphin leaping from the bowl, its tail in the water, its body arched up and over, its snout
-    high toward the camera; the jet from its snout falls back into the bowl."""
+    """A bronze dolphin leaping from the bowl (sculpted to the animal's shape): its body lofted along an arched
+    spine, taller than wide, from a narrow keeled tail stock through the full body to the head with its round
+    melon over a short beak; a hooked dorsal fin, two flippers, the flukes notched in the middle, the eyes. Its
+    tail in the water, its snout forward and down; the jet from its mouth arching into the bowl."""
+    import bo_sculpt as K
     z0 = FLOOR
-    s = 1.55  # its size against the first sketch: read from the game's camera
-    spine = [(CX, CY - 0.2 * s, z0 + 0.02), (CX - 0.01, CY - 0.17 * s, z0 + 0.2 * s), (CX, CY - 0.06 * s, z0 + 0.38 * s),
-             (CX + 0.01, CY + 0.06 * s, z0 + 0.48 * s), (CX + 0.02, CY + 0.17 * s, z0 + 0.5 * s),
-             (CX + 0.02, CY + 0.26 * s, z0 + 0.45 * s)]
-    if not b.detail:
-        spine = spine[::2] + [spine[-1]]
-    body = lambda f: t(s * (0.025 + 0.085 * math.sin(math.pi * min(1.0, f * 1.12)) ** 0.8))
-    b.tube_path([_pt(p) for p in spine], body, "bronze", sides=14 if b.detail else 6, stage=0.9)
-    tail = (CX, CY - 0.21 * s, z0 + 0.03)
-    for s_ in (-1, 1):  # the flukes, spread on the water
-        tri = [_pt(tail), _pt((tail[0] + 0.17 * s * s_, tail[1] - 0.07 * s, tail[2] + 0.03)),
-               _pt((tail[0] + 0.05 * s * s_, tail[1] + 0.05 * s, tail[2] + 0.05))]
-        f = b.poly(tri, "bronze", stage=0.9) + b.poly(list(reversed(tri)), "bronze", stage=0.9)
-        b.two_sided.update(f)
-    fin = [_pt((CX, CY + 0.0, z0 + 0.45 * s)), _pt((CX - 0.01, CY + 0.08 * s, z0 + 0.62 * s)),
-           _pt((CX + 0.01, CY + 0.13 * s, z0 + 0.53 * s))]
-    f = b.poly(fin, "bronze", stage=0.9) + b.poly(list(reversed(fin)), "bronze", stage=0.9)
-    b.two_sided.update(f)
-    for s_ in (-1, 1):  # the flippers
-        root = (CX + 0.07 * s * s_, CY + 0.12 * s, z0 + 0.44 * s)
-        tri = [_pt(root), _pt((root[0] + 0.1 * s * s_, root[1] + 0.02, root[2] - 0.12 * s)),
-               _pt((root[0], root[1] + 0.07 * s, root[2] - 0.03))]
-        f = b.poly(tri, "bronze", stage=0.9) + b.poly(list(reversed(tri)), "bronze", stage=0.9)
-        b.two_sided.update(f)
-    head = spine[-1]
-    beak = [head, (head[0], head[1] + 0.08 * s, head[2] - 0.01)]
-    b.tube_path([_pt(p) for p in beak], lambda f: t(s * 0.032 * (1.0 - 0.55 * f)), "bronze", sides=8 if b.detail else 4,
-                stage=0.9, tint=0.4)
-    mouth = (head[0], head[1] + 0.09 * s, head[2])
-    jet(b, mouth, (CX + 0.04, CY + 0.44, z0 + 0.03), 0.22, 0.024 if b.detail else 0.034, n=10 if b.detail else 5,
+    P0, P1, P2 = (CX, CY - 0.4, z0 + 0.02), (CX, CY - 0.3, z0 + 0.78), (CX, CY + 0.3, z0 + 0.5)
+    n = 26 if b.detail else 9
+    spine = []
+    for k in range(n):  # a quadratic curve from the tail to the beak's tip
+        f = k / (n - 1)
+        spine.append(tuple((1 - f) ** 2 * P0[i] + 2 * f * (1 - f) * P1[i] + f * f * P2[i] for i in range(3)))
+    W = [(0.0, 0.012), (0.06, 0.02), (0.3, 0.06), (0.55, 0.12), (0.72, 0.11), (0.82, 0.085), (0.88, 0.06),
+         (0.92, 0.032), (1.0, 0.012)]
+    H = [(0.0, 0.02), (0.06, 0.035), (0.3, 0.1), (0.55, 0.14), (0.72, 0.12), (0.82, 0.1), (0.88, 0.075),
+         (0.92, 0.03), (1.0, 0.012)]
+    def lift(f):  # the melon rises over the beak; the beak lies low
+        return 0.028 * math.exp(-((f - 0.83) / 0.045) ** 2) - 0.018 * max(0.0, min(1.0, (f - 0.88) / 0.05))
+    side = (1.0, 0.0, 0.0)
+    _, fr = K.loft(b, spine, side, lambda f: _table(W, f), lambda f: _table(H, f), lift, "bronze",
+                   sides=18 if b.detail else 8, tint=0.5, at=_pt)
+    def at_f(f):
+        k = min(int(f * (n - 1)), n - 2)
+        g = f * (n - 1) - k
+        p = tuple(spine[k][i] + (spine[k + 1][i] - spine[k][i]) * g for i in range(3))
+        return p, fr[k]
+    # The dorsal fin: hooked back toward the tail, on the back over the full body.
+    p, (tg, d, sd) = at_f(0.5)
+    top = tuple(p[i] + d[i] * (_table(H, 0.5) - 0.006) for i in range(3))
+    fin = [(-0.08, 0.0), (0.07, 0.0), (0.03, 0.04), (-0.04, 0.1), (-0.1, 0.125), (-0.075, 0.07)]
+    K.plate(b, [tuple(top[i] + tg[i] * a + d[i] * e for i in range(3)) for a, e in fin], sd, 0.014, "bronze",
+            tint=0.45, at=_pt)
+    # The flippers: low on the sides behind the head, swept back and down.
+    p, (tg, d, sd) = at_f(0.72)
+    for s_ in (-1, 1):
+        root = tuple(p[i] + sd[i] * s_ * _table(W, 0.72) * 0.85 - d[i] * _table(H, 0.72) * 0.45 for i in range(3))
+        out = _norm3(tuple(sd[i] * s_ * 0.6 - d[i] * 0.8 for i in range(3)))
+        nrm = _norm3(_cross3(out, tg))
+        shape = [(0.0, 0.0), (0.06, 0.0), (0.02, 0.06), (-0.06, 0.11), (-0.04, 0.05)]
+        K.plate(b, [tuple(root[i] + tg[i] * a + out[i] * e for i in range(3)) for a, e in shape], nrm, 0.012, "bronze",
+                tint=0.45, at=_pt)
+    # The flukes at the tail: across the body, swept back, notched in the middle.
+    p, (tg, d, sd) = at_f(0.02)
+    half = [(0.0, -0.02), (0.05, 0.0), (0.12, 0.05), (0.15, 0.09), (0.11, 0.085), (0.04, 0.055), (0.0, 0.07)]
+    outline = [(a, e) for a, e in half] + [(-a, e) for a, e in reversed(half[1:-1])]
+    K.plate(b, [tuple(p[i] + sd[i] * a - tg[i] * e for i in range(3)) for a, e in outline], d, 0.016, "bronze",
+            tint=0.45, at=_pt)
+    if b.detail:  # the eyes, low on the head's sides
+        p, (tg, d, sd) = at_f(0.86)
+        for s_ in (-1, 1):
+            e = tuple(p[i] + sd[i] * s_ * _table(W, 0.86) * 0.92 - d[i] * 0.01 for i in range(3))
+            K.blob(b, e, sd, d, tg, lambda a, ee, f: 0.009, "dark_wood", rings=4, segs=6, tint=0.2, at=_pt)
+    tip, (tg, d, sd) = at_f(1.0)
+    mouth = tuple(tip[i] + tg[i] * 0.01 for i in range(3))
+    jet(b, mouth, (CX + 0.02, CY + 0.47, z0 + 0.03), 0.12, 0.022 if b.detail else 0.032, n=10 if b.detail else 5,
         sides=6 if b.detail else 4, into="bowl")
+
+
+def _norm3(a):
+    n = math.sqrt(sum(c * c for c in a)) or 1.0
+    return tuple(c / n for c in a)
+
+
+def _cross3(a, c):
+    return (a[1] * c[2] - a[2] * c[1], a[2] * c[0] - a[0] * c[2], a[0] * c[1] - a[1] * c[0])
 
 
 @finishing

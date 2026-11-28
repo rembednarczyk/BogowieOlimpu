@@ -112,6 +112,7 @@ class Builder:
         self.roofs = []   # (part of the house, points on its slopes): a roof must not go into another part's walls
         self.props = []   # (name, aabb) of the things around it: jars, wood, carts
         self.two_sided = set()  # faces drawn from both sides on purpose: their normals stay as built
+        self.smooth = set()  # faces shaded smooth (sculpted figures, bo_sculpt.py); the rest flat, as built
 
     # Props must not go into the building or into each other (the owner's rule, 2026-11-27); finish() checks.
     def solid(self, name, x0, y0, z0, x1, y1, z1, block="main"):
@@ -652,6 +653,8 @@ class Builder:
 
     def finish_mesh(self):
         bmesh.ops.recalc_face_normals(self.bm, faces=[f for f in self.bm.faces if f not in self.two_sided])
+        self.bm.faces.index_update()
+        smooth = {f.index for f in self.smooth if f.is_valid}
         mesh = bpy.data.meshes.new(self.name)
         self.bm.to_mesh(mesh)
         self.bm.free()
@@ -661,7 +664,7 @@ class Builder:
         mat = bpy.data.materials.new("building")  # Godot replaces it with building.gdshader
         mesh.materials.append(mat)
         for poly in mesh.polygons:
-            poly.use_smooth = False
+            poly.use_smooth = poly.index in smooth
         return obj
 
 
