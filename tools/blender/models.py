@@ -603,19 +603,26 @@ def fountain(b, rng):
 
 
 @model("granary", "granary", "spichlerz: kryta hala z patyną na dachu, przed nią dziedziniec z 8 przegrodami żywności widocznymi z góry")
-def granary(b, rng):
+def granary(b, rng, story=None):
     """The granary (4 x 4 tiles, 8 x 8 m; owner, 2026-11-28: every kind of food visible from above, 8 slots, how
     full at a glance; layout 2 rows of 4, decided 2026-11-28). At the back a hall of plastered mudbrick under a
     roof of copper-patina tiles (stores, R-018), two doors to the yard; before it a paved yard in a low stone
     wall, its 8 bins with stone curbs in two rows of four either side of an aisle with a gate at each end. A
-    bin's food lies in 4 strips, one per load (bo_food.py), shown by the instance's `store` (boot.gd)."""
+    bin's food lies in 4 strips, one per load (bo_food.py), shown by the instance's `store` (boot.gd).
+    Its stories (docs/STYL-BUDOWLI.md ch. 5, 2026-11-28; the bins the same in each): "timber" a hall of boards
+    on its stone socle, a ramp of sacks at the west gate; "stone" a hall of dressed stone, its yard wall higher
+    and crenellated; "crane" a loft door high in the hall's front and a wooden crane in the aisle hoisting a net
+    of sacks to it."""
     import bo_food as F
     D.footing(b, 0.35, 0.35, 7.3, 2.55, h=0.3, rng=rng, group="hall")
     # The hall: as tall against the houses as the reference's granary (S-008: 60 px against the top house's 68,
     # 0.88 of it; docs/STYL-BUDOWLI.md ch. 7): walls 3.6 m, its ridge about 6.4 m.
     zh, hh, rise = 0.3, 3.6, 1.35  # tiled_roof makes it steep (ROOF_STEEP)
-    _room(b, rng, 0.4, 0.4, 7.2, 2.45, zh, hh, thick=0.4, plaster="plaster",
-          doors=[("s", 1.6, 1.1, 2.2), ("s", 4.9, 1.1, 2.2)], windows=[("n", 1.2), ("n", 3.6), ("n", 6.0)], group="hall")
+    walls = {"timber": dict(part="wood", block=(1.3, 0.22)), "stone": dict(part="stone", block=(0.6, 0.32))}.get(
+        story, dict(plaster="plaster"))
+    windows = [("n", 1.2), ("n", 3.6), ("n", 6.0)] + ([("s", 6.3, 0.8, 2.6, 0.9)] if story == "crane" else [])
+    _room(b, rng, 0.4, 0.4, 7.2, 2.45, zh, hh, thick=0.4, doors=[("s", 1.6, 1.1, 2.2), ("s", 4.9, 1.1, 2.2)],
+          windows=windows, group="hall", **walls)
     # Its ornament, plain as a store's (R-018 point 5a): a painted key under the eaves, antefixes along them,
     # palmettes on the gables.
     if b.detail:
@@ -631,8 +638,16 @@ def granary(b, rng):
     for x0, y0, length, axis in ((0.4, 7.35, 7.2, "x"), (0.4, 2.85, aisle[0] - 2.85, "y"),
                                  (0.4, aisle[1], 7.35 - aisle[1], "y"), (7.35, 2.85, aisle[0] - 2.85, "y"),
                                  (7.35, aisle[1], 7.35 - aisle[1], "y")):
-        D.brick_wall(b, D.Wall(x0, y0, length, axis, 0.12, 0.85, 0.25), rng, part="stone", block=(0.5, 0.28),
+        wall_h = 1.15 if story == "stone" else 0.85
+        D.brick_wall(b, D.Wall(x0, y0, length, axis, 0.12, wall_h, 0.25), rng, part="stone", block=(0.5, 0.28),
                      stage=(0.05, 0.35), both=True, group="yard")
+        if story == "stone" and b.detail:  # crenellations along its top: a merlon every 0.6 m
+            n = max(1, int(length / 0.6))
+            for k in range(n):
+                along = (k + 0.5) * length / n
+                mx, my = (x0 + along, y0 + 0.125) if axis == "x" else (x0 + 0.125, y0 + along)
+                b.cbox(t(mx - 0.15), t(my - 0.13), t(0.12 + wall_h), t(0.3), t(0.26), t(0.28), t(0.02), "stone",
+                       stage=0.4)
     pitch, x_in = (7.35 - 0.65) / 4, 0.65
     rows = ((3.0, aisle[0] - 0.05), (aisle[1] + 0.05, 7.3))
     for r, (y0, y1) in enumerate(rows):
@@ -658,13 +673,34 @@ def granary(b, rng):
                     b.store = (slot, 9, load)
                     b.box(t(sx0 + 0.01), t(iy), t(z), t(iw / 4 - 0.02), t(idp), t(0.12), "grain", stage=0.99)
                     b.store = None
-    # Life by it (R-018 point 6): ivy up the hall's east end, a jar of water and a pot of herbs at the west gate.
+    # Life by it (R-018 point 6): ivy up the hall's east end, a jar of water and a pot of herbs by a gate.
     D.ivy(b, 7.6, 0.7, 1.6, 0.3, 3.0, rng, along_x=False, out=1)
-    D.hydria(b, 0.95, 5.15, scale=0.85, rng=rng, z=0.12)
-    D.potted_plant(b, 1.4, 5.2, scale=0.75, rng=rng, z=0.12)
-    # In the aisle: sacks waiting to be emptied into a bin.
-    D.sack(b, 6.95, 5.15, scale=0.75, rng=rng, z=0.12)
-    D.sack(b, 6.5, 5.2, scale=0.65, rng=rng, name="sack 2", z=0.12)
+    west = story not in ("timber",)  # the timber granary's ramp takes the west end of the aisle
+    D.hydria(b, 0.95 if west else 6.95, 5.15, scale=0.85, rng=rng, z=0.12)
+    D.potted_plant(b, 1.4 if west else 6.5, 5.2, scale=0.75, rng=rng, z=0.12)
+    if story == "timber":  # the big thing at the front: a ramp of planks from the gate and sacks heaped by it
+        b.solid("ramp", t(0.45), t(4.8), t(0.12), t(2.4), t(5.5), t(0.3), block="ramp")
+        b.box(t(0.45), t(4.8), t(0.12), t(1.95), t(0.7), t(0.18), "wood", stage=0.5)  # the platform
+        for k, (sx, sy, sz) in enumerate(((0.7, 4.98, 0.3), (1.15, 4.98, 0.3), (1.6, 4.98, 0.3), (0.92, 5.3, 0.3),
+                                           (1.37, 5.3, 0.3), (1.15, 5.14, 0.69))):
+            D.sack(b, sx, sy, scale=0.62, rng=rng, name="ramp sack %d" % k, z=sz)
+    elif story != "crane":  # sacks waiting in the aisle to be emptied into a bin
+        D.sack(b, 6.95 if west else 1.0, 5.15, scale=0.75, rng=rng, z=0.12)
+        D.sack(b, 6.5 if west else 1.45, 5.2, scale=0.65, rng=rng, name="sack 2", z=0.12)
+    if story == "crane":  # a wooden crane by the east gate swings a net of sacks up to the loft door
+        mx, my, top = 7.0, 5.15, 4.6
+        b.cbox(t(mx - 0.2), t(my - 0.2), t(0.12), t(0.4), t(0.4), t(0.3), t(0.03), "stone", stage=0.4)  # its foot
+        b.solid("crane", t(mx - 0.2), t(my - 0.2), t(0.12), t(mx + 0.2), t(my + 0.2), t(top), block="crane")
+        b.log((t(mx), t(my), t(0.42)), (t(mx), t(my), t(top)), t(0.08), sides=8, stage=0.5)  # the mast
+        b.log((t(mx), t(my - 0.15), t(top - 0.25)), (t(mx), t(3.25), t(top + 0.35)), t(0.06), sides=8, stage=0.55)
+        b.log((t(mx - 0.25), t(my), t(0.9)), (t(mx + 0.25), t(my), t(0.9)), t(0.07), sides=8, stage=0.55)  # windlass
+        if b.detail:  # the rope from the jib's end down to the net, the net of sacks just below the loft door
+            b.tube_path([(t(mx), t(3.3), t(top + 0.3)), (t(mx), t(3.3), t(2.75))], t(0.012), "rope", sides=5, stage=0.98)
+            for k, (dx, dz) in enumerate(((-0.13, 2.35), (0.13, 2.35), (0.0, 2.55))):
+                b.lathe(t(mx + dx), t(3.3), t(dz), [(t(0.08), 0), (t(0.15), t(0.12)), (t(0.12), t(0.26)), (t(0.05), t(0.3))],
+                        "linen", sides=10, stage=0.98, tint=rng.uniform(0.3, 0.7))
+            b.tube_path([(t(mx - 0.2), t(3.3), t(2.3)), (t(mx), t(3.3), t(2.78)), (t(mx + 0.2), t(3.3), t(2.3))],
+                        t(0.01), "rope", sides=4, stage=0.98)
     D.grass(b, rng, 20)
     b.scaffold(height=5.8 * M)
 
@@ -782,7 +818,12 @@ def _stories():
 _stories()
 
 
-RUINED = ("granary",)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
+GRANARY_STORIES = {"timber": "drewniany: hala z desek, rampa z workami", "stone": "kamienny: hala z ciosów, mur z blankami",
+                   "crane": "z żurawiem: drzwi na strych i żuraw z workami"}
+for _story, _note in GRANARY_STORIES.items():
+    MODELS["granary_" + _story] = ((lambda b, rng, story=_story: granary(b, rng, story)), "granary",
+                                   MODELS["granary"][2] + "; historia: " + _note)
+RUINED = ("granary", "granary_timber", "granary_stone", "granary_crane")  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
 def main():

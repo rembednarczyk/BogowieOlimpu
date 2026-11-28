@@ -238,14 +238,21 @@ func _process(_d: float) -> bool:
 		game._handle_events([{"type": "building_placed", "id": 990003, "building_type": "ruins", "x": b["x"], "y": b["y"],
 			"width": 4, "height": 4, "parent": 0}])
 		var gr: Node3D = game.building_nodes.get(990003)
-		check(gr != null and gr.get_meta("ruin", "") == "granary_ruin" and gr.has_node("Dust"),
-			"a fallen granary: its own ruin and dust")
+		var gmodel := String(gnode.get_meta("model"))
+		check(gmodel == "granary_" + game.building_story("granary", b["id"]),
+			"a granary's story from its id: %s" % gmodel)
+		check(gr != null and gr.get_meta("ruin", "") == gmodel + "_ruin" and gr.has_node("Dust"),
+			"a fallen granary: its own story's ruin and dust")
 		game.building_nodes.erase(990003)
 		if gr != null:
 			gr.free()
 		granary_seen = true
 		break
 	check(granary_seen, "a modelled granary in the demo to fall")
+	var gstories := {}
+	for id in 30:
+		gstories[game.building_story("granary", id)] = true
+	check(gstories.size() == 3, "the three granary stories all occur")
 	var goods_ok := true  # the props of a house's goods follow its stock (docs/ASSETY.md)
 	for b in game.sim.get_buildings():
 		var node: Node3D = game.building_nodes.get(b["id"])

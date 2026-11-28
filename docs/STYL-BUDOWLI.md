@@ -106,7 +106,7 @@ Zasada: wariant opowiada, kto w budynku mieszka albo pracuje. Zmienia akcenty ko
 | Domy elity | rodzina atlety, kupiec morski, kapłańska rodzina | mała palestra z dyskami; żagiel jako markiza i amfory transportowe; ołtarzyk i herma przy bramie |
 | Gospodarstwa i sady | stara zagroda, młode gospodarstwo, zamożny gospodarz | stóg i żuraw studni; nowy płot i sadzonki; wóz i bogata brama |
 | Warsztaty i wydobycie | warsztat rodzinny, cech z uczniami, stary mistrz | wytwór rzemiosła na pokaz (stos desek, bloki kamienia, rząd amfor wina), szyld cechu, zarośnięta pracownia z kotem |
-| Spichlerze i magazyny | drewniany, kamienny, z żurawiem | rampa z workami; mur z blankami; żuraw z ładunkiem |
+| Spichlerze (przyjęte 2026-11-28, `granary_<historia>`) i magazyny | drewniany (hala z desek na cokole), kamienny (hala z ciosów), z żurawiem (drzwi na strych) | rampa z desek i stos worków przy zachodniej bramie; wyższy mur dziedzińca z blankami; żuraw w przejściu podciągający sieć worków pod drzwi strychu |
 | Handel | stragan rodzinny, kupiec z daleka, stragan świąteczny | markiza w paski w kolorze towaru; egzotyczne kosze i dywany; girlandy i wstęgi |
 | Administracja, kultura, nauka | fundator, miasto, mecenas | posąg i tablica fundatora; godło miasta na fryzie; malowany fronton |
 | Sanktuaria | archaiczne, klasyczne, ludowe | drewniane kolumny w jaskrawej polichromii; marmur; wota, girlandy i ofiary |
@@ -311,6 +311,7 @@ Spichlerz (decyzje właściciela 2026-11-28: układ 2 rzędy po 4, stała kolejn
 6. Z daleka (LOD1) każdy pas to blok w kolorze tego, co leży na polu (shader barwi go według zawartości pola).
 7. Budżet trójkątów budynku większego niż dom: 30 tys. na pole z bliska, 750 z daleka (`check_models.py`, decyzja właściciela 2026-11-28); spichlerz 4×4: 173 tys. z bliska, 2,7 tys. z daleka.
 7a. Wysokość względem domów jak w oryginale (rozdz. 7: spichlerz 60 px przy 68 px najwyższego domu ludu, 0,88): hala ze ścianami 3,6 m, kalenica 6,3 m przy 7,3 m domu miejskiego (0,86). Zdobienia skromne jak przy magazynie (R-018 punkt 5a): malowany meander pod okapem, antefiksy, palmety na szczytach; życie przy budynku: bluszcz, dzban z wodą, donica, worki w przejściu.
+7c. Historie (rozdz. 5): drewniany, kamienny, z żurawiem; przegrody i ich czytelność te same w każdej; historię wybiera id budynku (`boot.gd` `building_story`, `BUILDING_STORIES`), każda ma własną ruinę.
 7b. Spichlerz się nie obraca (domy tak, R-018 punkt 8): dziedziniec z przegrodami zawsze od strony kamery, żeby było go widać z góry.
 8. Mechanizm dla kolejnych budynków: rekwizyt pola oznaczony `b.store = (pole, towar, ładunek)` w modelu, parametr instancji `store` (8 pól po 6 bitów) w `building.gdshader`. Magazyn (19 towarów, 4 stopnie wypełnienia, rzeźba zajmuje całe pole) dostanie te same zasady.
 
