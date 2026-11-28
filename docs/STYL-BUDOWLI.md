@@ -117,6 +117,7 @@ Zasada: wariant opowiada, kto w budynku mieszka albo pracuje. Zmienia akcenty ko
 | Administracja, kultura, nauka | fundator, miasto, mecenas | posąg i tablica fundatora; godło miasta na fryzie; malowany fronton |
 | Sanktuaria | archaiczne, klasyczne, ludowe | drewniane kolumny w jaskrawej polichromii; marmur; wota, girlandy i ofiary |
 | Mury i wieże | nowe, połatane, porośnięte | czyste blanki; łaty z innego kamienia; bluszcz |
+| Fontanny (przyjęte 2026-11-28, rozdz. 16) | lew, delfin, amfora | filar z lwimi głowami; delfin z brązu nad czaszą; terakotowa amfora lejąca wodę |
 | Ozdoby | według pory roku | kwiaty, liście, owoce |
 
 Kategorie i zasada wariantów obowiązują też kulturę atlantydzką (rozdział 6).
@@ -331,4 +332,20 @@ Zasada właściciela: budynek, w którym widać pracę, wykonuje ją w animacji 
 4. Mechanizm ma wyglądać na działający: kołowrót kręci się, gdy lina się nawija, lina skraca się nad ładunkiem, ramię obraca się wokół masztu.
 5. Pierwszy: spichlerz z żurawiem (10 s): worki z przejścia wjeżdżają na wysokość drzwi strychu (2,6 m), ramię obraca się o ćwierć obrotu do drzwi, worki znikają w drzwiach, ramię wraca, pusta lina opada; kołowrót z kołem szprychowym na kozłach kręci się z liną.
 6. Kontrola: `check_models.py` (plik pętli: nagłówek, liczba klatek), test w `test_ui.gd` (własny materiał z pętlą).
+
+## 16. Fontanna (przyjęta 2026-11-28)
+
+Zasada właściciela: fontanna, która działa (jest przy drodze i ma pracowników), jest pełna, a jej woda płynie w pętli; bez tego basen stoi suchy. Mechanika bez zmian (`data/building_stats.json`: 2×2 pola, 4 pracowników, ryzyko zawalenia bez pożaru, Z:91). Wzorzec z oryginału (S-008, `buildings/efountain.cpp` w eZeus, analiza bez kopiowania): budynek 2×2 i 6 klatek nakładki z wodą w pętli; najwyższa klatka 34 px nad rzutem, ok. 1,9 m (rozdz. 7). Strona wiki podana przez właściciela jako inspiracja była niedostępna (płatny dostęp, kod 402).
+
+1. Plan 4 × 4 m: brukowany kwadrat z płyt (12 cm, poniżej tego kamień byłby pogrubiany do 14 cm, R-019), okrągły basen o średnicy 3,2 m: warstwa giętych bloków z kamienia pod marmurową koroną na 0,55 m, spoiny korony między spoinami bloków. Dno z kamienia z pierścieniem mozaiki w błękicie i ochrze i ciemny pas, który zostawia woda; oba widać, gdy basen jest suchy.
+2. Pośrodku słup ze stopniowaną stopą i lekką entazą, czasza na 1,75 m z 8 występami, z których woda spływa do basenu. Najwyższy punkt 2,1-2,3 m, z kamery czytelny jak w oryginale (fontanna w niskim tle miasta).
+3. Historie (`fountain_<historia>`, `boot.gd` `BUILDING_STORIES`, każda z własną ruiną) z jednym dużym elementem czytelnym z kamery:
+   - **lew**: kwadratowy marmurowy filar w miejscu czaszy, z każdej strony lwia głowa z brązu (grzywa z kosmykami, pysk, uszy, oczy), z pyska struga łukiem do basenu; malowany pas pod gzymsem, szyszka z brązu na szczycie;
+   - **delfin**: delfin z brązu wyskakujący z czaszy, ogon na wodzie, płetwy, struga z pyska z powrotem do czaszy;
+   - **amfora**: duża terakotowa amfora z czarnymi pasami, przechylona na marmurowej podporze w czaszy, wylewa wodę.
+   Figury o długim kształcie leżą po przekątnej z południowego zachodu na północny wschód, w poprzek kamery gry (patrzy z południowego wschodu), inaczej z kamery widać je od czoła i wyglądają jak kula.
+4. Życie przy fontannie: dwie hydrie na bruku od frontu (tu kobiety czerpią wodę), donice z roślinami w narożnikach, trawa tylko tam, gdzie bruk zostawia ziemię.
+5. Woda płynąca (`Builder.water` w `bo_asset.py`, część `water` z rodzajem FLOW): strugi i strumienie niosą w UV.y metry wzdłuż biegu wody, tafle środek rozchodzenia się kręgów w warstwie Pivot. `building.gdshader` pokazuje je tylko przy `working` i prowadzi w pętli: jasne pasma spływają wzdłuż strugi, po tafli rozchodzą się kręgi i błyski. Bez pracy wody nie ma. Ten sam mechanizm dostaną sadzawki, łaźnie i akwedukty.
+6. Z daleka (LOD1) ten sam basen jako jeden pierścień, te same strugi i figury w prostszej formie (1,6-1,9 tys. trójkątów); `check_lod_fit.py` obejmuje fontanny.
+7. Zrzuty: `screenshot.gd ... build_view=14` (rząd pracujących, rząd suchych, rząd z daleka; zwykła, lew, delfin, amfora).
 

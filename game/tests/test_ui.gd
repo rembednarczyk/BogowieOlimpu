@@ -258,6 +258,13 @@ func _process(_d: float) -> bool:
 	for id in 30:
 		gstories[game.building_story("granary", id)] = true
 	check(gstories.size() == 3, "the three granary stories all occur")
+	var fstories := {}  # the fountain's stories (tools/blender/bo_fountain.py): lion, dolphin, amphora
+	for id in 30:
+		var fname: String = game._model_name("fountain", 0, id)
+		fstories[fname] = true
+		check(game._model(fname) != null and game._model(fname + "_lod1") != null and game._model(fname + "_ruin") != null,
+			"fountain model, far view and ruin: " + fname)
+	check(fstories.size() == 3, "the three fountain stories all occur")
 	var goods_ok := true  # the props of a house's goods follow its stock (docs/ASSETY.md)
 	for b in game.sim.get_buildings():
 		var node: Node3D = game.building_nodes.get(b["id"])

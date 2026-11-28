@@ -128,6 +128,11 @@ void vertex() {
 		int good = int(round(-UV2.x)) - 1;
 		shown = shown && ((int(goods) >> good) & 1) == 1;
 	}
+	// Running water (FLOW, alpha 0.5: a fountain's jets, sheets and pools) is there only while the building
+	// works (owner, 2026-11-28: a working fountain, on a road, is full; without it the basin stands dry).
+	if (abs(COLOR.a - 0.5) < 0.1 && working < 0.5) {
+		shown = false;
+	}
 	v_hidden = shown ? 0.0 : 1.0;
 	vec3 rest = VERTEX;
 	if (ruin_len > 0) {  // the chunk where the fall has it now; between two frames, the mix of both
@@ -231,9 +236,24 @@ void fragment() {
 			glow = vec3(0.9, 0.2, 0.03) * smoothstep(0.86, 0.95, n) * 0.6 * (0.6 + 0.4 * sin(TIME * 2.0 + n * 20.0));
 		}
 	}
-	// Water flows while the fountain works.
-	if (part == WATER && working > 0.5) {
-		base *= 0.9 + 0.2 * sin(TIME * 3.0 + v_local.x * 9.0 + v_local.z * 7.0);
+	// Running water in a loop (FLOW parts, tools/blender/bo_asset.py Builder.water): along a jet or a falling
+	// sheet light bands run with the water (UV.y = -1 - metres along it, as glTF flips V); on a pool rings
+	// spread from where the water falls (the pivot in UV2), with glints. Full colour of its own, no age or moss.
+	if (part == WATER && abs(v_mask.a - 0.5) < 0.1) {
+		vec3 deep = pow(vec3(0.20, 0.52, 0.70), vec3(2.2));
+		vec3 foam = pow(vec3(0.86, 0.95, 1.0), vec3(2.2));
+		if (UV.y < -0.5) {
+			float s = -1.0 - UV.y;
+			float band = fract(s * 2.6 - TIME * 1.3 + 0.37 * sin(v_local.x * 13.0 + v_local.z * 11.0));
+			base = mix(pow(PALETTE[WATER], vec3(2.2)), foam, 0.25 + 0.45 * smoothstep(0.55, 0.95, band));
+		} else {
+			vec2 pivot = vec2(UV2.x, 1.0 - UV2.y);
+			float d = length(v_local.xz - pivot);
+			float ring = 0.5 + 0.5 * sin(d * 34.0 - TIME * 3.2);
+			float glint = smoothstep(0.78, 0.92, noise(vec3(v_local.x * 14.0, TIME * 0.6, v_local.z * 14.0)));
+			base = mix(deep, pow(PALETTE[WATER], vec3(2.2)), 0.55 + 0.3 * ring * exp(-d * 1.6));
+			base = mix(base, foam, 0.55 * glint + 0.35 * smoothstep(0.12, 0.0, d));
+		}
 	}
 	// A painted look (owner, 2026-11-28, "a bit of Ghibli"): colour pools slightly in broad soft patches, as
 	// brushwork would; light() then lays the light in soft bands with cool, bluish shade.

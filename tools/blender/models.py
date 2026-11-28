@@ -594,17 +594,10 @@ def city_house(b, rng, story=None):
     b.scaffold(height=5.8 * M)
 
 
-@model("fountain", "fountain", "fontanna: kamienny basen, słup z wylewką z brązu, woda płynie, gdy pracuje")
-def fountain(b, rng):
-    b.box(0.2, 0.2, 0, 1.6, 1.6, 0.25 * M, "stone", stage=FOUNDATION)
-    for x, y, sx, sy in ((0.25, 0.25, 1.5, 0.12), (0.25, 1.63, 1.5, 0.12), (0.25, 0.37, 0.12, 1.26),
-                         (1.63, 0.37, 0.12, 1.26)):  # the basin's rim
-        b.box(x, y, 0.25 * M, sx, sy, 0.6 * M, "stone")
-    b.box(0.37, 0.37, 0.25 * M, 1.26, 1.26, 0.45 * M, "water", anim=A.FLOW)
-    b.column(1.0, 1.0, 0.25 * M, 0.14, 2.2 * M, "marble", sides=10)
-    b.column(1.0, 1.0, 2.45 * M, 0.28, 0.15 * M, "marble", sides=12, stage=ROOF)
-    b.box(0.96, 1.12, 1.8 * M, 0.08, 0.2, 0.08, "bronze", stage=ROOF)  # the spout, to the south
-    b.scaffold(height=2.6 * M)
+@model("fountain", "fountain", "fontanna: brukowany krąg, basen z kamiennych bloków pod marmurową koroną, słup z czaszą; woda płynie w pętli, gdy pracuje")
+def fountain(b, rng, story=None):
+    import bo_fountain as F
+    F.build(b, rng, story)
 
 
 @model("granary", "granary", "spichlerz: kryta hala z patyną na dachu, przed nią dziedziniec z 8 przegrodami żywności widocznymi z góry")
@@ -916,7 +909,12 @@ GRANARY_STORIES = {"timber": "drewniany: hala z desek, rampa z workami", "stone"
 for _story, _note in GRANARY_STORIES.items():
     MODELS["granary_" + _story] = ((lambda b, rng, story=_story: granary(b, rng, story)), "granary",
                                    MODELS["granary"][2] + "; historia: " + _note)
-RUINED = ("granary", "granary_timber", "granary_stone", "granary_crane")  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
+import bo_fountain as _F
+for _story, _note in _F.STORIES.items():
+    MODELS["fountain_" + _story] = ((lambda b, rng, story=_story: fountain(b, rng, story)), "fountain",
+                                    MODELS["fountain"][2] + "; historia: " + _note)
+RUINED = ("granary", "granary_timber", "granary_stone", "granary_crane",
+          "fountain", "fountain_lion", "fountain_dolphin", "fountain_amphora")  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
 def main():
@@ -928,7 +926,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = A.footprint(building)
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary") else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain") else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             A.reset()
             level = int(name.split("_")[2]) if name.startswith("common_housing_") else 0

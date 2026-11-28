@@ -772,7 +772,7 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 # A house takes the model of its level and story, else of its level, else of the highest level below it that has
 # one; other buildings the model of their type.
 # Other buildings with stories (docs/STYL-BUDOWLI.md ch. 5): picked from the id the same way, kept for good.
-const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"]}
+const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": ["lion", "dolphin", "amphora"]}
 
 static func building_story(type: String, id: int) -> String:
 	var stories: Array = BUILDING_STORIES.get(type, [])

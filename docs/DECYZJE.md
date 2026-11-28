@@ -26,6 +26,12 @@ Pamięć projektu między sesjami. Nowe wpisy na górze sekcji. Nieaktualne ozna
 - Powód: odpowiedź właściciela "tak" na pytanie o pole położenia (L-135); położenia są cechą naszych map (R-002).
 - Wdrożone: `core/src/scenario.cpp`, `core/src/world.cpp` (`change_opinion` z powodem), `core/src/serialize_atlas.cpp`, `gdext` `get_cities`, `game/scenes/ui/world_map.gd`, `army_world_ui.gd`; położenia w generatorach siedmiu dem. Testy `core/tests/test_world_map.cpp`, `game/tests/test_ui.gd`.
 
+### 2026-11-28: Fontanna: pełna i płynąca tylko, gdy działa; trzy historie
+- Decyzja: fontanna pracująca (droga i pracownicy) ma pełny basen i wodę płynącą w pętli, nieczynna stoi sucha. Model jak domy: bruk, basen z giętych bloków, słup z czaszą; historie lew (filar z lwimi głowami), delfin, amfora.
+- Powód: właściciel: „Jak fontanna działa (jest podłączona do drogi) to jest pełna, animacja płynącej wody w pętli”; warianty z planu w `ASSETY.md`.
+- Wdrożone: `tools/blender/bo_fountain.py`, `Builder.water`, `building.gdshader` (woda FLOW), `boot.gd` `BUILDING_STORIES`, `screenshot.gd build_view=14`, test w `test_ui.gd`, `STYL-BUDOWLI.md` rozdz. 16.
+- Nie sprawdzono: strony wiki od właściciela (kod 402, płatny dostęp); napełniania basenu stopniowo przy włączeniu (dziś woda pojawia się od razu); wydajności na telefonie.
+
 ### 2026-11-28: Widok z daleka do 5000 trójkątów
 - Decyzja: budżet widoku z daleka (LOD1) 5000 trójkątów na dom 2×2, 1250 na pole większego budynku (było 3000 i 750). Zapas idzie na detal: dobra i rekwizyty (pitosy, amfory, hydrie, worki, kosze, bele, donice, skrzynki z kwiatami, bluszcz, motki, garnki pod markizą) w uproszczonej bryle, gęstsze płyty dachu (do 8 × 4 na połać), szczyty po łuku w 8 punktach, okrąglejsze kolumny i belki.
 - Powód: właściciel: „Zwiększ limit z daleka do 5000 i trochę podciągnij te modele i detale”.

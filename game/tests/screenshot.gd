@@ -185,6 +185,23 @@ func _process(_delta: float) -> bool:
 				node.cam_target = Vector3(8, 0, 42)
 				node.cam.size = 30.0
 				node._place_camera()
+		elif build_view == 14:  # fountains (tools/blender/bo_fountain.py): working (full, its water running), idle
+			# (dry), and the far view working; plain, lion, dolphin, amphora
+			node.ui.visible = false
+			var kinds := ["fountain", "fountain_lion", "fountain_dolphin", "fountain_amphora"]
+			for row in 3:
+				for i in kinds.size():
+					var name: String = kinds[i] + ("_lod1" if row == 2 else "")
+					var mi := MeshInstance3D.new()
+					mi.mesh = node._model(name)
+					mi.material_override = node._building_material()
+					mi.position = Vector3(2 + i * 3.0, 0.2, 30 + row * 3.0)
+					node.add_child(mi)
+					node._set_look(mi, {"age_days": 40, "workers": 0 if row == 1 else 4})
+			if zoom == 0.0:
+				node.cam_target = Vector3(7, 0, 34)
+				node.cam.size = 12.0
+				node._place_camera()
 		elif build_view == 12:  # the crane granary's work loop (R-020) at 0, 1.5, 3, 4.5, 6.5, 8.5 s
 			node.ui.visible = false
 			var times := [0.0, 1.5, 3.0, 4.5, 6.5, 8.5]

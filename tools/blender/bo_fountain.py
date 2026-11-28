@@ -1,0 +1,364 @@
+"""The fountain (2 x 2 tiles, 4 x 4 m; data/building_stats.json: 4 workers, on a road; Z:91), built as the houses
+are (R-018, docs/STYL-BUDOWLI.md ch. 3): a paved round, a basin of curved stone blocks under a marble coping, in
+its middle a pedestal with a bowl; its water runs from spouts into the bowl, over the bowl's lips into the basin.
+The water is there only while the fountain works (owner, 2026-11-28: "a working fountain, on a road, is full,
+its water running in a loop"): building.gdshader shows FLOW parts while `working` and runs them; idle, the basin
+stands dry and shows its mosaic floor and the line the water left.
+Reference (S-008, eZeus buildings/efountain.cpp, analysed, not copied): 2 x 2, the building and 6 frames of an
+overlay looping the water; its highest frame 34 px over its plan, about 1.9 m (STYL-BUDOWLI.md ch. 7).
+Stories (docs/ASSETY.md point 6: the spout a lion, a dolphin or an amphora; one big piece read from the camera):
+  lion     four bronze lion heads round the pedestal, each a jet arching into the basin; a pine cone on top
+  dolphin  a bronze dolphin arched over the bowl, a jet from its mouth falling back into the bowl
+  amphora  a big marble amphora tipped on the bowl's rim, pouring into it
+Positions in metres from the plot's north-west corner (y grows south, the camera's side).
+"""
+import math
+
+import bo_asset as A
+from bo_detail import finishing, t
+import bo_detail as D
+
+CX, CY = 2.0, 2.0  # the basin's middle
+PAVE = 0.12  # the paving's top (a slab at least 75 % of a stone's 14 cm, R-019)
+R_IN, R_OUT, RIM = 1.28, 1.58, 0.55  # the basin: inside, outside, the coping's top
+POOL = 0.46  # the water's face in the basin
+FOOT = PAVE + 0.02  # the pedestal stands on the basin's floor
+BOWL_R = 0.55  # the bowl's inside
+FLOOR = FOOT + 1.70  # the bowl's floor (inside)
+LIP = FOOT + 1.75  # its rim
+
+
+# True: the figure being built is turned so its length (drawn along y) lies south-west to north-east, across the
+# game's camera (boot.gd _place_camera looks from the south-east, down 38 degrees): seen side on, not end on.
+TURN = [False]
+
+
+def _turn(p):
+    if not TURN[0]:
+        return tuple(p)
+    a, c = p[0] - CX, p[1] - CY
+    k = math.sqrt(0.5)
+    return (CX + (a + c) * k, CY + (a - c) * k, p[2])
+
+
+def _pt(p):
+    return tuple(t(v) for v in _turn(p))
+
+
+def _ring_block(b, r0, r1, a0, a1, z0, z1, part, stage, tint, steps=3):
+    """One curved block of a ring round the middle: from radius r0 to r1, angle a0 to a1, height z0 to z1."""
+    angs = [a0 + (a1 - a0) * k / steps for k in range(steps + 1)]
+    def v(r, a, z):
+        return b.bm.verts.new((t(CX + r * math.cos(a)), -t(CY + r * math.sin(a)), t(z)))
+    il = [v(r0, a, z0) for a in angs]
+    ol = [v(r1, a, z0) for a in angs]
+    ih = [v(r0, a, z1) for a in angs]
+    oh = [v(r1, a, z1) for a in angs]
+    faces = []
+    for k in range(steps):
+        faces.append(b.bm.faces.new((ih[k], ih[k + 1], oh[k + 1], oh[k])))  # top
+        faces.append(b.bm.faces.new((il[k], ol[k], ol[k + 1], il[k + 1])))  # bottom
+        faces.append(b.bm.faces.new((ol[k], oh[k], oh[k + 1], ol[k + 1])))  # outside
+        faces.append(b.bm.faces.new((il[k], il[k + 1], ih[k + 1], ih[k])))  # inside
+    faces.append(b.bm.faces.new((il[0], ih[0], oh[0], ol[0])))
+    faces.append(b.bm.faces.new((il[-1], ol[-1], oh[-1], ih[-1])))
+    b._tag(faces, part, stage, False, False, A.STILL, (0, 0), tint)
+    return faces
+
+
+def _disc(b, r, z, part, stage, sides=32, tint=0.5):
+    """A flat round face (a floor, a water face) round the middle, facing up."""
+    pts = [_pt((CX + r * math.cos(2 * math.pi * i / sides), CY + r * math.sin(2 * math.pi * i / sides), z))
+           for i in range(sides)]
+    faces = b.poly(list(reversed(pts)), part, stage=stage, tint=tint)
+    b.two_sided.update(faces)  # one face: its normal kept as built (up), not guessed
+    return faces
+
+
+def _along(path):
+    """Metres along a polyline (metres) at the point nearest a vertex (tiles): a stream's flow coordinate."""
+    lengths = [0.0]
+    for p, q in zip(path, path[1:]):
+        lengths.append(lengths[-1] + math.dist(p, q))
+    def fn(x, y, z):
+        m = (x / A.M, y / A.M, z / A.M)
+        best, at = 1e9, 0.0
+        for k, (p, q) in enumerate(zip(path, path[1:])):
+            d = [q[i] - p[i] for i in range(3)]
+            dd = sum(c * c for c in d) or 1e-9
+            f = min(1.0, max(0.0, sum((m[i] - p[i]) * d[i] for i in range(3)) / dd))
+            near = [p[i] + d[i] * f for i in range(3)]
+            e = math.dist(m, near)
+            if e < best:
+                best, at = e, lengths[k] + f * math.sqrt(dd)
+        return at
+    return fn
+
+
+def stream(b, path, r, sides=6):
+    """A stream of running water along `path` (metres), from where it leaves to where it lands."""
+    faces = b.tube_path([_pt(p) for p in path], t(r), "water", sides=sides, stage=0.99, caps=False)
+    return b.water(faces, along=_along([_turn(p) for p in path]))
+
+
+def jet(b, p0, p1, height, r, n=10, sides=6):
+    """A jet from p0 arching `height` over the line to p1 (metres), where it falls."""
+    path = []
+    for k in range(n + 1):
+        f = k / n
+        path.append(tuple(p0[i] + (p1[i] - p0[i]) * f for i in range(2)) +
+                    (p0[2] + (p1[2] - p0[2]) * f + 4 * height * f * (1 - f),))
+    return stream(b, path, r, sides)
+
+
+def _basin(b, rng):
+    s0 = 0.05
+    # The paving round the basin: slabs in rows, each its own shade; the corners kept for greenery.
+    n = 5 if b.detail else 1
+    w = 3.8 / n
+    for i in range(n):
+        for j in range(n):
+            b.box(t(0.1 + i * w + 0.006), t(0.1 + j * w + 0.006), 0, t(w - 0.012), t(w - 0.012), t(PAVE), "stone",
+                  stage=s0, tint=rng.uniform(0.3, 0.75))
+    b.solid("paving", t(0.1), t(0.1), 0, t(3.9), t(3.9), t(PAVE), block="paving")
+    # The basin's wall: a course of curved stone blocks under a marble coping set with its joints between
+    # theirs; from afar one ring of each.
+    blocks = 16 if b.detail else 1
+    steps = 3 if b.detail else 24
+    for k in range(blocks):
+        a0, a1 = 2 * math.pi * k / blocks, 2 * math.pi * (k + 1) / blocks
+        gap = 0.006 / R_OUT if b.detail else 0.0
+        _ring_block(b, R_IN, R_OUT - 0.03, a0 + gap, a1 - gap, PAVE, RIM - 0.12, "stone", 0.2 + 0.1 * k / blocks,
+                    rng.uniform(0.3, 0.7), steps)
+        h = 0.5 / blocks if b.detail else 0.0
+        _ring_block(b, R_IN - 0.03, R_OUT, a0 + h + gap, a1 + h - gap, RIM - 0.12, RIM, "marble",
+                    0.32 + 0.08 * k / blocks, rng.uniform(0.35, 0.65), steps)
+    # Its floor: stone, a ring of mosaic in blue and ochre (seen when the basin stands dry), the line the
+    # water leaves on the inside of the wall.
+    _disc(b, R_IN + 0.01, PAVE + 0.02, "stone", 0.15, sides=32 if b.detail else 16, tint=0.35)
+    if b.detail:
+        for k in range(28):
+            a = 2 * math.pi * (k + 0.5) / 28
+            for ring, r in enumerate((0.95, 1.08)):
+                x, y = CX + r * math.cos(a), CY + r * math.sin(a)
+                b.box(t(x - 0.045), t(y - 0.045), t(PAVE + 0.02), t(0.09), t(0.09), t(0.012),
+                      "blue_paint" if (k + ring) % 2 else "ochre", stage=0.16, tint=0.5)
+        _ring_block(b, R_IN - 0.006, R_IN + 0.004, 0, 2 * math.pi, POOL - 0.05, POOL + 0.01, "mortar", 0.17, 0.25,
+                    steps=48)  # the water line: a dark band on the inside of the wall
+    b.solid("basin", t(CX - 1.12), t(CY - 1.12), t(PAVE), t(CX + 1.12), t(CY + 1.12), t(RIM), block="basin")
+    # The water in the basin, rippling from the middle where the bowl spills.
+    b.water(_disc(b, R_IN - 0.005, POOL, "water", 0.99, sides=32 if b.detail else 16), centre=(t(CX), t(CY)))
+
+
+def _pedestal(b, rng, story):
+    """A stepped foot, a shaft with a little swell, a ring under the bowl, the bowl with 8 lips; its water. The
+    lion's story has a square pillar instead (lion_heads)."""
+    if story == "lion":
+        return
+    sides = 24 if b.detail else 10
+    foot = [(0.46, 0), (0.46, 0.12), (0.36, 0.12), (0.36, 0.24), (0.27, 0.24)]
+    shaft = [(0.2 * (1.0 + 0.06 * math.sin(math.pi * f)), 0.24 + (1.36 - 0.24) * f) for f in (0.0, 0.25, 0.5, 0.75, 1.0)]
+    top = [(0.26, 1.38), (0.26, 1.44), (0.14, 1.46)]
+    prof = [(t(r), t(z)) for r, z in foot + shaft + top]
+    b.lathe(t(CX), t(CY), t(FOOT), prof, "marble", sides=sides, stage=0.4, tint=0.55)
+    # The bowl: shallow, its rim with 8 lips the water spills from.
+    lips = lambda a: 1.0 + 0.06 * max(0.0, math.cos(8 * a)) ** 6
+    bowl = [(0.14, 1.46), (0.32, 1.52), (0.5, 1.62), (BOWL_R + 0.05, 1.7), (BOWL_R + 0.04, 1.75), (BOWL_R, 1.75),
+            (BOWL_R - 0.01, 1.70)]  # out and up to the rim, then in and down to its floor (capped)
+    b.lathe(t(CX), t(CY), t(FOOT), [(t(r), t(z)) for r, z in bowl], "marble", sides=32 if b.detail else 12,
+            stage=0.45, tint=0.6, shape=lips if b.detail else None, top="marble")
+    b.water(_disc(b, BOWL_R - 0.012, FLOOR + 0.03, "water", 0.99, sides=24 if b.detail else 12), centre=(t(CX), t(CY)))
+    # The spill: from each lip a stream falls to the basin, curving out as water does.
+    n = 8 if b.detail else 4
+    for k in range(n):
+        a = 2 * math.pi * k / n
+        r0 = (BOWL_R + 0.04) * 1.06
+        path = []
+        for j in range(7 if b.detail else 4):
+            f = j / (6 if b.detail else 3)
+            r = r0 - 0.03 + 0.3 * f ** 0.6  # from inside the lip (its start hidden in the rim), out and down
+            path.append((CX + r * math.cos(a), CY + r * math.sin(a), LIP - (LIP - POOL) * f ** 1.6 - 0.015))
+        stream(b, path, 0.03 if b.detail else 0.04, sides=6 if b.detail else 4)
+
+
+@finishing
+def _lion_head(b, x, y, z, ux, uy, size):
+    """A bronze lion's head on a wall facing (ux, uy): a ruff of mane, the face, the muzzle, ears; its mouth
+    open over the jet. Returns the mouth."""
+    def at(d, side=0.0, up=0.0):
+        return (x + ux * d - uy * side, y + uy * d + ux * side, z + up)
+    sides = 14 if b.detail else 6
+    b.tube_path([_pt(at(d)) for d in (0.0, 0.035 * size, 0.07 * size)], lambda f: t(size * 0.17 * (1.0 - 0.3 * f)),
+                "bronze", sides=sides, stage=0.9, tint=0.55)  # the mane
+    if b.detail:  # its locks: a ring of tufts round the face
+        for k in range(10):
+            a = 2 * math.pi * k / 10
+            c = at(0.05 * size, 0.17 * size * math.cos(a), 0.17 * size * math.sin(a))
+            b.tube_path([_pt(c), _pt((c[0] + ux * 0.04 * size, c[1] + uy * 0.04 * size, c[2]))],
+                        lambda f: t(size * 0.045 * (1.0 - 0.6 * f)), "bronze", sides=6, stage=0.9, tint=0.45)
+    b.tube_path([_pt(at(d, 0, -0.01 * size)) for d in (0.06 * size, 0.12 * size, 0.17 * size)],
+                lambda f: t(size * 0.1 * (1.0 - 0.4 * f)), "bronze", sides=sides, stage=0.9, tint=0.4)  # the face
+    b.tube_path([_pt(at(d, 0, -0.05 * size)) for d in (0.15 * size, 0.24 * size)],
+                lambda f: t(size * 0.055 * (1.0 - 0.3 * f)), "bronze", sides=10 if b.detail else 5, stage=0.9,
+                tint=0.35)  # the muzzle
+    if b.detail:
+        for s_ in (-1, 1):
+            e = at(0.07 * size, 0.12 * size * s_, 0.12 * size)
+            b.lathe(t(e[0]), t(e[1]), t(e[2]), [(t(0.03 * size), 0), (t(0.012 * size), t(0.05 * size))], "bronze",
+                    sides=6, stage=0.9)
+            eye = at(0.165 * size, 0.045 * size * s_, 0.03 * size)
+            b.lathe(t(eye[0]), t(eye[1]), t(eye[2] - 0.008), [(t(0.012 * size), 0), (t(0.012 * size), t(0.016))],
+                    "dark_wood", sides=6, stage=0.9)
+    return at(0.25 * size, 0, -0.08 * size)
+
+
+@finishing
+def lion_heads(b, rng):
+    """A square marble pillar in the basin, as a Greek spring house's wall: a lion's head on each face spouting
+    a jet that arches into the basin; a cornice and a bronze pine cone on top."""
+    hw, top = 0.26, 1.55
+    b.box(t(CX - hw - 0.08), t(CY - hw - 0.08), t(FOOT), t(2 * hw + 0.16), t(2 * hw + 0.16), t(0.22), "marble",
+          stage=0.4, tint=0.45)  # its foot
+    b.box(t(CX - hw), t(CY - hw), t(FOOT + 0.22), t(2 * hw), t(2 * hw), t(top - 0.22), "marble", stage=0.42,
+          tint=0.6)
+    b.box(t(CX - hw - 0.06), t(CY - hw - 0.06), t(FOOT + top), t(2 * hw + 0.12), t(2 * hw + 0.12), t(0.1), "marble",
+          stage=0.45, tint=0.5)  # the cornice
+    if b.detail:  # a painted band of the key pattern under the cornice, on each face
+        for k in range(4):
+            a = k * math.pi / 2
+            ux, uy = round(math.cos(a)), round(math.sin(a))
+            for i in range(6):
+                f = -hw + 0.04 + i * (2 * hw - 0.08) / 6
+                x = CX + ux * (hw + 0.003) - uy * f
+                y = CY + uy * (hw + 0.003) + ux * f
+                b.box(t(min(x, x + (0.004 if ux else -uy * 0.06))), t(min(y, y + (0.004 if uy else ux * 0.06))),
+                      t(FOOT + top - 0.12), t(0.004 if ux else 0.06), t(0.004 if uy else 0.06), t(0.07),
+                      "blue_paint" if i % 2 else "ochre", stage=0.46)
+    for k in range(4):
+        a = k * math.pi / 2 + math.pi / 2  # the first to the south, toward the camera
+        ux, uy = round(math.cos(a)), round(math.sin(a))
+        mouth = _lion_head(b, CX + ux * hw, CY + uy * hw, FOOT + 1.05, ux, uy, 1.25)
+        land = (CX + ux * 1.0, CY + uy * 1.0, POOL)
+        jet(b, mouth, land, 0.1, 0.03 if b.detail else 0.04, n=10 if b.detail else 5, sides=6 if b.detail else 4)
+    zt = FOOT + top + 0.1
+    b.lathe(t(CX), t(CY), t(zt), [(t(0.12), 0), (t(0.16), t(0.1)), (t(0.13), t(0.3)), (t(0.03), t(0.46))],
+            "bronze", sides=14 if b.detail else 6, stage=0.9, smooth=3 if b.detail else 0,
+            shape=(lambda a: 1.0 + 0.1 * abs(math.sin(6 * a))) if b.detail else None)
+
+
+@finishing
+def dolphin(b, rng):
+    """A bronze dolphin leaping from the bowl, its tail in the water, its body arched up and over, its snout
+    high toward the camera; the jet from its snout falls back into the bowl."""
+    z0 = FLOOR
+    s = 1.55  # its size against the first sketch: read from the game's camera
+    spine = [(CX, CY - 0.2 * s, z0 + 0.02), (CX - 0.01, CY - 0.17 * s, z0 + 0.2 * s), (CX, CY - 0.06 * s, z0 + 0.38 * s),
+             (CX + 0.01, CY + 0.06 * s, z0 + 0.48 * s), (CX + 0.02, CY + 0.17 * s, z0 + 0.5 * s),
+             (CX + 0.02, CY + 0.26 * s, z0 + 0.45 * s)]
+    if not b.detail:
+        spine = spine[::2] + [spine[-1]]
+    body = lambda f: t(s * (0.025 + 0.085 * math.sin(math.pi * min(1.0, f * 1.12)) ** 0.8))
+    b.tube_path([_pt(p) for p in spine], body, "bronze", sides=14 if b.detail else 6, stage=0.9)
+    tail = (CX, CY - 0.21 * s, z0 + 0.03)
+    for s_ in (-1, 1):  # the flukes, spread on the water
+        tri = [_pt(tail), _pt((tail[0] + 0.17 * s * s_, tail[1] - 0.07 * s, tail[2] + 0.03)),
+               _pt((tail[0] + 0.05 * s * s_, tail[1] + 0.05 * s, tail[2] + 0.05))]
+        f = b.poly(tri, "bronze", stage=0.9) + b.poly(list(reversed(tri)), "bronze", stage=0.9)
+        b.two_sided.update(f)
+    fin = [_pt((CX, CY + 0.0, z0 + 0.45 * s)), _pt((CX - 0.01, CY + 0.08 * s, z0 + 0.62 * s)),
+           _pt((CX + 0.01, CY + 0.13 * s, z0 + 0.53 * s))]
+    f = b.poly(fin, "bronze", stage=0.9) + b.poly(list(reversed(fin)), "bronze", stage=0.9)
+    b.two_sided.update(f)
+    for s_ in (-1, 1):  # the flippers
+        root = (CX + 0.07 * s * s_, CY + 0.12 * s, z0 + 0.44 * s)
+        tri = [_pt(root), _pt((root[0] + 0.1 * s * s_, root[1] + 0.02, root[2] - 0.12 * s)),
+               _pt((root[0], root[1] + 0.07 * s, root[2] - 0.03))]
+        f = b.poly(tri, "bronze", stage=0.9) + b.poly(list(reversed(tri)), "bronze", stage=0.9)
+        b.two_sided.update(f)
+    head = spine[-1]
+    beak = [head, (head[0], head[1] + 0.08 * s, head[2] - 0.01)]
+    b.tube_path([_pt(p) for p in beak], lambda f: t(s * 0.032 * (1.0 - 0.55 * f)), "bronze", sides=8 if b.detail else 4,
+                stage=0.9, tint=0.4)
+    mouth = (head[0], head[1] + 0.09 * s, head[2])
+    jet(b, mouth, (CX + 0.04, CY + 0.44, z0 + 0.03), 0.22, 0.024 if b.detail else 0.034, n=10 if b.detail else 5,
+        sides=6 if b.detail else 4)
+
+
+@finishing
+def amphora(b, rng):
+    """A big terracotta amphora with black bands, laid on a block in the bowl, tipped toward the camera, pouring
+    into the bowl."""
+    z0 = FLOOR
+    foot = (CX, CY - 0.36, z0 + 0.14)
+    tilt = math.radians(55)
+    ax = (0.0, math.sin(tilt), math.cos(tilt))  # its axis from the foot to the mouth: up and toward the camera
+    length = 0.9
+    prof = [(0.0, 0.07), (0.08, 0.16), (0.28, 0.25), (0.5, 0.24), (0.7, 0.16), (0.8, 0.08), (0.94, 0.07), (1.0, 0.095)]
+    if not b.detail:
+        prof = prof[::2] + [prof[-1]]
+    pts = [tuple(foot[i] + ax[i] * length * f for i in range(3)) for f, _ in prof]
+    rad = [r for _, r in prof]
+    b.tube_path([_pt(p) for p in pts], lambda f: t(_lerp(rad, f)), "roof_tile", sides=18 if b.detail else 8, stage=0.9,
+                tint=0.55)
+    # Black bands round the belly and the shoulder (the black-figure painting's frame, R-018 point 3).
+    for f0, f1 in ((0.32, 0.36), (0.6, 0.63)):
+        band = [tuple(foot[i] + ax[i] * length * f for i in range(3)) for f in (f0, f1)]
+        rr = _lerp(rad, (f0 + f1) / 2) + 0.004
+        b.tube_path([_pt(p) for p in band], t(rr), "dark_wood", sides=18 if b.detail else 8, stage=0.9, tint=0.2)
+    if b.detail:
+        for s_ in (-1, 1):  # the handles from shoulder to neck
+            sh = tuple(foot[i] + ax[i] * length * 0.66 for i in range(3))
+            nk = tuple(foot[i] + ax[i] * length * 0.88 for i in range(3))
+            b.tube_path([_pt((sh[0] + 0.15 * s_, sh[1], sh[2])), _pt((sh[0] + 0.2 * s_, sh[1] + 0.06, sh[2] + 0.12)),
+                         _pt((nk[0] + 0.07 * s_, nk[1], nk[2]))], t(0.022), "roof_tile", sides=6, stage=0.9, tint=0.5)
+    mouth = tuple(foot[i] + ax[i] * length for i in range(3))
+    # Its cradle in the bowl: a marble block under the belly.
+    c0, c1 = _turn((CX - 0.14, CY - 0.38, 0)), _turn((CX + 0.14, CY - 0.04, 0))
+    b.box(t(min(c0[0], c1[0])), t(min(c0[1], c1[1])), t(z0 - 0.02), t(abs(c1[0] - c0[0])), t(abs(c1[1] - c0[1])), t(0.2),
+          "marble", stage=0.9, tint=0.4)
+    path = [(mouth[0], mouth[1] + 0.04, mouth[2] - 0.02), (mouth[0], mouth[1] + 0.12, mouth[2] - 0.08),
+            (mouth[0], mouth[1] + 0.17, mouth[2] - 0.25), (mouth[0], mouth[1] + 0.19, z0 + 0.03)]
+    stream(b, path, 0.04 if b.detail else 0.05, sides=6 if b.detail else 4)
+
+
+def _lerp(vals, f):
+    x = f * (len(vals) - 1)
+    i = min(int(x), len(vals) - 2)
+    return vals[i] + (vals[i + 1] - vals[i]) * (x - i)
+
+
+@finishing
+def plain_jet(b, rng):
+    """No figure: a bronze rosette in the bowl with a jet rising and falling back into it."""
+    z0 = FLOOR
+    b.lathe(t(CX), t(CY), t(z0 - 0.02), [(t(0.08), 0), (t(0.06), t(0.08)), (t(0.025), t(0.12))], "bronze",
+            sides=10 if b.detail else 6, stage=0.9)
+    for k in range(4):
+        a = k * math.pi / 2 + math.pi / 4
+        jet(b, (CX, CY, z0 + 0.12), (CX + 0.4 * math.cos(a), CY + 0.4 * math.sin(a), z0 + 0.03), 0.22,
+            0.012 if b.detail else 0.025, n=8 if b.detail else 4, sides=5 if b.detail else 4)
+
+
+FIGURES = {None: plain_jet, "lion": lion_heads, "dolphin": dolphin, "amphora": amphora}
+STORIES = {"lion": "lwie głowy: cztery wylewki z brązu na słupie, szyszka na czaszy",
+           "dolphin": "delfin: delfin z brązu wygięty nad czaszą, strumień z pyska",
+           "amphora": "amfora: marmurowa amfora przechylona na czaszy, lejąca wodę"}
+
+
+def build(b, rng, story=None):
+    _basin(b, rng)
+    _pedestal(b, rng, story)
+    TURN[0] = story in ("dolphin", "amphora")  # long figures side on to the camera, or they read foreshortened
+    try:
+        FIGURES[story](b, rng)
+    finally:
+        TURN[0] = False
+    # Life by it: water jars by the basin's front, where the women fill them; plants in the back corners;
+    # greenery in the corners the round leaves free.
+    D.hydria(b, 0.55, 3.45, scale=0.75, rng=rng, z=PAVE, name="hydria 1")
+    D.hydria(b, 0.95, 3.62, scale=0.6, rng=rng, z=PAVE, name="hydria 2")
+    D.potted_plant(b, 0.45, 0.45, scale=0.7, rng=rng, z=PAVE, name="plant 1")
+    D.potted_plant(b, 3.55, 0.45, scale=0.7, rng=rng, z=PAVE, name="plant 2")
+    D.potted_plant(b, 3.5, 3.5, scale=0.6, rng=rng, z=PAVE, name="plant 3")
+    D.grass(b, rng, 16)
+    b.scaffold(height=t(2.4))  # the pedestal and the bowl go up from it

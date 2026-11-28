@@ -397,6 +397,22 @@ class Builder:
         self._tag([cap], top or part, stage, False, False, STILL, (0, 0), tint)
         return faces
 
+    def water(self, faces, along=None, centre=None):
+        """Mark `faces` as running water (FLOW: building.gdshader shows them only while the building works and
+        runs them in a loop). A jet or a falling sheet: `along(x, y, z)` (tiles, y south) gives the metres along
+        the stream at a point, stored in UV.y as 2 + s (the shader reads -1 - s, glTF flips V); a pool: its
+        ripples spread from `centre` (x, y in tiles, the Pivot layer)."""
+        for f in faces:
+            for loop in f.loops:
+                c = loop[self.col]
+                loop[self.col] = (c[0], c[1], c[2], FLOW)
+                if along is not None:
+                    co = loop.vert.co
+                    loop[self.uv].uv = (loop[self.uv].uv[0], 2.0 + along(co.x, -co.y, co.z))
+                elif centre is not None:
+                    loop[self.pivot].uv = centre
+        return faces
+
     def tube_path(self, points, radius, part, sides=8, stage=WALLS, tint=0.5, caps=True):
         """A closed tube along `points` (x, y, z in tiles, y grows south): handles, ropes, branches."""
         import mathutils

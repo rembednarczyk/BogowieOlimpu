@@ -811,7 +811,143 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "fontanna: kamienny basen, słup z wylewką z brązu, woda płynie, gdy pracuje"
+  "note": "fontanna: brukowany krąg, basen z kamiennych bloków pod marmurową koroną, słup z czaszą; woda płynie w pętli, gdy pracuje"
+ },
+ "fountain_amphora.glb": {
+  "building": "fountain",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "fontanna: brukowany krąg, basen z kamiennych bloków pod marmurową koroną, słup z czaszą; woda płynie w pętli, gdy pracuje; historia: amfora: marmurowa amfora przechylona na czaszy, lejąca wodę"
+ },
+ "fountain_amphora_lod1.glb": {
+  "building": "fountain",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "fontanna: brukowany krąg, basen z kamiennych bloków pod marmurową koroną, słup z czaszą; woda płynie w pętli, gdy pracuje; historia: amfora: marmurowa amfora przechylona na czaszy, lejąca wodę"
+ },
+ "fountain_amphora_ruin.glb": {
+  "building": "fountain",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, fontanna: brukowany krąg, basen z kamiennych bloków pod marmurową koroną, słup z czaszą; woda płynie w pętli, gdy pracuje; historia: amfora: marmurowa amfora przechylona na czaszy, lejąca wodę"
+ },
+ "fountain_dolphin.glb": {
+  "building": "fountain",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "fontanna: brukowany krąg, basen z kamiennych bloków pod marmurową koroną, słup z czaszą; woda płynie w pętli, gdy pracuje; historia: delfin: delfin z brązu wygięty nad czaszą, strumień z pyska"
+ },
+ "fountain_dolphin_lod1.glb": {
+  "building": "fountain",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "fontanna: brukowany krąg, basen z kamiennych bloków pod marmurową koroną, słup z czaszą; woda płynie w pętli, gdy pracuje; historia: delfin: delfin z brązu wygięty nad czaszą, strumień z pyska"
+ },
+ "fountain_dolphin_ruin.glb": {
+  "building": "fountain",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, fontanna: brukowany krąg, basen z kamiennych bloków pod marmurową koroną, słup z czaszą; woda płynie w pętli, gdy pracuje; historia: delfin: delfin z brązu wygięty nad czaszą, strumień z pyska"
+ },
+ "fountain_lion.glb": {
+  "building": "fountain",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "fontanna: brukowany krąg, basen z kamiennych bloków pod marmurową koroną, słup z czaszą; woda płynie w pętli, gdy pracuje; historia: lwie głowy: cztery wylewki z brązu na słupie, szyszka na czaszy"
+ },
+ "fountain_lion_lod1.glb": {
+  "building": "fountain",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "fontanna: brukowany krąg, basen z kamiennych bloków pod marmurową koroną, słup z czaszą; woda płynie w pętli, gdy pracuje; historia: lwie głowy: cztery wylewki z brązu na słupie, szyszka na czaszy"
+ },
+ "fountain_lion_ruin.glb": {
+  "building": "fountain",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, fontanna: brukowany krąg, basen z kamiennych bloków pod marmurową koroną, słup z czaszą; woda płynie w pętli, gdy pracuje; historia: lwie głowy: cztery wylewki z brązu na słupie, szyszka na czaszy"
+ },
+ "fountain_lod1.glb": {
+  "building": "fountain",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "fontanna: brukowany krąg, basen z kamiennych bloków pod marmurową koroną, słup z czaszą; woda płynie w pętli, gdy pracuje"
+ },
+ "fountain_ruin.glb": {
+  "building": "fountain",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, fontanna: brukowany krąg, basen z kamiennych bloków pod marmurową koroną, słup z czaszą; woda płynie w pętli, gdy pracuje"
  },
  "granary.glb": {
   "building": "granary",
