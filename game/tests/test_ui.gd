@@ -249,6 +249,11 @@ func _process(_d: float) -> bool:
 		granary_seen = true
 		break
 	check(granary_seen, "a modelled granary in the demo to fall")
+	# A work loop (R-020): the crane granary has its own material playing its loop; a plain one shares the common.
+	var crane_mat: ShaderMaterial = game._model_material("granary_crane")
+	check(crane_mat != game._building_material() and crane_mat.get_shader_parameter("loop_len") == 240,
+		"the crane granary's work loop: 240 frames (10 s)")
+	check(game._model_material("granary_stone") == game._building_material(), "no loop, the common material")
 	var gstories := {}
 	for id in 30:
 		gstories[game.building_story("granary", id)] = true

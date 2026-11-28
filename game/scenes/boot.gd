@@ -529,7 +529,7 @@ func _add_building(e: Dictionary) -> void:
 		var mi := MeshInstance3D.new()  # the building's model, its state set by _update_looks
 		mi.name = "Model"
 		mi.mesh = _view_mesh(_model_name(e["building_type"], e.get("house_level", 0), e["id"]))
-		mi.material_override = _building_material()
+		mi.material_override = _model_material(_model_name(e["building_type"], e.get("house_level", 0), e["id"]))
 		_place_model(mi, e)
 		node.add_child(mi)
 		node.set_meta("model", _model_name(e["building_type"], e.get("house_level", 0), e["id"]))
@@ -671,22 +671,35 @@ static func make_dust(centre: Vector3, size: Vector2, burned: bool) -> CPUPartic
 # chunk transforms as 3 rows of 4 floats): a float texture, a chunk's row per texel, a frame per line.
 func _ruin_material(name: String) -> ShaderMaterial:
 	if not ruin_materials.has(name):
-		var mat: ShaderMaterial = null
-		var f := FileAccess.open(models_dir + name + ".bin", FileAccess.READ)
-		if f != null and f.get_buffer(4).get_string_from_ascii() == "BORU":
-			var frames := f.get_32()
-			var chunks := f.get_32()
-			var fps := f.get_32()
-			var data := f.get_buffer(frames * chunks * 48)
-			if data.size() == frames * chunks * 48:
-				var img := Image.create_from_data(chunks * 3, frames, false, Image.FORMAT_RGBAF, data)
-				mat = ShaderMaterial.new()
-				mat.shader = load("res://shaders/building.gdshader")
-				mat.set_shader_parameter("ruin_frames", ImageTexture.create_from_image(img))
-				mat.set_shader_parameter("ruin_len", frames)
-				mat.set_shader_parameter("ruin_fps", float(fps))
-		ruin_materials[name] = mat
+		ruin_materials[name] = _baked_material(models_dir + name + ".bin", "ruin")
 	return ruin_materials[name]
+
+# A building material with baked transforms (a ruin's fall, a work loop's frames) from a "BORU" file, or null.
+func _baked_material(path: String, kind: String) -> ShaderMaterial:
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null or f.get_buffer(4).get_string_from_ascii() != "BORU":
+		return null
+	var frames := f.get_32()
+	var chunks := f.get_32()
+	var fps := f.get_32()
+	var data := f.get_buffer(frames * chunks * 48)
+	if data.size() != frames * chunks * 48:
+		return null
+	var img := Image.create_from_data(chunks * 3, frames, false, Image.FORMAT_RGBAF, data)
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shaders/building.gdshader")
+	mat.set_shader_parameter(kind + "_frames", ImageTexture.create_from_image(img))
+	mat.set_shader_parameter(kind + "_len", frames)
+	mat.set_shader_parameter(kind + "_fps", float(fps))
+	return mat
+
+# A building's material: its own where it has a work loop (R-020: <model>_loop.bin), else the shared one.
+var loop_materials := {}
+
+func _model_material(name: String) -> ShaderMaterial:
+	if not loop_materials.has(name):
+		loop_materials[name] = _baked_material(models_dir + name + "_loop.bin", "loop")
+	return loop_materials[name] if loop_materials[name] != null else _building_material()
 
 func _run_falls(delta: float) -> void:
 	for id in falling.keys():
@@ -876,6 +889,7 @@ func _update_looks() -> void:
 		var name := _model_name(b["type"], b.get("house_level", 0), b["id"])
 		if name != node.get_meta("model") and _model(name) != null:
 			mi.mesh = _view_mesh(name)
+			mi.material_override = _model_material(name)
 			node.set_meta("model", name)
 		_set_look(mi, b)
 		if young.has(b["id"]):

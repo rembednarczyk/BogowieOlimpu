@@ -315,3 +315,14 @@ Spichlerz (decyzje właściciela 2026-11-28: układ 2 rzędy po 4, stała kolejn
 7b. Spichlerz się nie obraca (domy tak, R-018 punkt 8): dziedziniec z przegrodami zawsze od strony kamery, żeby było go widać z góry.
 8. Mechanizm dla kolejnych budynków: rekwizyt pola oznaczony `b.store = (pole, towar, ładunek)` w modelu, parametr instancji `store` (8 pól po 6 bitów) w `building.gdshader`. Magazyn (19 towarów, 4 stopnie wypełnienia, rzeźba zajmuje całe pole) dostanie te same zasady.
 
+## 15. Animacja pracy w pętli (R-020, przyjęta 2026-11-28)
+
+Zasada właściciela: budynek, w którym widać pracę, wykonuje ją w animacji w pętli, gdy ma pracowników. Wzorzec z oryginału (S-008): budynki produkcji i magazyny mają nakładki z animacją pracy (`eGranary::getOverlays`: animowana nakładka przy spichlerzu; `docs/ASSETY.md`: „budynek + animacja pracy” przy warsztatach, przystaniach, zagrodach).
+
+1. Dotyczy: budynków z pracą widoczną z zewnątrz (żurawie, kołowroty, prasy, koła garncarskie, krosna, miechy, tartaki, kamieniarze, młyny, przystanie, łowiska, warsztaty); nie dotyczy budynków bez pracy (domy, ozdoby, mury) poza ruchem stałym (woda w fontannie, obrót kopuły obserwatorium).
+2. Pętla: 6-12 s, ruch z sensem pracy (podnieś, przenieś, oddaj, wróć), płynny (łagodne rozpędzanie i hamowanie), bez skoków; towar pojawia się i znika tam, gdzie go biorą i oddają.
+3. Mechanizm: części ruchome w grupach (`b.loop = n` w modelu), funkcja czasu zwraca położenie każdej grupy (`b.loop_anim = (sekundy, pose)`), eksport wypieka klatki do `<model>_loop.bin` (`tools/blender/bo_loop.py`, 24 klatki/s, format jak ruina); `building.gdshader` odtwarza pętlę, gdy `working`, każdy budynek od innego miejsca (faza z położenia); bez pracowników części stoją w pozycji spoczynku; `boot.gd` `_model_material` daje budynkowi z pętlą własny materiał. Zrzuty: `loop_at` (sekunda pętli), `screenshot.gd build_view=12`.
+4. Mechanizm ma wyglądać na działający: kołowrót kręci się, gdy lina się nawija, lina skraca się nad ładunkiem, ramię obraca się wokół masztu.
+5. Pierwszy: spichlerz z żurawiem (10 s): worki z przejścia wjeżdżają na wysokość drzwi strychu (2,6 m), ramię obraca się o ćwierć obrotu do drzwi, worki znikają w drzwiach, ramię wraca, pusta lina opada; kołowrót z kołem szprychowym na kozłach kręci się z liną.
+6. Kontrola: `check_models.py` (plik pętli: nagłówek, liczba klatek), test w `test_ui.gd` (własny materiał z pętlą).
+

@@ -153,6 +153,22 @@ func _process(_delta: float) -> bool:
 				node.cam_target = Vector3(9, 0, 44.5)
 				node.cam.size = 14.0
 				node._place_camera()
+		elif build_view == 12:  # the crane granary's work loop (R-020) at 0, 1.5, 3, 4.5, 6.5, 8.5 s
+			node.ui.visible = false
+			var times := [0.0, 1.5, 3.0, 4.5, 6.5, 8.5]
+			for i in times.size():
+				var mi := MeshInstance3D.new()
+				mi.mesh = node._model("granary_crane")
+				mi.material_override = node._model_material("granary_crane")
+				mi.position = Vector3(2 + (i % 3) * 5, 0.2, 40 + (i / 3) * 5)
+				node.add_child(mi)
+				node._set_look(mi, {"age_days": 40, "workers": 1})
+				mi.set_instance_shader_parameter("store", node.store_slots({"wheat": 6, "cheese": 4, "fish": 5}))
+				mi.set_instance_shader_parameter("loop_at", times[i])
+			if zoom == 0.0:
+				node.cam_target = Vector3(9, 0, 44.5)
+				node.cam.size = 14.0
+				node._place_camera()
 		elif build_view == 10:  # a house falling (bo_collapse.py): the fall frame by frame, then each level's ruin
 			node.lod_close = true
 			node.ui.visible = false

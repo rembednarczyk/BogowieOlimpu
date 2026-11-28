@@ -196,3 +196,13 @@ Reguły destylujemy ze źródeł (`09-ZRODLA.md`) i z decyzji autora. Reguła "o
 - Wpływ na: `tools/blender/bo_materials.py`, `bo_asset.py`, `bo_collapse.py`, `bo_detail.py`, `docs/STYL-BUDOWLI.md`, `docs/ASSETY.md`.
 - Historia: 2026-11-28 utworzona
 
+### R-020 [OPRAWA] Animacja pracy w pętli
+- Status: obowiązuje
+- Źródło: decyzja właściciela 2026-11-28 („Dźwigowi dodaj drewniany mechanizm, kołowrót i niech wykonuje pracę w animacji w pętli przenosząc worki. Animacja w pętli będzie nową regułą w budowaniu dla aplikowalnych budynków”)
+- Treść: Każdy budynek z pracą widoczną z zewnątrz ma animację tej pracy w pętli (6-12 s), odtwarzaną, gdy budynek ma pracowników, od własnego miejsca pętli; ruch płynny i z sensem pracy, mechanizm działa widocznie (koła, liny, ramiona); bez pracowników części stoją.
+- Uzasadnienie: miasto ma wyglądać na żywe, a gracz widzi z daleka, który budynek pracuje (oryginał pokazuje pracę nakładkami z animacją, S-008).
+- Przewodnik: `docs/STYL-BUDOWLI.md` rozdz. 15 (zakres, mechanizm, kontrola).
+- Kontrola: `tools/checks/check_models.py` (plik pętli), `game/tests/test_ui.gd` (materiał z pętlą).
+- Wpływ na: `tools/blender/bo_loop.py`, `bo_asset.py` (`loop`, `loop_anim`), `models.py`, `game/shaders/building.gdshader`, `game/scenes/boot.gd`.
+- Historia: 2026-11-28 utworzona
+

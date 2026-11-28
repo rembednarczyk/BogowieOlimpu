@@ -687,22 +687,110 @@ def granary(b, rng, story=None):
     elif story != "crane":  # sacks waiting in the aisle to be emptied into a bin
         D.sack(b, 6.95 if west else 1.0, 5.15, scale=0.75, rng=rng, z=0.12)
         D.sack(b, 6.5 if west else 1.45, 5.2, scale=0.65, rng=rng, name="sack 2", z=0.12)
-    if story == "crane":  # a wooden crane by the east gate swings a net of sacks up to the loft door
-        mx, my, top = 7.0, 5.15, 4.6
-        b.cbox(t(mx - 0.2), t(my - 0.2), t(0.12), t(0.4), t(0.4), t(0.3), t(0.03), "stone", stage=0.4)  # its foot
-        b.solid("crane", t(mx - 0.2), t(my - 0.2), t(0.12), t(mx + 0.2), t(my + 0.2), t(top), block="crane")
-        b.log((t(mx), t(my), t(0.42)), (t(mx), t(my), t(top)), t(0.08), sides=8, stage=0.5)  # the mast
-        b.log((t(mx), t(my - 0.15), t(top - 0.25)), (t(mx), t(3.25), t(top + 0.35)), t(0.06), sides=8, stage=0.55)
-        b.log((t(mx - 0.25), t(my), t(0.9)), (t(mx + 0.25), t(my), t(0.9)), t(0.07), sides=8, stage=0.55)  # windlass
-        if b.detail:  # the rope from the jib's end down to the net, the net of sacks just below the loft door
-            b.tube_path([(t(mx), t(3.3), t(top + 0.3)), (t(mx), t(3.3), t(2.75))], t(0.012), "rope", sides=5, stage=0.98)
-            for k, (dx, dz) in enumerate(((-0.13, 2.35), (0.13, 2.35), (0.0, 2.55))):
-                b.lathe(t(mx + dx), t(3.3), t(dz), [(t(0.08), 0), (t(0.15), t(0.12)), (t(0.12), t(0.26)), (t(0.05), t(0.3))],
-                        "linen", sides=10, stage=0.98, tint=rng.uniform(0.3, 0.7))
-            b.tube_path([(t(mx - 0.2), t(3.3), t(2.3)), (t(mx), t(3.3), t(2.78)), (t(mx + 0.2), t(3.3), t(2.3))],
-                        t(0.01), "rope", sides=4, stage=0.98)
+    if story == "crane":
+        _granary_crane(b, rng)
     D.grass(b, rng, 20)
     b.scaffold(height=5.8 * M)
+
+
+def _granary_crane(b, rng):
+    """The crane story's big thing (2026-11-28; owner: a wooden mechanism, a windlass, at work in a loop): a mast
+    by the east gate, a jib on a turning collar with a pulley at its end, the rope down to a net of sacks, and a
+    windlass on two trestles in the aisle, a spoked wheel on its drum. Its work loop (R-020, 10 s): the net rises
+    from the aisle to the loft door's height, the jib swings to the door (a quarter turn), the sacks go in, the
+    jib swings back and the empty rope comes down for the next load. Groups: 1 the jib, 2 the rope, 3 the load,
+    4 the windlass's drum and wheel."""
+    import math as m_
+    from mathutils import Matrix
+    mx, my = 7.0, 5.15  # the mast (metres)
+    top, reach = 4.35, 1.8  # the collar's height; the jib's reach (to the west at rest, over the aisle)
+    px, py, pz = mx - reach, my, top + 0.4  # the pulley at the jib's end
+    ground = 0.12
+    lift = 2.6  # to the loft door's sill (2.6 m) from the aisle's paving
+    b.cbox(t(mx - 0.2), t(my - 0.2), t(ground), t(0.4), t(0.4), t(0.3), t(0.03), "stone", stage=0.4)  # its foot
+    b.solid("crane", t(mx - 0.2), t(my - 0.2), t(ground), t(mx + 0.2), t(my + 0.2), t(top), block="crane")
+    b.log((t(mx), t(my), t(ground + 0.3)), (t(mx), t(my), t(top + 0.12)), t(0.08), sides=8, stage=0.5)  # the mast
+    for k in range(4):  # struts from the foot up the mast
+        a = k * m_.pi / 2 + m_.pi / 4
+        b.log((t(mx + 0.32 * m_.cos(a)), t(my + 0.32 * m_.sin(a)), t(ground)), (t(mx), t(my), t(1.3)), t(0.035),
+              sides=6, stage=0.5)
+    # 1: the jib on its collar, a brace under it, the pulley's cheeks.
+    b.loop = 1
+    b.column(t(mx), t(my), t(top), t(0.12), t(0.16), "dark_wood", sides=10, stage=0.55)
+    b.log((t(mx + 0.25), t(my), t(top + 0.1)), (t(px), t(py), t(pz)), t(0.06), sides=8, stage=0.55)
+    b.log((t(mx), t(my), t(top - 0.7)), (t(mx - 0.9), t(my), t(top + 0.27)), t(0.035), sides=6, stage=0.56)
+    b.box(t(mx + 0.25), t(my - 0.12), t(top + 0.02), t(0.25), t(0.24), t(0.22), "stone", stage=0.56)  # a counterweight
+    if b.detail:
+        for side in (-1, 1):
+            b.box(t(px - 0.07), t(py + side * 0.05 - 0.01), t(pz - 0.12), t(0.14), t(0.02), t(0.16), "dark_wood", stage=0.57)
+        b.log((t(px), t(py - 0.04), t(pz - 0.05)), (t(px), t(py + 0.04), t(pz - 0.05)), t(0.06), sides=10, stage=0.57)
+    # 2: the rope, from the pulley down to the load's ring.
+    b.loop = 2
+    load_top = ground + 0.62
+    b.tube_path([(t(px), t(py), t(pz - 0.05)), (t(px), t(py), t(load_top))], t(0.012), "rope", sides=5, stage=0.9)
+    # 3: the load: a hook and a net of three sacks, waiting on the paving.
+    b.loop = 3
+    b.lathe(t(px), t(py), t(load_top - 0.06), [(t(0.025), 0), (t(0.025), t(0.06))], "iron", sides=6, stage=0.9)
+    for k, (dx, dy, dz) in enumerate(((-0.13, 0.0, 0.0), (0.13, 0.0, 0.0), (0.0, 0.0, 0.24))):
+        b.lathe(t(px + dx), t(py + dy), t(ground + dz), [(t(0.09), 0), (t(0.16), t(0.12)), (t(0.13), t(0.26)),
+                                                         (t(0.05), t(0.32))], "linen", sides=10, stage=0.9,
+                tint=rng.uniform(0.3, 0.7))
+    if b.detail:
+        b.tube_path([(t(px - 0.25), t(py), t(ground + 0.05)), (t(px), t(py), t(load_top - 0.06)),
+                     (t(px + 0.25), t(py), t(ground + 0.05))], t(0.01), "rope", sides=4, stage=0.9)
+    # The windlass in the aisle, west of the mast: two trestles, and (4) its drum with a spoked wheel and handles.
+    b.loop = None
+    wx, wz, half = 6.3, 0.75, 0.28
+    for side in (-1, 1):
+        y = my + side * half
+        b.log((t(wx - 0.22), t(y), t(ground)), (t(wx), t(y), t(wz + 0.05)), t(0.035), sides=6, stage=0.5)
+        b.log((t(wx + 0.22), t(y), t(ground)), (t(wx), t(y), t(wz + 0.05)), t(0.035), sides=6, stage=0.5)
+    b.loop = 4
+    b.log((t(wx), t(my - half - 0.04), t(wz)), (t(wx), t(my + half + 0.04), t(wz)), t(0.07), sides=10, stage=0.55)
+    wr = 0.3
+    rim = [(t(wx), t(my + half + 0.1), t(wz + wr * m_.cos(2 * m_.pi * k / 12))) for k in range(0)]
+    ring = [(t(wx + wr * m_.cos(2 * m_.pi * k / 16)), t(my + half + 0.1), t(wz + wr * m_.sin(2 * m_.pi * k / 16)))
+            for k in range(17)]
+    b.tube_path(ring, t(0.025), "wood", sides=6, stage=0.56, caps=False)
+    for k in range(4):  # spokes, their ends out as handles
+        a = k * m_.pi / 4
+        p0 = (t(wx + (wr + 0.12) * m_.cos(a)), t(my + half + 0.1), t(wz + (wr + 0.12) * m_.sin(a)))
+        p1 = (t(wx - (wr + 0.12) * m_.cos(a)), t(my + half + 0.1), t(wz - (wr + 0.12) * m_.sin(a)))
+        b.log(p0, p1, t(0.022), sides=6, stage=0.56)
+    b.loop = None
+    del rim
+
+    period = 10.0
+    lift_t = t(lift)
+    pivot = (t(mx), -t(my))  # Blender's frame: y is -y
+    pulley = (t(px), -t(py), t(pz - 0.05))
+    rope_len = t(pz - 0.05 - load_top)
+    drum = (t(wx), -t(my), t(wz))
+
+    def ease(f):
+        f = min(max(f, 0.0), 1.0)
+        return f * f * (3 - 2 * f)
+
+    def pose(time):
+        tt = time % period
+        h = lift_t * (ease(tt / 2.5) if tt < 5.5 else 1.0 - ease((tt - 7.5) / 2.0))
+        turn = -m_.pi / 2 * (ease((tt - 2.5) / 2.0) if tt < 5.5 else 1.0 - ease((tt - 5.5) / 2.0))
+        shown = tt < 5.2 or tt > 9.6  # the sacks go in at the door; a new load is ready in the aisle
+        slew = (Matrix.Translation((pivot[0], pivot[1], 0)) @ Matrix.Rotation(turn, 4, "Z")
+                @ Matrix.Translation((-pivot[0], -pivot[1], 0)))
+        k = (rope_len - h) / rope_len
+        rope = (slew @ Matrix.Translation(pulley) @ Matrix.Diagonal((1, 1, k, 1)) @ Matrix.Translation(
+            tuple(-c for c in pulley)))
+        load = slew @ Matrix.Translation((0, 0, h))
+        if not shown:
+            centre = (t(px), -t(py), t(ground + 0.2) + h)
+            load = Matrix.Translation(centre) @ Matrix.Diagonal((0.001, 0.001, 0.001, 1)) @ Matrix.Translation(
+                tuple(-c for c in centre)) @ load
+        wheel = Matrix.Translation(drum) @ Matrix.Rotation(h / t(0.07), 4, "Y") @ Matrix.Translation(
+            tuple(-c for c in drum))
+        return {1: slew, 2: rope, 3: load, 4: wheel}
+    b.loop_anim = (period, pose)
+
 
 
 @model("storehouse", "storehouse", "magazyn: dziedziniec w kamiennym murze, wiata kryta dachówką, skrzynie i amfory")
@@ -842,7 +930,12 @@ def main():
             D.ROOF_STEEP = 1.0 if PROFILE in ("B", "C") and 1 <= level <= 5 else 1.4  # B, C: low roofs up to level 5
             b = A.Builder(name + suffix, w, h, detail=detail)
             fn(b, random.Random(name))  # the same bricks every run
+            loop = b.loop_anim if detail else None
             A.export(b.finish(), out_dir / (name + suffix + ".glb"))
+            if loop:  # its work loop (R-020)
+                import bo_loop
+                b.loop_anim = loop
+                bo_loop.write(b, out_dir, name)
             provenance[name + suffix + ".glb"] = {"building": building, "footprint": [w, h], "lod": 0 if detail else 1,
                                                   "source": "tools/blender/models.py",
                                                   "author": "Bogowie Olimpu (model ze skryptu)",

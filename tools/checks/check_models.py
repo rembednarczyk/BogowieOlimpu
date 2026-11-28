@@ -103,6 +103,12 @@ def main():
                 frames, chunks, _fps = struct.unpack_from("<iii", data, 4)
                 if len(data) != 16 + frames * chunks * 48:
                     errors.append(f"{fall.name}: {len(data)} bytes, {frames} frames x {chunks} chunks expected")
+        loop = models / name.replace(".glb", "_loop.bin")
+        if loop.exists():  # a work loop (R-020, tools/blender/bo_loop.py): "BORU", frames, groups, fps, rows
+            data = loop.read_bytes()
+            frames, groups, _fps = struct.unpack_from("<iii", data, 4) if data[:4] == b"BORU" else (0, 0, 0)
+            if data[:4] != b"BORU" or len(data) != 16 + frames * groups * 48 or frames < 2:
+                errors.append(f"{loop.name}: not a work loop (BORU, {frames} frames x {groups} groups)")
         if entry.get("footprint") != [w, h]:
             errors.append(f"{name}: provenance footprint {entry.get('footprint')} is not {w}x{h}")
     pb = palette_blender(root)

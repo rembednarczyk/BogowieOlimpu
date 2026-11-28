@@ -79,7 +79,7 @@ FILL_TINT = 0.0123  # the tint of hidden filling (a mortar bed under tiles): no 
 PALETTE_SIZE = 64  # UV0.x = (index + 0.5) / PALETTE_SIZE; room for the Atlantean colours (2026-11-28)
 
 FOUNDATION, WALLS, ROOF, SCAFFOLD = 0.0, 1.0 / 3.0, 2.0 / 3.0, 1.0
-STILL, FLOW, ROTATE = 0.0, 0.5, 1.0  # kinds of animated part (alpha)
+STILL, LOOP, FLOW, ROTATE = 0.0, 0.25, 0.5, 1.0  # kinds of animated part (alpha); LOOP: a work loop's group
 
 
 def footprint(building_id):
@@ -183,6 +183,10 @@ class Builder:
     # holds that food with at least that many loads: UV2.x = -(1000 + slot*100 + food*10 + load), read by
     # building.gdshader with the instance's `store`; food 9 = whatever the slot holds (coloured by it).
     store = None
+    # A work loop (R-020, bo_loop.py): the group (1, 2, ...) a part moves with, its transform per frame baked into
+    # <model>_loop.bin; UV2.x = the group, the alpha LOOP. `loop_anim` = (seconds, fn(t) -> {group: Matrix}).
+    loop = None
+    loop_anim = None
 
     # The order of building (owner, 2026-11-28: realistic): footing, walls course by course, floors, the roof's
     # frame, its bed and tiles row by row from the eaves, the ridge; only then the joinery, the chimney, and
@@ -195,6 +199,8 @@ class Builder:
             stage = 0.975 + 0.02 * min(max((stage - 0.8) / 0.2, 0.0), 1.0)
         if self.good is not None and pivot == (0, 0):
             pivot = (-1.0 - self.GOODS[self.good], 0.0)
+        if self.loop is not None:
+            anim, pivot = LOOP, (float(self.loop), 0.0)
         if self.store is not None:
             slot, food, load = self.store
             pivot = (-(1000.0 + slot * 100 + food * 10 + load), 0.0)

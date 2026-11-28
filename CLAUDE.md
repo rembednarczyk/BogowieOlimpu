@@ -12,7 +12,7 @@ Przeczytaj w tej kolejności:
 5. `docs/11-OTWARTE-PYTANIA.md`,
 6. otwarte PR-y gałęzi roboczej.
 
-Praca nad modelami budynków, ich oprawą lub historiami: najpierw `docs/STYL-BUDOWLI.md` (styl, kroki budowy, znane błędy, historie, materiały; reguły R-018 i R-019).
+Praca nad modelami budynków, ich oprawą lub historiami: najpierw `docs/STYL-BUDOWLI.md` (styl, kroki budowy, znane błędy, historie, materiały, animacja pracy; reguły R-018, R-019 i R-020).
 
 Czerwony main jest pierwszą pracą sesji.
 

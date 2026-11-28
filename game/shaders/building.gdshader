@@ -16,12 +16,30 @@ instance uniform float working = 0.0;  // 0/1: the animated parts move
 instance uniform float goods = 15.0;   // bits: food, fleece, olive oil, wine the house holds; their props show
 instance uniform float collapse = -1.0;
 // A granary's 8 bins (boot.gd store_slots): per slot 6 bits, (food + 1) x 5 + loads (0 empty), 4 slots a float.
-instance uniform vec2 store = vec2(0.0);  // a ruin: seconds since the house fell (-1: long ago, the rubble at rest)
+instance uniform vec2 store = vec2(0.0);
+instance uniform float loop_at = -1.0;  // a work loop held at this second (screenshots, tests); -1 plays it  // a ruin: seconds since the house fell (-1: long ago, the rubble at rest)
 // A ruin's fall (tools/blender/bo_collapse.py): each chunk's transform per frame, rows of a 3x4 matrix in
 // texels (chunk x 3 + row, frame); the chunk in UV2.x, 0 the footing that stays. Set on the ruin's material only.
 uniform sampler2D ruin_frames : filter_nearest;
 uniform int ruin_len = 0;
 uniform float ruin_fps = 24.0;
+// A work loop (R-020, tools/blender/bo_loop.py): its groups' transforms per frame, as a ruin's; the group in
+// UV2.x of the parts marked LOOP (alpha 0.25); played while the building works, from a point of its own.
+uniform sampler2D loop_frames : filter_nearest;
+uniform int loop_len = 0;
+uniform float loop_fps = 24.0;
+
+mat4 baked(sampler2D frames, int c, int f0, int f1, float w) {
+	mat4 m = mat4(1.0);
+	for (int r = 0; r < 3; r++) {
+		vec4 row = mix(texelFetch(frames, ivec2(c * 3 + r, f0), 0), texelFetch(frames, ivec2(c * 3 + r, f1), 0), w);
+		m[0][r] = row.x;
+		m[1][r] = row.y;
+		m[2][r] = row.z;
+		m[3][r] = row.w;
+	}
+	return m;
+}
 
 const int PALETTE_SIZE = 64;  // the UV slots (tools/blender/bo_asset.py); PALETTE holds the colours in use
 const vec3 PALETTE[42] = vec3[42](
@@ -116,15 +134,7 @@ void vertex() {
 		float f = collapse < 0.0 ? float(ruin_len - 1) : clamp(collapse * ruin_fps, 0.0, float(ruin_len - 1));
 		int f0 = int(floor(f));
 		int f1 = min(f0 + 1, ruin_len - 1);
-		int c = int(round(UV2.x)) * 3;
-		mat4 m = mat4(1.0);
-		for (int r = 0; r < 3; r++) {
-			vec4 row = mix(texelFetch(ruin_frames, ivec2(c + r, f0), 0), texelFetch(ruin_frames, ivec2(c + r, f1), 0), f - float(f0));
-			m[0][r] = row.x;
-			m[1][r] = row.y;
-			m[2][r] = row.z;
-			m[3][r] = row.w;
-		}
+		mat4 m = baked(ruin_frames, int(round(UV2.x)), f0, f1, f - float(f0));
 		VERTEX = (m * vec4(VERTEX, 1.0)).xyz;
 		NORMAL = normalize(mat3(m) * NORMAL);
 	}
@@ -133,6 +143,16 @@ void vertex() {
 	}
 	if (damage > 2.5 && !scaffold) {  // near collapse: the whole house settles askew, its loose parts lean far
 		VERTEX.x += VERTEX.y * (COLOR.b > 0.5 ? 0.25 : 0.035);
+	}
+	if (loop_len > 0 && abs(COLOR.a - 0.25) < 0.1) {  // a work loop's part: at work it moves, idle it rests
+		vec3 at = MODEL_MATRIX[3].xyz;
+		float phase = fract(sin(dot(at.xz, vec2(12.9898, 78.233))) * 43758.5453) * float(loop_len);
+		float f = loop_at >= 0.0 ? mod(loop_at * loop_fps, float(loop_len))
+			: (working > 0.5 ? mod(TIME * loop_fps + phase, float(loop_len)) : 0.0);
+		int f0 = int(floor(f));
+		mat4 m = baked(loop_frames, int(round(UV2.x)), f0, (f0 + 1) % loop_len, f - float(f0));
+		VERTEX = (m * vec4(VERTEX, 1.0)).xyz;
+		NORMAL = normalize(mat3(m) * NORMAL + vec3(0.0, 1e-6, 0.0));
 	}
 	if (COLOR.a > 0.75 && working > 0.5) {  // an animated part turns about its pivot (UV2, x and z in tiles)
 		vec2 pivot = vec2(UV2.x, 1.0 - UV2.y);  // glTF stores V flipped
