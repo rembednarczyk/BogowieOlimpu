@@ -266,6 +266,8 @@ func _process(delta: float) -> void:
 				_demo_day()
 				_update_monuments()
 				_update_looks()
+				if overlay != "appeal":  # the appeal view tints the tiles instead
+					_update_roads()
 				if overlay != "":
 					set_overlay(overlay)  # the columns follow the day
 				if sim.get_day_in_month() == 0:
@@ -471,6 +473,30 @@ func _tint_appeal(_on: bool) -> void:
 	for i in tiles.multimesh.instance_count:
 		var a: float = clampf((sim.get_appeal(i % w, i / w) + 30) / 80.0, 0.0, 1.0)
 		tiles.multimesh.set_instance_color(i, Color(0.15, 0.12, 0.25).lerp(Color(1.0, 0.95, 0.6), a))
+		tiles.multimesh.set_instance_custom_data(i, Color(0, 0, 0, 0))  # the tint shows, not the paving
+		road_shown.erase(i)
+
+# The road's look follows its area's appeal (Z:156, docs/gameplay/20-atrakcyjnosc-i-budynki.md): a road on a
+# tile whose appeal is above ROAD_PAVED_APPEAL is paved in fine irregular stones (ground.gdshader), the same as
+# the fountain's floor; else the plain road. As in the reference (S-008, eZeus eRoad::getTexture: the pretty
+# road where appeal > 3). Presentation only: the core's roads are the same either way. Kept daily.
+const ROAD_PAVED_APPEAL := 3
+var road_tiles: Array[int] = []  # the indices of the tiles with a road, for the daily look
+var road_shown := {}  # tile index -> the look it shows (the multimesh's custom data, kept here to read back)
+
+static func road_look(road: bool, roadblock: bool, appeal: int) -> float:
+	if not road or roadblock:
+		return 0.0
+	return 2.0 if appeal > ROAD_PAVED_APPEAL else 1.0
+
+func _update_roads() -> void:
+	var w: int = sim.get_map_width()
+	for i in road_tiles:
+		var t: Dictionary = sim.get_tile(i % w, i / w)
+		var look := road_look(t["road"], t["roadblock"], sim.get_appeal(i % w, i / w))
+		if road_shown.get(i, -1.0) != look:
+			tiles.multimesh.set_instance_custom_data(i, Color(look, 0, 0, 0))
+			road_shown[i] = look
 
 func _rebuild_tiles() -> void:
 	var w: int = sim.get_map_width()
@@ -478,13 +504,16 @@ func _rebuild_tiles() -> void:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_colors = true
+	mm.use_custom_data = true
 	var quad := BoxMesh.new()
 	quad.size = Vector3(0.98, 0.1, 0.98)
-	var mat := StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://shaders/ground.gdshader")
 	quad.material = mat
 	mm.mesh = quad
 	mm.instance_count = w * h
+	road_tiles.clear()
+	road_shown.clear()
 	for y in h:
 		for x in w:
 			var t: Dictionary = sim.get_tile(x, y)
@@ -497,6 +526,11 @@ func _rebuild_tiles() -> void:
 			var i := y * w + x
 			mm.set_instance_transform(i, Transform3D(Basis(), Vector3(x + 0.5, height, y + 0.5)))
 			mm.set_instance_color(i, color)
+			var look := road_look(t["road"], t["roadblock"], sim.get_appeal(x, y))
+			mm.set_instance_custom_data(i, Color(look, 0, 0, 0))
+			if t["road"]:
+				road_tiles.append(i)
+				road_shown[i] = look
 	tiles.multimesh = mm
 
 func _add_building(e: Dictionary) -> void:

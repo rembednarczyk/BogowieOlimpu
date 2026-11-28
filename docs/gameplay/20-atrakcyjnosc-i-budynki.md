@@ -26,7 +26,7 @@ Przypadki szczególne (S-004):
 - **Horse Ranch**: 3 kafle obok nieregularnego obrysu nie dostają atrakcyjności; **Pier**: 4 kafle.
 - **Boulevard i Avenue**: każdy kafel ozdób i drogi emituje osobno, więc ciąg bulwaru daje bardzo wysoką atrakcyjność (obok bulwaru do 47, obok alei do 27).
 
-Wygląd drogi odzwierciedla atrakcyjność (Z:156).
+Wygląd drogi odzwierciedla atrakcyjność (Z:156). Próg z S-008 (eZeus `buildings/eroad.cpp`, `eRoad::getTexture`): droga na kaflu o atrakcyjności **większej niż 3** ma ozdobną nawierzchnię, w przeciwnym razie zwykłą; dwa wyglądy, wpływ tylko na obraz (symulacja dróg bez zmian). U nas ozdobna nawierzchnia to ten sam nieregularny bruk co posadzka fontanny (`game/shaders/ground.gdshader`, `boot.gd` `road_look`, odświeżane codziennie; decyzja właściciela 2026-11-28).
 
 ## Ryzyka budowlane
 

@@ -17,6 +17,7 @@ import math
 import bo_asset as A
 from bo_detail import finishing, t
 import bo_detail as D
+import bo_garden as G
 
 CX, CY = 2.0, 2.0  # the basin's middle
 PAVE = 0.12  # the paving's top (a slab at least 75 % of a stone's 14 cm, R-019)
@@ -113,14 +114,14 @@ def jet(b, p0, p1, height, r, n=10, sides=6):
 
 def _basin(b, rng):
     s0 = 0.05
-    # The paving round the basin: slabs in rows, each its own shade; the corners kept for greenery.
-    n = 5 if b.detail else 1
-    w = 3.8 / n
-    for i in range(n):
-        for j in range(n):
-            b.box(t(0.1 + i * w + 0.006), t(0.1 + j * w + 0.006), 0, t(w - 0.012), t(w - 0.012), t(PAVE), "stone",
-                  stage=s0, tint=rng.uniform(0.3, 0.75))
-    b.solid("paving", t(0.1), t(0.1), 0, t(3.9), t(3.9), t(PAVE), block="paving")
+    # The paving round the basin: fine irregular slabs (bo_garden.py; the same stones as the better road),
+    # none under the basin's wall or under the beds.
+    beds = _bed_shapes()
+    def covered(x, y):
+        if math.dist((x, y), (CX, CY)) < R_OUT - 0.06:
+            return True
+        return any(G._inside_margin(poly, x, y, 0.02) for pieces, _, _ in beds for poly in pieces)
+    G.irregular_paving(b, 0.1, 0.1, 3.9, 3.9, PAVE, rng, skip=covered)
     # The basin's wall: a course of curved stone blocks under a marble coping set with its joints between
     # theirs; from afar one ring of each.
     blocks = 16 if b.detail else 1
@@ -145,7 +146,7 @@ def _basin(b, rng):
                       "blue_paint" if (k + ring) % 2 else "ochre", stage=0.16, tint=0.5)
         _ring_block(b, R_IN - 0.006, R_IN + 0.004, 0, 2 * math.pi, POOL - 0.05, POOL + 0.01, "mortar", 0.17, 0.25,
                     steps=48)  # the water line: a dark band on the inside of the wall
-    b.solid("basin", t(CX - 1.12), t(CY - 1.12), t(PAVE), t(CX + 1.12), t(CY + 1.12), t(RIM), block="basin")
+    b.solid("basin", t(CX - 1.08), t(CY - 1.08), t(PAVE), t(CX + 1.08), t(CY + 1.08), t(RIM), block="basin")
     # The water in the basin, rippling from the middle where the bowl spills.
     b.water(_disc(b, R_IN - 0.005, POOL, "water", 0.99, sides=32 if b.detail else 16), centre=(t(CX), t(CY)))
 
@@ -353,12 +354,71 @@ def build(b, rng, story=None):
         FIGURES[story](b, rng)
     finally:
         TURN[0] = False
-    # Life by it: water jars by the basin's front, where the women fill them; plants in the back corners;
-    # greenery in the corners the round leaves free.
-    D.hydria(b, 0.55, 3.45, scale=0.75, rng=rng, z=PAVE, name="hydria 1")
-    D.hydria(b, 0.95, 3.62, scale=0.6, rng=rng, z=PAVE, name="hydria 2")
-    D.potted_plant(b, 0.45, 0.45, scale=0.7, rng=rng, z=PAVE, name="plant 1")
-    D.potted_plant(b, 3.55, 0.45, scale=0.7, rng=rng, z=PAVE, name="plant 2")
-    D.potted_plant(b, 3.5, 3.5, scale=0.6, rng=rng, z=PAVE, name="plant 3")
+    # Overgrown (owner, 2026-11-28): beds of flowers round the basin, shrubs in the corners, each fountain its
+    # own (the generator from its name); the front left open, paved, where the women fill their jars.
+    _garden(b, rng)
+    D.hydria(b, 1.55, 3.72, scale=0.6, rng=rng, z=PAVE, name="hydria 1")
+    D.hydria(b, 2.42, 3.74, scale=0.55, rng=rng, z=PAVE, name="hydria 2")
     D.grass(b, rng, 16)
     b.scaffold(height=t(2.4))  # the pedestal and the bowl go up from it
+
+
+# The beds round the basin (degrees, 0 east, 90 south, the camera's side): four, each with one corner of the
+# plot, between a ring 6 cm off the basin's wall and 14 cm in from the plot's edge; 4-degree paths between them;
+# the front (60-120) left paved. The corner's shrubs by where the corner is from the camera (it looks from the
+# south-east): the near corner low, the far one tall.
+BEDS = ((122, 178, 135), (182, 268, 225), (272, 358, 315), (2, 58, 45))
+R_BED = R_OUT + 0.06
+EDGE = 1.86  # half the plot less the bed's 14 cm
+
+
+def _bed_shapes(steps=12):
+    """Each bed: its convex pieces, its outline, its corner angle (the far view in fewer, longer pieces)."""
+    out = []
+    for a0, a1, corner in BEDS:
+        angs = sorted(set([a0 + (a1 - a0) * k / steps for k in range(steps + 1)] + [corner]))
+        def inner(a):
+            r = math.radians(a)
+            return (CX + R_BED * math.cos(r), CY + R_BED * math.sin(r))
+        def outer(a):
+            r = math.radians(a)
+            c, s_ = math.cos(r), math.sin(r)
+            k = EDGE / max(abs(c), abs(s_))
+            return (CX + k * c, CY + k * s_)
+        pieces = []
+        for u, v in zip(angs, angs[1:]):
+            poly = [inner(u), inner(v), outer(v), outer(u)]
+            pieces.append(poly)
+        rim = [inner(a) for a in angs] + [outer(a) for a in reversed(angs)]
+        out.append((pieces, rim, corner))
+    return out
+
+
+TALL = {225: ("cypress", "oleander", "cypress"), 315: ("oleander", "myrtle", "cypress"),
+        135: ("myrtle", "box", "oleander"), 45: ("rosemary", "box", "rosemary")}  # by the corner's place
+
+
+def _garden(b, rng):
+    import random
+    rng = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " garden")  # the same in both views
+    for (pieces, rim, corner), (a0, a1, _) in zip(_bed_shapes(12 if b.detail else 4), BEDS):
+        r = math.radians(corner)
+        c, s_ = math.cos(r), math.sin(r)
+        ck = EDGE / max(abs(c), abs(s_))
+        main = (CX + (R_BED + ck) / 2 * c, CY + (R_BED + ck) / 2 * s_)
+        kind = TALL[corner][rng.randrange(3)]
+        size = {"cypress": 0.42, "oleander": 0.52, "myrtle": 0.55, "box": 0.48, "rosemary": 0.5}[kind] * rng.uniform(0.9, 1.05)
+        shrubs = [(main[0], main[1], size, kind)]
+        # A smaller one along each side of the corner, of another kind.
+        for side in (-1, 1):
+            a = math.radians(min(max(corner + side * 26, a0 + 9), a1 - 9))
+            ca, sa = math.cos(a), math.sin(a)
+            k = EDGE / max(abs(ca), abs(sa))
+            rr = (R_BED + k) / 2
+            other = rng.choice([x for x in ("box", "myrtle", "rosemary") if x != kind])
+            room = min(k - R_BED, 0.5) - 0.08
+            at, sz = (CX + rr * ca, CY + rr * sa), room * rng.uniform(0.75, 0.95)
+            if room > 0.22 and all(math.dist(at, (q[0], q[1])) > (q[2] + sz) / 2 + 0.03 for q in shrubs):
+                shrubs.append((at[0], at[1], sz, other))
+        colours = rng.sample(G.FLOWERS, 2)
+        G.flower_bed(b, pieces, rim, PAVE, rng, colours, shrubs, name="bed %d" % corner)

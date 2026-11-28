@@ -265,6 +265,19 @@ func _process(_d: float) -> bool:
 		check(game._model(fname) != null and game._model(fname + "_lod1") != null and game._model(fname + "_ruin") != null,
 			"fountain model, far view and ruin: " + fname)
 	check(fstories.size() == 3, "the three fountain stories all occur")
+	# The road's look follows the appeal (Z:156; S-008: paved above 3), presentation only.
+	check(game.road_look(true, false, 4) == 2.0 and game.road_look(true, false, 3) == 1.0
+		and game.road_look(true, true, 20) == 0.0 and game.road_look(false, false, 20) == 0.0, "road look thresholds")
+	game._update_roads()
+	var roads_ok: bool = not game.road_tiles.is_empty()
+	var paved := 0
+	var mw: int = game.sim.get_map_width()
+	for i in game.road_tiles:
+		var tile: Dictionary = game.sim.get_tile(i % mw, i / mw)
+		var want: float = game.road_look(tile["road"], tile["roadblock"], game.sim.get_appeal(i % mw, i / mw))
+		roads_ok = roads_ok and game.road_shown.get(i, -1.0) == want
+		paved += 1 if want == 2.0 else 0
+	check(roads_ok, "every road tile shows its look by the appeal (%d paved of %d)" % [paved, game.road_tiles.size()])
 	var goods_ok := true  # the props of a house's goods follow its stock (docs/ASSETY.md)
 	for b in game.sim.get_buildings():
 		var node: Node3D = game.building_nodes.get(b["id"])
