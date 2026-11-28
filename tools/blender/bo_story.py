@@ -49,6 +49,12 @@ def dress(b, story, level, rng):
     """Puts the story's pieces for this level where they fit. Returns the names of those that found no room
     (the export goes on; models.py prints them, and a level that loses a piece gets a bigger slot)."""
     left = []
+    # Where the pieces go and how each looks come from their own draws, seeded by the model and the piece, not
+    # from the model's: the close and far views draw differently many times before this (detail they leave out),
+    # and their pieces must stand in the same places (docs/STYL-BUDOWLI.md ch. 4).
+    base = b.name.replace("_lod1", "").replace("_ruin", "")
+    import random as _random
+    rng = _random.Random("dress %s %s %d" % (base, story, level))
     for piece in STORIES[story]["kit"].get(level, []):
         fn, w, d, h, kinds = KIT[piece]
         placed = False
@@ -63,7 +69,7 @@ def dress(b, story, level, rng):
             rng.shuffle(tries)
             for x, y in tries:
                 if _free(b, x, y, x + pw, y + pd, h):
-                    fn(b, x, y, along_x, rng, piece)
+                    fn(b, x, y, along_x, _random.Random("piece %s %s" % (base, piece)), piece)
                     placed = True
                     break
             if placed:
@@ -90,7 +96,12 @@ def fleece_rack(b, x, y, along_x, rng, name):
         b.log(_p(along_x, x, y, a, d / 2, 0), _p(along_x, x, y, a, d / 2, h - 0.02), t(0.025), sides=8, stage=0.9)
     b.log(_p(along_x, x, y, 0.02, d / 2, h - 0.05), _p(along_x, x, y, w - 0.02, d / 2, h - 0.05), t(0.022), sides=8,
           stage=0.9)
-    if not b.detail:
+    if not b.detail:  # the far view: each fleece a plain sheet over the pole, the same reach
+        for a0, a1 in ((0.1, 0.42), (0.47, 0.82)):
+            for side in (-1, 1):
+                def fn(u, v, a0=a0, a1=a1, side=side):
+                    return _p(along_x, x, y, a0 + (a1 - a0) * u, d / 2 + side * (0.03 + 0.06 * v), h - 0.05 - 0.52 * v)
+                b.surface(fn, 1, 1, "linen", stage=0.9, tint=0.8)
         return
     for k, (a0, a1) in enumerate(((0.1, 0.42), (0.47, 0.82))):
         drop = rng.uniform(0.45, 0.6)

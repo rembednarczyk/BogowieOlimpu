@@ -208,11 +208,13 @@ def _openings(b, wall, rng, s0, s1):
                 b.poly(tri, "stone", stage=s1)
                 b.poly(list(reversed(tri)), "stone", stage=s1)
             shutter = "blue_paint" if rng.random() < 0.55 else "ochre"  # teal or ochre, as painted by hand
-            if b.detail:  # two shutters, open against the wall
-                for side, at in ((-1, o["at"] - o["w"] / 2), (1, o["at"] + o["w"])):
-                    for i in range(3):
-                        wall.put(b, at + i * o["w"] / 6, -0.05, o["z"] + 0.02, o["w"] / 6 - 0.01, 0.03, o["h"] - 0.04,
-                                 shutter, stage=s1, tint=rng.uniform(0.35, 0.65))
+            for side, at in ((-1, o["at"] - o["w"] / 2), (1, o["at"] + o["w"])):  # two shutters, open against the wall
+                if not b.detail:  # the far view: each a single board, the same colour
+                    wall.put(b, at, -0.05, o["z"] + 0.02, o["w"] / 2 - 0.01, 0.03, o["h"] - 0.04, shutter, stage=s1)
+                    continue
+                for i in range(3):
+                    wall.put(b, at + i * o["w"] / 6, -0.05, o["z"] + 0.02, o["w"] / 6 - 0.01, 0.03, o["h"] - 0.04,
+                             shutter, stage=s1, tint=rng.uniform(0.35, 0.65))
             wall.put(b, o["at"], wall.thick * 0.5, o["z"], o["w"], 0.02, o["h"], "dark_wood", stage=s1)  # dark inside
             if b.detail:  # the frame and its cross bar
                 for a, w_ in ((o["at"], 0.05), (o["at"] + o["w"] - 0.05, 0.05)):
@@ -323,9 +325,18 @@ def tiled_roof(b, x, y, w, d, z, rise, rng, along_x=True, overhang=0.35, stage=(
     def ridge(at):
         return rp(sides[-1], min(max(at - (x0 if along_x else y0), 0.0), run_len), 1.0)[2]
 
-    if not b.detail:
-        for side in sides:
-            slab(side, tiles, 0.05, 0.1, s0)
+    if not b.detail:  # the far view: each slope a sheet on the same bow, curve and eaves as the tiles (a thin
+        # slab of the tiles' height over it), so the roof does not change shape when the view switches
+        for side in sides:  # 6 x 4 thick plates on the bow, as thick as the tiles stand (13 cm to the cover tiles)
+            n = _roof_normal(span, rise, along_x, side)
+            nu, nv = max(2, min(5, round(run_len / 0.8))), 3  # a plate about every 80 cm along, 3 up the slope
+            for i in range(nu):
+                for j in range(nv):
+                    c = [rp(side, run_len * (i + di) / nu, (j + dj) / nv) for di, dj in ((0, 0), (1, 0), (0, 1), (1, 1))]
+                    mid = tuple(sum(q[k] for q in c) / 4 + n[k] * 0.062 for k in range(3))
+                    ax = tuple(t((c[1][k] - c[0][k] + c[3][k] - c[2][k]) / 4 * 1.04) for k in range(3))
+                    ay = tuple(t((c[2][k] - c[0][k] + c[3][k] - c[1][k]) / 4 * 1.04) for k in range(3))
+                    b.obox(tuple(t(v) for v in mid), ax, ay, tuple(t(n[k] * 0.066) for k in range(3)), tiles, stage=s0)
         _gables(b, x, y, w, d, z, rise, along_x, gable, s0, sides)
         return ridge
     pan_w, exposed, tile_len, thick = 0.46, 0.34, 0.44, 0.022
@@ -535,8 +546,9 @@ def thatch_roof(b, x, y, w, d, z, rise, rng, hip=0.3, along_x=True, overhang=0.3
     """Thatch: layers of bundles, each a little smaller and higher, a ragged edge of straw at the eaves."""
     s0, s1 = stage
     x0, y0, x1, y1 = x - overhang, y - overhang, x + w + overhang, y + d + overhang
-    if not b.detail:
-        b.prism(t(x0), t(y0), t(z), t(x1 - x0), t(y1 - y0), t(rise), "thatch", along_x=along_x, hip=hip, stage=s0)
+    if not b.detail:  # the far view: as wide as the straw at the eaves reaches (13 cm out, 10 cm down)
+        b.prism(t(x0 - 0.12), t(y0 - 0.12), t(z - 0.1), t(x1 - x0 + 0.24), t(y1 - y0 + 0.24), t(rise + 0.1), "thatch",
+                along_x=along_x, hip=hip, stage=s0)
         return
     for k in range(layers):
         f = k / layers

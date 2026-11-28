@@ -153,6 +153,38 @@ func _process(_delta: float) -> bool:
 				node.cam_target = Vector3(9, 0, 44.5)
 				node.cam.size = 14.0
 				node._place_camera()
+		elif build_view == 13:  # every far view (LOD1) in a grid: levels 1-7 in rows of their stories, the granaries;
+			# back=1 turns each half round, to see its other sides
+			node.ui.visible = false
+			var back := OS.get_cmdline_user_args().has("back=1")
+			var names := []
+			for arg in OS.get_cmdline_user_args():
+				if arg.begins_with("pair="):  # pair=common_housing_4: its close and far view side by side
+					var n := arg.substr(5)
+					names = [n, n + "_lod1", n, n + "_lod1"]
+			if names.is_empty():
+				for level in range(1, 8):
+					for story in ["", "_shepherds", "_potters", "_gardeners"]:
+						names.append("common_housing_%d%s_lod1" % [level, story])
+				names += ["granary_lod1", "granary_timber_lod1", "granary_stone_lod1", "granary_crane_lod1"]
+			for i in names.size():
+				var mi := MeshInstance3D.new()
+				mi.mesh = node._model(names[i])
+				mi.material_override = node._building_material()
+				var big: bool = names[i].begins_with("granary")
+				var col: int = i % 4
+				var row: int = i / 4
+				var pos := Vector3(2 + col * (5.5 if big else 3.0) + (0.0 if not big else 0.0), 0.2, 30 + row * 3.0 + (1.0 if big else 0.0))
+				var size := 4.0 if big else 2.0
+				mi.transform = Transform3D(Basis(Vector3.UP, PI) if back else Basis(), pos + (Vector3(size, 0, size) if back else Vector3.ZERO))
+				node.add_child(mi)
+				node._set_look(mi, {"age_days": 40})
+				if big:
+					mi.set_instance_shader_parameter("store", node.store_slots({"wheat": 6, "cheese": 4, "fish": 5}))
+			if zoom == 0.0:
+				node.cam_target = Vector3(8, 0, 42)
+				node.cam.size = 30.0
+				node._place_camera()
 		elif build_view == 12:  # the crane granary's work loop (R-020) at 0, 1.5, 3, 4.5, 6.5, 8.5 s
 			node.ui.visible = false
 			var times := [0.0, 1.5, 3.0, 4.5, 6.5, 8.5]

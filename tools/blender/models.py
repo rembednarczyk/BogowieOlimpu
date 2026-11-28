@@ -133,6 +133,9 @@ def shelter(b, rng, story=None):
 
 
 def _fire(b, x, y):
+    if not b.detail:  # the far view: the hearth's ring of stones and its ash, in fewer sides
+        b.lathe(t(x), t(y), 0, [(t(0.24), 0), (t(0.26), t(0.04)), (t(0.19), t(0.06))], "stone", sides=8, stage=0.2)
+        return
     if b.detail:
         b.lathe(t(x), t(y), 0, [(t(0.24), 0), (t(0.26), t(0.04)), (t(0.19), t(0.06))], "stone", sides=20, stage=0.2)
 
@@ -142,7 +145,7 @@ def _ridge_tent(b, rng, x0, y0, x1, y1, eave, ridge, roof_part, wall_part):
     rolled up in the south side, guy ropes to pegs. Returns its box with eaves and its door's x."""
     b.solid("tent", t(x0 - 0.17), t(y0 - 0.14), 0, t(x1 + 0.17), t(y1 + 0.14), t(ridge + 0.2))
     mid, dc = (y0 + y1) / 2, (x0 + x1) / 2
-    posts = 3 if b.detail else 1
+    posts = 3  # the far view the same posts as the close one, fewer sides
     for i in range(posts + 1):  # the side posts along both eaves
         px = x0 + (x1 - x0) * i / posts
         for py in (y0, y1):
@@ -159,7 +162,7 @@ def _ridge_tent(b, rng, x0, y0, x1, y1, eave, ridge, roof_part, wall_part):
     for py in (y0, y1):
         b.log((t(x0 - 0.08), t(py), t(eave)), (t(x1 + 0.08), t(py), t(eave)), t(0.035), sides=12 if b.detail else 5,
               stage=0.35)
-    nu, nv = (36, 12) if b.detail else (6, 2)
+    nu, nv = (36, 12) if b.detail else (12, 3)
     wave = {-1: rng.uniform(0, 6), 1: rng.uniform(0, 6)}
 
     def roof(side):
@@ -221,7 +224,7 @@ def _round_tent(b, rng, cx, cy, r, h, roof_part, wall_part):
         a = door + side * gap
         pts = [dome(a, 1.0 - m / 8, -0.01) for m in range(7)]
         b.tube_path([tuple(t(v) for v in q) for q in pts], t(0.03), "dark_wood", sides=6 if b.detail else 4, stage=0.2)
-    nu, nv = (40, 14) if b.detail else (8, 3)
+    nu, nv = (40, 14) if b.detail else (14, 4)
 
     def cover(v0, v1):
         def fn(u, v):
@@ -232,9 +235,10 @@ def _round_tent(b, rng, cx, cy, r, h, roof_part, wall_part):
         return fn
     b.surface(cover(0.12, 0.55), nu, nv // 2, roof_part, stage=0.7, tint=rng.uniform(0.4, 0.7))
     b.surface(cover(0.55, 1.0), nu, nv // 2, wall_part, stage=0.5, tint=rng.uniform(0.3, 0.6))
+    k_ = 16 if b.detail else 6  # the smoke hole's rim (the far view too: no hole open to the sky)
+    ring = [tuple(t(c) for c in dome(2 * math.pi * k / k_, 0.12, 0.02)) for k in range(k_ + 1)]
+    b.tube_path(ring, t(0.02 if b.detail else 0.05), "rope", sides=6 if b.detail else 4, stage=0.72, caps=False)
     if b.detail:
-        ring = [tuple(t(c) for c in dome(2 * math.pi * k / 16, 0.12, 0.02)) for k in range(17)]
-        b.tube_path(ring, t(0.02), "rope", sides=6, stage=0.72, caps=False)  # the smoke hole's rim
         for side in (-1, 1):  # the door flap, folded back on each side
             a = door + side * (gap + 0.02)
             def flap(u, v, a=a, side=side):
@@ -253,7 +257,7 @@ def _lean_to(b, rng, x0, y0, x1, y1, hb, hf, roof_part, wall_part):
     """A lean-to, open at the front over the work: posts at the back and the front, the cloth roof falling from
     the back to the front, a hide wall at the back and the two sides cut to the slope, the front open."""
     b.solid("tent", t(x0 - 0.06), t(y0 - 0.06), 0, t(x1 + 0.06), t(y1 + 0.2), t(hb + 0.12))
-    posts = 3 if b.detail else 1
+    posts = 3  # the far view the same posts as the close one, fewer sides
     for i in range(posts + 1):
         px = x0 + (x1 - x0) * i / posts
         for py, ph in ((y0, hb), (y1, hf)):
@@ -261,7 +265,7 @@ def _lean_to(b, rng, x0, y0, x1, y1, hb, hf, roof_part, wall_part):
                   tint=rng.uniform(0.3, 0.7))
     for py, ph in ((y0, hb), (y1, hf)):
         b.log((t(x0 - 0.1), t(py), t(ph)), (t(x1 + 0.1), t(py), t(ph)), t(0.04), sides=10 if b.detail else 4, stage=0.3)
-    nu, nv = (36, 10) if b.detail else (6, 2)
+    nu, nv = (36, 10) if b.detail else (12, 3)
     ph_ = rng.uniform(0, 6)
 
     def roof(u, v):  # from the back (v 0) to past the front
@@ -281,8 +285,8 @@ def _lean_to(b, rng, x0, y0, x1, y1, hb, hf, roof_part, wall_part):
             top = hb + (hf - hb) * u
             return (t(xs + (0.025 if xs == x1 else -0.025) * math.sin(u * 20.0) * (1 - v)), t(y), t(0.01 + top * v))
         b.surface(side, nu // 3, nv // 2 + 1, wall_part, stage=0.52, tint=rng.uniform(0.3, 0.6))
-    if b.detail:  # a bench and a shelf under the roof: where the work is done
-        b.box(t(x0 + 0.15), t(y0 + 0.1), 0, t(x1 - x0 - 0.3), t(0.3), t(0.42), "wood", stage=0.8, tint=0.4)
+    b.box(t(x0 + 0.15), t(y0 + 0.1), 0, t(x1 - x0 - 0.3), t(0.3), t(0.42), "wood", stage=0.8, tint=0.4)  # the bench
+    if b.detail:  # the pots on the bench: where the work is done
         for k in range(6):
             b.lathe(t(x0 + 0.3 + k * (x1 - x0 - 0.6) / 5), t(y0 + 0.25), t(0.42),
                     [(t(0.05), 0), (t(0.07), t(0.06)), (t(0.045), t(0.12)), (t(0.05), t(0.14))], "roof_tile", sides=12,
@@ -641,7 +645,7 @@ def granary(b, rng, story=None):
         wall_h = 1.15 if story == "stone" else 0.85
         D.brick_wall(b, D.Wall(x0, y0, length, axis, 0.12, wall_h, 0.25), rng, part="stone", block=(0.5, 0.28),
                      stage=(0.05, 0.35), both=True, group="yard")
-        if story == "stone" and b.detail:  # crenellations along its top: a merlon every 0.6 m
+        if story == "stone":  # crenellations along its top: a merlon every 0.6 m (the far view too)
             n = max(1, int(length / 0.6))
             for k in range(n):
                 along = (k + 0.5) * length / n

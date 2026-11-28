@@ -63,7 +63,7 @@ Te same grupy i kolory koloruje minimapa miasta, gdy powstanie (decyzja właści
 8. Zieleń na końcu (`grass` szuka wolnego gruntu promieniami).
 9. Widok z daleka (`b.detail` False) z tym samym podparciem i tymi samymi rekwizytami w prostszej formie.
 10. Eksport: `blender -b --factory-startup --python tools/blender/models.py -- game/models <model>`; przerywa się przy każdym naruszeniu z nazwą elementu.
-11. Kontrola: `python3 tools/checks/check_models.py .` i `blender -b --factory-startup --python tools/blender/test_checks.py`.
+11. Kontrola: `python3 tools/checks/check_models.py .`, `python3 tools/checks/check_lod_fit.py .` (widok z daleka pasuje do widoku z bliska: obrys z góry i z obu stron kamery, najwyżej 0,45 m² różnicy na widok; `SAVE=<katalog>` zapisuje mapy różnic) i `blender -b --factory-startup --python tools/blender/test_checks.py`.
 12. Materiały (R-019, rozdział 12): każda część ma materiał z `tools/blender/bo_materials.py` z grubością, gęstością, klasą i kształtem; `Builder` sam buduje deski, cegły i płyty do grubości materiału, dachówki biorą ją z tabeli. Nowy kolor palety dostaje wpis w tabeli, inaczej `check_models.py` się zatrzymuje.
 13. Stany i kolejność budowy (rozdział 13): element dostaje fazę budowy według kolejności z placu budowy; rekwizyty i wykończenie przez funkcje z dekoratorem `finishing` (nowa funkcja rekwizytu też go dostaje). Budynek dostaje ruinę z `bo_collapse.py` przy eksporcie (dziś automatycznie domy: `common_housing_N` i szałasy według historii; inne budynki dopisujemy w `models.py` przy ich pierwszym pełnym modelu).
 14. Przegląd oczami: zrzuty z czterech stron, z góry i od dołu (okap, szczyt), w przeglądarce domów i w grze po `godot --headless --path game --import` (bez importu gra pokazuje stare modele).
@@ -84,6 +84,10 @@ Te same grupy i kolory koloruje minimapa miasta, gdy powstanie (decyzja właści
 | Białe plamy na dachach z daleka | białe podstawy kominów i obróbki | kolor zaprawy |
 | Element w powietrzu pod balkonem | haki zamiast zastrzałów | zastrzał z kamiennego wspornika w ścianie |
 | Gra pokazuje stare modele | brak importu | `godot --headless --path game --import` po eksporcie |
+| Widok z daleka gubi okap strzechy (pas 10-13 cm wokół dachu) | prosta bryła bez źdźbeł okapu | bryła z daleka szersza o zasięg źdźbeł; `check_lod_fit.py` |
+| Dach z dachówki z daleka płaski i prosty, „skacze” przy zmianie widoku | płyta zamiast łuku i okapu | płyty na tym samym łuku, z okapem, grube jak dachówki (13 cm); `check_lod_fit.py` |
+| Rekwizyty historii z daleka w innym miejscu niż z bliska | rozmieszczenie losowane wspólnym generatorem, który widoki zużywają różnie | własny generator rozmieszczenia i każdego rekwizytu z nazwy modelu (`bo_story.dress`) |
+| Z daleka brak słupów namiotu, paleniska, obręczy otworu dymnego, run, okiennic, blanków | detal pominięty w widoku z daleka | te elementy w prostszej formie także z daleka |
 | Ruina z cienkich "wafelków" | dom cięty siatką kostek przez warstwy tynku | podział według elementów i wiązań materiału (rozdz. 12, 13) |
 | Gruz piętrzy się na kilka metrów | do mapy wysokości trafiało pudełko kawałka, a nie jego kształt | wierzchołki leżącego kawałka i zagęszczenie `PACK`; `BO_RUIN_DEBUG=1` (`HM1`) |
 | Kawałki skaczą w górę | podnoszenie na wierzch stosu, skokowe kładzenie na płask, rozsuwanie przez wielu sąsiadów naraz | zatrzymanie z boku stosu, unoszenie najwyżej 8 mm na krok, płynne przewracanie, odpychanie ograniczone; `JUMP` w `BO_RUIN_DEBUG=1` |
