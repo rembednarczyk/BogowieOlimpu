@@ -92,6 +92,7 @@ const int WATER = 6;
 varying vec4 v_mask;
 varying vec3 v_local;
 varying float v_hidden;
+varying float v_water;  // running water: the sun's glint in light()
 varying flat int v_food;  // a bin's prop coloured by what the slot holds (the far view), else -1
 // The goods' order (data/goods.json food) -> their palette part.
 const int FOOD_PART[9] = int[9](11, 34, 35, 36, 37, 38, 39, 40, 41);
@@ -236,28 +237,69 @@ void fragment() {
 			glow = vec3(0.9, 0.2, 0.03) * smoothstep(0.86, 0.95, n) * 0.6 * (0.6 + 0.4 * sin(TIME * 2.0 + n * 20.0));
 		}
 	}
-	// Running water in a loop (FLOW parts, tools/blender/bo_asset.py Builder.water): along a jet or a falling
-	// sheet light bands run with the water (UV.y = -1 - metres along it, as glTF flips V); on a pool rings
-	// spread from where the water falls (the pivot in UV2), with glints. Full colour of its own, no age or moss.
+	// Running water (FLOW parts, tools/blender/bo_asset.py Builder.water; owner, 2026-11-28: "realistic, with
+	// good physics"). glTF flips V, so the code is -UV.y:
+	//   a stream (below 8.5): its vertex's seconds of free flight since it left the spout (code - 1), its whole
+	//     flight in G x 8. The water's pattern rides with the water (a function of the time it left), so it runs
+	//     slow near the spout and stretches as the water speeds up falling; the faster it falls the more air it
+	//     takes (whiter); it foams where it lands.
+	//   a pool's face (above 8.5): code - 9 = n + radius / 4; ripples spread from n points round the pivot (UV2)
+	//     at that radius from the angle G / 0.49 x 2pi, where the streams fall in: capillary ripples about 6.6 cm
+	//     long at 0.25 m/s, fading with distance (1 / sqrt(d) and damped), tilting the face's normal; the face
+	//     shows the sky by Fresnel (a steep look sees into the water, a glancing one the sky), foam at the falls,
+	//     the sun's glint in light().
+	v_water = 0.0;
 	if (part == WATER && abs(v_mask.a - 0.5) < 0.1) {
-		vec3 deep = pow(vec3(0.20, 0.52, 0.70), vec3(2.2));
-		vec3 foam = pow(vec3(0.86, 0.95, 1.0), vec3(2.2));
-		if (UV.y < -0.5) {
-			float s = -1.0 - UV.y;
-			float band = fract(s * 2.6 - TIME * 1.3 + 0.37 * sin(v_local.x * 13.0 + v_local.z * 11.0));
-			base = mix(pow(PALETTE[WATER], vec3(2.2)), foam, 0.25 + 0.45 * smoothstep(0.55, 0.95, band));
+		v_water = 1.0;
+		float code = -UV.y;
+		vec3 clear = pow(vec3(0.20, 0.50, 0.64), vec3(2.2));
+		vec3 sky = pow(vec3(0.74, 0.86, 0.96), vec3(2.2));
+		vec3 foam = pow(vec3(0.93, 0.97, 1.0), vec3(2.2));
+		if (code < 8.5) {
+			float tau = max(code - 1.0, 0.0);
+			float flight = v_mask.g * 8.0;
+			float left = TIME - tau;  // when this water left the spout
+			float n1 = noise(vec3(v_local.x * 40.0, left * 9.0, v_local.z * 40.0));
+			float n2 = noise(vec3(v_local.z * 23.0 + 3.0, left * 4.0, v_local.x * 23.0));
+			float air = smoothstep(0.04, 0.4, tau);
+			float white = 0.18 + 0.5 * air * smoothstep(0.4, 0.8, 0.6 * n1 + 0.4 * n2)
+				+ 0.7 * smoothstep(flight - 0.06, flight, tau);
+			base = mix(clear, foam, clamp(white, 0.0, 1.0));
 		} else {
-			vec2 pivot = vec2(UV2.x, 1.0 - UV2.y);
-			float d = length(v_local.xz - pivot);
-			float ring = 0.5 + 0.5 * sin(d * 34.0 - TIME * 3.2);
-			float glint = smoothstep(0.78, 0.92, noise(vec3(v_local.x * 14.0, TIME * 0.6, v_local.z * 14.0)));
-			base = mix(deep, pow(PALETTE[WATER], vec3(2.2)), 0.55 + 0.3 * ring * exp(-d * 1.6));
-			base = mix(base, foam, 0.55 * glint + 0.35 * smoothstep(0.12, 0.0, d));
+			float x = code - 9.0;
+			float count = floor(x + 0.001);
+			float radius = fract(x + 0.001) * 4.0 * 0.5;  // metres to tiles
+			float angle = v_mask.g / 0.49 * 6.2831853;
+			vec2 centre = vec2(UV2.x, 1.0 - UV2.y);
+			vec2 grad = vec2(0.0);
+			float froth = 0.0;
+			for (int k = 0; k < 8; k++) {
+				if (float(k) >= count) {
+					break;
+				}
+				float a = angle + 6.2831853 * float(k) / max(count, 1.0);
+				vec2 src = centre + radius * vec2(cos(a), sin(a));
+				vec2 dv = (v_local.xz - src) * 2.0;  // metres
+				float d = length(dv) + 0.0001;
+				float amp = 0.0032 * exp(-d / 0.8) / sqrt(d + 0.04);
+				float ph = 95.0 * d - 24.0 * TIME + float(k) * 1.7;
+				grad += amp * 95.0 * cos(ph) * dv / d;
+				froth += exp(-d / 0.05);
+			}
+			// The whole face's slow swell, and the wind's fine ruffle.
+			vec2 w = v_local.xz * 2.0;
+			grad += 0.03 * vec2(cos(w.x * 7.0 + TIME * 1.3), sin(w.y * 6.0 - TIME * 1.1));
+			grad += 0.02 * vec2(noise(vec3(w * 18.0, TIME * 0.8)) - 0.5, noise(vec3(w * 18.0 + 7.0, TIME * 0.8)) - 0.5);
+			vec3 nm = normalize(vec3(-grad.x, 1.0, -grad.y));
+			NORMAL = normalize((VIEW_MATRIX * MODEL_MATRIX * vec4(nm, 0.0)).xyz);
+			float fres = 0.02 + 0.98 * pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 5.0);
+			base = mix(clear, sky, clamp(fres * 1.6, 0.0, 1.0));
+			base = mix(base, foam, clamp(froth, 0.0, 1.0) * 0.75);
 		}
 	}
 	// A painted look (owner, 2026-11-28, "a bit of Ghibli"): colour pools slightly in broad soft patches, as
 	// brushwork would; light() then lays the light in soft bands with cool, bluish shade.
-	base *= 0.94 + 0.12 * noise(v_local * 1.3);
+	base *= v_water > 0.5 ? 1.0 : 0.94 + 0.12 * noise(v_local * 1.3);
 	ALBEDO = base;
 	ROUGHNESS = part == WATER ? 0.15 : 0.9;
 	EMISSION = glow;
@@ -273,4 +315,9 @@ void light() {
 	DIFFUSE_LIGHT += LIGHT_COLOR / PI * mix(shade * 0.55, sun, lit);
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0) * lit;
 	DIFFUSE_LIGHT += LIGHT_COLOR / PI * rim * vec3(0.30, 0.22, 0.12);
+	if (v_water > 0.5) {  // water: a sharp glint of the sun off the rippled face (Blinn-Phong, its Fresnel)
+		vec3 hv = normalize(LIGHT + VIEW);
+		float fres = 0.04 + 0.96 * pow(1.0 - clamp(dot(hv, VIEW), 0.0, 1.0), 5.0);
+		SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * pow(max(dot(NORMAL, hv), 0.0), 220.0) * 6.0 * fres;
+	}
 }

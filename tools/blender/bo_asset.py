@@ -397,20 +397,30 @@ class Builder:
         self._tag([cap], top or part, stage, False, False, STILL, (0, 0), tint)
         return faces
 
-    def water(self, faces, along=None, centre=None):
+    def water(self, faces, along=None, total=0.0, pool=None):
         """Mark `faces` as running water (FLOW: building.gdshader shows them only while the building works and
-        runs them in a loop). A jet or a falling sheet: `along(x, y, z)` (tiles, y south) gives the metres along
-        the stream at a point, stored in UV.y as 2 + s (the shader reads -1 - s, glTF flips V); a pool: its
-        ripples spread from `centre` (x, y in tiles, the Pivot layer)."""
+        runs them in a loop; the viewer the same). Two kinds, read back as the shader reads them (glTF flips V):
+          a stream (a jet, a spill, a pour): `along(x, y, z)` (tiles, y south) gives the seconds since the water
+            at that point left its spout (free flight, bo_fountain.flight); UV.y = 2 + that (read -1 - it), the
+            mask's G = its whole flight / 8 (under 0.5: G over 0.5 means plaster);
+          a pool's face: `pool` = (centre (x, y tiles), n, radius m, angle rad): ripples spread from n points
+            evenly round the centre at that radius from that angle (where the streams fall in); the Pivot layer
+            the centre, UV.y = 10 + n + radius / 4 (read -9 - it), G = angle / 2pi x 0.49."""
         for f in faces:
             for loop in f.loops:
                 c = loop[self.col]
-                loop[self.col] = (c[0], c[1], c[2], FLOW)
                 if along is not None:
                     co = loop.vert.co
                     loop[self.uv].uv = (loop[self.uv].uv[0], 2.0 + along(co.x, -co.y, co.z))
-                elif centre is not None:
+                    g = min(total / 8.0, 0.49)
+                elif pool is not None:
+                    centre, n, radius, angle = pool
                     loop[self.pivot].uv = centre
+                    loop[self.uv].uv = (loop[self.uv].uv[0], 10.0 + n + min(radius, 3.99) / 4.0)
+                    g = (angle / (2 * math.pi)) % 1.0 * 0.49
+                else:
+                    g = c[1]
+                loop[self.col] = (c[0], g, c[2], FLOW)
         return faces
 
     def tube_path(self, points, radius, part, sides=8, stage=WALLS, tint=0.5, caps=True):

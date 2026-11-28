@@ -76,11 +76,27 @@ def _disc(b, r, z, part, stage, sides=32, tint=0.5):
     return faces
 
 
-def _along(path):
-    """Metres along a polyline (metres) at the point nearest a vertex (tiles): a stream's flow coordinate."""
-    lengths = [0.0]
-    for p, q in zip(path, path[1:]):
-        lengths.append(lengths[-1] + math.dist(p, q))
+G_ACC = 9.81  # m/s2
+# Where the streams fall in, per pool (x, y metres, as built): the pool's ripples spread from there.
+SOURCES = {"basin": [], "bowl": []}
+
+
+def flight(p0, v0, z_end, n):
+    """Free flight (no drag: a fountain's jets are short) from p0 (m) at velocity v0 (m/s) until it falls to
+    z_end: n + 1 points evenly in time, their times and speeds, the whole flight's time."""
+    vz, dz = v0[2], p0[2] - z_end
+    T = (vz + math.sqrt(max(vz * vz + 2 * G_ACC * dz, 0.0))) / G_ACC
+    pts, times, speeds = [], [], []
+    for k in range(n + 1):
+        tt = T * k / n
+        pts.append((p0[0] + v0[0] * tt, p0[1] + v0[1] * tt, p0[2] + vz * tt - 0.5 * G_ACC * tt * tt))
+        times.append(tt)
+        speeds.append(math.sqrt(v0[0] ** 2 + v0[1] ** 2 + (vz - G_ACC * tt) ** 2))
+    return pts, times, speeds, T
+
+
+def _along_time(path, times):
+    """The seconds of flight at the point of a polyline (metres) nearest a vertex (tiles)."""
     def fn(x, y, z):
         m = (x / A.M, y / A.M, z / A.M)
         best, at = 1e9, 0.0
@@ -88,28 +104,55 @@ def _along(path):
             d = [q[i] - p[i] for i in range(3)]
             dd = sum(c * c for c in d) or 1e-9
             f = min(1.0, max(0.0, sum((m[i] - p[i]) * d[i] for i in range(3)) / dd))
-            near = [p[i] + d[i] * f for i in range(3)]
-            e = math.dist(m, near)
+            e = math.dist(m, [p[i] + d[i] * f for i in range(3)])
             if e < best:
-                best, at = e, lengths[k] + f * math.sqrt(dd)
+                best, at = e, times[k] + (times[k + 1] - times[k]) * f
         return at
     return fn
 
 
-def stream(b, path, r, sides=6):
-    """A stream of running water along `path` (metres), from where it leaves to where it lands."""
-    faces = b.tube_path([_pt(p) for p in path], t(r), "water", sides=sides, stage=0.99, caps=False)
-    return b.water(faces, along=_along([_turn(p) for p in path]))
+def stream(b, pts, times, speeds, r, sides=6, into=None):
+    """A stream of water along its flight: as thick as `r` where it leaves, thinner as it speeds up (the same
+    water through a smaller section: r ~ 1 / sqrt(v)), each vertex its time of flight; where it lands noted for
+    the pool's ripples."""
+    v0 = max(speeds[0], 0.05)
+    def radius(f):
+        v = _lerp(speeds, f)
+        return t(r * min(1.6, max(0.45, math.sqrt(v0 / max(v, 1e-3)))))
+    faces = b.tube_path([_pt(p) for p in pts], radius, "water", sides=sides, stage=0.99, caps=False)
+    built = [_turn(p) for p in pts]
+    b.water(faces, along=_along_time(built, times), total=times[-1])
+    if into:
+        SOURCES[into].append(built[-1][:2])
+    return faces
 
 
-def jet(b, p0, p1, height, r, n=10, sides=6):
-    """A jet from p0 arching `height` over the line to p1 (metres), where it falls."""
-    path = []
-    for k in range(n + 1):
-        f = k / n
-        path.append(tuple(p0[i] + (p1[i] - p0[i]) * f for i in range(2)) +
-                    (p0[2] + (p1[2] - p0[2]) * f + 4 * height * f * (1 - f),))
-    return stream(b, path, r, sides)
+def jet(b, p0, p1, height, r, n=10, sides=6, into="basin"):
+    """A jet from p0 (m) rising to `height` over the higher of its ends and falling on p1: the launch velocity
+    from that (vz = sqrt(2 g h), the horizontal speed from the time of flight)."""
+    apex = max(p0[2], p1[2]) + height
+    vz = math.sqrt(2 * G_ACC * (apex - p0[2]))
+    T = vz / G_ACC + math.sqrt(2 * (apex - p1[2]) / G_ACC)
+    v0 = ((p1[0] - p0[0]) / T, (p1[1] - p0[1]) / T, vz)
+    pts, times, speeds, _ = flight(p0, v0, p1[2], n)
+    return stream(b, pts, times, speeds, r, sides, into)
+
+
+def _pools(b, story):
+    """The pools' faces, rippling from where their streams fall in (SOURCES): the basin's and the bowl's."""
+    for name, r, z in (("basin", R_IN - 0.005, POOL), ("bowl", BOWL_R - 0.012, FLOOR + 0.03)):
+        if name == "bowl" and story == "lion":
+            continue
+        src = SOURCES[name]
+        if src:
+            angs = [math.atan2(y - CY, x - CX) for x, y in src]
+            radius = sum(math.dist((x, y), (CX, CY)) for x, y in src) / len(src)
+            first = min(a % (2 * math.pi) for a in angs)
+            spec = ((t(CX), t(CY)), min(len(src), 8), radius, first)
+        else:
+            spec = ((t(CX), t(CY)), 0, 0.0, 0.0)
+        sides = (32 if name == "basin" else 24) if b.detail else (16 if name == "basin" else 12)
+        b.water(_disc(b, r, z, "water", 0.99, sides=sides), pool=spec)
 
 
 def _basin(b, rng):
@@ -147,8 +190,6 @@ def _basin(b, rng):
         _ring_block(b, R_IN - 0.006, R_IN + 0.004, 0, 2 * math.pi, POOL - 0.05, POOL + 0.01, "mortar", 0.17, 0.25,
                     steps=48)  # the water line: a dark band on the inside of the wall
     b.solid("basin", t(CX - 1.08), t(CY - 1.08), t(PAVE), t(CX + 1.08), t(CY + 1.08), t(RIM), block="basin")
-    # The water in the basin, rippling from the middle where the bowl spills.
-    b.water(_disc(b, R_IN - 0.005, POOL, "water", 0.99, sides=32 if b.detail else 16), centre=(t(CX), t(CY)))
 
 
 def _pedestal(b, rng, story):
@@ -168,18 +209,15 @@ def _pedestal(b, rng, story):
             (BOWL_R - 0.01, 1.70)]  # out and up to the rim, then in and down to its floor (capped)
     b.lathe(t(CX), t(CY), t(FOOT), [(t(r), t(z)) for r, z in bowl], "marble", sides=32 if b.detail else 12,
             stage=0.45, tint=0.6, shape=lips if b.detail else None, top="marble")
-    b.water(_disc(b, BOWL_R - 0.012, FLOOR + 0.03, "water", 0.99, sides=24 if b.detail else 12), centre=(t(CX), t(CY)))
-    # The spill: from each lip a stream falls to the basin, curving out as water does.
+    # The spill: from each lip the overflow leaves at about 0.45 m/s and falls freely to the basin (1.3 m: 0.5 s,
+    # 4.9 m/s at the bottom, so it thins to half its width), from inside the lip, its start hidden in the rim.
     n = 8 if b.detail else 4
     for k in range(n):
         a = 2 * math.pi * k / n
-        r0 = (BOWL_R + 0.04) * 1.06
-        path = []
-        for j in range(7 if b.detail else 4):
-            f = j / (6 if b.detail else 3)
-            r = r0 - 0.03 + 0.3 * f ** 0.6  # from inside the lip (its start hidden in the rim), out and down
-            path.append((CX + r * math.cos(a), CY + r * math.sin(a), LIP - (LIP - POOL) * f ** 1.6 - 0.015))
-        stream(b, path, 0.03 if b.detail else 0.04, sides=6 if b.detail else 4)
+        r0 = (BOWL_R + 0.04) * 1.06 - 0.025
+        p0 = (CX + r0 * math.cos(a), CY + r0 * math.sin(a), LIP - 0.012)
+        pts, times, speeds, _ = flight(p0, (0.45 * math.cos(a), 0.45 * math.sin(a), 0.03), POOL, 8 if b.detail else 4)
+        stream(b, pts, times, speeds, 0.032 if b.detail else 0.042, sides=6 if b.detail else 4, into="basin")
 
 
 @finishing
@@ -240,7 +278,8 @@ def lion_heads(b, rng):
         ux, uy = round(math.cos(a)), round(math.sin(a))
         mouth = _lion_head(b, CX + ux * hw, CY + uy * hw, FOOT + 1.05, ux, uy, 1.25)
         land = (CX + ux * 1.0, CY + uy * 1.0, POOL)
-        jet(b, mouth, land, 0.1, 0.03 if b.detail else 0.04, n=10 if b.detail else 5, sides=6 if b.detail else 4)
+        jet(b, mouth, land, 0.1, 0.03 if b.detail else 0.04, n=10 if b.detail else 5, sides=6 if b.detail else 4,
+            into="basin")
     zt = FOOT + top + 0.1
     b.lathe(t(CX), t(CY), t(zt), [(t(0.12), 0), (t(0.16), t(0.1)), (t(0.13), t(0.3)), (t(0.03), t(0.46))],
             "bronze", sides=14 if b.detail else 6, stage=0.9, smooth=3 if b.detail else 0,
@@ -282,7 +321,7 @@ def dolphin(b, rng):
                 stage=0.9, tint=0.4)
     mouth = (head[0], head[1] + 0.09 * s, head[2])
     jet(b, mouth, (CX + 0.04, CY + 0.44, z0 + 0.03), 0.22, 0.024 if b.detail else 0.034, n=10 if b.detail else 5,
-        sides=6 if b.detail else 4)
+        sides=6 if b.detail else 4, into="bowl")
 
 
 @finishing
@@ -317,9 +356,10 @@ def amphora(b, rng):
     c0, c1 = _turn((CX - 0.14, CY - 0.38, 0)), _turn((CX + 0.14, CY - 0.04, 0))
     b.box(t(min(c0[0], c1[0])), t(min(c0[1], c1[1])), t(z0 - 0.02), t(abs(c1[0] - c0[0])), t(abs(c1[1] - c0[1])), t(0.2),
           "marble", stage=0.9, tint=0.4)
-    path = [(mouth[0], mouth[1] + 0.04, mouth[2] - 0.02), (mouth[0], mouth[1] + 0.12, mouth[2] - 0.08),
-            (mouth[0], mouth[1] + 0.17, mouth[2] - 0.25), (mouth[0], mouth[1] + 0.19, z0 + 0.03)]
-    stream(b, path, 0.04 if b.detail else 0.05, sides=6 if b.detail else 4)
+    # The pour: over the tipped lip at about 0.6 m/s, falling freely into the bowl.
+    p0 = (mouth[0], mouth[1] + 0.03, mouth[2] - 0.02)
+    pts, times, speeds, _ = flight(p0, (0.0, 0.6, 0.05), z0 + 0.03, 8 if b.detail else 4)
+    stream(b, pts, times, speeds, 0.042 if b.detail else 0.05, sides=6 if b.detail else 4, into="bowl")
 
 
 def _lerp(vals, f):
@@ -337,7 +377,7 @@ def plain_jet(b, rng):
     for k in range(4):
         a = k * math.pi / 2 + math.pi / 4
         jet(b, (CX, CY, z0 + 0.12), (CX + 0.4 * math.cos(a), CY + 0.4 * math.sin(a), z0 + 0.03), 0.22,
-            0.012 if b.detail else 0.025, n=8 if b.detail else 4, sides=5 if b.detail else 4)
+            0.012 if b.detail else 0.025, n=8 if b.detail else 4, sides=5 if b.detail else 4, into="bowl")
 
 
 FIGURES = {None: plain_jet, "lion": lion_heads, "dolphin": dolphin, "amphora": amphora}
@@ -347,6 +387,8 @@ STORIES = {"lion": "lwie głowy: cztery wylewki z brązu na słupie, szyszka na 
 
 
 def build(b, rng, story=None):
+    SOURCES["basin"].clear()
+    SOURCES["bowl"].clear()
     _basin(b, rng)
     _pedestal(b, rng, story)
     TURN[0] = story in ("dolphin", "amphora")  # long figures side on to the camera, or they read foreshortened
@@ -354,6 +396,7 @@ def build(b, rng, story=None):
         FIGURES[story](b, rng)
     finally:
         TURN[0] = False
+    _pools(b, story)
     # Overgrown (owner, 2026-11-28): beds of flowers round the basin, shrubs in the corners, each fountain its
     # own (the generator from its name); the front left open, paved, where the women fill their jars.
     _garden(b, rng)
