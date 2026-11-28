@@ -470,7 +470,8 @@ def flat(b, rng, story=None):
           wreath=d1 == 0,
           windows=[("s", 0.45), ("s", 2.5), ("n", 0.9), ("n", 2.3)])
     _room(b, rng, 0.35, 0.35, 3.3, 1.5, up(2.55), 2.0 + d2, plaster="plaster", windows=[("s", 0.5, 0.45, wz), ("s", 1.5, 0.45, wz), ("s", 2.5, 0.45, wz),
-          ("w", 0.5), ("e", 0.5)], stage=(0.5, 0.66), ornate=True)
+          ("w", (1.5 - 2 * 0.38 - 0.45) / 2), ("e", (1.5 - 2 * 0.38 - 0.45) / 2)], stage=(0.5, 0.66), ornate=True)  # side windows in the
+    # middle of their walls (between the corners, 0.74 m): 2026-11-28, they stood at the south corner
     b.box(t(0.32), t(0.32), t(up(2.5)), t(3.36), t(1.56), t(0.12), "ochre", stage=0.5, plaster=True)  # the band
     if b.detail:
         D.meander(b, 0.4, 1.875, 3.2, up(2.505), along_x=True, outward=1, unit=0.055, part="stone", stage=0.52)

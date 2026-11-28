@@ -335,7 +335,7 @@ def tiled_roof(b, x, y, w, d, z, rise, rng, along_x=True, overhang=0.35, stage=(
         for along in (overhang, run_len - overhang):
             outline = []
             for side in sorted(sides):
-                n = 20 if b.detail else 3  # the far view: one point a row of its plates
+                n = 20 if b.detail else 8  # the far view: two points a row of its plates
                 fs = [f_wall + (1.0 - f_wall) * k / n for k in range(n + 1)]
                 pts = []
                 for f in fs:
@@ -369,7 +369,7 @@ def tiled_roof(b, x, y, w, d, z, rise, rng, along_x=True, overhang=0.35, stage=(
         # slab of the tiles' height over it), so the roof does not change shape when the view switches
         for side in sides:  # 6 x 4 thick plates on the bow, as thick as the tiles stand (13 cm to the cover tiles)
             n = _roof_normal(span, rise, along_x, side)
-            nu, nv = max(2, min(5, round(run_len / 0.8))), 3  # a plate about every 80 cm along, 3 up the slope
+            nu, nv = max(3, min(8, round(run_len / 0.5))), 4  # a plate about every 50 cm along, 4 up the slope
             for i in range(nu):
                 for j in range(nv):
                     c = [rp(side, run_len * (i + di) / nu, (j + dj) / nv) for di, dj in ((0, 0), (1, 0), (0, 1), (1, 1))]
@@ -628,13 +628,21 @@ def _painted_band(b, x, y, z, h, r, ctrl, f0, f1, part, stage, steps=6):
 
 
 @finishing
+
+def _far_body(b, x, y, z, r, h, profile, part, sides=8, stage=0.9, top=None, tint=0.5):
+    """The far view (LOD1) of a round piece: the close view's outline in a few points and sides (radius and
+    height fractions of r and h), so it stays in the far view at the same size (2026-11-28: far budget 5000)."""
+    b.lathe(t(x), t(y), t(z), [(t(r * a), t(h * c)) for a, c in profile], part, sides=sides, stage=stage, top=top, tint=tint)
+
+
 def pithos(b, x, y, scale=1.0, stage=0.9, rng=None, name="pithos", z=0.0, lid=False):
     """A storage jar: tall and round-bellied on a narrow foot, a thick rolled lip, two lugs on the shoulder,
     three bands round the belly; the oil dark in its mouth or a lid on it. A smooth body of revolution."""
     h, r = 1.05 * scale, 0.30 * scale
     b.prop(name, t(x - r * 1.05), t(y - r * 1.05), t(z), t(x + r * 1.05), t(y + r * 1.05), t(z + h + 0.04))
     if not b.detail:
-        b.column(t(x), t(y), t(z), t(r * 0.85), t(h * 0.95), "roof_tile", sides=8, stage=stage)
+        _far_body(b, x, y, z, r, h, [(0.38, 0.0), (0.85, 0.24), (0.98, 0.48), (0.72, 0.76), (0.46, 0.9), (0.55, 1.0)],
+                  "roof_tile", sides=10, stage=stage, top="dark_wood" if lid else "oil")
         return
     ctrl = [(0.36, 0.0), (0.42, 0.04), (0.60, 0.12), (0.82, 0.24), (0.97, 0.38), (1.0, 0.48), (0.96, 0.58),
             (0.86, 0.68), (0.70, 0.77), (0.54, 0.84), (0.45, 0.89), (0.44, 0.93), (0.50, 0.95), (0.57, 0.97),
@@ -661,6 +669,7 @@ def amphora(b, x, y, scale=1.0, stage=0.9, rng=None, name="amphora", z=0.0, stop
     h, r = 0.75 * scale, 0.17 * scale
     b.prop(name, t(x - r * 1.5), t(y - r * 1.5), t(z), t(x + r * 1.5), t(y + r * 1.5), t(z + h + 0.03))
     if not b.detail:
+        _far_body(b, x, y, z, r, h, [(0.16, 0.0), (0.7, 0.26), (0.98, 0.5), (0.7, 0.72), (0.32, 0.84), (0.34, 1.0)], "roof_tile", stage=stage, top="dark_wood")
         return
     ctrl = [(0.06, 0.0), (0.16, 0.03), (0.20, 0.07), (0.40, 0.14), (0.70, 0.26), (0.92, 0.40), (1.0, 0.52),
             (0.94, 0.63), (0.70, 0.73), (0.42, 0.79), (0.32, 0.84), (0.30, 0.93), (0.36, 0.965), (0.38, 0.99),
@@ -690,6 +699,7 @@ def hydria(b, x, y, scale=1.0, stage=0.9, rng=None, name="hydria", z=0.0):
     h, r = 0.55 * scale, 0.20 * scale
     b.prop(name, t(x - r * 1.3), t(y - r * 1.3), t(z), t(x + r * 1.3), t(y + r * 1.3), t(z + h + 0.02))
     if not b.detail:
+        _far_body(b, x, y, z, r, h, [(0.5, 0.0), (0.95, 0.35), (0.98, 0.55), (0.42, 0.76), (0.34, 0.9), (0.42, 1.0)], "roof_tile", stage=stage, top="water")
         return
     ctrl = [(0.5, 0.0), (0.56, 0.04), (0.80, 0.18), (0.98, 0.38), (1.0, 0.52), (0.94, 0.64), (0.70, 0.72),
             (0.40, 0.76), (0.32, 0.84), (0.34, 0.94), (0.46, 0.99), (0.40, 1.0)]
@@ -711,6 +721,7 @@ def sack(b, x, y, scale=1.0, stage=0.9, rng=None, name="sack", z=0.0, part="line
     h, r = 0.62 * scale, 0.22 * scale
     b.prop(name, t(x - r), t(y - r), t(z), t(x + r), t(y + r), t(z + h))
     if not b.detail:
+        _far_body(b, x, y, z, r, h, [(0.55, 0.0), (0.98, 0.18), (0.88, 0.62), (0.3, 0.86), (0.3, 0.96), (0.18, 1.0)], part, stage=stage, top=None)
         return
     lumps = rng.uniform(0, 6.28) if rng else 0
     ctrl = [(0.55, 0.0), (0.90, 0.05), (1.0, 0.18), (0.97, 0.42), (0.88, 0.62), (0.62, 0.78), (0.30, 0.86),
@@ -727,6 +738,7 @@ def basket(b, x, y, produce, scale=1.0, stage=0.9, rng=None, name="basket", z=0.
     h, r = 0.26 * scale, 0.24 * scale
     b.prop(name, t(x - r * 1.1), t(y - r * 1.1), t(z), t(x + r * 1.1), t(y + r * 1.1), t(z + h + 0.12))
     if not b.detail:
+        _far_body(b, x, y, z, r, h, [(0.7, 0.0), (0.95, 0.5), (1.0, 1.0)], "wood", stage=stage, top="dark_wood", tint=0.65)
         return
     b.lathe(t(x), t(y), t(z), [(t(r * 0.7), 0), (t(r * 0.95), t(h * 0.5)), (t(r), t(h))], "wood", sides=36, stage=stage,
             tint=0.65, smooth=3, shape=lambda a: 1.0 + 0.03 * abs(math.sin(18 * a)), top="dark_wood")
@@ -750,6 +762,7 @@ def wool_bale(b, x, y, scale=1.0, stage=0.9, rng=None, name="wool", z=0.0):
     h, r = 0.40 * scale, 0.24 * scale
     b.prop(name, t(x - r * 1.1), t(y - r * 1.1), t(z), t(x + r * 1.1), t(y + r * 1.1), t(z + h))
     if not b.detail:
+        _far_body(b, x, y, z, r, h, [(0.6, 0.0), (0.98, 0.3), (0.9, 0.88), (0.35, 1.0)], "linen", stage=stage, top=None)
         return
     phase = rng.uniform(0, 6.28) if rng else 0
     ctrl = [(0.6, 0.0), (0.96, 0.08), (1.0, 0.35), (0.98, 0.65), (0.88, 0.9), (0.4, 1.0), (0.0, 1.0)]
@@ -804,7 +817,7 @@ def chimney_pot(b, x, y, z, rng, scale=1.0, stage=0.8):
     b.box(t(x - 0.16 * s_), t(y - 0.16 * s_), t(z - 0.22), t(0.32 * s_), t(0.32 * s_), t(0.3), "mortar", stage=stage,
           tint=0.6)
     if not b.detail:
-        b.column(t(x), t(y), t(z + 0.08), t(0.12 * s_), t(0.4 * s_), "roof_tile", sides=6, stage=stage)
+        b.column(t(x), t(y), t(z + 0.08), t(0.12 * s_), t(0.4 * s_), "roof_tile", sides=8, stage=stage)
         return
     b.box(t(x - 0.18 * s_), t(y - 0.18 * s_), t(z + 0.06), t(0.36 * s_), t(0.36 * s_), t(0.035), "stone", stage=stage)
     ctrl = [(0.55, 0.0), (0.85, 0.15), (1.0, 0.38), (0.92, 0.6), (0.6, 0.78), (0.45, 0.88), (0.5, 0.96), (0.42, 1.0)]
@@ -851,6 +864,9 @@ def potted_plant(b, x, y, scale=1.0, stage=0.95, rng=None, name="plant", z=0.0, 
     if bloom == "random":
         bloom = rng.choice(["flower_red", "flower_red", "flower_white", "flower_yellow", None])
     if not b.detail:
+        _far_body(b, x, y, z, rp, hp, [(0.6, 0.0), (0.85, 0.5), (1.0, 0.92)], "roof_tile", stage=stage, top="dark_wood")
+        b.lathe(t(x), t(y), t(z + hp * 0.85), [(t(rp * 0.6), 0), (t(rp * 1.35), t(0.18 * scale)), (t(rp * 0.5), t(0.42 * scale))],
+                "leaves", sides=6, stage=stage, tint=0.5)
         return
     b.lathe(t(x), t(y), t(z), [(t(rp * 0.6), 0), (t(rp * 0.8), t(hp * 0.4)), (t(rp), t(hp * 0.9)), (t(rp * 1.12), t(hp)),
                             (t(rp * 1.0), t(hp))], "roof_tile", sides=24, stage=stage, top="dark_wood", smooth=2)
@@ -883,6 +899,9 @@ def flower_box(b, x, y, z, length, rng, along_x=True, out=1, name="flower box"):
     b.box(t(min(c0[0], c1[0])), t(min(c0[1], c1[1])), t(z), t(abs(c1[0] - c0[0])), t(abs(c1[1] - c0[1])), t(h), "wood",
           stage=0.9, tint=0.6)
     if not b.detail:
+        l0, l1 = at(0.02, gap + 0.01, z + h), at(length - 0.02, gap + d - 0.01, z + h)
+        b.box(t(min(l0[0], l1[0])), t(min(l0[1], l1[1])), t(z + h), t(abs(l1[0] - l0[0])), t(abs(l1[1] - l0[1])), t(0.1),
+              "leaves", stage=0.9)
         return
     for a in (0.08, length - 0.08):  # the brackets
         p0, p1 = at(a - 0.015, 0.0, z - 0.07), at(a + 0.015, gap + d * 0.8, z)
@@ -916,12 +935,12 @@ def pergola(b, x0, y0, x1, y1, z, rng, name="pergola"):
         b.prop("%s post %d" % (name, i + 1), t(px - 0.045), t(y1 - 0.085), 0, t(px + 0.045), t(y1 + 0.005), t(z))
     b.prop(name, t(x0), t(y0), t(z), t(x1), t(y1), t(z + 0.2))  # on the posts
     for px in (x0 + 0.04, x1 - 0.04):
-        b.log((t(px), t(y1 - 0.04), 0), (t(px), t(y1 - 0.04), t(z)), t(0.04), sides=10 if b.detail else 4, stage=0.85)
-    b.log((t(x0), t(y1 - 0.04), t(z + 0.03)), (t(x1), t(y1 - 0.04), t(z + 0.03)), t(0.035), sides=8 if b.detail else 6, stage=0.86)
+        b.log((t(px), t(y1 - 0.04), 0), (t(px), t(y1 - 0.04), t(z)), t(0.04), sides=10 if b.detail else 6, stage=0.85)
+    b.log((t(x0), t(y1 - 0.04), t(z + 0.03)), (t(x1), t(y1 - 0.04), t(z + 0.03)), t(0.035), sides=8, stage=0.86)
     n = 4
     for i in range(n):
         px = x0 + 0.08 + (x1 - x0 - 0.16) * i / (n - 1)
-        b.log((t(px), t(y0 + 0.01), t(z + 0.09)), (t(px), t(y1), t(z + 0.09)), t(0.022), sides=6 if b.detail else 4, stage=0.87)
+        b.log((t(px), t(y0 + 0.01), t(z + 0.09)), (t(px), t(y1), t(z + 0.09)), t(0.022), sides=6, stage=0.87)
     if not b.detail:
         b.box(t(x0), t(y0), t(z + 0.1), t(x1 - x0), t(y1 - y0), t(0.06), "leaves", stage=0.9)
         return
@@ -950,6 +969,12 @@ def ivy(b, x, y, length, z0, z1, rng, along_x=True, out=1, name="ivy"):
     lo, hi = at(0, 0.036, z0), at(length, 0.1, z1)  # off the plaster (the wall solid reaches 0.03 out)
     b.prop(name, t(min(lo[0], hi[0])), t(min(lo[1], hi[1])), t(z0), t(max(lo[0], hi[0])), t(max(lo[1], hi[1])), t(z1))
     if not b.detail:
+        n = max(2, int(length / 0.35))
+        for k in range(n):
+            a = (k + 0.5) * length / n
+            q0, q1 = at(a - 0.06, 0.036, z0), at(a + 0.06, 0.07, z1 - 0.1)
+            b.box(t(min(q0[0], q1[0])), t(min(q0[1], q1[1])), t(z0), t(abs(q1[0] - q0[0])), t(abs(q1[1] - q0[1])),
+                  t(z1 - 0.1 - z0), "leaves", stage=0.92)
         return
     for s_ in range(max(2, int(length / 0.35))):
         a = (s_ + 0.5) * length / max(2, int(length / 0.35))
@@ -1173,7 +1198,7 @@ def doric_column(b, x, y, z, height, radius=0.16, stage=0.5, group="porch"):
     b.solid("column", t(x - radius * 1.4), t(y - radius * 1.4), t(z), t(x + radius * 1.4), t(y + radius * 1.4), t(z + height),
             block=group)
     if not b.detail:
-        b.column(t(x), t(y), t(z), t(radius), t(height * 0.93), "stone", sides=8, stage=stage)
+        b.column(t(x), t(y), t(z), t(radius), t(height * 0.93), "stone", sides=12, stage=stage)
         b.box(t(x - radius * 1.3), t(y - radius * 1.3), t(z + height * 0.93), t(radius * 2.6), t(radius * 2.6),
               t(height * 0.07), "stone", stage=stage)
         return

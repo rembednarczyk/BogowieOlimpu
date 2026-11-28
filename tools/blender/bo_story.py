@@ -388,7 +388,16 @@ def skeins(b, p0, p1, rng, name="skeins", pole=True, drop=0.42, out=(0.0, 0.0), 
            t(max(x0, x1) + px_ + max(ox, 0)), t(max(y0, y1) + py_ + max(oy, 0)), t(z + 0.04))  # may meet a wall
     if pole:
         b.log(_pt(p0), _pt(p1), t(0.022), sides=8, stage=0.9)
-    if not b.detail:
+    if not b.detail:  # the far view: each skein a flat hank of its colour, as long as it hangs
+        length = math.hypot(x1 - x0, y1 - y0)
+        n = max(3, int(length / 0.13))
+        ux, uy = (x1 - x0) / length, (y1 - y0) / length
+        for i in range(n):
+            f = (i + 0.5) / n
+            cx, cy = x0 + (x1 - x0) * f + ox, y0 + (y1 - y0) * f + oy
+            hw = 0.035
+            b.obox((t(cx + ux * 0.02), t(cy + uy * 0.02), t(z - drop * 0.46)), (t(ux * hw), t(uy * hw), 0),
+                   (t(-uy * 0.012), t(ux * 0.012), 0), (0, 0, t(drop * 0.46)), DYES[i % len(DYES)], stage=0.9, tint=0.6)
         return
     length = math.hypot(x1 - x0, y1 - y0)
     n = max(3, int(length / 0.13))
@@ -421,7 +430,7 @@ def awning(b, x0, x1, y, z, depth, drop, rng, name="awning", poles=False, pots=4
     for px in (x0 + 0.03, x1 - 0.03):  # the arms
         b.log((t(px), t(y + 0.04), t(z)), (t(px), t(yf), t(zf)), t(0.012), sides=5, stage=0.9)
     b.log((t(x0), t(yf), t(zf)), (t(x1), t(yf), t(zf)), t(0.014), sides=6, stage=0.9)
-    n = max(4, int((x1 - x0) / 0.16)) if b.detail else 1
+    n = max(4, int((x1 - x0) / 0.16)) if b.detail else max(2, int((x1 - x0) / 0.32))  # far: wider stripes
     for i in range(n):
         a0, a1 = x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n
         part = stripes[i % 2]
@@ -435,7 +444,12 @@ def awning(b, x0, x1, y, z, depth, drop, rng, name="awning", poles=False, pots=4
                 px = a0 + (a1 - a0) * u
                 return (t(px), t(yf + 0.005), t(zf + 0.02 - 0.12 * v * (0.55 + 0.45 * math.sin(math.pi * u))))
             b.surface(hem, 4, 2, part, stage=0.92, tint=0.55)
-    if not b.detail:
+    if not b.detail:  # the far view: the pots without their ropes, where they hang
+        for i in range(pots):
+            px = x0 + (x1 - x0) * (i + 0.5) / pots
+            hang, r = rng.uniform(0.15, 0.3), rng.uniform(0.06, 0.08)
+            b.lathe(t(px), t(yf), t(zf - hang - r * 1.8), [(t(r * 0.4), 0), (t(r), t(r * 0.8)), (t(r * 0.45), t(r * 1.8))],
+                    "roof_tile", sides=6, stage=0.92, tint=0.5)
         return
     for i in range(pots):
         px = x0 + (x1 - x0) * (i + 0.5) / pots

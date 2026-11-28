@@ -26,6 +26,12 @@ Pamięć projektu między sesjami. Nowe wpisy na górze sekcji. Nieaktualne ozna
 - Powód: odpowiedź właściciela "tak" na pytanie o pole położenia (L-135); położenia są cechą naszych map (R-002).
 - Wdrożone: `core/src/scenario.cpp`, `core/src/world.cpp` (`change_opinion` z powodem), `core/src/serialize_atlas.cpp`, `gdext` `get_cities`, `game/scenes/ui/world_map.gd`, `army_world_ui.gd`; położenia w generatorach siedmiu dem. Testy `core/tests/test_world_map.cpp`, `game/tests/test_ui.gd`.
 
+### 2026-11-28: Widok z daleka do 5000 trójkątów
+- Decyzja: budżet widoku z daleka (LOD1) 5000 trójkątów na dom 2×2, 1250 na pole większego budynku (było 3000 i 750). Zapas idzie na detal: dobra i rekwizyty (pitosy, amfory, hydrie, worki, kosze, bele, donice, skrzynki z kwiatami, bluszcz, motki, garnki pod markizą) w uproszczonej bryle, gęstsze płyty dachu (do 8 × 4 na połać), szczyty po łuku w 8 punktach, okrąglejsze kolumny i belki.
+- Powód: właściciel: „Zwiększ limit z daleka do 5000 i trochę podciągnij te modele i detale”.
+- Wdrożone: `tools/checks/check_models.py`, `bo_detail.py` (`_far_body`), `bo_story.py`; najwięcej 4216 trójkątów (dom 5, garncarze).
+- Nie sprawdzono: wydajności na telefonie z nowym budżetem.
+
 ### 2026-11-28: Animacja pracy w pętli jako reguła (R-020); żuraw spichlerza
 - Decyzja właściciela: żuraw z drewnianym mechanizmem i kołowrotem przenosi worki w animacji w pętli; animacja pracy w pętli to reguła dla budynków, w których ma sens.
 - Wykonanie: pętla wypiekana w Blenderze (`tools/blender/bo_loop.py`), odtwarzana w shaderze, gdy budynek pracuje; `docs/STYL-BUDOWLI.md` rozdz. 15.

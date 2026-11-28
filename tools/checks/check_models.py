@@ -6,7 +6,7 @@
   - the mesh lies on the ground inside its footprint from data/building_stats.json (x 0..w, z 0..h, y >= 0);
   - the palette of tools/blender/bo_asset.py matches PALETTE in game/shaders/building.gdshader, and so does
     PALETTE_SIZE (the UV slots);
-  - triangles within the budget: the close view (LOD0) at most 120 000, the far view (LOD1) at most 3 000
+  - triangles within the budget: the close view (LOD0) at most 120 000, the far view (LOD1) at most 5 000 (owner, 2026-11-28)
     (hundreds of houses at once on the phone, docs/07-TECHNOLOGIA.md).
 Exit code 1 on any violation. Usage: python3 tools/checks/check_models.py [repo_root]
 """
@@ -18,8 +18,8 @@ import struct
 import sys
 
 EPS = 1e-3
-TRIS = {0: 120000, 1: 3000}  # a house's plot (2 x 2 tiles); a bigger building gets TRIS_PER_TILE per tile
-TRIS_PER_TILE = {0: 30000, 1: 750}
+TRIS = {0: 120000, 1: 5000}  # a house's plot (2 x 2 tiles); a bigger building gets TRIS_PER_TILE per tile
+TRIS_PER_TILE = {0: 30000, 1: 1250}
 
 
 def glb_json(path):

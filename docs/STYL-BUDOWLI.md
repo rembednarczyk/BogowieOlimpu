@@ -16,7 +16,7 @@ Grafikę gry referencyjnej wolno oglądać i analizować (zrzuty od właściciel
 | Przybudówki | dach jednospadowy od wyższej ściany, bez wchodzenia w ściany innych części | `shed_roof` |
 | Ręczna nieregularność | przechył do 1,2 cm na metr, pęcznienie ścian 2-3,5%, falujący dach do 3,6 cm; jedno gładkie pole dla całego modelu z rekwizytami; widok z daleka tylko przechył | `Builder._wonk` |
 | Odstęp od ściany | rekwizyt co najmniej 3,5 cm od lica muru (tynk wystaje 3 cm) | bryła `wall` w `brick_wall` |
-| Budżet trójkątów | z bliska do 120 000, z daleka do 3 000 | `check_models.py` |
+| Budżet trójkątów | z bliska do 120 000, z daleka do 5 000 (właściciel 2026-11-28, wcześniej 3 000) | `check_models.py` |
 | Miasto | historia z id budynku, obrót o ćwierć obrotu drzwiami do najbliższej drogi (do 4 kafelków), skala 0,92-1,00 | `boot.gd`: `house_story`, `door_turns`, `house_scale` |
 
 ## 2. Elementy stylu (R-018)
@@ -78,6 +78,7 @@ Te same grupy i kolory koloruje minimapa miasta, gdy powstanie (decyzja właści
 | Skrzynka z kwiatami odstaje od ściany, drąg nie sięga słupka | odstęp większy niż tynk | `check_props` (rekwizyt musi dotykać czegoś, co stoi) |
 | Dziura w szczycie | wklęsły wielokąt pod łukowym dachem nie wyświetla się | szczyt z wachlarza trójkątów (`tiled_roof`) |
 | Szczelina między szczytem a dachem (poziomy 3-7, spichlerze; z jednej lub obu stron) | szczyt kończył się 15 cm pod linią połaci, proste rzędy podkładu (cięciwy łuku) i proste trójkąty `_gables` w widoku z daleka zostawiały prześwit pod wygiętym dachem | szczyt wymurowany po łuku połaci (`walled_gables` w `tiled_roof`): z bliska 21 punktów, 11 cm pod linią połaci (nad podkładem, pod korytami dachówek), z daleka 4 punkty, 2 cm w płyty; zrzuty szczytów z przodu i z tyłu w obu widokach |
+| Okna boczne piętra poziomu 5 przy narożu | okno ustawione na 0,5 m ściany, która między narożami ma 0,74 m | okno liczone od środka ściany: (głębokość − 2 × grubość − szerokość okna) / 2, w obu widokach |
 | Cegły przebijają tynk po wygięciu | płaski tynk bez wierzchołków nie gnie się z cegłami | zagęszczenie długich krawędzi przed `_wonk` |
 | Prześwit pod dachówkami | otwarte końce koryt na okapie i pod kalenicą | pas zaprawy w pierwszym i ostatnim rzędzie |
 | Deska wystaje ponad dachówki | prosta obróbka na wygiętej połaci | obróbka w odcinkach po łuku |
@@ -314,7 +315,7 @@ Spichlerz (decyzje właściciela 2026-11-28: układ 2 rzędy po 4, stała kolejn
 4. Każda żywność ma swój kolor (paleta: `carrot`, `onion`, `cheese`, `fish`, `urchin`, `pork`, `meat`, `orange_fruit`, pszenica `grain`) i kształt: pszenica wał ziarna, marchew rozsypane korzenie, cebula i pomarańcze kopczyki kulek, jeżowce ciemne kule, ser krążki po dwa, ryby suszone w rzędzie, mięso i szynki na słomie. Materiały w tabeli R-019 (klasa `food`).
 5. Kolejność stała: pszenica, marchew, cebula, ser, ryby, jeżowce, wieprzowina, mięso, pomarańcze (`data/goods.json`). Towar zajmuje tyle pól, ile potrzeba po 4 ładunki, ostatnie częściowo; co się nie mieści w 8 polach, nie jest widoczne (rdzeń i tak nie przyjmie więcej). Gracz uczy się, gdzie co leży; pola zmieniają się tylko, gdy towar zniknie albo zajmie kolejne pole. `boot.gd` `store_slots`, test w `test_ui.gd`.
 6. Z daleka (LOD1) każdy pas to blok w kolorze tego, co leży na polu (shader barwi go według zawartości pola).
-7. Budżet trójkątów budynku większego niż dom: 30 tys. na pole z bliska, 750 z daleka (`check_models.py`, decyzja właściciela 2026-11-28); spichlerz 4×4: 173 tys. z bliska, 2,7 tys. z daleka.
+7. Budżet trójkątów budynku większego niż dom: 30 tys. na pole z bliska, 1250 z daleka (`check_models.py`, decyzje właściciela 2026-11-28); spichlerz 4×4: 173 tys. z bliska, do 4,8 tys. z daleka.
 7a. Wysokość względem domów jak w oryginale (rozdz. 7: spichlerz 60 px przy 68 px najwyższego domu ludu, 0,88): hala ze ścianami 3,6 m, kalenica 6,3 m przy 7,3 m domu miejskiego (0,86). Zdobienia skromne jak przy magazynie (R-018 punkt 5a): malowany meander pod okapem, antefiksy, palmety na szczytach; życie przy budynku: bluszcz, dzban z wodą, donica, worki w przejściu.
 7c. Historie (rozdz. 5): drewniany, kamienny, z żurawiem; przegrody i ich czytelność te same w każdej; historię wybiera id budynku (`boot.gd` `building_story`, `BUILDING_STORIES`), każda ma własną ruinę.
 7b. Spichlerz się nie obraca (domy tak, R-018 punkt 8): dziedziniec z przegrodami zawsze od strony kamery, żeby było go widać z góry.
