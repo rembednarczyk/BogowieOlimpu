@@ -18,6 +18,7 @@ import bo_asset as A
 from bo_detail import finishing, t
 import bo_detail as D
 import bo_garden as G
+from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
 CX, CY = 2.0, 2.0  # the basin's middle
 PAVE = 0.12  # the paving's top (a slab at least 75 % of a stone's 14 cm, R-019)
@@ -110,6 +111,7 @@ def _along_time(path, times):
                 best, at = e, times[k] + (times[k + 1] - times[k]) * f
         return at
     return fn
+@makes("water")
 
 
 def stream(b, pts, times, speeds, r, sides=6, into=None):
@@ -153,6 +155,7 @@ def jet(b, p0, p1, height, r, n=10, sides=6, into="basin"):
     v0 = ((p1[0] - p0[0]) / T, (p1[1] - p0[1]) / T, vz)
     pts, times, speeds, _ = flight(p0, v0, p1[2], n)
     return stream(b, pts, times, speeds, r, sides, into)
+@makes("water")
 
 
 def _pools(b, story):
@@ -346,6 +349,7 @@ def _lion_head(b, x, y, z, ux, uy, size):
     return tuple(p[k] - w[k] * 0.012 * S for k in range(3))  # inside the open mouth: the water comes out of it
 
 
+@makes("water")
 @finishing
 def _tilted_bowl(b, x, y, z, ux, uy):
     """A bronze bowl tilted out from a wall facing (ux, uy) on a marble console (z its foot): a pipe in the wall

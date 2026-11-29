@@ -26,6 +26,7 @@ import bo_collapse as C  # noqa: E402
 import bo_sculpt as K  # noqa: E402
 from bo_detail import t  # noqa: E402
 from bo_asset import FOUNDATION, WALLS, ROOF, M  # noqa: E402
+from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
 MODELS = {}
 
@@ -145,6 +146,7 @@ def _fire(b, x, y):
         return
     if b.detail:
         b.lathe(t(x), t(y), 0, [(t(0.24), 0), (t(0.26), t(0.04)), (t(0.19), t(0.06))], "stone", sides=20, stage=0.2)
+@makes("cloth", "hide")
 
 
 def _ridge_tent(b, rng, x0, y0, x1, y1, eave, ridge, roof_part, wall_part):
@@ -210,6 +212,7 @@ def _ridge_tent(b, rng, x0, y0, x1, y1, eave, ridge, roof_part, wall_part):
             b.prop("peg %.1f %.1f" % (gx, gy), t(gx - 0.03), t(gy - 0.03), 0, t(gx + 0.03), t(gy + 0.03), t(0.13))
     _fire(b, dc, mid)
     return (x0 - 0.17, y0 - 0.14, x1 + 0.17, y1 + 0.14), dc
+@makes("cloth", "hide")
 
 
 def _round_tent(b, rng, cx, cy, r, h, roof_part, wall_part):
@@ -259,6 +262,7 @@ def _round_tent(b, rng, cx, cy, r, h, roof_part, wall_part):
                     tint=rng.uniform(0.3, 0.7))
     _fire(b, cx, cy)
     return (cx - r - 0.06, cy - r - 0.06, cx + r + 0.06, cy + r + 0.06), cx
+@makes("cloth", "hide")
 
 
 def _lean_to(b, rng, x0, y0, x1, y1, hb, hf, roof_part, wall_part):
@@ -440,7 +444,7 @@ def row_house(b, rng, story=None):
         S.vine_canopy(b, 0.5, 3.5, 3.4, zu + hu - 0.2, 0.52, rng, root=(3.7, 3.56))
     # Level 6 (2026-11-28): a step above the flat in detail too: a painted frieze under a cornice, a meander
     # on the front, antefixes along the eaves and acroteria on the gables.
-    b.box(t(0.37), t(0.37), t(zu + hu - 0.3), t(3.26), t(3.06), t(0.16), "cloth", stage=0.66, plaster=True)
+    b.box(t(0.37), t(0.37), t(zu + hu - 0.3), t(3.26), t(3.06), t(0.16), "red_paint", stage=0.66, plaster=True)
     if b.detail:
         D.meander(b, 0.45, 3.425, 3.15, zu + hu - 0.295, along_x=True, outward=1, unit=0.055, part="ochre", stage=0.67)
         D.cornice(b, 0.4, 0.4, 3.2, 3.0, zu + hu - 0.14, stage=0.68)
@@ -498,14 +502,16 @@ def flat(b, rng, story=None):
         _acroteria(b, 0.35, 0.35, 3.3, 1.5, top(4.57), 0.7 * D.ROOF_STEEP, 0.16)
     b.box(t(1.7), t(2.6), 0, t(0.6), t(0.6), t(0.15), "stone", stage=0.05)  # the yard's paving and its well
     b.solid("well", t(1.7), t(2.6), 0, t(2.3), t(3.2), t(1.4))
-    b.lathe(t(2.0), t(2.9), 0, [(t(0.28), 0), (t(0.29), t(0.5)), (t(0.31), t(0.55)), (t(0.2), t(0.55))], "stone",
-            sides=24 if b.detail else 6, stage=0.3, top="water")
+    with b.making("water"):
+        b.lathe(t(2.0), t(2.9), 0, [(t(0.28), 0), (t(0.29), t(0.5)), (t(0.31), t(0.55)), (t(0.2), t(0.55))], "stone",
+                sides=24 if b.detail else 6, stage=0.3, top="water")
     if b.detail:  # the well's frame, its beam and the rope to the bucket
         for px in (1.74, 2.26):
             b.log((t(px), t(2.9), t(0.55)), (t(px), t(2.9), t(1.3)), t(0.025), sides=8, stage=0.35)
         b.log((t(1.7), t(2.9), t(1.3)), (t(2.3), t(2.9), t(1.3)), t(0.03), sides=10, stage=0.35)
         b.tube_path([(t(2.0), t(2.9), t(1.28)), (t(2.0), t(2.9), t(0.8))], t(0.006), "rope", sides=5, stage=0.35)
-        b.lathe(t(2.0), t(2.9), t(0.66), [(t(0.07), 0), (t(0.09), t(0.14))], "wood", sides=14, stage=0.35, top="water")
+        with b.making("water"):
+            b.lathe(t(2.0), t(2.9), t(0.66), [(t(0.07), 0), (t(0.09), t(0.14))], "wood", sides=14, stage=0.35, top="water")
     with D.goods(b, "food"):
         D.sack(b, 1.62, 2.15, scale=0.6, rng=rng)
         D.basket(b, 2.38, 2.15, "olives", scale=0.6, rng=rng)
@@ -544,7 +550,7 @@ def city_house(b, rng, story=None):
           doors=[("s", 1.25, 0.95, 2.0 if d1 == 0 else 1.85)], windows=[("e", 0.9, 0.4, 1.3, 0.5), ("w", 0.9, 0.4, 1.3, 0.5)])
     _room(b, rng, 0.3, 0.3, 3.4, 2.4, up(2.95), 2.2 + d2, plaster="plaster", windows=[("s", 0.6), ("s", 1.5), ("s", 2.4),
           ("e", 0.9), ("w", 0.9), ("n", 1.5)], stage=(0.5, 0.68), ornate=True)
-    b.box(t(0.27), t(0.27), t(up(2.85)), t(3.46), t(2.46), t(0.16), "cloth", stage=0.5, plaster=True)  # red frieze
+    b.box(t(0.27), t(0.27), t(up(2.85)), t(3.46), t(2.46), t(0.16), "red_paint", stage=0.5, plaster=True)  # red frieze
     if b.detail:
         D.meander(b, 0.32, 2.745, 3.36, up(2.865), along_x=True, outward=1, unit=0.06, part="ochre", stage=0.52)
         D.cornice(b, 0.3, 0.3, 3.4, 2.4, top(5.0), stage=0.66)
@@ -742,9 +748,10 @@ def _granary_crane(b, rng):
     b.loop = 3
     b.lathe(t(px), t(py), t(load_top - 0.06), [(t(0.025), 0), (t(0.025), t(0.06))], "iron", sides=6, stage=0.9)
     for k, (dx, dy, dz) in enumerate(((-0.13, 0.0, 0.0), (0.13, 0.0, 0.0), (0.0, 0.0, 0.24))):
-        b.lathe(t(px + dx), t(py + dy), t(ground + dz), [(t(0.09), 0), (t(0.16), t(0.12)), (t(0.13), t(0.26)),
-                                                         (t(0.05), t(0.32))], "linen", sides=10, stage=0.9,
-                tint=rng.uniform(0.3, 0.7))
+        with b.making("cloth"):
+            b.lathe(t(px + dx), t(py + dy), t(ground + dz), [(t(0.09), 0), (t(0.16), t(0.12)), (t(0.13), t(0.26)),
+                                                             (t(0.05), t(0.32))], "linen", sides=10, stage=0.9,
+                    tint=rng.uniform(0.3, 0.7))
     if b.detail:
         b.tube_path([(t(px - 0.25), t(py), t(ground + 0.05)), (t(px), t(py), t(load_top - 0.06)),
                      (t(px + 0.25), t(py), t(ground + 0.05))], t(0.01), "rope", sides=4, stage=0.9)
@@ -1047,7 +1054,7 @@ def flat_bold(b, rng, story=None):
           windows=[("n", 0.5)], stage=(0.45, 0.6))
     _room(b, rng, 1.4, 0.4, 1.4, 2.9, 4.1, 1.3, plaster="plaster", windows=[("s", 0.48, 0.42, 0.5, 0.45)],
           stage=(0.6, 0.66), ornate=True)
-    b.box(t(1.37), t(0.37), t(4.05), t(1.46), t(2.96), t(0.12), "cloth", stage=0.6, plaster=True)  # a red band
+    b.box(t(1.37), t(0.37), t(4.05), t(1.46), t(2.96), t(0.12), "red_paint", stage=0.6, plaster=True)  # a red band
     ridge = D.tiled_roof(b, 1.4, 0.4, 1.4, 2.9, 5.4, 0.8, rng, along_x=False, overhang=0.34, antefix=True)
     D.chimney_pot(b, 2.1, 1.2, ridge(1.2), rng, scale=1.1)
     # East wing: two storeys.
@@ -1180,6 +1187,7 @@ def _farm_life(b, rng, crop):
     else:
         D.basket(b, 1.05, 1.975, crop, scale=0.42, rng=rng, name="crop basket")
     D.potted_plant(b, 0.15, 1.93, scale=0.38, rng=rng, name="corner pot")
+@makes("straw", "plant")
 
 
 def _farm_story(b, rng, story):

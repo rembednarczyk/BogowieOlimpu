@@ -20,6 +20,7 @@ import random
 
 import bo_detail as D
 from bo_detail import t
+from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
 TOWER = (0.45, 0.5, 2.1, 1.9)  # x, y, w, d of the tower's walls
 THICK = 0.36
@@ -85,6 +86,7 @@ def gallery(b, rng):
         b.solid("tie beam", t(px), t(gy0 + 0.1), t(top), t(px + 0.1), t(gy1 - 0.1), t(top + 0.1), block="gallery")
         b.cbox(t(px), t(gy0 + 0.1), t(top), t(0.1), t(gy1 - gy0 - 0.2), t(0.1), t(0.012), "dark_wood", stage=0.63)
     return top + 0.1, (gx0, gy0, gx1, gy1)
+@makes("cloth")
 
 
 def pennant(b, rng):
@@ -269,8 +271,9 @@ def story(b, rng, name):
             a = rng.uniform(0, 2 * math.pi)
             rr = rng.uniform(0.0, 0.17)
             part = ("embers", "embers", "dark_wood")[k % 3]
-            b.cbox(t(bx + rr * math.cos(a) - 0.04), t(by + rr * math.sin(a) - 0.04), t(0.76), t(0.08), t(0.08),
-                   t(rng.uniform(0.04, 0.1)), t(0.012), part, stage=0.95)
+            with b.making("fire"):
+                b.cbox(t(bx + rr * math.cos(a) - 0.04), t(by + rr * math.sin(a) - 0.04), t(0.76), t(0.08), t(0.08),
+                       t(rng.uniform(0.04, 0.1)), t(0.012), part, stage=0.95)
         D.woodpile(b, 2.78, 0.82, rng, along_x=True, length=0.55, depth=0.4, height=0.6, name="woodpile")  # its block east
     else:  # stocks for wrongdoers on a low platform south of the window, a whitewashed notice board north of it
         b.prop("notice board", t(2.78), t(1.26), 0, t(3.5), t(1.46), t(1.95))  # north of the window, facing south

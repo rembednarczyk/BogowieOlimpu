@@ -21,6 +21,7 @@ import random
 
 import bo_detail as D
 from bo_detail import t
+from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
 HALL = (0.5, 0.4, 7.0, 2.2)  # x, y, w, d of the hall's walls
 BASE = 0.3  # the socle and the portico's floor
@@ -100,6 +101,7 @@ def yard_wall(b, rng):
         b.cbox(t(GATE[0] + 0.08), t(yy), 0, t(GATE[1] - GATE[0] - 0.16), t(hh - 0.02), t(0.11), t(0.01), "stone",
                stage=0.1, tint=g.uniform(0.35, 0.65))
         yy += hh
+@makes("fire", "water")
 
 
 def cauldron(b, rng):
@@ -137,6 +139,7 @@ def cauldron(b, rng):
         return {1: Matrix.Translation(c) @ Matrix.Rotation(a, 4, "Z") @ Matrix.Translation(-c)}
     b.loop_anim = (PERIOD, pose)
     b.loop_allow = ("cauldron",)  # the paddle stirs inside its own cauldron
+@makes("water")
 
 
 def spring(b, rng):
@@ -198,7 +201,7 @@ def story(b, rng, name):
         for k in range(8 if b.detail else 3):  # bundles hung head down
             y = 5.78 + k * (1.35 / (7 if b.detail else 2))
             b.tube_path(_T([(7.03, y, 1.43), (7.03, y, 1.28)]), t(0.005), "rope", sides=4, stage=0.95)
-            with b.making("plant"):
+            with b.making("plant", "straw"):
                 b.lathe(t(7.03), t(y), t(0.98), [(t(0.0), 0), (t(0.07), t(0.12)), (t(0.05), t(0.26)), (t(0.02), t(0.3))],
                         ("leaves", "hay", "flower_yellow")[k % 3], sides=8, stage=0.95, tint=rng.uniform(0.3, 0.7))
     elif name == "baths":  # a stone tub of water, towels drying on a line
@@ -220,8 +223,9 @@ def story(b, rng, name):
             for wx0, wy0, wx1, wy1 in ((x0 - 0.02, y0 - 0.02, x1 + 0.02, y0 + wall), (x0 - 0.02, y1 - wall, x1 + 0.02, y1 + 0.02),
                                        (x0 - 0.02, y0 + wall, x0 + wall, y1 - wall), (x1 - wall, y0 + wall, x1 + 0.02, y1 - wall)):
                 b.cbox(t(wx0), t(wy0), t(zt), t(wx1 - wx0), t(wy1 - wy0), t(0.04), t(0.015), "marble", stage=0.43)
-        b.box(t(x0 + wall), t(y0 + wall), t(zf + 0.11), t(x1 - x0 - 2 * wall), t(y1 - y0 - 2 * wall), t(zt - 0.1 - zf - 0.11),
-              "water", stage=0.95)
+        with b.making("water"):
+            b.box(t(x0 + wall), t(y0 + wall), t(zf + 0.11), t(x1 - x0 - 2 * wall), t(y1 - y0 - 2 * wall), t(zt - 0.1 - zf - 0.11),
+                  "water", stage=0.95)
         b.solid("tub step", t(5.62), t(6.47), 0, t(6.02), t(6.72), t(0.22), block="tub step")
         b.cbox(t(5.62), t(6.47), 0, t(0.4), t(0.25), t(0.22), t(0.02), "stone", stage=0.4, tint=0.55)
         D.hydria(b, 6.4, 6.95, scale=0.8, rng=rng, name="tub jar")  # east of the step
@@ -272,8 +276,9 @@ def story(b, rng, name):
         if b.detail:
             for k in range(4):  # embers of incense in its bowl
                 a = k * math.pi / 2 + 0.3
-                b.cbox(t(tx + 0.04 * math.cos(a) - 0.02), t(ty + 0.04 * math.sin(a) - 0.02), t(0.97), t(0.04), t(0.04),
-                       t(0.03), t(0.006), "embers", stage=0.96, tint=(0.3, 0.7)[k % 2])
+                with b.making("fire"):
+                    b.cbox(t(tx + 0.04 * math.cos(a) - 0.02), t(ty + 0.04 * math.sin(a) - 0.02), t(0.97), t(0.04), t(0.04),
+                           t(0.03), t(0.006), "embers", stage=0.96, tint=(0.3, 0.7)[k % 2])
 
 
 STORIES = {"herbs": "zielarski: podwyższone grządki ziół i stojak z suszącymi się pękami",

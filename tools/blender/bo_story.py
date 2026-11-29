@@ -87,6 +87,7 @@ def _p(along_x, x, y, a, o, z):
     return (t(x + a), t(y + o), t(z)) if along_x else (t(x + o), t(y + a), t(z))
 
 
+@makes("wool")
 @finishing
 def fleece_rack(b, x, y, along_x, rng, name):
     """Two forked posts and a pole, fleeces hung over it to dry, a tuft or two fallen below."""
@@ -140,6 +141,7 @@ def wattle_fence(b, x, y, along_x, rng, name, length=1.3):
         b.tube_path(pts, t(0.011), "bark", sides=5, stage=0.86, tint=rng.uniform(0.3, 0.7))
 
 
+@makes("hide")
 @finishing
 def crook(b, x, y, along_x, rng, name):
     """A shepherd's crook stood up with a bell and a goatskin water bag hung on it."""
@@ -378,6 +380,7 @@ def _pt(p):
     return tuple(t(v) for v in p)
 
 
+@makes("cloth")
 @finishing
 def skeins(b, p0, p1, rng, name="skeins", pole=True, drop=0.42, out=(0.0, 0.0), pad=0.05):
     """Skeins of dyed wool hung over a pole (or over a rail when `pole` is False) from p0 to p1: each a long
@@ -416,6 +419,7 @@ def skeins(b, p0, p1, rng, name="skeins", pole=True, drop=0.42, out=(0.0, 0.0), 
             b.tube_path([_pt(q) for q in pts], t(0.012), colour, sides=5, stage=0.9, tint=rng.uniform(0.4, 0.8))
 
 
+@makes("cloth")
 @finishing
 def awning(b, x0, x1, y, z, depth, drop, rng, name="awning", poles=False, pots=4, stripes=("cloth", "linen")):
     """A striped awning out from the wall (its face at y, facing +y) at height z, `depth` out and `drop` lower
@@ -494,6 +498,7 @@ def vine_canopy(b, x0, x1, y, z, depth, rng, root, name="vine"):
                 "grape", sides=8, stage=0.92, tint=0.3, smooth=2, shape=lambda a: 1.0 + 0.15 * abs(math.sin(3 * a)))
 
 
+@makes("cloth")
 @finishing
 def swag(b, p0, p1, drop, part, rng, name="swag"):
     """A dyed cloth hung between two points, falling in a curve, its folds down the middle."""
@@ -561,6 +566,7 @@ def hanging_pots(b, x0, x1, y, z, rng, n=3, name="hung pots"):
                         0.35, 0.6, "dark_wood", 0.92, steps=2)
 
 
+@makes("wine")
 @finishing
 def krater(b, x, y, z, rng, scale=1.0, name="krater"):
     """A big painted mixing bowl on a foot, two handles: black glaze, a red band, a stone plinth under it."""
@@ -574,7 +580,7 @@ def krater(b, x, y, z, rng, scale=1.0, name="krater"):
     b.lathe(t(x), t(y), t(z + 0.12), [(t(r * a), t(h * c)) for a, c in ctrl], "roof_tile", sides=32, stage=0.9,
             top="wine", smooth=3)
     D._painted_band(b, x, y, z + 0.12, h, r, ctrl, 0.5, 0.88, "black_glaze", 0.9)
-    D._painted_band(b, x, y, z + 0.12, h, r, ctrl, 0.42, 0.46, "cloth", 0.9, steps=1)
+    D._painted_band(b, x, y, z + 0.12, h, r, ctrl, 0.42, 0.46, "red_paint", 0.9, steps=1)
     for side in (-1, 1):
         pts = [(x + side * r * 0.8, y, z + 0.12 + h * 0.55), (x + side * r * 1.25, y, z + 0.12 + h * 0.6),
                (x + side * r * 1.25, y, z + 0.12 + h * 0.8), (x + side * r * 0.95, y, z + 0.12 + h * 0.85)]

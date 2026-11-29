@@ -19,6 +19,7 @@ import random
 
 import bo_detail as D
 from bo_detail import t
+from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
 HOUSE = (0.3, 0.3, 2.4, 1.7)  # x, y, w, d of the office's walls
 WALL_Z, WALL_H = 0.25, 2.3  # on its socle; 2.3 m so the wreath over the door hangs below the eave's shadow (the eave hides about 0.3 m of wall from the camera)
@@ -31,6 +32,7 @@ PERIOD = 3.0  # a turn of the stone (s)
 
 def _T(pts):
     return [tuple(t(c) for c in p) for p in pts]
+@makes("water")
 
 
 def grindstone(b, rng):
@@ -97,6 +99,7 @@ def grindstone(b, rng):
         return {1: Matrix.Translation(c) @ Matrix.Rotation(a, 4, "X") @ Matrix.Translation(-c)}
     b.loop_anim = (PERIOD, pose)
     b.loop_allow = ("grindstone",)  # the stone turns in its own frame
+@makes("hide")
 
 
 def _bucket(b, x, y, z, rng):

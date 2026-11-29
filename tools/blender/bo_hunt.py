@@ -51,6 +51,7 @@ def _head_matrix(x, y, z, facing, tilt):
     turn = {"s": Matrix.Rotation(math.pi / 2 + tilt, 4, "X"), "e": Matrix.Rotation(math.pi / 2 + tilt, 4, "Y"),
             "d": Matrix.Rotation(math.pi, 4, "X")}[facing]
     return Matrix.Translation((t(x), -t(y), t(z))) @ turn
+@makes("hide")
 
 
 def boar_head(b, x, y, z, facing="s", scale=1.0, tilt=0.35, rng=None):
@@ -111,6 +112,7 @@ def _plaque(b, x, y, z, facing="s"):
         b.cbox(t(x - 0.12), t(y), t(z - 0.15), t(0.24), t(0.04), t(0.3), t(0.012), "dark_wood", stage=0.94, tint=0.4)
     else:
         b.cbox(t(x), t(y - 0.12), t(z - 0.15), t(0.04), t(0.24), t(0.3), t(0.012), "dark_wood", stage=0.94, tint=0.4)
+@makes("hide")
 
 
 def deer_head(b, x, y, z, facing="s", scale=1.0, tilt=0.35, rng=None, antlers=True):
@@ -166,7 +168,7 @@ def deer_head(b, x, y, z, facing="s", scale=1.0, tilt=0.35, rng=None, antlers=Tr
     _place_since(b, m, _head_matrix(x, y, z, facing, tilt if facing != "d" else 0.0))
 
 
-@makes("food")
+@makes("food", "hide", "wool")
 def butchery(b, rng, prey="boar"):
     """The gallows with the boar, the hams and the skull; the chopping block with its cleaver and cuts. Groups 1
     (the cleaver) and 2 (the boar and its rope) of the work loop."""
@@ -289,7 +291,7 @@ def butchery(b, rng, prey="boar"):
     b.loop_allow = ("gallows", "chopping block")  # the boar on its own gallows, the cleaver in its own block
 
 
-@makes("food")
+@makes("food", "straw")
 def meat_cart(b, rng, prey="boar"):
     """The meat waiting to be carried off (owner 2026-11-29; the reference's overlay of waiting meat): a two-wheeled
     handcart of boards in the plot's south-east corner, its shafts to the path, straw on its bed and on it a side
@@ -329,6 +331,7 @@ def meat_cart(b, rng, prey="boar"):
             else:
                 b.box(t(lx), t(ry), t(zm), t(0.14), t(rd), t(0.08), part, stage=0.99)
             b.store = None
+@makes("hide", "water")
 
 
 def story(b, rng, name, prey="boar"):

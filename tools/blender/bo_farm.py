@@ -29,6 +29,7 @@ def plots():
     x0, y0, x1, y1 = FIELD
     w = (x1 - x0) / PLOTS
     return [(x0 + k * w + 0.03, y0, x0 + (k + 1) * w - 0.03, y1) for k in range(PLOTS)]
+@makes("soil")
 
 
 def ground(b, rng):
@@ -202,6 +203,7 @@ def _pour_lip():
 
 def _T(pts):
     return [tuple(t(c) for c in p) for p in pts]
+@makes("water")
 
 
 def _drop(b, c, r):
@@ -214,6 +216,7 @@ def _drop(b, c, r):
           b.bm.faces.new((vs[1], vs[3], vs[2])), b.bm.faces.new((vs[2], vs[3], vs[0]))]
     b._tag(fs, "water", 0.99, False, False, 0.0, (0, 0))
     b.water(fs, drop=True)
+@makes("water")
 
 
 def well_sweep(b, rng):
@@ -358,6 +361,7 @@ def well_sweep(b, rng):
         return {1: yaw, 2: pole, 3: rope, 4: bucket, 5: water, 6: stream, **splash}
     b.loop_anim = (PERIOD, pose)
     b.loop_allow = ("well", "sweep post")  # the bucket dips into its well, the head turns on its post
+@makes("grain", "straw")
 
 
 def sheaf(b, x, y):
@@ -371,7 +375,7 @@ def sheaf(b, x, y):
         foot = (x + r0 * math.cos(a), y + r0 * math.sin(a) * 0.8, 0.013)
         waist = (x + 0.02 * math.cos(a), y + 0.02 * math.sin(a), 0.4)
         head = (x + r1 * math.cos(a), y + r1 * math.sin(a) * 0.8, g.uniform(0.75, 0.85))
-        b.tube_path(_T([foot, waist, head]), t(0.012), "thatch", sides=4, stage=0.95, tint=g.uniform(0.5, 0.8))
+        b.tube_path(_T([foot, waist, head]), t(0.012), "hay", sides=4, stage=0.95, tint=g.uniform(0.5, 0.8))  # the stalks: straw
         if b.detail:
             b.strand(tuple(t(c) for c in head), (t(head[0] + 0.01 * math.cos(a)), t(head[1] + 0.01 * math.sin(a)),
                      t(head[2] + 0.09)), t(0.022), "grain", stage=0.95, tint=g.uniform(0.4, 0.8))

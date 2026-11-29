@@ -29,6 +29,7 @@ import bo_detail as D
 import bo_sculpt as K
 from bo_detail import t
 from bo_garden import _slab
+from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
 PAVE = 0.12  # the square's slabs: at least 3/4 of stone's 14 cm (R-019)
 LANE = 2.0
@@ -99,6 +100,7 @@ Z0 = PAVE
 COUNTER = (0.5, 1.95, 3.5, 2.55)  # x0, y0, x1, y1: in the open, before the awning
 TOP = Z0 + 0.85  # the counter's top
 FRONT = (0.55, 2.8, 3.45, 3.55)  # the ground before the counter, for baskets and jars
+@makes("cloth", "hide")
 
 
 def _awning(b, good, rng):
@@ -132,6 +134,7 @@ def _awning(b, good, rng):
             y = front_y + 0.125
             K.plate(b, [(xa, y, front_z), (xb, y, front_z), (xm, y, front_z - 0.14)], (0, 1, 0), 0.006,
                     colour if (k // 2) % 2 == 0 else "linen", stage=0.6, tint=0.5)
+@makes("cloth")
 
 
 def _counter(b, good, rng):
@@ -1061,6 +1064,7 @@ def _sign(good):
     return [("linen", [(-0.12, -0.22), (0.0, -0.22), (0.03, -0.05), (0.16, -0.02), (0.19, 0.05), (0.12, 0.1),
                        (0.03, 0.15), (-0.02, 0.2), (-0.07, 0.12), (-0.12, 0.0)]),
             ("linen", [(-0.03, 0.17), (0.0, 0.29), (0.02, 0.18)])]
+@makes("cloth", "hide")
 
 
 def _banner(b, good):
@@ -1081,6 +1085,7 @@ def _banner(b, good):
             K.plate(b, pts, (0, side, 0), 0.002, part, stage=0.63, tint=0.5)
 
 
+@makes("cloth")
 @D.finishing
 def _story(b, good, story, rng):
     colour = STRIPES[good]

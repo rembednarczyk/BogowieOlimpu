@@ -11,8 +11,9 @@ Each material:
   density    kg/m³ (a piece's weight: its size x the class's fill x this)
   coat       True: laid over other pieces (plaster, paint, mortar): built thin as it is, it goes with what it lies on
              when it falls, and only then counts as its thickness (the wall behind it)
-  only       "plant" or "food": a material of that thing only (a flower, a fruit, a fish), laid only inside a function
-             marked bo_asset.makes(...) or `with b.making(...)`, or as a good or a store (B-036)
+  only       the one kind of thing it is (plant, food, cloth, wool, hide, straw, reed, water, wine, oil, grain, salt,
+             fire, soil): laid only inside a function marked bo_asset.makes(<kind>) or `with b.making(<kind>)`, or as
+             a good or a store (B-036); the materials of walls, wood, metal, tiles and the coats have none
   tears      True: a sheet that tears and burns through when the building is damaged or on fire (thatch, cloth,
              hides, hay, wool): building.gdshader's `soft` list, kept equal to it by check_models.py
   shape      what a piece of it is, in words (for the style guide)
@@ -50,21 +51,21 @@ MATERIALS = {
     "roof_slate": dict(cls="tile", thickness=0.010, density=2800, coat=False, shape="slate-blue glazed tile"),
     "roof_gold": dict(cls="tile", thickness=0.012, density=2000, coat=False, shape="gold glazed tile"),
     "roof_patina": dict(cls="tile", thickness=0.012, density=2000, coat=False, shape="green glazed tile"),
-    "thatch": dict(cls="soft", thickness=0.12, density=250, coat=False, tears=True, shape="reed thatch, a layer; tears into mats"),
+    "thatch": dict(cls="soft", thickness=0.12, density=250, coat=False, only="reed", tears=True, shape="reed thatch, a layer; tears into mats"),
     # Wood
     "wood": dict(cls="wood", thickness=0.07, density=650, coat=False, shape="board, beam, post; never splits"),
     "dark_wood": dict(cls="wood", thickness=0.07, density=750, coat=False, shape="oak board, door, lintel"),
     "bark": dict(cls="wood", thickness=0.10, density=600, coat=False, shape="a log with its bark"),
     "end_grain": dict(cls="wood", thickness=0.10, density=650, coat=False, shape="the cut end of a log"),
     # Cloth, hides, plants
-    "cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, tears=True, shape="woven wool, an awning, a canvas"),
-    "linen": dict(cls="soft", thickness=0.004, density=500, coat=False, tears=True, shape="linen, laundry, a tent"),
-    "sky_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, tears=True, shape="dyed cloth (blue)"),
-    "sage_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, tears=True, shape="dyed cloth (green)"),
-    "hide": dict(cls="soft", thickness=0.008, density=900, coat=False, tears=True, shape="a tanned hide"),
+    "cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, only="cloth", tears=True, shape="woven wool, an awning, a canvas"),
+    "linen": dict(cls="soft", thickness=0.004, density=500, coat=False, only="cloth", tears=True, shape="linen, laundry, a tent"),
+    "sky_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, only="cloth", tears=True, shape="dyed cloth (blue)"),
+    "sage_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, only="cloth", tears=True, shape="dyed cloth (green)"),
+    "hide": dict(cls="soft", thickness=0.008, density=900, coat=False, only="hide", tears=True, shape="a tanned hide"),
     "rope": dict(cls="soft", thickness=0.02, density=600, coat=False, shape="a rope, a cord"),
-    "leaves": dict(cls="soft", thickness=0.003, density=600, coat=False, shape="leaves, a vine, ivy"),
-    "grass": dict(cls="soft", thickness=0.003, density=500, coat=False, shape="grass blades"),
+    "leaves": dict(cls="soft", thickness=0.003, density=600, coat=False, only="plant", shape="leaves, a vine, ivy"),
+    "grass": dict(cls="soft", thickness=0.003, density=500, coat=False, only="plant", shape="grass blades"),
     "flower_red": dict(cls="soft", thickness=0.003, density=500, coat=False, only="plant", shape="flowers"),
     "flower_yellow": dict(cls="soft", thickness=0.003, density=500, coat=False, only="plant", shape="flowers"),
     "flower_white": dict(cls="soft", thickness=0.003, density=500, coat=False, only="plant", shape="flowers"),
@@ -89,28 +90,31 @@ MATERIALS = {
     "rose_stone": dict(cls="masonry", thickness=0.14, density=2650, coat=False, shape="rose limestone slab (a square's pattern)"),
     "teal_stone": dict(cls="masonry", thickness=0.14, density=2700, coat=False, shape="turquoise stone slab (a square's pattern)"),
     "green_stone": dict(cls="masonry", thickness=0.14, density=2750, coat=False, shape="green stone slab (a square's pattern)"),
-    "saffron_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, tears=True, shape="dyed cloth (saffron), an awning"),
+    "saffron_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, only="cloth", tears=True, shape="dyed cloth (saffron), an awning"),
     "orange_clay": dict(cls="tile", thickness=0.012, density=1900, coat=False, shape="an orange-fired amphora (oil)"),
     "purple_clay": dict(cls="tile", thickness=0.012, density=1900, coat=False, shape="a purple-slipped amphora (wine)"),
-    "soil": dict(cls="loose", thickness=0.0, density=1300, coat=False, shape="tilled earth, ridges and furrows; settles, does not tumble"),
+    "soil": dict(cls="loose", thickness=0.0, density=1300, coat=False, only="soil", shape="tilled earth, ridges and furrows; settles, does not tumble"),
     "black_glaze": dict(cls="tile", thickness=0.002, density=1900, coat=True, shape="black glaze painted on a pot: a key, bands"),
-    "hay": dict(cls="soft", thickness=0.003, density=80, coat=False, tears=True, shape="dried grass, loose in a stack or bound in a bale; tears apart, light"),
+    "hay": dict(cls="soft", thickness=0.003, density=80, coat=False, only="straw", tears=True, shape="dried grass, loose in a stack or bound in a bale; tears apart, light"),
     "sandstone": dict(cls="masonry", thickness=0.14, density=2300, coat=False, shape="grey sandstone: a grindstone, a whetstone"),
     "brick": dict(cls="masonry", thickness=0.065, density=1900, coat=False, shape="fired brick 28 x 14 x 6.5 cm, laid in courses with lime mortar"),
     "metal_paint": dict(cls="metal", thickness=0.0005, density=1500, coat=True, shape="paint on bronze: a shield's device; falls with its metal"),
-    "purple_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, tears=True, shape="dyed cloth (purple), an awning"),
+    "purple_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, only="cloth", tears=True, shape="dyed cloth (purple), an awning"),
     # What fills vessels and sacks
-    "grain": dict(cls="loose", thickness=0.0, density=750, coat=False, shape="grain in bulk; spills, does not tumble"),
-    "water": dict(cls="liquid", thickness=0.0, density=1000, coat=False, shape="water; drains away when it falls"),
-    "wine": dict(cls="liquid", thickness=0.0, density=990, coat=False, shape="wine; drains away when it falls"),
-    "oil": dict(cls="liquid", thickness=0.0, density=920, coat=False, shape="olive oil; drains away when it falls"),
+    "grain": dict(cls="loose", thickness=0.0, density=750, coat=False, only="grain", shape="grain in bulk; spills, does not tumble"),
+    "water": dict(cls="liquid", thickness=0.0, density=1000, coat=False, only="water", shape="water; drains away when it falls"),
+    "wine": dict(cls="liquid", thickness=0.0, density=990, coat=False, only="wine", shape="wine; drains away when it falls"),
+    "oil": dict(cls="liquid", thickness=0.0, density=920, coat=False, only="oil", shape="olive oil; drains away when it falls"),
     # The R-019 audit (owner, 2026-11-29): pieces that had a material only for its colour get their own.
-    "embers": dict(cls="loose", thickness=0.0, density=250, coat=False, shape="embers and charcoal heaped on a hearth; settle, do not tumble"),
-    "salt": dict(cls="loose", thickness=0.0, density=1200, coat=False, shape="coarse salt in a heap or a crust; spills"),
+    "embers": dict(cls="loose", thickness=0.0, density=250, coat=False, only="fire", shape="embers and charcoal heaped on a hearth; settle, do not tumble"),
+    "salt": dict(cls="loose", thickness=0.0, density=1200, coat=False, only="salt", shape="coarse salt in a heap or a crust; spills"),
     "painted_wood": dict(cls="wood", thickness=0.03, density=650, coat=False, shape="a painted board (teal): a door, a shutter"),
     "painted_wood_ochre": dict(cls="wood", thickness=0.03, density=650, coat=False, shape="a painted board (ochre): a shutter"),
-    "wool": dict(cls="soft", thickness=0.03, density=250, coat=False, tears=True, shape="raw wool and pale fur: a fleece, a bale, wool on a distaff, a deer's rump [ZAŁOŻENIE density]"),
-    "dark_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, tears=True, shape="dark-dyed wool, horsehair: a crest, a banner's cut-out"),
+    "wool": dict(cls="soft", thickness=0.03, density=250, coat=False, only="wool", tears=True, shape="raw wool and pale fur: a fleece, a bale, wool on a distaff, a deer's rump [ZAŁOŻENIE density]"),
+    "dark_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, only="cloth", tears=True, shape="dark-dyed wool, horsehair: a crest, a banner's cut-out"),
+    "red_paint": dict(cls="masonry", thickness=0.10, density=1700, coat=True, shape="red paint on plaster or a pot: a frieze, a band"),
+    "sponge": dict(cls="soft", thickness=0.05, density=100, coat=False, only="sponge", shape="a dried sea sponge, light and full of holes"),
+    "black_paint": dict(cls="masonry", thickness=0.10, density=1500, coat=True, shape="black paint on wood or plaster: an eye's outline, a line"),
 }
 
 THICKNESS = {name: m["thickness"] for name, m in MATERIALS.items()}

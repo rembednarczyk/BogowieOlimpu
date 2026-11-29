@@ -597,6 +597,7 @@ def _gables(b, x, y, w, d, z, rise, along_x, part, stage, sides=(-1, 1)):
             else:
                 eave = x if sides[0] < 0 else x + w
                 tri([(t(eave), t(gy), t(z)), (t(mid), t(gy), t(z)), (t(mid), t(gy), t(top))])
+@makes("reed")
 
 
 def thatch_roof(b, x, y, w, d, z, rise, rng, hip=0.3, along_x=True, overhang=0.35, stage=(0.65, 0.95), layers=6):
@@ -698,6 +699,7 @@ def _far_body(b, x, y, z, r, h, profile, part, sides=8, stage=0.9, top=None, tin
     """The far view (LOD1) of a round piece: the close view's outline in a few points and sides (radius and
     height fractions of r and h), so it stays in the far view at the same size (2026-11-28: far budget 5000)."""
     b.lathe(t(x), t(y), t(z), [(t(r * a), t(h * c)) for a, c in profile], part, sides=sides, stage=stage, top=top, tint=tint)
+@makes("oil")
 
 
 def pithos(b, x, y, scale=1.0, stage=0.9, rng=None, name="pithos", z=0.0, lid=False):
@@ -727,6 +729,7 @@ def pithos(b, x, y, scale=1.0, stage=0.9, rng=None, name="pithos", z=0.0, lid=Fa
                 stage=stage, smooth=3)
 
 
+@makes("oil")
 @finishing
 def amphora(b, x, y, scale=1.0, stage=0.9, rng=None, name="amphora", z=0.0, stopper=True):
     """A transport amphora: a slim egg of a body, a knob of a toe, a long neck, two handles from neck to
@@ -743,7 +746,7 @@ def amphora(b, x, y, scale=1.0, stage=0.9, rng=None, name="amphora", z=0.0, stop
             tint=rng.uniform(0.4, 0.8) if rng else 0.6, top="oil", smooth=4)
     _painted_band(b, x, y, z, h, r, ctrl, 0.40, 0.62, "black_glaze", stage)  # the black-glazed frieze
     for f in (0.36, 0.66):
-        _painted_band(b, x, y, z, h, r, ctrl, f, f + 0.025, "cloth", stage, steps=1)
+        _painted_band(b, x, y, z, h, r, ctrl, f, f + 0.025, "red_paint", stage, steps=1)
     for side in (-1, 1):
         pts = []
         for i in range(9):
@@ -758,6 +761,7 @@ def amphora(b, x, y, scale=1.0, stage=0.9, rng=None, name="amphora", z=0.0, stop
             stage=stage)
 
 
+@makes("water")
 @finishing
 def hydria(b, x, y, scale=1.0, stage=0.9, rng=None, name="hydria", z=0.0):
     """A water jar: a round belly, a flat shoulder, two side handles to lift it and one at the back to pour."""
@@ -780,6 +784,7 @@ def hydria(b, x, y, scale=1.0, stage=0.9, rng=None, name="hydria", z=0.0):
     b.tube_path([tuple(t(v) for v in p) for p in pts], t(0.016 * scale), "roof_tile", sides=10, stage=stage)
 
 
+@makes("cloth")
 @finishing
 def sack(b, x, y, scale=1.0, stage=0.9, rng=None, name="sack", z=0.0, part="linen"):
     """A sack of grain: a slumped body, the neck gathered and tied with rope."""
@@ -822,6 +827,7 @@ def basket(b, x, y, produce, scale=1.0, stage=0.9, rng=None, name="basket", z=0.
                 colour, sides=10, stage=stage, tint=rng.uniform(0.3, 0.8) if rng else 0.5, smooth=2)
 
 
+@makes("wool")
 @finishing
 def wool_bale(b, x, y, scale=1.0, stage=0.9, rng=None, name="wool", z=0.0):
     """Fleece rolled into a bale: lumpy, tied twice with rope."""
@@ -912,6 +918,7 @@ def _pot_points(b, x, y, z, s_):
     b.roof_points("smoke pot", pts + [(t(x), t(y), t(top))])
 
 
+@makes("cloth")
 @finishing
 def wreath(b, wall, at, up, radius=0.1, rng=None, stage=0.9):
     """A laurel wreath hung over a door (in the wall's frame: `at` along, `up` above its foot), tied with a red
@@ -964,7 +971,7 @@ def potted_plant(b, x, y, scale=1.0, stage=0.95, rng=None, name="plant", z=0.0, 
             blossom(b, tip, 0.05 * max(scale, 0.7), bloom, stage=stage, tint=rng.uniform(0.35, 0.75))
 
 
-@makes("plant")
+@makes("plant", "soil")
 @finishing
 def flower_box(b, x, y, z, length, rng, along_x=True, out=1, name="flower box"):
     """A wooden box of flowers under a window (metres): x, y the wall's outer face at the box's start, out the
@@ -1079,6 +1086,7 @@ def ivy(b, x, y, length, z0, z1, rng, along_x=True, out=1, name="ivy"):
                          "leaves" if rng.random() < 0.75 else "grass", stage=0.95, tint=rng.uniform(0.15, 0.7))
 
 
+@makes("cloth")
 @finishing
 def laundry_line(b, p0, p1, height, rng, name="laundry"):
     """Washing on a line between two posts (metres): the rope sags, the cloths hang from it in a breeze."""

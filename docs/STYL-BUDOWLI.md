@@ -9,7 +9,7 @@ Grafikę gry referencyjnej wolno oglądać i analizować (zrzuty od właściciel
 | Cecha | Wartość | Gdzie w kodzie |
 |---|---|---|
 | Skala | 1 kafelek = 2 m (`M = 0.5`); dom 2 x 2 kafelki = działka 4 x 4 m | `bo_asset.py` |
-| Paleta | 67 kolorów w 128 miejscach (`PALETTE_SIZE` 128 w `bo_asset.py` i shaderze, zgodność pilnuje `check_models.py`), ciepłe i nasycone (popołudnie lata): tynk, kamień, terakota, drewno, trawa, 3 kolory kwiatów, pranie, turkus okiennic | `PALETTE` w `bo_asset.py` = `building.gdshader` (pilnuje `check_models.py`) |
+| Paleta | 70 kolorów w 128 miejscach (`PALETTE_SIZE` 128 w `bo_asset.py` i shaderze, zgodność pilnuje `check_models.py`), ciepłe i nasycone (popołudnie lata): tynk, kamień, terakota, drewno, trawa, 3 kolory kwiatów, pranie, turkus okiennic | `PALETTE` w `bo_asset.py` = `building.gdshader` (pilnuje `check_models.py`) |
 | Światło | miękkie przejście w cień (smoothstep od -0,05 do 0,35), cień chłodny niebieskawy, strona słoneczna ciepła, cienka ciepła poświata krawędzi, plamy koloru jak od pędzla | `light()` w `building.gdshader` |
 | Dachy dwuspadowe | 1,4 raza wyższe od rzutu, połać ugięta o 7,5% swojej długości, kalenica ugięta o 8 cm w środku | `ROOF_STEEP`, `tiled_roof(curve, sag)` |
 | Okap | dachy dwuspadowe co najmniej 34 cm (`EAVE`), przycięty do brzegu działki | `tiled_roof` |
@@ -258,7 +258,7 @@ Zasady kształtu:
 7a. Materiał nie rozpryskuje się, tylko opada luźno (uwaga właściciela 2026-11-28): bez pchnięcia na zewnątrz przy starcie (do 12 cm/s), powolny obrót, fragment muru tylko lekko przechyla się od podstawy, po uderzeniu prawie bez odbicia i toczenia (mur 2 % i 15 %, dachówka 4 % i 20 %), gruz pełznie po zboczu stosu (0,08 g), w tłoku kawałki rozsuwają się głównie w pionie (w poziomie 25 %). Rozrzut mierzy `BO_RUIN_DEBUG=1` (`SPREAD`): mediana przesunięcia w bok 2-14 cm, 90 % kawałków do 34 cm.
 7b. Zawaleniu towarzyszy pył w kolorze materiału (mur piaskowy, po pożarze popiół), unoszący się z podstawy i rzednący (`boot.gd` `make_dust`).
 8. Budowa: deska z drewna cieńsza niż jej materiał i płyta z muru cieńsza niż 75 % swojego materiału (parapet, gzyms, płyta schodka) dostają grubość materiału wokół tego samego środka; cegła mniejsza o spoinę zostaje (spoiny muszą być widać); powłoki zostają cienkie; pręty (dwa cienkie wymiary) zostają.
-8a. Materiał wybieramy według tego, czym rzecz jest, nie według koloru (audyt 2026-11-29, B-036): żar to `embers`, a nie farba ani kwiat; drzwi i okiennice to malowana deska (`painted_wood`, `painted_wood_ochre`), a nie powłoka tynku bez muru pod nią; owoce i plony mają swój materiał żywności; wełna `wool`, sól `salt`, kosze plecione `thatch`, podściółka `hay`. Brak materiału w kolorze rzeczy to nowy wiersz tabeli (paleta mieści 128). Wyjątki przyjęte: ikra jeżowców w kolorze `orange_fruit` (ta sama klasa żywności), czerwone pasy na amforach i kraterze `cloth` (malunek), bloki widoku z daleka spichlerza i magazynu `grain` (przegroda pokazuje dowolny towar, kod 99).
+8a. Materiał wybieramy według tego, czym rzecz jest, nie według koloru (audyt 2026-11-29, B-036): żar to `embers`, a nie farba ani kwiat; drzwi i okiennice to malowana deska (`painted_wood`, `painted_wood_ochre`), a nie powłoka tynku bez muru pod nią; owoce i plony mają swój materiał żywności; wełna `wool`, sól `salt`, kosze plecione `thatch`, podściółka `hay`. Brak materiału w kolorze rzeczy to nowy wiersz tabeli (paleta mieści 128). Wyjątki przyjęte: ikra jeżowców w kolorze `orange_fruit` (ta sama klasa żywności), bloki widoku z daleka spichlerza i magazynu `grain` (przegroda pokazuje dowolny towar, kod 99).
 8b. Co się rwie i przepala przy uszkodzeniu i pożarze, mówi kolumna `tears` w `bo_materials.py` (strzecha, płótna, skóry, siano, wełna); lista `soft` w `building.gdshader` jest jej kopią, pilnuje `check_models.py`.
 
 | Materiał (część palety; wszystkie z `bo_materials.py`, pilnuje `check_models.py`) | Klasa | Grubość | Gęstość kg/m³ | Powłoka |
@@ -330,6 +330,9 @@ Zasady kształtu:
 | `painted_wood_ochre` (deska malowana ochrą, okiennice, 2026-11-29) | drewno | 3 cm | 650 | nie |
 | `wool` (wełna surowa i jasne futro, 2026-11-29) | miękki | 3 cm | 250 [ZAŁOŻENIE] | nie |
 | `dark_cloth` (ciemna wełna, włosie: grzebień hełmu, wycinki szyldów, 2026-11-29) | miękki | 0,4 cm | 500 | nie |
+| `red_paint` (czerwona farba: fryz na ścianie, pasy na amforze, 2026-11-29) | mur | 10 cm | 1700 | tak |
+| `sponge` (gąbka morska, suszona, 2026-11-29) | miękki | 5 cm | 100 | nie |
+| `black_paint` (czarna farba: obrys oka na dziobie łodzi, 2026-11-29) | mur | 10 cm | 1500 | tak |
 
 | Klasa | Wiązanie | Wypełnienie | Odbicie | Toczenie | Obrót | Przewracanie | Budowany do grubości |
 |---|---|---|---|---|---|---|---|

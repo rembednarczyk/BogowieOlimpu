@@ -11,6 +11,7 @@ rail (owner, 2026-11-29: the herm story and its olives removed). In metres; ever
 import math
 
 from bo_detail import finishing, t
+from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
 MID = 1.0  # the barrier's line across the road (x, m)
 POST = 0.22  # a post's side
@@ -89,6 +90,7 @@ def trestles(b, rng):
     _red_cloth(b)
 
 
+@makes("cloth")
 @finishing
 def _red_cloth(b):
     """A red cloth knotted over the two rails where they meet, its ends hanging: shut, seen from afar."""

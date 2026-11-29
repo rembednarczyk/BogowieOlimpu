@@ -100,6 +100,9 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("painted_wood_ochre", (0.88, 0.56, 0.26)),  # ochre-painted boards: shutters (the colour of ochre)
     ("wool", (0.90, 0.85, 0.72)),  # raw wool and fleeces (the colour of linen)
     ("dark_cloth", (0.20, 0.16, 0.14)),  # dark-dyed wool, horsehair: a helmet's crest, a banner's cut-out
+    ("red_paint", (0.78, 0.26, 0.20)),  # red paint: a frieze on a wall, bands on a pot (the colour of cloth)
+    ("sponge", (0.88, 0.56, 0.26)),  # sea sponges, dried (the colour of ochre)
+    ("black_paint", (0.12, 0.11, 0.10)),  # black paint on wood: an eye's outline on a boat's bow
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 
