@@ -91,6 +91,7 @@ MATERIALS = {
     "soil": dict(cls="loose", thickness=0.0, density=1300, coat=False, shape="tilled earth, ridges and furrows; settles, does not tumble"),
     "black_glaze": dict(cls="tile", thickness=0.002, density=1900, coat=True, shape="black glaze painted on a pot: a key, bands"),
     "hay": dict(cls="soft", thickness=0.003, density=80, coat=False, shape="dried grass, loose in a stack or bound in a bale; tears apart, light"),
+    "brick": dict(cls="masonry", thickness=0.065, density=1900, coat=False, shape="fired brick 28 x 14 x 6.5 cm, laid in courses with lime mortar"),
     "metal_paint": dict(cls="metal", thickness=0.0005, density=1500, coat=True, shape="paint on bronze: a shield's device; falls with its metal"),
     "purple_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, shape="dyed cloth (purple), an awning"),
     # What fills vessels and sacks

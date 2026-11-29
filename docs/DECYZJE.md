@@ -26,6 +26,11 @@ Pamięć projektu między sesjami. Nowe wpisy na górze sekcji. Nieaktualne ozna
 - Powód: odpowiedź właściciela "tak" na pytanie o pole położenia (L-135); położenia są cechą naszych map (R-002).
 - Wdrożone: `core/src/scenario.cpp`, `core/src/world.cpp` (`change_opinion` z powodem), `core/src/serialize_atlas.cpp`, `gdext` `get_cities`, `game/scenes/ui/world_map.gd`, `army_world_ui.gd`; położenia w generatorach siedmiu dem. Testy `core/tests/test_world_map.cpp`, `game/tests/test_ui.gd`.
 
+### 2026-11-29: Ceglany murek zamożnego gospodarza; materiał cegła wypalana
+- Polecenie właściciela: "Proponuję, żeby zamożny gospodarz też miał drewniany lub ceglany murek. Ceglany chyba bardziej pasuje do zamożności".
+- Decyzja wykonawcza: murek z cegły wypalanej wokół pól (zachód, południe, wschód), 0,6 m, kamienny daszek, wejście przez istniejącą bramę. Nowy materiał `brick` (mur, 6,5 cm, 1900 kg/m³ [ZAŁOŻENIE: rząd wielkości z tablic], ciemniejszy od dachówki), dodany w pięciu miejscach według rozdz. 20 przewodnika; paleta 60 kolorów.
+- Odrzucone: murek z suszonej cegły (`mudbrick`, ściany domu), bo nie odróżniałby zamożnego gospodarza; płot drewniany, bo ma go już młode gospodarstwo.
+
 ### 2026-11-29: Mapa demo wydłużona na południe; zrzuty pokazowe na drugim brzegu; jak dodać kolizje i materiały
 - Polecenie właściciela: "Chyba kończy się miejsce na mapie demo z tego co widzę, może zwiększ mapę? To przy okazji pomoże na te przykłady na wodzie", "Dodawanie kolizji oraz dodawanie spisu materiałów dodaj do przewodnika budowli".
 - Decyzja wykonawcza: mapa demo 120×60 → 120×100; rzędy 60-99 to pusta łąka za cieśniną. Zrzuty pokazowe modeli (`build_view` 6-8, 10-15, 17-19) stoją tam, przesunięte o (8, 33) kafle. Demo gra kafel w kafel jak przedtem: dziennik bramki identyczny, 355 testów rdzenia przechodzi. Przewodnik: rozdz. 20 (kolizje i spis materiałów, krok po kroku), odnośniki w rozdz. 3 i w `CLAUDE.md`.

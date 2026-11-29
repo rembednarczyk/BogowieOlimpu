@@ -1130,7 +1130,7 @@ import bo_market as _M
 import bo_farm as _FA
 
 FARM_STORIES = {"old": "stara zagroda: stóg siana i żuraw studni", "young": "młode gospodarstwo: nowy płot wokół pól i sadzonki",
-                "wealthy": "zamożny gospodarz: wóz i murowana brama z malowanym nadprożem"}
+                "wealthy": "zamożny gospodarz: wóz, murowana brama z malowanym nadprożem i ceglany murek wokół pól"}
 FARM_CROPS = {"wheat_farm": "wheat", "carrot_farm": "carrots", "onion_farm": "onions"}
 
 
@@ -1233,6 +1233,23 @@ def _farm_story(b, rng, story):
         b.prop("lintel", t(3.65), t(1.72), t(1.85), t(5.9), t(2.0), t(2.02))  # on the pillars, its meander
         if b.detail:
             D.meander(b, 3.75, 1.985, 2.05, 1.9, along_x=True, outward=1, unit=0.05, part="ochre", stage=0.5)
+        _farm_wall(b, rng)
+
+
+def _farm_wall(b, rng):
+    """The wealthy farmer's wall (owner, 2026-11-29: "a brick one suits wealth better"): a low wall of fired brick
+    round the fields on the west, south and east, 0.6 m high, 14 cm thick, a stone coping on it; the fields open to
+    the yard through the gate. The west and east runs reach the south corners, the south run between them."""
+    h, th = 0.6, 0.14
+    y0, y1 = _FA.FIELD[1], 5.99
+    walls = [D.Wall(0.02, y0, y1 - y0, "y", 0.0, h, thick=th),  # west, its thickness inward (+x)
+             D.Wall(5.98, y0, y1 - y0, "y", 0.0, h, thick=th, outward=-1),  # east
+             D.Wall(0.02 + th, y1, 5.96 - 2 * th, "x", 0.0, h, thick=th, outward=-1)]  # south, between them
+    for k, w in enumerate(walls):
+        D.brick_wall(b, w, rng, part="brick", stage=(0.2, 0.4), block=(0.28, 0.065), group="farm wall")
+        a, c = w.frame(-0.02, -0.02, h), w.frame(w.length + 0.02, th + 0.02, h)
+        b.cbox(t(min(a[0], c[0])), t(min(a[1], c[1])), t(h), t(abs(c[0] - a[0])), t(abs(c[1] - a[1])), t(0.06),
+               t(0.012), "stone", stage=0.42, tint=rng.uniform(0.4, 0.6))  # the coping
 
 
 for _ftype, _crop in FARM_CROPS.items():

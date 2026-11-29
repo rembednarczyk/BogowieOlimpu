@@ -157,7 +157,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "gospodarstwo (carrots); historia: zamożny gospodarz: wóz i murowana brama z malowanym nadprożem"
+  "note": "gospodarstwo (carrots); historia: zamożny gospodarz: wóz, murowana brama z malowanym nadprożem i ceglany murek wokół pól"
  },
  "carrot_farm_wealthy_lod1.glb": {
   "building": "carrot_farm",
@@ -169,7 +169,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "gospodarstwo (carrots); historia: zamożny gospodarz: wóz i murowana brama z malowanym nadprożem"
+  "note": "gospodarstwo (carrots); historia: zamożny gospodarz: wóz, murowana brama z malowanym nadprożem i ceglany murek wokół pól"
  },
  "carrot_farm_wealthy_ruin.glb": {
   "building": "carrot_farm",
@@ -182,7 +182,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, gospodarstwo (carrots); historia: zamożny gospodarz: wóz i murowana brama z malowanym nadprożem"
+  "note": "ruina po zawaleniu, gospodarstwo (carrots); historia: zamożny gospodarz: wóz, murowana brama z malowanym nadprożem i ceglany murek wokół pól"
  },
  "carrot_farm_young.glb": {
   "building": "carrot_farm",
@@ -1896,7 +1896,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "gospodarstwo (onions); historia: zamożny gospodarz: wóz i murowana brama z malowanym nadprożem"
+  "note": "gospodarstwo (onions); historia: zamożny gospodarz: wóz, murowana brama z malowanym nadprożem i ceglany murek wokół pól"
  },
  "onion_farm_wealthy_lod1.glb": {
   "building": "onion_farm",
@@ -1908,7 +1908,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "gospodarstwo (onions); historia: zamożny gospodarz: wóz i murowana brama z malowanym nadprożem"
+  "note": "gospodarstwo (onions); historia: zamożny gospodarz: wóz, murowana brama z malowanym nadprożem i ceglany murek wokół pól"
  },
  "onion_farm_wealthy_ruin.glb": {
   "building": "onion_farm",
@@ -1921,7 +1921,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, gospodarstwo (onions); historia: zamożny gospodarz: wóz i murowana brama z malowanym nadprożem"
+  "note": "ruina po zawaleniu, gospodarstwo (onions); historia: zamożny gospodarz: wóz, murowana brama z malowanym nadprożem i ceglany murek wokół pól"
  },
  "onion_farm_young.glb": {
   "building": "onion_farm",
@@ -2266,7 +2266,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "gospodarstwo (wheat); historia: zamożny gospodarz: wóz i murowana brama z malowanym nadprożem"
+  "note": "gospodarstwo (wheat); historia: zamożny gospodarz: wóz, murowana brama z malowanym nadprożem i ceglany murek wokół pól"
  },
  "wheat_farm_wealthy_lod1.glb": {
   "building": "wheat_farm",
@@ -2278,7 +2278,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "gospodarstwo (wheat); historia: zamożny gospodarz: wóz i murowana brama z malowanym nadprożem"
+  "note": "gospodarstwo (wheat); historia: zamożny gospodarz: wóz, murowana brama z malowanym nadprożem i ceglany murek wokół pól"
  },
  "wheat_farm_wealthy_ruin.glb": {
   "building": "wheat_farm",
@@ -2291,7 +2291,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, gospodarstwo (wheat); historia: zamożny gospodarz: wóz i murowana brama z malowanym nadprożem"
+  "note": "ruina po zawaleniu, gospodarstwo (wheat); historia: zamożny gospodarz: wóz, murowana brama z malowanym nadprożem i ceglany murek wokół pól"
  },
  "wheat_farm_young.glb": {
   "building": "wheat_farm",
