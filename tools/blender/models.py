@@ -2,6 +2,10 @@
 public architecture (rammed earth and mudbrick on stone footings, lime plaster, terracotta tiles, timber), our own
 shapes, nothing from the reference game.
 
+Before building a new model or checking one: read docs/STYL-BUDOWLI.md (the style, the build steps of ch. 3, the
+known faults of ch. 4, the stories, the materials, the chapter of the building's category) and go through ch. 3
+point by point.
+
 Usage: blender -b --factory-startup --python tools/blender/models.py -- [out_dir] [model ...]
 Writes <out_dir>/<model>.glb (default game/models) and game/models/provenance.json.
 """
@@ -881,10 +885,12 @@ def storehouse(b, rng, story=None):
             GD.sculpture(b, ix + iw / 2, iy + idp / 2, z, rng)
             b.store = None
     # The porch before the office's door (y 1.6-1.9): a water jar, the story's thing.
-    D.hydria(b, 1.55, 1.74, scale=0.5, rng=rng, z=z0)
+    # West of the door (x 0.6-1.3 m) the jar and a pot of herbs, east of it the story's thing by the fence (x 2 m):
+    # the camera looks from the south-east, so nothing stands before the door.
+    D.hydria(b, 0.46, 1.76, scale=0.5, rng=rng, z=z0)
     D.potted_plant(b, 0.2, 1.76, scale=0.35, rng=rng, z=z0)  # a pot of herbs in the porch's corner
     if story == "timber":
-        _weighing_beam(b, 0.75, 1.74, z0)
+        _weighing_beam(b, 1.65, 1.74, z0, arm=0.26)
     elif story == "stone":
         _accounts_stele(b, 1.05, 1.62, z0)
     elif story == "crane":
@@ -923,13 +929,15 @@ def _fence(b, xa, ya, xb, yb, z, h):
 
 
 @D.finishing
-def _weighing_beam(b, x, y, z):
-    """A weighing beam by the office door: a post, the beam across it, a pan on chains at each end."""
-    b.prop("weighing beam", t(x - 0.43), t(y - 0.11), t(z), t(x + 0.43), t(y + 0.11), t(z + 1.25))
+def _weighing_beam(b, x, y, z, arm=0.35):
+    """A weighing beam by the office door: a post, the beam across it (`arm` each side), a pan on chains at each
+    end."""
+    pan = arm - 0.03
+    b.prop("weighing beam", t(x - pan - 0.11), t(y - 0.11), t(z), t(x + pan + 0.11), t(y + 0.11), t(z + 1.25))
     b.box(t(x - 0.04), t(y - 0.04), t(z), t(0.08), t(0.08), t(1.25), "dark_wood", stage=0.6)
-    b.log((t(x - 0.35), t(y), t(z + 1.2)), (t(x + 0.35), t(y), t(z + 1.2)), t(0.025), sides=6, stage=0.6)
+    b.log((t(x - arm), t(y), t(z + 1.2)), (t(x + arm), t(y), t(z + 1.2)), t(0.025), sides=6, stage=0.6)
     for s_ in (-1, 1):
-        px = x + s_ * 0.32
+        px = x + s_ * pan
         if b.detail:
             for k in range(3):
                 a = 2 * math.pi * k / 3

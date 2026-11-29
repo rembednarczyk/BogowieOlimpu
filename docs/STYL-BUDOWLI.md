@@ -53,6 +53,9 @@ Te same grupy i kolory koloruje minimapa miasta, gdy powstanie (decyzja właści
 
 ## 3. Budowa nowego budynku krok po kroku
 
+Ta lista obowiązuje przy budowie nowego budynku i przy sprawdzaniu istniejącego (CLAUDE.md, „Start sesji”): przechodzimy ją punkt po punkcie razem z rozdziałem kategorii budynku, a wynik (spełnia, poprawione, wyjątek z uzasadnieniem) trafia do raportu.
+
+0. Przeczytaj rozdział kategorii (np. 14 magazyny, 16 fontanna) i rozdział 2: rozmiar, wzorzec z referencji, historie, kolor dachu, **zdobienia i życie przy budynku** dla tej kategorii.
 1. Rozmiar z `data/building_stats.json`; model mieści się w obrysie i nie schodzi pod ziemię (pilnuje `check_models.py`).
 2. Cokół pod każdą ścianą (`footing`), także pod przybudówką; każda część bryły w swojej grupie (`group`).
 3. Ściany przez `_room` lub `brick_wall` z otworami; wysokość otworu nad cokołem.
@@ -66,6 +69,8 @@ Te same grupy i kolory koloruje minimapa miasta, gdy powstanie (decyzja właści
 11. Kontrola: `python3 tools/checks/check_models.py .`, `python3 tools/checks/check_lod_fit.py .` (widok z daleka pasuje do widoku z bliska: obrys z góry i z obu stron kamery, najwyżej 0,45 m² różnicy na widok; `SAVE=<katalog>` zapisuje mapy różnic) i `blender -b --factory-startup --python tools/blender/test_checks.py`.
 12. Materiały (R-019, rozdział 12): każda część ma materiał z `tools/blender/bo_materials.py` z grubością, gęstością, klasą i kształtem; `Builder` sam buduje deski, cegły i płyty do grubości materiału, dachówki biorą ją z tabeli. Nowy kolor palety dostaje wpis w tabeli, inaczej `check_models.py` się zatrzymuje.
 13. Stany i kolejność budowy (rozdział 13): element dostaje fazę budowy według kolejności z placu budowy; rekwizyty i wykończenie przez funkcje z dekoratorem `finishing` (nowa funkcja rekwizytu też go dostaje). Budynek dostaje ruinę z `bo_collapse.py` przy eksporcie (dziś automatycznie domy: `common_housing_N` i szałasy według historii; inne budynki dopisujemy w `models.py` przy ich pierwszym pełnym modelu).
+13a. Zdobienia i życie przy budynku według rozdziału 2 i rozdziału kategorii (meander, antefiksy, akroteria, bluszcz, donice, dzbany): każde wymienione tam jest w modelu albo zapisane jako wyjątek.
+13b. Wejścia od strony kamery (kamera patrzy z południowego wschodu) wolne: przed drzwiami, na południe i wschód od nich, nie stoi rekwizyt, który je zasłania.
 14. Przegląd oczami: zrzuty z czterech stron, z góry i od dołu (okap, szczyt), w przeglądarce domów i w grze po `godot --headless --path game --import` (bez importu gra pokazuje stare modele).
 
 ## 4. Błędy, które już się zdarzyły (i ich kontrola)
@@ -98,6 +103,8 @@ Te same grupy i kolory koloruje minimapa miasta, gdy powstanie (decyzja właści
 | Żerdzie szałasu stoją po upadku | żerdź wbita w ziemię uznana za przysypaną | „przysypany” tylko, gdy środek kawałka jest pod gruzem |
 | Płótno przelatuje pod żerdziami | płótno ruszało razem z żerdziami | płótno rusza 0,35 s po swojej ramie |
 | Cegły tracą spoiny po pogrubieniu | cegła mniejsza o spoinę uznana za za cienką | płyty muru pogrubiane dopiero poniżej 75 % grubości materiału |
+| Magazyn bez meandra, palmet i donicy, które przewodnik podaje dla budynków magazynowych (2026-11-29) | przewodnik czytany przy budowie, ale rozdział kategorii (14) nie przy sprawdzaniu | lista z rozdz. 3 punkt 0 i 13a przy budowie i sprawdzaniu; `CLAUDE.md` |
+| Waga magazynu drewnianego zasłaniała drzwi kantoru (2026-11-29) | rekwizyt historii postawiony na osi drzwi od strony kamery | rozdz. 3 punkt 13b; waga przy płocie, dzban i donica na zachód od drzwi |
 | Czarne plamy w pyle | materiał cząstek z teksturą gradientu w rendererze Mobile | własny shader `dust.gdshader` bez tekstury |
 
 ## 5. Historie budynków (przyjęte 2026-11-28 jako punkt wyjścia)
@@ -327,10 +334,10 @@ Magazyn (przyjęty 2026-11-29; wzorzec S-008, `buildings/ewarehouse.cpp` w eZeus
 1. Plan 6 × 6 m: płyta dziedzińca na całym rzucie, na kaflu północno-zachodnim kantor (izba 1,6 × 1,4 m z tynkowanej cegły na kamiennym cokole 30 cm, pod dachem z patyny, rozdz. 2) z gankiem i hydrią; pozostałe 8 kafli to przegrody otwarte do nieba, każda z podłogą z desek i 4 ćwiartkami (jedna ćwiartka to jeden ładunek).
 2. Pola w kolejności kafli od lewej z góry, z pominięciem kantoru. Kolejność towarów stała jak w `data/goods.json` (`boot.gd` `STOREHOUSE_ORDER`): pszenica (tylko dla koni, Z:68), oliwki, winogrona, runo, oliwa, wino, marmur, drewno, brąz, rzeźba, zbroje, orichalk, czarny marmur. Towar zajmuje tyle pól, ile potrzeba po 4 ładunki; rzeźba po jednej na pole.
 3. Każdy towar ma kształt i kolor czytelny z góry, na podkładzie w swoim kolorze: worki pszenicy, kosze oliwek i winogron, bele runa po dwie w górę, amfory oliwy i wina (wino z pasem na barku), bloki marmuru i czarnego marmuru, sztaby brązu i orichalku w kształcie skóry wołu warstwami na krzyż, kłody w trójkącie, hełmy z grzebieniem i tarcze na desce, rzeźba w szacie na cokole z liną. Nowe kolory palety: `olive`, `grape`, `wine`, `orichalc`, `black_marble` (paleta ma 47 kolorów w 64 miejscach), wpisy w tabeli R-019.
-3a. Zdobienia skromne jak przy spichlerzu (punkt 7a): malowany meander w ochrze pod okapem od strony kamery (od południa, od wschodu poza historią z żurawiem, gdzie przez mur przechodzi belka), antefiksy wzdłuż okapów w obu widokach, palmety na szczytach; życie przy budynku: bluszcz, dzban z wodą i donica z ziołami na ganku, towary w przegrodach.
+3a. Zdobienia skromne jak przy spichlerzu (punkt 7a): malowany meander w ochrze pod okapem od strony kamery (od południa, od wschodu poza historią z żurawiem, gdzie przez mur przechodzi belka), antefiksy wzdłuż okapów w obu widokach, palmety na szczytach; życie przy budynku: bluszcz, dzban z wodą i donica z ziołami na ganku na zachód od drzwi, towary w przegrodach.
 4. Z daleka każda ćwiartka to blok w kolorze tego, co leży na polu.
 5. Budżet: 9 pól, 270 tys. trójkątów z bliska (wynik 182-189 tys.), 11,25 tys. z daleka.
-6. Historie (rozdz. 5): drewniany (płoty z desek wokół przegród, belka wagi), kamienny (krawężniki z ciosów, stela z miarami), z żurawiem (żuraw na murze kantoru podnosi skrzynię w pętli 10 s, gdy są pracownicy, R-020; belka wspornikowa przez mur pod okapem, z ogonem na murach wewnątrz, bez zastrzałów, bo pod belką są drzwi strychu z okiennicami, 2026-11-29). Każda ma ruinę. Magazyn się nie obraca, jak spichlerz.
+6. Historie (rozdz. 5): drewniany (płoty z desek wokół przegród, belka wagi przy wschodnim płocie ganku, na wschód od drzwi, które zostają wolne od strony kamery), kamienny (krawężniki z ciosów, stela z miarami), z żurawiem (żuraw na murze kantoru podnosi skrzynię w pętli 10 s, gdy są pracownicy, R-020; belka wspornikowa przez mur pod okapem, z ogonem na murach wewnątrz, bez zastrzałów, bo pod belką są drzwi strychu z okiennicami, 2026-11-29). Każda ma ruinę. Magazyn się nie obraca, jak spichlerz.
 
 ## 15. Animacja pracy w pętli (R-020, przyjęta 2026-11-28)
 

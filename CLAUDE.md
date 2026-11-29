@@ -12,7 +12,7 @@ Przeczytaj w tej kolejności:
 5. `docs/11-OTWARTE-PYTANIA.md`,
 6. otwarte PR-y gałęzi roboczej.
 
-Praca nad modelami budynków, ich oprawą lub historiami: najpierw `docs/STYL-BUDOWLI.md` (styl, kroki budowy, znane błędy, historie, materiały, animacja pracy; reguły R-018, R-019 i R-020).
+Praca nad modelami budynków, ich oprawą lub historiami, w tym **sprawdzanie istniejącego budynku**: najpierw `docs/STYL-BUDOWLI.md` (styl, kroki budowy, znane błędy, historie, materiały, animacja pracy; reguły R-018, R-019 i R-020). Czytamy rozdziały 2-5 i 12-15 oraz rozdział kategorii budynku (np. 14 magazyny, 16 fontanna); odbiór budynku to przejście punkt po punkcie listy z rozdziału 3, wynik w raporcie.
 
 Czerwony main jest pierwszą pracą sesji.
 
@@ -70,7 +70,7 @@ Krótki, po polsku, kończy się trzema listami: **zrobione, sprawdzone, niespra
 
 ## Agenci
 
-- Zlecenie: cel słowami właściciela, zakres i czego nie ruszać, co wiadomo, kryterium odbioru, wzorzec, commit bazowy, strony specyfikacji.
+- Zlecenie: cel słowami właściciela, zakres i czego nie ruszać, co wiadomo, kryterium odbioru, wzorzec, commit bazowy, strony specyfikacji. Zlecenie dotyczące budynku (nowego lub sprawdzanego) wskazuje `docs/STYL-BUDOWLI.md` i rozdział kategorii; agent raportuje listę z rozdziału 3 punkt po punkcie.
 - Raport (ok. 30 linii): zrobione, sprawdzone (polecenia i wyniki), niesprawdzone, zmienione pliki, do decyzji.
 - Limit rund: po dwóch odrzuceniach nowy agent ze zwięzłym briefem.
 - Zakazy na wspólnej maszynie: `git stash`, `pkill` po nazwie, force-push, amend, `rm` bez pełnej ścieżki. Pliki tymczasowe z prefiksem zadania.
