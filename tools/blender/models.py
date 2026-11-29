@@ -79,13 +79,7 @@ def _dress(b, story, level, rng):
         print("NO ROOM in %s for %s" % (b.name, ", ".join(left)))
 
 
-def _acroteria(b, x, y, w, d, z, rise, overhang, size=0.34):
-    """Palmettes on the gable's apex and its corners (a roof along x)."""
-    for gx in (x - overhang, x + w + overhang):
-        out = -1 if gx < x else 1
-        D.palmette(b, (gx + out * 0.02, y + d / 2, z + rise + 0.06), False, out, size)
-        for gy in (y - overhang, y + d + overhang):
-            D.palmette(b, (gx + out * 0.02, gy, z + 0.02), False, out, size * 0.6)
+_acroteria = D.acroteria  # palmettes on the gables (bo_detail)
 
 
 # The goods a level needs to grow (data/housing.json: Fd food from level 2, W water from 3, Fl fleece from 4, Oil

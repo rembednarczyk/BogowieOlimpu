@@ -1188,6 +1188,15 @@ def woodpile(b, x, y, rng, along_x=True, length=0.9, depth=0.42, height=0.55, st
         b.obox((t(bx), t(by), t(0.34)), (t(0.05), 0, 0), (0, t(0.012), 0), (0, 0, t(0.04)), "iron", stage=stage)
 
 
+def acroteria(b, x, y, w, d, z, rise, overhang, size=0.34):
+    """Palmettes on the gable's apex and its corners (a roof along x, its eaves at z, its apex rise over them)."""
+    for gx in (x - overhang, x + w + overhang):
+        out = -1 if gx < x else 1
+        palmette(b, (gx + out * 0.02, y + d / 2, z + rise + 0.06), False, out, size)
+        for gy in (y - overhang, y + d + overhang):
+            palmette(b, (gx + out * 0.02, gy, z + 0.02), False, out, size * 0.6)
+
+
 def palmette(b, p, along_x, side, size, stage=0.9, part="ochre"):
     """An antefix or an acroterion: a fan of leaves standing on the eave, faced outwards, seen from both sides."""
     for i in range(7):

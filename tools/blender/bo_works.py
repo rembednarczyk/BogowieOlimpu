@@ -21,9 +21,10 @@ import bo_detail as D
 from bo_detail import t
 
 HOUSE = (0.3, 0.3, 2.4, 1.7)  # x, y, w, d of the office's walls
-WALL_Z, WALL_H = 0.25, 2.1  # on its socle
-DOOR = (1.2, 0.8, 1.8)  # along the front from its west end, width, height: 0.4 m of wall left east of it (at
-# 1.7 the opening ran into the east wall's 34 cm and left a slit at the corner, 2026-11-29)
+WALL_Z, WALL_H = 0.25, 2.3  # on its socle; 2.3 m so the wreath over the door hangs below the eave's shadow (the eave hides about 0.3 m of wall from the camera)
+DOOR = (1.2, 0.8, 1.6)  # along the front from its west end, width, height: 0.4 m of wall left east of it (at
+# 1.7 the opening ran into the east wall's 34 cm and left a slit at the corner, B-034); 1.6 m high as a house's, so
+# the wreath over it (0.24 m above) hangs clear of the eave's shadow (at 1.8 m it sat under the wall's top)
 WHEEL = (0.75, 3.05, 0.62, 0.3)  # the grindstone: its axle's middle (x, y, z) and radius; the axle runs along x
 PERIOD = 3.0  # a turn of the stone (s)
 
@@ -79,7 +80,9 @@ def grindstone(b, rng):
     b.lathe(t(px), t(py + 0.3), t(wz + r + 0.22), [(t(0.04), 0), (t(0.08), t(0.07)), (t(0.07), t(0.14)),
                                                    (t(0.04), t(0.17))], "roof_tile", sides=10 if b.detail else 6,
             stage=0.9, tint=0.5)
-    if b.detail:
+    if b.detail:  # a black-glazed band round its belly (ch. 2 point 3)
+        D._painted_band(b, px, py + 0.3, wz + r + 0.22, 0.17, 0.08, [(0.5, 0.0), (1.0, 0.41), (0.875, 0.82), (0.5, 1.0)],
+                        0.35, 0.6, "black_glaze", 0.9)
         import bo_fountain as F
         lip = (px, py + 0.3, wz + r + 0.22)
         pts, times, speeds, T = F.flight(lip, (0.0, 0.08, 0.0), wz + r + 0.005, 6)
@@ -108,18 +111,19 @@ def _bucket(b, x, y, z, rng):
 
 def story(b, rng, name):
     """The story's big thing beside the office's east wall (x 2.85-3.9, y 0.25-1.95)."""
-    if name == "fire":  # a rack of leather buckets, a great jar of water, a fire hook leaning on the rack
-        b.prop("bucket rack", t(2.85), t(0.35), 0, t(3.25), t(1.85), t(1.75))
+    if name == "fire":  # a rack of leather buckets, a great jar of water, a fire hook leaning on the rack; all of
+        # it under the east window's sill (1.25 m), the window clear (ch. 21 point 4)
+        b.prop("bucket rack", t(2.85), t(0.35), 0, t(3.25), t(1.85), t(1.2))
         for y in (0.42, 1.78):
-            b.box(t(3.0), t(y - 0.04), 0, t(0.08), t(0.08), t(1.7), "dark_wood", stage=0.9, tint=0.5)
-        b.box(t(3.0), t(0.38), t(1.55), t(0.08), t(1.44), t(0.08), "dark_wood", stage=0.9, tint=0.5)
+            b.box(t(3.0), t(y - 0.04), 0, t(0.08), t(0.08), t(1.1), "dark_wood", stage=0.9, tint=0.5)
+        b.box(t(3.0), t(0.38), t(1.0), t(0.08), t(1.44), t(0.08), "dark_wood", stage=0.9, tint=0.5)
         for k in range(4):
             y = 0.62 + k * 0.33
-            b.box(t(3.01), t(y - 0.01), t(1.45), t(0.06), t(0.02), t(0.1), "wood", stage=0.95)  # its peg
-            _bucket(b, 3.13 if k % 2 else 3.1, y, 1.08 - 0.02 * k, rng)
-        b.tube_path(_T([(2.95, 0.5, 0.02), (2.98, 1.0, 1.62), (2.99, 1.1, 1.72)]), t(0.02), "wood", sides=6,
+            b.box(t(3.01), t(y - 0.01), t(0.9), t(0.06), t(0.02), t(0.1), "wood", stage=0.95)  # its peg
+            _bucket(b, 3.13 if k % 2 else 3.1, y, 0.55 - 0.02 * k, rng)
+        b.tube_path(_T([(2.95, 0.5, 0.02), (2.98, 0.95, 1.04), (2.99, 1.05, 1.12)]), t(0.02), "wood", sides=6,
                     stage=0.95)  # the hook's pole, leaning on the rack's beam
-        b.tube_path(_T([(2.99, 1.1, 1.72), (3.02, 1.2, 1.8), (3.0, 1.26, 1.72)]), t(0.012), "iron", sides=5,
+        b.tube_path(_T([(2.99, 1.05, 1.12), (3.02, 1.12, 1.18), (3.0, 1.18, 1.12)]), t(0.012), "iron", sides=5,
                     stage=0.95)
         D.pithos(b, 3.6, 1.1, scale=0.9, rng=rng, name="water jar")
     elif name == "builders":  # timber on two bearers, a ladder against the wall, a trough of lime
@@ -131,13 +135,13 @@ def story(b, rng, name):
                 x = 3.24 + (row * 0.08) + k * 0.16
                 b.cbox(t(x), t(0.32), t(0.1 + row * 0.15), t(0.14), t(1.6), t(0.14), t(0.01), "wood", stage=0.9,
                        tint=rng.uniform(0.35, 0.7))
-        b.prop("ladder", t(2.77), t(0.6), 0, t(3.15), t(1.1), t(2.0))  # its top on the wall (solid to 2.75 m)
+        b.prop("ladder", t(2.77), t(0.5), 0, t(3.15), t(1.0), t(2.0))  # its top on the wall; north of the window (y 1.04 m)
         for dy in (0.0, 0.4):  # its rails, leaning from the ground to the wall's top
-            b.log((t(3.08), t(0.65 + dy), t(0.025)), (t(2.8), t(0.65 + dy), t(1.95)), t(0.025), sides=6, stage=0.9,
+            b.log((t(3.08), t(0.55 + dy), t(0.025)), (t(2.8), t(0.55 + dy), t(1.95)), t(0.025), sides=6, stage=0.9,
                   tint=0.55)
         for k in range(6):
             f = (k + 0.7) / 6.5
-            b.log((t(3.08 - 0.28 * f), t(0.65), t(1.95 * f)), (t(3.08 - 0.28 * f), t(1.05), t(1.95 * f)), t(0.014),
+            b.log((t(3.08 - 0.28 * f), t(0.55), t(1.95 * f)), (t(3.08 - 0.28 * f), t(0.95), t(1.95 * f)), t(0.014),
                   sides=5, stage=0.9, tint=0.5)
         b.prop("lime trough", t(2.82), t(1.3), 0, t(3.16), t(1.9), t(0.3))
         b.box(t(2.84), t(1.32), 0, t(0.3), t(0.56), t(0.26), "wood", stage=0.9, tint=0.35)
@@ -179,11 +183,17 @@ def build(b, rng, story_name, room):
     room(b, rng, x, y, w, d, WALL_Z, WALL_H, thick=0.34, part="stone_cool", block=(0.5, 0.27),
           doors=[("s", DOOR[0], DOOR[1], DOOR[2])], windows=[("s", 0.45, 0.4, 1.0, 0.4), ("e", 0.4, 0.4, 1.0, 0.4)],
           wreath=True)
-    D.tiled_roof(b, x, y, w, d, WALL_Z + WALL_H, 0.6, rng, along_x=True, overhang=0.25, antefix=True,
-                 tiles="roof_slate", gable="stone_cool")
-    if b.detail:  # a painted key on the east gable wall, under the roof
-        D.meander(b, x + w + 0.025, y, d, WALL_Z + WALL_H - 0.3, along_x=False, outward=1, unit=0.05, part="ochre",
+    eave = WALL_Z + WALL_H
+    ridge = D.tiled_roof(b, x, y, w, d, eave, 0.6, rng, along_x=True, overhang=0.25, antefix=True,
+                         tiles="roof_slate", gable="stone_cool")
+    if b.detail:  # a painted key on the east gable wall, under the roof; palmettes on both gables (ch. 2 point 3)
+        D.meander(b, x + w + 0.025, y, d, eave - 0.3, along_x=False, outward=1, unit=0.05, part="ochre",
                   stage=0.67)
+        ov = max(0.25, min(D.EAVE, min(x, y, 4.0 - (x + w), 4.0 - (y + d)) - 0.02))  # tiled_roof's eaves
+        D.acroteria(b, x, y, w, d, eave, ridge(x) - eave, ov, size=0.24)
+    # Ivy on the east wall south of its window (x 2.7 m face, the window at y 1.04-1.44 m), clear of the story's
+    # things (from x 2.77 m).
+    D.ivy(b, x + w, 1.5, 0.45, WALL_Z, eave - 0.15, rng, along_x=False, out=1)
     # The paved path from the door to the road (south), the door's way free: slabs 11 cm thick (3/4 of a stone's
     # 14 cm, R-019; thinner ones are built to 14 cm about their middle and go under the ground).
     dx = x + DOOR[0]
