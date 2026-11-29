@@ -26,6 +26,11 @@ Pamięć projektu między sesjami. Nowe wpisy na górze sekcji. Nieaktualne ozna
 - Powód: odpowiedź właściciela "tak" na pytanie o pole położenia (L-135); położenia są cechą naszych map (R-002).
 - Wdrożone: `core/src/scenario.cpp`, `core/src/world.cpp` (`change_opinion` z powodem), `core/src/serialize_atlas.cpp`, `gdext` `get_cities`, `game/scenes/ui/world_map.gd`, `army_world_ui.gd`; położenia w generatorach siedmiu dem. Testy `core/tests/test_world_map.cpp`, `game/tests/test_ui.gd`.
 
+### 2026-11-29: Żuraw studzienny przy pracy, dachówka u zamożnych, ruiny gospodarstw, siano i farba na metalu
+- Polecenie właściciela: "dodaj osobne materiały", "tak, kształt miecza jest ok", "zamożnym gospodarzom daj dachy z płytki w gospodarstwie", "dźwig zrób animowany, zastosuj efekty wody z fontanny: dźwig ma się okręcać i polewać wodą pole przechylając wiadro i chlapiąc wodą. Proponuję wzorować się na dźwigu z magazynu", "dodaj szczegółów do budynków bazując na przewodniku budowania", "dodaj zawalenie do gospodarstw".
+- Decyzja wykonawcza: "dźwig" gospodarstwa to żuraw studzienny starej zagrody; pętla pracy 12 s jak żuraw spichlerza (R-020, `STYL-BUDOWLI.md` rozdz. 15 punkty 7-8): zanurzenie wiadra, obrót o pół obrotu nad pole, przechył i wylanie strugi z rozbryzgiem. Woda w pętli to nowy rodzaj części `LOOP_FLOW` (shader i przeglądarka). Zamożny gospodarz pod `roof_tile` z antefiksami, kominem i wieńcem (wyjątek od strzechy gospodarstw w rozdz. 2). Szczegóły według rozdz. 2 i 19 punkt 5: pranie, plon przy drzwiach, donica. 9 ruin gospodarstw. Nowe materiały `hay` (stóg, siano stoiska z końmi) i `metal_paint` (V i obwódka tarcz hoplitów), paleta 59 kolorów. Miecz zostaje ksyfosem.
+- Odrzucone: obrót drąga przez wschód (koniec drąga wychodzi 0,25 m poza działkę).
+
 ### 2026-11-29: Gospodarstwa: 5 poletek w 6 fazach, faza z rdzenia
 - Polecenie właściciela: "Wszystko super, robimy następny budynek"; wybór: "Gospodarstwo (Rekomendacja)".
 - Decyzja wykonawcza: dom pod strzechą, 5 poletek w 6 fazach jak w oryginale (S-008), faza z postępu rdzenia od żniw (nowe pole `growth` w `gdext`, sama prezentacja), obsiane poletka według obsady; historie z rozdz. 5. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 19.

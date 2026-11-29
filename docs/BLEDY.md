@@ -30,6 +30,13 @@ Brak.
 
 ## Naprawione
 
+### B-030 [S3] Kępa trawy przy krawędzi działki mogła wyjść poza obrys
+- Status: naprawione (przed commitem, przy szczegółach gospodarstw 2026-11-29)
+- Miejsce i liczba wystąpień: `tools/blender/bo_detail.py`, `grass`: środek kępy losowany 8 cm od krawędzi, promień do 9 cm; dotąd żaden zapisany model (eksport przerywa się na naruszeniu), pierwszy raz w `carrot_farm_wealthy` po dodaniu donicy i prania.
+- Dowód: eksport `carrot_farm_wealthy` przerwany: "grass 3 leaves the plot".
+- Test "co dziś pada": kontrola eksportu `check_props` ("leaves the plot") pada bez poprawki na `carrot_farm_wealthy`, przechodzi z nią; `check_models` 176 modeli, 0 naruszeń.
+- Przyczyna: margines losowania mniejszy niż największy promień kępy. Poprawka pomija kępę, która wyszłaby poza działkę, bez zmiany kolejności losowania (trawa w pozostałych modelach bez zmian).
+
 ### B-029 [S2] Kolory palety dodane po 47. wychodziły czarne
 - Status: naprawione (przed commitem, przy agorze 2026-11-29)
 - Miejsce i liczba wystąpień: `game/shaders/building.gdshader`, odczyt części: `clamp(..., 0, 46)`; każdy kolor od 47 (kamienie posadzki agory, markizy szafranowa i purpurowa).

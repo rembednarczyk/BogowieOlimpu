@@ -9,7 +9,7 @@ Grafikę gry referencyjnej wolno oglądać i analizować (zrzuty od właściciel
 | Cecha | Wartość | Gdzie w kodzie |
 |---|---|---|
 | Skala | 1 kafelek = 2 m (`M = 0.5`); dom 2 x 2 kafelki = działka 4 x 4 m | `bo_asset.py` |
-| Paleta | 57 kolorów w 64 miejscach (`PALETTE_SIZE` 64 w `bo_asset.py` i shaderze, zgodność pilnuje `check_models.py`), ciepłe i nasycone (popołudnie lata): tynk, kamień, terakota, drewno, trawa, 3 kolory kwiatów, pranie, turkus okiennic | `PALETTE` w `bo_asset.py` = `building.gdshader` (pilnuje `check_models.py`) |
+| Paleta | 59 kolorów w 64 miejscach (`PALETTE_SIZE` 64 w `bo_asset.py` i shaderze, zgodność pilnuje `check_models.py`), ciepłe i nasycone (popołudnie lata): tynk, kamień, terakota, drewno, trawa, 3 kolory kwiatów, pranie, turkus okiennic | `PALETTE` w `bo_asset.py` = `building.gdshader` (pilnuje `check_models.py`) |
 | Światło | miękkie przejście w cień (smoothstep od -0,05 do 0,35), cień chłodny niebieskawy, strona słoneczna ciepła, cienka ciepła poświata krawędzi, plamy koloru jak od pędzla | `light()` w `building.gdshader` |
 | Dachy dwuspadowe | 1,4 raza wyższe od rzutu, połać ugięta o 7,5% swojej długości, kalenica ugięta o 8 cm w środku | `ROOF_STEEP`, `tiled_roof(curve, sag)` |
 | Okap | dachy dwuspadowe co najmniej 34 cm (`EAVE`), przycięty do brzegu działki | `tiled_roof` |
@@ -38,7 +38,7 @@ Z daleka budynek rozpoznaje się po kolorze dachu (wniosek z analizy referencji,
 | Sanktuaria i świątynie | złota dachówka | `roof_gold` (0,90; 0,70; 0,30) |
 | Warsztaty i produkcja | brąz | `roof_brown` (0,58; 0,36; 0,22) |
 | Magazyny, spichlerze, punkt handlowy, przystań | zielona patyna miedzi | `roof_patina` (0,26; 0,50; 0,46) |
-| Gospodarstwa (rolnictwo i hodowla) | strzecha | `thatch` |
+| Gospodarstwa (rolnictwo i hodowla) | strzecha; zamożny gospodarz terakota (właściciel 2026-11-29) | `thatch`, `roof_tile` |
 | Handel (stoiska, agora) | terakota i markiza w kolorze towaru | `roof_tile` + kolor towaru |
 | Wojsko (mury, wieże, bramy) | szary kamień | `stone` |
 | Ozdoby | bez dachu | |
@@ -117,7 +117,7 @@ Zasada: wariant opowiada, kto w budynku mieszka albo pracuje. Zmienia akcenty ko
 |---|---|---|
 | Domy zwykłe (przyjęte) | pasterze, garncarze, ogrodnicy i pszczelarze | wełna, markiza z garnkami, winorośl |
 | Domy elity | rodzina atlety, kupiec morski, kapłańska rodzina | mała palestra z dyskami; żagiel jako markiza i amfory transportowe; ołtarzyk i herma przy bramie |
-| Gospodarstwa (przyjęte 2026-11-29, `<rodzaj>_farm_<historia>`, rozdz. 19) i sady | stara zagroda, młode gospodarstwo, zamożny gospodarz | stóg i żuraw studni; nowy płot i sadzonki; wóz i bogata brama |
+| Gospodarstwa (przyjęte 2026-11-29, `<rodzaj>_farm_<historia>`, rozdz. 19) i sady | stara zagroda, młode gospodarstwo, zamożny gospodarz | stóg i żuraw studni przy pracy (pętla, rozdz. 15); nowy płot i sadzonki; wóz, bogata brama i dach z dachówki |
 | Warsztaty i wydobycie | warsztat rodzinny, cech z uczniami, stary mistrz | wytwór rzemiosła na pokaz (stos desek, bloki kamienia, rząd amfor wina), szyld cechu, zarośnięta pracownia z kotem |
 | Spichlerze (przyjęte 2026-11-28, `granary_<historia>`) | drewniany (hala z desek na cokole), kamienny (hala z ciosów), z żurawiem (drzwi na strych) | rampa z desek i stos worków przy zachodniej bramie; wyższy mur dziedzińca z blankami; żuraw w przejściu podciągający sieć worków pod drzwi strychu |
 | Magazyny (przyjęte 2026-11-29, `storehouse_<historia>`, rozdz. 14) | drewniany, kamienny, z żurawiem | przegrody w płotach z desek i belka wagi przy kantorze; krawężniki z ciosów i stela z miarami; żuraw na murze kantoru podnoszący skrzynię |
@@ -275,6 +275,8 @@ Zasady kształtu:
 | `flower_white` | miękki | 0,3 cm | 500 | nie |
 | `bronze` | metal | 0,8 cm | 8800 | nie |
 | `iron` | metal | 0,8 cm | 7870 | nie |
+| `metal_paint` (farba na metalu, 2026-11-29) | metal | 0,05 cm | 1500 | tak |
+| `hay` (siano, 2026-11-29) | miękki | 0,3 cm | 80 | nie |
 | `grain` | sypki | brak | 750 | nie |
 | `water` | ciecz | brak | 1000 | nie |
 | `oil` | ciecz | brak | 920 | nie |
@@ -350,6 +352,8 @@ Zasada właściciela: budynek, w którym widać pracę, wykonuje ją w animacji 
 4. Mechanizm ma wyglądać na działający: kołowrót kręci się, gdy lina się nawija, lina skraca się nad ładunkiem, ramię obraca się wokół masztu.
 5. Pierwszy: spichlerz z żurawiem (10 s): worki z przejścia wjeżdżają na wysokość drzwi strychu (2,6 m), ramię obraca się o ćwierć obrotu do drzwi, worki znikają w drzwiach, ramię wraca, pusta lina opada; kołowrót z kołem szprychowym na kozłach kręci się z liną.
 6. Kontrola: `check_models.py` (plik pętli: nagłówek, liczba klatek), test w `test_ui.gd` (własny materiał z pętlą).
+7. Woda w pętli (2026-11-29, żuraw studzienny gospodarstwa): część `water` w grupie pętli dostaje rodzaj `LOOP_FLOW` (alfa 0,375 w `bo_asset.py`): porusza się z grupą jak `LOOP`, a shader rysuje ją jak płynącą wodę fontanny (struga w rzucie ukośnym `bo_fountain.flight`, krople piany `Builder.water(drop=True)`); jest tylko przy pracy. Grupa pętli zajmuje UV2, więc w pętli nie ma lustra wody z kręgami (pool), tylko strugi i krople. Struga i krople pojawiają się przez skalowanie grupy od zera w miejscu, z którego wylatują.
+8. Drugi: żuraw studzienny starej zagrody (12 s, `bo_farm.well_sweep`): drąg na obrotowej głowicy słupa z kamieniem przeciwwagi, wiadro na linie zawsze w pionie. Wiadro opada do studni i nabiera wody, drąg unosi się i obraca o pół obrotu nad podwórzem (od zachodu, nad stogiem) nad pole, wiadro przechyla się o 75° i wylewa strugę na grządki, z rozbryzgiem i kroplami odrywającymi się w locie, prostuje się, drąg wraca. Zrzut chwil pętli: `screenshot.gd ... build_view=19`.
 
 ## 16. Fontanna (przyjęta 2026-11-28)
 
@@ -407,7 +411,7 @@ Mechanika bez zmian (Z:69-73, `docs/gameplay/06-dystrybucja-handel.md`, `core/sr
 5a. Chorągiew nad każdym stoiskiem (właściciel 2026-11-29: „oflagowanie, czym dane stoisko handluje”, wzór S-013): tyczka 3,3 m w przednim narożniku, poprzeczka, płótno 0,85 × 0,95 m w kolorze towaru z wyciętym językiem u dołu, na obu stronach znak towaru naszego rysunku: kłos pszenicy, owca, amfora, kiść winogron pod liściem, hełm z grzebieniem, głowa konia.
 6. Historie (rozdz. 5, `boot.gd` `BUILDING_STORIES`): **rodzinny** donica z ziołami przy ladzie i stołek; **kupiec z daleka** trzy dywany zawieszone pod tylną belką markizy; **świąteczny** girlanda z liści wzdłuż przedniej belki z czerwonymi i szafranowymi wstęgami.
 7. Wyjątki z rozdz. 3: bez cokołu i ścian (słupki, lada), bez trawy (plac), bez ruiny (bez ryzyka zawalenia i pożaru, `data/building_stats.json`), stoisko rodzinne bez ozdób poza donicą.
-8. Materiały (R-019): płyty `stone` i cztery kamienie wzoru (`masonry`, 14 cm), krawężnik `stone_cool`, słupki, lada i deski `wood`/`dark_wood`, markizy i tkaniny `soft`, naczynia `roof_tile`, hełmy i tarcze `bronze`, groty `iron`, siano `thatch`, woda `water`.
+8. Materiały (R-019): płyty `stone` i cztery kamienie wzoru (`masonry`, 14 cm), krawężnik `stone_cool`, słupki, lada i deski `wood`/`dark_wood`, markizy i tkaniny `soft`, naczynia `roof_tile`, hełmy i tarcze `bronze`, czarne V i obwódka na tarczach `metal_paint` (farba na metalu), groty `iron`, siano `hay`, woda `water` (materiały siana i farby na metalu rozdzielone 2026-11-29).
 9. Budżet: agora zwykła 9,5 tys. trójkątów z bliska (budżet 540 tys.), wielka 19 tys.; stoisko 2,4-54,6 tys. (najwięcej oliwa: meander na każdej amforze; budżet 120 tys.); z daleka agora 5,4 tys. i 10,8 tys. (22,5 tys. i 37,5 tys.), stoisko 0,9-4,6 tys. (5 tys.).
 10. Zrzut: `screenshot.gd ... build_view=17` (wielka agora z 6 rodzajami stoisk, zwykła z 3 historiami stoiska z oliwą, pusta zwykła; cały towar widoczny); przeglądarka: pozycja 12 „agora”.
 
@@ -418,9 +422,10 @@ Mechanika bez zmian (Z:39-40, `docs/gameplay/04-zywnosc.md`, `data/production.js
 1. Plan 6 × 6 m: z tyłu dom z cegły suszonej na kamiennym cokole pod strzechą (kolor dachu gospodarstw, rozdz. 2), drzwi i okno na pola, okno na wschód, bluszcz, motyka przy drzwiach, worek ziarna; obok podwórze z elementem historii; przed nimi, od strony kamery, pola (y 2,1-5,9 m) w 5 poletkach po 4 grzędy z ziemi uprawnej (`soil`, nowy kolor palety).
 2. Fazy (`bo_farm.py`): każda roślina każdej fazy jest rekwizytem pola jak w przegrodach magazynów (rozdz. 14: `b.store = (poletko, faza, 1)`), widocznym, gdy `store` gry ma tę fazę na tym poletku; odłóg to kod 6 (rzadkie kępy trawy). Pszenica: kiełki, źdźbła 0,28 m, 0,55 m, 0,78 m z zielonymi i złotymi kłosami, dojrzała 0,86 m ze słomy i złotych kłosów; marchew: pierzasta nać coraz wyższa, dojrzała z pomarańczowymi główkami w ziemi; cebula: prosty szczypior coraz wyższy, cebule nabrzmiewają, dojrzała z liśćmi położonymi i pożółkłymi. Z daleka: na każdej grzędzie blok w wysokości i kolorze fazy.
 3. Gra (`boot.gd` `farm_slots`): faza = zaokrąglone `growth` × 5, gdzie `growth` to postęp rdzenia od żniw podzielony przez rok pełnej obsady (`gdext`, nowe pole); obsianych poletek 1 + 4 × obsada (jak w oryginale), reszta odłogiem. Po żniwach pole wraca do fazy 0 (zaorana ziemia).
-4. Historie (rozdz. 5, `boot.gd` `BUILDING_STORIES`): **stara zagroda** stóg siana na tyczce i studnia z żurawiem (słup, drąg z kamieniem przeciwwagi, wiadro na linie); **młode gospodarstwo** nowy, jasny płot wokół pól i trzy przywiązane do palików sadzonki, donice z rozsadą; **zamożny gospodarz** wóz na dwóch kołach z workami plonu i brama z dwóch kamiennych filarów pod nadprożem z malowanym meandrem.
-5. Zdobienia i życie (rozdz. 2, rozdz. 3 punkt 13a): gospodarstwa proste (punkt 5a): bluszcz, narzędzia, worki, trawa; meander tylko u zamożnego gospodarza. Wyjątek z rozdz. 3 punkt 6: rośliny nie mają pudełek kolizji (rosną gęsto na grzędach, jak towar w przegrodach).
-6. Materiały (R-019): cokół i studnia `stone`, ściany `mudbrick`, dach i stóg `thatch`, drewno `wood`/`dark_wood`/`bark`, ziemia `soil` (sypka), źdźbła i nać `grass`/`leaves`, dojrzała słoma `thatch`, kłosy `grain`, marchew `carrot`, cebula `onion`, woda w studni i wiadrze `water`.
+4. Historie (rozdz. 5, `boot.gd` `BUILDING_STORIES`): **stara zagroda** stóg siana na tyczce i studnia z żurawiem przy pracy (słup z obrotową głowicą, drąg z kamieniem przeciwwagi, wiadro na linie; pętla podlewania pola, rozdz. 15 punkt 8); **młode gospodarstwo** nowy, jasny płot wokół pól i trzy przywiązane do palików sadzonki, donice z rozsadą; **zamożny gospodarz** wóz na dwóch kołach z workami plonu, brama z dwóch kamiennych filarów pod nadprożem z malowanym meandrem, dom pod dachówką z antefiksami, terakotowy komin z daszkiem na kalenicy i wieniec nad drzwiami (właściciel 2026-11-29: dachy z dachówki u zamożnych).
+5. Zdobienia i życie (rozdz. 2, rozdz. 3 punkt 13a; uzupełnione 2026-11-29): gospodarstwa proste (punkt 5a): bluszcz, motyka, worek ziarna, pranie na linie pod okapem wschodniej ściany, plon przy drzwiach (kosz marchwi albo cebuli, snopek pszenicy), donica z kwiatami na rogu domu, trawa; wszystko na zachód od drzwi albo obok domu, droga do drzwi wolna (punkt 13b); meander, antefiksy, komin i wieniec tylko u zamożnego gospodarza. Wyjątek z rozdz. 3 punkt 6: rośliny nie mają pudełek kolizji (rosną gęsto na grzędach, jak towar w przegrodach).
+6. Materiały (R-019): cokół i studnia `stone`, ściany `mudbrick`, dach `thatch` (zamożny: `roof_tile`), stóg `hay`, drewno `wood`/`dark_wood`/`bark`, ziemia `soil` (sypka), źdźbła i nać `grass`/`leaves`, dojrzała słoma `thatch`, kłosy `grain`, marchew `carrot`, cebula `onion`, woda w studni i wiadrze `water`, struga i krople z wiadra `water` w pętli (`LOOP_FLOW`).
 7. Budżet: 9 pól, z bliska 88-108 tys. trójkątów (270 tys.), z daleka 3,1-3,5 tys. (11,25 tys.).
-8. Zrzut: `screenshot.gd ... build_view=18`; przeglądarka: pozycja 13 „gospodarstwo”.
+8. Zrzut: `screenshot.gd ... build_view=18`, pętla żurawia i ruiny `build_view=19`; przeglądarka: pozycja 13 „gospodarstwo”.
+9. Zawalenie i pożar (rozdz. 13, `data/building_stats.json`: gospodarstwa mają ryzyko pożaru i zawalenia): każde z 9 gospodarstw ma swoją ruinę (`<model>_ruin`, `bo_collapse.py`): dom, dach i rzeczy historii spadają, rośliny pola znikają z towarem, pole zostaje jako ziemia.
 
