@@ -89,6 +89,8 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("purple_clay", (0.56, 0.30, 0.58)),
     ("black_glaze", (0.16, 0.12, 0.10)),
     ("soil", (0.50, 0.36, 0.24)),  # tilled earth: the farms' furrows (2026-11-29)
+    ("hay", (0.86, 0.76, 0.42)),  # dried grass: stacks, bales, a horse's fodder (owner, 2026-11-29)
+    ("metal_paint", (0.11, 0.10, 0.10)),  # paint on bronze: a hoplite shield's device (owner, 2026-11-29)
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 
@@ -99,6 +101,7 @@ PALETTE_SIZE = 64  # UV0.x = (index + 0.5) / PALETTE_SIZE; room for the Atlantea
 
 FOUNDATION, WALLS, ROOF, SCAFFOLD = 0.0, 1.0 / 3.0, 2.0 / 3.0, 1.0
 STILL, LOOP, FLOW, ROTATE = 0.0, 0.25, 0.5, 1.0  # kinds of animated part (alpha); LOOP: a work loop's group
+LOOP_FLOW = 0.375  # water carried by a work loop (a bucket's pour, its splash): moved as LOOP, drawn as FLOW
 SPRAY = 0.625  # a drop of spray: flies in a loop from where water falls (Builder.spray)
 
 
@@ -423,7 +426,7 @@ class Builder:
         self._tag([cap], top or part, stage, False, False, STILL, (0, 0), tint)
         return faces
 
-    def water(self, faces, along=None, total=0.0, pool=None):
+    def water(self, faces, along=None, total=0.0, pool=None, drop=False):
         """Mark `faces` as running water (FLOW: building.gdshader shows them only while the building works and
         runs them in a loop; the viewer the same). Two kinds, read back as the shader reads them (glTF flips V):
           a stream (a jet, a spill, a pour): `along(x, y, z)` (tiles, y south) gives the seconds since the water
@@ -431,7 +434,14 @@ class Builder:
             mask's G = its whole flight / 8 (under 0.5: G over 0.5 means plaster);
           a pool's face: `pool` = (centre (x, y tiles), n, radius m, angle rad): ripples spread from n points
             evenly round the centre at that radius from that angle (where the streams fall in); the Pivot layer
-            the centre, UV.y = 10 + n + radius / 4 (read -9 - it), G = angle / 2pi x 0.49."""
+            the centre, UV.y = 10 + n + radius / 4 (read -9 - it), G = angle / 2pi x 0.49;
+          a drop (`drop`): white foam, as the spray's drops (UV.y 30.5), its flight given by the work loop.
+        Inside a work loop (Builder.loop set) the water is LOOP_FLOW: its group's transform moves it (UV2.x the
+        group, so no pool there) and it is drawn as running water (a farm's well sweep pouring, R-020)."""
+        kind = FLOW
+        if self.loop is not None:
+            assert pool is None, "a pool's centre and a loop's group share UV2: no pool inside a work loop"
+            kind = LOOP_FLOW
         for f in faces:
             for loop in f.loops:
                 c = loop[self.col]
@@ -444,9 +454,12 @@ class Builder:
                     loop[self.pivot].uv = centre
                     loop[self.uv].uv = (loop[self.uv].uv[0], 10.0 + n + min(radius, 3.99) / 4.0)
                     g = (angle / (2 * math.pi)) % 1.0 * 0.49
+                elif drop:
+                    loop[self.uv].uv = (loop[self.uv].uv[0], 30.5)
+                    g = 0.0
                 else:
                     g = c[1]
-                loop[self.col] = (c[0], g, c[2], FLOW)
+                loop[self.col] = (c[0], g, c[2], kind)
         return faces
 
     def spray(self, at, rng, n=10, size=0.007, up=(0.5, 1.1), out=(0.15, 0.45)):

@@ -43,7 +43,7 @@ mat4 baked(sampler2D frames, int c, int f0, int f1, float w) {
 }
 
 const int PALETTE_SIZE = 64;  // the UV slots (tools/blender/bo_asset.py); PALETTE holds the colours in use
-const vec3 PALETTE[57] = vec3[57](
+const vec3 PALETTE[59] = vec3[59](
 	vec3(0.96, 0.91, 0.80),  // plaster
 	vec3(0.82, 0.77, 0.66),  // stone
 	vec3(0.82, 0.40, 0.26),  // roof_tile
@@ -100,7 +100,9 @@ const vec3 PALETTE[57] = vec3[57](
 	vec3(0.95, 0.56, 0.26),  // orange_clay
 	vec3(0.56, 0.30, 0.58),  // purple_clay
 	vec3(0.16, 0.12, 0.10),  // black_glaze
-	vec3(0.50, 0.36, 0.24)  // soil
+	vec3(0.50, 0.36, 0.24),  // soil
+	vec3(0.86, 0.76, 0.42),  // hay
+	vec3(0.11, 0.10, 0.10)  // metal_paint
 );
 const int STONE = 1;
 const int WATER = 6;
@@ -147,7 +149,7 @@ void vertex() {
 	}
 	// Running water (FLOW, alpha 0.5: a fountain's jets, sheets and pools) is there only while the building
 	// works (owner, 2026-11-28: a working fountain, on a road, is full; without it the basin stands dry).
-	if ((abs(COLOR.a - 0.5) < 0.1 || abs(COLOR.a - 0.625) < 0.05) && working < 0.5) {
+	if ((abs(COLOR.a - 0.5) < 0.1 || abs(COLOR.a - 0.625) < 0.05 || abs(COLOR.a - 0.375) < 0.05) && working < 0.5) {
 		shown = false;  // running water and its spray
 	}
 	v_hidden = shown ? 0.0 : 1.0;
@@ -166,7 +168,7 @@ void vertex() {
 	if (damage > 2.5 && !scaffold) {  // near collapse: the whole house settles askew, its loose parts lean far
 		VERTEX.x += VERTEX.y * (COLOR.b > 0.5 ? 0.25 : 0.035);
 	}
-	if (loop_len > 0 && abs(COLOR.a - 0.25) < 0.1) {  // a work loop's part: at work it moves, idle it rests
+	if (loop_len > 0 && (abs(COLOR.a - 0.25) < 0.1 || abs(COLOR.a - 0.375) < 0.05)) {  // a work loop's part (and its water, LOOP_FLOW 0.375): at work it moves, idle it rests
 		vec3 at = MODEL_MATRIX[3].xyz;
 		float phase = fract(sin(dot(at.xz, vec2(12.9898, 78.233))) * 43758.5453) * float(loop_len);
 		float f = loop_at >= 0.0 ? mod(loop_at * loop_fps, float(loop_len))
@@ -209,7 +211,7 @@ void fragment() {
 	float plaster = v_mask.g;
 	// What the part is (the palette's order, tools/blender/bo_asset.py).
 	bool tile = part == 2 || part == 28 || part == 29 || part == 30 || part == 32;  // roof tiles of any colour
-	bool soft = part == 5 || part == 9 || part == 18 || part == 19 || part == 27 || part == 31;  // thatch, cloth, hides
+	bool soft = part == 5 || part == 9 || part == 18 || part == 19 || part == 27 || part == 31 || part == 57;  // thatch, cloth, hides, hay
 	bool masonry = plaster > 0.5 || part == 1 || part == 4 || part == 7 || part == 12 || part == 33;
 	float piece = fract(UV.y * 97.13);  // each brick, tile or board its own number (its tint)
 	// Age: the colours dull, grime rises from the ground, rain streaks down the walls, moss on what faces the sky.
@@ -273,7 +275,7 @@ void fragment() {
 	//     shows the sky by Fresnel (a steep look sees into the water, a glancing one the sky), foam at the falls,
 	//     the sun's glint in light().
 	v_water = 0.0;
-	if (part == WATER && (abs(v_mask.a - 0.5) < 0.1 || abs(v_mask.a - 0.625) < 0.05)) {
+	if (part == WATER && (abs(v_mask.a - 0.5) < 0.1 || abs(v_mask.a - 0.625) < 0.05 || abs(v_mask.a - 0.375) < 0.05)) {
 		v_water = 1.0;
 		float code = -UV.y;
 		vec3 clear = pow(vec3(0.20, 0.50, 0.64), vec3(2.2));

@@ -1053,6 +1053,8 @@ def grass(b, rng, n=40, name="grass"):
             break
         x, y = rng.uniform(0.08, w - 0.08), rng.uniform(0.08, h - 0.08)
         r = rng.uniform(0.05, 0.09)
+        if min(x - r, y - r) < 0.0 or x + r > w or y + r > h:  # B-030: a tuft at the edge must not leave the plot
+            continue
         box = (t(x - r), t(y - r), 0, t(x + r), t(y + r), t(0.3))
         near = lambda o: all(box[i] < o[i + 3] + 0.004 and o[i] < box[i + 3] + 0.004 for i in range(3))
         free = not any(near(o) for _, o, _ in b.solids) and not any(near(o) for _, o in b.props)

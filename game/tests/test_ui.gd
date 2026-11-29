@@ -302,8 +302,14 @@ func _process(_d: float) -> bool:
 	# growth; every farm in the demo shows its own.
 	for kind in ["wheat_farm", "carrot_farm", "onion_farm"]:
 		for story in game.FARM_STORIES:
-			check(game._model(kind + "_" + story) != null and game._model(kind + "_" + story + "_lod1") != null,
-				"farm model and far view: %s_%s" % [kind, story])
+			check(game._model(kind + "_" + story) != null and game._model(kind + "_" + story + "_lod1") != null
+				and game._model(kind + "_" + story + "_ruin") != null,
+				"farm model, far view and ruin: %s_%s" % [kind, story])
+		# The old farm's well sweep works in a loop (R-020, bo_farm.well_sweep): 12 s at 24 frames.
+		var sweep: ShaderMaterial = game._model_material(kind + "_old")
+		check(sweep != game._building_material() and sweep.get_shader_parameter("loop_len") == 288,
+			"the old farm's well sweep: its work loop, 288 frames (12 s): " + kind)
+		check(game._model_material(kind + "_young") == game._building_material(), "a young farm: no loop")
 	var farm_full: Vector4 = game.farm_slots(1.0, 100)
 	var farm_half: Vector4 = game.farm_slots(0.4, 50)
 	var farm_none: Vector4 = game.farm_slots(0.0, 0)
@@ -323,6 +329,23 @@ func _process(_d: float) -> bool:
 		var fm: MeshInstance3D = node.get_node("Model")
 		farms_ok = farms_ok and fm.get_instance_shader_parameter("store") == game.farm_slots(b["growth"], b.get("staffing", 0))
 	check(farms > 0 and farms_ok, "every farm shows its plots by its growth and staff (%d)" % farms)
+	# A farm that falls (Z: farms carry damage and fire risks, data/building_stats.json) gets its own ruin.
+	var farm_fell := false
+	for b in game.sim.get_buildings():
+		var fnode: Node3D = game.building_nodes.get(b["id"])
+		if not b.has("growth") or fnode == null or not fnode.has_node("Model"):
+			continue
+		game._handle_events([{"type": "building_placed", "id": 990004, "building_type": "ruins", "x": b["x"], "y": b["y"],
+			"width": 3, "height": 3, "parent": 0}])
+		var fr: Node3D = game.building_nodes.get(990004)
+		check(fr != null and fr.get_meta("ruin", "") == String(fnode.get_meta("model")) + "_ruin" and fr.has_node("Dust"),
+			"a fallen farm: its own story's ruin and dust (%s)" % fnode.get_meta("model"))
+		game.building_nodes.erase(990004)
+		if fr != null:
+			fr.free()
+		farm_fell = true
+		break
+	check(farm_fell, "a modelled farm in the demo to fall")
 	# Agoras and stalls (docs/STYL-BUDOWLI.md ch. 18): every model and its far view; a stall's goods from its units;
 	# each agora's road lane (the model's x 4-6 m) on the road; each stall turned to its road, or to the camera.
 	for kind in ["common_agora", "grand_agora"]:

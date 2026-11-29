@@ -279,6 +279,31 @@ func _process(_delta: float) -> bool:
 				node.cam_target = Vector3(7, 0, 34)
 				node.cam.size = 12.0
 				node._place_camera()
+		elif build_view == 19:  # the old farm's well sweep at work (bo_farm.well_sweep, R-020) at 7.4, 8.2 (pouring), 5.5, 0, 1.8
+			# and 10.2 s of its loop, the wheat ripe; a row of the farms' ruins at rest (R-018 point 10)
+			node.ui.visible = false
+			var times := [7.4, 8.2, 5.5, 0.0, 1.8, 10.2]
+			for i in times.size():
+				var mi := MeshInstance3D.new()
+				mi.mesh = node._model("wheat_farm_old")
+				mi.material_override = node._model_material("wheat_farm_old")
+				mi.position = Vector3(1 + i * 3.4, 0, 47)
+				node.add_child(mi)
+				node._set_look(mi, {"age_days": 40, "workers": 10})
+				mi.set_instance_shader_parameter("store", node.farm_slots(1.0, 100))
+				mi.set_instance_shader_parameter("loop_at", times[i])
+			var ruins := ["wheat_farm_old_ruin", "carrot_farm_young_ruin", "onion_farm_wealthy_ruin"]
+			for i in ruins.size():
+				var mi := MeshInstance3D.new()
+				mi.mesh = node._model(ruins[i])
+				mi.material_override = node._ruin_material(ruins[i])
+				mi.position = Vector3(1 + i * 3.4, 0, 50.6)
+				node.add_child(mi)
+				node._set_look(mi, {"age_days": 40})
+			if zoom == 0.0:
+				node.cam_target = Vector3(10, 0, 49.5)
+				node.cam.size = 12.0
+				node._place_camera()
 		elif build_view == 12:  # the crane granary's work loop (R-020) at 0, 1.5, 3, 4.5, 6.5, 8.5 s
 			node.ui.visible = false
 			var times := [0.0, 1.5, 3.0, 4.5, 6.5, 8.5]

@@ -1123,11 +1123,17 @@ def farm(b, rng, crop, story):
     """A farm (docs/STYL-BUDOWLI.md ch. 19; 3 x 3, 6 x 6 m): at the back a farmhouse of mudbrick on a stone socle
     under thatch (farms, ch. 2), its door to the fields; beside it the yard with the story's big thing; the fields
     of the crop in five plots before them, toward the camera (bo_farm)."""
+    wealthy = story == "wealthy"
     D.footing(b, 0.3, 0.25, 3.2, 1.6, h=0.25, rng=rng)
     _room(b, rng, 0.35, 0.3, 3.1, 1.5, 0.25, 1.9, thick=0.34, doors=[("s", 1.1, 0.8, 1.6)],
-          windows=[("e", 0.2, 0.4, 0.95, 0.35), ("s", 2.2, 0.4, 0.95, 0.35)])
-    D.thatch_roof(b, 0.35, 0.3, 3.1, 1.5, 2.15, 1.0 * D.ROOF_STEEP, rng, hip=0.3, overhang=0.28)
+          windows=[("e", 0.2, 0.4, 0.95, 0.35), ("s", 2.2, 0.4, 0.95, 0.35)], wreath=wealthy)
+    if wealthy:  # a wealthy farmer's house under terracotta (owner, 2026-11-29), antefixes, a smoke pot on the ridge
+        ridge = D.tiled_roof(b, 0.35, 0.3, 3.1, 1.5, 2.15, 0.75, rng, along_x=True, overhang=0.28, antefix=True)
+        D.chimney_pot(b, 2.6, 1.05, ridge(2.6), rng, scale=0.8)
+    else:
+        D.thatch_roof(b, 0.35, 0.3, 3.1, 1.5, 2.15, 1.0 * D.ROOF_STEEP, rng, hip=0.3, overhang=0.28)
     D.ivy(b, 0.35, 0.6, 0.8, 0.25, 1.8, rng, along_x=False, out=-1)
+    _farm_life(b, rng, crop)
     # A hoe and a sickle hung by the door; a sack of seed by it.
     b.prop("hoe", t(0.55), t(1.86), t(0.0), t(0.75), t(1.95), t(1.45))
     b.tube_path([(t(0.6), t(1.9), t(0.0)), (t(0.68), t(1.9), t(1.4))], t(0.018), "wood", sides=5, stage=0.95)
@@ -1140,25 +1146,27 @@ def farm(b, rng, crop, story):
     b.scaffold(height=t(2.9))
 
 
+def _farm_life(b, rng, crop):
+    """Life at the farmhouse (STYL-BUDOWLI.md ch. 2 points 2 and 4, ch. 19 point 5): washing on a line in the
+    lee of its east wall, the crop it grows by the door (a basket of it, a sheaf of wheat), a pot of flowers at its
+    corner; all west of the door or beside the house, the way to the door free (ch. 3 point 13b)."""
+    D.laundry_line(b, (3.58, 0.32), (3.58, 1.72), 1.55, rng)
+    if crop == "wheat":
+        _FA.sheaf(b, 1.05, 1.98)
+    else:
+        D.basket(b, 1.05, 1.975, crop, scale=0.42, rng=rng, name="crop basket")
+    D.potted_plant(b, 0.15, 1.93, scale=0.38, rng=rng, name="corner pot")
+
+
 def _farm_story(b, rng, story):
     """The story's big thing in the yard (x 3.7-5.9 m, y 0.1-1.9 m), beside the farmhouse."""
     if story == "old":  # a haystack round its pole; a well with a sweep over it
         b.prop("haystack", t(3.75), t(0.4), t(0.0), t(4.85), t(1.5), t(1.6))
         b.lathe(t(4.3), t(0.95), t(0.0), [(t(0.55), 0), (t(0.6), t(0.4)), (t(0.45), t(0.9)), (t(0.15), t(1.25)),
-                                         (t(0.0), t(1.35))], "thatch", sides=14 if b.detail else 7, stage=0.9, tint=0.6,
+                                         (t(0.0), t(1.35))], "hay", sides=14 if b.detail else 7, stage=0.9, tint=0.6,
                 shape=(lambda a: 1.0 + 0.05 * math.sin(6 * a)) if b.detail else None)
         b.tube_path([(t(4.3), t(0.95), t(1.2)), (t(4.32), t(0.95), t(1.6))], t(0.025), "wood", sides=5, stage=0.9)
-        b.prop("well", t(5.0), t(0.2), t(0.0), t(5.7), t(0.9), t(0.6))
-        b.lathe(t(5.35), t(0.55), t(0.0), [(t(0.34), 0), (t(0.34), t(0.55)), (t(0.36), t(0.6))], "stone",
-                sides=14 if b.detail else 7, stage=0.3, tint=0.5, top="water")
-        b.prop("sweep post", t(5.25), t(1.25), t(0.0), t(5.45), t(1.45), t(1.95))
-        b.box(t(5.3), t(1.3), t(0.0), t(0.1), t(0.1), t(1.95), "wood", stage=0.4, tint=0.45)
-        b.tube_path([(t(5.35), t(1.85), t(1.65)), (t(5.35), t(1.35), t(1.95)), (t(5.35), t(0.45), t(2.45))], t(0.03),
-                    "wood", sides=6, stage=0.45)
-        b.cbox(t(5.25), t(1.75), t(1.45), t(0.2), t(0.16), t(0.2), t(0.03), "stone", stage=0.45, tint=0.4)
-        b.tube_path([(t(5.35), t(0.45), t(2.45)), (t(5.35), t(0.55), t(0.95))], t(0.006), "rope", sides=4, stage=0.45)
-        b.lathe(t(5.35), t(0.55), t(0.75), [(t(0.09), 0), (t(0.11), t(0.2))], "wood", sides=8, stage=0.45, tint=0.5,
-                top="water")
+        _FA.well_sweep(b, rng)
     elif story == "young":  # a new fence round the fields, saplings staked in the yard
         x0, y0, x1, y1 = _FA.FIELD
         runs = [((x0, y1 + 0.05), (x1, y1 + 0.05)), ((x0 - 0.04, y0), (x0 - 0.04, y1)), ((x1 + 0.04, y0), (x1 + 0.04, y1))]
@@ -1238,7 +1246,8 @@ for _story, (_note, _fn) in _R.STORIES.items():
                                      MODELS["roadblock"][2] + "; historia: " + _note)
 RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_crane",
           "granary", "granary_timber", "granary_stone", "granary_crane",
-          "fountain", "fountain_bowls", "fountain_dolphin", "fountain_amphora")  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
+          "fountain", "fountain_bowls", "fountain_dolphin", "fountain_amphora") + tuple(
+    f + "_" + st for f in FARM_CROPS for st in FARM_STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
 def main():

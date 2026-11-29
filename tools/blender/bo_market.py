@@ -703,20 +703,20 @@ def _shield(b, base, axis, tint, deco=True):
             q0 = (p0[0] + (p1[0] - p0[0]) * a0, p0[1] + (p1[1] - p0[1]) * a0)
             q1 = (p0[0] + (p1[0] - p0[0]) * a1, p0[1] + (p1[1] - p0[1]) * a1)
             K.plate(b, [at(q0[0] + nx, q0[1] + ny), at(q1[0] + nx, q1[1] + ny), at(q1[0] - nx, q1[1] - ny),
-                        at(q0[0] - nx, q0[1] - ny)], ax, 0.002, "black_glaze", stage=0.96, tint=0.5)
+                        at(q0[0] - nx, q0[1] - ny)], ax, 0.002, "metal_paint", stage=0.96, tint=0.5)
     n = 4 if b.detail else 1
     for s in (-1, 1):  # the V's arms, from the upper rim down to a point below the middle
         strip((s * 0.19, 0.17), (0.0, -0.19), 0.065, n)
         if b.detail:  # each arm's end notched: a small triangle out from it
             K.plate(b, [at(s * 0.19 - 0.04, 0.19), at(s * 0.19 + 0.04, 0.2), at(s * 0.19, 0.25)], ax, 0.002,
-                    "black_glaze", stage=0.96, tint=0.5)
+                    "metal_paint", stage=0.96, tint=0.5)
     if b.detail:  # the ring inside the rim
         m = 24
         for k in range(m):
             a0, a1 = 2 * math.pi * k / m, 2 * math.pi * (k + 1) / m
             K.plate(b, [at(0.265 * math.cos(a0), 0.265 * math.sin(a0)), at(0.265 * math.cos(a1), 0.265 * math.sin(a1)),
                         at(0.295 * math.cos(a1), 0.295 * math.sin(a1)), at(0.295 * math.cos(a0), 0.295 * math.sin(a0))],
-                    ax, 0.002, "black_glaze", stage=0.96, tint=0.5)
+                    ax, 0.002, "metal_paint", stage=0.96, tint=0.5)
 
 
 def _helmet(b, x, y, z, tint, axis=None, crest="cloth"):
@@ -859,7 +859,7 @@ def _straws(b, g, x, y, z, n, reach, up=0.3, spread=1.0):
         L = g.rng.uniform(0.6, 1.0) * reach
         rx, ry = x + g.rng.uniform(-0.03, 0.03) * spread, y + g.rng.uniform(-0.03, 0.03) * spread
         tip = (rx + math.cos(a) * L, ry + math.sin(a) * L, z + g.rng.uniform(-0.2, 1.0) * up * L)
-        b.strand(K._tiles((rx, ry, z)), K._tiles(tip), t(0.012), "thatch", stage=0.95, tint=g.rng.uniform(0.65, 0.95))
+        b.strand(K._tiles((rx, ry, z)), K._tiles(tip), t(0.012), "hay", stage=0.95, tint=g.rng.uniform(0.65, 0.95))
 
 
 def _hay_heap(b, g, x, y):
@@ -870,7 +870,7 @@ def _hay_heap(b, g, x, y):
         lump = 1.0 + 0.1 * math.sin(5 * a + ph) * math.cos(4 * f) + 0.07 * math.sin(7 * f + 2 * a)
         return lump / math.sqrt((a / 0.55) ** 2 + (e / 0.34) ** 2 + (f / 0.5) ** 2)
     cz = 0.42  # its middle: its lumpy foot (0.34 x 1.17 m below) just above the ground, under the slabs
-    K.blob(b, (x, y, cz), (1, 0, 0), (0, 0, 1), (0, 1, 0), r, "thatch", rings=10 if b.detail else 4,
+    K.blob(b, (x, y, cz), (1, 0, 0), (0, 0, 1), (0, 1, 0), r, "hay", rings=10 if b.detail else 4,
            segs=16 if b.detail else 6, tint=0.62)
     if not b.detail:
         return
@@ -887,14 +887,14 @@ def _hay_heap(b, g, x, y):
         tx, ty, tz = -math.sin(a) * math.cos(b_), math.cos(a) * math.cos(b_), math.sin(b_) * rr
         L = g.rng.uniform(0.06, 0.13)
         tip = (px + (tx + dx * 0.3) * L, py + (ty + dy * 0.3) * L, pz + (tz + dz * 0.3) * L)
-        b.strand(K._tiles((px, py, pz)), K._tiles(tip), t(0.014), "thatch", stage=0.95, tint=g.rng.uniform(0.7, 0.95))
+        b.strand(K._tiles((px, py, pz)), K._tiles(tip), t(0.014), "hay", stage=0.95, tint=g.rng.uniform(0.7, 0.95))
     _straws(b, g, x, y, Z0 + 0.01, 25, 0.75, up=0.05, spread=6)  # spilt round its foot
 
 
 def _hay_bale(b, g, x, y, z, ang, tint):
     """A bale of hay: a block of pressed hay, two ropes round it, straws sticking from its ends."""
     w, d, h = 0.6, 0.38, 0.3
-    _flat_box(b, x, y, z, w, d, h, ang, "thatch", tint=tint)
+    _flat_box(b, x, y, z, w, d, h, ang, "hay", tint=tint)
     if not b.detail:
         return
     c, s = math.cos(ang), math.sin(ang)
@@ -914,7 +914,7 @@ def _hay_bale(b, g, x, y, z, ang, tint):
             px, py = ex - s * vv, ey + c * vv
             L = g.rng.uniform(0.05, 0.12)
             b.strand(K._tiles((px, py, zz)), K._tiles((px + c * end * L, py + s * end * L, zz + g.rng.uniform(-0.04, 0.04))),
-                     t(0.01), "thatch", stage=0.95, tint=g.rng.uniform(0.5, 0.85))
+                     t(0.01), "hay", stage=0.95, tint=g.rng.uniform(0.5, 0.85))
 
 
 def _bucket(b, x, y, tint, axis=None):

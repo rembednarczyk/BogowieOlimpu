@@ -125,3 +125,247 @@ def crops(b, crop):
                         _plant(b, crop, stage, cx + g.uniform(-0.03, 0.03), y + g.uniform(-0.03, 0.03), 0.1, g)
                     y += STEP
             b.store = None
+
+
+# The old farm's well sweep (owner, 2026-11-29: "the sweep turns and waters the field, tipping its bucket and
+# splashing water"; patterned on the storehouse's crane, R-020): a pole on a swivel head over a post, a stone
+# lashed to its short end, its long end over the well with a bucket on a rope. Its work loop: the long end dips,
+# the bucket goes into the well and fills, the pole rises and swings half round over the yard's west to the
+# field, the bucket tips and pours (a stream in free flight as a fountain's, bo_fountain.flight, splashing where
+# it lands), rights itself, the pole swings back. In metres; the loop in Blender's frame (y = -y).
+WELL = (5.35, 0.55)  # the well's middle
+WELL_R, WELL_H = 0.34, 0.55  # its ring of stone
+SWEEP = (5.35, 1.6)  # the post
+PIVOT_Z = 2.15  # the pole's pin over the post
+LONG, SHORT = 1.15, 0.55  # the pole's arms from the pin
+BUCKET_R, BUCKET_H, BAIL = 0.11, 0.2, 0.08  # the bucket, its bail over its rim
+REST_Z = 0.8  # the bucket's bottom at rest, over the well's rim (0.6)
+DIP_Z = 0.45  # in the water
+POUR_TH = math.radians(36)  # the pole's pitch as it pours (the bucket's bottom over ripe wheat, 0.96 m)
+UP_TH = math.radians(45)  # as it swings (the bucket clears the haystack)
+TILT = math.radians(75)
+PERIOD = 12.0
+
+
+def _tip(th, phi):
+    """The long end at pitch `th`, yaw `phi` (0 toward the well, north; pi/2 west; pi south, over the field)."""
+    r = LONG * math.cos(th)
+    return (SWEEP[0] - r * math.sin(phi), SWEEP[1] - r * math.cos(phi), PIVOT_Z + LONG * math.sin(th))
+
+
+TH0 = math.acos((SWEEP[1] - WELL[1]) / LONG)  # at rest the long end right over the well
+ROPE = _tip(TH0, 0.0)[2] - (REST_Z + BUCKET_H + BAIL)  # from the long end to the bail
+TH_DIP = math.asin((DIP_Z + BUCKET_H + BAIL + ROPE - PIVOT_Z) / LONG)
+
+
+def _ease(f):
+    f = min(max(f, 0.0), 1.0)
+    return f * f * (3 - 2 * f)
+
+
+def _span(tt, a, b_):
+    return _ease((tt - a) / (b_ - a))
+
+
+def _motion(tt):
+    """The pole's pitch and yaw, the bucket's tilt, at a second of the loop."""
+    if tt < 0.8:
+        th = TH0
+    elif tt < 2.8:
+        th = TH0 + (TH_DIP - TH0) * _span(tt, 0.8, 2.3)
+    elif tt < 4.3:
+        th = TH_DIP + (UP_TH - TH_DIP) * _span(tt, 2.8, 4.3)
+    elif tt < 9.0:
+        th = UP_TH + (POUR_TH - UP_TH) * _span(tt, 5.6, 6.8)
+    else:
+        th = POUR_TH + (TH0 - POUR_TH) * _span(tt, 9.6, 11.4)
+    phi = math.pi * (_span(tt, 4.3, 6.8) if tt < 9.0 else 1.0 - _span(tt, 9.0, 11.4))
+    tilt = TILT * (_span(tt, 6.8, 7.3) if tt < 8.6 else 1.0 - _span(tt, 8.6, 9.0))
+    return th, phi, tilt
+
+
+POUR = (7.05, 8.65)  # the stream runs while the bucket is tipped past half
+
+
+def _pour_lip():
+    """Where the water leaves the tipped bucket's rim over the field (its south side, tipped down)."""
+    x, y, z = _tip(POUR_TH, math.pi)
+    ez = z - ROPE - BAIL
+    return (x, y + BUCKET_R * math.cos(TILT), ez - BUCKET_R * math.sin(TILT))
+
+
+def _T(pts):
+    return [tuple(t(c) for c in p) for p in pts]
+
+
+def _drop(b, c, r):
+    """A drop of the splash: a tiny closed body at c (metres), white water (Builder.water drop)."""
+    p = (t(c[0]), -t(c[1]), t(c[2]))
+    rr = t(r)
+    vs = [b.bm.verts.new((p[0] + dx * rr, p[1] + dy * rr, p[2] + dz * rr))
+          for dx, dy, dz in ((1, 0, -0.4), (-0.5, 0.87, -0.4), (-0.5, -0.87, -0.4), (0, 0, 1))]
+    fs = [b.bm.faces.new((vs[0], vs[1], vs[2])), b.bm.faces.new((vs[0], vs[3], vs[1])),
+          b.bm.faces.new((vs[1], vs[3], vs[2])), b.bm.faces.new((vs[2], vs[3], vs[0]))]
+    b._tag(fs, "water", 0.99, False, False, 0.0, (0, 0))
+    b.water(fs, drop=True)
+
+
+def well_sweep(b, rng):
+    """The well, the post and the sweep (its work loop in the close view; at rest in the far one)."""
+    from mathutils import Matrix, Vector
+    import bo_fountain as F
+    wx, wy = WELL
+    sx, sy = SWEEP
+    b.prop("well", t(wx - WELL_R - 0.02), t(wy - WELL_R - 0.02), t(0.0), t(wx + WELL_R + 0.02), t(wy + WELL_R + 0.02),
+           t(WELL_H + 0.05))
+    b.lathe(t(wx), t(wy), t(0.0), [(t(WELL_R), 0), (t(WELL_R), t(WELL_H)), (t(WELL_R + 0.02), t(WELL_H + 0.05))],
+            "stone", sides=14 if b.detail else 7, stage=0.3, tint=0.5, top="water")
+    if b.detail:  # the ring's coping: rough stones round its lip
+        for k in range(9):
+            a = 2 * math.pi * k / 9 + rng.uniform(-0.1, 0.1)
+            b.cbox(t(wx + (WELL_R - 0.04) * math.cos(a) - 0.06), t(wy + (WELL_R - 0.04) * math.sin(a) - 0.05),
+                   t(WELL_H - 0.02), t(0.12), t(0.1), t(0.06), t(0.015), "stone", stage=0.32, tint=rng.uniform(0.3, 0.6))
+    # The post, its foot in a ring of stones; the swivel head and its pin turn on it.
+    b.prop("sweep post", t(sx - 0.1), t(sy - 0.1), t(0.0), t(sx + 0.1), t(sy + 0.1), t(PIVOT_Z - 0.12))
+    b.log((t(sx), t(sy), t(0.0)), (t(sx), t(sy), t(PIVOT_Z - 0.12)), t(0.08), sides=8 if b.detail else 5, stage=0.4,
+          tint=0.45)
+    anim = b.detail
+    b.loop = 1 if anim else None  # 1: the swivel head (it yaws)
+    b.lathe(t(sx), t(sy), t(PIVOT_Z - 0.14), [(t(0.09), 0), (t(0.09), t(0.05))], "iron", sides=8, stage=0.42)
+    for side in (-1, 1):  # the fork's cheeks either side of the pole, the pin through them
+        b.box(t(sx + side * 0.07 - 0.02), t(sy - 0.07), t(PIVOT_Z - 0.09), t(0.04), t(0.14), t(0.15), "dark_wood",
+              stage=0.42, tint=0.5)
+    b.log((t(sx - 0.1), t(sy), t(PIVOT_Z)), (t(sx + 0.1), t(sy), t(PIVOT_Z)), t(0.015), sides=6, stage=0.43)
+    b.loop = 2 if anim else None  # 2: the pole and its stone (it pitches and yaws)
+    c, s_ = math.cos(TH0), math.sin(TH0)
+    tip0 = _tip(TH0, 0.0)
+    short = (sx, sy + SHORT * c, PIVOT_Z - SHORT * s_)
+    b.tube_path(_T([short, (sx, sy, PIVOT_Z), tip0]), t(0.04), "wood", sides=7 if b.detail else 5, stage=0.45)
+    stone = (sx, sy + (SHORT - 0.12) * c, PIVOT_Z - (SHORT - 0.12) * s_ - 0.16)
+    b.cbox(t(stone[0] - 0.11), t(stone[1] - 0.1), t(stone[2] - 0.1), t(0.22), t(0.2), t(0.2), t(0.04), "stone",
+           stage=0.46, tint=0.4)
+    if b.detail:  # lashed on: two turns of rope over the pole
+        for dy in (-0.05, 0.05):
+            ring = [(sx + 0.12 * math.cos(2 * math.pi * k / 10), stone[1] + dy,
+                     stone[2] + 0.06 + 0.16 * math.sin(2 * math.pi * k / 10)) for k in range(11)]
+            b.tube_path(_T(ring), t(0.008), "rope", sides=4, stage=0.47, caps=False)
+    b.loop = 3 if anim else None  # 3: the rope (it hangs straight down from the long end)
+    ears0 = (tip0[0], tip0[1], tip0[2] - ROPE - BAIL)
+    b.tube_path(_T([tip0, (tip0[0], tip0[1], tip0[2] - ROPE)]), t(0.008), "rope", sides=4, stage=0.48)
+    b.loop = 4 if anim else None  # 4: the bucket (it tips to pour)
+    bx, by, rim = ears0
+    b.lathe(t(bx), t(by), t(rim - BUCKET_H), [(t(BUCKET_R * 0.85), 0), (t(BUCKET_R), t(BUCKET_H)),
+                                             (t(BUCKET_R - 0.014), t(BUCKET_H)), (t(BUCKET_R * 0.85 - 0.014), t(0.03))],
+            "wood", sides=10 if b.detail else 6, stage=0.48, tint=0.5, top="dark_wood")  # open, its floor inside
+    if b.detail:
+        for zz in (0.04, 0.15):  # iron hoops
+            r = BUCKET_R * (0.85 + 0.15 * zz / BUCKET_H) + 0.004
+            b.lathe(t(bx), t(by), t(rim - BUCKET_H + zz), [(t(r), 0), (t(r), t(0.02))], "iron", sides=10, stage=0.49)
+        bail = [(bx + BUCKET_R * math.cos(math.pi * k / 8), by, rim + BAIL * math.sin(math.pi * k / 8))
+                for k in range(9)]
+        b.tube_path(_T(bail), t(0.006), "iron", sides=4, stage=0.49)
+    if not anim:
+        b.loop = None
+        return
+    b.loop = 5  # 5: the water it carries
+    face = rim - 0.02
+    b.lathe(t(bx), t(by), t(face - 0.01), [(t(BUCKET_R - 0.008), 0), (t(BUCKET_R - 0.008), t(0.01))], "water",
+            sides=10, stage=0.99, top="water")
+    # 6: the stream over the field, built where the bucket pours; 7, 8: the splash where it lands.
+    b.loop = 6
+    lip = _pour_lip()
+    pts, times, speeds, T = F.flight(lip, (0.0, 0.55, -0.1), 0.1, 10)
+    faces = b.tube_path(_T(pts), lambda f: t(0.042 * min(1.6, max(0.5, math.sqrt(speeds[0] / max(
+        speeds[min(int(f * 10), 10)], 1e-3))))), "water", sides=6, stage=0.99, caps=False)
+    b.water(faces, along=F._along_time(pts, times), total=T)
+    b.smooth.update(faces)
+    land = pts[-1]
+    g = random.Random(b.name.replace("_lod1", "") + " splash")
+    for grp in (7, 8):
+        b.loop = grp
+        for k in range(12):
+            a = 2 * math.pi * k / 12 + g.uniform(-0.3, 0.3)
+            rr = g.uniform(0.04, 0.13)
+            _drop(b, (land[0] + rr * math.cos(a), land[1] + rr * math.sin(a), land[2] + g.uniform(0.01, 0.08)),
+                  g.uniform(0.011, 0.018))
+    # 9, 10: drops torn from the stream as it falls, each cluster riding the stream's flight down from the lip.
+    for grp in (9, 10):
+        b.loop = grp
+        for k in range(5):
+            a = g.uniform(0, 2 * math.pi)
+            rr = g.uniform(0.03, 0.07)
+            _drop(b, (lip[0] + rr * math.cos(a), lip[1] + rr * math.sin(a), lip[2] - g.uniform(0.0, 0.08)),
+                  g.uniform(0.009, 0.015))
+    b.loop = None
+
+    def V(p):
+        return Vector((t(p[0]), -t(p[1]), t(p[2])))
+
+    pv = V((sx, sy, PIVOT_Z))
+    E0 = V(ears0)
+    T0 = V(tip0)
+    LIP, LAND = V(lip), V(land)
+
+    def about(c_, m):
+        return Matrix.Translation(c_) @ m @ Matrix.Translation(-c_)
+
+    def scale(k):
+        k = max(k, 0.001)
+        return Matrix.Diagonal((k, k, k, 1.0))
+
+    def pose(time):
+        tt = time % PERIOD
+        th, phi, tilt = _motion(tt)
+        yaw = about(pv, Matrix.Rotation(phi, 4, "Z"))
+        pole = about(pv, Matrix.Rotation(phi, 4, "Z") @ Matrix.Rotation(th - TH0, 4, "X"))
+        tip = V(_tip(th, phi))
+        rope = Matrix.Translation(tip - T0)
+        E = tip - (T0 - E0)
+        bucket = Matrix.Translation(E) @ Matrix.Rotation(tilt, 4, "X") @ Matrix.Rotation(phi, 4, "Z") @ \
+            Matrix.Translation(-E0)
+        full = 1.0 if 2.5 <= tt < 7.0 else (1.0 - _span(tt, 7.0, 7.7) if 7.0 <= tt < 7.7 else 0.0)
+        water = bucket @ about(E0 - Vector((0, 0, t(0.02))), scale(full))
+        a, e = POUR
+        flow = 0.0 if not a <= tt < e else 1.0
+        if flow:
+            grow = _span(tt, a, a + 0.25)
+            fall = _span(tt, e - 0.35, e)
+            stream = about(LAND, scale(1.0 - fall)) @ about(LIP, scale(grow)) if fall > 0 else about(LIP, scale(grow))
+        else:
+            stream = scale(0.001)
+        splash = {}
+        for grp, off in ((7, 0.0), (8, 0.22)):
+            u = ((tt - a - 0.2 - off) / 0.44) % 1.0
+            on = a + 0.2 + off <= tt < e
+            k = (0.35 + 1.3 * u) if on else 0.001
+            lift = Matrix.Translation((0, 0, t(0.24) * 4 * u * (1 - u))) if on else Matrix()
+            splash[grp] = lift @ about(LAND, scale(k))
+        for grp, off in ((9, 0.0), (10, 0.5 * T)):
+            on = a + 0.15 <= tt < e
+            u = ((tt - a - off) / T) % 1.0
+            if on:  # along the flight from the lip, falling a little faster apart than the stream itself
+                tau = u * T
+                at = (lip[0], lip[1] + 0.55 * tau * 1.15, lip[2] - 0.1 * tau - 0.5 * F.G_ACC * tau * tau)
+                splash[grp] = Matrix.Translation(V(at) - LIP)
+            else:
+                splash[grp] = about(LIP, scale(0.001))
+        return {1: yaw, 2: pole, 3: rope, 4: bucket, 5: water, 6: stream, **splash}
+    b.loop_anim = (PERIOD, pose)
+
+
+def sheaf(b, x, y):
+    """A sheaf of wheat stood by the door (metres): straw bound at its waist, the ears fanned at its head."""
+    b.prop("sheaf", t(x - 0.14), t(y - 0.12), t(0.0), t(x + 0.14), t(y + 0.12), t(0.95))
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " sheaf")
+    n = 14 if b.detail else 5
+    for k in range(n):
+        a = 2 * math.pi * k / n + g.uniform(-0.2, 0.2)
+        r0, r1 = g.uniform(0.04, 0.1), g.uniform(0.07, 0.12)
+        foot = (x + r0 * math.cos(a), y + r0 * math.sin(a) * 0.8, 0.013)
+        waist = (x + 0.02 * math.cos(a), y + 0.02 * math.sin(a), 0.4)
+        head = (x + r1 * math.cos(a), y + r1 * math.sin(a) * 0.8, g.uniform(0.75, 0.85))
+        b.tube_path(_T([foot, waist, head]), t(0.012), "thatch", sides=4, stage=0.95, tint=g.uniform(0.5, 0.8))
+        if b.detail:
+            b.strand(tuple(t(c) for c in head), (t(head[0] + 0.01 * math.cos(a)), t(head[1] + 0.01 * math.sin(a)),
+                     t(head[2] + 0.09)), t(0.022), "grain", stage=0.95, tint=g.uniform(0.4, 0.8))
+    b.lathe(t(x), t(y), t(0.37), [(t(0.04), 0), (t(0.04), t(0.05))], "rope", sides=8 if b.detail else 5, stage=0.95)

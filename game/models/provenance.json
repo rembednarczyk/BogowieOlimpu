@@ -95,6 +95,19 @@
   "license": "własny (R-017)",
   "note": "gospodarstwo (carrots); historia: stara zagroda: stóg siana i żuraw studni"
  },
+ "carrot_farm_old_ruin.glb": {
+  "building": "carrot_farm",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, gospodarstwo (carrots); historia: stara zagroda: stóg siana i żuraw studni"
+ },
  "carrot_farm_wealthy.glb": {
   "building": "carrot_farm",
   "footprint": [
@@ -119,6 +132,19 @@
   "license": "własny (R-017)",
   "note": "gospodarstwo (carrots); historia: zamożny gospodarz: wóz i murowana brama z malowanym nadprożem"
  },
+ "carrot_farm_wealthy_ruin.glb": {
+  "building": "carrot_farm",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, gospodarstwo (carrots); historia: zamożny gospodarz: wóz i murowana brama z malowanym nadprożem"
+ },
  "carrot_farm_young.glb": {
   "building": "carrot_farm",
   "footprint": [
@@ -142,6 +168,19 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "gospodarstwo (carrots); historia: młode gospodarstwo: nowy płot wokół pól i sadzonki"
+ },
+ "carrot_farm_young_ruin.glb": {
+  "building": "carrot_farm",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, gospodarstwo (carrots); historia: młode gospodarstwo: nowy płot wokół pól i sadzonki"
  },
  "common_agora.glb": {
   "building": "common_agora",
@@ -1613,6 +1652,19 @@
   "license": "własny (R-017)",
   "note": "gospodarstwo (onions); historia: stara zagroda: stóg siana i żuraw studni"
  },
+ "onion_farm_old_ruin.glb": {
+  "building": "onion_farm",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, gospodarstwo (onions); historia: stara zagroda: stóg siana i żuraw studni"
+ },
  "onion_farm_wealthy.glb": {
   "building": "onion_farm",
   "footprint": [
@@ -1637,6 +1689,19 @@
   "license": "własny (R-017)",
   "note": "gospodarstwo (onions); historia: zamożny gospodarz: wóz i murowana brama z malowanym nadprożem"
  },
+ "onion_farm_wealthy_ruin.glb": {
+  "building": "onion_farm",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, gospodarstwo (onions); historia: zamożny gospodarz: wóz i murowana brama z malowanym nadprożem"
+ },
  "onion_farm_young.glb": {
   "building": "onion_farm",
   "footprint": [
@@ -1660,6 +1725,19 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "gospodarstwo (onions); historia: młode gospodarstwo: nowy płot wokół pól i sadzonki"
+ },
+ "onion_farm_young_ruin.glb": {
+  "building": "onion_farm",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, gospodarstwo (onions); historia: młode gospodarstwo: nowy płot wokół pól i sadzonki"
  },
  "roadblock.glb": {
   "building": "roadblock",
@@ -1905,6 +1983,19 @@
   "license": "własny (R-017)",
   "note": "gospodarstwo (wheat); historia: stara zagroda: stóg siana i żuraw studni"
  },
+ "wheat_farm_old_ruin.glb": {
+  "building": "wheat_farm",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, gospodarstwo (wheat); historia: stara zagroda: stóg siana i żuraw studni"
+ },
  "wheat_farm_wealthy.glb": {
   "building": "wheat_farm",
   "footprint": [
@@ -1929,6 +2020,19 @@
   "license": "własny (R-017)",
   "note": "gospodarstwo (wheat); historia: zamożny gospodarz: wóz i murowana brama z malowanym nadprożem"
  },
+ "wheat_farm_wealthy_ruin.glb": {
+  "building": "wheat_farm",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, gospodarstwo (wheat); historia: zamożny gospodarz: wóz i murowana brama z malowanym nadprożem"
+ },
  "wheat_farm_young.glb": {
   "building": "wheat_farm",
   "footprint": [
@@ -1952,6 +2056,19 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "gospodarstwo (wheat); historia: młode gospodarstwo: nowy płot wokół pól i sadzonki"
+ },
+ "wheat_farm_young_ruin.glb": {
+  "building": "wheat_farm",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, gospodarstwo (wheat); historia: młode gospodarstwo: nowy płot wokół pól i sadzonki"
  },
  "wine_vendor_stall_family.glb": {
   "building": "wine_vendor_stall",
