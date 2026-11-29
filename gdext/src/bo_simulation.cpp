@@ -1168,6 +1168,9 @@ Array BoSimulation::get_buildings() const {
                 d["boat"] = b.producer->progress < static_cast<std::uint32_t>(bp->second.boat_build_days) ? 0
                             : b.producer->field_workers.empty()                                          ? 1
                                                                                                          : 2;
+                // How far the boat is built, 0-1 (its stages and the timber left by it, ch. 25).
+                d["boat_progress"] = std::min(1.0, static_cast<double>(b.producer->progress) /
+                                                       static_cast<double>(bp->second.boat_build_days));
             }
             // A farm's crop since its last harvest, 0-1 of a full year's growth at full staff (logistics.cpp
             // advance_production; presentation: its fields' stage, docs/STYL-BUDOWLI.md ch. 19).

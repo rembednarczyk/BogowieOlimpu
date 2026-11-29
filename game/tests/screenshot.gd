@@ -342,7 +342,7 @@ func _build_view() -> void:
 		# showcase's meadow: the water side over grass)
 		node.ui.visible = false
 		var stories := ["smoke", "shrine", "salt"]
-		var states := [[0, 0], [1, 1], [2, 0]]
+		var states := [[0, 0, 0.1], [0, 0, 0.6], [1, 1, 1.0]]  # the boat's keel, her bottom planked, moored with fish
 		for i in stories.size():
 			for row in 3:
 				var name: String = "fishery_" + stories[i] + ["", "_lod1", "_ruin"][row]
@@ -354,7 +354,7 @@ func _build_view() -> void:
 				node.add_child(mi)
 				node._set_look(mi, {"age_days": 40, "workers": 10})
 				if row < 2:
-					mi.set_instance_shader_parameter("store", node.fishery_slots(states[i][0], states[i][1]))
+					mi.set_instance_shader_parameter("store", node.fishery_slots(states[i][0], states[i][1], states[i][2]))
 		if zoom == 0.0:
 			node.cam_target = Vector3(4.8, 0, 44.5)
 			node.cam.size = 10.0

@@ -985,17 +985,20 @@ const COAST_MODELS := ["fishery"]
 static func water_turn(rotation: int) -> int:
 	return (4 - rotation) % 4
 
-# A fishery's states for its model (`store`, as a granary's slots): slot 0 its boat on the stocks (being built),
-# slot 1 the boat moored by the jetty, slot 2 baskets of fish while a load waits; the boat out shows neither.
-static func fishery_slots(boat: int, loads: int) -> Vector4:
-	var on := (STORE_GOODS.find("fish") + 1) * 5 + 1
-	var packed := 0
+# A fishery's states for its model (`store`, as a granary's slots): slot 0 its boat on the stocks in 4 stages
+# (keel, ribs, bottom, sides) from how far it is built, slot 3 the timber for it in 4 layers, used up as it grows,
+# slot 1 the boat moored by the jetty, slot 2 baskets of fish while a load waits; the boat out shows none of them.
+static func fishery_slots(boat: int, loads: int, progress: float = 0.0) -> Vector4:
+	var fish := (STORE_GOODS.find("fish") + 1) * 5
+	var low := 0
+	var high := fish + 1 if loads > 0 else 0
 	if boat == 0:
-		packed |= on
+		var stage := clampi(1 + int(floor(progress * 4.0)), 1, 4)
+		low |= fish + stage
+		high |= (fish + clampi(4 - int(floor(progress * 4.0)), 1, 4)) << 8
 	elif boat == 1:
-		packed |= on << 8
-	var second := on if loads > 0 else 0
-	return Vector4(packed, second, 0, 0)
+		low |= (fish + 1) << 8
+	return Vector4(low, high, 0, 0)
 
 # Buildings whose door (the model's south) looks at the nearest road, as a house's: of the turns that do, the id
 # picks one (docs/STYL-BUDOWLI.md ch. 21: the works office's path runs from its door to the road).
@@ -1156,7 +1159,8 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 	if b.has("output_loads") and b.get("type", "") == "boar_hunters_lodge":  # its meat cart: a side a finished load
 		mi.set_instance_shader_parameter("store", store_slots({"pork": b["output_loads"]}, ["pork"]))
 	if b.has("boat") and b.get("type", "") == "fishery":  # its boat and its catch
-		mi.set_instance_shader_parameter("store", fishery_slots(int(b["boat"]), int(b.get("output_loads", 0))))
+		mi.set_instance_shader_parameter("store", fishery_slots(int(b["boat"]), int(b.get("output_loads", 0)),
+			float(b.get("boat_progress", 0.0))))
 	if b.has("fruit_units") and b.get("type", "") == "hunting_lodge":  # its cart: venison and pork apart
 		mi.set_instance_shader_parameter("store", lodge_slots(b["fruit_units"]))
 	if b.has("stock_loads") and b.get("type", "") in ["granary", "storehouse"]:
