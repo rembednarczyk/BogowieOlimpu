@@ -107,6 +107,11 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
 - Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).
 
+### 2026-11-29: Kontrola materiałów tej samej klasy; oko łodzi według zdjęcia
+- Polecenie właściciela: „Popraw oczy na łodzi na takie jak w załączniku; dodaj przypadki z tą samą klasą materiału aby były wykrywane; uruchom kontrolę materiałów na kodzie”.
+- Decyzja wykonawcza: rodzaj (`only`) dla wszystkich materiałów rzeczy (tkaniny, wełna, skóra, słoma, trzcina, ciecze, ziarno, sól, żar, ziemia, gąbka, rośliny, żywność), towary według swoich materiałów, kontrola drobin z drewna, kontrakt funkcji malujących; nowe materiały `red_paint`, `sponge`, `black_paint`, `dark_flesh`, `horn` (paleta 72 z 128). Oko łodzi: migdał w czarnym obrysie z ostrogą, białko, morska tęczówka, czarna źrenica, warstwy na krzywiźnie burty.
+- Nie sprawdzono: drewna i metalu w roli innej rzeczy (wycinki szyldu, ziemia z drewna): te materiały nie mają rodzaju, bo budują większość budynku.
+
 ### 2026-11-29: Trzy warstwy, żeby materiał od razu był właściwy
 - Polecenie właściciela: „Pomyślmy co zrobić, żeby w przyszłości od razu definiować już te braki”, po rekomendacji „Tak, zrób wszystkie trzy warstwy”.
 - Decyzja: (1) eksport przerywa się na powłoce bez podparcia (`Builder.unlaid_coats`); (2) materiały kwiatów i żywności mają w tabeli `only`, a eksport przerywa się, gdy pojawią się poza funkcją oznaczoną `@makes`, blokiem `with b.making` albo towarem lub dobrem; (3) zasada w liście z rozdz. 3 (pkt 12a), brief agenta w `CLAUDE.md` wskazuje rozdz. 12 pkt 8a i 27, raport pokazuje zmianę wiersza w spisie materiałów. Rozdzielenia koloru od materiału w kodzie nie robimy (przepisanie wszystkich wywołań).

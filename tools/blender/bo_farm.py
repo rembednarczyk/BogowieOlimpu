@@ -96,6 +96,7 @@ def _plant(b, crop, stage, x, y, z, g):
             r = 0.035 if stage == 4 else 0.048
             b.lathe(t(x), t(y), t(z - 0.01), [(t(r * 0.4), 0), (t(r), t(r * 0.9)), (t(r * 0.3), t(r * 1.8))], "onion",
                     sides=8 if b.detail else 5, stage=0.95, tint=g.uniform(0.4, 0.7))
+@makes("plant", "grain", "straw")
 
 
 def crops(b, crop):
@@ -108,8 +109,8 @@ def crops(b, crop):
             if not b.detail:  # the far view: the crop as a low block over each ridge, its height and colour the stage's
                 h = {"wheat": (0, 0.08, 0.28, 0.55, 0.78, 0.86), "carrots": (0, 0.05, 0.12, 0.2, 0.27, 0.28),
                      "onions": (0, 0.07, 0.18, 0.3, 0.35, 0.2)}[crop]
-                part = ("thatch" if crop == "wheat" and stage == 5 else "grass") if crop == "wheat" else \
-                    ("thatch" if crop == "onions" and stage == 5 else "leaves")
+                part = ("hay" if crop == "wheat" and stage == 5 else "grass") if crop == "wheat" else \
+                    ("hay" if crop == "onions" and stage == 5 else "leaves")
                 if stage == FALLOW:
                     part, hh = "grass", 0.08
                 else:

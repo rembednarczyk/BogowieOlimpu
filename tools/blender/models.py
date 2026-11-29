@@ -1412,6 +1412,8 @@ def main():
             where = {} if os.environ.get("BO_AUDIT") == "2" else None
             loose = b.uncovered(where=where) if detail else {}
             if os.environ.get("BO_AUDIT"):
+                if not detail:  # the far view: its materials too
+                    print("DOMAIN", name + suffix, json.dumps(sorted(b.misplaced)))
                 if detail:
                     print("AUDIT", name, json.dumps(loose, sort_keys=True))
                     for part, at in sorted((where or {}).items()):
