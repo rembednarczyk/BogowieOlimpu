@@ -26,6 +26,10 @@ Pamięć projektu między sesjami. Nowe wpisy na górze sekcji. Nieaktualne ozna
 - Powód: odpowiedź właściciela "tak" na pytanie o pole położenia (L-135); położenia są cechą naszych map (R-002).
 - Wdrożone: `core/src/scenario.cpp`, `core/src/world.cpp` (`change_opinion` z powodem), `core/src/serialize_atlas.cpp`, `gdext` `get_cities`, `game/scenes/ui/world_map.gd`, `army_world_ui.gd`; położenia w generatorach siedmiu dem. Testy `core/tests/test_world_map.cpp`, `game/tests/test_ui.gd`.
 
+### 2026-11-29: Blokady u stóp dróg na wzgórze w demo
+- Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
+- Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).
+
 ### 2026-11-29: Magazyn: 8 przegród z towarem widocznym z góry, trzy historie
 - Polecenie właściciela: "Budujemy następny budynek według naszych zasad budowania"; wybór: "Magazyn (Rekomendacja)".
 - Decyzja wykonawcza: magazyn 3×3 jak w oryginale (S-008, eZeus `ewarehouse.cpp`): kantor na jednym kaflu, 8 przegród po 4 ćwiartki; stała kolejność towarów z `data/goods.json`; historie drewniany, kamienny, z żurawiem. Kodowanie pól wspólne ze spichlerzem (vec4, 8 bitów na pole, 21 kodów towarów), spichlerz wyeksportowany ponownie. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 14.

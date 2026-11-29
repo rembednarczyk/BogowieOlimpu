@@ -274,6 +274,11 @@ DemoRun run_demo(std::uint64_t years) {
             std::printf(" | oil %u fleece %u\n", city_stock(sim.state().city, sim.catalog(), "olive_oil"),
                         city_stock(sim.state().city, sim.catalog(), "fleece"));
         }
+        for (const auto& [id, w] : sim.state().walkers.items) {  // a roaming walker on the empty hill's roads, above
+            // their roadblocks at row 10 (tools/make_demo.py, Z:19-20): sampled once a day
+            run.seen["roaming_on_hill"] += w.kind == WalkerKind::Roaming && (w.tile.x == 82 || w.tile.x == 90) &&
+                                           w.tile.y >= 4 && w.tile.y <= 9 ? 1 : 0;
+        }
         run.seen["stockpile"] += sim.state().stockpiled.empty() ? 0 : 1;  // Z:80
         run.seen["towers_manned"] += sim.state().towers_manned ? 1 : 0;  // Z:146
         run.seen["trireme"] += sim.state().military.ships.empty() ? 0 : 1;  // launched from a wharf (Z:141)
@@ -412,6 +417,10 @@ TEST_CASE("demo gate: the autopilot builds the demo city and wins it (B-002, B-0
         const std::string m = std::string("made_") + g;
         CHECK_MESSAGE((run.seen.count(m) > 0 && run.seen.at(m) > 0), "no chain made: " << std::string(g));
     }
+    // The roadblocks at the foot of the hill keep the roaming walkers off its empty roads (Z:19-20; without them they
+    // went up from year 6).
+    const std::uint32_t on_hill = run.seen.count("roaming_on_hill") > 0 ? run.seen.at("roaming_on_hill") : 0;
+    CHECK_MESSAGE(on_hill == 0, "roaming walkers on the hill (walker-days): " << on_hill);
     // The top of both ladders was reached: the last common level and the last elite level (Z:30-34).
     CHECK(run.seen.count("top_common_level") > 0);
     CHECK(run.seen.count("top_elite_level") > 0);

@@ -164,9 +164,13 @@ priorities(FOOD, [4, 1, 5, 5, 3, 2, 2, 1])
 priorities(CULTURE, [4, 3, 5, 5, 3, 4, 3, 1])
 priorities(ARMY, [4, 3, 5, 5, 3, 4, 3, 2])
 priorities(MYTH + 400, [4, 3, 5, 5, 3, 4, 3, 4])  # the armory staffed: armour for the mansions (Z:33)
-steps.append({"day": 0, "auto_defend": True})
+steps.append({"day": 0, "auto_defend": True})  # the generals defend the city on their own (Z:145)
 steps.append({"day": 0, "road": [82, 10, 82, 4]})  # up the ramp onto the hill: stairs (S-005)
-steps.append({"day": 0, "road": [90, 10, 90, 4]})  # up the half slope  # the generals defend the city on their own (Z:145)
+steps.append({"day": 0, "road": [90, 10, 90, 4]})  # up the half slope
+# Roadblocks at the foot of both hill roads (Z:19-20): the city's roaming walkers stay off the empty hill (from
+# year 6 they wandered up and spent their walk there, BO_DEMO_HILL); walkers with a destination still pass.
+for x in (82, 90):
+    steps.append({"day": 0, "roadblock": [x, 10]})
 put("palace", 53, 12)  # first: the Tax Office, the trireme wharf and the towers need it (Z:96, Z:141, Z:146)
 
 # Stage FOOD: houses, water, maintenance, safety, farms, granaries, the first agora, fishing.
