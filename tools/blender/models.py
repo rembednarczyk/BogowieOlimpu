@@ -807,15 +807,18 @@ def storehouse(b, rng, story=None):
     b.box(t(0.05), t(0.05), 0, t(W - 0.1), t(W - 0.1), t(0.12), "stone", stage=0.02, tint=0.45)
     b.solid("yard", t(0.05), t(0.05), 0, t(W - 0.05), t(W - 0.05), t(0.12), block="yard")
     z0 = 0.12
-    # The office in the north-west tile: walls, a door to the porch on its south, a window east; the crane's a
-    # storey higher with a loft door east, toward its crane.
+    # The office in the north-west tile on a stone socle (docs/STYL-BUDOWLI.md ch. 3 point 2, as the granary's
+    # hall): walls, a door to the porch on its south, a window east; the crane's a storey higher with a loft door
+    # east, toward its crane.
+    zw = 0.3  # the socle's top: the walls stand on it
+    D.footing(b, 0.15, 0.15, 1.6, 1.4, h=zw, rng=rng, group="office")
     hw = 3.2 if story == "crane" else 2.3
     walls = {"timber": dict(part="wood", block=(1.1, 0.2)), "stone": dict(part="stone", block=(0.55, 0.3))}.get(
         story, dict(plaster="plaster"))
     windows = [("e", 0.18, 0.44, 1.0, 0.45)] + ([("e", 0.14, 0.52, 1.95, 0.9)] if story == "crane" else [])
-    _room(b, rng, 0.15, 0.15, 1.6, 1.4, z0, hw, thick=0.3, doors=[("s", 0.45, 0.7, 1.75)], windows=windows,
+    _room(b, rng, 0.15, 0.15, 1.6, 1.4, zw, hw, thick=0.3, doors=[("s", 0.45, 0.7, 1.75)], windows=windows,
           group="office", **walls)
-    D.tiled_roof(b, 0.15, 0.15, 1.6, 1.4, z0 + hw, 0.55, rng, along_x=True, overhang=0.18, tiles="roof_patina",
+    D.tiled_roof(b, 0.15, 0.15, 1.6, 1.4, zw + hw, 0.55, rng, along_x=True, overhang=0.18, tiles="roof_patina",
                  antefix=b.detail, group="office")
     # The bays: low walls round each 2 x 2 m tile but the office's, each wall once; a boarded floor.
     curb = 0.12
@@ -872,15 +875,23 @@ def storehouse(b, rng, story=None):
     if story == "timber":
         _weighing_beam(b, 0.75, 1.74, z0)
     elif story == "stone":
-        b.cbox(t(1.05), t(1.62), t(z0), t(0.28), t(0.12), t(0.95), t(0.015), "marble", stage=0.6, tint=0.55)
-        b.prism(t(1.05), t(1.62), t(z0 + 0.95), t(0.28), t(0.12), t(0.06), "marble", stage=0.6)  # the stele's pediment
-        if b.detail:  # its lines of accounts, painted
-            for k in range(5):
-                b.box(t(1.09), t(1.745), t(z0 + 0.35 + k * 0.1), t(0.2), t(0.004), t(0.02), "dark_wood", stage=0.61)
+        _accounts_stele(b, 1.05, 1.62, z0)
     elif story == "crane":
-        _storehouse_crane(b, rng, z0, hw)
-    D.ivy(b, 0.15, 0.15, 1.2, 0.3, hw - 0.3, rng, along_x=False, out=-1)
-    b.scaffold(height=t(hw + 0.9))
+        _storehouse_crane(b, rng, z0, hw, zw)
+    D.ivy(b, 0.15, 0.15, 1.2, zw, zw + hw - 0.6, rng, along_x=False, out=-1)
+    D.grass(b, rng, 12)  # last: on the free ground at the plot's edge
+    b.scaffold(height=t(zw + hw + 0.9))
+
+
+@D.finishing
+def _accounts_stele(b, x, y, z):
+    """A marble stele with the store's accounts painted on it, by the office door."""
+    b.prop("stele", t(x), t(y), t(z), t(x + 0.28), t(y + 0.12), t(z + 1.01))
+    b.cbox(t(x), t(y), t(z), t(0.28), t(0.12), t(0.95), t(0.015), "marble", stage=0.6, tint=0.55)
+    b.prism(t(x), t(y), t(z + 0.95), t(0.28), t(0.12), t(0.06), "marble", stage=0.6)  # the stele's pediment
+    if b.detail:  # its lines of accounts, painted
+        for k in range(5):
+            b.box(t(x + 0.04), t(y + 0.125), t(z + 0.35 + k * 0.1), t(0.2), t(0.004), t(0.02), "dark_wood", stage=0.61)
 
 
 def _fence(b, xa, ya, xb, yb, z, h):
@@ -900,8 +911,10 @@ def _fence(b, xa, ya, xb, yb, z, h):
             b.box(t(xa - 0.025), t(min(ya, yb) + 0.04), t(z + zz), t(0.05), t(L - 0.08), t(0.07), "wood", stage=0.31)
 
 
+@D.finishing
 def _weighing_beam(b, x, y, z):
     """A weighing beam by the office door: a post, the beam across it, a pan on chains at each end."""
+    b.prop("weighing beam", t(x - 0.43), t(y - 0.11), t(z), t(x + 0.43), t(y + 0.11), t(z + 1.25))
     b.box(t(x - 0.04), t(y - 0.04), t(z), t(0.08), t(0.08), t(1.25), "dark_wood", stage=0.6)
     b.log((t(x - 0.35), t(y), t(z + 1.2)), (t(x + 0.35), t(y), t(z + 1.2)), t(0.025), sides=6, stage=0.6)
     for s_ in (-1, 1):
@@ -915,13 +928,13 @@ def _weighing_beam(b, x, y, z):
                 stage=0.6)
 
 
-def _storehouse_crane(b, rng, z0, hw):
+def _storehouse_crane(b, rng, z0, hw, zw):
     """The crane story's big thing (R-020): a wall crane over the office's loft door: a hoist beam out east from the
     wall top over the next bay, a pulley at its end; its rope lifts a crate from that bay to the door,
     the crate runs in on the beam, the empty rope comes down again (10 s). Groups: 1 the rope, 2 the crate."""
     from mathutils import Matrix
     wall_x, y = 1.75, 0.85  # the office's east face; the loft door's middle
-    top = z0 + hw - 0.15
+    top = zw + hw - 0.15  # the walls stand on the socle (zw), the crate in the bay on the yard (z0)
     px = 3.0  # the pulley, over the bay (1, 0)
     # A hoist beam, as on old granaries: cantilevered out through the wall under the eaves, its tail inside lying
     # across the walls to the west wall (inner face x 0.45 m), no brace under it: the wall below is all loft door
@@ -942,7 +955,7 @@ def _storehouse_crane(b, rng, z0, hw):
     b.lathe(t(px), t(y), t(floor + crate_h), [(t(0.02), 0), (t(0.02), t(0.12))], "iron", sides=6, stage=0.9)
     b.loop = None
     period = 10.0
-    door_z = z0 + 1.95  # the loft door's sill
+    door_z = zw + 1.95  # the loft door's sill
     lift = t(door_z - floor)
     run = t(px - wall_x - 0.1)
     pulley = (t(px), -t(y), t(top - 0.15))
