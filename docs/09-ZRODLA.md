@@ -110,3 +110,7 @@ Potrzebne do zamknięcia pozostałych luk P0 (`docs/gameplay/99-luki.md`: L-001,
 - Typ: zrzuty ekranu z gry referencyjnej w galerii fanowskiej, https://zeus.heavengames.com/gallery/screenshots/ (świątynia, agora, stadion, sanktuarium Zeusa, osiedle domów, domy ludu, dzielnica usług, małe miasto).
 - Warunki strony: obrazy do oglądania prywatnego; dystrybucja zastrzeżona (HeavenGames LLC, prawa do gry Impressions/Sierra).
 - Użycie: obejrzane jednorazowo 2026-11-28 w folderze roboczym poza repo i usunięte; wnioski tylko słowami w `docs/STYL-BUDOWLI.md` rozdział 8 (R-017). Strona nie ma paczek grafiki ani zdjęć pojedynczych budynków (przewodniki budynków są tekstowe).
+
+### S-012: Zdjęcie figurki Hermesa od właściciela (2026-11-29)
+- Typ: zdjęcie współczesnej figurki w kolorze brązu (Hermes w skrzydlatym kapeluszu, z kaduceuszem, w chlamidzie, w skrzydlatych sandałach, z nogą na żółwiu, na cokole z napisem), przesłane w rozmowie jako wzór do przerobienia hermy blokady drogi.
+- Użycie: próba posągu Hermesa przy blokadzie drogi (tylko układ postaci i atrybuty), przerwana; posąg i herma usunięte tego samego dnia (`docs/DECYZJE.md`), z tego źródła nic nie zostało w repo. Zdjęcia nie ma w repo.

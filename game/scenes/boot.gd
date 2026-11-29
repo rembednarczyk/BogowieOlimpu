@@ -568,7 +568,7 @@ func _rebuild_tiles() -> void:
 
 # The roadblocks (Z:19-20; docs/STYL-BUDOWLI.md ch. 17): a flag of a road tile in the core, a model on that road
 # here, laid across it; its story from the tile, kept for good. Presentation only.
-const ROADBLOCK_STORIES := ["beam", "trestle", "herm"]
+const ROADBLOCK_STORIES := ["beam", "trestle"]
 var roadblock_nodes := {}  # tile index -> MeshInstance3D
 
 static func roadblock_story(i: int) -> String:
@@ -578,8 +578,7 @@ func _road_at(x: int, y: int) -> bool:
 	return x >= 0 and y >= 0 and x < sim.get_map_width() and y < sim.get_map_height() and sim.get_tile(x, y)["road"]
 
 # The model's road runs west-east, its barrier across it (north-south). A road that runs north-south (more road
-# north and south of the tile than east and west) turns it a quarter, counter-clockwise from above: the herm (on
-# the model's south-east) comes to the east, on the camera's side.
+# north and south of the tile than east and west) turns it a quarter, counter-clockwise from above.
 func roadblock_turn(x: int, y: int) -> int:
 	var ns := int(_road_at(x, y - 1)) + int(_road_at(x, y + 1))
 	var ew := int(_road_at(x - 1, y)) + int(_road_at(x + 1, y))

@@ -299,13 +299,13 @@ func _process(_d: float) -> bool:
 		paved += 1 if want == 2.0 else 0
 	check(roads_ok, "every road tile shows its look by the appeal (%d paved of %d)" % [paved, game.road_tiles.size()])
 	# Roadblocks (docs/STYL-BUDOWLI.md ch. 17): every roadblock tile carries its model, laid across its road, in its
-	# story; the three stories all occur and each has its far view.
+	# story; both stories occur and each has its far view.
 	var rstories := {}
 	for i in 30:
 		var rname: String = "roadblock_" + game.roadblock_story(i)
 		rstories[rname] = true
 		check(game._model(rname) != null and game._model(rname + "_lod1") != null, "roadblock model and far view: " + rname)
-	check(rstories.size() == 3, "the three roadblock stories all occur")
+	check(rstories.size() == 2, "both roadblock stories occur")
 	var blocks := 0
 	var blocks_ok := true
 	for i in game.road_tiles:
