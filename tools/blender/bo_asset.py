@@ -716,11 +716,25 @@ class Builder:
         swell = rnd.uniform(0.02, 0.035) * self.wonk * (1.0 if self.detail else 0.0)
         wave, ph = rnd.uniform(0.010, 0.018) * self.wonk * (1.0 if self.detail else 0.0), rnd.uniform(0, 6.28)
         cx, cy = self.width / 2, -self.height / 2
+        # The lean and the swell move a vertex sideways; near the plot's edge that move fades out over a band twice
+        # as wide as the largest move (B-033: held on the edge instead, every vertex pushed past it landed on one
+        # plane there, and a wall of fine brick along the edge flickered brick and mortar on that plane). The fade
+        # keeps the order of the vertices (no fold) and their relief (at most halved), and nothing leaves the plot.
+        moves = []
         for v in self.bm.verts:
             x, y, z = v.co
             f = min(max(z / top, 0.0), 1.0)
             bulge = swell * math.sin(math.pi * min(f * 1.3, 1.0))  # most at about two thirds of the height
-            nx, ny = x + lean[0] * z + (x - cx) * bulge, y - lean[1] * z + (y - cy) * bulge
+            moves.append((lean[0] * z + (x - cx) * bulge, -lean[1] * z + (y - cy) * bulge, f))
+        band = 2.0 * max([max(abs(dx), abs(dy)) for dx, dy, _ in moves] + [1e-6])
+        self.clamped = 0  # vertices past the plot's edge after the move: only what the model built past it (eaves)
+        for v, (dx, dy, f) in zip(self.bm.verts, moves):
+            x, y, z = v.co
+            room_x = x if dx < 0 else self.width - x  # how far it is from the edge it moves toward
+            room_y = (y + self.height) if dy < 0 else -y
+            nx = x + dx * min(max(room_x / band, 0.0), 1.0)
+            ny = y + dy * min(max(room_y / band, 0.0), 1.0)
+            self.clamped += (not -1e-6 <= nx <= self.width + 1e-6) or (not -self.height - 1e-6 <= ny <= 1e-6)
             v.co.x = min(max(nx, 0.0), self.width)
             v.co.y = min(max(ny, -self.height), 0.0)
             v.co.z = z + wave * f * f * math.sin(x * 2.1 + ph) * math.cos(y * 1.7 - ph)

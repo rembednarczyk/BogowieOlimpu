@@ -136,6 +136,9 @@ def brick_wall(b, wall, rng, part="mudbrick", stage=(0.1, 0.6), plaster=None, bl
                 wall.put(b, a, -0.02, z0, c - a, 0.02, z1 - z0, plaster, stage=s1, plaster=True)
         _openings(b, wall, rng, s0, s1)
         return
+    # The worn edge: 3 cm on a stone block, at most 15 % of a course's height (a fired brick 6.5 cm high: 1 cm;
+    # 3 cm would cut a third off it top and bottom, 2026-11-29); 1.2 cm on a mudbrick.
+    bevel = min(0.03, 0.15 * bh) if block else 0.012
     courses = max(1, int(round(wall.height / bh)))
     real_h = wall.height / courses
     for k in range(courses):
@@ -154,7 +157,7 @@ def brick_wall(b, wall, rng, part="mudbrick", stage=(0.1, 0.6), plaster=None, bl
                              real_h - JOINT, part, stage=share, tint=rng.uniform(0.22, 0.78))
                 else:  # bare: each brick or block with its edges worn
                     wall.put_c(b, a + JOINT / 2, 0.004 + jitter, z0 + JOINT / 2, c - a - JOINT, wall.thick - 0.008,
-                               real_h - JOINT, 0.03 if block else 0.012, part, stage=share, tint=rng.uniform(0.22, 0.78))
+                               real_h - JOINT, bevel, part, stage=share, tint=rng.uniform(0.22, 0.78))
             s += bl
         for a, c in _cut((0.0, wall.length), holes):  # the mortar inside the joints, rising with the course
             share = s0 + (s1 - s0) * k / courses

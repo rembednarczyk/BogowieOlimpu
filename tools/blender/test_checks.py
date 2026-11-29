@@ -63,6 +63,24 @@ def swinging(allow):
     return bo_loop.check(b)
 
 
+def edge_relief():
+    """B-033: the hand-drawn swell (Builder._wonk) near the plot's edge. A brick's face 1.2 cm in from the west edge
+    and the mortar's 1.4 cm in, at knee height: after it, the brick must still stand before the mortar (it held both
+    on the edge, one plane, and they flickered)."""
+    A.reset()
+    b = A.Builder("edge", 3, 3)
+    b.box(2.9 * M, 2.9 * M, 0, 0.2 * M, 0.2 * M, 3.0 * M, "wood")  # a post: the swell's height scale (3 m)
+    brick = b.box(0.012 * M, 1.0 * M, 0.9 * M, 0.1 * M, 0.3 * M, 0.06 * M, "brick")  # at a third of it: most swell
+    mortar = b.box(0.014 * M, 1.0 * M, 0.9 * M, 0.1 * M, 0.3 * M, 0.06 * M, "mortar")
+    b.wonk = 1.0
+    b._wonk()
+    face = lambda fs: min(v.co.x for f in fs for v in f.verts)
+    return face(brick), face(mortar)
+
+
+front, behind = edge_relief()
+if not 0.0 <= front < behind:
+    failures.append(f"the swell at the plot's edge: the brick's face {front:.5f} must stay before the mortar's {behind:.5f}")
 if not any("goes into haystack" in m for m in swinging(())):
     failures.append("a loop through a haystack: expected 'goes into haystack'")
 if swinging(("haystack",)):

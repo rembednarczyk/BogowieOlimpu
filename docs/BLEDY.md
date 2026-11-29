@@ -35,6 +35,14 @@ Priorytet = ważność × zasięg / koszt. S1 zawsze pierwsze.
 
 ## Naprawione
 
+### B-033 [S2] Lico przy granicy działki migotało (murek zamożnego gospodarza)
+- Status: naprawione (2026-11-29, zgłoszenie właściciela: „interferująca tekstura na murku”)
+- Miejsce i liczba wystąpień: `tools/blender/bo_asset.py`, `Builder._wonk` (ręczne wybrzuszenie i przechył brył): wierzchołek wypchnięty poza działkę był przycinany do jej krawędzi, więc wszystko przy krawędzi lądowało na jednej płaszczyźnie; dotyczyło każdego modelu (np. dom poziomu 3: 778 wierzchołków, młode gospodarstwo: 2677, agora: 264), widoczne na murku z cegły przy granicy działki (cegła i zaprawa na jednej płaszczyźnie walczyły o głębokość).
+- Dowód: zrzut gry z bliska: kreskowanie lica w świetle, bez cieni i bez obrysu tak samo; po eksporcie bez zaprawy lico czyste; licznik przyciętych wierzchołków w `_wonk` (przycięte wierzchołki murka).
+- Test "co dziś pada": `test_checks.py` „the swell at the plot's edge”: cegła 1,2 cm i zaprawa 1,4 cm od krawędzi, po `_wonk` lico cegły przed licem zaprawy; na starym kodzie oba na 0,0 (pada), z poprawką przechodzi.
+- Przyczyna: przycinanie położenia zamiast ograniczenia przesunięcia. Poprawka: przesunięcie boczne wygasa w pasie przy krawędzi (dwa razy największe przesunięcie w modelu), co zachowuje kolejność wierzchołków i relief i nie wychodzi poza działkę. Przy okazji: faza cegieł murów z bloków najwyżej 15 % wysokości warstwy (3 cm ścinały 6,5-centymetrowej cegle po trzeciej części). Wszystkie modele wyeksportowane ponownie.
+- Uwaga: okapy części dachów sięgają 4-14 cm poza północną krawędź działki i nadal są przycinane do niej (od strony kamery niewidoczne); do osobnego sprawdzenia.
+
 ### B-032 [S2] Elementy budynków bez kolizji; części ruchome przez stóg
 - Status: naprawione (2026-11-29)
 - Miejsce i liczba wystąpień: dachy wszystkich budynków (dachówki, strzecha, gąsiory, antefiksy, komin) poza kontrolą rekwizytów; bez pudełek: płoty magazynu drewnianego i młodego gospodarstwa, koła i dyszel wozu, nadproże bramy, boczne poręcze balkonów, kołki szałasu, belka żurawia magazynu, kwiaty w rabatach i donicach, mur basenu (bryła 1,08 m przy murze do 1,58 m), cokół, czasza i rzeźby fontann, obserwatorium; w pętli żurawia studziennego wiadro przez stóg. Kontrole znalazły przy tym kolizje: słupki pergoli i markizy w okapach skrzydeł domu poziomu 5 (ogrodnicy, garncarze), skrzynię żurawia magazynu 15 cm w ścianie kantoru, wagę magazynu drewnianego w płocie.
