@@ -93,13 +93,19 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("metal_paint", (0.11, 0.10, 0.10)),  # paint on bronze: a hoplite shield's device (owner, 2026-11-29)
     ("brick", (0.70, 0.34, 0.22)),  # fired brick, darker than the tiles: a wealthy farmer's wall (owner, 2026-11-29)
     ("sandstone", (0.58, 0.54, 0.48)),  # grey sandstone: a grindstone (the works office, 2026-11-29)
+    ("embers", (0.86, 0.34, 0.14)),  # glowing embers and charcoal on a hearth, under a rack, in a brazier (2026-11-29, R-019 audit)
+    ("salt", (0.95, 0.94, 0.91)),  # coarse salt: a heap, a crust over brine
+    ("painted_wood", (0.22, 0.52, 0.56)),  # teal-painted boards: doors and shutters (the colour of blue_paint)
+    ("painted_wood_ochre", (0.88, 0.56, 0.26)),  # ochre-painted boards: shutters (the colour of ochre)
+    ("wool", (0.90, 0.85, 0.72)),  # raw wool and fleeces (the colour of linen)
+    ("dark_cloth", (0.20, 0.16, 0.14)),  # dark-dyed wool, horsehair: a helmet's crest, a banner's cut-out
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 
 # How thick each material is, and which parts are built to it as boards: the game's material table (R-019).
 from bo_materials import BOARDS as _BOARDS, MATERIALS as _MATERIALS, THICKNESS  # noqa: E402
 FILL_TINT = 0.0123  # the tint of hidden filling (a mortar bed under tiles): no material, the ruin leaves it out
-PALETTE_SIZE = 64  # UV0.x = (index + 0.5) / PALETTE_SIZE; room for the Atlantean colours (2026-11-28)
+PALETTE_SIZE = 128  # UV0.x = (index + 0.5) / PALETTE_SIZE; 64 until 2026-11-29 (full with the materials of the R-019 audit)
 
 FOUNDATION, WALLS, ROOF, SCAFFOLD = 0.0, 1.0 / 3.0, 2.0 / 3.0, 1.0
 STILL, LOOP, FLOW, ROTATE = 0.0, 0.25, 0.5, 1.0  # kinds of animated part (alpha); LOOP: a work loop's group

@@ -6,6 +6,9 @@
   - the mesh lies on the ground inside its footprint from data/building_stats.json (x 0..w, z 0..h, y >= 0);
   - the palette of tools/blender/bo_asset.py matches PALETTE in game/shaders/building.gdshader, and so does
     PALETTE_SIZE (the UV slots); the shader reads every colour of it (B-029);
+  - the shader's `soft` list (what tears and burns through) is the materials marked `tears` in bo_materials.py;
+  - docs/STYL-BUDOWLI.md ch. 27 lists, for each building, every material its models use (from the models' palette
+    UVs) and no other (B-036); `--write-materials` rewrites that table from the models;
   - triangles within the budget: the close view (LOD0) at most 120 000, the far view (LOD1) at most 5 000 (owner, 2026-11-28)
     (hundreds of houses at once on the phone, docs/07-TECHNOLOGIA.md).
 Exit code 1 on any violation. Usage: python3 tools/checks/check_models.py [repo_root]
@@ -35,6 +38,25 @@ def glb_json(path):
     if chunk_type != 0x4E4F534A:
         raise ValueError("first chunk is not JSON")
     return json.loads(data[20:20 + chunk_len])
+
+
+def parts_used(path, names, size):
+    """The palette parts a model's mesh uses (its UV0.x), by name."""
+    data = path.read_bytes()
+    n = struct.unpack("<I", data[12:16])[0]
+    j = json.loads(data[20:20 + n])
+    binoff = 20 + n + 8
+    used = set()
+    for m in j["meshes"]:
+        for p in m["primitives"]:
+            a = j["accessors"][p["attributes"]["TEXCOORD_0"]]
+            bv = j["bufferViews"][a["bufferView"]]
+            off = binoff + bv.get("byteOffset", 0) + a.get("byteOffset", 0)
+            st = bv.get("byteStride", 8)
+            for i in range(a["count"]):
+                u = struct.unpack_from("<f", data, off + i * st)[0]
+                used.add(names[min(int(u * size), len(names) - 1)])
+    return used
 
 
 def footprint(root, building):
@@ -163,6 +185,41 @@ def main():
     for n in mats.MATERIALS:
         if n not in [x for x, _ in pb]:
             errors.append(f"material {n}: in bo_materials.py but not in the palette")
+    # What tears and burns through (owner, 2026-11-29: the stalls' saffron and purple awnings did not): the shader's
+    # `soft` list is the materials marked `tears`.
+    names = [x for x, _ in pb]
+    soft = re.search(r"bool soft = ((?:part == \d+(?: \|\| )?)+);", shader)
+    want = sorted(i for i, x in enumerate(names) if mats.MATERIALS.get(x, {}).get("tears"))
+    got = sorted(int(v) for v in re.findall(r"part == (\d+)", soft.group(1))) if soft else None
+    if got != want:
+        errors.append(f"building.gdshader soft = {got}, the materials that tear (bo_materials.py `tears`) are {want}")
+    # Each building's materials written down (owner, 2026-11-29: "check back that every building has its materials"):
+    # ch. 27 has a row per building with every material its close-view models use, read from their palette UVs.
+    size = int(size_b.group(1)) if size_b else 64
+    prov = json.loads((models / "provenance.json").read_text()) if (models / "provenance.json").exists() else {}
+    by_building = {}
+    for name in files:
+        e = prov.get(name, {})
+        if e.get("lod") != 0 or name.endswith("_ruin.glb"):
+            continue
+        by_building.setdefault(e.get("building", "?"), set()).update(parts_used(models / name, names, size))
+    rows = ["| `%s` | %s |" % (bld, ", ".join("`%s`" % x for x in sorted(used))) for bld, used in sorted(by_building.items())]
+    begin, end = "<!-- materials:begin -->", "<!-- materials:end -->"
+    if "--write-materials" in sys.argv and begin in style:
+        head = "| Budynek | Materiały (z modeli z bliska, wszystkie historie) |\n|---|---|\n"
+        style = style[:style.index(begin) + len(begin)] + "\n" + head + "\n".join(rows) + "\n" + style[style.index(end):]
+        (root / "docs" / "STYL-BUDOWLI.md").write_text(style)
+    if begin in style and end in style:
+        have = {r.split("|")[1].strip(): r for r in style[style.index(begin):style.index(end)].splitlines()
+                if r.startswith("| `")}
+        for r in rows:
+            bld = r.split("|")[1].strip()
+            if have.get(bld) != r:
+                errors.append(f"docs/STYL-BUDOWLI.md ch. 27: {bld} uses {r.split('|')[2].strip()} (run check_models.py --write-materials)")
+        for bld in sorted(set(have) - {r.split("|")[1].strip() for r in rows}):
+            errors.append(f"docs/STYL-BUDOWLI.md ch. 27 lists {bld}, which has no model")
+    else:
+        errors.append("docs/STYL-BUDOWLI.md: chapter 27 (each building's materials) not found")
     if "-v" in sys.argv:
         print("\n".join(sizes))
     for e in errors:

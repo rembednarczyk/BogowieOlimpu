@@ -118,7 +118,7 @@ def cauldron(b, rng):
               t(cy + 0.06 * math.sin(a)), t(0.09)), t(0.035), sides=6, stage=0.9, tint=0.3)
     for k in range(5 if b.detail else 1):
         b.cbox(t(cx + rng.uniform(-0.12, 0.08)), t(cy + rng.uniform(-0.12, 0.08)), 0, t(0.06), t(0.06),
-               t(rng.uniform(0.04, 0.08)), t(0.01), ("flower_red", "ochre")[k % 2], stage=0.95)
+               t(rng.uniform(0.04, 0.08)), t(0.01), "embers", stage=0.95, tint=(0.3, 0.7)[k % 2])
     b.lathe(t(cx), t(cy), t(0.2), [(t(0.12), 0), (t(0.3), t(0.12)), (t(0.34), t(0.28)), (t(0.32), t(0.42)),
                                    (t(0.35), t(0.44)), (t(0.3), t(0.44)), (t(0.28), t(0.3))], "bronze", sides=24 if b.detail else 8, stage=0.92,
             tint=0.45)  # open: its rim turns in, the water inside shows
@@ -244,7 +244,7 @@ def story(b, rng, name):
                     b.box(t(vx - 0.03), t(7.11), t(z + 0.08), t(0.06), t(0.01), t(0.05), "roof_tile", stage=0.96)
                 else:  # a small jar
                     b.lathe(t(vx), t(7.08), t(z + 0.04), [(t(0.03), 0), (t(0.05), t(0.05)), (t(0.02), t(0.11))],
-                            "black_glaze", sides=8, stage=0.95)
+                            "roof_tile", sides=8, stage=0.95, tint=0.15)  # a small dark-fired jar
         b.prop("stele", t(6.85), t(5.7), 0, t(7.35), t(6.1), t(1.45))
         b.cbox(t(6.9), t(5.75), 0, t(0.4), t(0.3), t(0.12), t(0.015), "stone", stage=0.4)
         b.cbox(t(6.95), t(5.83), t(0.12), t(0.3), t(0.14), t(1.2), t(0.01), "marble", stage=0.45)
@@ -261,7 +261,7 @@ def story(b, rng, name):
                 stage=0.95)  # a clay dish
         for k in range(3 if b.detail else 1):  # the cakes on it
             b.lathe(t(5.97 + 0.05 * k), t(5.82 + 0.03 * (k % 2)), t(0.79), [(t(0.04), 0), (t(0.04), t(0.03)),
-                                                                          (t(0.0), t(0.035))], "grain", sides=10, stage=0.96)
+                                                                          (t(0.0), t(0.035))], "cheese", sides=10, stage=0.96, tint=0.7)  # honey cakes: food
         tx, ty = 6.55, 5.82  # the incense stand
         b.prop("incense stand", t(tx - 0.15), t(ty - 0.15), 0, t(tx + 0.15), t(ty + 0.15), t(1.08))
         b.lathe(t(tx), t(ty), 0, [(t(0.13), 0), (t(0.12), t(0.04)), (t(0.03), t(0.1)), (t(0.025), t(0.85)),
@@ -271,7 +271,7 @@ def story(b, rng, name):
             for k in range(4):  # embers of incense in its bowl
                 a = k * math.pi / 2 + 0.3
                 b.cbox(t(tx + 0.04 * math.cos(a) - 0.02), t(ty + 0.04 * math.sin(a) - 0.02), t(0.97), t(0.04), t(0.04),
-                       t(0.03), t(0.006), ("flower_red", "ochre")[k % 2], stage=0.96)
+                       t(0.03), t(0.006), "embers", stage=0.96, tint=(0.3, 0.7)[k % 2])
 
 
 STORIES = {"herbs": "zielarski: podwyższone grządki ziół i stojak z suszącymi się pękami",

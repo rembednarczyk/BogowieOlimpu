@@ -228,7 +228,7 @@ def _openings(b, wall, rng, s0, s1):
         if o["kind"] == "door":
             wall.put(b, o["at"] - 0.05, -0.08, -0.04, o["w"] + 0.10, wall.thick + 0.12, 0.06, "stone", stage=s0)
             boards = max(3, int(o["w"] / 0.14)) if b.detail else 1
-            colour = "blue_paint" if rng.random() < 0.5 else "dark_wood"
+            colour = "painted_wood" if rng.random() < 0.5 else "dark_wood"  # painted boards (R-019: wood, not a coat)
             for i in range(boards):
                 bw = o["w"] / boards
                 wall.put(b, o["at"] + i * bw + 0.005, wall.thick * 0.35, 0.02, bw - 0.01, 0.045, o["h"] - 0.04,
@@ -257,7 +257,7 @@ def _openings(b, wall, rng, s0, s1):
                 tri = [tuple(t(v) for v in left), tuple(t(v) for v in right), tuple(t(v) for v in apex)]
                 b.poly(tri, "stone", stage=s1)
                 b.poly(list(reversed(tri)), "stone", stage=s1)
-            shutter = "blue_paint" if rng.random() < 0.55 else "ochre"  # teal or ochre, as painted by hand
+            shutter = "painted_wood" if rng.random() < 0.55 else "painted_wood_ochre"  # teal or ochre, as painted by hand
             for side, at in ((-1, o["at"] - o["w"] / 2), (1, o["at"] + o["w"])):  # two shutters, open against the wall
                 if not b.detail:  # the far view: each a single board, the same colour
                     wall.put(b, at, -0.05, o["z"] + 0.02, o["w"] / 2 - 0.01, 0.03, o["h"] - 0.04, shutter, stage=s1)
@@ -740,7 +740,7 @@ def amphora(b, x, y, scale=1.0, stage=0.9, rng=None, name="amphora", z=0.0, stop
             (0.32, 1.0)]
     b.lathe(t(x), t(y), t(z), [(t(r * a), t(h * c)) for a, c in ctrl], "roof_tile", sides=40, stage=stage,
             tint=rng.uniform(0.4, 0.8) if rng else 0.6, top="oil", smooth=4)
-    _painted_band(b, x, y, z, h, r, ctrl, 0.40, 0.62, "dark_wood", stage)  # the black-glazed frieze
+    _painted_band(b, x, y, z, h, r, ctrl, 0.40, 0.62, "black_glaze", stage)  # the black-glazed frieze
     for f in (0.36, 0.66):
         _painted_band(b, x, y, z, h, r, ctrl, f, f + 0.025, "cloth", stage, steps=1)
     for side in (-1, 1):
@@ -769,7 +769,7 @@ def hydria(b, x, y, scale=1.0, stage=0.9, rng=None, name="hydria", z=0.0):
             (0.40, 0.76), (0.32, 0.84), (0.34, 0.94), (0.46, 0.99), (0.40, 1.0)]
     b.lathe(t(x), t(y), t(z), [(t(r * a), t(h * c)) for a, c in ctrl], "roof_tile", sides=40, stage=stage,
             tint=rng.uniform(0.3, 0.6) if rng else 0.45, top="water", smooth=4)
-    _painted_band(b, x, y, z, h, r, ctrl, 0.42, 0.60, "dark_wood", stage)
+    _painted_band(b, x, y, z, h, r, ctrl, 0.42, 0.60, "black_glaze", stage)
     _painted_band(b, x, y, z, h, r, ctrl, 0.66, 0.70, "ochre", stage, steps=1)
     for side in (-1, 1):  # the lifting handles, level, on the belly
         pts = [(x + side * r * 0.95, y - r * 0.35, z + h * 0.50), (x + side * r * 1.22, y - r * 0.2, z + h * 0.53),
@@ -808,7 +808,7 @@ def basket(b, x, y, produce, scale=1.0, stage=0.9, rng=None, name="basket", z=0.
             tint=0.65, smooth=3, shape=lambda a: 1.0 + 0.03 * abs(math.sin(18 * a)), top="dark_wood")
     b.lathe(t(x), t(y), t(z + h - 0.01), [(t(r * 1.03), 0), (t(r * 1.06), t(0.015)), (t(r * 1.03), t(0.03))], "wood", sides=36,
             stage=stage, tint=0.4)
-    colour = {"onions": "ochre", "figs": "dark_wood", "carrots": "ochre", "olives": "leaves"}[produce]
+    colour = {"onions": "onion", "figs": "grape", "carrots": "carrot", "olives": "olive"}[produce]  # their own (R-019)
     n = 9 if produce != "olives" else 16
     for i in range(n):  # the heap: small round bodies
         a = 2 * math.pi * i / n + (rng.uniform(0, 0.4) if rng else 0)
@@ -826,11 +826,11 @@ def wool_bale(b, x, y, scale=1.0, stage=0.9, rng=None, name="wool", z=0.0):
     h, r = 0.40 * scale, 0.24 * scale
     b.prop(name, t(x - r * 1.1), t(y - r * 1.1), t(z), t(x + r * 1.1), t(y + r * 1.1), t(z + h))
     if not b.detail:
-        _far_body(b, x, y, z, r, h, [(0.6, 0.0), (0.98, 0.3), (0.9, 0.88), (0.35, 1.0)], "linen", stage=stage, top=None)
+        _far_body(b, x, y, z, r, h, [(0.6, 0.0), (0.98, 0.3), (0.9, 0.88), (0.35, 1.0)], "wool", stage=stage, top=None)
         return
     phase = rng.uniform(0, 6.28) if rng else 0
     ctrl = [(0.6, 0.0), (0.96, 0.08), (1.0, 0.35), (0.98, 0.65), (0.88, 0.9), (0.4, 1.0), (0.0, 1.0)]
-    b.lathe(t(x), t(y), t(z), [(t(r * a), t(h * c)) for a, c in ctrl], "linen", sides=36, stage=stage, tint=0.85, smooth=3,
+    b.lathe(t(x), t(y), t(z), [(t(r * a), t(h * c)) for a, c in ctrl], "wool", sides=36, stage=stage, tint=0.85, smooth=3,
             shape=lambda a: 1.0 + 0.07 * math.sin(7 * a + phase) * math.sin(3 * a))
     for zz in (0.3, 0.68):
         b.lathe(t(x), t(y), t(z + h * zz), [(t(r * 1.01), 0), (t(r * 1.03), t(0.012)), (t(r * 1.01), t(0.024))], "rope",
@@ -868,7 +868,7 @@ def blossom(b, p, r, colour, stage=0.95, tint=0.5):
     """A small open flower at p (metres): five round petals in a shallow cup, a yellow heart."""
     x, y, z = p
     b.lathe(t(x), t(y), t(z), [(t(r * 0.15), 0), (t(r), t(r * 0.35)), (t(r * 0.25), t(r * 0.4))], colour, sides=10,
-            stage=stage, tint=tint, top="flower_yellow" if colour != "flower_yellow" else "ochre",
+            stage=stage, tint=tint, top="flower_yellow" if colour != "flower_yellow" else "flower_red",
             shape=lambda a: 0.62 + 0.38 * abs(math.cos(2.5 * a)))
 
 
@@ -984,7 +984,7 @@ def flower_box(b, x, y, z, length, rng, along_x=True, out=1, name="flower box"):
               "iron", stage=0.9)
     s0, s1 = at(0.02, gap + 0.02, z + h - 0.03), at(length - 0.02, gap + d - 0.02, z + h)
     b.box(t(min(s0[0], s1[0])), t(min(s0[1], s1[1])), t(z + h - 0.03), t(abs(s1[0] - s0[0])), t(abs(s1[1] - s0[1])),
-          t(0.035), "dark_wood", stage=0.9)  # the soil
+          t(0.035), "soil", stage=0.9)  # the soil
     colour = rng.choice(["flower_red", "flower_red", "flower_white", "flower_yellow"])
     n = max(8, int(length / 0.03))
     for i in range(n):
@@ -1031,7 +1031,7 @@ def pergola(b, x0, y0, x1, y1, z, rng, name="pergola"):
     for _ in range(5):  # bunches of grapes
         gx, gy = rng.uniform(x0 + 0.15, x1 - 0.15), rng.uniform(y0 + 0.12, y1 - 0.12)
         b.lathe(t(gx), t(gy), t(z - 0.0), [(t(0.005), 0), (t(0.035), t(0.03)), (t(0.045), t(0.08)), (t(0.01), t(0.1))],
-                "blue_paint", sides=8, stage=0.92, tint=0.1, smooth=2,
+                "grape", sides=8, stage=0.92, tint=0.3, smooth=2,
                 shape=lambda a: 1.0 + 0.15 * abs(math.sin(3 * a)))
 
 
@@ -1091,7 +1091,7 @@ def laundry_line(b, p0, p1, height, rng, name="laundry"):
     line = lambda f: (x0 + (x1 - x0) * f, y0 + (y1 - y0) * f, height - 0.04 - sag * 4 * f * (1 - f))
     b.tube_path([tuple(t(v) for v in line(k / 12)) for k in range(13)], t(0.006), "rope", sides=5, stage=0.9)
     f = 0.08
-    for colour, w in (("linen", 0.34), ("sky_cloth", 0.42), ("flower_white", 0.3), ("cloth", 0.26)):
+    for colour, w in (("linen", 0.34), ("sky_cloth", 0.42), ("linen", 0.3), ("cloth", 0.26)):
         span = w / math.hypot(x1 - x0, y1 - y0)
         if f + span > 0.94:
             break
@@ -1229,7 +1229,7 @@ def acroteria(b, x, y, w, d, z, rise, overhang, size=0.34):
             palmette(b, (gx + out * 0.02, gy, z + 0.02), False, out, size * 0.6)
 
 
-def palmette(b, p, along_x, side, size, stage=0.9, part="ochre"):
+def palmette(b, p, along_x, side, size, stage=0.9, part="roof_tile"):
     """An antefix or an acroterion: a fan of leaves standing on the eave, faced outwards, seen from both sides."""
     for i in range(7):
         a = math.pi * (0.15 + 0.7 * i / 6)

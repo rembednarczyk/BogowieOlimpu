@@ -107,6 +107,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
 - Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).
 
+### 2026-11-29: Materiał według rzeczy, nie koloru; paleta 128
+- Polecenie właściciela: „Sprawdźmy teraz wstecz czy wszystkie budynki mają zdefiniowane materiały gęstości etc”, po raporcie „Tak napraw zgodnie z rekomendacją”.
+- Decyzja: 78 miejsc z materiałem wybranym dla koloru poprawione (B-036); nowe materiały żar, sól, malowana deska. Wykonawczo także: paleta z 64 do 128 miejsc (okiennice malowane ochrą potrzebowały czwartego miejsca, a eksport i tak obejmował wszystkie modele), przy tym wełna i ciemne płótno; flaga `tears` (lista `soft` shadera z tabeli); rozdz. 27 przewodnika ze spisem materiałów każdego budynku, pilnowany przez `check_models.py`.
+- Zmienia wygląd: antefiksy z ochry na terakotę, winogrona z morskiej farby na fiolet, kolory motków i girland pasterzy, mozaika fontanny (kamień turkusowy i różowy), pyszczek dzika i jasne futro jelenia, żar jednolity.
+- Nie sprawdzono: zawalenia budynków po zmianie (ruiny przeliczone, nie oglądane wszystkie).
+
 ### 2026-11-29: Nabrzeże jeżowców na module łowiska
 - Polecenie właściciela: "zrób od razu poławiaczy jeżowców jak doradzałeś" (rekomendacja: ten sam kod co łowisko).
 - Decyzja wykonawcza: `urchin_quay` w `tools/blender/bo_fishery.py` (`build_urchin`): chata i nabrzeże łowiska, schody do wody zamiast pomostu, do 5 koszy jeżowców według `output_loads` (`boot.gd` `urchin_slots`), w pętli kosz płukany w morzu; historie ołtarzyk Posejdona, skorupy, gąbki. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 26.

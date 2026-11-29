@@ -71,8 +71,8 @@ def boar_head(b, x, y, z, facing="s", scale=1.0, tilt=0.35, rng=None):
     sides = 24 if b.detail else 8
     b.lathe(0, 0, 0, [(t(r * s_), t(h * s_)) for r, h in prof], "hide", sides=sides, stage=0.95,
             tint=rng.uniform(0.3, 0.45) if rng else 0.35, shape=shape)
-    b.lathe(0, 0, t(0.4 * s_), [(t(0.05 * s_), 0), (t(0.045 * s_), t(0.012 * s_)), (t(0.0), t(0.015 * s_))], "pork",
-            sides=sides, stage=0.95, tint=0.15)  # the snout's disc, a dull pink
+    b.lathe(0, 0, t(0.4 * s_), [(t(0.05 * s_), 0), (t(0.045 * s_), t(0.012 * s_)), (t(0.0), t(0.015 * s_))], "hide",
+            sides=sides, stage=0.95, tint=0.75)  # the snout's disc, paler skin
     def local(u, v, h):  # u across, v up (in the head's own frame), h along it
         return (t((u * up[1] + v * up[0]) * s_), t((v * up[1] - u * up[0]) * s_), t(h * s_))
     if b.detail:
@@ -212,8 +212,8 @@ def butchery(b, rng, prey="boar"):
             b.cbox(t(fo[0] - 0.015), t(fo[1] - 0.02), t(fo[2] - 0.04), t(0.03), t(0.04), t(0.04), t(0.006), "dark_wood",
                    stage=0.95)
         if b.detail:  # the pale belly (south), the white rump and the short tail at the top
-            b.cbox(t(cx - 0.07), t(gy + 0.13), t(z0 + 0.2), t(0.14), t(0.04), t(0.32), t(0.015), "linen", stage=0.96, tint=0.4)
-            b.lathe(t(cx), t(gy - 0.06), t(z0 + 0.6), [(t(0.07), 0), (t(0.05), t(0.04)), (t(0.0), t(0.05))], "linen",
+            b.cbox(t(cx - 0.07), t(gy + 0.13), t(z0 + 0.2), t(0.14), t(0.04), t(0.32), t(0.015), "wool", stage=0.96, tint=0.4)  # pale fur
+            b.lathe(t(cx), t(gy - 0.06), t(z0 + 0.6), [(t(0.07), 0), (t(0.05), t(0.04)), (t(0.0), t(0.05))], "wool",
                     sides=12, stage=0.96, tint=0.7)
             b.tube_path(_T([(cx, gy - 0.09, z0 + 0.62), (cx, gy - 0.13, z0 + 0.67)]), t(0.018), "hide", sides=6, stage=0.96)
         deer_head(b, cx, gy, z0 + 0.005, "d", scale=0.9, rng=rng, antlers=False)
@@ -390,7 +390,7 @@ def story(b, rng, name, prey="boar"):
         b.prop("tanning tub", t(3.0), t(1.7), 0, t(3.7), t(2.3), t(0.62))
         b.lathe(t(3.35), t(2.0), 0, [(t(0.26), 0), (t(0.29), t(0.25)), (t(0.28), t(0.5)), (t(0.25), t(0.5)),
                                      (t(0.24), t(0.1))], "wood", sides=16 if b.detail else 6, stage=0.9, tint=0.4)
-        b.lathe(t(3.35), t(2.0), t(0.42), [(t(0.25), 0), (t(0.0), t(0.004))], "oil", sides=16, stage=0.95)
+        b.lathe(t(3.35), t(2.0), t(0.42), [(t(0.25), 0), (t(0.0), t(0.004))], "water", sides=16, stage=0.95, tint=0.1)  # tanning liquor
         b.box(t(3.1), t(1.72), t(0.42), t(0.5), t(0.02), t(0.14), "hide", stage=0.95, tint=0.45)  # a hide over the rim
         b.log((t(3.55), t(2.15), t(0.48)), (t(3.62), t(2.25), t(0.6)), t(0.012), sides=5, stage=0.96)  # a scraper's haft
 

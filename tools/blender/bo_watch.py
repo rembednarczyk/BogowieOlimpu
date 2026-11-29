@@ -160,7 +160,7 @@ def _shield(b, c, r, rng, lean):
             a = 2 * math.pi * k / 20
             rim.append(at(tuple(c[i] + r * (math.cos(a) * (0, 1, 0)[i] + math.sin(a) * v[i]) for i in range(3)), 0.034))
         b.tube_path(_T(rim), t(0.014), "bronze", sides=5, stage=0.95, caps=False, tint=0.7)
-        b.tube_path(_T([at(c, 0.03), at(c, 0.06)]), t(0.07), "ochre", sides=10, stage=0.95)  # a painted boss
+        b.tube_path(_T([at(c, 0.03), at(c, 0.06)]), t(0.07), "bronze", sides=10, stage=0.95, tint=0.9)  # the boss
 
 
 # Our own notice in Greek capitals (ch. 22): "the law of the city", "the guards". Each letter as strokes in a box
@@ -268,7 +268,7 @@ def story(b, rng, name):
         for k in range(7 if b.detail else 2):  # embers and the logs' burnt ends heaped in the bowl
             a = rng.uniform(0, 2 * math.pi)
             rr = rng.uniform(0.0, 0.17)
-            part = ("flower_red", "ochre", "dark_wood")[k % 3]
+            part = ("embers", "embers", "dark_wood")[k % 3]
             b.cbox(t(bx + rr * math.cos(a) - 0.04), t(by + rr * math.sin(a) - 0.04), t(0.76), t(0.08), t(0.08),
                    t(rng.uniform(0.04, 0.1)), t(0.012), part, stage=0.95)
         D.woodpile(b, 2.78, 0.82, rng, along_x=True, length=0.55, depth=0.4, height=0.6, name="woodpile")  # its block east

@@ -148,7 +148,7 @@ def shrub(b, x, y, z, size, kind, rng, name="shrub"):
     if kind == "oleander":  # its stems from the ground to the balls
         for bx, by, bz, br in tops:
             b.tube_path([(t(x), t(y), t(z)), (t(bx), t(by), t(bz + br * 0.4))], t(0.015), "bark", sides=4, stage=0.94)
-    colour = {"myrtle": "flower_white", "oleander": "flower_red", "rosemary": "sky_cloth"}[kind]
+    colour = {"myrtle": "flower_white", "oleander": "flower_red", "rosemary": "flower_white"}[kind]
     n = (10 if kind != "rosemary" else 14) if b.detail else 0
     for k in range(n):
         bx, by, bz, br = tops[k % len(tops)]
@@ -158,7 +158,7 @@ def shrub(b, x, y, z, size, kind, rng, name="shrub"):
         blossom(b, p, 0.035 if kind != "rosemary" else 0.022, colour, stage=0.96, tint=rng.uniform(0.4, 0.8))
 
 
-FLOWERS = ("flower_red", "flower_yellow", "flower_white", "sky_cloth")
+FLOWERS = ("flower_red", "flower_yellow", "flower_white")
 
 
 @finishing

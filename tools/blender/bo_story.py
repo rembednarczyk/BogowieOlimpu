@@ -101,7 +101,7 @@ def fleece_rack(b, x, y, along_x, rng, name):
             for side in (-1, 1):
                 def fn(u, v, a0=a0, a1=a1, side=side):
                     return _p(along_x, x, y, a0 + (a1 - a0) * u, d / 2 + side * (0.03 + 0.06 * v), h - 0.05 - 0.52 * v)
-                b.surface(fn, 1, 1, "linen", stage=0.9, tint=0.8)
+                b.surface(fn, 1, 1, "wool", stage=0.9, tint=0.8)
         return
     for k, (a0, a1) in enumerate(((0.1, 0.42), (0.47, 0.82))):
         drop = rng.uniform(0.45, 0.6)
@@ -111,7 +111,7 @@ def fleece_rack(b, x, y, along_x, rng, name):
                 a = a0 + (a1 - a0) * u
                 o = d / 2 + side * (0.025 + 0.06 * v + 0.012 * math.sin(9 * u + ph))
                 return _p(along_x, x, y, a, o, h - 0.05 - drop * v * (0.85 + 0.15 * math.sin(5 * u + ph)))
-            b.surface(fn, 6, 4, "linen", stage=0.9, tint=rng.uniform(0.6, 0.95))
+            b.surface(fn, 6, 4, "wool", stage=0.9, tint=rng.uniform(0.6, 0.95))
 
 
 @finishing
@@ -349,7 +349,7 @@ STORIES = {
     },
     "potters": {
         "name": "garncarze",
-        "accent": {"tent": ("ochre", "linen"), "walls": "plaster"},
+        "accent": {"tent": ("saffron_cloth", "linen"), "walls": "plaster"},
         "mirror": True,
         "kit": {1: ["potter's wheel", "pot stack"],
                 2: ["kiln", "pot stack", "potter's wheel"],
@@ -370,7 +370,7 @@ STORIES = {
 # One per story and level, big enough to read from the game's camera: what the family does, shown on the
 # house's face (owner, 2026-11-28). Points in plot metres.
 
-DYES = ["cloth", "ochre", "blue_paint", "flower_yellow", "sky_cloth", "flower_red"]
+DYES = ["cloth", "saffron_cloth", "sky_cloth", "sage_cloth", "purple_cloth", "linen"]  # dyed wool (R-019: cloth, not paint)
 
 
 def _pt(p):
@@ -489,7 +489,7 @@ def vine_canopy(b, x0, x1, y, z, depth, rng, root, name="vine"):
     for _ in range(max(3, int((x1 - x0) * 3))):
         gx, gy = rng.uniform(x0 + 0.1, x1 - 0.1), rng.uniform(y + 0.12, y + depth - 0.08)
         b.lathe(t(gx), t(gy), t(z - 0.13), [(t(0.005), 0), (t(0.035), t(0.03)), (t(0.045), t(0.08)), (t(0.01), t(0.12))],
-                "blue_paint", sides=8, stage=0.92, tint=0.1, smooth=2, shape=lambda a: 1.0 + 0.15 * abs(math.sin(3 * a)))
+                "grape", sides=8, stage=0.92, tint=0.3, smooth=2, shape=lambda a: 1.0 + 0.15 * abs(math.sin(3 * a)))
 
 
 @finishing
@@ -537,7 +537,7 @@ def garland(b, x0, x1, y, z, rng, grapes=True):
         for k in range(4):
             gx = x0 + (x1 - x0) * (k + 0.5) / 4
             b.lathe(t(gx), t(y + 0.04), t(z - 0.2), [(t(0.005), 0), (t(0.035), t(0.03)), (t(0.045), t(0.08)), (t(0.01), t(0.12))],
-                    "blue_paint", sides=8, stage=0.92, tint=0.1, smooth=2)
+                    "grape", sides=8, stage=0.92, tint=0.3, smooth=2)
 
 
 @finishing
@@ -569,8 +569,8 @@ def krater(b, x, y, z, rng, scale=1.0, name="krater"):
         return
     ctrl = [(0.35, 0.0), (0.4, 0.06), (0.22, 0.12), (0.25, 0.2), (0.6, 0.35), (0.85, 0.6), (1.0, 0.9), (1.05, 1.0)]
     b.lathe(t(x), t(y), t(z + 0.12), [(t(r * a), t(h * c)) for a, c in ctrl], "roof_tile", sides=32, stage=0.9,
-            top="oil", smooth=3)
-    D._painted_band(b, x, y, z + 0.12, h, r, ctrl, 0.5, 0.88, "dark_wood", 0.9)
+            top="wine", smooth=3)
+    D._painted_band(b, x, y, z + 0.12, h, r, ctrl, 0.5, 0.88, "black_glaze", 0.9)
     D._painted_band(b, x, y, z + 0.12, h, r, ctrl, 0.42, 0.46, "cloth", 0.9, steps=1)
     for side in (-1, 1):
         pts = [(x + side * r * 0.8, y, z + 0.12 + h * 0.55), (x + side * r * 1.25, y, z + 0.12 + h * 0.6),
@@ -623,5 +623,5 @@ def roof_vine(b, x0, x1, y0, y1, rng, density=560):
         if z is not None:  # on a stalk from the eave
             b.tube_path([_pt((gx, y1 + 0.01, z - 0.02)), _pt((gx, y1 + 0.03, z - 0.1))], t(0.006), "bark", sides=4, stage=0.93)
             b.lathe(t(gx), t(y1 + 0.03), t(z - 0.2), [(t(0.005), 0), (t(0.035), t(0.03)), (t(0.045), t(0.08)),
-                                                     (t(0.01), t(0.12))], "blue_paint", sides=8, stage=0.93, tint=0.1,
+                                                     (t(0.01), t(0.12))], "grape", sides=8, stage=0.93, tint=0.3,
                     smooth=2)

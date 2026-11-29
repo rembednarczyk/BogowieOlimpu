@@ -9,7 +9,7 @@ Grafikę gry referencyjnej wolno oglądać i analizować (zrzuty od właściciel
 | Cecha | Wartość | Gdzie w kodzie |
 |---|---|---|
 | Skala | 1 kafelek = 2 m (`M = 0.5`); dom 2 x 2 kafelki = działka 4 x 4 m | `bo_asset.py` |
-| Paleta | 61 kolorów w 64 miejscach (`PALETTE_SIZE` 64 w `bo_asset.py` i shaderze, zgodność pilnuje `check_models.py`), ciepłe i nasycone (popołudnie lata): tynk, kamień, terakota, drewno, trawa, 3 kolory kwiatów, pranie, turkus okiennic | `PALETTE` w `bo_asset.py` = `building.gdshader` (pilnuje `check_models.py`) |
+| Paleta | 67 kolorów w 128 miejscach (`PALETTE_SIZE` 128 w `bo_asset.py` i shaderze, zgodność pilnuje `check_models.py`), ciepłe i nasycone (popołudnie lata): tynk, kamień, terakota, drewno, trawa, 3 kolory kwiatów, pranie, turkus okiennic | `PALETTE` w `bo_asset.py` = `building.gdshader` (pilnuje `check_models.py`) |
 | Światło | miękkie przejście w cień (smoothstep od -0,05 do 0,35), cień chłodny niebieskawy, strona słoneczna ciepła, cienka ciepła poświata krawędzi, plamy koloru jak od pędzla | `light()` w `building.gdshader` |
 | Dachy dwuspadowe | 1,4 raza wyższe od rzutu, połać ugięta o 7,5% swojej długości, kalenica ugięta o 8 cm w środku | `ROOF_STEEP`, `tiled_roof(curve, sag)` |
 | Okap | dachy dwuspadowe co najmniej 34 cm (`EAVE`), przycięty do brzegu działki | `tiled_roof` |
@@ -156,7 +156,7 @@ Te same zasady R-018 (budowa element po elemencie, miękkie światło, łukowe d
 - **Błękit morza:** tynki i dachówki w odcieniach turkusu, błękitu i bieli; woda blisko budynków (kanały, baseny, fontanny).
 - **Muszle i koralowce:** zamiast palmet i meandrów ornament z muszli, koralowców, fal i spiral; antefiksy w kształcie muszli, ogrody z muszli.
 - **Kształty:** łagodniejsze, bardziej zaokrąglone niż greckie (kopuły, łuki, okrągłe okna), dachy łukowe tak samo strome.
-- **Paleta:** nowe kolory (orichalk, turkus, koral, perłowa biel) dopisujemy do `PALETTE` przy pierwszym modelu atlantydzkim, w obu miejscach naraz (pilnuje `check_models.py`); miejsc jest 64.
+- **Paleta:** nowe kolory (orichalk, turkus, koral, perłowa biel) dopisujemy do `PALETTE` przy pierwszym modelu atlantydzkim, w obu miejscach naraz (pilnuje `check_models.py`); miejsc jest 128.
 - Nazwy, kształty i detale nasze; z gry referencyjnej tylko kategorie i liczby (R-002, R-017).
 
 ## 7. Analiza referencji: eZeus (2026-11-28)
@@ -257,6 +257,8 @@ Zasady kształtu:
 7a. Materiał nie rozpryskuje się, tylko opada luźno (uwaga właściciela 2026-11-28): bez pchnięcia na zewnątrz przy starcie (do 12 cm/s), powolny obrót, fragment muru tylko lekko przechyla się od podstawy, po uderzeniu prawie bez odbicia i toczenia (mur 2 % i 15 %, dachówka 4 % i 20 %), gruz pełznie po zboczu stosu (0,08 g), w tłoku kawałki rozsuwają się głównie w pionie (w poziomie 25 %). Rozrzut mierzy `BO_RUIN_DEBUG=1` (`SPREAD`): mediana przesunięcia w bok 2-14 cm, 90 % kawałków do 34 cm.
 7b. Zawaleniu towarzyszy pył w kolorze materiału (mur piaskowy, po pożarze popiół), unoszący się z podstawy i rzednący (`boot.gd` `make_dust`).
 8. Budowa: deska z drewna cieńsza niż jej materiał i płyta z muru cieńsza niż 75 % swojego materiału (parapet, gzyms, płyta schodka) dostają grubość materiału wokół tego samego środka; cegła mniejsza o spoinę zostaje (spoiny muszą być widać); powłoki zostają cienkie; pręty (dwa cienkie wymiary) zostają.
+8a. Materiał wybieramy według tego, czym rzecz jest, nie według koloru (audyt 2026-11-29, B-036): żar to `embers`, a nie farba ani kwiat; drzwi i okiennice to malowana deska (`painted_wood`, `painted_wood_ochre`), a nie powłoka tynku bez muru pod nią; owoce i plony mają swój materiał żywności; wełna `wool`, sól `salt`, kosze plecione `thatch`, podściółka `hay`. Brak materiału w kolorze rzeczy to nowy wiersz tabeli (paleta mieści 128). Wyjątki przyjęte: ikra jeżowców w kolorze `orange_fruit` (ta sama klasa żywności), czerwone pasy na amforach i kraterze `cloth` (malunek), bloki widoku z daleka spichlerza i magazynu `grain` (przegroda pokazuje dowolny towar, kod 99).
+8b. Co się rwie i przepala przy uszkodzeniu i pożarze, mówi kolumna `tears` w `bo_materials.py` (strzecha, płótna, skóry, siano, wełna); lista `soft` w `building.gdshader` jest jej kopią, pilnuje `check_models.py`.
 
 | Materiał (część palety; wszystkie z `bo_materials.py`, pilnuje `check_models.py`) | Klasa | Grubość | Gęstość kg/m³ | Powłoka |
 |---|---|---|---|---|
@@ -321,6 +323,12 @@ Zasady kształtu:
 | `black_glaze` | dachówka | 0,2 cm | 1900 | tak |
 | `purple_cloth` | miękki | 0,4 cm | 500 | nie |
 | `wine` | ciecz | brak | 990 | nie |
+| `embers` (żar, 2026-11-29) | sypki | brak | 250 | nie |
+| `salt` (sól gruboziarnista, 2026-11-29) | sypki | brak | 1200 | nie |
+| `painted_wood` (deska malowana na morsko, drzwi i okiennice, 2026-11-29) | drewno | 3 cm | 650 | nie |
+| `painted_wood_ochre` (deska malowana ochrą, okiennice, 2026-11-29) | drewno | 3 cm | 650 | nie |
+| `wool` (wełna surowa i jasne futro, 2026-11-29) | miękki | 3 cm | 250 [ZAŁOŻENIE] | nie |
+| `dark_cloth` (ciemna wełna, włosie: grzebień hełmu, wycinki szyldów, 2026-11-29) | miękki | 0,4 cm | 500 | nie |
 
 | Klasa | Wiązanie | Wypełnienie | Odbicie | Toczenie | Obrót | Przewracanie | Budowany do grubości |
 |---|---|---|---|---|---|---|---|
@@ -589,11 +597,17 @@ Kolejność przy nowym elemencie:
 ### Spis materiałów
 
 Materiał to kolor palety z fizyką (R-019). Nowy materiał dodajemy w pięciu miejscach naraz; `check_models.py` zatrzymuje się, gdy któregoś brakuje albo coś się nie zgadza:
-1. `tools/blender/bo_asset.py`, `PALETTE`: nazwa i kolor (sRGB), na końcu listy; paleta mieści 64 kolory (`PALETTE_SIZE`).
-2. `game/shaders/building.gdshader`, `PALETTE[n]`: ten sam kolor w tym samym miejscu, długość tablicy o 1 większa. Materiał miękki (strzecha, płótno, siano) dopisz też do listy `soft` (pożar, zniszczenie).
+1. `tools/blender/bo_asset.py`, `PALETTE`: nazwa i kolor (sRGB), na końcu listy; paleta mieści 128 kolorów (`PALETTE_SIZE`, do 2026-11-29: 64).
+2. `game/shaders/building.gdshader`, `PALETTE[n]`: ten sam kolor w tym samym miejscu, długość tablicy o 1 większa. Materiał, który się rwie i przepala (strzecha, płótno, siano, wełna), dostaje w `bo_materials.py` `tears=True`, a jego numer idzie do listy `soft` (pożar, zniszczenie; `check_models.py` porównuje obie).
 3. Przeglądarka modeli (`scratchpad/hv3/index.html`): `PALETTE`, `uPalette[n]`, pętla i ograniczenie numeru koloru (B-029), lista `soft`.
 4. `tools/blender/bo_materials.py`, `MATERIALS`: klasa, grubość w metrach, gęstość w kg/m³, czy jest powłoką, kształt słowami; wartości z tablic inżynierskich, `[ZAŁOŻENIE]` tam, gdzie wybieramy.
 5. Spis materiałów w rozdz. 12 (tabela „Materiał, Klasa, Grubość, Gęstość, Powłoka”): wiersz z tymi samymi wartościami. Nowa klasa dostaje też wiersz w tabeli klas.
 
 Potem zmiana palety w `docs/STYL-BUDOWLI.md` rozdz. 1 („Paleta: N kolorów”) i krótki wpis w `docs/DECYZJE.md`, jeśli materiał wprowadził właściciel.
 
+## 27. Spis materiałów budynków (przyjęte 2026-11-29)
+
+Zasada właściciela: każdy budynek ma spisane materiały. Tabela poniżej ma wiersz na budynek z każdym materiałem, którego używają jego modele z bliska (wszystkie historie), odczytanym z palety w plikach `game/models/*.glb`. `check_models.py` porównuje ją z modelami i pada przy różnicy; po zmianie modelu tabelę odświeża `python3 tools/checks/check_models.py . --write-materials`. Rozdziały kategorii opisują, z czego są poszczególne elementy; ta tabela jest pełnym spisem.
+
+<!-- materials:begin -->
+<!-- materials:end -->

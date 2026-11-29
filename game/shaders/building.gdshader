@@ -42,8 +42,8 @@ mat4 baked(sampler2D frames, int c, int f0, int f1, float w) {
 	return m;
 }
 
-const int PALETTE_SIZE = 64;  // the UV slots (tools/blender/bo_asset.py); PALETTE holds the colours in use
-const vec3 PALETTE[61] = vec3[61](
+const int PALETTE_SIZE = 128;  // the UV slots (tools/blender/bo_asset.py); PALETTE holds the colours in use
+const vec3 PALETTE[67] = vec3[67](
 	vec3(0.96, 0.91, 0.80),  // plaster
 	vec3(0.82, 0.77, 0.66),  // stone
 	vec3(0.82, 0.40, 0.26),  // roof_tile
@@ -104,7 +104,13 @@ const vec3 PALETTE[61] = vec3[61](
 	vec3(0.86, 0.76, 0.42),  // hay
 	vec3(0.11, 0.10, 0.10),  // metal_paint
 	vec3(0.70, 0.34, 0.22),  // brick
-	vec3(0.58, 0.54, 0.48)  // sandstone
+	vec3(0.58, 0.54, 0.48),  // sandstone
+	vec3(0.86, 0.34, 0.14),  // embers
+	vec3(0.95, 0.94, 0.91),  // salt
+	vec3(0.22, 0.52, 0.56),  // painted_wood
+	vec3(0.88, 0.56, 0.26),  // painted_wood_ochre
+	vec3(0.90, 0.85, 0.72),  // wool
+	vec3(0.20, 0.16, 0.14)  // dark_cloth
 );
 const int STONE = 1;
 const int WATER = 6;
@@ -213,7 +219,7 @@ void fragment() {
 	float plaster = v_mask.g;
 	// What the part is (the palette's order, tools/blender/bo_asset.py).
 	bool tile = part == 2 || part == 28 || part == 29 || part == 30 || part == 32;  // roof tiles of any colour
-	bool soft = part == 5 || part == 9 || part == 18 || part == 19 || part == 27 || part == 31 || part == 57;  // thatch, cloth, hides, hay
+	bool soft = part == 5 || part == 9 || part == 18 || part == 19 || part == 27 || part == 31 || part == 51 || part == 52 || part == 57 || part == 65 || part == 66;  // the materials that tear (bo_materials.py `tears`: thatch, cloth, hides, hay, wool)
 	bool masonry = plaster > 0.5 || part == 1 || part == 4 || part == 7 || part == 12 || part == 33;
 	float piece = fract(UV.y * 97.13);  // each brick, tile or board its own number (its tint)
 	// Age: the colours dull, grime rises from the ground, rain streaks down the walls, moss on what faces the sky.

@@ -73,12 +73,12 @@ def cell(b, good, x, y, z, w, d, rng):
             r, h = 0.17, 0.3
             ph = rng.uniform(0, 6.28)
             b.lathe(t(cx + dx), t(cy + dy), t(z + dz), [(t(r * 0.7), 0), (t(r), t(h * 0.3)), (t(r * 0.95), t(h * 0.75)),
-                                                        (t(r * 0.5), t(h))], "linen", sides=10 if b.detail else 6,
+                                                        (t(r * 0.5), t(h))], "wool", sides=10 if b.detail else 6,
                     stage=0.99, tint=0.85, smooth=1,
                     shape=(lambda a, ph=ph: 1.0 + 0.07 * math.sin(7 * a + ph)) if b.detail else None)
         return
     if good in ("olive_oil", "wine"):  # amphorae standing in the bed, three by three in the corners and the middle
-        top, band = ("oil", None) if good == "olive_oil" else ("wine", "wine")
+        top, band = ("oil", None) if good == "olive_oil" else ("wine", "purple_clay")
         for dx, dy in ((-0.19, -0.19), (0.19, -0.19), (-0.19, 0.19), (0.19, 0.19)):
             _amphora(b, cx + dx, cy + dy, z, 0.5, top, band, rng)
         return

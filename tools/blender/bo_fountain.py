@@ -208,7 +208,7 @@ def _basin(b, rng):
             for ring, r in enumerate((0.95, 1.08)):
                 x, y = CX + r * math.cos(a), CY + r * math.sin(a)
                 b.box(t(x - 0.045), t(y - 0.045), t(PAVE + 0.02), t(0.09), t(0.09), t(0.012),
-                      "blue_paint" if (k + ring) % 2 else "ochre", stage=0.16, tint=0.5)
+                      "teal_stone" if (k + ring) % 2 else "rose_stone", stage=0.16, tint=0.5)  # tesserae
         _ring_block(b, R_IN - 0.006, R_IN + 0.004, 0, 2 * math.pi, POOL - 0.05, POOL + 0.01, "mortar", 0.17, 0.25,
                     steps=48)  # the water line: a dark band on the inside of the wall
     # Its solid: the round basin to its wall's outer face in bands across it, each inside the circle (owner,

@@ -575,7 +575,7 @@ def _bale_lying(b, x, y, ang, sc, tint):
     ax = (math.cos(ang), math.sin(ang), 0.0)
     h, r = 0.40 * sc, 0.24 * sc
     K.revolve(b, (x - ax[0] * h / 2, y - ax[1] * h / 2, Z0 + r * 0.92), ax,
-              [(r * 0.7, 0.0), (r, h * 0.3), (r * 0.95, h * 0.75), (r * 0.5, h)], "linen", sides=10 if b.detail else 6,
+              [(r * 0.7, 0.0), (r, h * 0.3), (r * 0.95, h * 0.75), (r * 0.5, h)], "wool", sides=10 if b.detail else 6,
               stage=0.95, tint=tint)
 
 
@@ -588,9 +588,9 @@ def _goods_fleece(b, rng, g):
             cx = x0 + 0.15 + (x1 - x0 - 0.3) * (i + 0.5) / 9 + g.rng.uniform(-0.04, 0.04)
             for k in range(g.rng.randint(1, 4)):
                 _flat_box(b, cx, (y0 + y1) / 2 + g.rng.uniform(-0.04, 0.04), TOP + k * 0.07, 0.32, y1 - y0 - 0.18,
-                          0.07, g.rng.uniform(-0.25, 0.25), "linen", tint=g.rng.uniform(0.5, 0.95))
+                          0.07, g.rng.uniform(-0.25, 0.25), "wool", tint=g.rng.uniform(0.5, 0.95))
         for x in (x0 + 0.3, x0 + 1.4, x0 + 2.3):  # fleeces hung over the front edge
-            _counter_cloth(b, g, "linen", x + g.rng.uniform(-0.05, 0.05))
+            _counter_cloth(b, g, "wool", x + g.rng.uniform(-0.05, 0.05))
         # Two crooked towers of bales at the back, one of five, one of three; a bale fallen off the tall one.
         for (tx, ty, n) in ((1.15, 0.95, 5), (2.65, 1.0, 3)):
             g.taken.append((tx, ty, 0.36))
@@ -642,7 +642,7 @@ def _goods_fleece(b, rng, g):
             b.prop("distaff", t(x - 0.08), t(y - 0.08), t(Z0), t(x + 0.08), t(y + 0.08), t(Z0 + 1.05))
             b.tube_path([(t(x), t(y), t(Z0)), (t(x - 0.05), t(y), t(Z0 + 1.0))], t(0.012), "wood", sides=5, stage=0.95)
             K.blob(b, (x - 0.045, y, Z0 + 0.9), (1, 0, 0), (0, 0, 1), (0, 1, 0),
-                   lambda a, e, f: 1.0 / math.sqrt((a / 0.05) ** 2 + (e / 0.1) ** 2 + (f / 0.05) ** 2), "linen",
+                   lambda a, e, f: 1.0 / math.sqrt((a / 0.05) ** 2 + (e / 0.1) ** 2 + (f / 0.05) ** 2), "wool",
                    rings=6, segs=8, tint=0.8)
             b.tube_path([(t(x + 0.05), t(y), t(Z0)), (t(x + 0.03), t(y), t(Z0 + 0.35))], t(0.006), "wood", sides=4,
                         stage=0.95)
@@ -779,7 +779,7 @@ def _goods_armor(b, rng, g):
     swords hung from the awning; sheaves of spears in wooden holders at the counter's ends; a heap of helmets and
     greaves just brought in at the back; an anvil and hammer by the back post."""
     x0, y0, x1, y1 = COUNTER
-    crests = ("cloth", "linen", "saffron_cloth", "cloth", "black_glaze")
+    crests = ("cloth", "linen", "saffron_cloth", "cloth", "dark_cloth")
     with D.goods(b, "armor"):
         for i in range(7):
             cx = x0 + 0.25 + i * 0.42 + g.rng.uniform(-0.04, 0.04)
@@ -1026,35 +1026,35 @@ def _circle(cx, cz, r, n=10):
 def _sign(good):
     """The sign's pieces: (part, outline) in the banner's plane, (u across, v up) from its middle, metres."""
     if good == "food":  # an ear of wheat: its stalk, kernels in pairs up it, an awn on top
-        pieces = [("dark_wood", [(-0.01, -0.24), (0.01, -0.24), (0.01, 0.05), (-0.01, 0.05)])]
+        pieces = [("dark_cloth", [(-0.01, -0.24), (0.01, -0.24), (0.01, 0.05), (-0.01, 0.05)])]
         for k in range(4):
             v = -0.08 + k * 0.07
             for s in (-1, 1):
-                pieces.append(("grain", [(s * 0.005, v - 0.03), (s * 0.05, v + 0.0), (s * 0.06, v + 0.05),
+                pieces.append(("saffron_cloth", [(s * 0.005, v - 0.03), (s * 0.05, v + 0.0), (s * 0.06, v + 0.05),
                                          (s * 0.015, v + 0.02)]))
-        pieces.append(("grain", [(-0.02, 0.2), (0.0, 0.16), (0.02, 0.2), (0.0, 0.28)]))
+        pieces.append(("saffron_cloth", [(-0.02, 0.2), (0.0, 0.16), (0.02, 0.2), (0.0, 0.28)]))
         return pieces
     if good == "fleece":  # a sheep: its woolly body, a dark head, four legs
         pieces = [("linen", _circle(-0.03, 0.02, 0.14, 12))]
         for cx, cz in ((-0.12, 0.08), (0.06, 0.1), (-0.13, -0.04), (0.07, -0.05)):
             pieces.append(("linen", _circle(cx, cz, 0.07, 8)))
-        pieces.append(("dark_wood", [(0.1, 0.06), (0.2, 0.08), (0.22, 0.0), (0.12, -0.02)]))
+        pieces.append(("dark_cloth", [(0.1, 0.06), (0.2, 0.08), (0.22, 0.0), (0.12, -0.02)]))
         for u in (-0.13, -0.07, 0.03, 0.08):
-            pieces.append(("dark_wood", [(u, -0.12), (u + 0.025, -0.12), (u + 0.025, -0.22), (u, -0.22)]))
+            pieces.append(("dark_cloth", [(u, -0.12), (u + 0.025, -0.12), (u + 0.025, -0.22), (u, -0.22)]))
         return pieces
     if good == "olive_oil":  # an amphora
         prof = [(0.02, -0.24), (0.06, -0.17), (0.11, -0.06), (0.12, 0.03), (0.08, 0.11), (0.035, 0.15), (0.035, 0.21),
                 (0.055, 0.24)]
         outline = prof + [(-r, v) for r, v in reversed(prof)]
-        return [("dark_wood", outline)]
+        return [("dark_cloth", outline)]
     if good == "wine":  # a bunch of grapes under a leaf
-        pieces = [("leaves", [(-0.12, 0.2), (0.0, 0.14), (0.12, 0.2), (0.0, 0.27)])]
+        pieces = [("sage_cloth", [(-0.12, 0.2), (0.0, 0.14), (0.12, 0.2), (0.0, 0.27)])]
         for row, n in enumerate((4, 3, 3, 2, 1)):
             for k in range(n):
                 pieces.append(("linen", _circle((k - (n - 1) / 2) * 0.07, 0.1 - row * 0.065, 0.034, 8)))
         return pieces
     if good == "armor":  # a crested helmet, side on
-        return [("bronze", [(-0.13, -0.16), (-0.13, 0.03), (-0.08, 0.12), (0.0, 0.15), (0.09, 0.11), (0.13, 0.02),
+        return [("saffron_cloth", [(-0.13, -0.16), (-0.13, 0.03), (-0.08, 0.12), (0.0, 0.15), (0.09, 0.11), (0.13, 0.02),
                             (0.13, -0.05), (0.05, -0.05), (0.05, -0.16)]),
                 ("linen", [(-0.16, 0.16), (-0.05, 0.25), (0.08, 0.24), (0.15, 0.13), (0.0, 0.17)])]
     # a horse's head, side on, facing the road
@@ -1107,7 +1107,7 @@ def _story(b, good, story, rng):
         b.tube_path(pts, t(0.035), "leaves", sides=6, stage=0.95, tint=0.5)
         for k in range(4):
             x = 0.3 + 3.4 * k / 3
-            for s, part in ((-1, "flower_red"), (1, "saffron_cloth")):
+            for s, part in ((-1, "cloth"), (1, "saffron_cloth")):
                 b.box(t(x + s * 0.03 - 0.01), t(1.67), t(Z0 + 1.55), t(0.02), t(0.01), t(0.4), part, stage=0.95)
 
 

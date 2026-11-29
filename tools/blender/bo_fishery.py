@@ -365,7 +365,7 @@ def catch(b, rng):
     for k, (cx, cy) in enumerate(((jx0 + 0.2, -0.3), (jx1 - 0.2, -0.7), (jx0 + 0.2, -1.1))):
         b.prop("fish basket %d" % k, t(cx - 0.17), t(cy - 0.17), t(0.07), t(cx + 0.17), t(cy + 0.17), t(0.42))
         b.lathe(t(cx), t(cy), t(0.07), [(t(0.12), 0), (t(0.15), t(0.18)), (t(0.16), t(0.2)), (t(0.13), t(0.2)),
-                                        (t(0.12), t(0.06))], "hay", sides=16 if b.detail else 6, stage=0.95, tint=0.4)
+                                        (t(0.12), t(0.06))], "thatch", sides=16 if b.detail else 6, stage=0.95, tint=0.4)
         if b.detail:
             g = random.Random("basket %d" % k)
             for layer, (z, n, r) in enumerate(((0.16, 5, 0.06), (0.21, 5, 0.06), (0.26, 4, 0.045), (0.3, 2, 0.02))):
@@ -399,7 +399,7 @@ def drying_net(b, rng):
     if b.detail:  # cork floats along its top
         for c in range(0, cols + 1, 2):
             yy = ys[0] + (ys[-1] - ys[0]) * c / cols
-            b.cbox(t(nx - 0.06), t(yy - 0.03), t(h - 0.16), t(0.06), t(0.06), t(0.05), t(0.01), "ochre", stage=0.96)
+            b.cbox(t(nx - 0.06), t(yy - 0.03), t(h - 0.16), t(0.06), t(0.06), t(0.05), t(0.01), "wood", stage=0.96, tint=0.9)  # a float (cork: wood)
     b.loop = None
     if not b.detail:
         return
@@ -427,7 +427,8 @@ def story(b, rng, name):
                     fish(b, 2.95 + i * 0.13, y, z - 0.02, 0.22, rng)
         for k in range(6 if b.detail else 2):  # the embers under it, a little smoke-black on the posts' feet
             b.cbox(t(2.95 + rng.uniform(0, 0.45)), t(3.3 + rng.uniform(0, 0.35)), 0, t(0.07), t(0.07),
-                   t(rng.uniform(0.03, 0.07)), t(0.01), ("flower_red", "dark_wood", "ochre")[k % 3], stage=0.95)
+                   t(rng.uniform(0.03, 0.07)), t(0.01), ("embers", "dark_wood", "embers")[k % 3], stage=0.95,
+                   tint=(0.3, 0.5, 0.7)[k % 3])
     elif name == "shrine":  # Poseidon's altar (owner 2026-11-29): north of the yard by the water, its face to the
         # sea (the model's north turns to the water: the player sees its key and trident from the water side). A step,
         # a moulded die, horns at its corners, embers on its top; a fish on a bronze dish, shells, a jug; his trident.
@@ -460,7 +461,8 @@ def story(b, rng, name):
         real_fish(b, dx_, dy_, 0.765, 0.2, rng, yaw=1.3)
         for k in range(5):  # embers on the hearth at its back (south)
             b.cbox(t(ax0 + 0.36 + rng.uniform(0, 0.08)), t(ay0 + 0.3 + rng.uniform(0, 0.12)), t(0.72), t(0.04), t(0.04),
-                   t(rng.uniform(0.015, 0.03)), t(0.006), ("flower_red", "dark_wood", "ochre")[k % 3], stage=0.96)
+                   t(rng.uniform(0.015, 0.03)), t(0.006), ("embers", "dark_wood", "embers")[k % 3], stage=0.96,
+                   tint=(0.3, 0.5, 0.7)[k % 3])
         for k, (sx, sy) in enumerate(((ax0 + 0.16, ay0 + 0.16), (ax0 + 0.22, ay0 + 0.14), (ax0 + 0.42, ay0 + 0.17))):
             b.lathe(t(sx), t(sy), t(0.72), [(t(0.035), 0), (t(0.02), t(0.012)), (t(0.0), t(0.015))], "marble",
                     sides=20, stage=0.96, tint=0.75, shape=lambda a: 1.0 + 0.12 * abs(math.sin(5 * a)))
@@ -485,7 +487,7 @@ def story(b, rng, name):
                                        (x1 - 0.07, y0 + 0.07, x1, y1 - 0.07)):
                 b.cbox(t(wx0), t(wy0), t(0.11), t(wx1 - wx0), t(wy1 - wy0), t(0.33), t(0.012), "stone", stage=0.41,
                        tint=0.5)
-            b.box(t(x0 + 0.07), t(y0 + 0.07), t(0.11), t(x1 - x0 - 0.14), t(y1 - y0 - 0.14), t(0.24), "oil", stage=0.95)
+            b.box(t(x0 + 0.07), t(y0 + 0.07), t(0.11), t(x1 - x0 - 0.14), t(y1 - y0 - 0.14), t(0.24), "water", stage=0.95, tint=0.3)  # brine
             if b.detail:
                 g = random.Random("vat %.2f" % vx)
                 for k in range(6):  # fish in the brine, every way, half under it
@@ -493,7 +495,7 @@ def story(b, rng, name):
                               yaw=g.uniform(-0.5, 0.5) + (math.pi if k % 2 else 0.0), tilt=g.uniform(-0.3, 0.3))
                 for k in range(10):  # a crust of coarse salt over them
                     b.cbox(t(vx + g.uniform(-0.11, 0.09)), t(3.27 + g.uniform(0, 0.46)), t(0.38), t(0.03), t(0.03), t(0.012),
-                           t(0.004), "linen", stage=0.96, tint=0.85)
+                           t(0.004), "salt", stage=0.96, tint=0.6)
         # The gutting table south of the window.
         b.prop("gutting table", t(2.78), t(2.25), 0, t(3.62), t(2.75), t(0.95))
         for tx in (2.84, 3.5):
@@ -505,7 +507,7 @@ def story(b, rng, name):
                 real_fish(b, 2.98 + k * 0.17, 2.48 + 0.03 * k, 0.805, 0.22, rng, yaw=1.57 + 0.2 * k)
             b.box(t(3.42), t(2.35), t(0.785), t(0.14), t(0.02), t(0.006), "iron", stage=0.96)  # the knife's blade
             b.box(t(3.36), t(2.345), t(0.78), t(0.07), t(0.03), t(0.015), "dark_wood", stage=0.96)  # its handle
-            b.lathe(t(3.45), t(2.58), t(0.78), [(t(0.05), 0), (t(0.07), t(0.05)), (t(0.06), t(0.05))], "hay", sides=12,
+            b.lathe(t(3.45), t(2.58), t(0.78), [(t(0.05), 0), (t(0.07), t(0.05)), (t(0.06), t(0.05))], "thatch", sides=12,
                     stage=0.95)  # a little basket of guts
             b.lathe(t(3.45), t(2.58), t(0.82), [(t(0.055), 0), (t(0.0), t(0.006))], "meat", sides=12, stage=0.96)
         # Jars of fish sauce in a wooden rack north of the window, by the net.
@@ -524,7 +526,7 @@ def story(b, rng, name):
                 b.tube_path(_T([(ax - 0.03, 1.4, 0.62), (ax - 0.07, 1.4, 0.66), (ax - 0.05, 1.4, 0.5)]), t(0.009),
                             "roof_tile", sides=5, stage=0.95, tint=0.4)
         b.prop("salt", t(3.2), t(1.75), 0, t(3.62), t(2.15), t(0.42))
-        b.lathe(t(3.4), t(1.95), 0, [(t(0.19), 0), (t(0.14), t(0.1)), (t(0.06), t(0.2)), (t(0.0), t(0.24))], "linen",
+        b.lathe(t(3.4), t(1.95), 0, [(t(0.19), 0), (t(0.14), t(0.1)), (t(0.06), t(0.2)), (t(0.0), t(0.24))], "salt",
                 sides=20 if b.detail else 8, stage=0.95, tint=0.85, shape=lambda a: 1.0 + 0.05 * math.sin(7 * a))
         b.log((t(3.28), t(1.86), t(0.12)), (t(3.12 + 0.12), t(1.8), t(0.36)), t(0.012), sides=5, stage=0.96)  # its scoop
         D.sack(b, 2.98, 1.93, scale=0.7, rng=rng, name="salt sack bag")
@@ -616,7 +618,7 @@ def urchin_basket(b, cx, cy, rng, name, seed, z0=0.0, top=0.21, layers=4):
     up to the heap's top, so another may sit on it."""
     b.prop(name, t(cx - 0.17), t(cy - 0.17), t(z0), t(cx + 0.17), t(cy + 0.17), t(z0 + top))
     b.lathe(t(cx), t(cy), t(z0), [(t(0.12), 0), (t(0.15), t(0.12)), (t(0.16), t(0.14)), (t(0.13), t(0.14)),
-                                    (t(0.12), t(0.05))], "hay", sides=16 if b.detail else 6, stage=0.95, tint=0.45)
+                                    (t(0.12), t(0.05))], "thatch", sides=16 if b.detail else 6, stage=0.95, tint=0.45)
     g = random.Random(seed)
     for layer, (z, n, r) in enumerate(((0.05, 6, 0.08), (0.09, 5, 0.06), (0.13, 3, 0.035), (0.16, 1, 0.0))[:layers]):
         for i in range(n if b.detail else min(n, 1)):
@@ -685,7 +687,7 @@ def urchin_yard(b, rng):
             for i in range(5):
                 a = 2 * math.pi * i / 5
                 b.cbox(t(ux + 0.022 * math.cos(a) - 0.008), t(uy + 0.022 * math.sin(a) - 0.006), t(0.81), t(0.016),
-                       t(0.012), t(0.006), t(0.002), "orange_fruit", stage=0.97)
+                       t(0.012), t(0.006), t(0.002), "orange_fruit", stage=0.97)  # roe (food, as orange_fruit: its colour)
         for k, bx in enumerate((1.45, 1.62)):  # bowls of roe
             b.lathe(t(bx), t(1.22), t(0.78), [(t(0.04), 0), (t(0.07), t(0.04)), (t(0.065), t(0.045)), (t(0.0), t(0.04))],
                     "roof_tile", sides=14, stage=0.96, tint=0.5)
@@ -714,7 +716,7 @@ def rinsing_crane(b, rng):
     b.loop = 1 if b.detail else None
     b.tube_path(_T([(px - 0.115, ay, low + 0.17), (px, ay, hook), (px + 0.115, ay, low + 0.17)]), t(0.005), "rope",
                 sides=4, stage=0.95)  # the bail
-    b.lathe(t(px), t(ay), t(low), [(t(0.1), 0), (t(0.13), t(0.16)), (t(0.12), t(0.18)), (t(0.1), t(0.04))], "hay",
+    b.lathe(t(px), t(ay), t(low), [(t(0.1), 0), (t(0.13), t(0.16)), (t(0.12), t(0.18)), (t(0.1), t(0.04))], "thatch",
             sides=14 if b.detail else 6, stage=0.95, tint=0.5)
     if b.detail:
         for i in range(4):
@@ -773,15 +775,15 @@ def urchin_story(b, rng, name):
             zc = 1.42 + 0.08 * abs((y - 2.9) / 0.75) - 0.18
             b.tube_path(_T([(3.2, y, zc + 0.17), (3.2, y, zc + 0.1)]), t(0.004), "rope", sides=3, stage=0.95)
             b.lathe(t(3.2), t(y), t(zc - 0.04), [(t(0.0), 0), (t(0.05), t(0.03)), (t(0.07), t(0.08)), (t(0.05), t(0.13)),
-                                                 (t(0.0), t(0.15))], "ochre", sides=10, stage=0.96, tint=g.uniform(0.3, 0.7),
+                                                 (t(0.0), t(0.15))], "hay", sides=10, stage=0.96, tint=g.uniform(0.3, 0.7),
                     shape=lambda a, s_=g.random(): 1.0 + 0.2 * math.sin(3 * a + 6 * s_))
         b.prop("sponge basket", t(2.85), t(1.3), 0, t(3.25), t(1.7), t(0.35))
-        b.lathe(t(3.05), t(1.5), 0, [(t(0.15), 0), (t(0.18), t(0.22)), (t(0.17), t(0.24)), (t(0.15), t(0.05))], "hay",
+        b.lathe(t(3.05), t(1.5), 0, [(t(0.15), 0), (t(0.18), t(0.22)), (t(0.17), t(0.24)), (t(0.15), t(0.05))], "thatch",
                 sides=14, stage=0.95, tint=0.45)
         for i in range(4):
             a = 2 * math.pi * i / 4
             b.lathe(t(3.05 + 0.07 * math.cos(a)), t(1.5 + 0.07 * math.sin(a)), t(0.2), [(t(0.0), 0), (t(0.06), t(0.03)),
-                                                                                   (t(0.0), t(0.1))], "ochre", sides=10,
+                                                                                   (t(0.0), t(0.1))], "hay", sides=10,
                     stage=0.96, tint=0.5)
 
 
