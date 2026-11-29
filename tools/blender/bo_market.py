@@ -1109,7 +1109,8 @@ def _story(b, good, story, rng):
             q = k / 24
             pts.append((t(0.3 + 3.4 * q), t(1.65), t(Z0 + 1.96 - 0.18 * math.sin(math.pi * ((q * 3) % 1.0)))))
         b.prop("garland", t(0.25), t(1.6), t(Z0 + 1.7), t(3.75), t(1.7), t(Z0 + 1.96))  # tied to the front beam
-        b.tube_path(pts, t(0.035), "leaves", sides=6, stage=0.95, tint=0.5)
+        with b.making("plant"):
+            b.tube_path(pts, t(0.035), "leaves", sides=6, stage=0.95, tint=0.5)
         for k in range(4):
             x = 0.3 + 3.4 * k / 3
             for s, part in ((-1, "cloth"), (1, "saffron_cloth")):

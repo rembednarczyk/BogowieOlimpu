@@ -120,3 +120,13 @@ MATERIALS = {
 THICKNESS = {name: m["thickness"] for name, m in MATERIALS.items()}
 # Parts built to their thickness: the solid pieces of a class that has boards (not the coats laid over them).
 BOARDS = tuple(name for name, m in MATERIALS.items() if CLASSES[m["cls"]]["board"] and not m["coat"])
+
+# What each good shown by a building is made of (bo_asset.Builder.good / store, B-036): the kinds of `only` its pieces
+# may have. A good not listed may be anything.
+GOOD_DOMAINS = {
+    "food": ("food", "grain", "cloth"), "wheat": ("grain", "cloth"), "carrots": ("food",), "onions": ("food",),
+    "cheese": ("food", "straw"), "fish": ("food", "reed"), "urchins": ("food", "reed"), "pork": ("food", "straw"),
+    "meat": ("food", "straw"), "oranges": ("food",), "olives": ("food",), "grapes": ("food",), "fleece": ("wool", "cloth"),
+    "olive_oil": ("oil",), "wine": ("wine", "hide"), "armor": ("cloth", "hide"), "horses": ("hide", "straw", "cloth", "water", "grain"),
+    "marble": (), "wood": (), "bronze": (), "sculpture": (), "orichalc": (), "black_marble": (),
+}

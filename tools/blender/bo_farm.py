@@ -45,7 +45,7 @@ def ground(b, rng):
                    stage=0.06, tint=rng.uniform(0.4, 0.62))
 
 
-@makes("food")
+@makes("food", "plant", "grain", "straw")
 def _plant(b, crop, stage, x, y, z, g):
     """One plant of `crop` at `stage` (1-5; 6 fallow weeds)."""
     lean = lambda s: (g.uniform(-s, s), g.uniform(-s, s))
@@ -57,7 +57,7 @@ def _plant(b, crop, stage, x, y, z, g):
         return
     if crop == "wheat":
         h = (0.0, 0.08, 0.28, 0.55, 0.78, 0.86)[stage]
-        stalk = "grass" if stage < 5 else "thatch"
+        stalk = "grass" if stage < 5 else "hay"  # ripe: straw
         n = (0, 3, 4, 5, 5, 5)[stage]
         for k in range(n):
             dx, dy = lean(0.04 + 0.02 * stage)
@@ -91,7 +91,7 @@ def _plant(b, crop, stage, x, y, z, g):
             else:
                 tip = (x + dx, y + dy, z + h * g.uniform(0.85, 1.05))
             b.strand((t(x), t(y), t(z + 0.03)), tuple(t(c) for c in tip), t(0.022),
-                     "thatch" if stage == 5 else "leaves", stage=0.95, tint=g.uniform(0.4, 0.8))
+                     "hay" if stage == 5 else "leaves", stage=0.95, tint=g.uniform(0.4, 0.8))  # dry tops: straw
         if stage >= 4:
             r = 0.035 if stage == 4 else 0.048
             b.lathe(t(x), t(y), t(z - 0.01), [(t(r * 0.4), 0), (t(r), t(r * 0.9)), (t(r * 0.3), t(r * 1.8))], "onion",

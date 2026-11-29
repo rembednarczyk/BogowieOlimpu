@@ -250,6 +250,7 @@ def drying_shelf(b, x, y, along_x, rng, name):
                     sides=14, stage=0.9, tint=rng.uniform(0.3, 0.8), smooth=2)
 
 
+@makes("plant")
 @finishing
 def veg_bed(b, x, y, along_x, rng, name):
     """A raised bed edged with boards: rows of cabbages, leeks and lettuces."""
@@ -295,6 +296,7 @@ def beehives(b, x, y, along_x, rng, name):
                     "stone", sides=8, stage=0.9)
 
 
+@makes("plant")
 @finishing
 def bean_poles(b, x, y, along_x, rng, name):
     """Three poles tied at the top, beans climbing them."""
@@ -466,7 +468,7 @@ def awning(b, x0, x1, y, z, depth, drop, rng, name="awning", poles=False, pots=4
                 tint=rng.uniform(0.3, 0.8), smooth=2)
 
 
-@makes("food")
+@makes("food", "plant")
 @finishing
 def vine_canopy(b, x0, x1, y, z, depth, rng, root, name="vine"):
     """A vine trained over a light frame out from the wall (face at y, facing +y) at height z: two brackets, a
@@ -512,6 +514,7 @@ def swag(b, p0, p1, drop, part, rng, name="swag"):
     b.surface(fn, 12 if b.detail else 3, 3 if b.detail else 1, part, stage=0.92, tint=rng.uniform(0.45, 0.75))
 
 
+@makes("plant")
 @finishing
 def column_vine(b, x, y, z0, z1, radius, rng):
     """A vine wound up a column: a thin stem spiralling round it, leaves standing off the shaft."""
@@ -587,6 +590,7 @@ def krater(b, x, y, z, rng, scale=1.0, name="krater"):
         b.tube_path([_pt(q) for q in pts], t(0.016), "roof_tile", sides=8, stage=0.9)
 
 
+@makes("plant")
 @finishing
 def vine_stem(b, pts, rng):
     """A bare stem of the vine from one point to the next (from a column's top up to the roof)."""
@@ -598,7 +602,7 @@ def vine_stem(b, pts, rng):
                  tint=rng.uniform(0.3, 0.8))
 
 
-@makes("food")
+@makes("food", "plant")
 @finishing
 def roof_vine(b, x0, x1, y0, y1, rng, density=560):
     """A vine lying over a roof between x0-x1 and y0-y1 (y1 the eave): leaves on the tiles where rays from

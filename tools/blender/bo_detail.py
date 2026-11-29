@@ -845,6 +845,7 @@ def wool_bale(b, x, y, scale=1.0, stage=0.9, rng=None, name="wool", z=0.0):
                 sides=36, stage=stage)
 
 
+@makes("cloth")
 @finishing
 def loom(b, x, y, along_x=True, stage=0.9, rng=None, name="loom", toward=False):
     """A warp-weighted loom leaning on a wall: two uprights, the cloth beam, the warp threads, the clay weights
@@ -918,7 +919,7 @@ def _pot_points(b, x, y, z, s_):
     b.roof_points("smoke pot", pts + [(t(x), t(y), t(top))])
 
 
-@makes("cloth")
+@makes("cloth", "plant")
 @finishing
 def wreath(b, wall, at, up, radius=0.1, rng=None, stage=0.9):
     """A laurel wreath hung over a door (in the wall's frame: `at` along, `up` above its foot), tied with a red
@@ -1013,7 +1014,7 @@ def flower_box(b, x, y, z, length, rng, along_x=True, out=1, name="flower box"):
                      "leaves", stage=0.95, tint=rng.uniform(0.2, 0.6))
 
 
-@makes("food")
+@makes("food", "plant")
 @finishing
 def pergola(b, x0, y0, x1, y1, z, rng, name="pergola"):
     """A vine on a frame before the door (metres): two posts at the front, a beam on them, rafters back to the
@@ -1048,6 +1049,7 @@ def pergola(b, x0, y0, x1, y1, z, rng, name="pergola"):
                 shape=lambda a: 1.0 + 0.15 * abs(math.sin(3 * a)))
 
 
+@makes("plant")
 @finishing
 def ivy(b, x, y, length, z0, z1, rng, along_x=True, out=1, name="ivy"):
     """Ivy climbing a wall (metres): stems wandering up from the ground, leaves standing off the face. x, y the

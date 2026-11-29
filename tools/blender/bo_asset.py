@@ -116,10 +116,21 @@ from bo_materials import BOARDS as _BOARDS, MATERIALS as _MATERIALS, THICKNESS  
 MAKERS = {}  # domain -> set of code objects
 
 
+class _Any:
+    def __contains__(self, _):
+        return True
+
+
+_ANY = _Any()
+
+
 def makes(*domains):
     def mark(fn):
+        inner = fn
+        while hasattr(inner, "__wrapped__"):  # under @finishing: the function itself, not the shared wrapper
+            inner = inner.__wrapped__
         for d in domains:
-            MAKERS.setdefault(d, set()).add(fn.__code__)
+            MAKERS.setdefault(d, set()).add(inner.__code__)
         return fn
     return mark
 
@@ -296,7 +307,7 @@ class Builder:
             slot, food, load = self.store
             pivot = (-(1000.0 + slot * 1000 + food * 10 + load), 0.0)
         only = _MATERIALS[part].get("only")
-        if only and self.good is None and self.store is None and only not in self.domains:
+        if only and only not in self.domains and only not in self._good_domains():
             chain = _domain_ok(only)
             if chain is not None and os.environ.get("BO_AUDIT"):
                 self.misplaced.add(f"{part} in {chain}")
@@ -827,6 +838,21 @@ class Builder:
                     where.setdefault(part, []).append(tuple(round((lo[i] + hi[i]) / 2 / M, 2) for i in range(3))
                                                       + (round((hi[2] - lo[2]) / M, 2),))
         return out
+
+    def _good_domains(self):
+        """What a good or a store's slot being shown is made of (bo_materials.GOOD_DOMAINS): the fleece in a bay is
+        wool, a ham on a stall is food on straw; a slot of any good (code 99, the far view) may be anything."""
+        import bo_materials as _M
+        name = self.good
+        if self.store is not None:
+            import bo_goods as _G
+            food = self.store[1]
+            name = _G.STORE_GOODS[food] if 0 <= food < len(_G.STORE_GOODS) else None
+            if name is None:
+                return _ANY
+        if name is None:
+            return ()
+        return _M.GOOD_DOMAINS.get(name, _ANY)
 
     misplaced = None  # BO_AUDIT: the uses of a thing's material outside its domain, instead of stopping
     domains = frozenset()  # what the pieces being built are, set by `making` (bo_materials.py `only`)
