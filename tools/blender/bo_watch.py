@@ -145,19 +145,94 @@ def pennant(b, rng):
     b.loop_allow = ("mast",)  # the pennant on its own mast
 
 
-def _shield(b, x, y, z, r, rng, facing_x=True):
-    """A round bronze shield standing on its rim against a rack: a dished disc, a rim, a boss (z its middle)."""
-    d = (0.03, 0.0, 0.0) if facing_x else (0.0, 0.03, 0.0)
-    b.tube_path(_T([(x, y, z), (x + d[0], y + d[1], z)]), t(r), "bronze", sides=20 if b.detail else 8, stage=0.95,
+def _shield(b, c, r, rng, lean):
+    """A round bronze shield leaning back against a wall to its west by `lean` radians: a dished disc of 3 cm, its
+    rim, a painted boss; c its back face's middle."""
+    n = (math.cos(lean), 0.0, math.sin(lean))  # its face's normal: east, a little up
+    v = (-math.sin(lean), 0.0, math.cos(lean))  # up along the disc, its top towards the wall
+    def at(p, k):
+        return tuple(p[i] + k * n[i] for i in range(3))
+    b.tube_path(_T([c, at(c, 0.03)]), t(r), "bronze", sides=20 if b.detail else 8, stage=0.95,
                 tint=rng.uniform(0.35, 0.65))
     if b.detail:
-        rim = [(x + d[0] + 0.004, y + r * math.cos(2 * math.pi * k / 20), z + r * math.sin(2 * math.pi * k / 20))
-               if facing_x else
-               (x + r * math.cos(2 * math.pi * k / 20), y + d[1] + 0.004, z + r * math.sin(2 * math.pi * k / 20))
-               for k in range(21)]
+        rim = []
+        for k in range(21):
+            a = 2 * math.pi * k / 20
+            rim.append(at(tuple(c[i] + r * (math.cos(a) * (0, 1, 0)[i] + math.sin(a) * v[i]) for i in range(3)), 0.034))
         b.tube_path(_T(rim), t(0.014), "bronze", sides=5, stage=0.95, caps=False, tint=0.7)
-        e = (x + d[0] * 2, y + d[1] * 2, z)
-        b.tube_path(_T([(x + d[0], y + d[1], z), e]), t(0.07), "ochre", sides=10, stage=0.95)  # a painted boss
+        b.tube_path(_T([at(c, 0.03), at(c, 0.06)]), t(0.07), "ochre", sides=10, stage=0.95)  # a painted boss
+
+
+# Our own notice in Greek capitals (ch. 22): "the law of the city", "the guards". Each letter as strokes in a box
+# 0.6 wide and 1 high.
+NOTICE = ("ΝΟΜΟΣ", "ΤΗΣ ΠΟΛΕΩΣ", "ΦΥΛΑΚΕΣ")
+_RING = [(0.3 + 0.3 * math.cos(2 * math.pi * k / 12), 0.5 + 0.5 * math.sin(2 * math.pi * k / 12)) for k in range(13)]
+GLYPHS = {
+    "Α": [[(0, 0), (0.3, 1), (0.6, 0)], [(0.13, 0.42), (0.47, 0.42)]],
+    "Ε": [[(0.55, 1), (0, 1), (0, 0), (0.55, 0)], [(0, 0.5), (0.42, 0.5)]],
+    "Η": [[(0, 0), (0, 1)], [(0.55, 0), (0.55, 1)], [(0, 0.5), (0.55, 0.5)]],
+    "Κ": [[(0, 0), (0, 1)], [(0.55, 1), (0, 0.45), (0.55, 0)]],
+    "Λ": [[(0, 0), (0.3, 1), (0.6, 0)]],
+    "Μ": [[(0, 0), (0, 1), (0.3, 0.45), (0.6, 1), (0.6, 0)]],
+    "Ν": [[(0, 0), (0, 1), (0.55, 0), (0.55, 1)]],
+    "Ο": [_RING],
+    "Π": [[(0, 0), (0, 1), (0.55, 1), (0.55, 0)]],
+    "Σ": [[(0.55, 1), (0, 1), (0.28, 0.5), (0, 0), (0.55, 0)]],
+    "Τ": [[(0, 1), (0.6, 1)], [(0.3, 1), (0.3, 0)]],
+    "Υ": [[(0, 1), (0.3, 0.5), (0.6, 1)], [(0.3, 0.5), (0.3, 0)]],
+    "Φ": [[(0.3, 0), (0.3, 1)], [(0.3 + 0.27 * math.cos(2 * math.pi * k / 12), 0.55 + 0.25 * math.sin(2 * math.pi * k / 12))
+                                 for k in range(13)]],
+    "Ω": [[(0, 0), (0.18, 0), (0.06, 0.35), (0.1, 0.75), (0.3, 1), (0.5, 0.75), (0.54, 0.35), (0.42, 0), (0.6, 0)]],
+}
+
+
+def inscription(b, x0, x1, y, z_top, lines, height=0.07, stroke=0.005):
+    """Lines of Greek capitals painted on a face looking south (+y) at y, centred between x0 and x1, the first
+    line's top at z_top; each stroke a thin tube in black glaze standing a hair off the face."""
+    adv = height * 0.72
+    for row, text in enumerate(lines):
+        width = adv * len(text) - adv * 0.28
+        left = (x0 + x1) / 2 - width / 2
+        zb = z_top - height - row * height * 1.75
+        for k, ch in enumerate(text):
+            for stroke_pts in GLYPHS.get(ch, []):
+                pts = [(left + k * adv + px * height, y + stroke, zb + pz * height) for px, pz in stroke_pts]
+                b.tube_path(_T(pts), t(stroke), "black_glaze", sides=4, stage=0.96, caps=False)
+
+
+def _slab(b, xa, xb, y0, depth, lo_a, lo_b, hi_a, hi_b, part, tint):
+    """A closed piece from xa to xb whose foot and top run straight from (lo_a, hi_a) at xa to (lo_b, hi_b) at xb:
+    a slice of a board following a curve (metres)."""
+    from bo_asset import STILL
+    y1 = y0 + depth
+    corners = [(xa, y0, lo_a), (xb, y0, lo_b), (xb, y0, hi_b), (xa, y0, hi_a),
+               (xa, y1, lo_a), (xb, y1, lo_b), (xb, y1, hi_b), (xa, y1, hi_a)]
+    v = [b.bm.verts.new((t(x), -t(y), t(z))) for x, y, z in corners]
+    faces = [b.bm.faces.new([v[i] for i in f]) for f in
+             ((0, 1, 2, 3), (5, 4, 7, 6), (3, 2, 6, 7), (4, 5, 1, 0), (4, 0, 3, 7), (1, 5, 6, 2))]
+    b._tag(faces, part, 0.9, False, False, STILL, (0, 0), tint)
+
+
+def _board_half(b, x0, x1, y0, depth, z0, z1, holes, cut_top, tint):
+    """Half of the stocks' board, x0-x1 by z0-z1, its semicircles cut out of its top (cut_top) or its foot: the
+    holes are (x, z, r); plain between the holes, in 12 slanted slices across each (a smooth round edge)."""
+    def cut(x):
+        c = 0.0
+        for hx, hz, r in holes:
+            if abs(x - hx) < r:
+                c = max(c, math.sqrt(max(r * r - (x - hx) ** 2, 0.0)))
+        return c
+    xs = {x0, x1}
+    for hx, hz, r in holes:
+        for k in range(13 if b.detail else 5):
+            xs.add(hx - r + 2 * r * k / (12 if b.detail else 4))
+    xs = sorted(x for x in xs if x0 <= x <= x1)
+    for xa, xb in zip(xs, xs[1:]):
+        ca, cb = cut(xa), cut(xb)
+        if cut_top:
+            _slab(b, xa, xb, y0, depth, z0, z0, z1 - ca, z1 - cb, "wood", tint)
+        else:
+            _slab(b, xa, xb, y0, depth, z0 + ca, z0 + cb, z1, z1, "wood", tint)
 
 
 def story(b, rng, name):
@@ -174,9 +249,13 @@ def story(b, rng, name):
             b.log(_T([foot])[0], _T([head])[0], t(0.014), sides=5, stage=0.95, tint=rng.uniform(0.4, 0.65))
             b.lathe(t(head[0]), t(head[1]), t(head[2]), [(t(0.02), 0), (t(0.022), t(0.04)), (t(0.0), t(0.13))],
                     "iron", sides=6, stage=0.95)
-        b.prop("shields", t(2.66), t(1.9), 0, t(3.94), t(2.36), t(0.66))
-        for k, (sx, sy) in enumerate(((2.98, 1.95), (3.31, 2.07), (3.62, 2.19))):  # a row, each behind the next
-            _shield(b, sx, sy, 0.33, 0.3, rng, facing_x=False)  # its rim on the ground
+        # Three shields leaning on the east wall south of the window (below its sill), each on the one behind
+        # it, a little south of it: the first one's top 5 cm off the wall's face (2.55 m; owner 2026-11-29).
+        r, lean = 0.3, math.radians(14)
+        b.prop("shields", t(2.61), t(1.67), 0, t(3.02), t(2.53), t(0.66))
+        for k in range(3):
+            cx = 2.62 + r * math.sin(lean) + 0.075 * k
+            _shield(b, (cx, 1.98 + 0.11 * k, r * math.cos(lean) + 0.016), r, rng, lean)
     elif name == "watchfire":  # an iron brazier on its tripod south of the window, a woodpile north of it
         bx, by = 3.35, 2.1
         b.prop("brazier", t(bx - 0.34), t(by - 0.34), 0, t(bx + 0.34), t(by + 0.34), t(0.98))
@@ -199,27 +278,26 @@ def story(b, rng, name):
             b.box(t(x), t(1.3), 0, t(0.06), t(0.06), t(1.9), "dark_wood", stage=0.9, tint=0.45)
         b.cbox(t(2.8), t(1.36), t(1.05), t(0.68), t(0.05), t(0.8), t(0.01), "wood", stage=0.9)  # the board
         b.box(t(2.86), t(1.41), t(1.1), t(0.56), t(0.02), t(0.7), "plaster", stage=0.95, plaster=True)  # its whitewash
-        if b.detail:
-            for k in range(5):  # lines of painted notices
-                b.box(t(2.92), t(1.43), t(1.68 - k * 0.12), t(rng.uniform(0.24, 0.42)), t(0.01), t(0.02), "black_glaze",
-                      stage=0.96)
-        b.solid("stocks floor", t(2.8), t(1.85), 0, t(3.9), t(2.45), t(0.12), block="stocks")
-        b.cbox(t(2.8), t(1.85), 0, t(1.1), t(0.6), t(0.12), t(0.015), "wood", stage=0.85, tint=0.4)
-        b.prop("stocks", t(2.9), t(2.05), t(0.12), t(3.8), t(2.25), t(1.0))
-        for x in (2.95, 3.69):
-            b.box(t(x), t(2.1), t(0.12), t(0.08), t(0.1), t(0.86), "dark_wood", stage=0.9, tint=0.45)
-        for z, h in ((0.48, 0.12), (0.6, 0.12)):  # the two boards, the holes for the ankles between them
-            b.cbox(t(2.95), t(2.11), t(z), t(0.82), t(0.08), t(h), t(0.01), "wood", stage=0.9, tint=0.6)
-        if b.detail:
-            for k in range(3):
-                b.lathe(t(3.13 + k * 0.2), t(2.15), t(0.585), [(t(0.04), 0), (t(0.04), t(0.03))], "dark_wood",
-                        sides=10, stage=0.95)  # the holes, dark
-        b.box(t(2.97), t(2.12), t(0.94), t(0.78), t(0.06), t(0.04), "iron", stage=0.92)  # the hasp's bar
+        if b.detail:  # our notice in Greek capitals
+            inscription(b, 2.86, 3.42, 1.43, 1.74, NOTICE, height=0.075)
+        # The pillory south-east of the tower on a low platform (owner 2026-11-29: holes for the head and the
+        # hands): two posts, a board in two halves, the upper one lifted off on its hinge when it opens.
+        b.solid("stocks floor", t(2.75), t(2.6), 0, t(3.85), t(3.15), t(0.12), block="stocks")
+        b.cbox(t(2.75), t(2.6), 0, t(1.1), t(0.55), t(0.12), t(0.015), "wood", stage=0.85, tint=0.4)
+        b.prop("stocks", t(2.83), t(2.8), t(0.12), t(3.77), t(2.94), t(1.82))
+        for x in (2.85, 3.67):
+            b.cbox(t(x), t(2.82), t(0.12), t(0.08), t(0.1), t(1.66), t(0.01), "dark_wood", stage=0.9, tint=0.45)
+        zm = 1.42  # the halves' joint
+        holes = [(3.3, zm, 0.1), (3.04, zm, 0.045), (3.56, zm, 0.045)]  # the head, the hands
+        _board_half(b, 2.93, 3.67, 2.83, 0.08, zm - 0.15, zm, holes, True, 0.6)
+        _board_half(b, 2.93, 3.67, 2.83, 0.08, zm, zm + 0.15, holes, False, 0.55)
+        b.box(t(2.87), t(2.815), t(zm + 0.17), t(0.86), t(0.11), t(0.06), "dark_wood", stage=0.9)  # the cap
+        b.box(t(3.6), t(2.81), t(zm - 0.05), t(0.03), t(0.02), t(0.1), "iron", stage=0.92)  # the hasp
 
 
 STORIES = {"arms": "zbrojny: stojak z włóczniami i trzy tarcze z brązu",
            "watchfire": "ognisko straży: żelazny kosz z żarem na trójnogu, sąg drewna",
-           "stocks": "dyby: drewniane dyby na pomoście i bielona tablica ogłoszeń"}
+           "stocks": "dyby: pręgierz z otworami na głowę i ręce na pomoście, bielona tablica z greckim napisem"}
 
 
 def build(b, rng, story_name, room):
@@ -254,8 +332,8 @@ def build(b, rng, story_name, room):
     b.cbox(t(0.55), t(y + d + 0.05), t(0.37), t(0.55), t(0.34), t(0.08), t(0.015), "stone", stage=0.4, tint=0.55)
     D.hydria(b, 0.3, y + d + 0.75, scale=0.7, rng=rng, name="water jar")
     D.potted_plant(b, 0.85, y + d + 0.75, scale=0.45, rng=rng, name="door plant")
-    # Ivy on the east wall south of its window (the window at y 1.46-1.81 m), clear of the story's things.
-    D.ivy(b, x + w, 1.86, 0.48, WALL_Z, WALL_Z + WALL_H - 0.2, rng, along_x=False, out=1)
+    # Ivy on the south wall east of the door (x 2.08-2.46 m, clear of the path), the east wall for the story.
+    D.ivy(b, x + DOOR[0] + DOOR[1] + 0.13, y + d, 0.36, WALL_Z, WALL_Z + WALL_H - 0.2, rng, along_x=True, out=1)
     story(b, rng, story_name)
     D.grass(b, rng, 14)
     b.scaffold(height=t(eave + 0.2))

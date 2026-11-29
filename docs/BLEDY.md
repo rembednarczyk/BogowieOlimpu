@@ -35,6 +35,13 @@ Priorytet = ważność × zasięg / koszt. S1 zawsze pierwsze.
 
 ## Naprawione
 
+### B-035 [S2] Szpara nad nadprożem drzwi i okien w murze z bloków
+- Status: naprawione (2026-11-29, zgłoszenie właściciela: „nad drzwiami zlikwiduj dziurę w futrynie”, strażnica)
+- Miejsce i liczba wystąpień: `tools/blender/bo_detail.py`, `brick_wall`: warstwa bloków, którą przecina otwór, była wycinana na całej swojej wysokości, a nadproże (12 cm) zasłaniało tylko jej dół; nad nadprożem zostawała szpara do górnej krawędzi warstwy (strażnica: 1,72-1,85 m nad drzwiami), tak samo pod parapetem okna. Dotyczy każdego muru z otworem, którego nadproże albo parapet kończy się w połowie warstwy.
+- Dowód: zbliżenie drzwi strażnicy w Blenderze (prostokątny prześwit nad nadprożem i nad nadprożem okienka).
+- Test "co dziś pada": `test_checks.py` „a course over a lintel”: drzwi 1,6 m w murze z warstw po 27 cm; warstwa 1,58-1,85 m dostaje nad drzwiami blok od 1,72 m do 1,85 m (`course_fillers`); bez poprawki lista pusta (pada), z poprawką przechodzi.
+- Przyczyna: wycięcie otworu liczone na całą warstwę. Poprawka: nad nadprożem i pod parapetem, w obrębie warstwy, krótszy blok z zaprawą (`course_fillers`). Wszystkie modele wyeksportowane ponownie.
+
 ### B-034 [S2] Otwory w narożniku: szczelina przy drzwiach biura utrzymania
 - Status: naprawione (2026-11-29, zgłoszenie właściciela: „szczelina w ścianie przy drzwiach”)
 - Miejsce i liczba wystąpień: `models.py` `_room` i `bo_works.py`: otwór ściany frontowej lub tylnej sięgał w grubość ściany bocznej, więc przy narożniku zostawała szczelina od ziemi po nadproże. Pięć modeli z historiami: biuro utrzymania (drzwi 1,7-2,5 m przy ścianie do 2,1 m), dom poziomu 4 (drzwi i okno skrzydła), dom poziomu 5 (okno parteru 2,50-2,95 m przy 2,92 m, okno piętra, drzwi i okno skrzydeł), dom poziomu 6 (dwa okna piętra), spichlerz z dźwigiem (drzwi strychowe 6,30-7,10 m przy 6,80 m).

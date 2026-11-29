@@ -92,6 +92,25 @@ if not any("door in the s wall" in m for m in corner(1.7)):
     failures.append("a door into the corner: expected 'door in the s wall ... runs into the corner'")
 if corner(1.2):
     failures.append("a door clear of the corner: expected nothing, got %s" % corner(1.2))
+def fillers():
+    """B-035: the watch post's door (1.6 m) in a wall of 27 cm courses: the course 1.58-1.85 m is cut over the
+    door's whole width; its lintel ends at 1.72 m, so the course must be filled over the door up to its top."""
+    import bo_detail as D
+    wall = D.Wall(0, 0, 2.1, "x", 0.25, 2.9, 0.36)
+    wall.door(0.75, 0.75, 1.6)
+    real_h = 2.9 / max(1, int(round(2.9 / 0.27)))
+    gaps = []
+    for k in range(int(round(2.9 / 0.27))):
+        z0, z1 = k * real_h, (k + 1) * real_h
+        if z0 < 1.6 < z1:  # the course the door's top ends in: lintel to 1.72 m, then the filler to the course's top
+            got = D.course_fillers(wall.openings, z0, z1)
+            gaps.append((z1, got))
+    return gaps
+
+
+for z1, got in fillers():
+    if not got or abs(got[0][2] - 1.72) > 1e-6 or abs(got[0][3] - z1) > 1e-6:
+        failures.append("a course over a lintel: expected a filler from 1.72 m to %.3f m, got %s" % (z1, got))
 front, behind = edge_relief()
 if not 0.0 <= front < behind:
     failures.append(f"the swell at the plot's edge: the brick's face {front:.5f} must stay before the mortar's {behind:.5f}")

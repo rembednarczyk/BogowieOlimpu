@@ -135,6 +135,27 @@ def openings_in_corners(walls, thick, width):
     return found
 
 
+LINTEL_H, SILL_H = 0.12, 0.06  # the timber over every opening, the stone under a window (_openings)
+
+
+def course_fillers(openings, z0, z1, least=0.02):
+    """The parts of a course (z0-z1) over its openings that the lintel or the sill leaves open, as (along from,
+    along to, z from, z to): a course cut by an opening is cut over its whole height, so where the lintel (12 cm)
+    ends inside the course a hole showed between it and the course above (B-035, the watch post's door,
+    2026-11-29); the same under a window's sill. brick_wall lays a short block there."""
+    out = []
+    for o in openings:
+        if not (o["z"] < z1 - 1e-6 and o["z"] + o["h"] > z0 + 1e-6):
+            continue  # the course is not cut by this opening
+        top = o["z"] + o["h"] + LINTEL_H
+        if z0 < top < z1 - least:
+            out.append((o["at"], o["at"] + o["w"], top, z1))
+        foot = o["z"] - SILL_H
+        if o["kind"] != "door" and z0 + least < foot < z1:
+            out.append((o["at"], o["at"] + o["w"], z0, foot))
+    return out
+
+
 def brick_wall(b, wall, rng, part="mudbrick", stage=(0.1, 0.6), plaster=None, block=None, both=False, group="main"):
     """Lays the wall course by course; `plaster` (a palette part) coats the outer face; `block` (length, height)
     for stone blocks instead of mudbricks."""
@@ -177,6 +198,17 @@ def brick_wall(b, wall, rng, part="mudbrick", stage=(0.1, 0.6), plaster=None, bl
         for a, c in _cut((0.0, wall.length), holes):  # the mortar inside the joints, rising with the course
             share = s0 + (s1 - s0) * k / courses
             wall.put(b, a, 0.012, z0, c - a, wall.thick - 0.024, real_h, "mortar", stage=share)
+        for a, c, fz0, fz1 in course_fillers(wall.openings, z0, z1):  # over a lintel, under a sill (B-035)
+            share = s0 + (s1 - s0) * (k + 0.5) / courses
+            fz0 += JOINT / 2 if fz0 > z0 + 1e-6 else 0.0
+            if plaster:
+                wall.put(b, a + JOINT / 2, 0.004, fz0 + JOINT / 2, c - a - JOINT, wall.thick - 0.008,
+                         fz1 - fz0 - JOINT, part, stage=share, tint=rng.uniform(0.22, 0.78))
+            else:
+                wall.put_c(b, a + JOINT / 2, 0.004, fz0 + JOINT / 2, c - a - JOINT, wall.thick - 0.008,
+                           fz1 - fz0 - JOINT, min(bevel, 0.3 * (fz1 - fz0)), part, stage=share,
+                           tint=rng.uniform(0.22, 0.78))
+            wall.put(b, a, 0.012, fz0, c - a, wall.thick - 0.024, fz1 - fz0, "mortar", stage=share)
     if plaster:
         for a, c, z0, z1 in _rects(wall.length, wall.height, wall.openings):
             wall.put(b, a, -0.018, z0, c - a, 0.018, z1 - z0, plaster, stage=s1, plaster=True)
@@ -191,7 +223,7 @@ def _openings(b, wall, rng, s0, s1):
     s1 = max(s1, 0.965)  # doors, shutters and frames go in once the roof is on (the lintels and sills with the wall)
     for o in wall.openings:
         mid = s0 + (s1 - s0) * min(1.0, (o["z"] + o["h"]) / max(wall.height, 0.01))
-        wall.put(b, o["at"] - 0.12, -0.02, o["z"] + o["h"], o["w"] + 0.24, wall.thick + 0.04, 0.12, "dark_wood",
+        wall.put(b, o["at"] - 0.12, -0.02, o["z"] + o["h"], o["w"] + 0.24, wall.thick + 0.04, LINTEL_H, "dark_wood",
                  stage=mid)  # the lintel
         if o["kind"] == "door":
             wall.put(b, o["at"] - 0.05, -0.08, -0.04, o["w"] + 0.10, wall.thick + 0.12, 0.06, "stone", stage=s0)
@@ -211,7 +243,7 @@ def _openings(b, wall, rng, s0, s1):
                 if getattr(wall, "wreath", False):
                     wreath(b, wall, o["at"] + o["w"] / 2, o["h"] + 0.24, radius=0.085, rng=rng, stage=s1)
         else:
-            wall.put(b, o["at"] - 0.06, -0.05, o["z"] - 0.06, o["w"] + 0.12, wall.thick + 0.08, 0.06, "stone",
+            wall.put(b, o["at"] - 0.06, -0.05, o["z"] - SILL_H, o["w"] + 0.12, wall.thick + 0.08, SILL_H, "stone",
                      stage=mid)  # the sill
             if b.detail and wall.ornate:  # a stone surround and a pediment on two consoles
                 for a, w_ in ((o["at"] - 0.08, 0.08), (o["at"] + o["w"], 0.08)):
