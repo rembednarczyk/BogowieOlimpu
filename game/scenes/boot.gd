@@ -980,7 +980,7 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 # Coast buildings whose model has the water on its north (tools/blender/bo_fishery.py, docs/STYL-BUDOWLI.md ch. 25):
 # the core keeps the water side as the building's rotation (placement.cpp place_on_coast: 0 N, 1 E, 2 S, 3 W);
 # a turn by k quarters takes the model's north to north, west, south, east for k = 0..3.
-const COAST_MODELS := ["fishery"]
+const COAST_MODELS := ["fishery", "urchin_quay"]
 
 # A boat's turn about +Y for its heading (the walker's dir 0 N, 1 E, 2 S, 3 W): the model's bow is its +x.
 static func boat_heading(dir: int) -> float:
@@ -1007,6 +1007,14 @@ static func fishery_slots(boat: int, loads: int, progress: float = 0.0) -> Vecto
 	elif boat == 1:
 		low |= (fish + 1) << 8
 	return Vector4(low, high, 0, 0)
+
+# The urchin quay's baskets (docs/STYL-BUDOWLI.md ch. 26): one a load waiting, up to its 5 (data/production.json):
+# slot 0 loads 1-4, slot 1 the fifth.
+static func urchin_slots(loads: int) -> Vector4:
+	var u := (STORE_GOODS.find("urchins") + 1) * 5
+	var low := u + clampi(loads, 0, 4) if loads > 0 else 0
+	var high := u + 1 if loads >= 5 else 0
+	return Vector4(low | (high << 8), 0, 0, 0)
 
 # Buildings whose door (the model's south) looks at the nearest road, as a house's: of the turns that do, the id
 # picks one (docs/STYL-BUDOWLI.md ch. 21: the works office's path runs from its door to the road).
@@ -1070,7 +1078,8 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"wheat_farm": FARM_STORIES, "carrot_farm": FARM_STORIES, "onion_farm": FARM_STORIES,
 	"maintenance_office": ["fire", "builders", "tools"], "watchpost": ["arms", "watchfire", "stocks"],
 	"infirmary": ["herbs", "baths", "votives"], "boar_hunters_lodge": ["trophies", "kennel", "hides"],
-	"hunting_lodge": ["trophies", "kennel", "hides"], "fishery": ["smoke", "shrine", "salt"]}
+	"hunting_lodge": ["trophies", "kennel", "hides"], "fishery": ["smoke", "shrine", "salt"],
+	"urchin_quay": ["shrine", "shells", "sponges"]}
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
 
@@ -1169,6 +1178,8 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 	if b.has("boat") and b.get("type", "") == "fishery":  # its boat and its catch
 		mi.set_instance_shader_parameter("store", fishery_slots(int(b["boat"]), int(b.get("output_loads", 0)),
 			float(b.get("boat_progress", 0.0))))
+	if b.has("output_loads") and b.get("type", "") == "urchin_quay":  # its baskets of urchins
+		mi.set_instance_shader_parameter("store", urchin_slots(int(b["output_loads"])))
 	if b.has("fruit_units") and b.get("type", "") == "hunting_lodge":  # its cart: venison and pork apart
 		mi.set_instance_shader_parameter("store", lodge_slots(b["fruit_units"]))
 	if b.has("stock_loads") and b.get("type", "") in ["granary", "storehouse"]:

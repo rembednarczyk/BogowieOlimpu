@@ -127,6 +127,7 @@ Zasada: wariant opowiada, kto w budynku mieszka albo pracuje. Zmienia akcenty ko
 | Domy zwykłe (przyjęte) | pasterze, garncarze, ogrodnicy i pszczelarze | wełna, markiza z garnkami, winorośl |
 | Domy elity | rodzina atlety, kupiec morski, kapłańska rodzina | mała palestra z dyskami; żagiel jako markiza i amfory transportowe; ołtarzyk i herma przy bramie |
 | Łowisko (przyjęte 2026-11-29, `fishery_<historia>`, rozdz. 25) | wędzarnia, ołtarzyk Posejdona, solarnia | ruszt z rybami nad żarem; ołtarz z trójzębem; kadzie z solonymi rybami i amfory sosu |
+| Nabrzeże jeżowców (przyjęte 2026-11-29, `urchin_quay_<historia>`, rozdz. 26) | ołtarzyk Posejdona, skorupy, gąbki | ołtarz z trójzębem; kopiec skorup i amfory ikry; gąbki na sznurze |
 | Chata łowiecka dodatku (przyjęte 2026-11-29, `hunting_lodge_<historia>`, rozdz. 24 punkt 11) | trofea, psiarnia, skóry | tablica z głowami jeleni z porożem; buda, miska i smycze; skóra w ramie i kadź |
 | Chata myśliwych (przyjęte 2026-11-29, `boar_hunters_lodge_<historia>`, rozdz. 24) | trofea, psiarnia, skóry | tablica z głowami dzików i oszczepami, sieć; buda, miska i smycze; skóra w ramie i kadź garbarska |
 | Lecznica (przyjęte 2026-11-29, `infirmary_<historia>`, rozdz. 23) | zielarski, kąpielowy, wotywny | grządki ziół i stojak z pękami; kamienna wanna ze stopniem i ręczniki na sznurze; półki z wotami, marmurowa stela, stół ofiarny i kadzielnica |
@@ -545,6 +546,21 @@ Mechanika bez zmian (Z:46-47, `docs/gameplay/04-zywnosc.md`, `data/production.js
 9. Zawalenie i pożar (rozdz. 13): każda historia ma ruinę (`fishery_<historia>_ruin`).
 10. Zrzut: `screenshot.gd ... build_view=25` (trzy historie: łódź na pochylni, przy pomoście z koszami ryb, na połowie; na pokazowej łące bez wody łódź przycumowana leży pod trawą, w mieście na wodzie). W demo łowiska przy morzu (rzędy 48-49, woda od południa); test w `test_ui.gd`: model historii, północ do wody, stan łodzi z gry.
 11. Kod przegród: element pokazywany według przegrody ma kod swojego towaru; kod 99 („dowolny”) przemalowuje element na kolor towaru w przegrodzie (widok z daleka spichlerza) i był błędem w koszach i łodzi łowiska (srebrnoniebieskie jak ryby) oraz w chudym mięsie na wózkach chat myśliwych; poprawione 2026-11-29.
+
+## 26. Nabrzeże jeżowców (przyjęte 2026-11-29)
+
+Mechanika bez zmian (Z:47-48, `docs/gameplay/04-zywnosc.md`, `data/production.json`, `data/building_stats.json`): 2×2 na prostym odcinku wybrzeża, na tym samym brzegu co ławice jeżowców (zbieracze brodzą, bez łodzi), droga, 10 pracowników, ryzyko pożaru i zawalenia; zbiór, oczyszczenie, spichlerz albo eksport; budynek mieści 5 ładunków. Wzorzec z oryginału (S-008, eZeus `spriteData/urchinQuay30.h` i nakładka rozładunku, analiza bez kopiowania): cztery obrazy 118×73-99 px, po jednym na ułożenie wody, nakładka rozładunku jeżowców.
+
+1. Plan i obrót jak łowiska (rozdz. 25, pkt 1-2, ten sam moduł `tools/blender/bo_fishery.py`, `build_urchin`): ta sama chata i kamienne nabrzeże (`shore(jetty=False)`), zamiast pomostu kamienne schody w 4 stopniach do wody (x 3,0-3,7, do 0,95 m nad wodę) i tyczka z wiechą wskazująca drogę do ławic; `boot.gd` `COAST_MODELS`. Wyjątek nad wodą `WATER_SIDE` 0,5 kafla na północ, 0,25 w dół; `water_north` 1 m.
+2. Stany (`boot.gd` `urchin_slots` z `output_loads`): po jednym koszu jeżowców na każdy czekający ładunek, do 5 w rzędzie na nabrzeżu (przegroda 0 ładunki 1-4, przegroda 1 piąty, kod jeżowców bez przemalowania). Kosz płytki z sitowia, jeżowce w czterech warstwach.
+3. Jeżowiec (`urchin`): spłaszczona kula z 5 żebrami, ciemnofioletowa, 18 kolców w trzech pierścieniach (cienkie trójboczne rurki, widoczne z każdej strony).
+4. Podwórze: stół do otwierania jeżowców (4 połówki z pomarańczową ikrą, dwie misy ikry, nóż), balia wody morskiej, donica.
+5. Praca w pętli (R-020, rozdz. 15): żurawik na nabrzeżu, ramię nad wodę; kosz jeżowców na linie opuszcza się pod wodę i wraca (płukanie, nakładka rozładunku z oryginału), 4 s = 96 klatek, grupa 1. `b.loop_allow` = słup żurawika, nabrzeże.
+6. Historie (rozdz. 5, `BUILDING_STORIES`), na wschód od chaty: **ołtarzyk Posejdona** ten sam co w łowisku (Posejdon uświęca nabrzeże, Z:48); **skorupy** kopiec pokruszonych skorup z 48 wyczyszczonymi skorupami na wierzchu i trzy amfory ikry w soli; **gąbki** dziewięć gąbek suszonych na sznurze między dwiema tyczkami i kosz gąbek.
+7. Zdobienia i życie (rozdz. 2, wieś prosta): donica, trawa; bez antefiksów i dóbr.
+8. Materiały (R-019): nabrzeże i schody `stone`, żurawik i stół `wood`/`dark_wood`, kosze `hay`, jeżowce i skorupy `urchin`, ikra `orange_fruit`, misy `roof_tile`, nóż `iron`, gąbki `ochre`, liny `rope`, woda `water`, wiecha `cloth`.
+9. Budżet: z bliska 45-67 tys. trójkątów (limit 120 tys.), z daleka 3,3-4,4 tys. (limit 5 tys.); ruina 48-70 tys. Każda historia ma ruinę (`urchin_quay_<historia>_ruin`).
+10. Zrzut: `screenshot.gd ... build_view=26` (trzy historie z 1, 3 i 5 koszami, z daleka, ruiny). Demo stawia nabrzeże dopiero w dzielnicy przemysłowej (dzień `INDUSTRY`), po chwili testu, więc `test_ui.gd` sprawdza modele, pętlę, przegrody i wybór historii po id bez demo.
 
 ## 20. Kolizje i spis materiałów: jak dodać (przyjęte 2026-11-29)
 

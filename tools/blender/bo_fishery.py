@@ -255,13 +255,15 @@ def fish(b, x, y, z, size, rng, hang=True):
         real_fish(b, x + 0.5 * size, y, z + 0.03 * size, size, rng, yaw=rng.uniform(-0.2, 0.2))
 
 
-def shore(b, rng):
-    """The quay along the shore and the jetty out over the water."""
+def shore(b, rng, jetty=True):
+    """The quay along the shore and the jetty out over the water (the urchin quay: the quay alone)."""
     b.solid("quay", 0, 0, t(WATER - 0.15), t(4.0), t(QUAY), t(0.04), block="quay")
     for k in range(8 if b.detail else 1):  # its stones
         w = 4.0 / (8 if b.detail else 1)
         b.cbox(t(k * w + 0.005), 0, t(WATER - 0.15), t(w - 0.01), t(QUAY), t(0.19 - WATER), t(0.02), "stone",
                stage=0.05, tint=rng.uniform(0.35, 0.6))
+    if not jetty:
+        return
     jx0, jx1, jy = JETTY
     b.solid("jetty", t(jx0), t(jy), t(WATER - 0.15), t(jx1), t(0.0), t(0.07), block="jetty")
     for px in (jx0 + 0.05, jx1 - 0.05):
@@ -582,5 +584,188 @@ def build(b, rng, story_name, room):
     drying_net(b, rng)
     story(b, rng, story_name)
     D.potted_plant(b, 0.2, 0.45, scale=0.35, rng=rng, name="quay plant")  # at the quay's west end
+    D.grass(b, rng, 22)
+    b.scaffold(height=t(3.2))
+
+
+# ---- The urchin quay (Urchin Gatherers' Jetty; Z:47-48, docs/gameplay/04-zywnosc.md: as the fishery on a straight
+# coast, on the shore of the urchin beds: its gatherers wade to them, no boat; it holds 5 loads; STYL-BUDOWLI ch. 26).
+URCHIN_STEPS = (3.0, 3.7, -0.95)  # the steps down into the water: x from, to, how far out (y)
+URCHIN_CRANE = (2.6, 0.12, -0.55)  # the rinsing crane: its post's x, y, its arm's end (y) over the water
+URCHIN_PERIOD = 4.0  # a dip of the rinsing basket (s)
+
+
+def urchin(b, x, y, z, size, rng):
+    """A sea urchin: a flattened ball, dark violet, ribbed, its spines out all round (z its foot)."""
+    b.lathe(t(x), t(y), t(z), [(t(0.0), 0), (t(0.5 * size), t(0.08 * size)), (t(0.62 * size), t(0.3 * size)),
+                               (t(0.5 * size), t(0.55 * size)), (t(0.0), t(0.62 * size))], "urchin",
+            sides=14 if b.detail else 6, stage=0.96, tint=rng.uniform(0.3, 0.7),
+            shape=lambda a: 1.0 + 0.08 * abs(math.sin(5 * a)))
+    if b.detail:
+        for k in range(18):  # spines all round, in two rings and up from the crown
+            ring = k % 3
+            a = 2 * math.pi * k / 18 + rng.uniform(-0.15, 0.15)
+            e, r0, out, up = ((0.2, 0.6, 0.5, 0.05), (0.42, 0.55, 0.45, 0.25), (0.58, 0.3, 0.25, 0.45))[ring]
+            root = (x + r0 * size * math.cos(a), y + r0 * size * math.sin(a), z + e * size)
+            tip = (x + (r0 + out) * size * math.cos(a), y + (r0 + out) * size * math.sin(a), z + (e + up) * size)
+            b.tube_path(_T([root, tip]), t(0.016 * size), "urchin", sides=3, stage=0.96, tint=0.15)
+
+
+def urchin_basket(b, cx, cy, rng, name, seed):
+    """A shallow basket heaped with urchins."""
+    b.prop(name, t(cx - 0.17), t(cy - 0.17), 0, t(cx + 0.17), t(cy + 0.17), t(0.3))
+    b.lathe(t(cx), t(cy), 0, [(t(0.12), 0), (t(0.15), t(0.12)), (t(0.16), t(0.14)), (t(0.13), t(0.14)),
+                                    (t(0.12), t(0.05))], "hay", sides=16 if b.detail else 6, stage=0.95, tint=0.45)
+    g = random.Random(seed)
+    for layer, (z, n, r) in enumerate(((0.05, 6, 0.08), (0.09, 5, 0.06), (0.13, 3, 0.035), (0.16, 1, 0.0))):
+        for i in range(n if b.detail else min(n, 1)):
+            a = 2 * math.pi * i / max(n, 1) + g.uniform(-0.3, 0.3) + layer
+            urchin(b, cx + r * math.cos(a), cy + r * math.sin(a), z, g.uniform(0.07, 0.09), g)
+
+
+def urchin_catch(b, rng):
+    """Baskets of urchins on the quay for the loads waiting (up to 5, data/production.json): slot 0 loads 1-4,
+    slot 1 the fifth (boot.gd urchin_slots)."""
+    code = GD.code("urchins")
+    for k in range(5):
+        b.store = (0, code, k + 1) if k < 4 else (1, code, 1)
+        urchin_basket(b, 0.55 + k * 0.42, 0.45, rng, "urchin basket %d" % k, "urchins %d" % k)
+    b.store = None
+
+
+def urchin_steps(b, rng):
+    """Stone steps from the quay down into the water, where the gatherers wade out to the beds."""
+    x0, x1, out = URCHIN_STEPS
+    b.solid("steps", t(x0), t(out), t(WATER - 0.15), t(x1), t(0.0), t(0.0), block="steps")
+    n = 4
+    for k in range(n):  # each a slab lower and further out
+        y0 = out * (k + 1) / n
+        z1 = -0.1 * (k + 1) + 0.02
+        b.cbox(t(x0), t(y0), t(WATER - 0.15), t(x1 - x0), t(-out / n), t(z1 - WATER + 0.15), t(0.015), "stone",
+               stage=0.06, tint=rng.uniform(0.35, 0.6))
+    b.prop("wading pole", t(x1 + 0.05), t(out + 0.05), t(WATER - 0.15), t(x1 + 0.15), t(out + 0.15), t(0.9))
+    b.log((t(x1 + 0.1), t(out + 0.1), t(WATER - 0.15)), (t(x1 + 0.1), t(out + 0.1), t(0.85)), t(0.025), sides=6,
+          stage=0.4)  # a pole marking the way to the beds
+    b.lathe(t(x1 + 0.1), t(out + 0.1), t(0.78), [(t(0.04), 0), (t(0.0), t(0.08))], "cloth", sides=8, stage=0.95)
+
+
+def urchin_yard(b, rng):
+    """The yard: a table where the urchins are opened (their roe in bowls, a knife), a tub of seawater, a heap of
+    spines swept aside."""
+    b.prop("cleaning table", t(0.55), t(0.85), 0, t(1.85), t(1.4), t(0.95))
+    for tx in (0.6, 1.75):
+        for ty in (0.9, 1.3):
+            b.box(t(tx), t(ty), 0, t(0.06), t(0.06), t(0.72), "dark_wood", stage=0.9, tint=0.4)
+    b.cbox(t(0.56), t(0.87), t(0.72), t(1.28), t(0.5), t(0.06), t(0.01), "wood", stage=0.9, tint=0.55)
+    if b.detail:
+        for k in range(4):  # urchins opened in half, their orange roe showing
+            ux, uy = 0.75 + k * 0.17, 1.0 + 0.06 * (k % 2)
+            b.lathe(t(ux), t(uy), t(0.78), [(t(0.0), 0), (t(0.04), t(0.005)), (t(0.05), t(0.025)), (t(0.045), t(0.03)),
+                                            (t(0.0), t(0.03))], "urchin", sides=12, stage=0.96, tint=0.4)
+            for i in range(5):
+                a = 2 * math.pi * i / 5
+                b.cbox(t(ux + 0.022 * math.cos(a) - 0.008), t(uy + 0.022 * math.sin(a) - 0.006), t(0.81), t(0.016),
+                       t(0.012), t(0.006), t(0.002), "orange_fruit", stage=0.97)
+        for k, bx in enumerate((1.45, 1.62)):  # bowls of roe
+            b.lathe(t(bx), t(1.22), t(0.78), [(t(0.04), 0), (t(0.07), t(0.04)), (t(0.065), t(0.045)), (t(0.0), t(0.04))],
+                    "roof_tile", sides=14, stage=0.96, tint=0.5)
+            b.lathe(t(bx), t(1.22), t(0.81), [(t(0.06), 0), (t(0.0), t(0.012))], "orange_fruit", sides=14, stage=0.97)
+        b.box(t(1.25), t(1.25), t(0.785), t(0.13), t(0.02), t(0.006), "iron", stage=0.96)
+        b.box(t(1.19), t(1.245), t(0.78), t(0.07), t(0.03), t(0.015), "dark_wood", stage=0.96)
+    b.prop("seawater tub", t(2.05), t(0.9), 0, t(2.5), t(1.35), t(0.4))
+    b.lathe(t(2.28), t(1.12), 0, [(t(0.18), 0), (t(0.21), t(0.32)), (t(0.19), t(0.32)), (t(0.17), t(0.06))], "wood",
+            sides=16 if b.detail else 6, stage=0.9, tint=0.45)
+    b.lathe(t(2.28), t(1.12), t(0.27), [(t(0.18), 0), (t(0.0), t(0.004))], "water", sides=16, stage=0.95)
+
+
+def rinsing_crane(b, rng):
+    """A post on the quay with an arm out over the water, a basket on its rope: group 1 of the work loop, the basket
+    dipping into the sea and rising again, the urchins rinsed (the reference's unpacking)."""
+    from mathutils import Matrix
+    px, py, ay = URCHIN_CRANE
+    b.prop("crane post", t(px - 0.06), t(py - 0.06), t(0.04), t(px + 0.06), t(py + 0.06), t(1.6))
+    b.log((t(px), t(py), t(0.04)), (t(px), t(py), t(1.55)), t(0.04), sides=8, stage=0.5)
+    b.log((t(px), t(py + 0.04), t(1.45)), (t(px), t(ay), t(1.45)), t(0.03), sides=8, stage=0.5)  # its arm north
+    b.log((t(px), t(py), t(1.0)), (t(px), t(py - 0.35), t(1.43)), t(0.02), sides=6, stage=0.5)  # a brace
+    b.loop = 1 if b.detail else None
+    top, low = 1.42, 0.55
+    b.tube_path(_T([(px, ay, top), (px, ay, low + 0.2)]), t(0.006), "rope", sides=4, stage=0.95)
+    b.lathe(t(px), t(ay), t(low), [(t(0.1), 0), (t(0.13), t(0.16)), (t(0.12), t(0.18)), (t(0.1), t(0.04))], "hay",
+            sides=14 if b.detail else 6, stage=0.95, tint=0.5)
+    if b.detail:
+        for i in range(4):
+            a = 2 * math.pi * i / 4
+            urchin(b, px + 0.05 * math.cos(a), ay + 0.05 * math.sin(a), low + 0.06, 0.07, rng)
+    b.loop = None
+    if not b.detail:
+        return
+    drop = low - (WATER - 0.08)  # down until the basket is under the water
+
+    def pose(time):
+        tt = time % URCHIN_PERIOD
+        f = (lambda u: u * u * (3 - 2 * u))
+        d = f(min(tt / 1.4, 1.0)) if tt < 2.0 else 1.0 - f(min((tt - 2.0) / 1.4, 1.0))
+        return {1: Matrix.Translation((0.0, 0.0, -t(drop) * d))}
+    b.loop_anim = (URCHIN_PERIOD, pose)
+    b.loop_allow = ("crane post", "quay")
+
+
+def urchin_story(b, rng, name):
+    """East of the hut (x 2.75-3.6, y 1.15-3.85): "shrine" Poseidon's altar as the fishery's; "shells" a heap of
+    emptied shells and jars of roe in salt; "sponges" sponges drying on a line, a basket of them."""
+    if name == "shrine":
+        story(b, rng, "shrine")
+    elif name == "shells":
+        b.prop("shell heap", t(2.8), t(3.0), 0, t(3.6), t(3.8), t(0.4))
+        g = random.Random("shells")
+        b.lathe(t(3.2), t(3.4), 0, [(t(0.36), 0), (t(0.28), t(0.08)), (t(0.15), t(0.17)), (t(0.0), t(0.2))], "urchin",
+                sides=18 if b.detail else 6, stage=0.95, tint=0.85,
+                shape=lambda a: 1.0 + 0.07 * math.sin(3 * a) + 0.04 * math.sin(7 * a))  # broken shell, crushed
+        for k in range(48 if b.detail else 4):  # emptied shells on it, their spines gone
+            a, r = g.uniform(0, 2 * math.pi), 0.32 * math.sqrt(g.random())
+            z = (0.2 - 0.2 * (r / 0.36) ** 1.3) - 0.015
+            b.lathe(t(3.2 + r * math.cos(a)), t(3.4 + r * math.sin(a)), t(z), [(t(0.0), 0), (t(0.04), t(0.004)),
+                                                                             (t(0.05), t(0.025)), (t(0.0), t(0.035))],
+                    "urchin", sides=10, stage=0.96, tint=g.uniform(0.5, 0.9))
+        for k, (jx, jy) in enumerate(((3.0, 1.35), (3.35, 1.4), (3.15, 1.8))):
+            D.amphora(b, jx, jy, scale=0.6, rng=rng, name="roe jar %d" % k)
+    else:  # sponges
+        b.prop("sponge line", t(2.8), t(2.1), 0, t(3.6), t(3.7), t(1.6))
+        for py in (2.15, 3.65):
+            b.log((t(3.2), t(py), 0), (t(3.2), t(py), t(1.55)), t(0.03), sides=6, stage=0.9, tint=0.5)
+        b.tube_path(_T([(3.2, 2.15, 1.5), (3.2, 2.9, 1.42), (3.2, 3.65, 1.5)]), t(0.006), "rope", sides=4, stage=0.92)
+        g = random.Random("sponges")
+        for k in range(9):
+            y = 2.3 + k * 0.16
+            zc = 1.42 + 0.08 * abs((y - 2.9) / 0.75) - 0.18
+            b.tube_path(_T([(3.2, y, zc + 0.17), (3.2, y, zc + 0.1)]), t(0.004), "rope", sides=3, stage=0.95)
+            b.lathe(t(3.2), t(y), t(zc - 0.04), [(t(0.0), 0), (t(0.05), t(0.03)), (t(0.07), t(0.08)), (t(0.05), t(0.13)),
+                                                 (t(0.0), t(0.15))], "ochre", sides=10, stage=0.96, tint=g.uniform(0.3, 0.7),
+                    shape=lambda a, s_=g.random(): 1.0 + 0.2 * math.sin(3 * a + 6 * s_))
+        b.prop("sponge basket", t(2.85), t(1.3), 0, t(3.25), t(1.7), t(0.35))
+        b.lathe(t(3.05), t(1.5), 0, [(t(0.15), 0), (t(0.18), t(0.22)), (t(0.17), t(0.24)), (t(0.15), t(0.05))], "hay",
+                sides=14, stage=0.95, tint=0.45)
+        for i in range(4):
+            a = 2 * math.pi * i / 4
+            b.lathe(t(3.05 + 0.07 * math.cos(a)), t(1.5 + 0.07 * math.sin(a)), t(0.2), [(t(0.0), 0), (t(0.06), t(0.03)),
+                                                                                   (t(0.0), t(0.1))], "ochre", sides=10,
+                    stage=0.96, tint=0.5)
+
+
+URCHIN_STORIES = {"shrine": "ołtarzyk Posejdona: brązowy trójząb, ryba na misie, muszle",
+                  "shells": "skorupy: kopiec wyczyszczonych skorup, amfory ikry w soli",
+                  "sponges": "gąbki: gąbki suszone na sznurze, kosz gąbek"}
+
+
+def build_urchin(b, rng, story_name, room):
+    b.water_north = t(1.0)  # the steps and the rinsing basket over the water (check_models.py WATER_SIDE)
+    shore(b, rng, jetty=False)
+    urchin_steps(b, rng)
+    hut(b, rng, room)
+    urchin_catch(b, rng)
+    urchin_yard(b, rng)
+    rinsing_crane(b, rng)
+    urchin_story(b, rng, story_name)
+    D.potted_plant(b, 0.2, 0.9, scale=0.35, rng=rng, name="quay plant")
     D.grass(b, rng, 22)
     b.scaffold(height=t(3.2))

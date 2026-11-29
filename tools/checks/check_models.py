@@ -23,7 +23,7 @@ TRIS_PER_TILE = {0: 30000, 1: 1250}
 # Coast buildings whose model reaches over the water on its north side (the water side, core placement.cpp
 # place_on_coast: that row is always water) and down to the water's face (boot.gd: water tiles 0.3 m under the
 # ground): how far north and how far down, in tiles (2 m). The fishery's jetty and its moored boat (STYL ch. 25).
-WATER_SIDE = {"fishery": (0.8, 0.25)}
+WATER_SIDE = {"fishery": (0.8, 0.25), "urchin_quay": (0.5, 0.25)}  # the urchin quay: its steps and rinsing basket
 
 
 def glb_json(path):

@@ -524,6 +524,19 @@ func _process(_d: float) -> bool:
 		"the fishery's states: the boat in 4 stages with its timber used up, moored with fish, out")
 	check(game.water_turn(0) == 0 and game.water_turn(1) == 3 and game.water_turn(2) == 2 and game.water_turn(3) == 1,
 		"a fishery's model turns its north to the water: N, E, S, W")
+	# The urchin quay (ch. 26): each story's model, far view, ruin and loop (the rinsing basket, 4 s); its baskets
+	# by the loads waiting; its north to the water as the fishery's.
+	for story in game.BUILDING_STORIES["urchin_quay"]:
+		var uname: String = "urchin_quay_" + story
+		check(game._model(uname) != null and game._model(uname + "_lod1") != null and game._model(uname + "_ruin") != null,
+			"urchin quay model, far view and ruin: " + uname)
+		check(game._model_material(uname).get_shader_parameter("loop_len") == 96, "the urchin quay's basket dips in 96 frames: " + uname)
+	var uc: int = (game.STORE_GOODS.find("urchins") + 1) * 5
+	check(game.urchin_slots(0) == Vector4(0, 0, 0, 0) and game.urchin_slots(3) == Vector4(uc + 3, 0, 0, 0)
+		and game.urchin_slots(5) == Vector4(uc + 4 | ((uc + 1) << 8), 0, 0, 0),
+		"the urchin quay's baskets: none, 3 of 5, all 5")
+	check(game._model_name("urchin_quay", 0, 7) == "urchin_quay_" + game.building_story("urchin_quay", 7),
+		"an urchin quay takes one of its stories' models")
 	# The fisherman's boat (ch. 25): her model and loop (the sail in the wind, 3 s), her heading, her sail unfurling.
 	check(game._model("fishery_boat") != null and game._model_material("fishery_boat").get_shader_parameter("loop_len") == 72,
 		"the fishing boat's model and her sail's loop of 72 frames")
