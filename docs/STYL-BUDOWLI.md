@@ -425,7 +425,7 @@ Mechanika bez zmian (Z:19-20, `docs/gameplay/01-podstawy.md`: spacerujący bez c
 5. Materiały (R-019): słupki `stone`, belka i kozły `wood`, pasy `ochre`, czop i okucia `iron`, lina `rope`, chusta `cloth`.
 6. Budżet: 1 kafel, 30 tys. trójkątów z bliska i 5 tys. z daleka (`check_models.py`); z daleka słupki, belka i kozły w prostszej formie.
 7. Zrzut: `screenshot.gd ... build_view=16` (blokady demo u stóp dróg na wzgórze i na głównej drodze); przeglądarka: pozycja 11 „blokada drogi”.
-8. Zawalenie (2026-11-29, właściciel: „brakuje zawalenia dla blokady”): blokada nie jest budynkiem rdzenia, tylko flagą kafla drogi bez ryzyk (Z:19-20), więc spada tylko wtedy, gdy gniew boga (trzęsienie ziemi, lawa, `wrath.cpp`) zamienia jej drogę w skałę: ruina jej historii (`roadblock_<historia>_ruin`) spada w jej miejscu i obrocie z pyłem (`boot.gd` `_fall_roadblock`) i leży, aż na kaflu znów będzie droga. Słupki i belka spadają, płyty podstaw zostają. Zrzut ruin: `build_view=17 ruins=1`.
+8. Zawalenie (2026-11-29, właściciel: „brakuje zawalenia dla blokady”): blokada nie jest budynkiem rdzenia, tylko flagą kafla drogi bez ryzyk (Z:19-20), więc spada tylko wtedy, gdy gniew boga (trzęsienie ziemi, lawa, `wrath.cpp`) zamienia jej drogę w skałę: ruina jej historii (`roadblock_<historia>_ruin`) spada w jej miejscu i obrocie z pyłem (`boot.gd` `_fall_roadblock`) i leży, aż na kaflu znów będzie droga. Słupki przewracają się (bez kikutów murów: `ruin_stumps` 0 w `bo_collapse`), belka spada na drogę, płyty podstaw zostają. Zrzut ruin: `build_view=17 ruins=1`.
 
 ## 18. Agora i stoiska (przyjęte 2026-11-29)
 

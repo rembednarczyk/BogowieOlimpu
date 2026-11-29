@@ -107,6 +107,7 @@ STORIES = {"beam": ("szlaban: belka na żelaznym czopie z kamieniem przywiązany
 
 
 def build(b, rng, story=None):
+    b.ruin_stumps = 0.0  # its posts (0.85 m) are no wall: in a quake they go over, the beam to the road (bo_collapse)
     for y in POST_Y:
         _post(b, y, rng)
     STORIES[story or "beam"][1](b, rng)

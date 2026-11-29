@@ -102,7 +102,7 @@ def ruin(b, out_dir, name):
         fx, fy = gx - i, gy - j
         a = grid[i][j] * (1 - fx) + grid[i + 1][j] * fx
         c = grid[i][j + 1] * (1 - fx) + grid[i + 1][j + 1] * fx
-        return GROUND + a * (1 - fy) + c * fy
+        return GROUND + (a * (1 - fy) + c * fy) * getattr(b, "ruin_stumps", 1.0)  # 0: nothing stands (a roadblock's posts)
     top_all = max(v.co.z for v in bm.verts)
     # Where the pieces were bonded: points scattered through the house, each gathers the pieces nearest to it
     # (a wall section of bricks in their mortar, a few tiles stuck together). Irregular, as a break is.
