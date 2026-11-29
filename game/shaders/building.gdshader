@@ -15,8 +15,9 @@ instance uniform float fire = 0.0;     // 0-3: soot and embers, flames, charred
 instance uniform float working = 0.0;  // 0/1: the animated parts move
 instance uniform float goods = 15.0;   // bits: food, fleece, olive oil, wine the house holds; their props show
 instance uniform float collapse = -1.0;
-// A granary's 8 bins (boot.gd store_slots): per slot 6 bits, (food + 1) x 5 + loads (0 empty), 4 slots a float.
-instance uniform vec2 store = vec2(0.0);
+// A store's 8 slots (granary, storehouse; boot.gd store_slots): per slot 8 bits, (good + 1) x 5 + loads (0 empty),
+// 2 slots a float.
+instance uniform vec4 store = vec4(0.0);
 instance uniform float loop_at = -1.0;  // a work loop held at this second (screenshots, tests); -1 plays it  // a ruin: seconds since the house fell (-1: long ago, the rubble at rest)
 // A ruin's fall (tools/blender/bo_collapse.py): each chunk's transform per frame, rows of a 3x4 matrix in
 // texels (chunk x 3 + row, frame); the chunk in UV2.x, 0 the footing that stays. Set on the ruin's material only.
@@ -42,7 +43,7 @@ mat4 baked(sampler2D frames, int c, int f0, int f1, float w) {
 }
 
 const int PALETTE_SIZE = 64;  // the UV slots (tools/blender/bo_asset.py); PALETTE holds the colours in use
-const vec3 PALETTE[42] = vec3[42](
+const vec3 PALETTE[47] = vec3[47](
 	vec3(0.96, 0.91, 0.80),  // plaster
 	vec3(0.82, 0.77, 0.66),  // stone
 	vec3(0.82, 0.40, 0.26),  // roof_tile
@@ -84,7 +85,12 @@ const vec3 PALETTE[42] = vec3[42](
 	vec3(0.36, 0.18, 0.34),  // urchin
 	vec3(0.88, 0.58, 0.54),  // pork
 	vec3(0.74, 0.26, 0.24),  // meat
-	vec3(0.99, 0.62, 0.12)  // orange_fruit
+	vec3(0.99, 0.62, 0.12),  // orange_fruit
+	vec3(0.42, 0.46, 0.20),  // olive
+	vec3(0.50, 0.24, 0.54),  // grape
+	vec3(0.52, 0.14, 0.22),  // wine
+	vec3(0.88, 0.52, 0.30),  // orichalc
+	vec3(0.22, 0.22, 0.27)  // black_marble
 );
 const int STONE = 1;
 const int WATER = 6;
@@ -93,9 +99,9 @@ varying vec4 v_mask;
 varying vec3 v_local;
 varying float v_hidden;
 varying float v_water;  // running water: the sun's glint in light()
-varying flat int v_food;  // a bin's prop coloured by what the slot holds (the far view), else -1
-// The goods' order (data/goods.json food) -> their palette part.
-const int FOOD_PART[9] = int[9](11, 34, 35, 36, 37, 38, 39, 40, 41);
+varying flat int v_food;  // a slot's prop coloured by what the slot holds (the far view), else -1
+// The goods' order (boot.gd STORE_GOODS: the granary's foods, then the storehouse's goods) -> their palette part.
+const int FOOD_PART[21] = int[21](11, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 1, 21, 44, 7, 16, 8, 7, 22, 45, 46);
 
 float hash(vec3 p) {
 	p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419));
@@ -116,15 +122,15 @@ void vertex() {
 	bool scaffold = COLOR.r > 0.995;
 	bool shown = scaffold ? build < 1.0 : build >= COLOR.r - 0.0001 && build > 0.0;
 	v_food = -1;
-	if (UV2.x < -999.5) {  // a bin's prop (UV2.x = -(1000 + slot*100 + food*10 + load)): while the slot holds it
+	if (UV2.x < -999.5) {  // a slot's prop (UV2.x = -(1000 + slot*1000 + good*10 + load)): while the slot holds it
 		int code = int(round(-UV2.x)) - 1000;
-		int slot = clamp(code / 100, 0, 7);
-		int food = (code / 10) % 10;
+		int slot = clamp(code / 1000, 0, 7);
+		int food = (code % 1000) / 10;
 		int load = code % 10;
-		int v = (int(store[slot / 4]) >> (6 * (slot % 4))) & 63;
+		int v = (int(store[slot / 2]) >> (8 * (slot % 2))) & 255;
 		int held = v / 5 - 1;
-		shown = shown && held >= 0 && v % 5 >= load && (food == 9 || food == held);
-		v_food = food == 9 && held >= 0 ? held : -1;
+		shown = shown && held >= 0 && v % 5 >= load && (food == 99 || food == held);
+		v_food = food == 99 && held >= 0 ? held : -1;
 	} else if (UV2.x < -0.5) {  // a good's prop (UV2.x = -1 - the good): only while the house holds it
 		int good = int(round(-UV2.x)) - 1;
 		shown = shown && ((int(goods) >> good) & 1) == 1;
@@ -181,10 +187,10 @@ void fragment() {
 	if (v_hidden > 0.5) {
 		discard;
 	}
-	int part = clamp(int(UV.x * float(PALETTE_SIZE)), 0, 41);
+	int part = clamp(int(UV.x * float(PALETTE_SIZE)), 0, 46);
 	vec3 base = pow(PALETTE[part], vec3(2.2));  // the palette is in sRGB, ALBEDO linear
 	if (v_food >= 0) {
-		part = FOOD_PART[clamp(v_food, 0, 8)];
+		part = FOOD_PART[clamp(v_food, 0, 20)];
 		base = pow(PALETTE[part], vec3(2.2));
 	}
 	base *= 0.84 + 0.32 * UV.y;  // no two bricks or tiles alike

@@ -70,6 +70,12 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("pork", (0.88, 0.58, 0.54)),
     ("meat", (0.74, 0.26, 0.24)),
     ("orange_fruit", (0.99, 0.62, 0.12)),
+    # The goods in a storehouse's bays, the ones the palette lacked (2026-11-29).
+    ("olive", (0.42, 0.46, 0.20)),
+    ("grape", (0.50, 0.24, 0.54)),
+    ("wine", (0.52, 0.14, 0.22)),
+    ("orichalc", (0.88, 0.52, 0.30)),
+    ("black_marble", (0.22, 0.22, 0.27)),
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 
@@ -183,7 +189,9 @@ class Builder:
     good = None
     # A storage building's slot (granary: 8 bins): (slot, food, load) tags a prop that shows while that slot
     # holds that food with at least that many loads: UV2.x = -(1000 + slot*100 + food*10 + load), read by
-    # building.gdshader with the instance's `store`; food 9 = whatever the slot holds (coloured by it).
+    # building.gdshader with the instance's `store`. The code is -(1000 + slot*1000 + good*10 + load): the good's
+    # index in boot.gd STORE_GOODS (the granary's foods, then the storehouse's goods), 99 = whatever the slot holds
+    # (coloured by it; the far view).
     store = None
     # A work loop (R-020, bo_loop.py): the group (1, 2, ...) a part moves with, its transform per frame baked into
     # <model>_loop.bin; UV2.x = the group, the alpha LOOP. `loop_anim` = (seconds, fn(t) -> {group: Matrix}).
@@ -205,7 +213,7 @@ class Builder:
             anim, pivot = LOOP, (float(self.loop), 0.0)
         if self.store is not None:
             slot, food, load = self.store
-            pivot = (-(1000.0 + slot * 100 + food * 10 + load), 0.0)
+            pivot = (-(1000.0 + slot * 1000 + food * 10 + load), 0.0)
         u = (PALETTE_INDEX[part] + 0.5) / PALETTE_SIZE
         for f in faces:
             for loop in f.loops:

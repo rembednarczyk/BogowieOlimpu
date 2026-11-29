@@ -9,7 +9,7 @@ Grafikę gry referencyjnej wolno oglądać i analizować (zrzuty od właściciel
 | Cecha | Wartość | Gdzie w kodzie |
 |---|---|---|
 | Skala | 1 kafelek = 2 m (`M = 0.5`); dom 2 x 2 kafelki = działka 4 x 4 m | `bo_asset.py` |
-| Paleta | 34 kolory w 64 miejscach (`PALETTE_SIZE` 64 w `bo_asset.py` i shaderze, zgodność pilnuje `check_models.py`), ciepłe i nasycone (popołudnie lata): tynk, kamień, terakota, drewno, trawa, 3 kolory kwiatów, pranie, turkus okiennic | `PALETTE` w `bo_asset.py` = `building.gdshader` (pilnuje `check_models.py`) |
+| Paleta | 47 kolorów w 64 miejscach (`PALETTE_SIZE` 64 w `bo_asset.py` i shaderze, zgodność pilnuje `check_models.py`), ciepłe i nasycone (popołudnie lata): tynk, kamień, terakota, drewno, trawa, 3 kolory kwiatów, pranie, turkus okiennic | `PALETTE` w `bo_asset.py` = `building.gdshader` (pilnuje `check_models.py`) |
 | Światło | miękkie przejście w cień (smoothstep od -0,05 do 0,35), cień chłodny niebieskawy, strona słoneczna ciepła, cienka ciepła poświata krawędzi, plamy koloru jak od pędzla | `light()` w `building.gdshader` |
 | Dachy dwuspadowe | 1,4 raza wyższe od rzutu, połać ugięta o 7,5% swojej długości, kalenica ugięta o 8 cm w środku | `ROOF_STEEP`, `tiled_roof(curve, sag)` |
 | Okap | dachy dwuspadowe co najmniej 34 cm (`EAVE`), przycięty do brzegu działki | `tiled_roof` |
@@ -112,7 +112,8 @@ Zasada: wariant opowiada, kto w budynku mieszka albo pracuje. Zmienia akcenty ko
 | Domy elity | rodzina atlety, kupiec morski, kapłańska rodzina | mała palestra z dyskami; żagiel jako markiza i amfory transportowe; ołtarzyk i herma przy bramie |
 | Gospodarstwa i sady | stara zagroda, młode gospodarstwo, zamożny gospodarz | stóg i żuraw studni; nowy płot i sadzonki; wóz i bogata brama |
 | Warsztaty i wydobycie | warsztat rodzinny, cech z uczniami, stary mistrz | wytwór rzemiosła na pokaz (stos desek, bloki kamienia, rząd amfor wina), szyld cechu, zarośnięta pracownia z kotem |
-| Spichlerze (przyjęte 2026-11-28, `granary_<historia>`) i magazyny | drewniany (hala z desek na cokole), kamienny (hala z ciosów), z żurawiem (drzwi na strych) | rampa z desek i stos worków przy zachodniej bramie; wyższy mur dziedzińca z blankami; żuraw w przejściu podciągający sieć worków pod drzwi strychu |
+| Spichlerze (przyjęte 2026-11-28, `granary_<historia>`) | drewniany (hala z desek na cokole), kamienny (hala z ciosów), z żurawiem (drzwi na strych) | rampa z desek i stos worków przy zachodniej bramie; wyższy mur dziedzińca z blankami; żuraw w przejściu podciągający sieć worków pod drzwi strychu |
+| Magazyny (przyjęte 2026-11-29, `storehouse_<historia>`, rozdz. 14) | drewniany, kamienny, z żurawiem | przegrody w płotach z desek i belka wagi przy kantorze; krawężniki z ciosów i stela z miarami; żuraw na murze kantoru podnoszący skrzynię |
 | Handel | stragan rodzinny, kupiec z daleka, stragan świąteczny | markiza w paski w kolorze towaru; egzotyczne kosze i dywany; girlandy i wstęgi |
 | Administracja, kultura, nauka | fundator, miasto, mecenas | posąg i tablica fundatora; godło miasta na fryzie; malowany fronton |
 | Sanktuaria | archaiczne, klasyczne, ludowe | drewniane kolumny w jaskrawej polichromii; marmur; wota, girlandy i ofiary |
@@ -320,7 +321,15 @@ Spichlerz (decyzje właściciela 2026-11-28: układ 2 rzędy po 4, stała kolejn
 7a. Wysokość względem domów jak w oryginale (rozdz. 7: spichlerz 60 px przy 68 px najwyższego domu ludu, 0,88): hala ze ścianami 3,6 m, kalenica 6,3 m przy 7,3 m domu miejskiego (0,86). Zdobienia skromne jak przy magazynie (R-018 punkt 5a): malowany meander pod okapem, antefiksy, palmety na szczytach; życie przy budynku: bluszcz, dzban z wodą, donica, worki w przejściu.
 7c. Historie (rozdz. 5): drewniany, kamienny, z żurawiem; przegrody i ich czytelność te same w każdej; historię wybiera id budynku (`boot.gd` `building_story`, `BUILDING_STORIES`), każda ma własną ruinę.
 7b. Spichlerz się nie obraca (domy tak, R-018 punkt 8): dziedziniec z przegrodami zawsze od strony kamery, żeby było go widać z góry.
-8. Mechanizm dla kolejnych budynków: rekwizyt pola oznaczony `b.store = (pole, towar, ładunek)` w modelu, parametr instancji `store` (8 pól po 6 bitów) w `building.gdshader`. Magazyn (19 towarów, 4 stopnie wypełnienia, rzeźba zajmuje całe pole) dostanie te same zasady.
+8. Mechanizm wspólny dla spichlerza i magazynu: rekwizyt pola oznaczony `b.store = (pole, towar, ładunek)` w modelu (towar 99: to, co leży na polu, w widoku z daleka), parametr instancji `store` (vec4, 8 pól po 8 bitów, dwa pola na liczbę; wartość pola (towar + 1) × 5 + ładunki) w `building.gdshader`. Kody towarów jak `boot.gd` `STORE_GOODS`: 9 rodzajów żywności spichlerza, potem 12 towarów magazynu (21 pozycji, tabela `FOOD_PART` w shaderze, `tools/blender/bo_goods.py`).
+
+Magazyn (przyjęty 2026-11-29; wzorzec S-008, `buildings/ewarehouse.cpp` w eZeus: 3×3 pola, 8 z 9 pól to miejsca na towar, dziewiąte to budynek, obok nakładka pracy; 12 pracowników, Z:68-69; 8 pól po 4 ładunki, rzeźba zajmuje całe pole, doc 19):
+1. Plan 6 × 6 m: płyta dziedzińca na całym rzucie, na kaflu północno-zachodnim kantor (izba 1,6 × 1,4 m z tynkowanej cegły pod dachem z patyny, rozdz. 2) z gankiem i hydrią; pozostałe 8 kafli to przegrody otwarte do nieba, każda z podłogą z desek i 4 ćwiartkami (jedna ćwiartka to jeden ładunek).
+2. Pola w kolejności kafli od lewej z góry, z pominięciem kantoru. Kolejność towarów stała jak w `data/goods.json` (`boot.gd` `STOREHOUSE_ORDER`): pszenica (tylko dla koni, Z:68), oliwki, winogrona, runo, oliwa, wino, marmur, drewno, brąz, rzeźba, zbroje, orichalk, czarny marmur. Towar zajmuje tyle pól, ile potrzeba po 4 ładunki; rzeźba po jednej na pole.
+3. Każdy towar ma kształt i kolor czytelny z góry, na podkładzie w swoim kolorze: worki pszenicy, kosze oliwek i winogron, bele runa po dwie w górę, amfory oliwy i wina (wino z pasem na barku), bloki marmuru i czarnego marmuru, sztaby brązu i orichalku w kształcie skóry wołu warstwami na krzyż, kłody w trójkącie, hełmy z grzebieniem i tarcze na desce, rzeźba w szacie na cokole z liną. Nowe kolory palety: `olive`, `grape`, `wine`, `orichalc`, `black_marble` (paleta ma 47 kolorów w 64 miejscach), wpisy w tabeli R-019.
+4. Z daleka każda ćwiartka to blok w kolorze tego, co leży na polu.
+5. Budżet: 9 pól, 270 tys. trójkątów z bliska (wynik 182-189 tys.), 11,25 tys. z daleka.
+6. Historie (rozdz. 5): drewniany (płoty z desek wokół przegród, belka wagi), kamienny (krawężniki z ciosów, stela z miarami), z żurawiem (żuraw na murze kantoru podnosi skrzynię w pętli 10 s, gdy są pracownicy, R-020). Każda ma ruinę. Magazyn się nie obraca, jak spichlerz.
 
 ## 15. Animacja pracy w pętli (R-020, przyjęta 2026-11-28)
 

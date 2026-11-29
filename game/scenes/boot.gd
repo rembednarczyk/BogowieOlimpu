@@ -837,7 +837,8 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 # A house takes the model of its level and story, else of its level, else of the highest level below it that has
 # one; other buildings the model of their type.
 # Other buildings with stories (docs/STYL-BUDOWLI.md ch. 5): picked from the id the same way, kept for good.
-const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": ["bowls", "dolphin", "amphora"]}
+const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": ["bowls", "dolphin", "amphora"],
+	"storehouse": ["timber", "stone", "crane"]}
 
 static func building_story(type: String, id: int) -> String:
 	var stories: Array = BUILDING_STORIES.get(type, [])
@@ -922,8 +923,9 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 		for g in mini(stock.size(), 4):
 			held |= (1 << g) if stock[g] > 0 else 0
 	mi.set_instance_shader_parameter("goods", float(held))
-	if b.has("stock_loads") and b.get("type", "") == "granary":
-		mi.set_instance_shader_parameter("store", store_slots(b["stock_loads"]))
+	if b.has("stock_loads") and b.get("type", "") in ["granary", "storehouse"]:
+		var order: Array = FOOD_ORDER if b["type"] == "granary" else STOREHOUSE_ORDER
+		mi.set_instance_shader_parameter("store", store_slots(b["stock_loads"], order))
 
 # A granary's 8 bins (doc 19: 8 slots x 4 loads; owner, 2026-11-28: every food visible from above, a fixed order):
 # the foods in the order of data/goods.json, each in as many slots as its loads need (4 a slot), the last of
@@ -932,17 +934,25 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 const FOOD_ORDER := ["wheat", "carrots", "onions", "cheese", "fish", "urchins", "pork", "meat", "oranges"]
 const STORE_SLOTS := 8
 
-static func store_slots(loads: Dictionary) -> Vector2:
-	var packed := [0, 0]
+# The storehouse's goods (data/goods.json, those it keeps; wheat only for the horses, Z:68), in that order; a
+# sculpture takes a whole slot (doc 19). Their codes in the shader follow the granary's foods.
+const STOREHOUSE_ORDER := ["wheat", "olives", "grapes", "fleece", "olive_oil", "wine", "marble", "wood", "bronze",
+	"sculpture", "armor", "orichalc", "black_marble"]
+const STORE_GOODS := ["wheat", "carrots", "onions", "cheese", "fish", "urchins", "pork", "meat", "oranges", "olives",
+	"grapes", "fleece", "olive_oil", "wine", "marble", "wood", "bronze", "sculpture", "armor", "orichalc", "black_marble"]
+
+static func store_slots(loads: Dictionary, order: Array = FOOD_ORDER) -> Vector4:
+	var packed := [0, 0, 0, 0]
 	var slot := 0
-	for f in FOOD_ORDER.size():
-		var n: int = loads.get(FOOD_ORDER[f], 0)
+	for g in order:
+		var n: int = loads.get(g, 0)
+		var per := 1 if g == "sculpture" else 4
 		while n > 0 and slot < STORE_SLOTS:
-			var here := mini(n, 4)
-			packed[slot / 4] |= ((f + 1) * 5 + here) << (6 * (slot % 4))
+			var here := mini(n, per)
+			packed[slot / 2] |= ((STORE_GOODS.find(g) + 1) * 5 + here) << (8 * (slot % 2))
 			n -= here
 			slot += 1
-	return Vector2(packed[0], packed[1])
+	return Vector4(packed[0], packed[1], packed[2], packed[3])
 
 # Daily: every modelled building follows its state; a house that changed its level changes its model.
 func _update_looks() -> void:

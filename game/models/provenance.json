@@ -1119,6 +1119,142 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "magazyn: dziedziniec w kamiennym murze, wiata kryta dachówką, skrzynie i amfory"
+  "note": "magazyn: osiem otwartych przegród z towarem widocznym z góry, kantor z dachem z patyny w tylnym narożniku"
+ },
+ "storehouse_crane.glb": {
+  "building": "storehouse",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "magazyn: osiem otwartych przegród z towarem widocznym z góry, kantor z dachem z patyny w tylnym narożniku; historia: z żurawiem: piętrowy kantor z drzwiami na strych i żurawiem ściennym"
+ },
+ "storehouse_crane_lod1.glb": {
+  "building": "storehouse",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "magazyn: osiem otwartych przegród z towarem widocznym z góry, kantor z dachem z patyny w tylnym narożniku; historia: z żurawiem: piętrowy kantor z drzwiami na strych i żurawiem ściennym"
+ },
+ "storehouse_crane_ruin.glb": {
+  "building": "storehouse",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, magazyn: osiem otwartych przegród z towarem widocznym z góry, kantor z dachem z patyny w tylnym narożniku; historia: z żurawiem: piętrowy kantor z drzwiami na strych i żurawiem ściennym"
+ },
+ "storehouse_lod1.glb": {
+  "building": "storehouse",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "magazyn: osiem otwartych przegród z towarem widocznym z góry, kantor z dachem z patyny w tylnym narożniku"
+ },
+ "storehouse_ruin.glb": {
+  "building": "storehouse",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, magazyn: osiem otwartych przegród z towarem widocznym z góry, kantor z dachem z patyny w tylnym narożniku"
+ },
+ "storehouse_stone.glb": {
+  "building": "storehouse",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "magazyn: osiem otwartych przegród z towarem widocznym z góry, kantor z dachem z patyny w tylnym narożniku; historia: kamienny: kantor z ciosów, wyższe murki, stela z rachunkami"
+ },
+ "storehouse_stone_lod1.glb": {
+  "building": "storehouse",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "magazyn: osiem otwartych przegród z towarem widocznym z góry, kantor z dachem z patyny w tylnym narożniku; historia: kamienny: kantor z ciosów, wyższe murki, stela z rachunkami"
+ },
+ "storehouse_stone_ruin.glb": {
+  "building": "storehouse",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, magazyn: osiem otwartych przegród z towarem widocznym z góry, kantor z dachem z patyny w tylnym narożniku; historia: kamienny: kantor z ciosów, wyższe murki, stela z rachunkami"
+ },
+ "storehouse_timber.glb": {
+  "building": "storehouse",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "magazyn: osiem otwartych przegród z towarem widocznym z góry, kantor z dachem z patyny w tylnym narożniku; historia: drewniany: kantor z desek, płoty między przegrodami, waga przy drzwiach"
+ },
+ "storehouse_timber_lod1.glb": {
+  "building": "storehouse",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "magazyn: osiem otwartych przegród z towarem widocznym z góry, kantor z dachem z patyny w tylnym narożniku; historia: drewniany: kantor z desek, płoty między przegrodami, waga przy drzwiach"
+ },
+ "storehouse_timber_ruin.glb": {
+  "building": "storehouse",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, magazyn: osiem otwartych przegród z towarem widocznym z góry, kantor z dachem z patyny w tylnym narożniku; historia: drewniany: kantor z desek, płoty między przegrodami, waga przy drzwiach"
  }
 }

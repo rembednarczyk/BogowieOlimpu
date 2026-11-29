@@ -185,6 +185,26 @@ func _process(_delta: float) -> bool:
 				node.cam_target = Vector3(8, 0, 42)
 				node.cam.size = 30.0
 				node._place_camera()
+		elif build_view == 15:  # storehouses (bo_goods.py): the plain one empty, a little, mixed, full; the three
+			# stories mixed; the far view mixed
+			node.ui.visible = false
+			var fills := [{}, {"wood": 3, "olive_oil": 2}, {"olives": 4, "fleece": 6, "olive_oil": 4, "marble": 3, "wood": 8, "sculpture": 2},
+				{"grapes": 4, "fleece": 4, "wine": 4, "marble": 4, "bronze": 4, "sculpture": 1, "armor": 4, "orichalc": 4}]
+			var mixed: Dictionary = fills[2]
+			var rows := [["storehouse", fills[0]], ["storehouse", fills[1]], ["storehouse", mixed], ["storehouse", fills[3]],
+				["storehouse_timber", mixed], ["storehouse_stone", mixed], ["storehouse_crane", mixed], ["storehouse_lod1", mixed]]
+			for i in rows.size():
+				var mi := MeshInstance3D.new()
+				mi.mesh = node._model(rows[i][0])
+				mi.material_override = node._model_material(rows[i][0])
+				mi.position = Vector3(2 + (i % 4) * 4.0, 0.2, 30 + (i / 4) * 4.0)
+				node.add_child(mi)
+				node._set_look(mi, {"age_days": 40, "workers": 1})
+				mi.set_instance_shader_parameter("store", node.store_slots(rows[i][1], node.STOREHOUSE_ORDER))
+			if zoom == 0.0:
+				node.cam_target = Vector3(9, 0, 34)
+				node.cam.size = 14.0
+				node._place_camera()
 		elif build_view == 14:  # fountains (tools/blender/bo_fountain.py): working (full, its water running), idle
 			# (dry), and the far view working; plain, bowls, dolphin, amphora
 			node.ui.visible = false

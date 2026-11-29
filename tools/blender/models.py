@@ -668,7 +668,7 @@ def granary(b, rng, story=None):
                         F.strip(b, food, sx0, iy, z, iw / 4, idp, rng)
                         b.store = None
                 else:  # the far view: a block per strip in the colour of what the slot holds
-                    b.store = (slot, 9, load)
+                    b.store = (slot, 99, load)
                     b.box(t(sx0 + 0.01), t(iy), t(z), t(iw / 4 - 0.02), t(idp), t(0.12), "grain", stage=0.99)
                     b.store = None
     # Life by it (R-018 point 6): ivy up the hall's east end, a jar of water and a pot of herbs by a gate.
@@ -791,22 +791,179 @@ def _granary_crane(b, rng):
 
 
 
-@model("storehouse", "storehouse", "magazyn: dziedziniec w kamiennym murze, wiata kryta dachówką, skrzynie i amfory")
-def storehouse(b, rng):
-    w = b.width
-    b.box(0.05, 0.05, 0, w - 0.1, w - 0.1, 0.15 * M, "stone", stage=FOUNDATION)
-    for x, y, sx, sy in ((0.05, 0.05, w - 0.1, 0.15), (0.05, 0.05, 0.15, w - 0.1), (w - 0.2, 0.05, 0.15, w - 0.1)):
-        b.box(x, y, 0.15 * M, sx, sy, 1.6 * M, "stone", plaster=True)
-    b.box(0.05, w - 0.2, 0.15 * M, 0.9, 0.15, 1.6 * M, "stone", plaster=True)  # the south wall, a gate in it
-    b.box(w - 1.15, w - 0.2, 0.15 * M, 1.0, 0.15, 1.6 * M, "stone", plaster=True)
-    for x in (0.4, 1.5, 2.6):  # the shed's posts
-        b.column(x, 1.25, 0.15 * M, 0.06, 2.6 * M, "wood", sides=6)
-    b.prism(0.1, 0.1, 2.75 * M, w - 0.2, 1.3, 0.9 * M, "roof_patina", along_x=True)  # stores: copper-patina tiles (R-018)
-    b.box(0.5, 1.7, 0.15 * M, 0.35, 0.3, 0.5 * M, "wood", loose=True)  # crates in the yard
-    b.box(0.9, 1.75, 0.15 * M, 0.3, 0.3, 0.4 * M, "wood", loose=True)
-    for i, x in enumerate((1.7, 1.9, 2.1)):  # amphorae
-        b.column(x, 1.85, 0.15 * M, 0.08, 0.6 * M, "roof_tile", sides=8, stage=ROOF if i else WALLS)
-    b.scaffold(height=3.0 * M)
+@model("storehouse", "storehouse", "magazyn: osiem otwartych przegród z towarem widocznym z góry, kantor z dachem z patyny w tylnym narożniku")
+def storehouse(b, rng, story=None):
+    """The storehouse (3 x 3 tiles, 6 x 6 m; data/building_stats.json: 12 workers; Z:68-69; doc 19: 8 slots x 4
+    loads, a sculpture a slot): as the reference lays it (S-008, eZeus ewarehouse.cpp: eight of the nine tiles are
+    its spaces, the ninth the building), eight open bays of 2 x 2 m in low walls, open to the sky so the camera sees
+    every good from above (docs/STYL-BUDOWLI.md ch. 14), and in the back corner (north-west, away from the camera)
+    the clerk's office under a roof of copper-patina tiles (stores, R-018). A bay holds one good: each load a
+    quarter of it, in the good's shape and colour (bo_goods.py); a sculpture the whole bay. Stories (ch. 5):
+    "timber" an office of boards and fences of planks between the bays, a weighing beam at its door; "stone" an
+    office of dressed stone, the bays' walls higher, a stele with the accounts; "crane" a two-storey office with a
+    loft door and a wall crane hoisting a crate from the next bay in a work loop (R-020)."""
+    import bo_goods as GD
+    W = 6.0
+    b.box(t(0.05), t(0.05), 0, t(W - 0.1), t(W - 0.1), t(0.12), "stone", stage=0.02, tint=0.45)
+    b.solid("yard", t(0.05), t(0.05), 0, t(W - 0.05), t(W - 0.05), t(0.12), block="yard")
+    z0 = 0.12
+    # The office in the north-west tile: walls, a door to the porch on its south, a window east; the crane's a
+    # storey higher with a loft door east, toward its crane.
+    hw = 3.2 if story == "crane" else 2.3
+    walls = {"timber": dict(part="wood", block=(1.1, 0.2)), "stone": dict(part="stone", block=(0.55, 0.3))}.get(
+        story, dict(plaster="plaster"))
+    windows = [("e", 0.18, 0.44, 1.0, 0.45)] + ([("e", 0.14, 0.52, 1.95, 0.9)] if story == "crane" else [])
+    _room(b, rng, 0.15, 0.15, 1.6, 1.4, z0, hw, thick=0.3, doors=[("s", 0.45, 0.7, 1.75)], windows=windows,
+          group="office", **walls)
+    D.tiled_roof(b, 0.15, 0.15, 1.6, 1.4, z0 + hw, 0.55, rng, along_x=True, overhang=0.18, tiles="roof_patina",
+                 antefix=b.detail, group="office")
+    # The bays: low walls round each 2 x 2 m tile but the office's, each wall once; a boarded floor.
+    curb = 0.12
+    ch = 0.55 if story == "stone" else 0.38
+    edges = set()
+    bays = [(c, r) for r in range(3) for c in range(3) if (c, r) != (0, 0)]
+    for c, r in bays:
+        x0, y0 = c * 2.0, r * 2.0
+        edges |= {("x", x0, y0), ("x", x0, y0 + 2.0), ("y", x0, y0), ("y", x0 + 2.0, y0)}
+    for axis, ex, ey in sorted(edges):
+        lo, hi = 0.05, W - 0.05
+        if axis == "x":  # along x at y = ey
+            y = min(max(ey - curb / 2, lo), hi - curb)
+            x_a, x_b = max(ex, lo), min(ex + 2.0, hi)
+            if story == "timber":
+                _fence(b, x_a, y + curb / 2, x_b, y + curb / 2, z0, ch + 0.2)
+            else:
+                b.cbox(t(x_a), t(y), t(z0), t(x_b - x_a), t(curb), t(ch), t(0.02), "stone", stage=0.3,
+                       tint=rng.uniform(0.35, 0.6))
+        else:
+            x = min(max(ex - curb / 2, lo), hi - curb)
+            y_a, y_b = max(ey, lo), min(ey + 2.0, hi)
+            if story == "timber":
+                _fence(b, x + curb / 2, y_a, x + curb / 2, y_b, z0, ch + 0.2)
+            else:
+                b.cbox(t(x), t(y_a), t(z0), t(curb), t(y_b - y_a), t(ch), t(0.02), "stone", stage=0.3,
+                       tint=rng.uniform(0.35, 0.6))
+    for slot, (c, r) in enumerate(bays):
+        x0, y0 = c * 2.0, r * 2.0
+        ix, iy = x0 + 0.1 + (0.05 if c == 0 else 0), y0 + 0.1 + (0.05 if r == 0 else 0)
+        iw, idp = x0 + 2.0 - 0.1 - (0.05 if c == 2 else 0) - ix, y0 + 2.0 - 0.1 - (0.05 if r == 2 else 0) - iy
+        b.box(t(ix), t(iy), t(z0), t(iw), t(idp), t(0.03), "dark_wood", stage=0.32, tint=0.45)
+        z = z0 + 0.03
+        for q in range(4):  # one quarter a load: north-west, north-east, south-west, south-east
+            cx0, cy0 = ix + (q % 2) * iw / 2, iy + (q // 2) * idp / 2
+            if not b.detail:
+                b.store = (slot, 99, q + 1)
+                b.box(t(cx0 + 0.04), t(cy0 + 0.04), t(z), t(iw / 2 - 0.08), t(idp / 2 - 0.08), t(0.22), "grain",
+                      stage=0.99)
+                b.store = None
+                continue
+            for good in GD.GOODS:
+                if good == "sculpture":
+                    continue
+                b.store = (slot, GD.code(good), q + 1)
+                GD.cell(b, good, cx0, cy0, z, iw / 2, idp / 2, rng)
+                b.store = None
+        if b.detail:  # a sculpture: the whole bay, one to a bay
+            b.store = (slot, GD.code("sculpture"), 1)
+            GD.sculpture(b, ix + iw / 2, iy + idp / 2, z, rng)
+            b.store = None
+    # The porch before the office's door (y 1.6-1.9): a water jar, the story's thing.
+    D.hydria(b, 1.55, 1.74, scale=0.5, rng=rng, z=z0)
+    if story == "timber":
+        _weighing_beam(b, 0.75, 1.74, z0)
+    elif story == "stone":
+        b.cbox(t(1.05), t(1.62), t(z0), t(0.28), t(0.12), t(0.95), t(0.015), "marble", stage=0.6, tint=0.55)
+        b.prism(t(1.05), t(1.62), t(z0 + 0.95), t(0.28), t(0.12), t(0.06), "marble", stage=0.6)  # the stele's pediment
+        if b.detail:  # its lines of accounts, painted
+            for k in range(5):
+                b.box(t(1.09), t(1.745), t(z0 + 0.35 + k * 0.1), t(0.2), t(0.004), t(0.02), "dark_wood", stage=0.61)
+    elif story == "crane":
+        _storehouse_crane(b, rng, z0, hw)
+    D.ivy(b, 0.15, 0.15, 1.2, 0.3, hw - 0.3, rng, along_x=False, out=-1)
+    b.scaffold(height=t(hw + 0.9))
+
+
+def _fence(b, xa, ya, xb, yb, z, h):
+    """A fence of planks between two bays: posts every metre, two rails, boards along them."""
+    L = math.hypot(xb - xa, yb - ya)
+    n = max(1, round(L / 1.0))
+    ux, uy = (xb - xa) / L, (yb - ya) / L
+    for k in range(n + 1):
+        px, py = xa + ux * L * k / n, ya + uy * L * k / n
+        px = min(max(px, 0.09), 5.91)
+        py = min(max(py, 0.09), 5.91)
+        b.box(t(px - 0.04), t(py - 0.04), t(z), t(0.08), t(0.08), t(h), "wood", stage=0.3, tint=0.45)
+    for zz in (0.12, h - 0.1):
+        if abs(ux) > 0.5:
+            b.box(t(min(xa, xb) + 0.04), t(ya - 0.025), t(z + zz), t(L - 0.08), t(0.05), t(0.07), "wood", stage=0.31)
+        else:
+            b.box(t(xa - 0.025), t(min(ya, yb) + 0.04), t(z + zz), t(0.05), t(L - 0.08), t(0.07), "wood", stage=0.31)
+
+
+def _weighing_beam(b, x, y, z):
+    """A weighing beam by the office door: a post, the beam across it, a pan on chains at each end."""
+    b.box(t(x - 0.04), t(y - 0.04), t(z), t(0.08), t(0.08), t(1.25), "dark_wood", stage=0.6)
+    b.log((t(x - 0.35), t(y), t(z + 1.2)), (t(x + 0.35), t(y), t(z + 1.2)), t(0.025), sides=6, stage=0.6)
+    for s_ in (-1, 1):
+        px = x + s_ * 0.32
+        if b.detail:
+            for k in range(3):
+                a = 2 * math.pi * k / 3
+                b.tube_path([(t(px), t(y), t(z + 1.19)), (t(px + 0.08 * math.cos(a)), t(y + 0.08 * math.sin(a)), t(z + 0.8))],
+                            t(0.005), "iron", sides=4, stage=0.6)
+        b.lathe(t(px), t(y), t(z + 0.76), [(t(0.04), 0), (t(0.1), t(0.04))], "bronze", sides=10 if b.detail else 6,
+                stage=0.6)
+
+
+def _storehouse_crane(b, rng, z0, hw):
+    """The crane story's big thing (R-020): a wall crane over the office's loft door: a beam out east from the wall
+    top over the next bay, a brace under it, a pulley at its end; its rope lifts a crate from that bay to the door,
+    the crate runs in on the beam, the empty rope comes down again (10 s). Groups: 1 the rope, 2 the crate."""
+    from mathutils import Matrix
+    wall_x, y = 1.75, 0.85  # the office's east face; the loft door's middle
+    top = z0 + hw - 0.15
+    px = 3.0  # the pulley, over the bay (1, 0)
+    b.box(t(wall_x - 0.1), t(y - 0.07), t(top - 0.08), t(px + 0.12 - wall_x), t(0.14), t(0.14), "dark_wood", stage=0.62)
+    b.log((t(wall_x), t(y), t(top - 0.8)), (t(wall_x + 0.75), t(y), t(top - 0.05)), t(0.04), sides=6, stage=0.62)
+    b.log((t(px), t(y - 0.06), t(top - 0.12)), (t(px), t(y + 0.06), t(top - 0.12)), t(0.06), sides=10 if b.detail else 6,
+          stage=0.63)
+    floor = z0 + 0.03
+    crate_h = 0.4
+    b.loop = 1
+    b.tube_path([(t(px), t(y), t(top - 0.15)), (t(px), t(y), t(floor + crate_h + 0.12))], t(0.012), "rope", sides=5,
+                stage=0.9)
+    b.loop = 2
+    b.cbox(t(px - 0.25), t(y - 0.22), t(floor), t(0.5), t(0.44), t(crate_h), t(0.02), "wood", stage=0.9, tint=0.55)
+    if b.detail:
+        for zz in (0.06, crate_h - 0.1):
+            b.box(t(px - 0.26), t(y - 0.23), t(floor + zz), t(0.52), t(0.46), t(0.04), "dark_wood", stage=0.9)
+    b.lathe(t(px), t(y), t(floor + crate_h), [(t(0.02), 0), (t(0.02), t(0.12))], "iron", sides=6, stage=0.9)
+    b.loop = None
+    period = 10.0
+    door_z = z0 + 1.95  # the loft door's sill
+    lift = t(door_z - floor)
+    run = t(px - wall_x - 0.1)
+    pulley = (t(px), -t(y), t(top - 0.15))
+    rope_len = t(top - 0.15 - (floor + crate_h + 0.12))
+
+    def ease(f):
+        f = min(max(f, 0.0), 1.0)
+        return f * f * (3 - 2 * f)
+
+    def pose(time):
+        tt = time % period
+        h = lift * (ease(tt / 3.0) if tt < 6.0 else 1.0 - ease((tt - 7.0) / 2.5))
+        slide = run * (ease((tt - 3.2) / 2.0) if tt < 6.0 else 0.0)  # in along the beam to the door
+        k = max((rope_len - h) / rope_len, 0.02)
+        rope = Matrix.Translation((-slide, 0, 0)) @ Matrix.Translation(pulley) @ Matrix.Diagonal((1, 1, k, 1)) @ \
+            Matrix.Translation(tuple(-c for c in pulley))
+        crate = Matrix.Translation((-slide, 0, h))
+        if 5.4 < tt < 9.4:  # taken in at the door; a new crate waits in the bay
+            centre = (t(px) - slide, -t(y), t(floor + 0.2) + h)
+            crate = Matrix.Translation(centre) @ Matrix.Diagonal((0.001, 0.001, 0.001, 1)) @ Matrix.Translation(
+                tuple(-c for c in centre)) @ crate
+        return {1: rope, 2: crate}
+    b.loop_anim = (period, pose)
 
 
 @model("observatory", "observatory", "obserwatorium atlantydzkie: kamienny bęben, kopuła i luneta obracają się, gdy pracuje")
@@ -913,7 +1070,14 @@ import bo_fountain as _F
 for _story, _note in _F.STORIES.items():
     MODELS["fountain_" + _story] = ((lambda b, rng, story=_story: fountain(b, rng, story)), "fountain",
                                     MODELS["fountain"][2] + "; historia: " + _note)
-RUINED = ("granary", "granary_timber", "granary_stone", "granary_crane",
+STOREHOUSE_STORIES = {"timber": "drewniany: kantor z desek, płoty między przegrodami, waga przy drzwiach",
+                      "stone": "kamienny: kantor z ciosów, wyższe murki, stela z rachunkami",
+                      "crane": "z żurawiem: piętrowy kantor z drzwiami na strych i żurawiem ściennym"}
+for _story, _note in STOREHOUSE_STORIES.items():
+    MODELS["storehouse_" + _story] = ((lambda b, rng, story=_story: storehouse(b, rng, story)), "storehouse",
+                                      MODELS["storehouse"][2] + "; historia: " + _note)
+RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_crane",
+          "granary", "granary_timber", "granary_stone", "granary_crane",
           "fountain", "fountain_bowls", "fountain_dolphin", "fountain_amphora")  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
@@ -926,7 +1090,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = A.footprint(building)
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain") else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse") else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             A.reset()
             level = int(name.split("_")[2]) if name.startswith("common_housing_") else 0

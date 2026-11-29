@@ -217,10 +217,10 @@ func _process(_d: float) -> bool:
 	check(fell, "a modelled house to fall")
 	# A granary's 8 bins (doc 19: 8 slots x 4 loads; a fixed order, 2026-11-28): each food in as many slots as its
 	# loads need, the last one part full, in the order of data/goods.json; what does not fit is not shown.
-	var unpack := func(v: Vector2) -> Array:
+	var unpack := func(v: Vector4) -> Array:
 		var out := []
 		for slot in 8:
-			var code: int = (int(v[slot / 4]) >> (6 * (slot % 4))) & 63
+			var code: int = (int(v[slot / 2]) >> (8 * (slot % 2))) & 255
 			out.append([code / 5 - 1, code % 5])
 		return out
 	var bins: Array = unpack.call(game.store_slots({"fish": 8, "wheat": 6, "cheese": 3}))
@@ -229,6 +229,12 @@ func _process(_d: float) -> bool:
 	bins_ok = bins_ok and full.all(func(x): return x == [0, 4])
 	bins_ok = bins_ok and unpack.call(game.store_slots({})).all(func(x): return x == [-1, 0])
 	check(bins_ok, "a granary's bins: foods in their order, 4 loads a bin, part full last, overflow hidden: %s" % [bins])
+	# A storehouse's bays: its goods in their order (data/goods.json), a sculpture a bay to itself (doc 19).
+	var bays: Array = unpack.call(game.store_slots({"wood": 5, "sculpture": 2, "wheat": 1}, game.STOREHOUSE_ORDER))
+	var wood: int = game.STORE_GOODS.find("wood")
+	var sculpt: int = game.STORE_GOODS.find("sculpture")
+	check(bays == [[0, 1], [wood, 4], [wood, 1], [sculpt, 1], [sculpt, 1], [-1, 0], [-1, 0], [-1, 0]],
+		"a storehouse's bays: goods in their order, a sculpture a bay: %s" % [bays])
 	# A granary that falls gets its own ruin (R-018 point 10).
 	var granary_seen := false
 	for b in game.sim.get_buildings():
@@ -265,6 +271,14 @@ func _process(_d: float) -> bool:
 		check(game._model(fname) != null and game._model(fname + "_lod1") != null and game._model(fname + "_ruin") != null,
 			"fountain model, far view and ruin: " + fname)
 	check(fstories.size() == 3, "the three fountain stories all occur")
+	var sstories := {}  # the storehouse's stories: timber, stone, crane (its work loop, R-020)
+	for id in 30:
+		var sname: String = game._model_name("storehouse", 0, id)
+		sstories[sname] = true
+		check(game._model(sname) != null and game._model(sname + "_lod1") != null and game._model(sname + "_ruin") != null,
+			"storehouse model, far view and ruin: " + sname)
+	check(sstories.size() == 3, "the three storehouse stories all occur")
+	check(game._model_material("storehouse_crane") != game._building_material(), "the crane storehouse has its work loop")
 	# Slopes in the picture (L-099): a ramp rises a level over its tile, a half slope's halves half a level each.
 	var rs: Dictionary = game.tile_slope(2)
 	var hl: Dictionary = game.tile_slope(6)
