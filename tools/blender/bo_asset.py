@@ -76,6 +76,14 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("wine", (0.52, 0.14, 0.22)),
     ("orichalc", (0.88, 0.52, 0.30)),
     ("black_marble", (0.22, 0.22, 0.27)),
+    # The squares' coloured slabs (docs/STYL-BUDOWLI.md ch. 2 "Posadzki": violet, rose, turquoise, green, set with the
+    # first square, the agora, 2026-11-29) and two more awning colours for the stalls (ch. 18).
+    ("porphyry", (0.52, 0.30, 0.38)),
+    ("rose_stone", (0.88, 0.64, 0.58)),
+    ("teal_stone", (0.36, 0.62, 0.62)),
+    ("green_stone", (0.44, 0.60, 0.46)),
+    ("saffron_cloth", (0.93, 0.74, 0.30)),
+    ("purple_cloth", (0.64, 0.40, 0.66)),
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 
@@ -185,7 +193,10 @@ class Builder:
 
     # A good the house keeps (data.h HouseGood): its props show only while the house holds it. Stored in UV1.x as
     # -1 - index (the pivot of animated parts is >= 0), read by building.gdshader.
-    GOODS = {"food": 0, "fleece": 1, "olive_oil": 2, "wine": 3}
+    GOODS = {"food": 0, "fleece": 1, "olive_oil": 2, "wine": 3,
+             # a stall's goods (boot.gd stall_goods, from its stall_units): armour, horses, each food on its own
+             "armor": 4, "horses": 5, "wheat": 6, "carrots": 7, "onions": 8, "cheese": 9, "fish": 10, "urchins": 11,
+             "pork": 12, "meat": 13, "oranges": 14}
     good = None
     # A storage building's slot (granary: 8 bins): (slot, food, load) tags a prop that shows while that slot
     # holds that food with at least that many loads: UV2.x = -(1000 + slot*100 + food*10 + load), read by

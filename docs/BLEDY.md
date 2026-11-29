@@ -30,6 +30,13 @@ Brak.
 
 ## Naprawione
 
+### B-029 [S2] Kolory palety dodane po 47. wychodziły czarne
+- Status: naprawione (przed commitem, przy agorze 2026-11-29)
+- Miejsce i liczba wystąpień: `game/shaders/building.gdshader`, odczyt części: `clamp(..., 0, 46)`; każdy kolor od 47 (kamienie posadzki agory, markizy szafranowa i purpurowa).
+- Dowód: zrzut gry, posadzka agory w czarnych łatach, pasy markizy stoiska z winem czarne; `check_models` i `test_shaders` przechodziły.
+- Test "co dziś pada": `check_models.py` sprawdza, że shader przycina numer koloru do `PALETTE.length() - 1`; ze stałą 46 zgłasza naruszenie.
+- Przyczyna: stała z ostatnim numerem palety wpisana ręcznie przy palecie 47 kolorów; poszerzenie palety jej nie zmieniło.
+
 ### B-028 [S3] Zepsuty shader budynku przechodził testy bez okna
 - Status: naprawione (luka w testach)
 - Miejsce i liczba wystąpień: `game/shaders/building.gdshader`, raz przy przebudowie palety magazynu (przecinki palety w komentarzach, 2026-11-29); wyłapał go dopiero zrzut.

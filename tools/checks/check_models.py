@@ -5,7 +5,7 @@
     and COLOR_0 (the masks of the building's parameters);
   - the mesh lies on the ground inside its footprint from data/building_stats.json (x 0..w, z 0..h, y >= 0);
   - the palette of tools/blender/bo_asset.py matches PALETTE in game/shaders/building.gdshader, and so does
-    PALETTE_SIZE (the UV slots);
+    PALETTE_SIZE (the UV slots); the shader reads every colour of it (B-029);
   - triangles within the budget: the close view (LOD0) at most 120 000, the far view (LOD1) at most 5 000 (owner, 2026-11-28)
     (hundreds of houses at once on the phone, docs/07-TECHNOLOGIA.md).
 Exit code 1 on any violation. Usage: python3 tools/checks/check_models.py [repo_root]
@@ -119,6 +119,12 @@ def main():
         errors.append(f"PALETTE_SIZE differs: blender {size_b and size_b.group(1)} shader {size_s and size_s.group(1)}")
     elif len(pb) > int(size_b.group(1)):
         errors.append(f"{len(pb)} colours do not fit PALETTE_SIZE {size_b.group(1)}")
+    # B-029: the shader read a part through a clamp to a fixed last index (46), so the colours added after it
+    # came out black; the clamp must follow the palette's own length.
+    shader = (root / "game" / "shaders" / "building.gdshader").read_text()
+    for m in re.finditer(r"clamp\(int\(UV\.x \* float\(PALETTE_SIZE\)\), 0, (.+?)\);", shader):
+        if m.group(1).strip() != "PALETTE.length() - 1":
+            errors.append(f"building.gdshader clamps the palette part to {m.group(1).strip()}, not PALETTE.length() - 1")
     if [n for n, _ in pb] != [n for _, n in ps]:
         errors.append(f"palette names differ: blender {[n for n, _ in pb]} shader {[n for _, n in ps]}")
     else:

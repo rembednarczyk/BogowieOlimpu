@@ -646,7 +646,7 @@ func _add_building(e: Dictionary) -> void:
 		_add_layers(node, e, mat)
 	elif e["building_type"] == "ruins" and _add_ruin(node, e):
 		pass
-	elif e["parent"] == 0 and _model(_model_name(e["building_type"], e.get("house_level", 0), e["id"])) != null:
+	elif _model(_model_name(e["building_type"], e.get("house_level", 0), e["id"])) != null:  # stalls too (their slot)
 		var mi := MeshInstance3D.new()  # the building's model, its state set by _update_looks
 		mi.name = "Model"
 		mi.mesh = _view_mesh(_model_name(e["building_type"], e.get("house_level", 0), e["id"]))
@@ -884,17 +884,77 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 	var h: float = e.get("height", 1)
 	var centre := Vector3(e["x"] + w / 2.0, 0, e["y"] + h / 2.0)
 	var basis := Basis()
+	var turn := 0
 	if e["building_type"] == "common_housing":
-		var turn := house_turn(e["id"], door_turns(e["x"], e["y"], int(w), int(h)))
-		mi.set_meta("turn", turn)
+		turn = house_turn(e["id"], door_turns(e["x"], e["y"], int(w), int(h)))
 		basis = Basis(Vector3.UP, turn * PI / 2.0).scaled(Vector3.ONE * house_scale(e["id"]))
-	mi.transform = Transform3D(basis, centre - basis * Vector3(w / 2.0, 0, h / 2.0))
+	elif e["building_type"] in AGORAS:
+		turn = agora_turn(e["x"], e["y"], int(w), int(h))
+		basis = Basis(Vector3.UP, turn * PI / 2.0)
+	elif e["building_type"] in STALL_STORIES:
+		turn = stall_turn(e["x"], e["y"], e.get("parent", 0))
+		basis = Basis(Vector3.UP, turn * PI / 2.0)
+	mi.set_meta("turn", turn)
+	var mw := w if turn % 2 == 0 else h  # the model's own footprint: a quarter turn swaps it
+	var mh := h if turn % 2 == 0 else w
+	mi.transform = Transform3D(basis, centre - basis * Vector3(mw / 2.0, 0, mh / 2.0))
+
+# The agora and its stalls (docs/STYL-BUDOWLI.md ch. 18). An agora's model has its lanes along x and its road lane
+# at x 4-6 m (the third lane); a turn by k quarters counter-clockwise from above takes the model's +x to east,
+# north, west, south for k = 0, 1, 2, 3 and its +y (a stall's front) to south, east, north, west.
+const AGORAS := ["common_agora", "grand_agora"]
+const STALL_STORIES := {"food_vendor_stall": true, "fleece_vendor_stall": true, "oil_vendor_stall": true,
+	"wine_vendor_stall": true, "arms_vendor_stall": true, "horse_trainer_stall": true}
+
+# Lying 3 (or 5) wide and 6 long: the road lane on the third column from the west (k 0) or the east (k 2); lying 6
+# long and 3 wide: on the third row from the north (k 3) or the south (k 1).
+func agora_turn(x: int, y: int, w: int, h: int) -> int:
+	if w <= h:
+		return 0 if _road_at(x + 2, y) else 2
+	return 3 if _road_at(x, y + 2) else 1  # k 3: the model's x 4-6 m on the third row from the north
+
+# A stall faces its agora's road (the side of its 2 x 2 slot where a road of its own agora, `agora`, runs along;
+# another street by the agora does not turn it) when that road lies on the camera's side (south, east). When it
+# lies beyond (north, west), the stall turns its front to the camera and its awning to the road: an awning 2.25 m
+# high would hide the counter and every good behind it from the camera, which looks from the south-east
+# (docs/STYL-BUDOWLI.md ch. 18, the goods seen from above, ch. 14).
+func stall_turn(x: int, y: int, agora: int = 0) -> int:
+	var k := stall_road_side(x, y, agora)
+	return k if k < 2 else k - 2
+
+func stall_road_side(x: int, y: int, agora: int = 0) -> int:
+	var sides := [[Vector2i(x, y + 2), Vector2i(x + 1, y + 2)], [Vector2i(x + 2, y), Vector2i(x + 2, y + 1)],
+		[Vector2i(x, y - 1), Vector2i(x + 1, y - 1)], [Vector2i(x - 1, y), Vector2i(x - 1, y + 1)]]
+	var any_road := -1
+	for k in 4:
+		for p in sides[k]:
+			if _road_at(p.x, p.y):
+				if agora != 0 and sim.get_tile(p.x, p.y)["building"] == agora:
+					return k
+				any_road = k if any_road < 0 else any_road
+	return maxi(any_road, 0)
+
+# The goods a stall shows (tools/blender/bo_asset.py Builder.GOODS): each it holds, each food on its own.
+const STALL_GOODS := {"fleece": 1, "olive_oil": 2, "wine": 3, "armor": 4, "horses": 5, "wheat": 6, "carrots": 7,
+	"onions": 8, "cheese": 9, "fish": 10, "urchins": 11, "pork": 12, "meat": 13, "oranges": 14}
+
+static func stall_goods(units: Dictionary) -> int:
+	var bits := 0
+	for g in units:
+		if units[g] > 0 and STALL_GOODS.has(g):
+			bits |= 1 << STALL_GOODS[g]
+			if STALL_GOODS[g] >= 6:
+				bits |= 1  # a food
+	return bits
 
 # A house takes the model of its level and story, else of its level, else of the highest level below it that has
 # one; other buildings the model of their type.
 # Other buildings with stories (docs/STYL-BUDOWLI.md ch. 5): picked from the id the same way, kept for good.
 const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": ["bowls", "dolphin", "amphora"],
-	"storehouse": ["timber", "stone", "crane"]}
+	"storehouse": ["timber", "stone", "crane"], "food_vendor_stall": STALL_STORY_NAMES,
+	"fleece_vendor_stall": STALL_STORY_NAMES, "oil_vendor_stall": STALL_STORY_NAMES, "wine_vendor_stall": STALL_STORY_NAMES,
+	"arms_vendor_stall": STALL_STORY_NAMES, "horse_trainer_stall": STALL_STORY_NAMES}
+const STALL_STORY_NAMES := ["family", "foreign", "festive"]
 
 static func building_story(type: String, id: int) -> String:
 	var stories: Array = BUILDING_STORIES.get(type, [])
@@ -981,6 +1041,8 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 		var stock: Array = b["house_goods"]
 		for g in mini(stock.size(), 4):
 			held |= (1 << g) if stock[g] > 0 else 0
+	if b.has("stall_units"):  # a stall: what it has to sell (Z:70-72)
+		held = stall_goods(b["stall_units"])
 	mi.set_instance_shader_parameter("goods", float(held))
 	if b.has("stock_loads") and b.get("type", "") in ["granary", "storehouse"]:
 		var order: Array = FOOD_ORDER if b["type"] == "granary" else STOREHOUSE_ORDER

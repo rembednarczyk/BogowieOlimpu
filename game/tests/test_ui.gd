@@ -298,6 +298,39 @@ func _process(_d: float) -> bool:
 		roads_ok = roads_ok and game.road_shown.get(i, -1.0) == want
 		paved += 1 if want == 2.0 else 0
 	check(roads_ok, "every road tile shows its look by the appeal (%d paved of %d)" % [paved, game.road_tiles.size()])
+	# Agoras and stalls (docs/STYL-BUDOWLI.md ch. 18): every model and its far view; a stall's goods from its units;
+	# each agora's road lane (the model's x 4-6 m) on the road; each stall turned to its road, or to the camera.
+	for kind in ["common_agora", "grand_agora"]:
+		check(game._model(kind) != null and game._model(kind + "_lod1") != null, "agora model and far view: " + kind)
+	for kind in game.STALL_STORIES:
+		for story in game.STALL_STORY_NAMES:
+			check(game._model(kind + "_" + story) != null and game._model(kind + "_" + story + "_lod1") != null,
+				"stall model and far view: %s_%s" % [kind, story])
+	check(game.stall_goods({"wheat": 5, "olive_oil": 0, "fleece": 3}) == (1 | 1 << 6 | 1 << 1)
+		and game.stall_goods({}) == 0 and game.stall_goods({"armor": 1, "horses": 2}) == (1 << 4 | 1 << 5),
+		"a stall's goods from its units")
+	var agoras := 0
+	var lanes_ok := true
+	var stalls := 0
+	var stalls_ok := true
+	for b in game.sim.get_buildings():
+		var node: Node3D = game.building_nodes.get(b["id"])
+		if node == null or not node.has_node("Model"):
+			continue
+		var mi: MeshInstance3D = node.get_node("Model")
+		if b["type"] in game.AGORAS:
+			agoras += 1
+			for along in [1.0, 6.0, 11.0]:  # the road lane's middle (x 5 m) along the model
+				var p: Vector3 = mi.transform * Vector3(2.5, 0, along / 2.0)
+				lanes_ok = lanes_ok and game._road_at(int(floor(p.x)), int(floor(p.z)))
+		elif game.STALL_STORIES.has(b["type"]):
+			stalls += 1
+			var side: int = game.stall_road_side(b["x"], b["y"], b["parent"])
+			var want: int = side if side < 2 else side - 2
+			stalls_ok = stalls_ok and mi.get_meta("turn") == want \
+				and int(mi.get_instance_shader_parameter("goods")) == game.stall_goods(b.get("stall_units", {}))
+	check(agoras > 0 and lanes_ok, "every agora's road lane lies on the road (%d agoras)" % agoras)
+	check(stalls > 0 and stalls_ok, "every stall faces its road or the camera, and shows the goods it holds (%d)" % stalls)
 	# Roadblocks (docs/STYL-BUDOWLI.md ch. 17): every roadblock tile carries its model, laid across its road, in its
 	# story; both stories occur and each has its far view.
 	var rstories := {}

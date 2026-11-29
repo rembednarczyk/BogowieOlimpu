@@ -81,6 +81,12 @@ MATERIALS = {
     "grape": dict(cls="food", thickness=0.02, density=1050, coat=False, shape="bunches of grapes in a basket"),
     "orichalc": dict(cls="metal", thickness=0.04, density=8500, coat=False, shape="an orichalc ingot (Atlantis)"),
     "black_marble": dict(cls="masonry", thickness=0.14, density=2750, coat=False, shape="a black marble block"),
+    "porphyry": dict(cls="masonry", thickness=0.14, density=2800, coat=False, shape="porphyry slab, violet (a square's pattern)"),
+    "rose_stone": dict(cls="masonry", thickness=0.14, density=2650, coat=False, shape="rose limestone slab (a square's pattern)"),
+    "teal_stone": dict(cls="masonry", thickness=0.14, density=2700, coat=False, shape="turquoise stone slab (a square's pattern)"),
+    "green_stone": dict(cls="masonry", thickness=0.14, density=2750, coat=False, shape="green stone slab (a square's pattern)"),
+    "saffron_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, shape="dyed cloth (saffron), an awning"),
+    "purple_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, shape="dyed cloth (purple), an awning"),
     # What fills vessels and sacks
     "grain": dict(cls="loose", thickness=0.0, density=750, coat=False, shape="grain in bulk; spills, does not tumble"),
     "water": dict(cls="liquid", thickness=0.0, density=1000, coat=False, shape="water; drains away when it falls"),

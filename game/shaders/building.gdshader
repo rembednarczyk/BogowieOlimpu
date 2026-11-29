@@ -43,7 +43,7 @@ mat4 baked(sampler2D frames, int c, int f0, int f1, float w) {
 }
 
 const int PALETTE_SIZE = 64;  // the UV slots (tools/blender/bo_asset.py); PALETTE holds the colours in use
-const vec3 PALETTE[47] = vec3[47](
+const vec3 PALETTE[53] = vec3[53](
 	vec3(0.96, 0.91, 0.80),  // plaster
 	vec3(0.82, 0.77, 0.66),  // stone
 	vec3(0.82, 0.40, 0.26),  // roof_tile
@@ -90,7 +90,13 @@ const vec3 PALETTE[47] = vec3[47](
 	vec3(0.50, 0.24, 0.54),  // grape
 	vec3(0.52, 0.14, 0.22),  // wine
 	vec3(0.88, 0.52, 0.30),  // orichalc
-	vec3(0.22, 0.22, 0.27)  // black_marble
+	vec3(0.22, 0.22, 0.27),  // black_marble
+	vec3(0.52, 0.30, 0.38),  // porphyry
+	vec3(0.88, 0.64, 0.58),  // rose_stone
+	vec3(0.36, 0.62, 0.62),  // teal_stone
+	vec3(0.44, 0.60, 0.46),  // green_stone
+	vec3(0.93, 0.74, 0.30),  // saffron_cloth
+	vec3(0.64, 0.40, 0.66)  // purple_cloth
 );
 const int STONE = 1;
 const int WATER = 6;
@@ -187,7 +193,7 @@ void fragment() {
 	if (v_hidden > 0.5) {
 		discard;
 	}
-	int part = clamp(int(UV.x * float(PALETTE_SIZE)), 0, 46);
+	int part = clamp(int(UV.x * float(PALETTE_SIZE)), 0, PALETTE.length() - 1);  // every colour of the palette
 	vec3 base = pow(PALETTE[part], vec3(2.2));  // the palette is in sRGB, ALBEDO linear
 	if (v_food >= 0) {
 		part = FOOD_PART[clamp(v_food, 0, 20)];

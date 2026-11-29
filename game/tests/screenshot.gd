@@ -6,7 +6,7 @@ extends SceneTree
 var frames_left := 10
 var out_path := "user://shot.png"
 var speed := 0.0  # ticks per second of the demo; 0 keeps the scene default
-var build_view := 0  # 1: a category column open, 2: houses dragged as a rectangle (E7), 3: the city report, 4: the army, 5: the world, 6: monuments layer by layer (P:26-28), 16: the demo's roadblocks
+var build_view := 0  # 1: a category column open, 2: houses dragged as a rectangle (E7), 3: the city report, 4: the army, 5: the world, 6: monuments layer by layer (P:26-28), 16: the demo's roadblocks, 17: agoras and stalls
 var demo := ""  # demo=atlantis_gods and the like
 var zoom := 0.0
 var at := Vector2(-1, -1)
@@ -203,6 +203,35 @@ func _process(_delta: float) -> bool:
 				mi.set_instance_shader_parameter("store", node.store_slots(rows[i][1], node.STOREHOUSE_ORDER))
 			if zoom == 0.0:
 				node.cam_target = Vector3(9, 0, 34)
+				node.cam.size = 14.0
+				node._place_camera()
+		elif build_view == 17:  # agoras and stalls (tools/blender/bo_market.py, docs/STYL-BUDOWLI.md ch. 18): a grand
+			# agora with the six kinds of stall, a common one with the three stories of the oil stall, an empty one;
+			# every good shown
+			node.ui.visible = false
+			var sets := [["grand_agora", Vector2(2, 28), [["food_vendor_stall_family", 0, 0], ["fleece_vendor_stall_foreign", 0, 2],
+				["oil_vendor_stall_festive", 0, 4], ["wine_vendor_stall_family", 3, 0], ["arms_vendor_stall_foreign", 3, 2],
+				["horse_trainer_stall_festive", 3, 4]]],
+				["common_agora", Vector2(9, 28), [["oil_vendor_stall_family", 0, 0], ["oil_vendor_stall_foreign", 0, 2],
+				["oil_vendor_stall_festive", 0, 4]]], ["common_agora", Vector2(14, 28), []]]
+			for set in sets:
+				var base := MeshInstance3D.new()
+				base.mesh = node._model(set[0])
+				base.material_override = node._building_material()
+				base.position = Vector3(set[1].x, 0, set[1].y)
+				node.add_child(base)
+				node._set_look(base, {"age_days": 40})
+				for st in set[2]:
+					var mi := MeshInstance3D.new()
+					mi.mesh = node._model(st[0])
+					mi.material_override = node._building_material()
+					var basis := Basis(Vector3.UP, PI / 2.0)  # front east, toward the road lane (and the camera)
+					mi.transform = Transform3D(basis, Vector3(set[1].x + st[1] + 1, 0, set[1].y + st[2] + 1) - basis * Vector3(1, 0, 1))
+					node.add_child(mi)
+					node._set_look(mi, {"age_days": 40, "workers": 4})
+					mi.set_instance_shader_parameter("goods", 32767.0)
+			if zoom == 0.0:
+				node.cam_target = Vector3(9.5, 0, 31)
 				node.cam.size = 14.0
 				node._place_camera()
 		elif build_view == 16:  # the demo's roadblocks (docs/STYL-BUDOWLI.md ch. 17): at the foot of the hill's two

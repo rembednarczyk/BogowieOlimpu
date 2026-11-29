@@ -1110,6 +1110,23 @@ STOREHOUSE_STORIES = {"timber": "drewniany: kantor z desek, płoty między przeg
 for _story, _note in STOREHOUSE_STORIES.items():
     MODELS["storehouse_" + _story] = ((lambda b, rng, story=_story: storehouse(b, rng, story)), "storehouse",
                                       MODELS["storehouse"][2] + "; historia: " + _note)
+import bo_market as _M
+
+
+@model("common_agora", "common_agora", "agora zwykła: plac z płyt wapienia z barwnym wzorem na 3 stoiska, droga wzdłuż boku")
+def common_agora(b, rng):
+    _M.agora(b, rng, grand=False)
+
+
+@model("grand_agora", "grand_agora", "wielka agora: plac z płyt wapienia z barwnym wzorem na 6 stoisk, droga przez środek")
+def grand_agora(b, rng):
+    _M.agora(b, rng, grand=True)
+
+
+for _stype, _good in _M.STALLS.items():
+    for _story, _note in _M.STORIES.items():
+        MODELS[_stype + "_" + _story] = ((lambda b, rng, st=_stype, story=_story: _M.stall(b, rng, st, story)), _stype,
+                                         "stoisko (%s); historia: %s" % (_good, _note))
 import bo_roadblock as _R
 
 
@@ -1135,7 +1152,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = A.footprint(building)
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock") else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora") or building in _M.STALLS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             A.reset()
             level = int(name.split("_")[2]) if name.startswith("common_housing_") else 0
