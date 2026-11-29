@@ -88,6 +88,9 @@ Pamięć projektu między sesjami. Nowe wpisy na górze sekcji. Nieaktualne ozna
 - Polecenie właściciela: "Teraz budujemy blokadę drogi".
 - Decyzja wykonawcza: niska przeszkoda między dwoma kamiennymi słupkami w połowie kafla, wysokość pasa, jak obrazek oryginału (S-008, eZeus `eroad.cpp`, 58 × 30 px przy kaflu 30 px); historie szlaban, kozły (herma usunięta tego samego dnia); obrót w poprzek drogi i historia z numeru kafla w `boot.gd`, bo w rdzeniu blokada to cecha kafla. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 17.
 
+### 2026-11-29: Lecznica: hala z portykiem, podwórze, kocioł w pętli
+Właściciel wybrał lecznicę jako następny budynek (rekomendacja: ostatni budynek higieny i bezpieczeństwa). Wzorzec (S-008): niska, rozległa zabudowa wokół podwórza i mała nakładka w pętli; nasza hala chorych z portykiem doryckim, podwórze w murku, kocioł z mieszadłem (4 s), źródło z wylotem z brązu, laska z wężem; trzy historie: zielarski, kąpielowy, wotywny. `docs/STYL-BUDOWLI.md` rozdz. 23. Przy okazji pręgierz strażnicy obniżony (deska na 1,0 m, właściciel).
+
 ### 2026-11-29: Strażnica: wieża z galerią i proporzec w pętli
 Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka trójkę bezpieczeństwa z fontanną i biurem utrzymania). Wzorzec (S-008): niska wieża i wysoka nakładka w pętli 54 klatek; nasza wieża z galerią obserwacyjną, proporzec na maszcie (2,25 s = 54 klatki), trzy historie: zbrojny, ognisko straży, dyby. `docs/STYL-BUDOWLI.md` rozdz. 22.
 

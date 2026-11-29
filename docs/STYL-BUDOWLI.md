@@ -124,6 +124,7 @@ Zasada: wariant opowiada, kto w budynku mieszka albo pracuje. Zmienia akcenty ko
 |---|---|---|
 | Domy zwykłe (przyjęte) | pasterze, garncarze, ogrodnicy i pszczelarze | wełna, markiza z garnkami, winorośl |
 | Domy elity | rodzina atlety, kupiec morski, kapłańska rodzina | mała palestra z dyskami; żagiel jako markiza i amfory transportowe; ołtarzyk i herma przy bramie |
+| Lecznica (przyjęte 2026-11-29, `infirmary_<historia>`, rozdz. 23) | zielarski, kąpielowy, wotywny | grządki ziół i stojak z pękami; kamienna wanna i ręczniki na sznurze; półki z wotami i marmurowa stela |
 | Strażnica (przyjęte 2026-11-29, `watchpost_<historia>`, rozdz. 22) | zbrojny, ognisko straży, dyby | stojak z włóczniami i tarcze z brązu; żelazny kosz z żarem i sąg; dyby na pomoście i bielona tablica ogłoszeń |
 | Biuro utrzymania (przyjęte 2026-11-29, `maintenance_office_<historia>`, rozdz. 21) | strażacki, budowlany, warsztatowy | stojak ze skórzanymi wiadrami i dzban wody; belki, drabina i koryto z wapnem; stół ciesielski i beczka z narzędziami |
 | Gospodarstwa (przyjęte 2026-11-29, `<rodzaj>_farm_<historia>`, rozdz. 19) i sady | stara zagroda, młode gospodarstwo, zamożny gospodarz | stóg i żuraw studni przy pracy (pętla, rozdz. 15); nowy płot i sadzonki; wóz, bogata brama, dach z dachówki i ceglany murek |
@@ -492,6 +493,21 @@ Mechanika bez zmian (`docs/gameplay/07-higiena-bezpieczenstwo.md`, `data/buildin
 7. Budżet: z bliska 44-45 tys. trójkątów (limit 120 tys.), z daleka 2,7-2,9 tys. (limit 5 tys.); ruina 45-46 tys.
 8. Zawalenie (rozdz. 13): każda historia ma ruinę (`watchpost_<historia>_ruin`).
 9. Zrzut: `screenshot.gd ... build_view=21` (trzy historie przy pracy, widoki z daleka, ruiny).
+
+## 23. Lecznica (przyjęte 2026-11-29)
+
+Mechanika bez zmian (Z:84-85, `docs/gameplay/07-higiena-bezpieczenstwo.md`, `data/building_stats.json`): 4×4 przy drodze, 11 pracowników, ryzyko pożaru i zawalenia; uzdrowiciele (healer, 27 klatek chodu, `docs/gameplay/17-czas-i-ruch.md`) dbają o higienę domów, która razem z jedzeniem chroni przed zarazą; ludzie chcą być w zasięgu uzdrowiciela, ale nie mieszkać obok (ujemna atrakcyjność). Wzorzec z oryginału (S-008, eZeus `buildings/ehospital.cpp`, `spriteData/hospital30.h`, analiza bez kopiowania): obraz 238×137 px przy kaflu 30 px, tylko około 18 px nad rombem, czyli niska, rozległa zabudowa wokół podwórza; nakładka 79×62 px w pętli 12 klatek z boku budynku: mała rzecz przy pracy.
+
+1. Plan 8 × 8 m (`tools/blender/bo_infirmary.py`): z tyłu niska hala chorych 7 × 2,2 m z ciosów niebieskoszarego kamienia (`stone_cool`, budynki publiczne, rozdz. 2), mur 2,3 m na cokole 0,3 m, drzwi 0,9 × 1,75 m pośrodku z wieńcem nad nimi, okna na południe, wschód, zachód i małe od północy. Przed nią portyk: posadzka (stylobat), sześć kolumn doryckich, środkowe przęsło 1,3 m przed drzwiami, architraw z meandrem na licu i z powrotami do hali na obu końcach, jeden dach z dachówki łupkowej (`roof_slate`) nad halą i portykiem, z antefiksami i akroteriami, szczyty z kamienia; kalenica około 3,4 m.
+2. Podwórze w niskim murze z ciosów (1 m, oba lica), brama od południa między dwoma filarami z donicami; ścieżka z płyt 11 cm od bramy do schodów portyku, wolna (rozdz. 3 punkt 13b); w grze brama patrzy na najbliższą drogę (`boot.gd` `DOOR_TO_ROAD`). Na podwórzu trawa.
+3. Praca w pętli (R-020, rozdz. 15): na zachodzie podwórza kocioł z brązu na trzech kamieniach paleniska nad ogniem z polan i żaru, w nim woda, w wodzie mieszadło z łopatką obiegające kocioł raz na 4 s (96 klatek), gdy lecznica pracuje; `b.loop_allow` = kocioł. Na wschodzie źródło: stela z ciosów z palmetą i wylotem z brązu, z którego do okrągłego kamiennego basenu leci struga (`FLOW`, tylko przy pracy).
+4. Znak lecznicy: przy bramie, na zachód od ścieżki, laska z wężem z brązu owiniętym wokół niej na marmurowym słupku. Przy zachodnim murze kamienna ława dla chorych.
+5. Historie (rozdz. 5, `BUILDING_STORIES`), w południowo-wschodnim rogu podwórza (od frontu): **zielarski** trzy podwyższone grządki ziół i stojak z pękami ziół suszącymi się głowami w dół; **kąpielowy** kamienna wanna z wodą, hydria i ręczniki na sznurze; **wotywny** półki z glinianymi wotami uzdrowionych (figurki, tabliczki z reliefem, dzbanuszki), marmurowa stela z palmetą i trzy donice.
+6. Zdobienia i życie (rozdz. 2): wieniec nad drzwiami, antefiksy, akroteria, meander na architrawie, donice z laurem w portyku i na filarach bramy, bluszcz na wschodniej ścianie hali, trawa na całym podwórzu. Bez prania i dóbr (`goods`): lecznica nie ma zapasów (ręczniki należą do historii kąpielowej).
+7. Materiały (R-019): mur hali `stone_cool`, cokół, posadzka, kolumny, architraw, mur podwórza, ścieżka, palenisko i basen `stone`, filary bramy i stela źródła `stone_cool`, dach `roof_slate`, kocioł, wylot i wąż `bronze`, słupek laski i stela wotywna `marble`, woda `water`, polana `dark_wood`, żar `flower_red`/`ochre`, grządki `wood`/`dark_wood`, pęki ziół `leaves`/`hay`/`flower_yellow`, wota `roof_tile`/`orange_clay`/`black_glaze`, meander i palmety `ochre`.
+8. Budżet (limit rośnie z działką: 30 tys. z bliska i 1,25 tys. z daleka na kafel, dla 4×4 kafli 480 tys. i 20 tys.): z bliska 114-118 tys., z daleka 4,6-5,1 tys.; ruina 115-123 tys.
+9. Zawalenie i pożar (rozdz. 13): każda historia ma ruinę (`infirmary_<historia>_ruin`).
+10. Zrzut: `screenshot.gd ... build_view=22` (trzy historie przy pracy, widoki z daleka, ruiny). W demo pierwsza lecznica staje 160. dnia, po chwili, w której działa `test_ui.gd`; test sprawdza więc model historii dla id i bramę do drogi tą samą drogą co biuro i strażnica.
 
 ## 20. Kolizje i spis materiałów: jak dodać (przyjęte 2026-11-29)
 

@@ -444,6 +444,21 @@ func _process(_d: float) -> bool:
 		posts_ok = posts_ok and String(pnode.get_meta("model")) == "watchpost_" + game.building_story("watchpost", b["id"]) \
 			and int(pm.get_meta("turn")) in post_turns
 	check(posts > 0 and posts_ok, "every watch post in the demo: its story's model, its door to its road (%d)" % posts)
+	# The infirmary (docs/STYL-BUDOWLI.md ch. 23): each story's model, far view, ruin and work loop (the paddle in
+	# the cauldron, 4 s at 24 frames); the model each id takes, the gate to the road.
+	for story in game.BUILDING_STORIES["infirmary"]:
+		var iname: String = "infirmary_" + story
+		check(game._model(iname) != null and game._model(iname + "_lod1") != null and game._model(iname + "_ruin") != null,
+			"infirmary model, far view and ruin: " + iname)
+		var imat: ShaderMaterial = game._model_material(iname)
+		check(imat != game._building_material() and imat.get_shader_parameter("loop_len") == 96,
+			"the infirmary's paddle stirs in a loop of 96 frames (4 s): " + iname)
+	# The test's moment is the demo's day 159, a day before its first infirmary (day 160): the model each id takes
+	# and the gate turned to the road, as for the works office and the watch post above.
+	var inf_ok: bool = "infirmary" in game.DOOR_TO_ROAD
+	for id in range(6):
+		inf_ok = inf_ok and game._model_name("infirmary", 0, id) == "infirmary_" + game.building_story("infirmary", id)
+	check(inf_ok, "an infirmary takes its story's model by its id and turns its gate to its road")
 	# Agoras and stalls (docs/STYL-BUDOWLI.md ch. 18): every model and its far view; a stall's goods from its units;
 	# each agora's road lane (the model's x 4-6 m) on the road; each stall turned to its road, or to the camera.
 	for kind in ["common_agora", "grand_agora"]:

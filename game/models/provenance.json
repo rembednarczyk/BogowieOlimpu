@@ -1726,6 +1726,154 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, stoisko (horses); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
  },
+ "infirmary.glb": {
+  "building": "infirmary",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem"
+ },
+ "infirmary_baths.glb": {
+  "building": "infirmary",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem; historia: kąpielowy: kamienna wanna z wodą, ręczniki na sznurze i hydria"
+ },
+ "infirmary_baths_lod1.glb": {
+  "building": "infirmary",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem; historia: kąpielowy: kamienna wanna z wodą, ręczniki na sznurze i hydria"
+ },
+ "infirmary_baths_ruin.glb": {
+  "building": "infirmary",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem; historia: kąpielowy: kamienna wanna z wodą, ręczniki na sznurze i hydria"
+ },
+ "infirmary_herbs.glb": {
+  "building": "infirmary",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem; historia: zielarski: podwyższone grządki ziół i stojak z suszącymi się pękami"
+ },
+ "infirmary_herbs_lod1.glb": {
+  "building": "infirmary",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem; historia: zielarski: podwyższone grządki ziół i stojak z suszącymi się pękami"
+ },
+ "infirmary_herbs_ruin.glb": {
+  "building": "infirmary",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem; historia: zielarski: podwyższone grządki ziół i stojak z suszącymi się pękami"
+ },
+ "infirmary_lod1.glb": {
+  "building": "infirmary",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem"
+ },
+ "infirmary_ruin.glb": {
+  "building": "infirmary",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem"
+ },
+ "infirmary_votives.glb": {
+  "building": "infirmary",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem; historia: wotywny: półki z glinianymi wotami uzdrowionych i marmurowa stela"
+ },
+ "infirmary_votives_lod1.glb": {
+  "building": "infirmary",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem; historia: wotywny: półki z glinianymi wotami uzdrowionych i marmurowa stela"
+ },
+ "infirmary_votives_ruin.glb": {
+  "building": "infirmary",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem; historia: wotywny: półki z glinianymi wotami uzdrowionych i marmurowa stela"
+ },
  "maintenance_office.glb": {
   "building": "maintenance_office",
   "footprint": [
