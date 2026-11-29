@@ -914,7 +914,7 @@ for _story, _note in _F.STORIES.items():
     MODELS["fountain_" + _story] = ((lambda b, rng, story=_story: fountain(b, rng, story)), "fountain",
                                     MODELS["fountain"][2] + "; historia: " + _note)
 RUINED = ("granary", "granary_timber", "granary_stone", "granary_crane",
-          "fountain", "fountain_lion", "fountain_dolphin", "fountain_amphora")  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
+          "fountain", "fountain_bowls", "fountain_dolphin", "fountain_amphora")  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
 def main():

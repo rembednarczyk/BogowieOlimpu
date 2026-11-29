@@ -258,7 +258,7 @@ func _process(_d: float) -> bool:
 	for id in 30:
 		gstories[game.building_story("granary", id)] = true
 	check(gstories.size() == 3, "the three granary stories all occur")
-	var fstories := {}  # the fountain's stories (tools/blender/bo_fountain.py): lion, dolphin, amphora
+	var fstories := {}  # the fountain's stories (tools/blender/bo_fountain.py): bowls, dolphin, amphora
 	for id in 30:
 		var fname: String = game._model_name("fountain", 0, id)
 		fstories[fname] = true

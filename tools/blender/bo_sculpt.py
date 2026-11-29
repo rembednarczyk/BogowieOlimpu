@@ -154,3 +154,32 @@ def eye(b, c, fwd, up, size, iris="ochre", lid="bronze", at=_tiles):
         fs = b.tube_path([at(q) for q in pts], lambda f: t(th * size * (0.45 + 0.55 * math.sin(math.pi * f))), lid,
                          sides=6, stage=0.9, tint=0.4)
         b.smooth.update(fs)
+
+
+def revolve(b, base, axis, profile, part, sides=24, stage=0.9, tint=0.5, at=_tiles, top=None):
+    """A body of revolution about any axis (a tilted bowl): `profile` (radius, height along the axis) from the
+    bottom up, metres; the bottom capped, the top capped with `top` (a part) or left open to the profile (as
+    Builder.lathe, which only stands upright). Returns its side faces and the frame (axis, u, v)."""
+    ax = _norm(axis)
+    ref = (0.0, 0.0, 1.0) if abs(ax[2]) < 0.9 else (1.0, 0.0, 0.0)
+    u = _norm(_cross(ax, ref))
+    v = _norm(_cross(ax, u))
+    rings = []
+    for r, h in profile:
+        ring = []
+        for j in range(sides):
+            a = 2 * math.pi * j / sides
+            ring.append(_v(b, at, tuple(base[i] + ax[i] * h + (u[i] * math.cos(a) + v[i] * math.sin(a)) * r
+                                        for i in range(3))))
+        rings.append(ring)
+    faces = []
+    for r0, r1 in zip(rings, rings[1:]):
+        for j in range(sides):
+            k = (j + 1) % sides
+            faces.append(b.bm.faces.new((r0[j], r0[k], r1[k], r1[j])))
+    bottom = b.bm.faces.new(list(reversed(rings[0])))
+    cap = b.bm.faces.new(rings[-1])
+    b._tag(faces + [bottom], part, stage, False, False, A.STILL, (0, 0), tint)
+    b._tag([cap], top or part, stage, False, False, A.STILL, (0, 0), tint)
+    b.smooth.update(faces)
+    return faces, (ax, u, v)

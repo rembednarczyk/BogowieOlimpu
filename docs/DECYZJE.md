@@ -26,6 +26,11 @@ Pamięć projektu między sesjami. Nowe wpisy na górze sekcji. Nieaktualne ozna
 - Powód: odpowiedź właściciela "tak" na pytanie o pole położenia (L-135); położenia są cechą naszych map (R-002).
 - Wdrożone: `core/src/scenario.cpp`, `core/src/world.cpp` (`change_opinion` z powodem), `core/src/serialize_atlas.cpp`, `gdext` `get_cities`, `game/scenes/ui/world_map.gd`, `army_world_ui.gd`; położenia w generatorach siedmiu dem. Testy `core/tests/test_world_map.cpp`, `game/tests/test_ui.gd`.
 
+### 2026-11-29: Fontanna: przechylone misy na razie zamiast lwów
+- Decyzja: historia „lew” zastąpiona historią „misy” (`fountain_bowls`): cztery przechylone misy z brązu na filarze, napełniane z rurek, przelewające się do basenu. Rzeźbiona głowa lwa zostaje w kodzie na później.
+- Powód: właściciel: „Na razie zastąp lwy przechylonymi misami z wodą”.
+- Wdrożone: `tools/blender/bo_fountain.py` (`_tilted_bowl`), `bo_sculpt.revolve`, `boot.gd` `BUILDING_STORIES`, przeglądarka modeli.
+
 ### 2026-11-28: Fontanny obrośnięte; nieregularny bruk także na drodze o wysokiej atrakcyjności
 - Decyzja: każda fontanna w rabatach z krzewami i kwiatami (układ z nazwy modelu, każda inna), posadzka z nieregularnego bruku; ten sam bruk pokazuje droga, gdy atrakcyjność jej kafla przekracza 3.
 - Powód: właściciel: „Każda fontanna obrośnięta różnymi krzewami i grządkami kwiatów po bokach. Podłoga to wysokiej jakości nieregularny bruk, który będzie używany do wyższej jakości bruku po spełnieniu wymagania większej atrakcyjności obszaru”. Mechanika jest w referencji (Z:156; próg 3 z S-008, eZeus `eRoad::getTexture`), więc 1:1, tylko obraz.

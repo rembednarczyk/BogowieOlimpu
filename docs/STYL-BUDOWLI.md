@@ -117,7 +117,7 @@ Zasada: wariant opowiada, kto w budynku mieszka albo pracuje. Zmienia akcenty ko
 | Administracja, kultura, nauka | fundator, miasto, mecenas | posąg i tablica fundatora; godło miasta na fryzie; malowany fronton |
 | Sanktuaria | archaiczne, klasyczne, ludowe | drewniane kolumny w jaskrawej polichromii; marmur; wota, girlandy i ofiary |
 | Mury i wieże | nowe, połatane, porośnięte | czyste blanki; łaty z innego kamienia; bluszcz |
-| Fontanny (przyjęte 2026-11-28, rozdz. 16) | lew, delfin, amfora | filar z lwimi głowami; delfin z brązu nad czaszą; terakotowa amfora lejąca wodę |
+| Fontanny (przyjęte 2026-11-28, rozdz. 16) | misy, delfin, amfora | filar z przechylonymi misami; delfin z brązu nad czaszą; terakotowa amfora lejąca wodę |
 | Ozdoby | według pory roku | kwiaty, liście, owoce |
 
 Kategorie i zasada wariantów obowiązują też kulturę atlantydzką (rozdział 6).
@@ -340,7 +340,7 @@ Zasada właściciela: fontanna, która działa (jest przy drodze i ma pracownik�
 1. Plan 4 × 4 m: brukowany kwadrat z płyt (12 cm, poniżej tego kamień byłby pogrubiany do 14 cm, R-019), okrągły basen o średnicy 3,2 m: warstwa giętych bloków z kamienia pod marmurową koroną na 0,55 m, spoiny korony między spoinami bloków. Dno z kamienia z pierścieniem mozaiki w błękicie i ochrze i ciemny pas, który zostawia woda; oba widać, gdy basen jest suchy.
 2. Pośrodku słup ze stopniowaną stopą i lekką entazą, czasza na 1,75 m z 8 występami, z których woda spływa do basenu. Najwyższy punkt 2,1-2,3 m, z kamery czytelny jak w oryginale (fontanna w niskim tle miasta).
 3. Historie (`fountain_<historia>`, `boot.gd` `BUILDING_STORIES`, każda z własną ruiną) z jednym dużym elementem czytelnym z kamery:
-   - **lew**: kwadratowy marmurowy filar w miejscu czaszy, z każdej strony lwia głowa z brązu, wyrzeźbiona (`tools/blender/bo_sculpt.py`, właściciel 2026-11-28: „realistyczne kształty”): czaszka szersza niż głęboka, płaska z przodu, długi szeroki tępy pysk z poduszkami wąsów, szeroki ciemniejszy nos, ciężkie łuki brwiowe nad migdałowymi oczami ze źrenicami, otwarta paszcza z ciemnym wnętrzem i dolną wargą, policzki, zaokrąglone uszy, grzywa z dwóch warstw grubych zaokrąglonych pukli zaczesanych do muru jak aureola, dłuższe pod brodą; z pyska struga łukiem do basenu; malowany pas pod gzymsem, szyszka z brązu na szczycie;
+   - **misy** (od 2026-11-28 na razie zamiast lwich głów; rzeźbiona głowa lwa zostaje w kodzie, `_lion_head`): kwadratowy marmurowy filar, z każdej strony przechylona o 12° misa z brązu (8 cm głębokości) na marmurowej konsoli; rurka w murze nad nią napełnia ją strugą; tafla w misie zostaje pozioma (płaszczyzna przecięta z wnętrzem misy na wysokości najniższego brzegu, od frontu), woda przelewa się przez ten brzeg strugą do basenu; malowany pas pod gzymsem, szyszka z brązu na szczycie;
    - **delfin**: delfin z brązu wyskakujący z czaszy, wyrzeźbiony według zwierzęcia: ciało wyciągnięte po łuku kręgosłupa, w przekroju wyższe niż szersze, od wąskiej trzonu ogona z kilem przez pełny tułów do głowy z okrągłym melonem nad krótkim dziobem; sierpowata płetwa grzbietowa, płetwy piersiowe, płetwa ogonowa z wcięciem, oczy; ogon w wodzie, pysk do przodu i w dół, struga z pyska łukiem do czaszy;
    - **amfora**: duża terakotowa amfora z czarnymi pasami, przechylona na marmurowej podporze w czaszy, wylewa wodę.
    Figury o długim kształcie leżą po przekątnej z południowego zachodu na północny wschód, w poprzek kamery gry (patrzy z południowego wschodu), inaczej z kamery widać je od czoła i wyglądają jak kula.

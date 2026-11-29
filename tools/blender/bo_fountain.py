@@ -158,7 +158,7 @@ def jet(b, p0, p1, height, r, n=10, sides=6, into="basin"):
 def _pools(b, story):
     """The pools' faces, rippling from where their streams fall in (SOURCES): the basin's and the bowl's."""
     for name, r, z in (("basin", R_IN - 0.005, POOL), ("bowl", BOWL_R + 0.035, BOWL_FACE)):
-        if name == "bowl" and story == "lion":
+        if name == "bowl" and story == "bowls":
             continue
         src = SOURCES[name]
         if src:
@@ -217,7 +217,7 @@ def _basin(b, rng):
 def _pedestal(b, rng, story):
     """A stepped foot, a shaft with a little swell, a ring under the bowl, the bowl with 8 lips; its water. The
     lion's story has a square pillar instead (lion_heads)."""
-    if story == "lion":
+    if story == "bowls":
         return
     sides = 24 if b.detail else 10
     foot = [(0.46, 0), (0.46, 0.12), (0.36, 0.12), (0.36, 0.24), (0.27, 0.24)]
@@ -337,9 +337,82 @@ def _lion_head(b, x, y, z, ux, uy, size):
 
 
 @finishing
+def _tilted_bowl(b, x, y, z, ux, uy):
+    """A bronze bowl tilted out from a wall facing (ux, uy) on a marble console (z its foot): a pipe in the wall
+    over it fills it; its water stays level however it tilts (a horizontal face where the plane meets its
+    inside, up to its lowest lip, the front), and runs over that lip in a stream to the basin."""
+    import bo_sculpt as K
+    w, u = (ux, uy, 0.0), (-uy, ux, 0.0)
+    tilt = math.radians(12)  # tipped enough to spill at the front, not so far the water leaves its floor
+    axis = (ux * math.sin(tilt), uy * math.sin(tilt), math.cos(tilt))
+    base = (x + ux * 0.19, y + uy * 0.19, z + 0.06)
+    # The console: a block out of the wall with a rounded step under it, the bowl's foot on its top.
+    ca = (x - u[0] * 0.06, y - u[1] * 0.06)
+    cb = (x + ux * 0.2 + u[0] * 0.06, y + uy * 0.2 + u[1] * 0.06)
+    b.box(t(min(ca[0], cb[0])), t(min(ca[1], cb[1])), t(z - 0.06), t(abs(cb[0] - ca[0])), t(abs(cb[1] - ca[1])), t(0.12),
+          "marble", stage=0.45, tint=0.45)
+    outer = [(0.045, 0.0), (0.06, 0.008), (0.12, 0.025), (0.165, 0.065), (0.178, 0.09)]
+    inner = [(0.168, 0.094), (0.152, 0.072), (0.1, 0.032), (0.05, 0.016)]  # 8 cm deep
+    sides = 28 if b.detail else 10
+    K.revolve(b, base, axis, outer + inner, "bronze", sides=sides, tint=0.5, at=_pt)
+    ax = _norm3(axis)
+    ref = (0.0, 0.0, 1.0)
+    bu = _norm3(_cross3(ax, ref))
+    bv = _norm3(_cross3(ax, bu))
+    def pt(r, h, a):
+        d = tuple(bu[i] * math.cos(a) + bv[i] * math.sin(a) for i in range(3))
+        return tuple(base[i] + ax[i] * h + d[i] * r for i in range(3))
+    # The level: just under the lowest point of the inside rim (the front).
+    angs = [2 * math.pi * k / sides for k in range(sides)]
+    rim_low = min(angs, key=lambda a: pt(inner[0][0], inner[0][1], a)[2])
+    z_w = pt(inner[0][0], inner[0][1], rim_low)[2] - 0.003
+    face = []
+    for a in angs:  # where the level meets the inside, round the bowl
+        prof = list(reversed(inner))
+        hit = pt(*prof[-1], a)
+        for (r0, h0), (r1, h1) in zip(prof, prof[1:]):
+            p0, p1 = pt(r0, h0, a), pt(r1, h1, a)
+            if (p0[2] - z_w) * (p1[2] - z_w) <= 0 and abs(p1[2] - p0[2]) > 1e-9:
+                f = (z_w - p0[2]) / (p1[2] - p0[2])
+                hit = tuple(p0[i] + (p1[i] - p0[i]) * f for i in range(3))
+                break
+        face.append((hit[0], hit[1], z_w))
+    # The pipe in the wall over the bowl and its stream into it.
+    pz = z_w + 0.2
+    pipe0, pipe1 = (x, y, pz), (x + ux * 0.07, y + uy * 0.07, pz)
+    fs = b.tube_path([_pt(pipe0), _pt(pipe1)], t(0.016), "bronze", sides=10 if b.detail else 5, stage=0.9, tint=0.4)
+    b.smooth.update(fs)
+    land = (base[0] + ux * 0.01, base[1] + uy * 0.01, z_w)
+    look = (ux * math.cos(math.radians(15)), uy * math.cos(math.radians(15)), -math.sin(math.radians(15)))
+    aimed(b, (pipe1[0], pipe1[1], pz - 0.004), look, land, 0.012 if b.detail else 0.02, n=8 if b.detail else 4,
+          sides=6 if b.detail else 4, into=None)
+    centre = (t(land[0]), t(land[1]))
+    pts = [_pt(q) for q in face]
+    wf = b.poly(pts, "water", stage=0.99) + b.poly(list(reversed(pts)), "water", stage=0.99)  # one of them faces up
+    b.two_sided.update(wf)
+    b.water(wf, pool=(centre, 1, 0.0, 0.0))
+    if b.detail:
+        import random
+        b.spray((t(land[0]), t(land[1]), t(z_w + 0.004)), random.Random(b.name + " bowl %.2f %.2f" % (ux, uy)), n=6,
+                size=0.008)
+    # The overflow: over the front lip, leaving its outer edge at 0.3 m/s, falling to the basin.
+    lip_in = pt(inner[0][0], inner[0][1], rim_low)
+    lip_out = pt(outer[-1][0] + 0.006, outer[-1][1], rim_low)
+    th = 0.022 if b.detail else 0.03
+    p0 = (lip_out[0], lip_out[1], lip_out[2] + th * 0.4)
+    pts, times, speeds, _ = flight(p0, (ux * 0.3, uy * 0.3, 0.0), POOL, 8 if b.detail else 4)
+    over = math.dist(lip_in[:2], lip_out[:2]) / 0.25
+    pts = [(lip_in[0] - ux * 0.02, lip_in[1] - uy * 0.02, z_w), (lip_in[0], lip_in[1], lip_in[2] + th * 0.5)] + pts
+    times = [0.0, over / 2] + [over + tt for tt in times]
+    speeds = [0.2, 0.25] + speeds
+    stream(b, pts, times, speeds, th, sides=8 if b.detail else 4, into="basin")
+
+
+@finishing
 def lion_heads(b, rng):
-    """A square marble pillar in the basin, as a Greek spring house's wall: a lion's head on each face spouting
-    a jet that arches into the basin; a cornice and a bronze pine cone on top."""
+    """A square marble pillar in the basin, as a Greek spring house's wall: on each face a tilted bronze bowl
+    spilling into the basin (for now in place of the lion's head, owner 2026-11-28); a cornice and a bronze pine
+    cone on top."""
     hw, top = 0.26, 1.55
     b.box(t(CX - hw - 0.08), t(CY - hw - 0.08), t(FOOT), t(2 * hw + 0.16), t(2 * hw + 0.16), t(0.22), "marble",
           stage=0.4, tint=0.45)  # its foot
@@ -361,11 +434,8 @@ def lion_heads(b, rng):
     for k in range(4):
         a = k * math.pi / 2 + math.pi / 2  # the first to the south, toward the camera
         ux, uy = round(math.cos(a)), round(math.sin(a))
-        mouth = _lion_head(b, CX + ux * hw, CY + uy * hw, FOOT + 1.05, ux, uy, 1.25)
-        land = (CX + ux * 1.02, CY + uy * 1.02, POOL)
-        look = (ux * math.cos(math.radians(12)), uy * math.cos(math.radians(12)), -math.sin(math.radians(12)))
-        aimed(b, mouth, look, land, 0.028 if b.detail else 0.04, n=12 if b.detail else 5, sides=8 if b.detail else 4,
-              into="basin")  # out of the mouth the way it looks, a little down
+        # For now (owner, 2026-11-28) a tilted bowl on each face in place of the lion's head (_lion_head kept).
+        _tilted_bowl(b, CX + ux * hw, CY + uy * hw, FOOT + 0.9, ux, uy)
     zt = FOOT + top + 0.1
     b.lathe(t(CX), t(CY), t(zt), [(t(0.12), 0), (t(0.16), t(0.1)), (t(0.13), t(0.3)), (t(0.03), t(0.46))],
             "bronze", sides=14 if b.detail else 6, stage=0.9, smooth=3 if b.detail else 0,
@@ -509,8 +579,8 @@ def plain_jet(b, rng):
             0.012 if b.detail else 0.025, n=8 if b.detail else 4, sides=5 if b.detail else 4, into="bowl")
 
 
-FIGURES = {None: plain_jet, "lion": lion_heads, "dolphin": dolphin, "amphora": amphora}
-STORIES = {"lion": "lwie głowy: cztery wylewki z brązu na słupie, szyszka na czaszy",
+FIGURES = {None: plain_jet, "bowls": lion_heads, "dolphin": dolphin, "amphora": amphora}
+STORIES = {"bowls": "misy: cztery przechylone misy z brązu na filarze, przelewają się do basenu",
            "dolphin": "delfin: delfin z brązu wygięty nad czaszą, strumień z pyska",
            "amphora": "amfora: marmurowa amfora przechylona na czaszy, lejąca wodę"}
 

@@ -186,9 +186,9 @@ func _process(_delta: float) -> bool:
 				node.cam.size = 30.0
 				node._place_camera()
 		elif build_view == 14:  # fountains (tools/blender/bo_fountain.py): working (full, its water running), idle
-			# (dry), and the far view working; plain, lion, dolphin, amphora
+			# (dry), and the far view working; plain, bowls, dolphin, amphora
 			node.ui.visible = false
-			var kinds := ["fountain", "fountain_lion", "fountain_dolphin", "fountain_amphora"]
+			var kinds := ["fountain", "fountain_bowls", "fountain_dolphin", "fountain_amphora"]
 			for row in 3:
 				for i in kinds.size():
 					var name: String = kinds[i] + ("_lod1" if row == 2 else "")
