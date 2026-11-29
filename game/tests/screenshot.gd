@@ -6,7 +6,7 @@ extends SceneTree
 var frames_left := 10
 var out_path := "user://shot.png"
 var speed := 0.0  # ticks per second of the demo; 0 keeps the scene default
-var build_view := 0  # 1: a category column open, 2: houses dragged as a rectangle (E7), 3: the city report, 4: the army, 5: the world, 6: monuments layer by layer (P:26-28), 16: the demo's roadblocks, 17: agoras and stalls
+var build_view := 0  # 1: a category column open, 2: houses dragged as a rectangle (E7), 3: the city report, 4: the army, 5: the world, 6: monuments layer by layer (P:26-28), 16: the demo's roadblocks, 17: agoras and stalls, 18: farms
 var demo := ""  # demo=atlantis_gods and the like
 var zoom := 0.0
 var at := Vector2(-1, -1)
@@ -204,6 +204,27 @@ func _process(_delta: float) -> bool:
 			if zoom == 0.0:
 				node.cam_target = Vector3(9, 0, 34)
 				node.cam.size = 14.0
+				node._place_camera()
+		elif build_view == 18:  # farms (tools/blender/bo_farm.py, docs/STYL-BUDOWLI.md ch. 19): a row a crop (wheat,
+			# carrots, onions), stages 0 to 5 at full staff, then the ripe crop half staffed and with no staff
+			node.ui.visible = false
+			var crops := ["wheat_farm", "carrot_farm", "onion_farm"]
+			var stories := ["old", "young", "wealthy"]
+			for row in crops.size():
+				for col in 8:
+					var mi := MeshInstance3D.new()
+					var name: String = crops[row] + "_" + stories[(row + col) % 3]
+					mi.mesh = node._model(name)
+					mi.material_override = node._building_material()
+					mi.position = Vector3(1 + col * 3.4, 0, 47 + row * 3.4)
+					node.add_child(mi)
+					node._set_look(mi, {"age_days": 40})
+					var growth := minf(col / 5.0, 1.0)
+					var staffing := 100 if col < 6 else (50 if col == 6 else 0)
+					mi.set_instance_shader_parameter("store", node.farm_slots(growth, staffing))
+			if zoom == 0.0:
+				node.cam_target = Vector3(14, 0, 52)
+				node.cam.size = 16.0
 				node._place_camera()
 		elif build_view == 17:  # agoras and stalls (tools/blender/bo_market.py, docs/STYL-BUDOWLI.md ch. 18): a grand
 			# agora with the six kinds of stall, a common one with the three stories of the oil stall, an empty one;

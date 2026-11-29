@@ -88,6 +88,7 @@ MATERIALS = {
     "saffron_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, shape="dyed cloth (saffron), an awning"),
     "orange_clay": dict(cls="tile", thickness=0.012, density=1900, coat=False, shape="an orange-fired amphora (oil)"),
     "purple_clay": dict(cls="tile", thickness=0.012, density=1900, coat=False, shape="a purple-slipped amphora (wine)"),
+    "soil": dict(cls="loose", thickness=0.0, density=1300, coat=False, shape="tilled earth, ridges and furrows; settles, does not tumble"),
     "black_glaze": dict(cls="tile", thickness=0.002, density=1900, coat=True, shape="black glaze painted on a pot: a key, bands"),
     "purple_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, shape="dyed cloth (purple), an awning"),
     # What fills vessels and sacks

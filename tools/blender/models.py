@@ -23,6 +23,7 @@ import bo_asset as A  # noqa: E402
 import bo_detail as D  # noqa: E402
 import bo_story as S  # noqa: E402
 import bo_collapse as C  # noqa: E402
+import bo_sculpt as K  # noqa: E402
 from bo_detail import t  # noqa: E402
 from bo_asset import FOUNDATION, WALLS, ROOF, M  # noqa: E402
 
@@ -1111,6 +1112,103 @@ for _story, _note in STOREHOUSE_STORIES.items():
     MODELS["storehouse_" + _story] = ((lambda b, rng, story=_story: storehouse(b, rng, story)), "storehouse",
                                       MODELS["storehouse"][2] + "; historia: " + _note)
 import bo_market as _M
+import bo_farm as _FA
+
+FARM_STORIES = {"old": "stara zagroda: stóg siana i żuraw studni", "young": "młode gospodarstwo: nowy płot wokół pól i sadzonki",
+                "wealthy": "zamożny gospodarz: wóz i murowana brama z malowanym nadprożem"}
+FARM_CROPS = {"wheat_farm": "wheat", "carrot_farm": "carrots", "onion_farm": "onions"}
+
+
+def farm(b, rng, crop, story):
+    """A farm (docs/STYL-BUDOWLI.md ch. 19; 3 x 3, 6 x 6 m): at the back a farmhouse of mudbrick on a stone socle
+    under thatch (farms, ch. 2), its door to the fields; beside it the yard with the story's big thing; the fields
+    of the crop in five plots before them, toward the camera (bo_farm)."""
+    D.footing(b, 0.3, 0.25, 3.2, 1.6, h=0.25, rng=rng)
+    _room(b, rng, 0.35, 0.3, 3.1, 1.5, 0.25, 1.9, thick=0.34, doors=[("s", 1.1, 0.8, 1.6)],
+          windows=[("e", 0.2, 0.4, 0.95, 0.35), ("s", 2.2, 0.4, 0.95, 0.35)])
+    D.thatch_roof(b, 0.35, 0.3, 3.1, 1.5, 2.15, 1.0 * D.ROOF_STEEP, rng, hip=0.3, overhang=0.28)
+    D.ivy(b, 0.35, 0.6, 0.8, 0.25, 1.8, rng, along_x=False, out=-1)
+    # A hoe and a sickle hung by the door; a sack of seed by it.
+    b.prop("hoe", t(0.55), t(1.86), t(0.0), t(0.75), t(1.95), t(1.45))
+    b.tube_path([(t(0.6), t(1.9), t(0.0)), (t(0.68), t(1.9), t(1.4))], t(0.018), "wood", sides=5, stage=0.95)
+    b.box(t(0.56), t(1.88), t(0.0), t(0.12), t(0.05), t(0.12), "iron", stage=0.95)
+    D.sack(b, 2.7, 1.98, scale=0.55, rng=rng, name="seed sack")
+    _farm_story(b, rng, story)
+    _FA.ground(b, rng)
+    _FA.crops(b, crop)
+    D.grass(b, rng, 22)
+    b.scaffold(height=t(2.9))
+
+
+def _farm_story(b, rng, story):
+    """The story's big thing in the yard (x 3.7-5.9 m, y 0.1-1.9 m), beside the farmhouse."""
+    if story == "old":  # a haystack round its pole; a well with a sweep over it
+        b.prop("haystack", t(3.75), t(0.4), t(0.0), t(4.85), t(1.5), t(1.6))
+        b.lathe(t(4.3), t(0.95), t(0.0), [(t(0.55), 0), (t(0.6), t(0.4)), (t(0.45), t(0.9)), (t(0.15), t(1.25)),
+                                         (t(0.0), t(1.35))], "thatch", sides=14 if b.detail else 7, stage=0.9, tint=0.6,
+                shape=(lambda a: 1.0 + 0.05 * math.sin(6 * a)) if b.detail else None)
+        b.tube_path([(t(4.3), t(0.95), t(1.2)), (t(4.32), t(0.95), t(1.6))], t(0.025), "wood", sides=5, stage=0.9)
+        b.prop("well", t(5.0), t(0.2), t(0.0), t(5.7), t(0.9), t(0.6))
+        b.lathe(t(5.35), t(0.55), t(0.0), [(t(0.34), 0), (t(0.34), t(0.55)), (t(0.36), t(0.6))], "stone",
+                sides=14 if b.detail else 7, stage=0.3, tint=0.5, top="water")
+        b.prop("sweep post", t(5.25), t(1.25), t(0.0), t(5.45), t(1.45), t(1.95))
+        b.box(t(5.3), t(1.3), t(0.0), t(0.1), t(0.1), t(1.95), "wood", stage=0.4, tint=0.45)
+        b.tube_path([(t(5.35), t(1.85), t(1.65)), (t(5.35), t(1.35), t(1.95)), (t(5.35), t(0.45), t(2.45))], t(0.03),
+                    "wood", sides=6, stage=0.45)
+        b.cbox(t(5.25), t(1.75), t(1.45), t(0.2), t(0.16), t(0.2), t(0.03), "stone", stage=0.45, tint=0.4)
+        b.tube_path([(t(5.35), t(0.45), t(2.45)), (t(5.35), t(0.55), t(0.95))], t(0.006), "rope", sides=4, stage=0.45)
+        b.lathe(t(5.35), t(0.55), t(0.75), [(t(0.09), 0), (t(0.11), t(0.2))], "wood", sides=8, stage=0.45, tint=0.5,
+                top="water")
+    elif story == "young":  # a new fence round the fields, saplings staked in the yard
+        x0, y0, x1, y1 = _FA.FIELD
+        runs = [((x0, y1 + 0.05), (x1, y1 + 0.05)), ((x0 - 0.04, y0), (x0 - 0.04, y1)), ((x1 + 0.04, y0), (x1 + 0.04, y1))]
+        for (ax, ay), (bx, by) in runs:
+            L = math.hypot(bx - ax, by - ay)
+            n = max(1, round(L / 1.0))
+            for k in range(n + 1):
+                px, py = ax + (bx - ax) * k / n, ay + (by - ay) * k / n
+                px, py = min(max(px, 0.05), 5.95), min(max(py, 0.05), 5.95)
+                b.box(t(px - 0.035), t(py - 0.035), t(0.0), t(0.07), t(0.07), t(0.8), "wood", stage=0.5, tint=0.75)
+            for zz in (0.3, 0.65):
+                if ay == by:
+                    b.box(t(ax), t(min(ay, 5.93) - 0.02), t(zz), t(L), t(0.04), t(0.06), "wood", stage=0.5, tint=0.8)
+                else:
+                    b.box(t(min(max(ax, 0.07), 5.93) - 0.02), t(ay), t(zz), t(0.04), t(L), t(0.06), "wood", stage=0.5,
+                          tint=0.8)
+        for i, (x, y) in enumerate(((4.0, 0.55), (4.85, 1.35), (5.55, 0.6))):
+            b.prop("sapling %d" % i, t(x - 0.3), t(y - 0.3), t(0.0), t(x + 0.3), t(y + 0.3), t(1.7))
+            b.tube_path([(t(x), t(y), t(0.0)), (t(x + 0.02), t(y), t(1.3))], t(0.03), "bark", sides=6, stage=0.9)
+            b.box(t(x + 0.06), t(y - 0.015), t(0.0), t(0.03), t(0.03), t(1.1), "wood", stage=0.9, tint=0.75)  # its stake
+            K.blob(b, (x + 0.02, y, 1.4), (1, 0, 0), (0, 0, 1), (0, 1, 0),
+                   lambda a, e, f: 0.27 * (1.0 + 0.12 * math.sin(5 * a + 2 * f)), "leaves", rings=6 if b.detail else 3,
+                   segs=8 if b.detail else 5, tint=0.5)
+        D.potted_plant(b, 4.4, 1.6, scale=0.45, rng=rng, name="seedling 1")
+        D.potted_plant(b, 5.75, 1.65, scale=0.45, rng=rng, name="seedling 2")
+    else:  # wealthy: a cart in the yard; a gate of two stone pillars under a painted lintel to the fields
+        import bo_market as M
+        b.solid("cart", t(4.0), t(0.62), t(0.0), t(5.3), t(1.38), t(0.53), block="cart")  # its bed on its wheels
+        b.cbox(t(4.0), t(0.62), t(0.45), t(1.3), t(0.76), t(0.08), t(0.01), "wood", stage=0.6, tint=0.55)
+        for yy in (0.62, 1.31):
+            b.box(t(4.0), t(yy), t(0.53), t(1.3), t(0.07), t(0.3), "wood", stage=0.6, tint=0.5)
+        for yy in (0.7, 1.24):  # the shafts, forward to the yard's east
+            b.tube_path([(t(5.3), t(yy), t(0.5)), (t(5.8), t(yy), t(0.35))], t(0.025), "wood", sides=5, stage=0.6)
+        for yy, s in ((0.56, -1), (1.38, 1)):
+            M._wheel(b, 4.65, yy, 0.44, (0.0, s, 0.0), r=0.4)  # the rim (3.5 cm) above the ground
+        if b.detail:
+            for k in range(3):  # sacks of the harvest on it
+                D.sack(b, 4.3 + k * 0.38, 0.98, scale=0.55, rng=rng, z=0.53, name="cart sack %d" % k)
+        for x in (3.8, 5.75):
+            b.prop("pillar %d" % int(x * 10), t(x - 0.15), t(1.72), t(0.0), t(x + 0.15), t(2.0), t(2.0))
+            b.cbox(t(x - 0.15), t(1.72), t(0.0), t(0.3), t(0.28), t(1.85), t(0.02), "stone", stage=0.4, tint=0.55)
+        b.cbox(t(3.65), t(1.74), t(1.85), t(2.25), t(0.24), t(0.15), t(0.015), "stone", stage=0.45, tint=0.5)
+        if b.detail:
+            D.meander(b, 3.75, 1.985, 2.05, 1.9, along_x=True, outward=1, unit=0.05, part="ochre", stage=0.5)
+
+
+for _ftype, _crop in FARM_CROPS.items():
+    for _story, _note in FARM_STORIES.items():
+        MODELS[_ftype + "_" + _story] = ((lambda b, rng, crop=_crop, story=_story: farm(b, rng, crop, story)), _ftype,
+                                         "gospodarstwo (%s); historia: %s" % (_crop, _note))
 
 
 @model("common_agora", "common_agora", "agora zwykła: plac z płyt wapienia z barwnym wzorem na 3 stoiska, droga wzdłuż boku")
@@ -1152,7 +1250,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = A.footprint(building)
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora") or building in _M.STALLS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             A.reset()
             level = int(name.split("_")[2]) if name.startswith("common_housing_") else 0

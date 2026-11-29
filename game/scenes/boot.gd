@@ -953,7 +953,9 @@ static func stall_goods(units: Dictionary) -> int:
 const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": ["bowls", "dolphin", "amphora"],
 	"storehouse": ["timber", "stone", "crane"], "food_vendor_stall": STALL_STORY_NAMES,
 	"fleece_vendor_stall": STALL_STORY_NAMES, "oil_vendor_stall": STALL_STORY_NAMES, "wine_vendor_stall": STALL_STORY_NAMES,
-	"arms_vendor_stall": STALL_STORY_NAMES, "horse_trainer_stall": STALL_STORY_NAMES}
+	"arms_vendor_stall": STALL_STORY_NAMES, "horse_trainer_stall": STALL_STORY_NAMES,
+	"wheat_farm": FARM_STORIES, "carrot_farm": FARM_STORIES, "onion_farm": FARM_STORIES}
+const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
 
 static func building_story(type: String, id: int) -> String:
@@ -1041,6 +1043,8 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 		var stock: Array = b["house_goods"]
 		for g in mini(stock.size(), 4):
 			held |= (1 << g) if stock[g] > 0 else 0
+	if b.has("growth"):  # a farm: its plots sown and the crop's stage (docs/STYL-BUDOWLI.md ch. 19)
+		mi.set_instance_shader_parameter("store", farm_slots(b["growth"], b.get("staffing", 0)))
 	if b.has("stall_units"):  # a stall: what it has to sell (Z:70-72)
 		held = stall_goods(b["stall_units"])
 	mi.set_instance_shader_parameter("goods", float(held))
@@ -1061,6 +1065,22 @@ const STOREHOUSE_ORDER := ["wheat", "olives", "grapes", "fleece", "olive_oil", "
 	"sculpture", "armor", "orichalc", "black_marble"]
 const STORE_GOODS := ["wheat", "carrots", "onions", "cheese", "fish", "urchins", "pork", "meat", "oranges", "olives",
 	"grapes", "fleece", "olive_oil", "wine", "marble", "wood", "bronze", "sculpture", "armor", "orichalc", "black_marble"]
+
+# A farm's five plots (tools/blender/bo_farm.py; S-008, eZeus eFarmBase::getOverlays): 1 + 4 x the staff's share of
+# them sown, the rest fallow; a sown plot shows the crop's stage, 0 just tilled to 5 ripe, from the farm's growth
+# since its harvest (the core's progress, a full year at full staff). Packed as the stores' slots: (stage + 1) x 5 +
+# 1, the fallow ones stage 6.
+const FARM_PLOTS := 5
+const FARM_FALLOW := 6
+
+static func farm_slots(growth: float, staffing: int) -> Vector4:
+	var sown := clampi(roundi(1.0 + 4.0 * clampf(staffing / 100.0, 0.0, 1.0)), 0, FARM_PLOTS)
+	var stage := clampi(roundi(clampf(growth, 0.0, 1.0) * 5.0), 0, 5)
+	var packed := [0, 0, 0, 0]
+	for slot in FARM_PLOTS:
+		var v := ((stage if slot < sown else FARM_FALLOW) + 1) * 5 + 1
+		packed[slot / 2] |= v << (8 * (slot % 2))
+	return Vector4(packed[0], packed[1], packed[2], packed[3])
 
 static func store_slots(loads: Dictionary, order: Array = FOOD_ORDER) -> Vector4:
 	var packed := [0, 0, 0, 0]

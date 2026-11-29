@@ -298,6 +298,31 @@ func _process(_d: float) -> bool:
 		roads_ok = roads_ok and game.road_shown.get(i, -1.0) == want
 		paved += 1 if want == 2.0 else 0
 	check(roads_ok, "every road tile shows its look by the appeal (%d paved of %d)" % [paved, game.road_tiles.size()])
+	# Farms (docs/STYL-BUDOWLI.md ch. 19): every model and far view; the plots sown by the staff, the stage by the
+	# growth; every farm in the demo shows its own.
+	for kind in ["wheat_farm", "carrot_farm", "onion_farm"]:
+		for story in game.FARM_STORIES:
+			check(game._model(kind + "_" + story) != null and game._model(kind + "_" + story + "_lod1") != null,
+				"farm model and far view: %s_%s" % [kind, story])
+	var farm_full: Vector4 = game.farm_slots(1.0, 100)
+	var farm_half: Vector4 = game.farm_slots(0.4, 50)
+	var farm_none: Vector4 = game.farm_slots(0.0, 0)
+	check(int(farm_full.x) == (31 | 31 << 8) and int(farm_full.y) == (31 | 31 << 8) and int(farm_full.z) == 31, "a ripe, fully staffed farm")
+	check(int(farm_half.x) == (16 | 16 << 8) and int(farm_half.y) == (16 | 36 << 8) and int(farm_half.z) == 36,
+		"half staffed: three plots sown at stage 2, two fallow")
+	check(int(farm_none.x) == (6 | 36 << 8) and int(farm_none.z) == 36, "no staff: one plot just tilled, the rest fallow")
+	var farms := 0
+	var farms_ok := true
+	for b in game.sim.get_buildings():
+		if not b.has("growth"):
+			continue
+		var node: Node3D = game.building_nodes.get(b["id"])
+		if node == null or not node.has_node("Model"):
+			continue
+		farms += 1
+		var fm: MeshInstance3D = node.get_node("Model")
+		farms_ok = farms_ok and fm.get_instance_shader_parameter("store") == game.farm_slots(b["growth"], b.get("staffing", 0))
+	check(farms > 0 and farms_ok, "every farm shows its plots by its growth and staff (%d)" % farms)
 	# Agoras and stalls (docs/STYL-BUDOWLI.md ch. 18): every model and its far view; a stall's goods from its units;
 	# each agora's road lane (the model's x 4-6 m) on the road; each stall turned to its road, or to the camera.
 	for kind in ["common_agora", "grand_agora"]:

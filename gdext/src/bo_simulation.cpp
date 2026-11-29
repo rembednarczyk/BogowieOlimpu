@@ -1161,6 +1161,14 @@ Array BoSimulation::get_buildings() const {
             d["output_loads"] = static_cast<int64_t>(b.producer->output_loads);
             d["input_loads"] = static_cast<int64_t>(b.producer->input_loads);
             d["fruit_units"] = counts(b.producer->units);
+            // A farm's crop since its last harvest, 0-1 of a full year's growth at full staff (logistics.cpp
+            // advance_production; presentation: its fields' stage, docs/STYL-BUDOWLI.md ch. 19).
+            const auto pp = catalog_->production.find(b.type);
+            if (pp != catalog_->production.end() && pp->second.harvest_month && pp->second.loads_per_year > 0) {
+                const double full = static_cast<double>(pp->second.loads_per_year) * 100.0 *
+                                    static_cast<double>(bo::core::kDaysPerMonth * bo::core::kMonthsPerYear);
+                d["growth"] = std::min(1.0, static_cast<double>(b.producer->progress) / full);
+            }
         }
         out.push_back(d);
     }
