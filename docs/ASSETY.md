@@ -133,7 +133,7 @@ Części ruchome sterowane `working` (kanał A): obserwatorium atlantydzkie obra
 ### Produkcja i rolnictwo
 | Asset | Zawartość |
 |---|---|
-| Farmy (pszenica, marchew, cebula) | baza + 5 poletek; uprawa w **6 fazach wzrostu** |
+| Farmy (pszenica, marchew, cebula) | zrobione 2026-11-29 (`<rodzaj>_farm_<historia>`, `tools/blender/bo_farm.py`): dom pod strzechą, 5 poletek w 6 fazach wzrostu i odłogu, historie stara zagroda, młode gospodarstwo, zamożny gospodarz (`docs/STYL-BUDOWLI.md` rozdz. 19) |
 | Drzewo oliwne, winorośl, drzewo pomarańczowe | 6 faz dojrzewania |
 | Growers' Lodge, Orange Tenders' Lodge, Dairy, Carding Shed, Hunting Lodge, Corral | budynek + animacja pracy; Corral: ubój i bydło w zagrodzie |
 | Fishery, Urchin Quay | 4 orientacje na brzegu; budowa łodzi, rozładunek |

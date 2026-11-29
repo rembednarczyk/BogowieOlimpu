@@ -117,7 +117,7 @@ Zasada: wariant opowiada, kto w budynku mieszka albo pracuje. Zmienia akcenty ko
 |---|---|---|
 | Domy zwykłe (przyjęte) | pasterze, garncarze, ogrodnicy i pszczelarze | wełna, markiza z garnkami, winorośl |
 | Domy elity | rodzina atlety, kupiec morski, kapłańska rodzina | mała palestra z dyskami; żagiel jako markiza i amfory transportowe; ołtarzyk i herma przy bramie |
-| Gospodarstwa i sady | stara zagroda, młode gospodarstwo, zamożny gospodarz | stóg i żuraw studni; nowy płot i sadzonki; wóz i bogata brama |
+| Gospodarstwa (przyjęte 2026-11-29, `<rodzaj>_farm_<historia>`, rozdz. 19) i sady | stara zagroda, młode gospodarstwo, zamożny gospodarz | stóg i żuraw studni; nowy płot i sadzonki; wóz i bogata brama |
 | Warsztaty i wydobycie | warsztat rodzinny, cech z uczniami, stary mistrz | wytwór rzemiosła na pokaz (stos desek, bloki kamienia, rząd amfor wina), szyld cechu, zarośnięta pracownia z kotem |
 | Spichlerze (przyjęte 2026-11-28, `granary_<historia>`) | drewniany (hala z desek na cokole), kamienny (hala z ciosów), z żurawiem (drzwi na strych) | rampa z desek i stos worków przy zachodniej bramie; wyższy mur dziedzińca z blankami; żuraw w przejściu podciągający sieć worków pod drzwi strychu |
 | Magazyny (przyjęte 2026-11-29, `storehouse_<historia>`, rozdz. 14) | drewniany, kamienny, z żurawiem | przegrody w płotach z desek i belka wagi przy kantorze; krawężniki z ciosów i stela z miarami; żuraw na murze kantoru podnoszący skrzynię |
@@ -410,4 +410,17 @@ Mechanika bez zmian (Z:69-73, `docs/gameplay/06-dystrybucja-handel.md`, `core/sr
 8. Materiały (R-019): płyty `stone` i cztery kamienie wzoru (`masonry`, 14 cm), krawężnik `stone_cool`, słupki, lada i deski `wood`/`dark_wood`, markizy i tkaniny `soft`, naczynia `roof_tile`, hełmy i tarcze `bronze`, groty `iron`, siano `thatch`, woda `water`.
 9. Budżet: agora zwykła 9,5 tys. trójkątów z bliska (budżet 540 tys.), wielka 19 tys.; stoisko 2,4-54,6 tys. (najwięcej oliwa: meander na każdej amforze; budżet 120 tys.); z daleka agora 5,4 tys. i 10,8 tys. (22,5 tys. i 37,5 tys.), stoisko 0,9-4,6 tys. (5 tys.).
 10. Zrzut: `screenshot.gd ... build_view=17` (wielka agora z 6 rodzajami stoisk, zwykła z 3 historiami stoiska z oliwą, pusta zwykła; cały towar widoczny); przeglądarka: pozycja 12 „agora”.
+
+## 19. Gospodarstwa (przyjęte 2026-11-29)
+
+Mechanika bez zmian (Z:39-40, `docs/gameplay/04-zywnosc.md`, `data/production.json`): farma pszenicy, marchwi albo cebuli 3×3 na łące, 10 pracowników, przy drodze; uprawa rośnie przez rok i jest zbierana raz (marchew i cebula w kwietniu, pszenica w lipcu), pełny zbiór tylko przy pełnej obsadzie od roku. Wzorzec z oryginału (S-008, eZeus `buildings/efarmbase.cpp`, analiza bez kopiowania): dom gospodarza i 5 poletek, każde w jednej z 6 faz dojrzewania (0 goła ziemia, 5 dojrzałe), obsianych 1 + 4 × skuteczność, reszta goła.
+
+1. Plan 6 × 6 m: z tyłu dom z cegły suszonej na kamiennym cokole pod strzechą (kolor dachu gospodarstw, rozdz. 2), drzwi i okno na pola, okno na wschód, bluszcz, motyka przy drzwiach, worek ziarna; obok podwórze z elementem historii; przed nimi, od strony kamery, pola (y 2,1-5,9 m) w 5 poletkach po 4 grzędy z ziemi uprawnej (`soil`, nowy kolor palety).
+2. Fazy (`bo_farm.py`): każda roślina każdej fazy jest rekwizytem pola jak w przegrodach magazynów (rozdz. 14: `b.store = (poletko, faza, 1)`), widocznym, gdy `store` gry ma tę fazę na tym poletku; odłóg to kod 6 (rzadkie kępy trawy). Pszenica: kiełki, źdźbła 0,28 m, 0,55 m, 0,78 m z zielonymi i złotymi kłosami, dojrzała 0,86 m ze słomy i złotych kłosów; marchew: pierzasta nać coraz wyższa, dojrzała z pomarańczowymi główkami w ziemi; cebula: prosty szczypior coraz wyższy, cebule nabrzmiewają, dojrzała z liśćmi położonymi i pożółkłymi. Z daleka: na każdej grzędzie blok w wysokości i kolorze fazy.
+3. Gra (`boot.gd` `farm_slots`): faza = zaokrąglone `growth` × 5, gdzie `growth` to postęp rdzenia od żniw podzielony przez rok pełnej obsady (`gdext`, nowe pole); obsianych poletek 1 + 4 × obsada (jak w oryginale), reszta odłogiem. Po żniwach pole wraca do fazy 0 (zaorana ziemia).
+4. Historie (rozdz. 5, `boot.gd` `BUILDING_STORIES`): **stara zagroda** stóg siana na tyczce i studnia z żurawiem (słup, drąg z kamieniem przeciwwagi, wiadro na linie); **młode gospodarstwo** nowy, jasny płot wokół pól i trzy przywiązane do palików sadzonki, donice z rozsadą; **zamożny gospodarz** wóz na dwóch kołach z workami plonu i brama z dwóch kamiennych filarów pod nadprożem z malowanym meandrem.
+5. Zdobienia i życie (rozdz. 2, rozdz. 3 punkt 13a): gospodarstwa proste (punkt 5a): bluszcz, narzędzia, worki, trawa; meander tylko u zamożnego gospodarza. Wyjątek z rozdz. 3 punkt 6: rośliny nie mają pudełek kolizji (rosną gęsto na grzędach, jak towar w przegrodach).
+6. Materiały (R-019): cokół i studnia `stone`, ściany `mudbrick`, dach i stóg `thatch`, drewno `wood`/`dark_wood`/`bark`, ziemia `soil` (sypka), źdźbła i nać `grass`/`leaves`, dojrzała słoma `thatch`, kłosy `grain`, marchew `carrot`, cebula `onion`, woda w studni i wiadrze `water`.
+7. Budżet: 9 pól, z bliska 88-108 tys. trójkątów (270 tys.), z daleka 3,1-3,5 tys. (11,25 tys.).
+8. Zrzut: `screenshot.gd ... build_view=18`; przeglądarka: pozycja 13 „gospodarstwo”.
 
