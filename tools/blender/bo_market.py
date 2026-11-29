@@ -278,53 +278,6 @@ def _sack(b, g, zone, rng, name, part="linen", h=0.5):
             stage=0.95, tint=g.rng.uniform(0.4, 0.7), smooth=1)
 
 
-def _goods_food(b, rng, g):
-    import bo_food as F
-    x0, y0, x1, y1 = COUNTER
-    on_top = ["wheat", "carrots", "onions", "cheese", "fish", "oranges"]
-    w = (x1 - x0 - 0.1) / len(on_top)
-    for i, food in enumerate(on_top):  # trays on the counter, a food each, heaped
-        with D.goods(b, food):
-            F.strip(b, food, x0 + 0.05 + i * w, y0 + 0.05, TOP, w, y1 - y0 - 0.1, rng)
-    foods = ["carrots", "onions", "oranges", "urchins", "fish", "cheese", "pork", "meat", "urchins", "oranges", "onions",
-             "carrots", "fish", "cheese", "oranges", "meat"]
-    for i, food in enumerate(foods):  # crates heaped before and beside it, every food somewhere
-        _food_crate(b, g, food, ("front", "front", "front", "west", "east")[i % 5], rng, "crate %d" % i)
-    with D.goods(b, "wheat"):  # sacks of grain in the stock and by the counter
-        for i in range(9):
-            _sack(b, g, ("back", "back", "east", "front", "west")[i % 5], rng, "sack %d" % i)
-    for i, food in enumerate(["pork", "meat", "cheese", "carrots", "onions", "oranges", "fish"]):
-        _food_crate(b, g, food, "back", rng, "stock %d" % i)
-
-
-def _goods_fleece(b, rng, g):
-    x0, y0, x1, y1 = COUNTER
-    with D.goods(b, "fleece"):
-        for i in range(9):  # fleeces folded on the counter in uneven piles, in their natural shades
-            cx = x0 + 0.15 + (x1 - x0 - 0.3) * (i + 0.5) / 9 + g.rng.uniform(-0.04, 0.04)
-            for k in range(g.rng.randint(1, 3)):
-                b.cbox(t(cx - 0.15), t(y0 + 0.1 + g.rng.uniform(-0.03, 0.03)), t(TOP + k * 0.07), t(0.3),
-                       t(y1 - y0 - 0.2), t(0.07), t(0.025), "linen", stage=0.95, tint=g.rng.uniform(0.5, 0.95))
-        for i in range(12):  # bales heaped round it, some on others
-            zone = ("front", "front", "west", "east", "back", "back")[i % 6]
-            sc = g.rng.uniform(0.7, 0.85)
-            spot = g.put(zone, 0.24 * sc * 1.45 + 0.01)  # the disc round its prop's box (bo_detail.wool_bale)
-            if spot is None:
-                continue
-            D.wool_bale(b, spot[0], spot[1], scale=sc, rng=rng, z=Z0, name="bale %d" % i)
-            if zone == "back" and g.rng.random() < 0.6:  # another on it
-                D.wool_bale(b, spot[0], spot[1], scale=min(sc, 0.75), rng=rng, z=Z0 + 0.4 * sc + 0.005,
-                            name="bale %d up" % i)
-        if b.detail:  # skeins of dyed wool hung on a line between the back posts
-            line = [(t(0.3), t(0.32), t(Z0 + 1.8)), (t(3.7), t(0.32), t(Z0 + 1.8))]
-            b.tube_path(line, t(0.006), "rope", sides=4, stage=0.95)
-            for k in range(14):
-                x = 0.45 + k * 0.23
-                part = ("cloth", "sky_cloth", "saffron_cloth", "purple_cloth", "sage_cloth", "linen")[k % 6]
-                b.tube_path([(t(x), t(0.32), t(Z0 + 1.8)), (t(x + 0.02), t(0.33), t(Z0 + 1.45 - (k % 3) * 0.05))],
-                            t(0.025), part, sides=5, stage=0.95, tint=0.55)
-
-
 def _oil_spill(b, g, x, y):
     """Oil spilt from a tipped jug: a dark, glossy puddle, its edge uneven, thin on the slabs."""
     pts = []
@@ -496,93 +449,411 @@ def _goods_wine(b, rng, g):
                    rings=6 if b.detail else 3, segs=8 if b.detail else 5, tint=g.rng.uniform(0.3, 0.6))
 
 
+# The other stalls in more disorder (owner, 2026-11-29: "ideas to vary the other stalls, a little more
+# chaotically"; the plan he took: the goods left mid-trade, things fallen and spilt, something to catch the eye).
+def _flat_box(b, cx, cy, z, w, d, h, ang, part, tint=0.5, stage=0.95):
+    """A box turned by `ang` about the upright (a plate of thickness h, its outline the turned rectangle)."""
+    c, s = math.cos(ang), math.sin(ang)
+    pts = [(cx + c * u - s * v, cy + s * u + c * v, z + h / 2) for u, v in ((-w / 2, -d / 2), (w / 2, -d / 2),
+                                                                         (w / 2, d / 2), (-w / 2, d / 2))]
+    K.plate(b, pts, (0, 0, 1), h, part, stage=stage, tint=tint)
+
+
+def _spilt_basket(b, g, zone, part, rng, name, r=0.045):
+    """A wicker basket on its side, what it held spilt over the slabs before its mouth."""
+    import bo_food as F
+    spot = g.put(zone, 0.36)
+    if spot is None:
+        return
+    x, y = spot
+    a = g.rng.uniform(0, 2 * math.pi)
+    ax = (math.cos(a), math.sin(a), 0.0)
+    q = 0.25
+    b.prop(name, t(x - q), t(y - q), t(Z0), t(x + q), t(y + q), t(Z0 + 0.3))
+    K.revolve(b, (x - ax[0] * 0.22, y - ax[1] * 0.22, Z0 + 0.15), ax, [(0.11, 0.0), (0.15, 0.1), (0.16, 0.24)], "wood",
+              sides=10 if b.detail else 6, stage=0.95, tint=0.6)
+    n = 11 if b.detail else 4
+    for k in range(n):  # the spill, thinning out from the mouth
+        d = 0.05 + 0.2 * (k / n) ** 0.7
+        side = g.rng.uniform(-0.12, 0.12) * (0.5 + k / n)
+        px, py = x + ax[0] * (d - 0.02) - ax[1] * side, y + ax[1] * (d - 0.02) + ax[0] * side
+        F._ball(b, px, py, Z0, r, part, rng, sides=8 if b.detail else 5)
+
+
+def _counter_cloth(b, g, part, x):
+    """A cloth thrown over the counter's front edge at x, hanging unevenly."""
+    x0, y0, x1, y1 = COUNTER
+    w = 0.45
+    b.box(t(x), t(y1 - 0.35), t(TOP), t(w), t(0.35), t(0.008), part, stage=0.95, tint=0.6)
+    b.box(t(x + 0.03), t(y1), t(TOP - 0.32 - g.rng.uniform(0, 0.08)), t(w - 0.06), t(0.008), t(0.33), part, stage=0.95,
+          tint=0.55)
+
+
+def _hang(b, g, items):
+    """Things hung from the awning's front beam (y 1.55 m, its foot 1.94 m up): (x, kind, food)."""
+    beam_z = Z0 + 2.0 - 0.06
+    for i, (x, kind, food) in enumerate(items):
+        drop = {"ham": 0.55, "onions": 0.7, "fish": 0.6}[kind]
+        b.prop("hung %d" % i, t(x - 0.08), t(1.5), t(beam_z - drop), t(x + 0.08), t(1.6), t(beam_z))
+        with D.goods(b, food):
+            b.tube_path([(t(x), t(1.55), t(beam_z)), (t(x), t(1.55), t(beam_z - 0.18))], t(0.006), "rope", sides=4,
+                        stage=0.95)
+            if kind == "ham":
+                K.blob(b, (x, 1.55, beam_z - 0.36), (1, 0, 0), (0, 1, 0), (0, 0, 1),
+                       lambda a, e, f: 1.0 / math.sqrt((a / 0.07) ** 2 + (e / 0.06) ** 2 + (f / 0.17) ** 2), "pork",
+                       rings=6 if b.detail else 3, segs=8 if b.detail else 5, tint=g.rng.uniform(0.4, 0.6))
+            elif kind == "onions":  # a plait of onions
+                for k in range(6 if b.detail else 3):
+                    z = beam_z - 0.22 - k * (0.08 if b.detail else 0.16)
+                    import bo_food as F
+                    F._ball(b, x + (0.025 if k % 2 else -0.025), 1.55, z - 0.04, 0.04, "onion", g.rng, sides=6)
+            else:  # dried fish on a cord, heads down
+                for k in range(3 if b.detail else 1):
+                    xx = x + (k - 1) * 0.05
+                    K.plate(b, [(xx, 1.55, beam_z - 0.2), (xx + 0.025, 1.55, beam_z - 0.32), (xx, 1.55, beam_z - 0.58),
+                                (xx - 0.025, 1.55, beam_z - 0.32)], (0, 1, 0), 0.015, "fish", stage=0.95,
+                            tint=g.rng.uniform(0.4, 0.7))
+
+
+def _goods_food(b, rng, g):
+    """Pyramids of oranges and onions on the counter, a crooked tower of cheeses, trays of the rest; hams, a plait
+    of onions and dried fish hung from the awning; baskets tipped over with their oranges and onions on the slabs;
+    an open sack of grain with a heap poured out; a cloth thrown over the counter; crates and sacks heaped round."""
+    import bo_food as F
+    x0, y0, x1, y1 = COUNTER
+    w = (x1 - x0 - 0.1) / 6
+    trays = ["wheat", "oranges", "onions", "cheese", "carrots", "fish"]
+    for i, food in enumerate(trays):
+        tx = x0 + 0.05 + i * w
+        with D.goods(b, food):
+            if food in ("oranges", "onions"):  # a pyramid on a tray: 4 x 3, 3 x 2, 2 x 1, 1
+                part, r = ("orange_fruit", 0.045) if food == "oranges" else ("onion", 0.042)
+                b.box(t(tx + 0.02), t(y0 + 0.08), t(TOP), t(w - 0.04), t(y1 - y0 - 0.16), t(0.02), "wood", stage=0.95)
+                levels = ((4, 3), (3, 2), (2, 1), (1, 1)) if b.detail else ((3, 2), (1, 1))
+                for lv, (nx, ny) in enumerate(levels):
+                    for ix in range(nx):
+                        for iy in range(ny):
+                            px = tx + w / 2 + (ix - (nx - 1) / 2) * 2 * r * 1.02
+                            py = (y0 + y1) / 2 + (iy - (ny - 1) / 2) * 2 * r * 1.02
+                            F._ball(b, px, py, TOP + 0.02 + lv * r * 1.45, r, part, g.rng, sides=8 if b.detail else 5)
+            elif food == "cheese":  # a crooked tower of cheese wheels
+                cx, cy = tx + w / 2, (y0 + y1) / 2
+                for k in range(5 if b.detail else 3):
+                    b.lathe(t(cx + g.rng.uniform(-0.03, 0.03)), t(cy + g.rng.uniform(-0.03, 0.03)), t(TOP + k * 0.08),
+                            [(t(0.15), 0), (t(0.16), t(0.04)), (t(0.15), t(0.08))], "cheese", sides=12 if b.detail else 6,
+                            stage=0.95, tint=g.rng.uniform(0.4, 0.7), top="cheese")
+            else:
+                F.strip(b, food, tx, y0 + 0.05, TOP, w, y1 - y0 - 0.1, rng)
+    with D.goods(b, "food"):
+        _counter_cloth(b, g, "linen", x0 + 0.05 + 4 * w)
+    _hang(b, g, [(0.75, "ham", "pork"), (1.05, "onions", "onions"), (1.4, "fish", "fish"), (2.55, "ham", "pork"),
+                 (2.85, "onions", "onions"), (3.2, "ham", "meat")])
+    with D.goods(b, "oranges"):
+        _spilt_basket(b, g, "front", "orange_fruit", rng, "spilt oranges")
+    with D.goods(b, "onions"):
+        _spilt_basket(b, g, "front", "onion", rng, "spilt onions", r=0.04)
+    with D.goods(b, "wheat"):  # an open sack, its grain poured out in a heap beside it
+        spot = g.put("front", 0.32)
+        if spot:
+            x, y = spot
+            b.prop("open sack", t(x - 0.22), t(y - 0.22), t(Z0), t(x + 0.22), t(y + 0.22), t(Z0 + 0.48))
+            b.lathe(t(x - 0.1), t(y), t(Z0), [(t(0.12), 0), (t(0.16), t(0.12)), (t(0.15), t(0.36)), (t(0.17), t(0.44))],
+                    "linen", sides=10 if b.detail else 6, stage=0.95, tint=0.6, top="grain")
+            b.lathe(t(x + 0.14), t(y + 0.04), t(Z0), [(t(0.16), 0), (t(0.08), t(0.07)), (t(0.0), t(0.1))], "grain",
+                    sides=10 if b.detail else 6, stage=0.95, tint=0.55)
+    for i, food in enumerate(["carrots", "urchins", "fish", "cheese", "pork", "meat", "urchins", "carrots", "oranges"]):
+        _food_crate(b, g, food, ("front", "west", "east")[i % 3], rng, "crate %d" % i)
+    with D.goods(b, "wheat"):
+        for i in range(7):
+            _sack(b, g, ("back", "back", "east", "west")[i % 4], rng, "sack %d" % i)
+    for i, food in enumerate(["pork", "meat", "cheese", "carrots", "onions", "oranges", "fish"]):
+        _food_crate(b, g, food, "back", rng, "stock %d" % i)
+
+
+def _bale_lying(b, x, y, ang, sc, tint):
+    """A bale fallen on its side."""
+    ax = (math.cos(ang), math.sin(ang), 0.0)
+    h, r = 0.40 * sc, 0.24 * sc
+    K.revolve(b, (x - ax[0] * h / 2, y - ax[1] * h / 2, Z0 + r * 0.92), ax,
+              [(r * 0.7, 0.0), (r, h * 0.3), (r * 0.95, h * 0.75), (r * 0.5, h)], "linen", sides=10 if b.detail else 6,
+              stage=0.95, tint=tint)
+
+
+def _goods_fleece(b, rng, g):
+    """Fleeces piled unevenly on the counter and hung over its edge; crooked towers of bales at the back, one fallen
+    off; baskets of dyed skeins, one tipped, a strand trailing over the slabs; a distaff and spindle at the end."""
+    x0, y0, x1, y1 = COUNTER
+    with D.goods(b, "fleece"):
+        for i in range(9):
+            cx = x0 + 0.15 + (x1 - x0 - 0.3) * (i + 0.5) / 9 + g.rng.uniform(-0.04, 0.04)
+            for k in range(g.rng.randint(1, 4)):
+                _flat_box(b, cx, (y0 + y1) / 2 + g.rng.uniform(-0.04, 0.04), TOP + k * 0.07, 0.32, y1 - y0 - 0.18,
+                          0.07, g.rng.uniform(-0.25, 0.25), "linen", tint=g.rng.uniform(0.5, 0.95))
+        for x in (x0 + 0.3, x0 + 1.4, x0 + 2.3):  # fleeces hung over the front edge
+            _counter_cloth(b, g, "linen", x + g.rng.uniform(-0.05, 0.05))
+        # Two crooked towers of bales at the back, one of five, one of three; a bale fallen off the tall one.
+        for (tx, ty, n) in ((1.15, 0.95, 5), (2.65, 1.0, 3)):
+            g.taken.append((tx, ty, 0.36))
+            sc = 0.8
+            for k in range(n):
+                D.wool_bale(b, tx + g.rng.uniform(-0.04, 0.04) * k / n, ty + g.rng.uniform(-0.04, 0.04) * k / n,
+                            scale=sc, rng=rng, z=Z0 + k * (0.4 * sc + 0.002), name="tower %d %d" % (int(tx * 10), k))
+        spot = g.put("back", 0.3)
+        if spot:
+            b.prop("fallen bale", t(spot[0] - 0.2), t(spot[1] - 0.2), t(Z0), t(spot[0] + 0.2), t(spot[1] + 0.2), t(Z0 + 0.4))
+            _bale_lying(b, spot[0], spot[1], g.rng.uniform(0, math.pi), 0.8, 0.7)
+        for i in range(6):  # bales round the front and the ends
+            sc = g.rng.uniform(0.7, 0.85)
+            spot = g.put(("front", "front", "west", "east")[i % 4], 0.24 * sc * 1.6)
+            if spot:
+                D.wool_bale(b, spot[0], spot[1], scale=sc, rng=rng, z=Z0, name="bale %d" % i)
+        colours = ("cloth", "sky_cloth", "saffron_cloth", "purple_cloth", "sage_cloth")
+        for i in range(2):  # baskets of dyed skeins, the second tipped over, a strand trailing from it
+            spot = g.put("front", 0.3)
+            if spot is None:
+                continue
+            x, y = spot
+            q = 0.21
+            b.prop("skeins %d" % i, t(x - q), t(y - q), t(Z0), t(x + q), t(y + q), t(Z0 + 0.4))
+            if i == 0:
+                b.lathe(t(x), t(y), t(Z0), [(t(0.14), 0), (t(0.2), t(0.22)), (t(0.21), t(0.25))], "wood",
+                        sides=12 if b.detail else 6, stage=0.95, tint=0.6)
+                for k in range(7 if b.detail else 3):
+                    a = 2 * math.pi * k / 7
+                    K.blob(b, (x + 0.09 * math.cos(a) * (k > 0), y + 0.09 * math.sin(a) * (k > 0), Z0 + 0.26),
+                           (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda a_, e, f: 0.06, colours[k % 5], rings=4, segs=6,
+                           tint=0.55)
+            else:
+                a = g.rng.uniform(0, 2 * math.pi)
+                ax = (math.cos(a), math.sin(a), 0.0)
+                K.revolve(b, (x - ax[0] * 0.15, y - ax[1] * 0.15, Z0 + 0.15), ax, [(0.14, 0.0), (0.2, 0.22), (0.21, 0.25)],
+                          "wood", sides=12 if b.detail else 6, stage=0.95, tint=0.6)
+                for k in range(3):
+                    K.blob(b, (x + ax[0] * (0.15 + k * 0.1), y + ax[1] * (0.15 + k * 0.1) + (k - 1) * 0.05, Z0 + 0.05),
+                           (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda a_, e, f: 0.055, colours[k], rings=4, segs=6,
+                           tint=0.55)
+                if b.detail:  # a strand of yarn trailing away over the slabs
+                    pts = [(t(x + ax[0] * (0.4 + 0.12 * k) + 0.06 * math.sin(k)), t(y + ax[1] * (0.4 + 0.12 * k)
+                            + 0.06 * math.cos(k * 1.3)), t(Z0 + 0.006)) for k in range(6)]
+                    b.tube_path(pts, t(0.005), "cloth", sides=4, stage=0.95)
+        spot = g.put("east", 0.12)
+        if spot and b.detail:  # a distaff with its fleece, a spindle by it, leant at the counter's end
+            x, y = spot
+            b.prop("distaff", t(x - 0.08), t(y - 0.08), t(Z0), t(x + 0.08), t(y + 0.08), t(Z0 + 1.05))
+            b.tube_path([(t(x), t(y), t(Z0)), (t(x - 0.05), t(y), t(Z0 + 1.0))], t(0.012), "wood", sides=5, stage=0.95)
+            K.blob(b, (x - 0.045, y, Z0 + 0.9), (1, 0, 0), (0, 0, 1), (0, 1, 0),
+                   lambda a, e, f: 1.0 / math.sqrt((a / 0.05) ** 2 + (e / 0.1) ** 2 + (f / 0.05) ** 2), "linen",
+                   rings=6, segs=8, tint=0.8)
+            b.tube_path([(t(x + 0.05), t(y), t(Z0)), (t(x + 0.03), t(y), t(Z0 + 0.35))], t(0.006), "wood", sides=4,
+                        stage=0.95)
+            b.lathe(t(x + 0.045), t(y), t(Z0 + 0.05), [(t(0.03), 0), (t(0.03), t(0.012))], "roof_tile", sides=8, stage=0.95)
+        if b.detail:  # skeins of dyed wool hung on a line between the back posts
+            line = [(t(0.3), t(0.32), t(Z0 + 1.8)), (t(3.7), t(0.32), t(Z0 + 1.8))]
+            b.tube_path(line, t(0.006), "rope", sides=4, stage=0.95)
+            for k in range(14):
+                x = 0.45 + k * 0.23
+                b.tube_path([(t(x), t(0.32), t(Z0 + 1.8)), (t(x + 0.02), t(0.33), t(Z0 + 1.45 - (k % 3) * 0.05))],
+                            t(0.025), colours[k % 5], sides=5, stage=0.95, tint=0.55)
+
+
+def _helmet(b, x, y, z, tint, axis=None, crest="cloth"):
+    prof = [(0.11, 0.0), (0.12, 0.08), (0.08, 0.16), (0.01, 0.2)]
+    if axis is None:
+        b.lathe(t(x), t(y), t(z), [(t(r), t(h)) for r, h in prof], "bronze", sides=12 if b.detail else 6, stage=0.95,
+                tint=tint)
+        if b.detail:
+            b.box(t(x - 0.015), t(y - 0.1), t(z + 0.18), t(0.03), t(0.2), t(0.07), crest, stage=0.95)
+    else:
+        K.revolve(b, (x, y, z), axis, prof, "bronze", sides=12 if b.detail else 6, stage=0.95, tint=tint)
+
+
+def _greave(b, x, y, z, tint, up=True):
+    """A greave: a bronze shell shaped to the shin, standing or lying."""
+    if up:
+        b.lathe(t(x), t(y), t(z), [(t(0.045), 0), (t(0.055), t(0.12)), (t(0.06), t(0.25)), (t(0.05), t(0.36))], "bronze",
+                sides=10 if b.detail else 5, stage=0.95, tint=tint)
+    else:
+        K.revolve(b, (x, y, z + 0.055), (0.0, 1.0, 0.0), [(0.045, 0.0), (0.055, 0.12), (0.06, 0.25), (0.05, 0.36)],
+                  "bronze", sides=10 if b.detail else 5, stage=0.95, tint=tint)
+
+
 def _goods_armor(b, rng, g):
+    """A dummy in a full panoply at the front (helmet, cuirass, greaves, a shield at its foot) to catch the eye;
+    helmets crowding the counter; shields leaning on it and fanned out in stacks before it; spears stuck in a barrel;
+    a heap of helmets and greaves just brought in at the back; an anvil and hammer by the back post."""
     x0, y0, x1, y1 = COUNTER
     with D.goods(b, "armor"):
-        for i in range(7):  # helmets with their crests on the counter, not in a line
-            cx = x0 + 0.25 + i * 0.42 + g.rng.uniform(-0.04, 0.04)
+        for i in range(8):
+            cx = x0 + 0.22 + i * 0.37 + g.rng.uniform(-0.04, 0.04)
             cy = (y0 + y1) / 2 + g.rng.uniform(-0.12, 0.12)
-            b.lathe(t(cx), t(cy), t(TOP), [(t(0.11), 0), (t(0.12), t(0.08)), (t(0.08), t(0.16)), (t(0.01), t(0.2))],
-                    "bronze", sides=12 if b.detail else 6, stage=0.95, tint=g.rng.uniform(0.35, 0.6))
-            if b.detail:
-                b.box(t(cx - 0.015), t(cy - 0.1), t(TOP + 0.18), t(0.03), t(0.2), t(0.07),
-                      ("cloth", "linen", "saffron_cloth")[i % 3], stage=0.95)
-        for i, x in enumerate((0.75, 1.55, 2.4, 3.2)):  # round shields leaning against the counter, facing the road
+            _helmet(b, cx, cy, TOP, g.rng.uniform(0.35, 0.6), crest=("cloth", "linen", "saffron_cloth")[i % 3])
+        for i, x in enumerate((0.75, 1.55, 2.4)):  # shields leaning against the counter, facing the road
             x += g.rng.uniform(-0.08, 0.08)
-            K.revolve(b, (x, 2.67, Z0 + 0.36), (g.rng.uniform(-0.15, 0.15), 1.0, 0.28),
+            K.revolve(b, (x, 2.67, Z0 + 0.36), (g.rng.uniform(-0.2, 0.2), 1.0, 0.28),
                       [(0.33, 0.0), (0.33, 0.02), (0.22, 0.06), (0.0, 0.08)], "bronze", sides=18 if b.detail else 8,
                       stage=0.95, tint=g.rng.uniform(0.4, 0.6))
-            b.box(t(x - 0.05), t(2.55), t(Z0), t(0.1), t(0.25), t(0.04), "dark_wood", stage=0.95)  # its foot block
-        g.taken += [(0.75, 2.75, 0.36), (1.55, 2.75, 0.36), (2.4, 2.75, 0.36), (3.2, 2.75, 0.36)]
-        for i in range(3):  # shields lying in a stack before them
-            spot = g.put("front", 0.36)
+            b.box(t(x - 0.05), t(2.55), t(Z0), t(0.1), t(0.25), t(0.04), "dark_wood", stage=0.95)
+        g.taken += [(0.75, 2.75, 0.36), (1.55, 2.75, 0.36), (2.4, 2.75, 0.36)]
+        # The dummy: a post on a cross foot, a bar for its shoulders, the panoply on it.
+        dx, dy = 3.2, 3.2
+        g.taken.append((dx, dy, 0.45))
+        b.prop("dummy", t(dx - 0.25), t(dy - 0.2), t(Z0), t(dx + 0.25), t(dy + 0.2), t(Z0 + 1.8))
+        b.box(t(dx - 0.25), t(dy - 0.04), t(Z0), t(0.5), t(0.08), t(0.06), "dark_wood", stage=0.95)
+        b.box(t(dx - 0.04), t(dy - 0.2), t(Z0), t(0.08), t(0.4), t(0.06), "dark_wood", stage=0.95)
+        b.box(t(dx - 0.03), t(dy - 0.03), t(Z0), t(0.06), t(0.06), t(1.55), "dark_wood", stage=0.95)
+        b.box(t(dx - 0.22), t(dy - 0.025), t(Z0 + 1.28), t(0.44), t(0.05), t(0.05), "dark_wood", stage=0.95)
+        K.blob(b, (dx, dy, Z0 + 1.1), (1, 0, 0), (0, 0, 1), (0, 1, 0),
+               lambda a, e, f: 1.0 / math.sqrt((a / 0.18) ** 2 + (e / 0.26) ** 2 + (f / 0.12) ** 2), "bronze",
+               rings=8 if b.detail else 4, segs=12 if b.detail else 6, tint=0.55)  # the cuirass
+        _helmet(b, dx, dy, Z0 + 1.42, 0.5, crest="cloth")
+        for s in (-1, 1):
+            _greave(b, dx + s * 0.07, dy + 0.06, Z0 + 0.12, 0.5)
+        K.revolve(b, (dx + 0.05, dy + 0.18, Z0 + 0.36), (0.1, 1.0, 0.3), [(0.33, 0.0), (0.33, 0.02), (0.22, 0.06), (0.0, 0.08)],
+                  "bronze", sides=18 if b.detail else 8, stage=0.95, tint=0.45)
+        for i in range(2):  # shields fanned out, one over another
+            spot = g.put("front", 0.42)
             if spot is None:
                 continue
             x, y = spot
-            b.prop("shields %d" % i, t(x - 0.25), t(y - 0.25), t(Z0), t(x + 0.25), t(y + 0.25), t(Z0 + 0.25))
-            for k in range(g.rng.randint(2, 3)):
-                b.lathe(t(x + g.rng.uniform(-0.03, 0.03)), t(y + g.rng.uniform(-0.03, 0.03)), t(Z0 + k * 0.08),
+            q = 0.29
+            b.prop("shields %d" % i, t(x - q), t(y - q), t(Z0), t(x + q), t(y + q), t(Z0 + 0.3))
+            a = g.rng.uniform(0, 2 * math.pi)
+            for k in range(3 if b.detail else 2):
+                off = (k - 1) * 0.08
+                b.lathe(t(x + math.cos(a) * off), t(y + math.sin(a) * off), t(Z0 + k * 0.08),
                         [(t(0.32), 0), (t(0.33), t(0.02)), (t(0.22), t(0.06)), (t(0.0), t(0.08))], "bronze",
                         sides=16 if b.detail else 8, stage=0.95, tint=g.rng.uniform(0.35, 0.6))
-        # A rack of spears at the stall's east end, under the awning.
-        b.box(t(3.45), t(0.45), t(Z0), t(0.1), t(1.0), t(0.08), "dark_wood", stage=0.95)
-        g.taken.append((3.5, 0.95, 0.5))
-        for k in range(5 if b.detail else 3):
-            y = 0.55 + k * 0.2
-            b.tube_path([(t(3.5), t(y), t(Z0 + 0.05)), (t(3.5), t(y), t(Z0 + 1.75))], t(0.015), "wood", sides=5,
-                        stage=0.95)
-            b.lathe(t(3.5), t(y), t(Z0 + 1.75), [(t(0.025), 0), (t(0.0), t(0.12))], "iron", sides=6, stage=0.95)
-        for i in range(2):  # breastplates on cross stands in the stock
-            spot = g.put((0.45, 0.45, 3.2, 1.4), 0.25)
+        spot = g.put("west", 0.2)
+        if spot:  # spears stuck in a barrel, every way
+            x, y = spot
+            b.prop("spear barrel", t(x - 0.14), t(y - 0.14), t(Z0), t(x + 0.14), t(y + 0.14), t(Z0 + 1.9))
+            b.lathe(t(x), t(y), t(Z0), [(t(0.15), 0), (t(0.18), t(0.25)), (t(0.15), t(0.5))], "wood",
+                    sides=12 if b.detail else 6, stage=0.95, tint=0.45, top="dark_wood")
+            for k in range(7 if b.detail else 3):
+                a = 2 * math.pi * k / 7 + g.rng.uniform(-0.3, 0.3)
+                lean = g.rng.uniform(0.05, 0.22)
+                top = (x + math.cos(a) * lean, y + math.sin(a) * lean, Z0 + 1.75 + g.rng.uniform(-0.15, 0.1))
+                foot = (x + math.cos(a) * 0.05, y + math.sin(a) * 0.05, Z0 + 0.1)
+                b.tube_path([K._tiles(foot), K._tiles(top)], t(0.013), "wood", sides=5, stage=0.95)
+                b.lathe(t(top[0]), t(top[1]), t(top[2]), [(t(0.022), 0), (t(0.0), t(0.12))], "iron", sides=6, stage=0.95)
+        for i in range(4 if b.detail else 2):  # helmets and greaves just brought in, in a heap at the back
+            spot = g.put("back", 0.16)
             if spot is None:
                 continue
             x, y = spot
-            b.prop("cuirass %d" % i, t(x - 0.2), t(y - 0.15), t(Z0), t(x + 0.2), t(y + 0.15), t(Z0 + 1.35))
-            b.box(t(x - 0.03), t(y - 0.03), t(Z0), t(0.06), t(0.06), t(1.0), "dark_wood", stage=0.95)
-            b.box(t(x - 0.15), t(y - 0.12), t(Z0), t(0.3), t(0.24), t(0.04), "dark_wood", stage=0.95)
-            K.blob(b, (x, y, Z0 + 1.05), (1, 0, 0), (0, 0, 1), (0, 1, 0),
-                   lambda a, e, f: 1.0 / math.sqrt((a / 0.17) ** 2 + (e / 0.25) ** 2 + (f / 0.11) ** 2), "bronze",
-                   rings=8 if b.detail else 4, segs=10 if b.detail else 6, tint=0.5)
+            q = 0.11
+            b.prop("heap %d" % i, t(x - q), t(y - q), t(Z0), t(x + q), t(y + q), t(Z0 + 0.24))
+            if i % 2:
+                _greave(b, x - 0.03, y - 0.15, Z0, 0.45, up=False)
+            else:
+                a = g.rng.uniform(0, 2 * math.pi)
+                _helmet(b, x, y, Z0 + 0.1, 0.4, axis=(math.cos(a), math.sin(a), 0.4))
+        spot = g.put((0.42, 0.42, 1.2, 1.44), 0.25)
+        if spot:  # an anvil on a stump, a hammer leant on it
+            x, y = spot
+            b.prop("anvil", t(x - 0.17), t(y - 0.17), t(Z0), t(x + 0.17), t(y + 0.17), t(Z0 + 0.7))
+            b.log((t(x), t(y), t(Z0)), (t(x), t(y), t(Z0 + 0.45)), t(0.17), sides=10 if b.detail else 6, stage=0.95)
+            b.box(t(x - 0.14), t(y - 0.07), t(Z0 + 0.45), t(0.28), t(0.14), t(0.14), "iron", stage=0.95, tint=0.4)
+            b.box(t(x - 0.02), t(y + 0.1), t(Z0), t(0.04), t(0.04), t(0.5), "wood", stage=0.95)
+            b.box(t(x - 0.05), t(y + 0.08), t(Z0 + 0.48), t(0.1), t(0.08), t(0.06), "iron", stage=0.95)
+
+
+def _bucket(b, x, y, tint, axis=None):
+    prof = [(0.13, 0.0), (0.15, 0.3), (0.16, 0.32)]
+    if axis is None:
+        b.lathe(t(x), t(y), t(Z0), [(t(r), t(h)) for r, h in prof], "wood", sides=10 if b.detail else 6, stage=0.95,
+                tint=tint, top="water")
+    else:
+        K.revolve(b, (x, y, Z0 + 0.14), axis, prof, "wood", sides=10 if b.detail else 6, stage=0.95, tint=tint)
+
+
+def _wheel(b, cx, cy, cz, axis, r=0.45):
+    """A cart's wheel leant on its side: a rim, a hub, eight spokes."""
+    ax = K._norm(axis)
+    ref = (0.0, 0.0, 1.0) if abs(ax[2]) < 0.9 else (1.0, 0.0, 0.0)
+    u = K._norm(K._cross(ax, ref))
+    v = K._norm(K._cross(ax, u))
+    n = 20 if b.detail else 10
+    rim = [K._tiles(tuple(c + (u[i] * math.cos(2 * math.pi * k / n) + v[i] * math.sin(2 * math.pi * k / n)) * r
+                          for i, c in enumerate((cx, cy, cz)))) for k in range(n + 1)]
+    b.tube_path(rim, t(0.035), "wood", sides=6 if b.detail else 4, stage=0.95, caps=False)
+    K.revolve(b, tuple((cx, cy, cz)[i] - ax[i] * 0.08 for i in range(3)), ax, [(0.07, 0.0), (0.07, 0.16)], "dark_wood",
+              sides=10 if b.detail else 6, stage=0.95)
+    for k in range(8 if b.detail else 4):
+        a = 2 * math.pi * k / 8 if b.detail else 2 * math.pi * k / 4
+        end = tuple((cx, cy, cz)[i] + (u[i] * math.cos(a) + v[i] * math.sin(a)) * (r - 0.02) for i in range(3))
+        b.tube_path([K._tiles((cx, cy, cz)), K._tiles(end)], t(0.018), "wood", sides=4, stage=0.95)
 
 
 def _goods_horses(b, rng, g):
-    """A horse trainer's stall: no counter; a hitching rail along the front with saddle cloths over it, hay in a
-    heap and in bales, a water trough, sacks of barley, bridles hung on the posts."""
+    """A horse trainer's stall: no counter; a hitching rail with saddle cloths thrown over it any way, a yoke and
+    reins hung on it; hay in a heap and in bales, wisps of it about; a water trough and buckets, one kicked over in a
+    puddle; sacks of barley; a cart's wheel leant at the back."""
     b.solid("rail", t(0.5), t(2.4), t(Z0), t(3.5), t(2.52), t(Z0 + 1.0), block="rail")
     for x in (0.55, 2.0, 3.45):
         b.box(t(x - 0.05), t(2.41), t(Z0), t(0.1), t(0.1), t(1.0), "wood", stage=0.4, tint=0.45)
     b.box(t(0.5), t(2.4), t(Z0 + 0.92), t(3.0), t(0.12), t(0.1), "wood", stage=0.45, tint=0.5)
     g.taken.append((2.0, 2.46, 0.1))
     with D.goods(b, "horses"):
-        for i, (x, part) in enumerate(((0.65, "cloth"), (1.25, "sky_cloth"), (2.15, "saffron_cloth"), (2.8, "purple_cloth"))):
-            b.box(t(x), t(2.3), t(Z0 + 0.62), t(0.5), t(0.04), t(0.42), part, stage=0.95, tint=0.55)  # its back fall
-            b.box(t(x), t(2.52), t(Z0 + 0.62), t(0.5), t(0.04), t(0.42), part, stage=0.95, tint=0.55)  # its front
-            b.box(t(x), t(2.3), t(Z0 + 1.02), t(0.5), t(0.26), t(0.02), part, stage=0.95, tint=0.6)  # over the rail
-        K.blob(b, (1.1, 0.95, Z0 + 0.18), (1, 0, 0), (0, 0, 1), (0, 1, 0),  # its foot in the slabs, not below the ground
+        for i, (x, part) in enumerate(((0.65, "cloth"), (1.2, "sky_cloth"), (2.2, "saffron_cloth"), (2.85, "purple_cloth"))):
+            back, front = g.rng.uniform(0.25, 0.5), g.rng.uniform(0.15, 0.5)  # thrown over unevenly
+            w = g.rng.uniform(0.42, 0.55)
+            b.box(t(x), t(2.3), t(Z0 + 1.02 - back), t(w), t(0.04), t(back), part, stage=0.95, tint=0.55)
+            b.box(t(x), t(2.52), t(Z0 + 1.02 - front), t(w), t(0.04), t(front), part, stage=0.95, tint=0.55)
+            b.box(t(x), t(2.3), t(Z0 + 1.02), t(w), t(0.26), t(0.02), part, stage=0.95, tint=0.6)
+        if b.detail:  # a yoke over the rail, reins hung in loops
+            pts = [(t(1.55 + 0.15 * k), t(2.46), t(Z0 + 1.08 + 0.12 * math.sin(math.pi * k / 4))) for k in range(5)]
+            b.tube_path(pts, t(0.035), "dark_wood", sides=6, stage=0.95)
+            for x0r in (0.6, 2.9):
+                loop = [(t(x0r + 0.05 * k), t(2.53), t(Z0 + 0.95 - 0.25 * math.sin(math.pi * k / 8))) for k in range(9)]
+                b.tube_path(loop, t(0.008), "hide", sides=4, stage=0.95)
+        K.blob(b, (1.1, 0.95, Z0 + 0.18), (1, 0, 0), (0, 0, 1), (0, 1, 0),
                lambda a, e, f: 1.0 / math.sqrt((a / 0.55) ** 2 + (e / 0.3) ** 2 + (f / 0.5) ** 2), "thatch",
                rings=8 if b.detail else 4, segs=12 if b.detail else 6, tint=0.6)  # the hay
         g.taken.append((1.1, 0.95, 0.56))
         b.box(t(2.3), t(0.6), t(Z0), t(1.1), t(0.45), t(0.38), "dark_wood", stage=0.95, tint=0.45)  # the trough
         b.box(t(2.35), t(0.65), t(Z0 + 0.3), t(1.0), t(0.35), t(0.04), "water", stage=0.96)
         g.taken.append((2.85, 0.82, 0.62))
-        for i in range(5):  # bales of hay before the rail, some on others
+        if b.detail:  # wisps of hay about the slabs
+            for k in range(18):
+                x, y = g.rng.uniform(0.3, 3.7), g.rng.uniform(0.4, 3.7)
+                if any(math.hypot(x - a, y - c) < q for a, c, q in g.taken):
+                    continue
+                _flat_box(b, x, y, Z0, g.rng.uniform(0.15, 0.35), g.rng.uniform(0.06, 0.12), 0.012,
+                          g.rng.uniform(0, math.pi), "thatch", tint=g.rng.uniform(0.5, 0.8))
+        for i in range(4):  # bales of hay before the rail, some on others, askew
             spot = g.put("front", 0.4)
             if spot is None:
                 continue
             x, y = spot
-            stack = 2 if g.rng.random() < 0.4 else 1
-            b.prop("bale %d" % i, t(x - 0.33), t(y - 0.22), t(Z0), t(x + 0.33), t(y + 0.22), t(Z0 + 0.3 * stack))
+            stack = 2 if g.rng.random() < 0.5 else 1
+            b.prop("bale %d" % i, t(x - 0.28), t(y - 0.28), t(Z0), t(x + 0.28), t(y + 0.28), t(Z0 + 0.3 * stack))
             for k in range(stack):
-                b.cbox(t(x - 0.32 + g.rng.uniform(-0.02, 0.02)), t(y - 0.2), t(Z0 + 0.3 * k), t(0.64), t(0.4), t(0.3),
-                       t(0.04), "thatch", stage=0.95, tint=g.rng.uniform(0.45, 0.75))
-        with D.goods(b, "horses"):
-            for i in range(4):
-                _sack(b, g, ("west", "east")[i % 2], rng, "barley %d" % i)
-        if b.detail:
-            for x in (0.55, 3.45):  # a bridle on each end post: a loop of leather
-                ring = [(t(x + 0.07 * math.cos(2 * math.pi * k / 12)), t(2.52), t(Z0 + 0.7 + 0.12 * math.sin(2 * math.pi * k / 12)))
-                        for k in range(13)]
-                b.tube_path(ring, t(0.01), "hide", sides=4, stage=0.95, caps=False)
+                _flat_box(b, x, y, Z0 + 0.3 * k, 0.6, 0.38, 0.3, g.rng.uniform(-0.4, 0.4), "thatch",
+                          tint=g.rng.uniform(0.45, 0.75))
+        for i in range(3):  # buckets of water, the last kicked over in its puddle
+            spot = g.put(("west", "east", "front")[i], 0.2)
+            if spot is None:
+                continue
+            x, y = spot
+            q = 0.14
+            b.prop("bucket %d" % i, t(x - q), t(y - q), t(Z0), t(x + q), t(y + q), t(Z0 + 0.33))
+            if i < 2:
+                _bucket(b, x, y, g.rng.uniform(0.4, 0.6))
+            else:
+                a = g.rng.uniform(0, 2 * math.pi)
+                _bucket(b, x - math.cos(a) * 0.12, y - math.sin(a) * 0.12, 0.5, axis=(math.cos(a), math.sin(a), 0.0))
+                pts = [(x + math.cos(a) * 0.3 + 0.2 * math.cos(2 * math.pi * k / 12) * (0.7 + 0.5 * g.rng.random()),
+                        y + math.sin(a) * 0.3 + 0.15 * math.sin(2 * math.pi * k / 12) * (0.7 + 0.5 * g.rng.random()),
+                        Z0 + 0.004) for k in range(12)]
+                K.plate(b, pts, (0, 0, 1), 0.003, "water", stage=0.96, tint=0.4)
+        for i in range(3):
+            _sack(b, g, ("west", "east", "back")[i], rng, "barley %d" % i)
+        spot = g.put((3.0, 1.0, 3.6, 1.44), 0.2)
+        if spot:  # a cart's wheel leant at the back, near the east post
+            x, y = spot
+            b.prop("wheel", t(x - 0.14), t(y - 0.14), t(Z0), t(x + 0.14), t(y + 0.14), t(Z0 + 0.95))
+            _wheel(b, x, y - 0.1, Z0 + 0.46, (0.15, 1.0, -0.25))
 
 
 GOODS_FN = {"food": _goods_food, "fleece": _goods_fleece, "olive_oil": _goods_oil, "wine": _goods_wine,

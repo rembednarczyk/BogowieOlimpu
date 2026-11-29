@@ -26,6 +26,10 @@ Pamięć projektu między sesjami. Nowe wpisy na górze sekcji. Nieaktualne ozna
 - Powód: odpowiedź właściciela "tak" na pytanie o pole położenia (L-135); położenia są cechą naszych map (R-002).
 - Wdrożone: `core/src/scenario.cpp`, `core/src/world.cpp` (`change_opinion` z powodem), `core/src/serialize_atlas.cpp`, `gdext` `get_cities`, `game/scenes/ui/world_map.gd`, `army_world_ui.gd`; położenia w generatorach siedmiu dem. Testy `core/tests/test_world_map.cpp`, `game/tests/test_ui.gd`.
 
+### 2026-11-29: Pozostałe stoiska w nieładzie
+- Polecenie właściciela: "daj jeszcze propozycje urozmaicenia pozostałych stoisk, trochę bardziej chaotycznie", po propozycji: "Rób".
+- Decyzja: żywność, wełna, zbroja i konie według propozycji (wszystkie cztery główne pomysły i część drobnych); konie bez modeli zwierząt (etap postaci). Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 18 punkt 4.
+
 ### 2026-11-29: Oliwa i wino jako wystawa; amfory pomarańczowe z meandrem i purpurowe z szyjką
 - Polecenie właściciela: "Wina i oliwę skoncentruj jak na screenach referencyjnych, dużo nastackowanych trochę na ladzie, trochę przed tak wystawowo jakbyś chciał je reklamować i sprzedać. Zmieniamy kolor amfor oliwy na pomarańczowy z greckim szlaczkiem, a wina na fioletowe z wyraźną szyjką".
 - Decyzja: podwyższenie z rzędami amfor na ladzie, piramida leżących amfor i stojak ze stopniami przed ladą; trzy nowe kolory palety (`orange_clay`, `purple_clay`, `black_glaze`, paleta 56). Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 18 punkt 4.
