@@ -145,7 +145,7 @@ Części ruchome sterowane `working` (kanał A): obserwatorium atlantydzkie obra
 ### Dystrybucja, administracja, kultura, nauka
 | Asset | Zawartość |
 |---|---|
-| Agora zwykła i wielka | podstawa + odcinki drogi; 4 orientacje |
+| Agora zwykła i wielka | zrobione 2026-11-29: plac z barwnym wzorem posadzki, pas drogi z krawężnikiem, obrót na drogę; stoiska 6 rodzajów w 3 historiach (`docs/STYL-BUDOWLI.md` rozdz. 18); stoisko z rydwanami (Atlantyda) jeszcze bez modelu |
 | Stoiska (7) | jedzenie, wełna, oliwa, broń, wino, konie, rydwany; każde z animacją |
 | Trading Post, Pier, Palace (2 orientacje), Tax Office, Watchpost, Maintenance Office, Fountain, Infirmary | budynek + animacja |
 | College, Gymnasium, Drama School, Podium, Theater, Stadium (2 orientacje, wykonawcy i publiczność) | budynek + animacja |

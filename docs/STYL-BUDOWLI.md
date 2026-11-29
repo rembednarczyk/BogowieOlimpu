@@ -9,7 +9,7 @@ Grafikę gry referencyjnej wolno oglądać i analizować (zrzuty od właściciel
 | Cecha | Wartość | Gdzie w kodzie |
 |---|---|---|
 | Skala | 1 kafelek = 2 m (`M = 0.5`); dom 2 x 2 kafelki = działka 4 x 4 m | `bo_asset.py` |
-| Paleta | 47 kolorów w 64 miejscach (`PALETTE_SIZE` 64 w `bo_asset.py` i shaderze, zgodność pilnuje `check_models.py`), ciepłe i nasycone (popołudnie lata): tynk, kamień, terakota, drewno, trawa, 3 kolory kwiatów, pranie, turkus okiennic | `PALETTE` w `bo_asset.py` = `building.gdshader` (pilnuje `check_models.py`) |
+| Paleta | 53 kolory w 64 miejscach (`PALETTE_SIZE` 64 w `bo_asset.py` i shaderze, zgodność pilnuje `check_models.py`), ciepłe i nasycone (popołudnie lata): tynk, kamień, terakota, drewno, trawa, 3 kolory kwiatów, pranie, turkus okiennic | `PALETTE` w `bo_asset.py` = `building.gdshader` (pilnuje `check_models.py`) |
 | Światło | miękkie przejście w cień (smoothstep od -0,05 do 0,35), cień chłodny niebieskawy, strona słoneczna ciepła, cienka ciepła poświata krawędzi, plamy koloru jak od pędzla | `light()` w `building.gdshader` |
 | Dachy dwuspadowe | 1,4 raza wyższe od rzutu, połać ugięta o 7,5% swojej długości, kalenica ugięta o 8 cm w środku | `ROOF_STEEP`, `tiled_roof(curve, sag)` |
 | Okap | dachy dwuspadowe co najmniej 34 cm (`EAVE`), przycięty do brzegu działki | `tiled_roof` |
@@ -45,7 +45,7 @@ Z daleka budynek rozpoznaje się po kolorze dachu (wniosek z analizy referencji,
 
 **Ściany:** domy elity i budynki publiczne z niebiesko-szarego kamienia (`stone_cool` (0,68; 0,71; 0,80)), domy ludu w ciepłym tynku i cegle; chłodne ściany przy ciepłej ziemi dają kontrast (rozdział 8, punkt 2).
 
-**Posadzki:** place, aleje i platformy sanktuariów z jasnego kamienia z barwnymi płytami w powtarzalnym wzorze naszego projektu (meander, rozety, romby) w kolorach palety (fiolet, róż, turkus, zieleń dopiszemy przy pierwszym placu).
+**Posadzki:** place, aleje i platformy sanktuariów z jasnego kamienia z barwnymi płytami w powtarzalnym wzorze naszego projektu (meander, rozety, romby) w kolorach palety: fiolet `porphyry`, róż `rose_stone`, turkus `teal_stone`, zieleń `green_stone` (dopisane przy pierwszym placu, agorze, 2026-11-29, rozdz. 18).
 
 **Gęstość ozdób według zamożności:** dzielnice ludu i gospodarstwa proste (trawa, pranie, dobra), centrum i dzielnice elity gęste (kolumnady wzdłuż ulic, posągi, fontanny, sadzawki, ogrody ze strzyżonych żywopłotów, cyprysy). Model budynku niesie ozdoby swojej klasy; ozdoby miasta (budynki estetyczne) dokładają gęstości tam, gdzie gracz je stawia.
 
@@ -122,7 +122,7 @@ Zasada: wariant opowiada, kto w budynku mieszka albo pracuje. Zmienia akcenty ko
 | Spichlerze (przyjęte 2026-11-28, `granary_<historia>`) | drewniany (hala z desek na cokole), kamienny (hala z ciosów), z żurawiem (drzwi na strych) | rampa z desek i stos worków przy zachodniej bramie; wyższy mur dziedzińca z blankami; żuraw w przejściu podciągający sieć worków pod drzwi strychu |
 | Magazyny (przyjęte 2026-11-29, `storehouse_<historia>`, rozdz. 14) | drewniany, kamienny, z żurawiem | przegrody w płotach z desek i belka wagi przy kantorze; krawężniki z ciosów i stela z miarami; żuraw na murze kantoru podnoszący skrzynię |
 | Blokada drogi (przyjęte 2026-11-29, `roadblock_<historia>`, rozdz. 17) | szlaban, kozły | belka w ochrowe pasy z kamieniem przeciwwagi; czerwona chusta na kozłach |
-| Handel | stragan rodzinny, kupiec z daleka, stragan świąteczny | markiza w paski w kolorze towaru; egzotyczne kosze i dywany; girlandy i wstęgi |
+| Handel (stoiska przyjęte 2026-11-29, `<rodzaj>_<historia>`, rozdz. 18) | stragan rodzinny, kupiec z daleka, stragan świąteczny | markiza w paski w kolorze towaru z donicą; dywany z tyłu i proporzec; girlandy i wstęgi |
 | Administracja, kultura, nauka | fundator, miasto, mecenas | posąg i tablica fundatora; godło miasta na fryzie; malowany fronton |
 | Sanktuaria | archaiczne, klasyczne, ludowe | drewniane kolumny w jaskrawej polichromii; marmur; wota, girlandy i ofiary |
 | Mury i wieże | nowe, połatane, porośnięte | czyste blanki; łaty z innego kamienia; bluszcz |
@@ -394,4 +394,19 @@ Mechanika bez zmian (Z:19-20, `docs/gameplay/01-podstawy.md`: spacerujący bez c
 5. Materiały (R-019): słupki `stone`, belka i kozły `wood`, pasy `ochre`, czop i okucia `iron`, lina `rope`, chusta `cloth`.
 6. Budżet: 1 kafel, 30 tys. trójkątów z bliska i 5 tys. z daleka (`check_models.py`); z daleka słupki, belka i kozły w prostszej formie.
 7. Zrzut: `screenshot.gd ... build_view=16` (blokady demo u stóp dróg na wzgórze i na głównej drodze); przeglądarka: pozycja 11 „blokada drogi”.
+
+## 18. Agora i stoiska (przyjęte 2026-11-29)
+
+Mechanika bez zmian (Z:69-73, `docs/gameplay/06-dystrybucja-handel.md`, `core/src/placement.cpp` `place_agora`): agora zwykła 3×6 z istniejącą drogą wzdłuż długiego boku i 3 miejscami 2×2 na stoiska na pozostałych dwóch pasach; wielka 5×6 z drogą przez środek i po 3 miejsca z obu stron; stoisko ma 4 pracowników, sprzedaje jeden rodzaj towaru (`data/buildings.json` `sells`), agora jest prywatna. Wzorzec z oryginału (S-008, eZeus `eagoraspace.cpp`, `efoodvendor.cpp` i pozostali sprzedawcy, analiza bez kopiowania): wolne pola agory brukowane, droga w agorze z własnym wzorem, stoisko to budynek 2×2 z obrazkiem i nakładką towaru; agora 41 px nad rzutem (rozdz. 7: 1,2 postaci, ok. 2,2 m, markizy stoisk).
+
+1. Agora (`bo_market.agora`, `common_agora`, `grand_agora`): model ma pasy wzdłuż x (po 2 m, jak obrys 3×6) i długość wzdłuż y (12 m), pas drogi to trzeci pas (x 4-6 m). Pasy miejsc to plac z płyt wapienia 0,8 m (12 cm, R-019) z barwnym wzorem posadzek placów (rozdz. 2): w każdym miejscu obwódka 0,4 m z płyt różowych (`rose_stone`) i turkusowych (`teal_stone`) na przemian, narożniki fioletowe (`porphyry`), pośrodku zielony romb (`green_stone`) z fioletowym sercem. Wzór widać, gdy miejsce jest wolne; pas drogi zostaje drogą miasta, z krawężnikiem z niebieskiego kamienia od strony placu. `boot.gd` `agora_turn` kładzie pas drogi modelu na drodze.
+2. Stoisko (`bo_market.stall`, `<rodzaj>_<historia>`, 2×2, 4×4 m, na płytach agory): lada z desek w środku, pod gołym niebem, ze zwisającą tkaniną w kolorze towaru; przed nią na deskach albo na ziemi kosze, dzbany i amfory; markiza w pasy koloru towaru i niebarwionego lnu (`linen`) tylko nad tylną trzecią częścią, nad zapasem, na czterech słupkach, z ząbkowaną lambrekiną; wysokość 2,25 m z tyłu, 2,0 m z przodu. Towar widać z góry z każdej strony (zasada z rozdz. 14).
+3. Kolor markizy według towaru (rozdz. 2, „markiza w paski w kolorze towaru”): żywność zieleń (`sage_cloth`), wełna błękit (`sky_cloth`), oliwa szafran (`saffron_cloth`), wino purpura (`purple_cloth`), zbroja czerwień (`cloth`), konie skóra (`hide`).
+4. Towar według rodzaju, każdy widoczny tylko, gdy stoisko go ma (`boot.gd` `stall_goods` z `stall_units`, bity maski `goods` z `bo_asset.Builder.GOODS`; każda z 9 żywności ma własny bit): żywność na 5 tacach na ladzie (pszenica, marchew, cebula, ser, ryby) i 4 przed nią (jeżowce, wieprzowina, mięso, pomarańcze), jak przegrody spichlerza (`bo_food.strip`); wełna złożone runa na ladzie, bele przed nią i w zapasie; oliwa flaszki na ladzie, amfory w desce przed nią, pitosy w zapasie; wino kratery z czarkami na ladzie, amfory z pasem przed nią; zbroja hełmy z grzebieniem na ladzie, okrągłe tarcze oparte o ladę, stojak z włóczniami; konie bez lady: drąg do uwiązywania z derkami, siano, koryto z wodą, uzdy na słupkach.
+5. Obrót (`boot.gd` `stall_turn`): stoisko staje przodem do drogi swojej agory, gdy droga jest od strony kamery (południe, wschód). Gdy jest od drugiej strony (północ, zachód), stoisko staje przodem do kamery, a markizą do drogi: markiza 2,25 m zasłaniałaby kamerze ladę i cały towar.
+6. Historie (rozdz. 5, `boot.gd` `BUILDING_STORIES`): **rodzinny** donica z ziołami przy ladzie i stołek; **kupiec z daleka** trzy dywany zawieszone pod tylną belką markizy i proporzec w kolorze towaru na tyczce przy przodzie; **świąteczny** girlanda z liści wzdłuż przedniej belki z czerwonymi i szafranowymi wstęgami.
+7. Wyjątki z rozdz. 3: bez cokołu i ścian (słupki, lada), bez trawy (plac), bez ruiny (bez ryzyka zawalenia i pożaru, `data/building_stats.json`), stoisko rodzinne bez ozdób poza donicą.
+8. Materiały (R-019): płyty `stone` i cztery kamienie wzoru (`masonry`, 14 cm), krawężnik `stone_cool`, słupki, lada i deski `wood`/`dark_wood`, markizy i tkaniny `soft`, naczynia `roof_tile`, hełmy i tarcze `bronze`, groty `iron`, siano `thatch`, woda `water`.
+9. Budżet: agora zwykła 9,5 tys. trójkątów z bliska (budżet 540 tys.), wielka 19 tys.; stoisko 1,7-25,7 tys. (120 tys.; najwięcej stoisko z żywnością, 9 rodzajów sztuka po sztuce); z daleka agora 5,4 tys. i 10,8 tys. (22,5 tys. i 37,5 tys.), stoisko 0,4-1,5 tys. (5 tys.).
+10. Zrzut: `screenshot.gd ... build_view=17` (wielka agora z 6 rodzajami stoisk, zwykła z 3 historiami stoiska z oliwą, pusta zwykła; cały towar widoczny); przeglądarka: pozycja 12 „agora”.
 
