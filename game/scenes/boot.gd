@@ -534,7 +534,8 @@ func _rebuild_tiles() -> void:
 			if t["terrain"] == "water":
 				height = -0.2
 			if t["road"]:
-				color = ROADBLOCK_COLOR if t["roadblock"] else ROAD_COLOR
+				# A roadblock is a model on the road (_update_roadblocks); the flat colour only where it has none.
+				color = ROADBLOCK_COLOR if t["roadblock"] and _model("roadblock") == null else ROAD_COLOR
 			var i := y * w + x
 			var slope := tile_slope(int(t.get("ramp", 0)))
 			var basis := Basis()
@@ -563,6 +564,62 @@ func _rebuild_tiles() -> void:
 				road_tiles.append(i)
 				road_shown[i] = look
 	tiles.multimesh = mm
+	_update_roadblocks()
+
+# The roadblocks (Z:19-20; docs/STYL-BUDOWLI.md ch. 17): a flag of a road tile in the core, a model on that road
+# here, laid across it; its story from the tile, kept for good. Presentation only.
+const ROADBLOCK_STORIES := ["beam", "trestle", "herm"]
+var roadblock_nodes := {}  # tile index -> MeshInstance3D
+
+static func roadblock_story(i: int) -> String:
+	return ROADBLOCK_STORIES[(_house_bits(i) >> 5) % ROADBLOCK_STORIES.size()]
+
+func _road_at(x: int, y: int) -> bool:
+	return x >= 0 and y >= 0 and x < sim.get_map_width() and y < sim.get_map_height() and sim.get_tile(x, y)["road"]
+
+# The model's road runs west-east, its barrier across it (north-south). A road that runs north-south (more road
+# north and south of the tile than east and west) turns it a quarter, counter-clockwise from above: the herm (on
+# the model's south-east) comes to the east, on the camera's side.
+func roadblock_turn(x: int, y: int) -> int:
+	var ns := int(_road_at(x, y - 1)) + int(_road_at(x, y + 1))
+	var ew := int(_road_at(x - 1, y)) + int(_road_at(x + 1, y))
+	return 1 if ns > ew else 0
+
+func _update_roadblocks() -> void:
+	var w: int = sim.get_map_width()
+	var keep := {}
+	if _model("roadblock") != null:
+		for i in road_tiles:
+			var t: Dictionary = sim.get_tile(i % w, i / w)
+			if t["roadblock"]:
+				keep[i] = true
+	for i in roadblock_nodes.keys():
+		if not keep.has(i):
+			roadblock_nodes[i].queue_free()
+			roadblock_nodes.erase(i)
+	for i in keep:
+		var x: int = i % w
+		var y: int = i / w
+		var t: Dictionary = sim.get_tile(x, y)
+		var name := "roadblock_" + roadblock_story(i)
+		if _model(name) == null:
+			name = "roadblock"
+		var mi: MeshInstance3D = roadblock_nodes.get(i)
+		if mi == null:
+			mi = MeshInstance3D.new()
+			mi.name = "Roadblock"
+			mi.material_override = _model_material(name)
+			add_child(mi)
+			roadblock_nodes[i] = mi
+		mi.mesh = _view_mesh(name)
+		mi.set_meta("model", name)
+		var turn := roadblock_turn(x, y)
+		mi.set_meta("turn", turn)
+		var slope := tile_slope(int(t.get("ramp", 0)))
+		var ground := 0.5 * float(t["elevation"]) + float(slope["lift"])
+		var basis := Basis(Vector3.UP, turn * PI / 2.0)
+		var centre := Vector3(x + 0.5, ground, y + 0.5)
+		mi.transform = Transform3D(basis, centre - basis * Vector3(0.5, 0, 0.5))
 
 func _add_building(e: Dictionary) -> void:
 	# One box per building; boulevards and avenues get a box per ornament tile (the road between stays visible).
@@ -885,6 +942,9 @@ func _apply_lod() -> void:
 		var node: Node3D = building_nodes[id]
 		if node.has_meta("model"):
 			(node.get_node("Model") as MeshInstance3D).mesh = _view_mesh(node.get_meta("model"))
+	for i in roadblock_nodes:
+		var mi: MeshInstance3D = roadblock_nodes[i]
+		mi.mesh = _view_mesh(mi.get_meta("model"))
 
 # A building going up: its phase from the exact time since it was placed (4 game days, O-005).
 func _grow(mi: MeshInstance3D, placed_day: float) -> float:

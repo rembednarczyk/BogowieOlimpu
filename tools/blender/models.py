@@ -1110,6 +1110,17 @@ STOREHOUSE_STORIES = {"timber": "drewniany: kantor z desek, płoty między przeg
 for _story, _note in STOREHOUSE_STORIES.items():
     MODELS["storehouse_" + _story] = ((lambda b, rng, story=_story: storehouse(b, rng, story)), "storehouse",
                                       MODELS["storehouse"][2] + "; historia: " + _note)
+import bo_roadblock as _R
+
+
+@model("roadblock", "roadblock", "blokada drogi: belka w poprzek drogi między dwoma kamiennymi słupkami")
+def roadblock(b, rng, story=None):
+    _R.build(b, rng, story)
+
+
+for _story, (_note, _fn) in _R.STORIES.items():
+    MODELS["roadblock_" + _story] = ((lambda b, rng, story=_story: roadblock(b, rng, story)), "roadblock",
+                                     MODELS["roadblock"][2] + "; historia: " + _note)
 RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_crane",
           "granary", "granary_timber", "granary_stone", "granary_crane",
           "fountain", "fountain_bowls", "fountain_dolphin", "fountain_amphora")  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
@@ -1124,7 +1135,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = A.footprint(building)
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse") else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock") else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             A.reset()
             level = int(name.split("_")[2]) if name.startswith("common_housing_") else 0

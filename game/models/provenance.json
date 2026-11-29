@@ -1109,6 +1109,102 @@
   "license": "własny (R-017)",
   "note": "obserwatorium atlantydzkie: kamienny bęben, kopuła i luneta obracają się, gdy pracuje"
  },
+ "roadblock.glb": {
+  "building": "roadblock",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "blokada drogi: belka w poprzek drogi między dwoma kamiennymi słupkami"
+ },
+ "roadblock_beam.glb": {
+  "building": "roadblock",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "blokada drogi: belka w poprzek drogi między dwoma kamiennymi słupkami; historia: szlaban: belka na żelaznym czopie z kamieniem przywiązanym na krótszym końcu"
+ },
+ "roadblock_beam_lod1.glb": {
+  "building": "roadblock",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "blokada drogi: belka w poprzek drogi między dwoma kamiennymi słupkami; historia: szlaban: belka na żelaznym czopie z kamieniem przywiązanym na krótszym końcu"
+ },
+ "roadblock_herm.glb": {
+  "building": "roadblock",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "blokada drogi: belka w poprzek drogi między dwoma kamiennymi słupkami; historia: herma: stała żerdź na słupkach i herma Hermesa z wieńcem i miską oliwek przy drodze"
+ },
+ "roadblock_herm_lod1.glb": {
+  "building": "roadblock",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "blokada drogi: belka w poprzek drogi między dwoma kamiennymi słupkami; historia: herma: stała żerdź na słupkach i herma Hermesa z wieńcem i miską oliwek przy drodze"
+ },
+ "roadblock_lod1.glb": {
+  "building": "roadblock",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "blokada drogi: belka w poprzek drogi między dwoma kamiennymi słupkami"
+ },
+ "roadblock_trestle.glb": {
+  "building": "roadblock",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "blokada drogi: belka w poprzek drogi między dwoma kamiennymi słupkami; historia: kozły: dwa kozły z desek między słupkami, czerwona chusta na żerdzi"
+ },
+ "roadblock_trestle_lod1.glb": {
+  "building": "roadblock",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "blokada drogi: belka w poprzek drogi między dwoma kamiennymi słupkami; historia: kozły: dwa kozły z desek między słupkami, czerwona chusta na żerdzi"
+ },
  "storehouse.glb": {
   "building": "storehouse",
   "footprint": [

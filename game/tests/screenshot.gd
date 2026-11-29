@@ -6,7 +6,7 @@ extends SceneTree
 var frames_left := 10
 var out_path := "user://shot.png"
 var speed := 0.0  # ticks per second of the demo; 0 keeps the scene default
-var build_view := 0  # 1: a category column open, 2: houses dragged as a rectangle (E7), 3: the city report, 4: the army, 5: the world, 6: monuments layer by layer (P:26-28)
+var build_view := 0  # 1: a category column open, 2: houses dragged as a rectangle (E7), 3: the city report, 4: the army, 5: the world, 6: monuments layer by layer (P:26-28), 16: the demo's roadblocks
 var demo := ""  # demo=atlantis_gods and the like
 var zoom := 0.0
 var at := Vector2(-1, -1)
@@ -204,6 +204,13 @@ func _process(_delta: float) -> bool:
 			if zoom == 0.0:
 				node.cam_target = Vector3(9, 0, 34)
 				node.cam.size = 14.0
+				node._place_camera()
+		elif build_view == 16:  # the demo's roadblocks (docs/STYL-BUDOWLI.md ch. 17): at the foot of the hill's two
+			# roads (north-south, turned) and on the main road at x 76 (west-east)
+			node.ui.visible = false
+			if zoom == 0.0:
+				node.cam_target = Vector3(84, 0, 10.5)
+				node.cam.size = 12.0
 				node._place_camera()
 		elif build_view == 14:  # fountains (tools/blender/bo_fountain.py): working (full, its water running), idle
 			# (dry), and the far view working; plain, bowls, dolphin, amphora

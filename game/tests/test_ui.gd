@@ -298,6 +298,39 @@ func _process(_d: float) -> bool:
 		roads_ok = roads_ok and game.road_shown.get(i, -1.0) == want
 		paved += 1 if want == 2.0 else 0
 	check(roads_ok, "every road tile shows its look by the appeal (%d paved of %d)" % [paved, game.road_tiles.size()])
+	# Roadblocks (docs/STYL-BUDOWLI.md ch. 17): every roadblock tile carries its model, laid across its road, in its
+	# story; the three stories all occur and each has its far view.
+	var rstories := {}
+	for i in 30:
+		var rname: String = "roadblock_" + game.roadblock_story(i)
+		rstories[rname] = true
+		check(game._model(rname) != null and game._model(rname + "_lod1") != null, "roadblock model and far view: " + rname)
+	check(rstories.size() == 3, "the three roadblock stories all occur")
+	var blocks := 0
+	var blocks_ok := true
+	for i in game.road_tiles:
+		if not game.sim.get_tile(i % mw, i / mw)["roadblock"]:
+			continue
+		blocks += 1
+		var rb: MeshInstance3D = game.roadblock_nodes.get(i)
+		blocks_ok = blocks_ok and rb != null and rb.mesh != null \
+			and rb.get_meta("model") == "roadblock_" + game.roadblock_story(i) \
+			and rb.get_meta("turn") == game.roadblock_turn(i % mw, i / mw)
+	check(blocks > 0 and blocks_ok and game.roadblock_nodes.size() == blocks,
+		"every roadblock has its model, story and turn (%d of %d)" % [game.roadblock_nodes.size(), blocks])
+	# The turn lays the barrier across the road: a road north-south turns it, west-east does not.
+	var ns_ok := false
+	var ew_ok := false
+	for i in game.roadblock_nodes:
+		var bx: int = i % mw
+		var by: int = i / mw
+		var ns: bool = game._road_at(bx, by - 1) and game._road_at(bx, by + 1) and not game._road_at(bx - 1, by) \
+			and not game._road_at(bx + 1, by)
+		var ew: bool = game._road_at(bx - 1, by) and game._road_at(bx + 1, by) and not game._road_at(bx, by - 1) \
+			and not game._road_at(bx, by + 1)
+		ns_ok = ns_ok or (ns and game.roadblock_turn(bx, by) == 1)
+		ew_ok = ew_ok or (ew and game.roadblock_turn(bx, by) == 0)
+	check(ns_ok and ew_ok, "a roadblock on a north-south road turns, one on a west-east road does not")
 	var goods_ok := true  # the props of a house's goods follow its stock (docs/ASSETY.md)
 	for b in game.sim.get_buildings():
 		var node: Node3D = game.building_nodes.get(b["id"])

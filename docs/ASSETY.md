@@ -156,7 +156,8 @@ Części ruchome sterowane `working` (kanał A): obserwatorium atlantydzkie obra
 | Asset | Zawartość |
 |---|---|
 | Mur | elementy łączące się automatycznie (~36 przypadków) |
-| Wieża, brama (2 orientacje), wieża atlantydzka z orichalkiem, Roadblock | |
+| Wieża, brama (2 orientacje), wieża atlantydzka z orichalkiem | |
+| Blokada drogi | zrobione 2026-11-29: `roadblock_<historia>` (szlaban, kozły, herma), z bliska i z daleka, obrót w poprzek drogi (`docs/STYL-BUDOWLI.md` rozdz. 17) |
 | Sztandary kompanii | drzewce, flagi, zwieńczenia (grecki, atlantydzki) |
 | Ozdoby greckie | park (3 rozmiary), ławka, ogród, altana, labirynt, staw z rybami, 3 porządki kolumn + łuk łączący, aleja i bulwar (zestawy elementów), 9 pomników pamiątkowych |
 | Ozdoby atlantydzkie | 12: park wodny (8 wariantów), poidełko, 2 obeliski, ogród z muszli, zegar słoneczny, delfiny, planetarium, źródło, ogród topiarny, łaźnie, krąg kamienny |
