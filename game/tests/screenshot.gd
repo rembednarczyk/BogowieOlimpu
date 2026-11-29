@@ -63,6 +63,12 @@ func _init() -> void:
 		node.set("ticks_per_second", speed)
 	root.add_child(node)
 
+# The showcases of models stand on the demo's far shore (tools/make_demo.py: rows 60-99 south of the strait, open
+# meadow), off the city and off the water (owner, 2026-11-29): each view lays them out as before, in rows
+# 28-57, and they are moved this far with the camera; `at=` is given in those same coordinates.
+const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19]
+const SHOWCASE_SHIFT := Vector3(8, 0, 33)  # 8 tiles off the map's west edge
+
 func _process(_delta: float) -> bool:
 	if frames_left == 4 and outline >= 0:
 		node.set_outline(outline)
@@ -70,347 +76,24 @@ func _process(_delta: float) -> bool:
 		if zoom > 0.0:
 			node.cam.size = zoom
 		if at.x >= 0:
-			node.cam_target = Vector3(at.x, 0, at.y)
+			node.cam_target = Vector3(at.x, 0, at.y) + (SHOWCASE_SHIFT if build_view in SHOWCASES else Vector3.ZERO)
 		node._place_camera()
 	if view != "" and frames_left == 5:
 		TranslationServer.set_locale("pl")
 		node.set_overlay(view)
 	if build_view > 0 and frames_left == 5:
 		TranslationServer.set_locale("pl")
-		if build_view == 3:
-			node.ui.toggle_report()
-		elif build_view == 4:
-			if node.sim.get_companies().size() > 1:
-				node.ui.army_world.assign_group([0, 1], 1)  # a group row above the companies (Z:137)
-				node.ui.army_world.chosen = [0, 1]  # and a selection by rectangle
-			node.ui.army_world.toggle_army()
-		elif build_view == 5:
-			node.ui.army_world.toggle_world()
-		elif build_view == 6:  # four pyramids of 2 to 5 layers, each part built and whole (presentation only)
-			var x := 4
-			for p in [["pyramid_modest", 3, 2], ["pyramid_standard", 5, 3], ["pyramid_great", 7, 4], ["pyramid_majestic", 9, 5]]:
-				for built in [p[2] / 2, p[2]]:
-					node._add_building({"id": -x - built, "building_type": p[0], "x": x, "y": 46 - (0 if built == p[2] else p[1] + 1),
-						"width": p[1], "height": p[1], "parent": 0, "levels": p[2], "built": built})
-				x += p[1] + 1
-			node.cam_target = Vector3(16, 0, 42)
-			node.cam.size = 22.0
-			node._place_camera()
-		elif build_view == 7:  # a granary in each state of docs/ASSETY.md "Parametry budynku" (presentation only)
-			var looks := [{"age_days": 0.6}, {"age_days": 1.6}, {"age_days": 3.2}, {"age_days": 40},
-				{"age_days": 1920}, {"age_days": 40, "damage_risk": 500}, {"age_days": 40, "damage_risk": 700},
-				{"age_days": 40, "damage_risk": 900}, {"age_days": 40, "burning_days": 25}, {"age_days": 40, "burning_days": 5}]
-			for i in looks.size():
-				var mi := MeshInstance3D.new()
-				mi.mesh = node._model("granary")
-				mi.material_override = node._building_material()
-				mi.position = Vector3(2 + (i % 5) * 5, 0.2, 40 + (i / 5) * 6)
-				node.add_child(mi)
-				node._set_look(mi, looks[i])
-			for k in 2:  # an observatory working (its dome and telescope turn) and one idle
-				var obs := MeshInstance3D.new()
-				obs.mesh = node._model("observatory")
-				obs.material_override = node._building_material()
-				obs.position = Vector3(30 + 6 * k, 0.2, 40)
-				node.add_child(obs)
-				node._set_look(obs, {"age_days": 40, "workers": 1 - k})
-			if zoom == 0.0:
-				node.cam_target = Vector3(14, 0, 45)
-				node.cam.size = 26.0
+		var before := node.get_child_count()
+		var cam_before: Vector3 = node.cam_target
+		_build_view()
+		if build_view in SHOWCASES:
+			for i in range(before, node.get_child_count()):
+				var c := node.get_child(i)
+				if c is Node3D:
+					(c as Node3D).position += SHOWCASE_SHIFT
+			if node.cam_target != cam_before:
+				node.cam_target += SHOWCASE_SHIFT
 				node._place_camera()
-		elif build_view == 8:  # the seven levels of the house, close up; then a city house going up and falling apart
-			node.lod_close = true
-			var rows := []
-			for level in 7:
-				rows.append(["common_housing_%d" % (level + 1), {"age_days": 40}, Vector2(2 + level * 2.6, 40)])
-			var phases := [0.15, 0.3, 0.45, 0.6, 0.75, 0.9]
-			for i in phases.size():
-				rows.append(["common_housing_7", {"age_days": phases[i] * 4.0}, Vector2(2 + i * 2.6, 44)])
-			rows.append(["common_housing_7", {"age_days": 1920, "damage_risk": 900}, Vector2(2 + 6 * 2.6, 44)])
-			for r in rows:
-				var mi := MeshInstance3D.new()
-				mi.mesh = node._model(r[0])
-				mi.material_override = node._building_material()
-				mi.position = Vector3(r[2].x, 0.2, r[2].y)
-				node.add_child(mi)
-				node._set_look(mi, r[1])
-			if zoom == 0.0:
-				node.cam_target = Vector3(10, 0, 42.5)
-				node.cam.size = 16.0
-				node._place_camera()
-			node.lod_close = true
-		elif build_view == 11:  # granaries with food in their 8 bins (boot.gd store_slots): empty, a little, mixed, full
-			node.ui.visible = false
-			var fills := [{"wheat": 3}, {"wheat": 6, "carrots": 3, "cheese": 4, "fish": 8, "onions": 2}, {"oranges": 9, "meat": 4},
-				{"wheat": 4, "carrots": 4, "onions": 4, "cheese": 4, "fish": 4, "urchins": 4, "pork": 4, "meat": 4},
-				{"oranges": 5, "meat": 7, "pork": 1, "urchins": 12}, {"wheat": 6, "carrots": 3, "cheese": 4, "fish": 8, "onions": 2}]
-			for i in fills.size():
-				var mi := MeshInstance3D.new()
-				mi.mesh = node._model(["granary", "granary_timber", "granary_stone", "granary_crane", "granary", "granary_lod1"][i])
-				mi.material_override = node._building_material()
-				mi.position = Vector3(2 + (i % 3) * 5, 0.2, 40 + (i / 3) * 5)
-				node.add_child(mi)
-				node._set_look(mi, {"age_days": 40})
-				mi.set_instance_shader_parameter("store", node.store_slots(fills[i]))
-			if zoom == 0.0:
-				node.cam_target = Vector3(9, 0, 44.5)
-				node.cam.size = 14.0
-				node._place_camera()
-		elif build_view == 13:  # every far view (LOD1) in a grid: levels 1-7 in rows of their stories, the granaries;
-			# back=1 turns each half round, to see its other sides
-			node.ui.visible = false
-			var back := OS.get_cmdline_user_args().has("back=1")
-			var names := []
-			for arg in OS.get_cmdline_user_args():
-				if arg.begins_with("pair="):  # pair=common_housing_4: its close and far view side by side
-					var n := arg.substr(5)
-					names = [n, n + "_lod1", n, n + "_lod1"]
-			if names.is_empty():
-				for level in range(1, 8):
-					for story in ["", "_shepherds", "_potters", "_gardeners"]:
-						names.append("common_housing_%d%s_lod1" % [level, story])
-				names += ["granary_lod1", "granary_timber_lod1", "granary_stone_lod1", "granary_crane_lod1"]
-			for i in names.size():
-				var mi := MeshInstance3D.new()
-				mi.mesh = node._model(names[i])
-				mi.material_override = node._building_material()
-				var big: bool = names[i].begins_with("granary")
-				var col: int = i % 4
-				var row: int = i / 4
-				var pos := Vector3(2 + col * (5.5 if big else 3.0) + (0.0 if not big else 0.0), 0.2, 30 + row * 3.0 + (1.0 if big else 0.0))
-				var size := 4.0 if big else 2.0
-				mi.transform = Transform3D(Basis(Vector3.UP, PI) if back else Basis(), pos + (Vector3(size, 0, size) if back else Vector3.ZERO))
-				node.add_child(mi)
-				node._set_look(mi, {"age_days": 40})
-				if big:
-					mi.set_instance_shader_parameter("store", node.store_slots({"wheat": 6, "cheese": 4, "fish": 5}))
-			if zoom == 0.0:
-				node.cam_target = Vector3(8, 0, 42)
-				node.cam.size = 30.0
-				node._place_camera()
-		elif build_view == 15:  # storehouses (bo_goods.py): the plain one empty, a little, mixed, full; the three
-			# stories mixed; the far view mixed
-			node.ui.visible = false
-			var fills := [{}, {"wood": 3, "olive_oil": 2}, {"olives": 4, "fleece": 6, "olive_oil": 4, "marble": 3, "wood": 8, "sculpture": 2},
-				{"grapes": 4, "fleece": 4, "wine": 4, "marble": 4, "bronze": 4, "sculpture": 1, "armor": 4, "orichalc": 4}]
-			var mixed: Dictionary = fills[2]
-			var rows := [["storehouse", fills[0]], ["storehouse", fills[1]], ["storehouse", mixed], ["storehouse", fills[3]],
-				["storehouse_timber", mixed], ["storehouse_stone", mixed], ["storehouse_crane", mixed], ["storehouse_lod1", mixed]]
-			for i in rows.size():
-				var mi := MeshInstance3D.new()
-				mi.mesh = node._model(rows[i][0])
-				mi.material_override = node._model_material(rows[i][0])
-				mi.position = Vector3(2 + (i % 4) * 4.0, 0.2, 30 + (i / 4) * 4.0)
-				node.add_child(mi)
-				node._set_look(mi, {"age_days": 40, "workers": 1})
-				mi.set_instance_shader_parameter("store", node.store_slots(rows[i][1], node.STOREHOUSE_ORDER))
-			if zoom == 0.0:
-				node.cam_target = Vector3(9, 0, 34)
-				node.cam.size = 14.0
-				node._place_camera()
-		elif build_view == 18:  # farms (tools/blender/bo_farm.py, docs/STYL-BUDOWLI.md ch. 19): a row a crop (wheat,
-			# carrots, onions), stages 0 to 5 at full staff, then the ripe crop half staffed and with no staff
-			node.ui.visible = false
-			var crops := ["wheat_farm", "carrot_farm", "onion_farm"]
-			var stories := ["old", "young", "wealthy"]
-			for row in crops.size():
-				for col in 8:
-					var mi := MeshInstance3D.new()
-					var name: String = crops[row] + "_" + stories[(row + col) % 3]
-					mi.mesh = node._model(name)
-					mi.material_override = node._building_material()
-					mi.position = Vector3(1 + col * 3.4, 0, 47 + row * 3.4)
-					node.add_child(mi)
-					node._set_look(mi, {"age_days": 40})
-					var growth := minf(col / 5.0, 1.0)
-					var staffing := 100 if col < 6 else (50 if col == 6 else 0)
-					mi.set_instance_shader_parameter("store", node.farm_slots(growth, staffing))
-			if zoom == 0.0:
-				node.cam_target = Vector3(14, 0, 52)
-				node.cam.size = 16.0
-				node._place_camera()
-		elif build_view == 17:  # agoras and stalls (tools/blender/bo_market.py, docs/STYL-BUDOWLI.md ch. 18): a grand
-			# agora with the six kinds of stall, a common one with the three stories of the oil stall, an empty one;
-			# every good shown
-			node.ui.visible = false
-			var sets := [["grand_agora", Vector2(2, 28), [["food_vendor_stall_family", 0, 0], ["fleece_vendor_stall_foreign", 0, 2],
-				["oil_vendor_stall_festive", 0, 4], ["wine_vendor_stall_family", 3, 0], ["arms_vendor_stall_foreign", 3, 2],
-				["horse_trainer_stall_festive", 3, 4]]],
-				["common_agora", Vector2(9, 28), [["oil_vendor_stall_family", 0, 0], ["oil_vendor_stall_foreign", 0, 2],
-				["oil_vendor_stall_festive", 0, 4]]], ["common_agora", Vector2(14, 28), []]]
-			var sfx := "_ruin" if ruins else ""
-			for set in sets:
-				var base := MeshInstance3D.new()
-				base.mesh = node._model(set[0] + sfx)
-				base.material_override = node._ruin_material(set[0] + sfx) if ruins else node._building_material()
-				base.position = Vector3(set[1].x, 0, set[1].y)
-				node.add_child(base)
-				node._set_look(base, {"age_days": 40})
-				for st in set[2]:
-					var mi := MeshInstance3D.new()
-					mi.mesh = node._model(st[0] + sfx)
-					mi.material_override = node._ruin_material(st[0] + sfx) if ruins else node._building_material()
-					var basis := Basis(Vector3.UP, PI / 2.0)  # front east, toward the road lane (and the camera)
-					mi.transform = Transform3D(basis, Vector3(set[1].x + st[1] + 1, 0, set[1].y + st[2] + 1) - basis * Vector3(1, 0, 1))
-					node.add_child(mi)
-					node._set_look(mi, {"age_days": 40, "workers": 4})
-					mi.set_instance_shader_parameter("goods", 32767.0)
-			for i in (2 if ruins else 0):  # the roadblocks' ruins (an earthquake took them, boot.gd _fall_roadblock)
-				var rb := MeshInstance3D.new()
-				var rname: String = ["roadblock_beam_ruin", "roadblock_trestle_ruin"][i]
-				rb.mesh = node._model(rname)
-				rb.material_override = node._ruin_material(rname)
-				rb.position = Vector3(17 + i * 1.5, 0, 29)
-				node.add_child(rb)
-				rb.set_instance_shader_parameter("damage", 2.0)
-			if zoom == 0.0:
-				node.cam_target = Vector3(9.5, 0, 31)
-				node.cam.size = 14.0
-				node._place_camera()
-		elif build_view == 16:  # the demo's roadblocks (docs/STYL-BUDOWLI.md ch. 17): at the foot of the hill's two
-			# roads (north-south, turned) and on the main road at x 76 (west-east)
-			node.ui.visible = false
-			if zoom == 0.0:
-				node.cam_target = Vector3(84, 0, 10.5)
-				node.cam.size = 12.0
-				node._place_camera()
-		elif build_view == 14:  # fountains (tools/blender/bo_fountain.py): working (full, its water running), idle
-			# (dry), and the far view working; plain, bowls, dolphin, amphora
-			node.ui.visible = false
-			var kinds := ["fountain", "fountain_bowls", "fountain_dolphin", "fountain_amphora"]
-			for row in 3:
-				for i in kinds.size():
-					var name: String = kinds[i] + ("_lod1" if row == 2 else "")
-					var mi := MeshInstance3D.new()
-					mi.mesh = node._model(name)
-					mi.material_override = node._building_material()
-					mi.position = Vector3(2 + i * 3.0, 0.2, 30 + row * 3.0)
-					node.add_child(mi)
-					node._set_look(mi, {"age_days": 40, "workers": 0 if row == 1 else 4})
-			if zoom == 0.0:
-				node.cam_target = Vector3(7, 0, 34)
-				node.cam.size = 12.0
-				node._place_camera()
-		elif build_view == 19:  # the old farm's well sweep at work (bo_farm.well_sweep, R-020) at 7.4, 8.2 (pouring), 5.5, 0, 1.8
-			# and 10.2 s of its loop, the wheat ripe; a row of the farms' ruins at rest (R-018 point 10)
-			node.ui.visible = false
-			var times := [7.4, 8.2, 5.5, 0.0, 1.8, 10.2]
-			for i in times.size():
-				var mi := MeshInstance3D.new()
-				mi.mesh = node._model("wheat_farm_old")
-				mi.material_override = node._model_material("wheat_farm_old")
-				mi.position = Vector3(1 + i * 3.4, 0, 47)
-				node.add_child(mi)
-				node._set_look(mi, {"age_days": 40, "workers": 10})
-				mi.set_instance_shader_parameter("store", node.farm_slots(1.0, 100))
-				mi.set_instance_shader_parameter("loop_at", times[i])
-			var ruins := ["wheat_farm_old_ruin", "carrot_farm_young_ruin", "onion_farm_wealthy_ruin"]
-			for i in ruins.size():
-				var mi := MeshInstance3D.new()
-				mi.mesh = node._model(ruins[i])
-				mi.material_override = node._ruin_material(ruins[i])
-				mi.position = Vector3(1 + i * 3.4, 0, 50.6)
-				node.add_child(mi)
-				node._set_look(mi, {"age_days": 40})
-			if zoom == 0.0:
-				node.cam_target = Vector3(10, 0, 49.5)
-				node.cam.size = 12.0
-				node._place_camera()
-		elif build_view == 12:  # the crane granary's work loop (R-020) at 0, 1.5, 3, 4.5, 6.5, 8.5 s
-			node.ui.visible = false
-			var times := [0.0, 1.5, 3.0, 4.5, 6.5, 8.5]
-			for i in times.size():
-				var mi := MeshInstance3D.new()
-				mi.mesh = node._model("granary_crane")
-				mi.material_override = node._model_material("granary_crane")
-				mi.position = Vector3(2 + (i % 3) * 5, 0.2, 40 + (i / 3) * 5)
-				node.add_child(mi)
-				node._set_look(mi, {"age_days": 40, "workers": 1})
-				mi.set_instance_shader_parameter("store", node.store_slots({"wheat": 6, "cheese": 4, "fish": 5}))
-				mi.set_instance_shader_parameter("loop_at", times[i])
-			if zoom == 0.0:
-				node.cam_target = Vector3(9, 0, 44.5)
-				node.cam.size = 14.0
-				node._place_camera()
-		elif build_view == 10:  # a house falling (bo_collapse.py): the fall frame by frame, then each level's ruin
-			node.lod_close = true
-			node.ui.visible = false
-			var name := ("common_housing_%d_%s_ruin" % [ruin_level, ruin_story]) if ruin_story != "" \
-				else "common_housing_%d_ruin" % ruin_level
-			var times := [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, -1.0]
-			var rows := []
-			for i in times.size():
-				rows.append([name, times[i], Vector2(2 + i * 2.6, 40)])
-			for level in 7:
-				rows.append(["common_housing_%d_ruin" % (level + 1), -1.0, Vector2(2 + level * 2.6, 44)])
-			for r in rows:
-				var mi := MeshInstance3D.new()
-				mi.mesh = node._model(r[0])
-				mi.material_override = node._ruin_material(r[0])
-				mi.position = Vector3(r[2].x, 0.2, r[2].y)
-				node.add_child(mi)
-				mi.set_instance_shader_parameter("collapse", r[1])
-				if r[1] > 0.0 and not OS.get_cmdline_user_args().has("dust=0"):  # the fall's dust as it is that long after the start
-					var dust: CPUParticles3D = node.make_dust(Vector3(r[2].x + 1.0, 0.2, r[2].y + 1.0), Vector2(2, 2), false)
-					dust.preprocess = r[1]
-					node.add_child(dust)
-				mi.set_instance_shader_parameter("damage", 2.0)
-				mi.set_instance_shader_parameter("age", 0.5)
-			if zoom == 0.0:
-				node.cam_target = Vector3(10, 0, 42.5)
-				node.cam.size = 16.0
-				node._place_camera()
-		elif build_view == 9:  # proportions A (game/models) and B (game/models_b, BO_PROPORTION=B), a person by each
-			node.lod_close = true
-			node.ui.visible = false
-			for n in node.building_nodes.values():  # an empty stage: the city's buildings hidden
-				n.visible = false
-			for row in 2:
-				var h7 := 0.0
-				var dir: String = compare[row]
-				for level in 7:
-					var path := dir + "common_housing_%d.glb" % (level + 1)
-					if not ResourceLoader.exists(path):
-						continue
-					var mesh: Mesh = null
-					var sc: Node = (load(path) as PackedScene).instantiate()
-					for n in sc.find_children("*", "MeshInstance3D", true, false):
-						mesh = (n as MeshInstance3D).mesh
-						break
-					sc.free()
-					# From the side: each level's A and B as a pair; in the game's view: A in one street, B in the next.
-					var at := Vector3(4 + level * 5.2 + row * 2.3, 0.2, 40) if side else Vector3(4 + level * 2.9, 0.2, 36 + row * 7)
-					var mi := MeshInstance3D.new()
-					mi.mesh = mesh
-					mi.material_override = node._building_material()
-					mi.position = at
-					node.add_child(mi)
-					node._set_look(mi, {"age_days": 40})
-					h7 = mesh.get_aabb().end.y
-					_person(at + Vector3(2.15, 0, 1.7))
-				# Stand-ins for each set (owner, 2026-11-28): the palace 1.6x and a god's statue 2.5x its city house.
-				var lx := 40.5 + row * 2.3 if side else 2.0 + row * 9.0  # in the game's view behind the streets
-				var lz := 40.0 if side else 27.0
-				_landmark(Vector3(lx, 0.2, lz), Vector3(2.0 if side else 4.0, h7 * 1.62, 4), Color(0.86, 0.84, 0.80))
-				_landmark(Vector3(lx + (5.0 if side else 5.0), 0.2, lz + 1), Vector3(1.2, h7 * 2.5, 1.2), Color(0.72, 0.55, 0.30))
-			if zoom == 0.0:
-				if side:
-					node.cam.size = 25.0
-					node.cam.keep_aspect = Camera3D.KEEP_HEIGHT
-					node.cam.look_at_from_position(Vector3(25.5, 11.0, 90), Vector3(25.5, 11.0, 40))
-					node.cam.near = 1.0
-					node.cam.far = 200.0
-				else:
-					node.cam_target = Vector3(13, 0, 37)
-					node.cam.size = 26.0
-					node._place_camera()
-		elif build_view == 1:
-			node.ui._show_tab("husbandry")
-		else:
-			node.ui._show_tab("population")
-			node.ui._select("common_housing")
-			node.ui.begin_drag(Vector2i(30, 30))
-			node.ui.drag_to(Vector2i(39, 33))
 	frames_left -= 1
 	if frames_left == 0:
 		var img := root.get_texture().get_image()
@@ -418,6 +101,342 @@ func _process(_delta: float) -> bool:
 		print("SHOT ", out_path, " ", img.get_width(), "x", img.get_height(), " ", RenderingServer.get_video_adapter_name())
 		quit()
 	return false
+
+func _build_view() -> void:
+	if build_view == 3:
+		node.ui.toggle_report()
+	elif build_view == 4:
+		if node.sim.get_companies().size() > 1:
+			node.ui.army_world.assign_group([0, 1], 1)  # a group row above the companies (Z:137)
+			node.ui.army_world.chosen = [0, 1]  # and a selection by rectangle
+		node.ui.army_world.toggle_army()
+	elif build_view == 5:
+		node.ui.army_world.toggle_world()
+	elif build_view == 6:  # four pyramids of 2 to 5 layers, each part built and whole (presentation only)
+		var x := 4
+		for p in [["pyramid_modest", 3, 2], ["pyramid_standard", 5, 3], ["pyramid_great", 7, 4], ["pyramid_majestic", 9, 5]]:
+			for built in [p[2] / 2, p[2]]:
+				node._add_building({"id": -x - built, "building_type": p[0], "x": x, "y": 46 - (0 if built == p[2] else p[1] + 1),
+					"width": p[1], "height": p[1], "parent": 0, "levels": p[2], "built": built})
+			x += p[1] + 1
+		node.cam_target = Vector3(16, 0, 42)
+		node.cam.size = 22.0
+		node._place_camera()
+	elif build_view == 7:  # a granary in each state of docs/ASSETY.md "Parametry budynku" (presentation only)
+		var looks := [{"age_days": 0.6}, {"age_days": 1.6}, {"age_days": 3.2}, {"age_days": 40},
+			{"age_days": 1920}, {"age_days": 40, "damage_risk": 500}, {"age_days": 40, "damage_risk": 700},
+			{"age_days": 40, "damage_risk": 900}, {"age_days": 40, "burning_days": 25}, {"age_days": 40, "burning_days": 5}]
+		for i in looks.size():
+			var mi := MeshInstance3D.new()
+			mi.mesh = node._model("granary")
+			mi.material_override = node._building_material()
+			mi.position = Vector3(2 + (i % 5) * 5, 0.2, 40 + (i / 5) * 6)
+			node.add_child(mi)
+			node._set_look(mi, looks[i])
+		for k in 2:  # an observatory working (its dome and telescope turn) and one idle
+			var obs := MeshInstance3D.new()
+			obs.mesh = node._model("observatory")
+			obs.material_override = node._building_material()
+			obs.position = Vector3(30 + 6 * k, 0.2, 40)
+			node.add_child(obs)
+			node._set_look(obs, {"age_days": 40, "workers": 1 - k})
+		if zoom == 0.0:
+			node.cam_target = Vector3(14, 0, 45)
+			node.cam.size = 26.0
+			node._place_camera()
+	elif build_view == 8:  # the seven levels of the house, close up; then a city house going up and falling apart
+		node.lod_close = true
+		var rows := []
+		for level in 7:
+			rows.append(["common_housing_%d" % (level + 1), {"age_days": 40}, Vector2(2 + level * 2.6, 40)])
+		var phases := [0.15, 0.3, 0.45, 0.6, 0.75, 0.9]
+		for i in phases.size():
+			rows.append(["common_housing_7", {"age_days": phases[i] * 4.0}, Vector2(2 + i * 2.6, 44)])
+		rows.append(["common_housing_7", {"age_days": 1920, "damage_risk": 900}, Vector2(2 + 6 * 2.6, 44)])
+		for r in rows:
+			var mi := MeshInstance3D.new()
+			mi.mesh = node._model(r[0])
+			mi.material_override = node._building_material()
+			mi.position = Vector3(r[2].x, 0.2, r[2].y)
+			node.add_child(mi)
+			node._set_look(mi, r[1])
+		if zoom == 0.0:
+			node.cam_target = Vector3(10, 0, 42.5)
+			node.cam.size = 16.0
+			node._place_camera()
+		node.lod_close = true
+	elif build_view == 11:  # granaries with food in their 8 bins (boot.gd store_slots): empty, a little, mixed, full
+		node.ui.visible = false
+		var fills := [{"wheat": 3}, {"wheat": 6, "carrots": 3, "cheese": 4, "fish": 8, "onions": 2}, {"oranges": 9, "meat": 4},
+			{"wheat": 4, "carrots": 4, "onions": 4, "cheese": 4, "fish": 4, "urchins": 4, "pork": 4, "meat": 4},
+			{"oranges": 5, "meat": 7, "pork": 1, "urchins": 12}, {"wheat": 6, "carrots": 3, "cheese": 4, "fish": 8, "onions": 2}]
+		for i in fills.size():
+			var mi := MeshInstance3D.new()
+			mi.mesh = node._model(["granary", "granary_timber", "granary_stone", "granary_crane", "granary", "granary_lod1"][i])
+			mi.material_override = node._building_material()
+			mi.position = Vector3(2 + (i % 3) * 5, 0.2, 40 + (i / 3) * 5)
+			node.add_child(mi)
+			node._set_look(mi, {"age_days": 40})
+			mi.set_instance_shader_parameter("store", node.store_slots(fills[i]))
+		if zoom == 0.0:
+			node.cam_target = Vector3(9, 0, 44.5)
+			node.cam.size = 14.0
+			node._place_camera()
+	elif build_view == 13:  # every far view (LOD1) in a grid: levels 1-7 in rows of their stories, the granaries;
+		# back=1 turns each half round, to see its other sides
+		node.ui.visible = false
+		var back := OS.get_cmdline_user_args().has("back=1")
+		var names := []
+		for arg in OS.get_cmdline_user_args():
+			if arg.begins_with("pair="):  # pair=common_housing_4: its close and far view side by side
+				var n := arg.substr(5)
+				names = [n, n + "_lod1", n, n + "_lod1"]
+		if names.is_empty():
+			for level in range(1, 8):
+				for story in ["", "_shepherds", "_potters", "_gardeners"]:
+					names.append("common_housing_%d%s_lod1" % [level, story])
+			names += ["granary_lod1", "granary_timber_lod1", "granary_stone_lod1", "granary_crane_lod1"]
+		for i in names.size():
+			var mi := MeshInstance3D.new()
+			mi.mesh = node._model(names[i])
+			mi.material_override = node._building_material()
+			var big: bool = names[i].begins_with("granary")
+			var col: int = i % 4
+			var row: int = i / 4
+			var pos := Vector3(2 + col * (5.5 if big else 3.0) + (0.0 if not big else 0.0), 0.2, 30 + row * 3.0 + (1.0 if big else 0.0))
+			var size := 4.0 if big else 2.0
+			mi.transform = Transform3D(Basis(Vector3.UP, PI) if back else Basis(), pos + (Vector3(size, 0, size) if back else Vector3.ZERO))
+			node.add_child(mi)
+			node._set_look(mi, {"age_days": 40})
+			if big:
+				mi.set_instance_shader_parameter("store", node.store_slots({"wheat": 6, "cheese": 4, "fish": 5}))
+		if zoom == 0.0:
+			node.cam_target = Vector3(8, 0, 42)
+			node.cam.size = 30.0
+			node._place_camera()
+	elif build_view == 15:  # storehouses (bo_goods.py): the plain one empty, a little, mixed, full; the three
+		# stories mixed; the far view mixed
+		node.ui.visible = false
+		var fills := [{}, {"wood": 3, "olive_oil": 2}, {"olives": 4, "fleece": 6, "olive_oil": 4, "marble": 3, "wood": 8, "sculpture": 2},
+			{"grapes": 4, "fleece": 4, "wine": 4, "marble": 4, "bronze": 4, "sculpture": 1, "armor": 4, "orichalc": 4}]
+		var mixed: Dictionary = fills[2]
+		var rows := [["storehouse", fills[0]], ["storehouse", fills[1]], ["storehouse", mixed], ["storehouse", fills[3]],
+			["storehouse_timber", mixed], ["storehouse_stone", mixed], ["storehouse_crane", mixed], ["storehouse_lod1", mixed]]
+		for i in rows.size():
+			var mi := MeshInstance3D.new()
+			mi.mesh = node._model(rows[i][0])
+			mi.material_override = node._model_material(rows[i][0])
+			mi.position = Vector3(2 + (i % 4) * 4.0, 0.2, 30 + (i / 4) * 4.0)
+			node.add_child(mi)
+			node._set_look(mi, {"age_days": 40, "workers": 1})
+			mi.set_instance_shader_parameter("store", node.store_slots(rows[i][1], node.STOREHOUSE_ORDER))
+		if zoom == 0.0:
+			node.cam_target = Vector3(9, 0, 34)
+			node.cam.size = 14.0
+			node._place_camera()
+	elif build_view == 18:  # farms (tools/blender/bo_farm.py, docs/STYL-BUDOWLI.md ch. 19): a row a crop (wheat,
+		# carrots, onions), stages 0 to 5 at full staff, then the ripe crop half staffed and with no staff
+		node.ui.visible = false
+		var crops := ["wheat_farm", "carrot_farm", "onion_farm"]
+		var stories := ["old", "young", "wealthy"]
+		for row in crops.size():
+			for col in 8:
+				var mi := MeshInstance3D.new()
+				var name: String = crops[row] + "_" + stories[(row + col) % 3]
+				mi.mesh = node._model(name)
+				mi.material_override = node._building_material()
+				mi.position = Vector3(1 + col * 3.4, 0, 47 + row * 3.4)
+				node.add_child(mi)
+				node._set_look(mi, {"age_days": 40})
+				var growth := minf(col / 5.0, 1.0)
+				var staffing := 100 if col < 6 else (50 if col == 6 else 0)
+				mi.set_instance_shader_parameter("store", node.farm_slots(growth, staffing))
+		if zoom == 0.0:
+			node.cam_target = Vector3(14, 0, 52)
+			node.cam.size = 16.0
+			node._place_camera()
+	elif build_view == 17:  # agoras and stalls (tools/blender/bo_market.py, docs/STYL-BUDOWLI.md ch. 18): a grand
+		# agora with the six kinds of stall, a common one with the three stories of the oil stall, an empty one;
+		# every good shown
+		node.ui.visible = false
+		var sets := [["grand_agora", Vector2(2, 28), [["food_vendor_stall_family", 0, 0], ["fleece_vendor_stall_foreign", 0, 2],
+			["oil_vendor_stall_festive", 0, 4], ["wine_vendor_stall_family", 3, 0], ["arms_vendor_stall_foreign", 3, 2],
+			["horse_trainer_stall_festive", 3, 4]]],
+			["common_agora", Vector2(9, 28), [["oil_vendor_stall_family", 0, 0], ["oil_vendor_stall_foreign", 0, 2],
+			["oil_vendor_stall_festive", 0, 4]]], ["common_agora", Vector2(14, 28), []]]
+		var sfx := "_ruin" if ruins else ""
+		for set in sets:
+			var base := MeshInstance3D.new()
+			base.mesh = node._model(set[0] + sfx)
+			base.material_override = node._ruin_material(set[0] + sfx) if ruins else node._building_material()
+			base.position = Vector3(set[1].x, 0, set[1].y)
+			node.add_child(base)
+			node._set_look(base, {"age_days": 40})
+			for st in set[2]:
+				var mi := MeshInstance3D.new()
+				mi.mesh = node._model(st[0] + sfx)
+				mi.material_override = node._ruin_material(st[0] + sfx) if ruins else node._building_material()
+				var basis := Basis(Vector3.UP, PI / 2.0)  # front east, toward the road lane (and the camera)
+				mi.transform = Transform3D(basis, Vector3(set[1].x + st[1] + 1, 0, set[1].y + st[2] + 1) - basis * Vector3(1, 0, 1))
+				node.add_child(mi)
+				node._set_look(mi, {"age_days": 40, "workers": 4})
+				mi.set_instance_shader_parameter("goods", 32767.0)
+		for i in (2 if ruins else 0):  # the roadblocks' ruins (an earthquake took them, boot.gd _fall_roadblock)
+			var rb := MeshInstance3D.new()
+			var rname: String = ["roadblock_beam_ruin", "roadblock_trestle_ruin"][i]
+			rb.mesh = node._model(rname)
+			rb.material_override = node._ruin_material(rname)
+			rb.position = Vector3(17 + i * 1.5, 0, 29)
+			node.add_child(rb)
+			rb.set_instance_shader_parameter("damage", 2.0)
+		if zoom == 0.0:
+			node.cam_target = Vector3(9.5, 0, 31)
+			node.cam.size = 14.0
+			node._place_camera()
+	elif build_view == 16:  # the demo's roadblocks (docs/STYL-BUDOWLI.md ch. 17): at the foot of the hill's two
+		# roads (north-south, turned) and on the main road at x 76 (west-east)
+		node.ui.visible = false
+		if zoom == 0.0:
+			node.cam_target = Vector3(84, 0, 10.5)
+			node.cam.size = 12.0
+			node._place_camera()
+	elif build_view == 14:  # fountains (tools/blender/bo_fountain.py): working (full, its water running), idle
+		# (dry), and the far view working; plain, bowls, dolphin, amphora
+		node.ui.visible = false
+		var kinds := ["fountain", "fountain_bowls", "fountain_dolphin", "fountain_amphora"]
+		for row in 3:
+			for i in kinds.size():
+				var name: String = kinds[i] + ("_lod1" if row == 2 else "")
+				var mi := MeshInstance3D.new()
+				mi.mesh = node._model(name)
+				mi.material_override = node._building_material()
+				mi.position = Vector3(2 + i * 3.0, 0.2, 30 + row * 3.0)
+				node.add_child(mi)
+				node._set_look(mi, {"age_days": 40, "workers": 0 if row == 1 else 4})
+		if zoom == 0.0:
+			node.cam_target = Vector3(7, 0, 34)
+			node.cam.size = 12.0
+			node._place_camera()
+	elif build_view == 19:  # the old farm's well sweep at work (bo_farm.well_sweep, R-020) at 7.4, 8.2 (pouring), 5.5, 0, 1.8
+		# and 10.2 s of its loop, the wheat ripe; a row of the farms' ruins at rest (R-018 point 10)
+		node.ui.visible = false
+		var times := [7.4, 8.2, 5.5, 0.0, 1.8, 10.2]
+		for i in times.size():
+			var mi := MeshInstance3D.new()
+			mi.mesh = node._model("wheat_farm_old")
+			mi.material_override = node._model_material("wheat_farm_old")
+			mi.position = Vector3(1 + i * 3.4, 0, 47)
+			node.add_child(mi)
+			node._set_look(mi, {"age_days": 40, "workers": 10})
+			mi.set_instance_shader_parameter("store", node.farm_slots(1.0, 100))
+			mi.set_instance_shader_parameter("loop_at", times[i])
+		var ruins := ["wheat_farm_old_ruin", "carrot_farm_young_ruin", "onion_farm_wealthy_ruin"]
+		for i in ruins.size():
+			var mi := MeshInstance3D.new()
+			mi.mesh = node._model(ruins[i])
+			mi.material_override = node._ruin_material(ruins[i])
+			mi.position = Vector3(1 + i * 3.4, 0, 50.6)
+			node.add_child(mi)
+			node._set_look(mi, {"age_days": 40})
+		if zoom == 0.0:
+			node.cam_target = Vector3(10, 0, 49.5)
+			node.cam.size = 12.0
+			node._place_camera()
+	elif build_view == 12:  # the crane granary's work loop (R-020) at 0, 1.5, 3, 4.5, 6.5, 8.5 s
+		node.ui.visible = false
+		var times := [0.0, 1.5, 3.0, 4.5, 6.5, 8.5]
+		for i in times.size():
+			var mi := MeshInstance3D.new()
+			mi.mesh = node._model("granary_crane")
+			mi.material_override = node._model_material("granary_crane")
+			mi.position = Vector3(2 + (i % 3) * 5, 0.2, 40 + (i / 3) * 5)
+			node.add_child(mi)
+			node._set_look(mi, {"age_days": 40, "workers": 1})
+			mi.set_instance_shader_parameter("store", node.store_slots({"wheat": 6, "cheese": 4, "fish": 5}))
+			mi.set_instance_shader_parameter("loop_at", times[i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(9, 0, 44.5)
+			node.cam.size = 14.0
+			node._place_camera()
+	elif build_view == 10:  # a house falling (bo_collapse.py): the fall frame by frame, then each level's ruin
+		node.lod_close = true
+		node.ui.visible = false
+		var name := ("common_housing_%d_%s_ruin" % [ruin_level, ruin_story]) if ruin_story != "" \
+			else "common_housing_%d_ruin" % ruin_level
+		var times := [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, -1.0]
+		var rows := []
+		for i in times.size():
+			rows.append([name, times[i], Vector2(2 + i * 2.6, 40)])
+		for level in 7:
+			rows.append(["common_housing_%d_ruin" % (level + 1), -1.0, Vector2(2 + level * 2.6, 44)])
+		for r in rows:
+			var mi := MeshInstance3D.new()
+			mi.mesh = node._model(r[0])
+			mi.material_override = node._ruin_material(r[0])
+			mi.position = Vector3(r[2].x, 0.2, r[2].y)
+			node.add_child(mi)
+			mi.set_instance_shader_parameter("collapse", r[1])
+			if r[1] > 0.0 and not OS.get_cmdline_user_args().has("dust=0"):  # the fall's dust as it is that long after the start
+				var dust: CPUParticles3D = node.make_dust(Vector3(r[2].x + 1.0, 0.2, r[2].y + 1.0), Vector2(2, 2), false)
+				dust.preprocess = r[1]
+				node.add_child(dust)
+			mi.set_instance_shader_parameter("damage", 2.0)
+			mi.set_instance_shader_parameter("age", 0.5)
+		if zoom == 0.0:
+			node.cam_target = Vector3(10, 0, 42.5)
+			node.cam.size = 16.0
+			node._place_camera()
+	elif build_view == 9:  # proportions A (game/models) and B (game/models_b, BO_PROPORTION=B), a person by each
+		node.lod_close = true
+		node.ui.visible = false
+		for n in node.building_nodes.values():  # an empty stage: the city's buildings hidden
+			n.visible = false
+		for row in 2:
+			var h7 := 0.0
+			var dir: String = compare[row]
+			for level in 7:
+				var path := dir + "common_housing_%d.glb" % (level + 1)
+				if not ResourceLoader.exists(path):
+					continue
+				var mesh: Mesh = null
+				var sc: Node = (load(path) as PackedScene).instantiate()
+				for n in sc.find_children("*", "MeshInstance3D", true, false):
+					mesh = (n as MeshInstance3D).mesh
+					break
+				sc.free()
+				# From the side: each level's A and B as a pair; in the game's view: A in one street, B in the next.
+				var at := Vector3(4 + level * 5.2 + row * 2.3, 0.2, 40) if side else Vector3(4 + level * 2.9, 0.2, 36 + row * 7)
+				var mi := MeshInstance3D.new()
+				mi.mesh = mesh
+				mi.material_override = node._building_material()
+				mi.position = at
+				node.add_child(mi)
+				node._set_look(mi, {"age_days": 40})
+				h7 = mesh.get_aabb().end.y
+				_person(at + Vector3(2.15, 0, 1.7))
+			# Stand-ins for each set (owner, 2026-11-28): the palace 1.6x and a god's statue 2.5x its city house.
+			var lx := 40.5 + row * 2.3 if side else 2.0 + row * 9.0  # in the game's view behind the streets
+			var lz := 40.0 if side else 27.0
+			_landmark(Vector3(lx, 0.2, lz), Vector3(2.0 if side else 4.0, h7 * 1.62, 4), Color(0.86, 0.84, 0.80))
+			_landmark(Vector3(lx + (5.0 if side else 5.0), 0.2, lz + 1), Vector3(1.2, h7 * 2.5, 1.2), Color(0.72, 0.55, 0.30))
+		if zoom == 0.0:
+			if side:
+				node.cam.size = 25.0
+				node.cam.keep_aspect = Camera3D.KEEP_HEIGHT
+				node.cam.look_at_from_position(Vector3(25.5, 11.0, 90), Vector3(25.5, 11.0, 40))
+				node.cam.near = 1.0
+				node.cam.far = 200.0
+			else:
+				node.cam_target = Vector3(13, 0, 37)
+				node.cam.size = 26.0
+				node._place_camera()
+	elif build_view == 1:
+		node.ui._show_tab("husbandry")
+	else:
+		node.ui._show_tab("population")
+		node.ui._select("common_housing")
+		node.ui.begin_drag(Vector2i(30, 30))
+		node.ui.drag_to(Vector2i(39, 33))
 
 # A person for scale in the comparisons: 1.75 m (0.875 tiles), a capsule in a cloak's red.
 func _person(at: Vector3) -> void:

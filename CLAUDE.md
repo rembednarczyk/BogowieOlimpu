@@ -12,7 +12,7 @@ Przeczytaj w tej kolejności:
 5. `docs/11-OTWARTE-PYTANIA.md`,
 6. otwarte PR-y gałęzi roboczej.
 
-Praca nad modelami budynków, ich oprawą lub historiami, w tym **sprawdzanie istniejącego budynku**: najpierw `docs/STYL-BUDOWLI.md` (styl, kroki budowy, znane błędy, historie, materiały, animacja pracy; reguły R-018, R-019 i R-020). Czytamy rozdziały 2-5 i 12-15 oraz rozdział kategorii budynku (np. 14 magazyny, 16 fontanna); odbiór budynku to przejście punkt po punkcie listy z rozdziału 3, wynik w raporcie.
+Praca nad modelami budynków, ich oprawą lub historiami, w tym **sprawdzanie istniejącego budynku**: najpierw `docs/STYL-BUDOWLI.md` (styl, kroki budowy, znane błędy, historie, materiały, animacja pracy; reguły R-018, R-019 i R-020). Czytamy rozdziały 2-5, 12-15 i 20 (kolizje i spis materiałów) oraz rozdział kategorii budynku (np. 14 magazyny, 16 fontanna); odbiór budynku to przejście punkt po punkcie listy z rozdziału 3, wynik w raporcie.
 
 Czerwony main jest pierwszą pracą sesji.
 

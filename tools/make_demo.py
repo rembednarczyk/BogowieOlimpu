@@ -8,7 +8,13 @@ Run: python3 tools/make_demo.py   (then tools/sync_game_data.py copies scenarios
 import json
 import os
 
-W, H = 120, 60  # the east district (x 76-113, stage EAST) beyond the first wall line
+CITY_W = 120  # the city's width: the east district (x 76-113, stage EAST) beyond the first wall line
+# The map runs on south past the sea (owner, 2026-11-29: room for the models' showcases, game/tests/screenshot.gd,
+# off the city and off the water): rows 60-99 are a shore of open meadow across the strait, nothing built, no road.
+# Rows only at the end: the core gives each tile its random byte in tile order (TileMap::generate_random_bytes), so
+# new rows leave every tile of the city its byte, and the demo plays as before; a wider map would shift them all.
+CITY_H = 60
+W, H = CITY_W, 100
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 grid = [["."] * W for _ in range(H)]
@@ -38,7 +44,7 @@ fill(58, 0, 61, 3, "k")            # black marble (expansion terrain, shown only
 fill(62, 0, W - 1, 7, "#")         # rock closes the north-east corner
 fill(2, 24, 11, 44, ",")           # meadows: farms, sheep, goats (Z:43-46)
 fill(13, 36, 31, 44, ",")
-fill(0, 50, W - 1, 59, "~")        # the sea; straight coast on row 49 (L-096)
+fill(0, 50, W - 1, CITY_H - 1, "~")  # the sea; straight coast on row 49 (L-096); the far shore from row 60
 fill(100, 40, 111, 44, ",")        # east meadow: wheat for the horses (Z:148)
 fill(103, 46, 109, 48, "~")        # a pond on the south-east shore, crossed by a ford (Z:101-103); row 49 keeps the coast
 for x, y in [(18, 53), (24, 55), (30, 53)]:
@@ -49,7 +55,7 @@ grid[56][79] = "S"                 # sea entry: trade ships, enemy ships
 grid[8][72] = "h"                  # boars (Z:46), by the north-east granary: pork goes 27 tiles at most (S-004)
 grid[8][20] = "d"                  # deer
 grid[47][3] = "w"                  # wolves by the south-west shore (Z:45)
-grid[30][W - 2] = "i"              # invasion point east of the wall (Z:136)
+grid[30][CITY_W - 2] = "i"         # invasion point east of the wall (Z:136)
 grid[10][66] = "M"                 # monster point (doc 23), by the main road: Medusa meets its walkers (Z:128)
 # A hill north of the main road, a level up (L-099, S-009): grass cut in the rock, two ramps and two half slopes
 # (a level over two tiles) down to the road's side; a road climbs each of a ramp and a half slope (stairs, S-005).
@@ -63,7 +69,7 @@ for x in (90, 95):
 
 # --- Roads ----------------------------------------------------------------------------------------------
 grid[11][1] = "E"
-hline(11, 2, W - 1)                # main road from the land entry, through the gate to the east edge
+hline(11, 2, CITY_W - 1)           # main road from the land entry, through the gate to the city's east edge
 for x in (12, 32, 52, 72):
     vline(x, 11, 45)
 hline(23, 2, 73)
@@ -294,7 +300,7 @@ put("heros_hall", 64, 12, day=MYTH, retry=True)
 put("sanctuary_ares", 37, 37, day=800, retry=True, when={"marble": 13})  # only once a hero is needed (Z:130)
 
 # Stage ARMY (Z:145-146): the east wall two thick, a gatehouse on the main road, towers, horses, the wharf.
-WALL = W - 6  # the east wall beyond the east district
+WALL = CITY_W - 6  # the east wall beyond the east district
 # Roadblocks at the district's edge keep the roaming walkers of the old city at home (Z:19-20); the road along
 # the wall reaches its towers (they need a road to the Palace, Z:146).
 steps.append({"day": 0, "roadblock": [76, 11]})

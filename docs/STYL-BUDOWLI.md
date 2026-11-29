@@ -62,14 +62,14 @@ Ta lista obowiązuje przy budowie nowego budynku i przy sprawdzaniu istniejąceg
 4. Dach przez `tiled_roof` (zwraca wysokość kalenicy dla komina i ozdób), przybudówki `shed_roof`, strzecha `thatch_roof`. Nic nie stawiamy na dachu na sztywnej wysokości.
 5. Każda pozioma płyta, na której coś stoi (podłoga portyku, balkon, architraw), rejestrowana jako bryła (`b.solid`), żeby kontrola podparcia ją widziała.
 6. Dobra i rekwizyty przez funkcje `bo_detail.py`; każdy rejestruje swoje pudełko (`b.prop`).
-6a. Każdy element ma kolizję (właściciel 2026-11-29: „sprawdź czy budynki mają wszystkie kolizje”): każdy spójny kawałek siatki dotyka pudełka rekwizytu, bryły albo objętości dachu; eksport przerywa się z listą części bez kolizji (`Builder.uncovered`, `BO_AUDIT=2` pokazuje, gdzie leżą). Dach to punkty na połaciach (`roof_points`, też strzecha i komin): nie przebija go ściana innej części ani rekwizyt. Bryłę wokół rzeźby albo czaszy daje `b.solid_since` (pudełko z jej własnych wierzchołków). Poza kontrolą: rusztowanie, towar i dobra (pokazuje je stan gry), części pętli pracy (punkt 6b), woda.
+6a. Każdy element ma kolizję (jak ją dodać: rozdz. 20) (właściciel 2026-11-29: „sprawdź czy budynki mają wszystkie kolizje”): każdy spójny kawałek siatki dotyka pudełka rekwizytu, bryły albo objętości dachu; eksport przerywa się z listą części bez kolizji (`Builder.uncovered`, `BO_AUDIT=2` pokazuje, gdzie leżą). Dach to punkty na połaciach (`roof_points`, też strzecha i komin): nie przebija go ściana innej części ani rekwizyt. Bryłę wokół rzeźby albo czaszy daje `b.solid_since` (pudełko z jej własnych wierzchołków). Poza kontrolą: rusztowanie, towar i dobra (pokazuje je stan gry), części pętli pracy (punkt 6b), woda.
 6b. Części ruchome pętli pracy (rozdz. 15) nie przechodzą przez nic, co stoi: co 1/8 s każda grupa w położeniu z pętli wobec pudełek rekwizytów i brył (`bo_loop.check`, przy eksporcie); `b.loop_allow` nazywa własne podparcie (słup żurawia, studnia, belka z bloczkiem).
 7. Wolny grunt jako sloty (`S.slot`), zestaw historii przez `S.dress`; duży element od frontu ręcznie, w miejscu czytelnym z kamery.
 8. Zieleń na końcu (`grass` szuka wolnego gruntu promieniami).
 9. Widok z daleka (`b.detail` False) z tym samym podparciem i tymi samymi rekwizytami w prostszej formie.
 10. Eksport: `blender -b --factory-startup --python tools/blender/models.py -- game/models <model>`; przerywa się przy każdym naruszeniu z nazwą elementu.
 11. Kontrola: `python3 tools/checks/check_models.py .`, `python3 tools/checks/check_lod_fit.py .` (widok z daleka pasuje do widoku z bliska: obrys z góry i z obu stron kamery, najwyżej 0,45 m² różnicy na widok; `SAVE=<katalog>` zapisuje mapy różnic) i `blender -b --factory-startup --python tools/blender/test_checks.py`.
-12. Materiały (R-019, rozdział 12): każda część ma materiał z `tools/blender/bo_materials.py` z grubością, gęstością, klasą i kształtem; `Builder` sam buduje deski, cegły i płyty do grubości materiału, dachówki biorą ją z tabeli. Nowy kolor palety dostaje wpis w tabeli, inaczej `check_models.py` się zatrzymuje.
+12. Materiały (R-019, rozdział 12): każda część ma materiał z `tools/blender/bo_materials.py` z grubością, gęstością, klasą i kształtem; `Builder` sam buduje deski, cegły i płyty do grubości materiału, dachówki biorą ją z tabeli. Nowy kolor palety dostaje wpis w tabeli, inaczej `check_models.py` się zatrzymuje; nowy materiał dostaje też wiersz w spisie materiałów (rozdz. 12), kroki w rozdz. 20.
 13. Stany i kolejność budowy (rozdział 13): element dostaje fazę budowy według kolejności z placu budowy; rekwizyty i wykończenie przez funkcje z dekoratorem `finishing` (nowa funkcja rekwizytu też go dostaje). Budynek dostaje ruinę z `bo_collapse.py` przy eksporcie (dziś automatycznie domy: `common_housing_N` i szałasy według historii; inne budynki dopisujemy w `models.py` przy ich pierwszym pełnym modelu).
 13a. Zdobienia i życie przy budynku według rozdziału 2 i rozdziału kategorii (meander, antefiksy, akroteria, bluszcz, donice, dzbany): każde wymienione tam jest w modelu albo zapisane jako wyjątek.
 13b. Wejścia od strony kamery (kamera patrzy z południowego wschodu) wolne: przed drzwiami, na południe i wschód od nich, nie stoi rekwizyt, który je zasłania.
@@ -457,4 +457,39 @@ Mechanika bez zmian (Z:39-40, `docs/gameplay/04-zywnosc.md`, `data/production.js
 7. Budżet: 9 pól, z bliska 88-108 tys. trójkątów (270 tys.), z daleka 3,1-3,5 tys. (11,25 tys.).
 8. Zrzut: `screenshot.gd ... build_view=18`, pętla żurawia i ruiny `build_view=19`; przeglądarka: pozycja 13 „gospodarstwo”.
 9. Zawalenie i pożar (rozdz. 13, `data/building_stats.json`: gospodarstwa mają ryzyko pożaru i zawalenia): każde z 9 gospodarstw ma swoją ruinę (`<model>_ruin`, `bo_collapse.py`): dom, dach i rzeczy historii spadają, rośliny pola znikają z towarem, pole zostaje jako ziemia.
+
+## 20. Kolizje i spis materiałów: jak dodać (przyjęte 2026-11-29)
+
+Zasada właściciela: każdy budynek ma kolizje wszystkich swoich elementów i każdy materiał jest spisany. Pilnują tego kontrole eksportu (`tools/blender/models.py`) i `check_models.py`. Ten rozdział mówi, co zrobić przy budowie, żeby przeszły.
+
+### Kolizje
+
+Każdy spójny kawałek siatki musi dotykać (z tolerancją 4 cm) jednego z trzech rodzajów kolizji. Inaczej eksport przerywa się z listą części bez kolizji (`Builder.uncovered`).
+
+| Co budujesz | Kolizja | Jak |
+|---|---|---|
+| Ściana, cokół, podłoga, płyta, na której coś stoi (balkon, portyk, wóz z workami) | bryła | `b.solid(nazwa, x0, y0, z0, x1, y1, z1, block=część)`; bryła stoi na ziemi albo na innej bryle (kontrola podparcia) |
+| Rzecz przy budynku: dzban, worek, płot z desek, koło, snopek, donica, słupek | pudełko rekwizytu | `b.prop(nazwa, ...)` przed geometrią; pudełka rekwizytów nie nachodzą na siebie ani na bryły i każde dotyka czegoś, co stoi |
+| Rzeczy gęste i drobne (kwiaty w rabacie, rośliny pola) | pudełko tam, gdzie się mieści | kępa bez miejsca na własne pudełko stoi w zasięgu pudełka sąsiada (`bo_garden.flower_bed`); rośliny pola i towar w przegrodach nie mają pudełek (rozdz. 14, 19) |
+| Dach (dachówka, strzecha, gąsior, antefiksy) | punkty na połaciach | `tiled_roof`, `shed_roof` i `thatch_roof` rejestrują je same (`b.roof_points`); nie przebija ich ściana innej części ani rekwizyt; to, co stoi na dachu, dostaje własne punkty (komin: `_pot_points`) |
+| Rzeźba, czasza, figura toczona albo lepiona (bez prostego pudełka) | bryła z własnych wierzchołków | `m = b.mark()` przed budową, `b.solid_since(nazwa, m, block=...)` po niej (fontanny) |
+| Część ruchoma pętli pracy (rozdz. 15) | sprawdzana w ruchu | `bo_loop.check` co 1/8 s wobec pudełek i brył; własne podparcie (słup, studnia, belka z bloczkiem) w `b.loop_allow` |
+
+Kolejność przy nowym elemencie:
+1. Zarejestruj kolizję razem z geometrią, w tej samej funkcji (płot: `_fence` dodaje swoją bryłę; wóz: bryła skrzyni, pudełka kół i dyszla).
+2. Wyeksportuj model: `blender -b --factory-startup --python tools/blender/models.py -- game/models <model>`.
+3. Jeśli eksport zgłosi „pieces with no collision box”, uruchom `BO_AUDIT=2 ... -- <katalog> <model>`. Wypisze części bez kolizji z położeniem (x, y, z w metrach i wysokość), więc wiadomo, który element dodać.
+4. Jeśli zgłosi „goes into” (rekwizyt w bryle, w innym rekwizycie albo w dachu; grupa pętli w czymś), to elementy nachodzą na siebie naprawdę. Przesuń element albo go zmniejsz; nie pomniejszaj pudełka poniżej geometrii. Tak znalazły się słupki pergoli w okapach i skrzynia w ścianie (B-032).
+5. Dozwolone wyjątki: rusztowanie, towar i dobra (pokazuje je stan gry), woda, części pętli (mają własną kontrolę). Każdy inny wyjątek wymaga wpisu w tym przewodniku z uzasadnieniem.
+
+### Spis materiałów
+
+Materiał to kolor palety z fizyką (R-019). Nowy materiał dodajemy w pięciu miejscach naraz; `check_models.py` zatrzymuje się, gdy któregoś brakuje albo coś się nie zgadza:
+1. `tools/blender/bo_asset.py`, `PALETTE`: nazwa i kolor (sRGB), na końcu listy; paleta mieści 64 kolory (`PALETTE_SIZE`).
+2. `game/shaders/building.gdshader`, `PALETTE[n]`: ten sam kolor w tym samym miejscu, długość tablicy o 1 większa. Materiał miękki (strzecha, płótno, siano) dopisz też do listy `soft` (pożar, zniszczenie).
+3. Przeglądarka modeli (`scratchpad/hv3/index.html`): `PALETTE`, `uPalette[n]`, pętla i ograniczenie numeru koloru (B-029), lista `soft`.
+4. `tools/blender/bo_materials.py`, `MATERIALS`: klasa, grubość w metrach, gęstość w kg/m³, czy jest powłoką, kształt słowami; wartości z tablic inżynierskich, `[ZAŁOŻENIE]` tam, gdzie wybieramy.
+5. Spis materiałów w rozdz. 12 (tabela „Materiał, Klasa, Grubość, Gęstość, Powłoka”): wiersz z tymi samymi wartościami. Nowa klasa dostaje też wiersz w tabeli klas.
+
+Potem zmiana palety w `docs/STYL-BUDOWLI.md` rozdz. 1 („Paleta: N kolorów”) i krótki wpis w `docs/DECYZJE.md`, jeśli materiał wprowadził właściciel.
 
