@@ -26,6 +26,10 @@ Pamięć projektu między sesjami. Nowe wpisy na górze sekcji. Nieaktualne ozna
 - Powód: odpowiedź właściciela "tak" na pytanie o pole położenia (L-135); położenia są cechą naszych map (R-002).
 - Wdrożone: `core/src/scenario.cpp`, `core/src/world.cpp` (`change_opinion` z powodem), `core/src/serialize_atlas.cpp`, `gdext` `get_cities`, `game/scenes/ui/world_map.gd`, `army_world_ui.gd`; położenia w generatorach siedmiu dem. Testy `core/tests/test_world_map.cpp`, `game/tests/test_ui.gd`.
 
+### 2026-11-29: Zbroja hoplity, poprawione siano; materiały agor sprawdzone
+- Polecenie właściciela: "Sprawdź, czy wszystkie agory mają zdefiniowane materiały. Konie: Popraw siano w stoisku z końmi. Zbroje: na tarczach dodaj czarne zdobione V dla hoplitów. Hełmom daj wysoki irokez hoplitów. Dodaj wiszące gladiusy oraz pęki włóczni w drewnianych uchwytach".
+- Decyzja: tarcze z czarnym V i obwódką, hełmy z wysokim grzebieniem, miecze wiszące pod markizą jako ksyfos (grecki odpowiednik gladiusa), włócznie w drewnianych stojakach zamiast beczki; siano z luźnych źdźbeł. Materiały: 42 części 2 agor i 18 stoisk mają wpis w tabeli R-019 (żadnej brakującej). Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 18 punkt 4.
+
 ### 2026-11-29: Pozostałe stoiska w nieładzie
 - Polecenie właściciela: "daj jeszcze propozycje urozmaicenia pozostałych stoisk, trochę bardziej chaotycznie", po propozycji: "Rób".
 - Decyzja: żywność, wełna, zbroja i konie według propozycji (wszystkie cztery główne pomysły i część drobnych); konie bez modeli zwierząt (etap postaci). Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 18 punkt 4.

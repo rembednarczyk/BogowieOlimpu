@@ -656,17 +656,6 @@ def _goods_fleece(b, rng, g):
                             t(0.025), colours[k % 5], sides=5, stage=0.95, tint=0.55)
 
 
-def _helmet(b, x, y, z, tint, axis=None, crest="cloth"):
-    prof = [(0.11, 0.0), (0.12, 0.08), (0.08, 0.16), (0.01, 0.2)]
-    if axis is None:
-        b.lathe(t(x), t(y), t(z), [(t(r), t(h)) for r, h in prof], "bronze", sides=12 if b.detail else 6, stage=0.95,
-                tint=tint)
-        if b.detail:
-            b.box(t(x - 0.015), t(y - 0.1), t(z + 0.18), t(0.03), t(0.2), t(0.07), crest, stage=0.95)
-    else:
-        K.revolve(b, (x, y, z), axis, prof, "bronze", sides=12 if b.detail else 6, stage=0.95, tint=tint)
-
-
 def _greave(b, x, y, z, tint, up=True):
     """A greave: a bronze shell shaped to the shin, standing or lying."""
     if up:
@@ -677,27 +666,134 @@ def _greave(b, x, y, z, tint, up=True):
                   "bronze", sides=10 if b.detail else 5, stage=0.95, tint=tint)
 
 
+# Hoplite arms (owner, 2026-11-29: "on the shields a black ornamented V for the hoplites, the helmets a tall
+# hoplite crest, hanging swords and sheaves of spears in wooden holders"). The sword a Greek hoplite carried is the
+# xiphos (the owner named the Roman gladius: the same short sword's place), a leaf-shaped blade.
+SHIELD = [(0.33, 0.0), (0.33, 0.02), (0.22, 0.06), (0.0, 0.08)]
+
+
+def _shield_h(r):
+    """The shield's face over its rim at the radius r (SHIELD's profile)."""
+    return 0.02 + (0.33 - r) / 0.11 * 0.04 if r >= 0.22 else 0.06 + (0.22 - r) / 0.22 * 0.02
+
+
+def _shield(b, base, axis, tint, deco=True):
+    """A round hoplite shield (an aspis), its face along `axis`, painted with a black V between its arms' notched
+    ends and a black ring inside its rim."""
+    K.revolve(b, base, axis, SHIELD, "bronze", sides=18 if b.detail else 8, stage=0.95, tint=tint)
+    if not deco:
+        return
+    ax = K._norm(axis)
+    zup = (0.0, 0.0, 1.0) if abs(ax[2]) < 0.95 else (1.0, 0.0, 0.0)
+    d = sum(zup[i] * ax[i] for i in range(3))
+    up = K._norm(tuple(zup[i] - d * ax[i] for i in range(3)))
+    side = K._norm(K._cross(up, ax))
+
+    def at(sx, uy):
+        r = math.hypot(sx, uy)
+        h = _shield_h(min(r, 0.33)) + 0.004
+        return tuple(base[i] + ax[i] * h + side[i] * sx + up[i] * uy for i in range(3))
+
+    def strip(p0, p1, w, n):
+        nx, ny = -(p1[1] - p0[1]), p1[0] - p0[0]
+        L = math.hypot(nx, ny)
+        nx, ny = nx / L * w / 2, ny / L * w / 2
+        for k in range(n):
+            a0, a1 = k / n, (k + 1) / n
+            q0 = (p0[0] + (p1[0] - p0[0]) * a0, p0[1] + (p1[1] - p0[1]) * a0)
+            q1 = (p0[0] + (p1[0] - p0[0]) * a1, p0[1] + (p1[1] - p0[1]) * a1)
+            K.plate(b, [at(q0[0] + nx, q0[1] + ny), at(q1[0] + nx, q1[1] + ny), at(q1[0] - nx, q1[1] - ny),
+                        at(q0[0] - nx, q0[1] - ny)], ax, 0.002, "black_glaze", stage=0.96, tint=0.5)
+    n = 4 if b.detail else 1
+    for s in (-1, 1):  # the V's arms, from the upper rim down to a point below the middle
+        strip((s * 0.19, 0.17), (0.0, -0.19), 0.065, n)
+        if b.detail:  # each arm's end notched: a small triangle out from it
+            K.plate(b, [at(s * 0.19 - 0.04, 0.19), at(s * 0.19 + 0.04, 0.2), at(s * 0.19, 0.25)], ax, 0.002,
+                    "black_glaze", stage=0.96, tint=0.5)
+    if b.detail:  # the ring inside the rim
+        m = 24
+        for k in range(m):
+            a0, a1 = 2 * math.pi * k / m, 2 * math.pi * (k + 1) / m
+            K.plate(b, [at(0.265 * math.cos(a0), 0.265 * math.sin(a0)), at(0.265 * math.cos(a1), 0.265 * math.sin(a1)),
+                        at(0.295 * math.cos(a1), 0.295 * math.sin(a1)), at(0.295 * math.cos(a0), 0.295 * math.sin(a0))],
+                    ax, 0.002, "black_glaze", stage=0.96, tint=0.5)
+
+
+def _helmet(b, x, y, z, tint, axis=None, crest="cloth"):
+    """A bronze helmet; standing, a tall crest of horsehair on a stilt over it, front to back (along y)."""
+    prof = [(0.11, 0.0), (0.12, 0.08), (0.08, 0.16), (0.01, 0.2)]
+    if axis is not None:
+        K.revolve(b, (x, y, z), axis, prof, "bronze", sides=12 if b.detail else 6, stage=0.95, tint=tint)
+        return
+    b.lathe(t(x), t(y), t(z), [(t(r), t(h)) for r, h in prof], "bronze", sides=12 if b.detail else 6, stage=0.95,
+            tint=tint)
+    b.box(t(x - 0.01), t(y - 0.01), t(z + 0.17), t(0.02), t(0.02), t(0.07), "bronze", stage=0.95)  # the stilt
+    n = 9 if b.detail else 4
+    top = []
+    for k in range(n + 1):  # the crest's arc, high over the crown, falling to the nape
+        q = k / n
+        yy = -0.2 + 0.38 * q
+        top.append((x, y + yy, z + 0.24 + 0.2 * math.sin(math.pi * (0.15 + 0.75 * q)) - 0.05 * q))
+    bottom = [(x, y + 0.18, z + 0.22), (x, y - 0.2, z + 0.22)]
+    K.plate(b, top + bottom, (1, 0, 0), 0.04, crest, stage=0.95, tint=0.5)
+
+
+def _xiphos(b, x, y, ztop, tint, sheath=False):
+    """A xiphos hung by its pommel: a cord, the pommel, a short grip, a crossguard, a leaf-shaped blade below."""
+    b.tube_path([(t(x), t(y), t(ztop)), (t(x), t(y), t(ztop - 0.1))], t(0.004), "rope", sides=4, stage=0.95)
+    z = ztop - 0.1
+    b.lathe(t(x), t(y), t(z - 0.04), [(t(0.02), 0), (t(0.025), t(0.02)), (t(0.012), t(0.04))], "bronze", sides=8,
+            stage=0.95)
+    b.lathe(t(x), t(y), t(z - 0.15), [(t(0.016), 0), (t(0.014), t(0.11))], "dark_wood", sides=6, stage=0.95)
+    b.box(t(x - 0.065), t(y - 0.015), t(z - 0.17), t(0.13), t(0.03), t(0.02), "bronze", stage=0.95)
+    blade = [(0.0, 0.0), (0.025, -0.05), (0.032, -0.3), (0.042, -0.45), (0.02, -0.56), (0.0, -0.62)]
+    outline = blade + [(-u, v) for u, v in reversed(blade[1:-1])]
+    if sheath:  # in its scabbard of leather
+        outline = [(0.0, 0.0), (0.04, -0.04), (0.045, -0.5), (0.03, -0.6), (0.0, -0.64), (-0.03, -0.6), (-0.045, -0.5),
+                   (-0.04, -0.04)]
+    K.plate(b, [(x + u, y, z - 0.17 + v) for u, v in outline], (0, 1, 0), 0.008, "hide" if sheath else "iron",
+            stage=0.95, tint=tint)
+
+
+def _spear_holder(b, g, x, y, n, name):
+    """A sheaf of spears in a wooden holder: a plank with two posts and two cross bars, the spears between them,
+    their heads up, a little fanned."""
+    b.prop(name, t(x - 0.14), t(y - 0.32), t(Z0), t(x + 0.14), t(y + 0.32), t(Z0 + 2.05))
+    b.box(t(x - 0.14), t(y - 0.32), t(Z0), t(0.28), t(0.64), t(0.05), "dark_wood", stage=0.95, tint=0.45)
+    for s in (-1, 1):
+        b.box(t(x - 0.03), t(y + s * 0.29 - 0.03), t(Z0), t(0.06), t(0.06), t(1.2), "wood", stage=0.95, tint=0.5)
+    for zz in (0.45, 1.1):
+        for s in (-1, 1):
+            b.box(t(x + s * 0.06 - 0.015), t(y - 0.3), t(Z0 + zz), t(0.03), t(0.6), t(0.05), "wood", stage=0.95)
+    for k in range(n):
+        yy = y - 0.22 + 0.44 * k / max(n - 1, 1)
+        lean = (yy - y) * 0.12 + g.rng.uniform(-0.02, 0.02)
+        top = (x + g.rng.uniform(-0.03, 0.03), yy + lean, Z0 + 1.85 + g.rng.uniform(-0.08, 0.08))
+        b.tube_path([(t(x), t(yy), t(Z0 + 0.05)), K._tiles(top)], t(0.013), "wood", sides=5, stage=0.95)
+        b.lathe(t(top[0]), t(top[1]), t(top[2]), [(t(0.024), 0), (t(0.0), t(0.13))], "iron", sides=6, stage=0.95)
+
+
 def _goods_armor(b, rng, g):
     """A dummy in a full panoply at the front (helmet, cuirass, greaves, a shield at its foot) to catch the eye;
-    helmets crowding the counter; shields leaning on it and fanned out in stacks before it; spears stuck in a barrel;
-    a heap of helmets and greaves just brought in at the back; an anvil and hammer by the back post."""
+    crested helmets crowding the counter; shields with the black V leaning on it and fanned out in stacks before it;
+    swords hung from the awning; sheaves of spears in wooden holders at the counter's ends; a heap of helmets and
+    greaves just brought in at the back; an anvil and hammer by the back post."""
     x0, y0, x1, y1 = COUNTER
+    crests = ("cloth", "linen", "saffron_cloth", "cloth", "black_glaze")
     with D.goods(b, "armor"):
-        for i in range(8):
-            cx = x0 + 0.22 + i * 0.37 + g.rng.uniform(-0.04, 0.04)
-            cy = (y0 + y1) / 2 + g.rng.uniform(-0.12, 0.12)
-            _helmet(b, cx, cy, TOP, g.rng.uniform(0.35, 0.6), crest=("cloth", "linen", "saffron_cloth")[i % 3])
+        for i in range(7):
+            cx = x0 + 0.25 + i * 0.42 + g.rng.uniform(-0.04, 0.04)
+            cy = (y0 + y1) / 2 + g.rng.uniform(-0.1, 0.1)
+            _helmet(b, cx, cy, TOP, g.rng.uniform(0.35, 0.6), crest=crests[i % 5])
         for i, x in enumerate((0.75, 1.55, 2.4)):  # shields leaning against the counter, facing the road
             x += g.rng.uniform(-0.08, 0.08)
-            K.revolve(b, (x, 2.67, Z0 + 0.36), (g.rng.uniform(-0.2, 0.2), 1.0, 0.28),
-                      [(0.33, 0.0), (0.33, 0.02), (0.22, 0.06), (0.0, 0.08)], "bronze", sides=18 if b.detail else 8,
-                      stage=0.95, tint=g.rng.uniform(0.4, 0.6))
+            _shield(b, (x, 2.67, Z0 + 0.36), (g.rng.uniform(-0.2, 0.2), 1.0, 0.28), g.rng.uniform(0.4, 0.6))
             b.box(t(x - 0.05), t(2.55), t(Z0), t(0.1), t(0.25), t(0.04), "dark_wood", stage=0.95)
         g.taken += [(0.75, 2.75, 0.36), (1.55, 2.75, 0.36), (2.4, 2.75, 0.36)]
         # The dummy: a post on a cross foot, a bar for its shoulders, the panoply on it.
         dx, dy = 3.2, 3.2
         g.taken.append((dx, dy, 0.45))
-        b.prop("dummy", t(dx - 0.25), t(dy - 0.2), t(Z0), t(dx + 0.25), t(dy + 0.2), t(Z0 + 1.8))
+        b.prop("dummy", t(dx - 0.25), t(dy - 0.2), t(Z0), t(dx + 0.25), t(dy + 0.2), t(Z0 + 2.1))
         b.box(t(dx - 0.25), t(dy - 0.04), t(Z0), t(0.5), t(0.08), t(0.06), "dark_wood", stage=0.95)
         b.box(t(dx - 0.04), t(dy - 0.2), t(Z0), t(0.08), t(0.4), t(0.06), "dark_wood", stage=0.95)
         b.box(t(dx - 0.03), t(dy - 0.03), t(Z0), t(0.06), t(0.06), t(1.55), "dark_wood", stage=0.95)
@@ -708,9 +804,8 @@ def _goods_armor(b, rng, g):
         _helmet(b, dx, dy, Z0 + 1.42, 0.5, crest="cloth")
         for s in (-1, 1):
             _greave(b, dx + s * 0.07, dy + 0.06, Z0 + 0.12, 0.5)
-        K.revolve(b, (dx + 0.05, dy + 0.18, Z0 + 0.36), (0.1, 1.0, 0.3), [(0.33, 0.0), (0.33, 0.02), (0.22, 0.06), (0.0, 0.08)],
-                  "bronze", sides=18 if b.detail else 8, stage=0.95, tint=0.45)
-        for i in range(2):  # shields fanned out, one over another
+        _shield(b, (dx + 0.05, dy + 0.18, Z0 + 0.36), (0.1, 1.0, 0.3), 0.45)
+        for i in range(2):  # shields fanned out, one over another, the V on the top one
             spot = g.put("front", 0.42)
             if spot is None:
                 continue
@@ -718,24 +813,22 @@ def _goods_armor(b, rng, g):
             q = 0.29
             b.prop("shields %d" % i, t(x - q), t(y - q), t(Z0), t(x + q), t(y + q), t(Z0 + 0.3))
             a = g.rng.uniform(0, 2 * math.pi)
-            for k in range(3 if b.detail else 2):
+            n = 3 if b.detail else 2
+            for k in range(n):
                 off = (k - 1) * 0.08
-                b.lathe(t(x + math.cos(a) * off), t(y + math.sin(a) * off), t(Z0 + k * 0.08),
-                        [(t(0.32), 0), (t(0.33), t(0.02)), (t(0.22), t(0.06)), (t(0.0), t(0.08))], "bronze",
-                        sides=16 if b.detail else 8, stage=0.95, tint=g.rng.uniform(0.35, 0.6))
-        spot = g.put("west", 0.2)
-        if spot:  # spears stuck in a barrel, every way
-            x, y = spot
-            b.prop("spear barrel", t(x - 0.14), t(y - 0.14), t(Z0), t(x + 0.14), t(y + 0.14), t(Z0 + 1.9))
-            b.lathe(t(x), t(y), t(Z0), [(t(0.15), 0), (t(0.18), t(0.25)), (t(0.15), t(0.5))], "wood",
-                    sides=12 if b.detail else 6, stage=0.95, tint=0.45, top="dark_wood")
-            for k in range(7 if b.detail else 3):
-                a = 2 * math.pi * k / 7 + g.rng.uniform(-0.3, 0.3)
-                lean = g.rng.uniform(0.05, 0.22)
-                top = (x + math.cos(a) * lean, y + math.sin(a) * lean, Z0 + 1.75 + g.rng.uniform(-0.15, 0.1))
-                foot = (x + math.cos(a) * 0.05, y + math.sin(a) * 0.05, Z0 + 0.1)
-                b.tube_path([K._tiles(foot), K._tiles(top)], t(0.013), "wood", sides=5, stage=0.95)
-                b.lathe(t(top[0]), t(top[1]), t(top[2]), [(t(0.022), 0), (t(0.0), t(0.12))], "iron", sides=6, stage=0.95)
+                _shield(b, (x + math.cos(a) * off, y + math.sin(a) * off, Z0 + k * 0.08), (0.0, 0.0, 1.0),
+                        g.rng.uniform(0.35, 0.6), deco=k == n - 1)
+        # Swords hung from the awning's front beam, some bare, some in their scabbards.
+        beam_z = Z0 + 2.0 - 0.06
+        for k, x in enumerate((0.7, 1.05, 1.4, 2.55, 2.9, 3.25)):
+            b.prop("sword %d" % k, t(x - 0.07), t(1.52), t(beam_z - 0.95), t(x + 0.07), t(1.58), t(beam_z))
+            _xiphos(b, x, 1.55, beam_z, g.rng.uniform(0.4, 0.7), sheath=k % 3 == 2)
+        # Sheaves of spears in wooden holders at the counter's two ends.
+        for zone, name in (("west", "spears west"), ("east", "spears east")):
+            x0z, y0z, x1z, y1z = ZONES[zone]
+            hx, hy = (x0z + x1z) / 2, (y0z + y1z) / 2
+            g.taken.append((hx, hy, 0.36))
+            _spear_holder(b, g, hx, hy, 6 if b.detail else 3, name)
         for i in range(4 if b.detail else 2):  # helmets and greaves just brought in, in a heap at the back
             spot = g.put("back", 0.16)
             if spot is None:
@@ -756,6 +849,72 @@ def _goods_armor(b, rng, g):
             b.box(t(x - 0.14), t(y - 0.07), t(Z0 + 0.45), t(0.28), t(0.14), t(0.14), "iron", stage=0.95, tint=0.4)
             b.box(t(x - 0.02), t(y + 0.1), t(Z0), t(0.04), t(0.04), t(0.5), "wood", stage=0.95)
             b.box(t(x - 0.05), t(y + 0.08), t(Z0 + 0.48), t(0.1), t(0.08), t(0.06), "iron", stage=0.95)
+
+
+# Hay (owner, 2026-11-29: "fix the hay at the horse stall"): loose and stalky, as hay is.
+def _straws(b, g, x, y, z, n, reach, up=0.3, spread=1.0):
+    """n straws from about (x, y, z), every way out and a little up."""
+    for k in range(n):
+        a = g.rng.uniform(0, 2 * math.pi)
+        L = g.rng.uniform(0.6, 1.0) * reach
+        rx, ry = x + g.rng.uniform(-0.03, 0.03) * spread, y + g.rng.uniform(-0.03, 0.03) * spread
+        tip = (rx + math.cos(a) * L, ry + math.sin(a) * L, z + g.rng.uniform(-0.2, 1.0) * up * L)
+        b.strand(K._tiles((rx, ry, z)), K._tiles(tip), t(0.012), "thatch", stage=0.95, tint=g.rng.uniform(0.65, 0.95))
+
+
+def _hay_heap(b, g, x, y):
+    """A heap of loose hay: a lumpy mound, straws sticking out of it all over."""
+    ph = g.rng.uniform(0, 6.28)
+
+    def r(a, e, f):
+        lump = 1.0 + 0.1 * math.sin(5 * a + ph) * math.cos(4 * f) + 0.07 * math.sin(7 * f + 2 * a)
+        return lump / math.sqrt((a / 0.55) ** 2 + (e / 0.34) ** 2 + (f / 0.5) ** 2)
+    cz = 0.42  # its middle: its lumpy foot (0.34 x 1.17 m below) just above the ground, under the slabs
+    K.blob(b, (x, y, cz), (1, 0, 0), (0, 0, 1), (0, 1, 0), r, "thatch", rings=10 if b.detail else 4,
+           segs=16 if b.detail else 6, tint=0.62)
+    if not b.detail:
+        return
+    for k in range(45):  # straws lying over the mound's surface, a few ends lifting from it
+        a = g.rng.uniform(0, 2 * math.pi)
+        e = g.rng.uniform(0.05, 0.9)
+        rr = math.sqrt(max(0.0, 1 - e * e))
+        dx, dy, dz = math.cos(a) * rr, math.sin(a) * rr, e
+        k_ = r(dx, dz, dy) * 1.0
+        px, py, pz = x + dx * k_, y + dy * k_, cz + dz * k_
+        if pz < Z0 + 0.02:
+            continue
+        b_ = g.rng.uniform(0, 2 * math.pi)  # a direction along the surface: across the normal, a little out of it
+        tx, ty, tz = -math.sin(a) * math.cos(b_), math.cos(a) * math.cos(b_), math.sin(b_) * rr
+        L = g.rng.uniform(0.06, 0.13)
+        tip = (px + (tx + dx * 0.3) * L, py + (ty + dy * 0.3) * L, pz + (tz + dz * 0.3) * L)
+        b.strand(K._tiles((px, py, pz)), K._tiles(tip), t(0.014), "thatch", stage=0.95, tint=g.rng.uniform(0.7, 0.95))
+    _straws(b, g, x, y, Z0 + 0.01, 25, 0.75, up=0.05, spread=6)  # spilt round its foot
+
+
+def _hay_bale(b, g, x, y, z, ang, tint):
+    """A bale of hay: a block of pressed hay, two ropes round it, straws sticking from its ends."""
+    w, d, h = 0.6, 0.38, 0.3
+    _flat_box(b, x, y, z, w, d, h, ang, "thatch", tint=tint)
+    if not b.detail:
+        return
+    c, s = math.cos(ang), math.sin(ang)
+    for u in (-0.16, 0.16):  # the ropes round it
+        cx, cy = x + c * u, y + s * u
+        ring = []
+        for k in range(9):
+            q = k / 8
+            vv = (-d / 2 - 0.004) if q < 0.25 else ((-d / 2 - 0.004) + (q - 0.25) * 2 * (d + 0.008) if q < 0.75 else d / 2 + 0.004)
+            zz = z - 0.002 + (h + 0.006) * (min(q, 0.25) / 0.25 if q < 0.5 else (1 - max(q, 0.75)) / 0.25 + 0.0)
+            ring.append((cx - s * vv, cy + c * vv, zz))
+        b.tube_path([K._tiles(p) for p in ring], t(0.007), "rope", sides=4, stage=0.95)
+    for end in (-1, 1):  # straws from its cut ends
+        ex, ey = x + c * end * w / 2, y + s * end * w / 2
+        for k in range(8):
+            vv, zz = g.rng.uniform(-d / 2, d / 2), z + g.rng.uniform(0.03, h - 0.03)
+            px, py = ex - s * vv, ey + c * vv
+            L = g.rng.uniform(0.05, 0.12)
+            b.strand(K._tiles((px, py, zz)), K._tiles((px + c * end * L, py + s * end * L, zz + g.rng.uniform(-0.04, 0.04))),
+                     t(0.01), "thatch", stage=0.95, tint=g.rng.uniform(0.5, 0.85))
 
 
 def _bucket(b, x, y, tint, axis=None):
@@ -807,20 +966,17 @@ def _goods_horses(b, rng, g):
             for x0r in (0.6, 2.9):
                 loop = [(t(x0r + 0.05 * k), t(2.53), t(Z0 + 0.95 - 0.25 * math.sin(math.pi * k / 8))) for k in range(9)]
                 b.tube_path(loop, t(0.008), "hide", sides=4, stage=0.95)
-        K.blob(b, (1.1, 0.95, Z0 + 0.18), (1, 0, 0), (0, 0, 1), (0, 1, 0),
-               lambda a, e, f: 1.0 / math.sqrt((a / 0.55) ** 2 + (e / 0.3) ** 2 + (f / 0.5) ** 2), "thatch",
-               rings=8 if b.detail else 4, segs=12 if b.detail else 6, tint=0.6)  # the hay
-        g.taken.append((1.1, 0.95, 0.56))
+        _hay_heap(b, g, 1.1, 0.95)
+        g.taken.append((1.1, 0.95, 0.62))
         b.box(t(2.3), t(0.6), t(Z0), t(1.1), t(0.45), t(0.38), "dark_wood", stage=0.95, tint=0.45)  # the trough
         b.box(t(2.35), t(0.65), t(Z0 + 0.3), t(1.0), t(0.35), t(0.04), "water", stage=0.96)
         g.taken.append((2.85, 0.82, 0.62))
-        if b.detail:  # wisps of hay about the slabs
-            for k in range(18):
+        if b.detail:  # wisps of hay about the slabs: loose straws in little drifts
+            for k in range(16):
                 x, y = g.rng.uniform(0.3, 3.7), g.rng.uniform(0.4, 3.7)
                 if any(math.hypot(x - a, y - c) < q for a, c, q in g.taken):
                     continue
-                _flat_box(b, x, y, Z0, g.rng.uniform(0.15, 0.35), g.rng.uniform(0.06, 0.12), 0.012,
-                          g.rng.uniform(0, math.pi), "thatch", tint=g.rng.uniform(0.5, 0.8))
+                _straws(b, g, x, y, Z0 + 0.008, 7, 0.22, up=0.04, spread=2)
         for i in range(4):  # bales of hay before the rail, some on others, askew
             spot = g.put("front", 0.4)
             if spot is None:
@@ -829,8 +985,7 @@ def _goods_horses(b, rng, g):
             stack = 2 if g.rng.random() < 0.5 else 1
             b.prop("bale %d" % i, t(x - 0.28), t(y - 0.28), t(Z0), t(x + 0.28), t(y + 0.28), t(Z0 + 0.3 * stack))
             for k in range(stack):
-                _flat_box(b, x, y, Z0 + 0.3 * k, 0.6, 0.38, 0.3, g.rng.uniform(-0.4, 0.4), "thatch",
-                          tint=g.rng.uniform(0.45, 0.75))
+                _hay_bale(b, g, x, y, Z0 + 0.3 * k + 0.003 * k, g.rng.uniform(-0.4, 0.4), g.rng.uniform(0.45, 0.75))
         for i in range(3):  # buckets of water, the last kicked over in its puddle
             spot = g.put(("west", "east", "front")[i], 0.2)
             if spot is None:
