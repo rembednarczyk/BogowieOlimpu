@@ -205,6 +205,7 @@ def _ridge_tent(b, rng, x0, y0, x1, y1, eave, ridge, roof_part, wall_part):
             gx, gy = min(max(gx, 0.08), 3.92), min(max(gy, 0.08), 3.92)
             b.tube_path([(t(cx), t(cy), t(eave)), (t(gx), t(gy), t(0.06))], t(0.008), "rope", sides=6, stage=0.8)
             b.log((t(gx), t(gy), 0), (t(gx), t(gy), t(0.12)), t(0.02), sides=8, stage=0.8)
+            b.prop("peg %.1f %.1f" % (gx, gy), t(gx - 0.03), t(gy - 0.03), 0, t(gx + 0.03), t(gy + 0.03), t(0.13))
     _fire(b, dc, mid)
     return (x0 - 0.17, y0 - 0.14, x1 + 0.17, y1 + 0.14), dc
 
@@ -397,6 +398,8 @@ def row_house(b, rng, story=None):
         b.cbox(t(px - 0.04), t(py - 0.04), t(fz), t(0.08), t(0.08), t(top - fz + 0.05), t(0.01), "dark_wood", stage=0.6)
         b.solid("balcony post", t(px - 0.04), t(py - 0.04), t(fz), t(px + 0.04), t(py + 0.04), t(top + 0.05), block="balcony")
     b.solid("balcony rail", t(fx0), t(fy1 - 0.08), t(top - 0.02), t(fx1), t(fy1), t(top + 0.05), block="balcony")
+    for sx in (fx0, fx1 - 0.08):  # the ends' rails over their balusters
+        b.solid("balcony end rail", t(sx), t(fy0), t(top - 0.02), t(sx + 0.08), t(fy1 - 0.08), t(top + 0.05), block="balcony")
     rails = [(fx0, fy1 - 0.08, fx1 - fx0, 0.08), (fx0, fy0, 0.08, fy1 - fy0), (fx1 - 0.08, fy0, 0.08, fy1 - fy0)]
     for rx, ry, rw, rd in rails:  # the handrail and the bottom rail on all three sides
         b.cbox(t(rx), t(ry), t(top - 0.02), t(rw), t(rd), t(0.07), t(0.012), "dark_wood", stage=0.61)
@@ -514,9 +517,11 @@ def flat(b, rng, story=None):
     if story == "shepherds":  # dyed wool on a pole across the courtyard, wing to wing
         S.skeins(b, (1.445, 2.45, 1.95), (2.555, 2.45, 1.95), rng)  # the pole set into the two wing walls
     elif story == "potters":  # a striped awning over the courtyard on two poles, pots hung from it
-        S.awning(b, 1.5, 2.5, 1.85, up(2.95), 1.0, 0.35, rng, poles=True, pots=3)
+        S.awning(b, 1.68, 2.32, 1.85, up(2.95), 0.7, 0.3, rng, poles=True, pots=3)  # between the wings' eaves, before the well
     elif story == "gardeners":  # the courtyard under a vine
-        D.pergola(b, 1.47, 1.88, 2.53, 3.05, 2.75 if d1 == 0 else 2.68, rng)  # C: under the lower flower boxes
+        # Between the wings' eaves (their lean-tos reach 0.2 m over the courtyard: the posts went through them,
+        # found by the roofs' collision, 2026-11-29), its posts before the well; C: under the lower flower boxes.
+        D.pergola(b, 1.68, 1.88, 2.32, 2.56, 2.75 if d1 == 0 else 2.68, rng)
     if story:
         b.mirror = S.STORIES[story]["mirror"]
     D.grass(b, rng, 30)
@@ -793,6 +798,7 @@ def _granary_crane(b, rng):
             tuple(-c for c in drum))
         return {1: slew, 2: rope, 3: load, 4: wheel}
     b.loop_anim = (period, pose)
+    b.loop_allow = ("crane",)  # the collar turns on its own mast
 
 
 
@@ -891,7 +897,7 @@ def storehouse(b, rng, story=None):
     D.hydria(b, 0.46, 1.76, scale=0.5, rng=rng, z=z0)
     D.potted_plant(b, 0.2, 1.76, scale=0.35, rng=rng, z=z0)  # a pot of herbs in the porch's corner
     if story == "timber":
-        _weighing_beam(b, 1.65, 1.74, z0, arm=0.26)
+        _weighing_beam(b, 1.61, 1.74, z0, arm=0.26)  # its pan clear of the fence (its solid, 2026-11-29)
     elif story == "stone":
         _accounts_stele(b, 1.05, 1.62, z0)
     elif story == "crane":
@@ -913,8 +919,10 @@ def _accounts_stele(b, x, y, z):
 
 
 def _fence(b, xa, ya, xb, yb, z, h):
-    """A fence of planks between two bays: posts every metre, two rails, boards along them."""
+    """A fence of planks between two bays: posts every metre, two rails, boards along them; a solid along it."""
     L = math.hypot(xb - xa, yb - ya)
+    b.solid("fence", t(min(xa, xb) - 0.045), t(min(ya, yb) - 0.045), t(z), t(max(xa, xb) + 0.045),
+            t(max(ya, yb) + 0.045), t(z + h), block="fence")
     n = max(1, round(L / 1.0))
     ux, uy = (xb - xa) / L, (yb - ya) / L
     for k in range(n + 1):
@@ -960,6 +968,7 @@ def _storehouse_crane(b, rng, z0, hw, zw):
     # across the walls to the west wall (inner face x 0.45 m), no brace under it: the wall below is all loft door
     # and open shutters, which a brace would cross.
     b.box(t(0.45), t(y - 0.08), t(top - 0.1), t(px + 0.12 - 0.45), t(0.16), t(0.16), "dark_wood", stage=0.62)
+    b.solid("hoist beam", t(0.45), t(y - 0.08), t(top - 0.18), t(px + 0.12), t(y + 0.08), t(top + 0.06), block="office")
     b.log((t(px), t(y - 0.06), t(top - 0.12)), (t(px), t(y + 0.06), t(top - 0.12)), t(0.06), sides=10 if b.detail else 6,
           stage=0.63)
     floor = z0 + 0.03
@@ -977,7 +986,7 @@ def _storehouse_crane(b, rng, z0, hw, zw):
     period = 10.0
     door_z = zw + 1.95  # the loft door's sill
     lift = t(door_z - floor)
-    run = t(px - wall_x - 0.1)
+    run = t(px - wall_x - 0.3)  # to the door's face, the crate (0.52 m with its bands) still outside the wall's box (bo_loop.check)
     pulley = (t(px), -t(y), t(top - 0.15))
     rope_len = t(top - 0.15 - (floor + crate_h + 0.12))
 
@@ -999,6 +1008,7 @@ def _storehouse_crane(b, rng, z0, hw, zw):
                 tuple(-c for c in centre)) @ crate
         return {1: rope, 2: crate}
     b.loop_anim = (period, pose)
+    b.loop_allow = ("hoist beam",)  # the rope runs from the pulley at the beam's end
 
 
 @model("observatory", "observatory", "obserwatorium atlantydzkie: kamienny bęben, kopuła i luneta obracają się, gdy pracuje")
@@ -1006,6 +1016,9 @@ def observatory(b, rng):
     c = b.width / 2.0
     b.box(0.3, 0.3, 0, b.width - 0.6, b.height - 0.6, 0.5 * M, "stone", stage=FOUNDATION)
     b.column(c, c, 0.5 * M, 1.7, 4.0 * M, "marble", sides=16)
+    b.solid("platform", 0.3, 0.3, 0, b.width - 0.3, b.height - 0.3, 0.5 * M, block="platform")
+    b.solid("drum", c - 1.7, c - 1.7, 0.5 * M, c + 1.7, c + 1.7, 4.5 * M, block="drum")
+    b.solid("stairs", c - 0.4, b.height - 1.3, 0, c + 0.4, b.height - 0.3, 0.5 * M, block="platform")
     b.column(c, c, 4.5 * M, 1.55, 0.8 * M, "bronze", sides=16, stage=ROOF, anim=A.ROTATE, pivot=(c, c))
     b.column(c, c, 5.3 * M, 1.1, 0.8 * M, "bronze", sides=16, stage=ROOF, anim=A.ROTATE, pivot=(c, c))
     b.box(c - 0.12, c - 0.2, 5.6 * M, 0.24, 1.9, 0.24, "dark_wood", stage=ROOF, anim=A.ROTATE, pivot=(c, c))
@@ -1055,6 +1068,8 @@ def flat_bold(b, rng, story=None):
         b.cbox(t(rx), t(ry), t(top - 0.02), t(rw), t(rd), t(0.06), t(0.01), "dark_wood", stage=0.64)
         b.box(t(rx + 0.01), t(ry + 0.01), t(fz), t(rw - 0.02), t(rd - 0.02), t(0.04), "dark_wood", stage=0.63)
     b.solid("balcony rail", t(fx0), t(fy1 - 0.07), t(top - 0.02), t(fx1), t(fy1), t(top + 0.04), block="balcony")
+    for sx in (fx0, fx1 - 0.08):  # the ends' rails over their balusters
+        b.solid("balcony end rail", t(sx), t(fy0), t(top - 0.02), t(sx + 0.08), t(fy1 - 0.07), t(top + 0.04), block="balcony")
     if b.detail:
         for i in range(9):
             D.baluster(b, fx0 + 0.15 + i * (fx1 - fx0 - 0.3) / 8, fy1 - 0.035, fz + 0.04, top - fz - 0.06, stage=0.63)
@@ -1171,6 +1186,9 @@ def _farm_story(b, rng, story):
         x0, y0, x1, y1 = _FA.FIELD
         runs = [((x0, y1 + 0.05), (x1, y1 + 0.05)), ((x0 - 0.04, y0), (x0 - 0.04, y1)), ((x1 + 0.04, y0), (x1 + 0.04, y1))]
         for (ax, ay), (bx, by) in runs:
+            fx0, fy0 = min(max(min(ax, bx), 0.05), 5.95), min(max(min(ay, by), 0.05), 5.95)
+            fx1, fy1 = min(max(max(ax, bx), 0.05), 5.95), min(max(max(ay, by), 0.05), 5.95)
+            b.solid("fence", t(fx0 - 0.035), t(fy0 - 0.035), t(0.0), t(fx1 + 0.035), t(fy1 + 0.035), t(0.8), block="fence")
             L = math.hypot(bx - ax, by - ay)
             n = max(1, round(L / 1.0))
             for k in range(n + 1):
@@ -1200,15 +1218,19 @@ def _farm_story(b, rng, story):
             b.box(t(4.0), t(yy), t(0.53), t(1.3), t(0.07), t(0.3), "wood", stage=0.6, tint=0.5)
         for yy in (0.7, 1.24):  # the shafts, forward to the yard's east
             b.tube_path([(t(5.3), t(yy), t(0.5)), (t(5.8), t(yy), t(0.35))], t(0.025), "wood", sides=5, stage=0.6)
+        b.prop("shafts", t(5.3), t(0.66), t(0.3), t(5.83), t(1.28), t(0.53))
         for yy, s in ((0.56, -1), (1.38, 1)):
             M._wheel(b, 4.65, yy, 0.44, (0.0, s, 0.0), r=0.4)  # the rim (3.5 cm) above the ground
+            b.prop("wheel %d" % int(yy * 10), t(4.2), t(yy - 0.06 if s < 0 else 1.38), t(0.03), t(5.1),
+                   t(0.62 if s < 0 else yy + 0.06), t(0.88))  # on its axle under the cart's bed
         if b.detail:
             for k in range(3):  # sacks of the harvest on it
                 D.sack(b, 4.3 + k * 0.38, 0.98, scale=0.55, rng=rng, z=0.53, name="cart sack %d" % k)
         for x in (3.8, 5.75):
-            b.prop("pillar %d" % int(x * 10), t(x - 0.15), t(1.72), t(0.0), t(x + 0.15), t(2.0), t(2.0))
+            b.prop("pillar %d" % int(x * 10), t(x - 0.15), t(1.72), t(0.0), t(x + 0.15), t(2.0), t(1.85))
             b.cbox(t(x - 0.15), t(1.72), t(0.0), t(0.3), t(0.28), t(1.85), t(0.02), "stone", stage=0.4, tint=0.55)
         b.cbox(t(3.65), t(1.74), t(1.85), t(2.25), t(0.24), t(0.15), t(0.015), "stone", stage=0.45, tint=0.5)
+        b.prop("lintel", t(3.65), t(1.72), t(1.85), t(5.9), t(2.0), t(2.02))  # on the pillars, its meander
         if b.detail:
             D.meander(b, 3.75, 1.985, 2.05, 1.9, along_x=True, outward=1, unit=0.05, part="ochre", stage=0.5)
 
@@ -1247,7 +1269,8 @@ for _story, (_note, _fn) in _R.STORIES.items():
 RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_crane",
           "granary", "granary_timber", "granary_stone", "granary_crane",
           "fountain", "fountain_bowls", "fountain_dolphin", "fountain_amphora") + tuple(
-    f + "_" + st for f in FARM_CROPS for st in FARM_STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
+    f + "_" + st for f in FARM_CROPS for st in FARM_STORIES) + ("common_agora", "grand_agora", "roadblock") + tuple(
+    "roadblock_" + st for st in _R.STORIES) + tuple(k + "_" + st for k in _M.STALLS for st in _M.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
 def main():
@@ -1266,7 +1289,24 @@ def main():
             D.ROOF_STEEP = 1.0 if PROFILE in ("B", "C") and 1 <= level <= 5 else 1.4  # B, C: low roofs up to level 5
             b = A.Builder(name + suffix, w, h, detail=detail)
             fn(b, random.Random(name))  # the same bricks every run
+            # Every piece has its collision (owner, 2026-11-29): a prop, a solid or a roof holds it (Builder.uncovered).
+            # BO_AUDIT=1 lists the pieces without one instead of exporting, BO_AUDIT=2 with where they are.
+            where = {} if os.environ.get("BO_AUDIT") == "2" else None
+            loose = b.uncovered(where=where) if detail else {}
+            if os.environ.get("BO_AUDIT"):
+                if detail:
+                    print("AUDIT", name, json.dumps(loose, sort_keys=True))
+                    for part, at in sorted((where or {}).items()):
+                        print("  ", part, at[:6])
+                continue
+            if loose:
+                raise ValueError("%s: pieces with no collision box (prop, solid or roof): %s" % (name, loose))
             loop = b.loop_anim if detail else None
+            if loop:  # its moving parts pass through nothing that stands (bo_loop.check)
+                import bo_loop
+                clash = bo_loop.check(b)
+                if clash:
+                    raise ValueError("; ".join(clash))
             A.export(b.finish(), out_dir / (name + suffix + ".glb"))
             if loop:  # its work loop (R-020)
                 import bo_loop
@@ -1276,6 +1316,8 @@ def main():
                                                   "source": "tools/blender/models.py",
                                                   "author": "Bogowie Olimpu (model ze skryptu)",
                                                   "license": "własny (R-017)", "note": note}
+        if os.environ.get("BO_AUDIT"):
+            continue
         # The house of each level fallen (bo_collapse.py); a shelter by its own look (its tents differ).
         if re.fullmatch(r"common_housing_\d+", name) or re.fullmatch(r"common_housing_1_[a-z]+", name) \
                 or name in RUINED:
@@ -1288,7 +1330,7 @@ def main():
                                               "source": "tools/blender/bo_collapse.py",
                                               "author": "Bogowie Olimpu (model ze skryptu)",
                                               "license": "własny (R-017)", "note": "ruina po zawaleniu, " + note}
-    if out_dir.resolve() == (A.REPO / "game" / "models").resolve():
+    if out_dir.resolve() == (A.REPO / "game" / "models").resolve() and not os.environ.get("BO_AUDIT"):
         provenance_path.write_text(json.dumps(dict(sorted(provenance.items())), ensure_ascii=False, indent=1) + "\n")
 
 

@@ -141,7 +141,25 @@ class Builder:
     def solid(self, name, x0, y0, z0, x1, y1, z1, block="main"):
         self.solids.append((name, (min(x0, x1), min(y0, y1), min(z0, z1), max(x0, x1), max(y0, y1), max(z0, z1)), block))
 
+    def mark(self):
+        """Where the mesh is now (its face count): solid_since registers what was built after it."""
+        return len(self.bm.faces)
+
+    def solid_since(self, name, mark, block="main", pad=0.0):
+        """A solid round everything built since `mark` but running water (a sculpted figure, a lathed bowl: their
+        box from their own vertices), `pad` tiles out. For pieces no hand-written box fits (owner, 2026-11-29:
+        every collision)."""
+        self.bm.faces.ensure_lookup_table()
+        vs = [v.co for i in range(mark, len(self.bm.faces)) for v in self.bm.faces[i].verts
+              if self.bm.faces[i].loops[0][self.col][3] < 0.45 or self.bm.faces[i].loops[0][self.col][3] > 0.7]
+        if not vs:
+            return
+        self.solid(name, min(v.x for v in vs) - pad, min(-v.y for v in vs) - pad, min(v.z for v in vs),
+                   max(v.x for v in vs) + pad, max(-v.y for v in vs) + pad, max(v.z for v in vs), block=block)
+
     def roof_points(self, block, points):
+        """Points on a roof's slopes (tiles): no other part's walls and no prop may hold one (check_props); the
+        roof's volume, their box 20 cm out, holds its own pieces for the collision audit (uncovered)."""
         self.roofs.append((block, points))
 
     def prop(self, name, x0, y0, z0, x1, y1, z1):
@@ -168,6 +186,11 @@ class Builder:
                 for p in pts:
                     if all(sa[i] + e < p[i] < sa[i + 3] - e for i in range(3)):
                         bad.append(f"the roof of {block} goes into the {sn} of {sb} at {tuple(round(v, 3) for v in p)}")
+                        break
+            for pn, pa in self.props:  # a prop does not go through a roof (owner, 2026-11-29: every collision)
+                for p in pts:
+                    if all(pa[i] + e < p[i] < pa[i + 3] - e for i in range(3)):
+                        bad.append(f"{pn} goes into the roof of {block} at {tuple(round(v, 3) for v in p)}")
                         break
         bad += self._unsupported()
         if bad:
@@ -708,6 +731,37 @@ class Builder:
             return
         for v in self.bm.verts:  # the windings flip with it: finish() recalculates the normals, and the faces
             v.co.x = self.width - v.co.x  # seen from both sides have both windings anyway
+
+    def uncovered(self, tol=0.02, where=None):
+        """The pieces of the model no collision box holds (owner, 2026-11-29: "check the buildings have all their
+        collisions"): each connected piece (its bounding box, tiles) that meets no prop's and no solid's box, by
+        part. Not counted: the scaffold, a good's or a store's props (shown by the game's state), a work loop's
+        parts (bo_loop.check), water. Returns {part: count}."""
+        import bo_collapse as C
+        name_of = {i: n for i, (n, _) in enumerate(PALETTE)}
+        boxes = [o for _, o in self.props] + [o for _, o, _ in self.solids]
+        for _, pts in self.roofs:  # a roof's volume holds its tiles, ridge, antefixes, smoke pot
+            boxes.append(tuple(min(p[i] for p in pts) - 0.1 for i in range(3)) + tuple(max(p[i] for p in pts) + 0.1
+                                                                                     for i in range(3)))
+        out = {}
+        for faces in C._islands(self.bm):
+            lp = faces[0].loops[0]
+            c = lp[self.col]
+            if c[0] > 0.995 or lp[self.pivot].uv[0] < -0.5 or c[3] > 0.2:
+                continue
+            part = name_of.get(int(lp[self.uv].uv[0] * PALETTE_SIZE), "?")
+            if part == "water":
+                continue
+            vs = [v.co for f in faces for v in f.verts]
+            lo = (min(v.x for v in vs), min(-v.y for v in vs), min(v.z for v in vs))
+            hi = (max(v.x for v in vs), max(-v.y for v in vs), max(v.z for v in vs))
+            if not any(lo[i] <= o[i + 3] + tol and o[i] - tol <= hi[i] for o in boxes for i in (0,)) or not any(
+                    all(lo[i] <= o[i + 3] + tol and o[i] - tol <= hi[i] for i in range(3)) for o in boxes):
+                out[part] = out.get(part, 0) + 1
+                if where is not None:
+                    where.setdefault(part, []).append(tuple(round((lo[i] + hi[i]) / 2 / M, 2) for i in range(3))
+                                                      + (round((hi[2] - lo[2]) / M, 2),))
+        return out
 
     def finish(self):
         self.check_props()

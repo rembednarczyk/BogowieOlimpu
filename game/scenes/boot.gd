@@ -570,6 +570,7 @@ func _rebuild_tiles() -> void:
 # here, laid across it; its story from the tile, kept for good. Presentation only.
 const ROADBLOCK_STORIES := ["beam", "trestle"]
 var roadblock_nodes := {}  # tile index -> MeshInstance3D
+var roadblock_ruins := {}  # tile index -> MeshInstance3D: a roadblock fallen in an earthquake or lava, on its rock
 
 static func roadblock_story(i: int) -> String:
 	return ROADBLOCK_STORIES[(_house_bits(i) >> 5) % ROADBLOCK_STORIES.size()]
@@ -594,8 +595,16 @@ func _update_roadblocks() -> void:
 				keep[i] = true
 	for i in roadblock_nodes.keys():
 		if not keep.has(i):
-			roadblock_nodes[i].queue_free()
+			var gone: MeshInstance3D = roadblock_nodes[i]
+			var at: Dictionary = sim.get_tile(i % w, i / w)
+			if not at["road"] and at["terrain"] == "rock":  # wrath.cpp: the quake's cracks took the road; it falls there
+				_fall_roadblock(i, gone)
+			gone.queue_free()
 			roadblock_nodes.erase(i)
+	for i in roadblock_ruins.keys():  # the rubble stays on its rock until a road is laid there again
+		if sim.get_tile(i % w, i / w)["road"]:
+			roadblock_ruins[i].queue_free()
+			roadblock_ruins.erase(i)
 	for i in keep:
 		var x: int = i % w
 		var y: int = i / w
@@ -619,6 +628,28 @@ func _update_roadblocks() -> void:
 		var basis := Basis(Vector3.UP, turn * PI / 2.0)
 		var centre := Vector3(x + 0.5, ground, y + 0.5)
 		mi.transform = Transform3D(basis, centre - basis * Vector3(0.5, 0, 0.5))
+
+# A roadblock that falls (docs/STYL-BUDOWLI.md ch. 17, ch. 13): it is no building of the core, only a road tile's
+# flag (Z:19-20, no risks), so only the gods' earthquake or lava takes it, with its road (wrath.cpp); its ruin
+# falls in its place and turn, with dust.
+func _fall_roadblock(i: int, gone: MeshInstance3D) -> void:
+	var name := String(gone.get_meta("model", "roadblock")) + "_ruin"
+	if _model(name) == null or _ruin_material(name) == null or roadblock_ruins.has(i):
+		return
+	var mi := MeshInstance3D.new()
+	mi.name = "RoadblockRuin"
+	mi.mesh = _model(name)
+	mi.material_override = _ruin_material(name)
+	mi.transform = gone.transform
+	mi.set_meta("model", name)
+	mi.set_instance_shader_parameter("collapse", 0.0)
+	mi.set_instance_shader_parameter("damage", 2.0)
+	add_child(mi)
+	mi.add_child(make_dust(Vector3(0.5, 0, 0.5), Vector2(1, 1), false))
+	roadblock_ruins[i] = mi
+	roadblock_falls[i] = 0.0
+
+var roadblock_falls := {}  # tile index -> seconds since its roadblock fell
 
 func _add_building(e: Dictionary) -> void:
 	# One box per building; boulevards and avenues get a box per ornament tile (the road between stays visible).
@@ -695,7 +726,9 @@ func _add_ruin(node: Node3D, e: Dictionary) -> bool:
 	for id in building_nodes:
 		var old: Node3D = building_nodes[id]
 		var p: Dictionary = old.get_meta("placed", {})
-		if p.get("x", -1) == e["x"] and p.get("y", -1) == e["y"] and old.has_node("Model") and old.has_meta("model"):
+		# A stall in an agora's first slot shares its corner: the agora (no parent) is what fell.
+		if p.get("x", -1) == e["x"] and p.get("y", -1) == e["y"] and old.has_node("Model") and old.has_meta("model") \
+				and int(p.get("parent", 0)) == 0:
 			house = old.get_node("Model")  # the building that fell: a house, or any other with its own ruin
 			model = String(old.get_meta("model"))
 			if p.get("building_type", "") == "common_housing":
@@ -738,7 +771,33 @@ func _add_ruin(node: Node3D, e: Dictionary) -> bool:
 	mi.set_instance_shader_parameter("damage", 2.0)  # cracked, the plaster off; no lean, it lies where it fell
 	node.add_child(mi)
 	node.set_meta("ruin", name)
+	if house != null and model in AGORAS:
+		_add_stall_ruins(node, mi, e)
 	return true
+
+# An agora that burns takes its stalls with it (city.cpp remove_building: its slots go in the same tick, their
+# removal after the ruin's placing): each stall's own ruin falls where the stall stood, in its turn, under the
+# agora's ruin node (named Ruin..., played by _run_falls with it).
+func _add_stall_ruins(node: Node3D, agora_ruin: MeshInstance3D, e: Dictionary) -> void:
+	for id in building_nodes:
+		var st: Node3D = building_nodes[id]
+		var p: Dictionary = st.get_meta("placed", {})
+		if not STALL_STORIES.has(p.get("building_type", "")) or not st.has_node("Model") or not st.has_meta("model"):
+			continue
+		if p["x"] < e["x"] or p["x"] >= e["x"] + e["width"] or p["y"] < e["y"] or p["y"] >= e["y"] + e["height"]:
+			continue
+		var name := String(st.get_meta("model")) + "_ruin"
+		if _model(name) == null or _ruin_material(name) == null:
+			continue
+		var model: MeshInstance3D = st.get_node("Model")
+		var mi := MeshInstance3D.new()
+		mi.name = "RuinStall%d" % id
+		mi.mesh = _model(name)
+		mi.material_override = _ruin_material(name)
+		mi.transform = node.transform.affine_inverse() * st.transform * model.transform
+		for k in ["fire", "age", "collapse", "damage"]:
+			mi.set_instance_shader_parameter(k, agora_ruin.get_instance_shader_parameter(k))
+		node.add_child(mi)
 
 # The dust of a fall (owner, 2026-11-28: "add the dust of the collapse"): a cloud that billows up from the foot
 # of the house while the rubble comes down, rises, spreads a little past the plot and thins out. Sandy from
@@ -830,9 +889,21 @@ func _run_falls(delta: float) -> void:
 			continue
 		falling[id] += delta
 		var done: bool = falling[id] >= RUIN_FALL
-		(node.get_node("Ruin") as MeshInstance3D).set_instance_shader_parameter("collapse", -1.0 if done else falling[id])
+		for c in node.get_children():  # the ruin and, under an agora, its stalls' ruins
+			if c is MeshInstance3D and String(c.name).begins_with("Ruin"):
+				(c as MeshInstance3D).set_instance_shader_parameter("collapse", -1.0 if done else falling[id])
 		if done:
 			falling.erase(id)
+	for i in roadblock_falls.keys():
+		var rb: MeshInstance3D = roadblock_ruins.get(i)
+		if rb == null:
+			roadblock_falls.erase(i)
+			continue
+		roadblock_falls[i] += delta
+		var over: bool = roadblock_falls[i] >= RUIN_FALL
+		rb.set_instance_shader_parameter("collapse", -1.0 if over else roadblock_falls[i])
+		if over:
+			roadblock_falls.erase(i)
 
 # A house tells the story of its family (docs/ASSETY.md "Warianty i historie domów", R-018): picked from the
 # building's id, so it stays through every level and every save; the core knows nothing of it.

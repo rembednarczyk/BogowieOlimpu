@@ -242,7 +242,7 @@ Zasady kształtu:
 7b. Zawaleniu towarzyszy pył w kolorze materiału (mur piaskowy, po pożarze popiół), unoszący się z podstawy i rzednący (`boot.gd` `make_dust`).
 8. Budowa: deska z drewna cieńsza niż jej materiał i płyta z muru cieńsza niż 75 % swojego materiału (parapet, gzyms, płyta schodka) dostają grubość materiału wokół tego samego środka; cegła mniejsza o spoinę zostaje (spoiny muszą być widać); powłoki zostają cienkie; pręty (dwa cienkie wymiary) zostają.
 
-| Materiał (część palety) | Klasa | Grubość | Gęstość kg/m³ | Powłoka |
+| Materiał (część palety; wszystkie z `bo_materials.py`, pilnuje `check_models.py`) | Klasa | Grubość | Gęstość kg/m³ | Powłoka |
 |---|---|---|---|---|
 | `plaster` | mur | 10 cm | 1700 | tak |
 | `ochre` | mur | 10 cm | 1700 | tak |
@@ -280,6 +280,29 @@ Zasady kształtu:
 | `grain` | sypki | brak | 750 | nie |
 | `water` | ciecz | brak | 1000 | nie |
 | `oil` | ciecz | brak | 920 | nie |
+| `carrot` | żywność | 3 cm | 1000 | nie |
+| `onion` | żywność | 6 cm | 950 | nie |
+| `cheese` | żywność | 8 cm | 1100 | nie |
+| `fish` | żywność | 4 cm | 1050 | nie |
+| `urchin` | żywność | 6 cm | 1100 | nie |
+| `pork` | żywność | 12 cm | 1050 | nie |
+| `meat` | żywność | 10 cm | 1050 | nie |
+| `orange_fruit` | żywność | 8 cm | 900 | nie |
+| `olive` | żywność | 2 cm | 1000 | nie |
+| `grape` | żywność | 2 cm | 1050 | nie |
+| `orichalc` | metal | 4 cm | 8500 | nie |
+| `black_marble` | mur | 14 cm | 2750 | nie |
+| `porphyry` | mur | 14 cm | 2800 | nie |
+| `rose_stone` | mur | 14 cm | 2650 | nie |
+| `teal_stone` | mur | 14 cm | 2700 | nie |
+| `green_stone` | mur | 14 cm | 2750 | nie |
+| `saffron_cloth` | miękki | 0,4 cm | 500 | nie |
+| `orange_clay` | dachówka | 1,2 cm | 1900 | nie |
+| `purple_clay` | dachówka | 1,2 cm | 1900 | nie |
+| `soil` | sypki | brak | 1300 | nie |
+| `black_glaze` | dachówka | 0,2 cm | 1900 | tak |
+| `purple_cloth` | miękki | 0,4 cm | 500 | nie |
+| `wine` | ciecz | brak | 990 | nie |
 
 | Klasa | Wiązanie | Wypełnienie | Odbicie | Toczenie | Obrót | Przewracanie | Budowany do grubości |
 |---|---|---|---|---|---|---|---|

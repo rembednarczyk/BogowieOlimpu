@@ -142,13 +142,13 @@ BUCKET_R, BUCKET_H, BAIL = 0.11, 0.2, 0.08  # the bucket, its bail over its rim
 REST_Z = 0.8  # the bucket's bottom at rest, over the well's rim (0.6)
 DIP_Z = 0.45  # in the water
 POUR_TH = math.radians(36)  # the pole's pitch as it pours (the bucket's bottom over ripe wheat, 0.96 m)
-UP_TH = math.radians(45)  # as it swings (the bucket clears the haystack)
+UP_TH = math.radians(64)  # as it swings over the yard's east: the long end drawn in (0.5 m out), inside the plot
 TILT = math.radians(75)
 PERIOD = 12.0
 
 
 def _tip(th, phi):
-    """The long end at pitch `th`, yaw `phi` (0 toward the well, north; pi/2 west; pi south, over the field)."""
+    """The long end at pitch `th`, yaw `phi` (0 toward the well, north; -pi/2 east; -pi south, over the field)."""
     r = LONG * math.cos(th)
     return (SWEEP[0] - r * math.sin(phi), SWEEP[1] - r * math.cos(phi), PIVOT_Z + LONG * math.sin(th))
 
@@ -168,28 +168,32 @@ def _span(tt, a, b_):
 
 
 def _motion(tt):
-    """The pole's pitch and yaw, the bucket's tilt, at a second of the loop."""
+    """The pole's pitch and yaw, the bucket's tilt, at a second of the loop. It swings by the east (owner,
+    2026-11-29: by the west it went through the haystack), its long end raised steep while it turns so the
+    bucket stays inside the plot, lowered over the field to pour, raised again to turn back."""
     if tt < 0.8:
         th = TH0
     elif tt < 2.8:
         th = TH0 + (TH_DIP - TH0) * _span(tt, 0.8, 2.3)
     elif tt < 4.3:
         th = TH_DIP + (UP_TH - TH_DIP) * _span(tt, 2.8, 4.3)
-    elif tt < 9.0:
-        th = UP_TH + (POUR_TH - UP_TH) * _span(tt, 5.6, 6.8)
+    elif tt < 9.1:
+        th = UP_TH + (POUR_TH - UP_TH) * _span(tt, 6.3, 7.0)
+    elif tt < 11.0:
+        th = POUR_TH + (UP_TH - POUR_TH) * _span(tt, 9.1, 9.6)
     else:
-        th = POUR_TH + (TH0 - POUR_TH) * _span(tt, 9.6, 11.4)
-    phi = math.pi * (_span(tt, 4.3, 6.8) if tt < 9.0 else 1.0 - _span(tt, 9.0, 11.4))
-    tilt = TILT * (_span(tt, 6.8, 7.3) if tt < 8.6 else 1.0 - _span(tt, 8.6, 9.0))
+        th = UP_TH + (TH0 - UP_TH) * _span(tt, 11.0, 11.9)
+    phi = -math.pi * (_span(tt, 4.3, 6.3) if tt < 9.6 else 1.0 - _span(tt, 9.6, 11.4))
+    tilt = TILT * (_span(tt, 7.0, 7.4) if tt < 8.7 else 1.0 - _span(tt, 8.7, 9.1))
     return th, phi, tilt
 
 
-POUR = (7.05, 8.65)  # the stream runs while the bucket is tipped past half
+POUR = (7.25, 8.75)  # the stream runs while the bucket is tipped past half
 
 
 def _pour_lip():
     """Where the water leaves the tipped bucket's rim over the field (its south side, tipped down)."""
-    x, y, z = _tip(POUR_TH, math.pi)
+    x, y, z = _tip(POUR_TH, -math.pi)
     ez = z - ROPE - BAIL
     return (x, y + BUCKET_R * math.cos(TILT), ez - BUCKET_R * math.sin(TILT))
 
@@ -323,7 +327,7 @@ def well_sweep(b, rng):
         E = tip - (T0 - E0)
         bucket = Matrix.Translation(E) @ Matrix.Rotation(tilt, 4, "X") @ Matrix.Rotation(phi, 4, "Z") @ \
             Matrix.Translation(-E0)
-        full = 1.0 if 2.5 <= tt < 7.0 else (1.0 - _span(tt, 7.0, 7.7) if 7.0 <= tt < 7.7 else 0.0)
+        full = 1.0 if 2.5 <= tt < 7.2 else (1.0 - _span(tt, 7.2, 7.9) if 7.2 <= tt < 7.9 else 0.0)
         water = bucket @ about(E0 - Vector((0, 0, t(0.02))), scale(full))
         a, e = POUR
         flow = 0.0 if not a <= tt < e else 1.0
@@ -344,13 +348,14 @@ def well_sweep(b, rng):
             on = a + 0.15 <= tt < e
             u = ((tt - a - off) / T) % 1.0
             if on:  # along the flight from the lip, falling a little faster apart than the stream itself
-                tau = u * T
+                tau = u * T * 0.8  # torn off and gone into the crop before it reaches the ground
                 at = (lip[0], lip[1] + 0.55 * tau * 1.15, lip[2] - 0.1 * tau - 0.5 * F.G_ACC * tau * tau)
                 splash[grp] = Matrix.Translation(V(at) - LIP)
             else:
                 splash[grp] = about(LIP, scale(0.001))
         return {1: yaw, 2: pole, 3: rope, 4: bucket, 5: water, 6: stream, **splash}
     b.loop_anim = (PERIOD, pose)
+    b.loop_allow = ("well", "sweep post")  # the bucket dips into its well, the head turns on its post
 
 
 def sheaf(b, x, y):

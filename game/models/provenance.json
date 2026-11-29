@@ -23,6 +23,19 @@
   "license": "własny (R-017)",
   "note": "stoisko (armor); historia: rodzinny: donica z ziołami i stołek przy ladzie"
  },
+ "arms_vendor_stall_family_ruin.glb": {
+  "building": "arms_vendor_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (armor); historia: rodzinny: donica z ziołami i stołek przy ladzie"
+ },
  "arms_vendor_stall_festive.glb": {
   "building": "arms_vendor_stall",
   "footprint": [
@@ -47,6 +60,19 @@
   "license": "własny (R-017)",
   "note": "stoisko (armor); historia: świąteczny: girlandy i wstęgi wzdłuż markizy"
  },
+ "arms_vendor_stall_festive_ruin.glb": {
+  "building": "arms_vendor_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (armor); historia: świąteczny: girlandy i wstęgi wzdłuż markizy"
+ },
  "arms_vendor_stall_foreign.glb": {
   "building": "arms_vendor_stall",
   "footprint": [
@@ -70,6 +96,19 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "stoisko (armor); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
+ },
+ "arms_vendor_stall_foreign_ruin.glb": {
+  "building": "arms_vendor_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (armor); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
  },
  "carrot_farm_old.glb": {
   "building": "carrot_farm",
@@ -205,6 +244,19 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "agora zwykła: plac z płyt wapienia z barwnym wzorem na 3 stoiska, droga wzdłuż boku"
+ },
+ "common_agora_ruin.glb": {
+  "building": "common_agora",
+  "ruin": true,
+  "footprint": [
+   3,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, agora zwykła: plac z płyt wapienia z barwnym wzorem na 3 stoiska, droga wzdłuż boku"
  },
  "common_housing_1.glb": {
   "building": "common_housing",
@@ -1032,6 +1084,19 @@
   "license": "własny (R-017)",
   "note": "stoisko (fleece); historia: rodzinny: donica z ziołami i stołek przy ladzie"
  },
+ "fleece_vendor_stall_family_ruin.glb": {
+  "building": "fleece_vendor_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (fleece); historia: rodzinny: donica z ziołami i stołek przy ladzie"
+ },
  "fleece_vendor_stall_festive.glb": {
   "building": "fleece_vendor_stall",
   "footprint": [
@@ -1055,6 +1120,19 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "stoisko (fleece); historia: świąteczny: girlandy i wstęgi wzdłuż markizy"
+ },
+ "fleece_vendor_stall_festive_ruin.glb": {
+  "building": "fleece_vendor_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (fleece); historia: świąteczny: girlandy i wstęgi wzdłuż markizy"
  },
  "fleece_vendor_stall_foreign.glb": {
   "building": "fleece_vendor_stall",
@@ -1080,6 +1158,19 @@
   "license": "własny (R-017)",
   "note": "stoisko (fleece); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
  },
+ "fleece_vendor_stall_foreign_ruin.glb": {
+  "building": "fleece_vendor_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (fleece); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
+ },
  "food_vendor_stall_family.glb": {
   "building": "food_vendor_stall",
   "footprint": [
@@ -1103,6 +1194,19 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "stoisko (food); historia: rodzinny: donica z ziołami i stołek przy ladzie"
+ },
+ "food_vendor_stall_family_ruin.glb": {
+  "building": "food_vendor_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (food); historia: rodzinny: donica z ziołami i stołek przy ladzie"
  },
  "food_vendor_stall_festive.glb": {
   "building": "food_vendor_stall",
@@ -1128,6 +1232,19 @@
   "license": "własny (R-017)",
   "note": "stoisko (food); historia: świąteczny: girlandy i wstęgi wzdłuż markizy"
  },
+ "food_vendor_stall_festive_ruin.glb": {
+  "building": "food_vendor_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (food); historia: świąteczny: girlandy i wstęgi wzdłuż markizy"
+ },
  "food_vendor_stall_foreign.glb": {
   "building": "food_vendor_stall",
   "footprint": [
@@ -1151,6 +1268,19 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "stoisko (food); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
+ },
+ "food_vendor_stall_foreign_ruin.glb": {
+  "building": "food_vendor_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (food); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
  },
  "fountain.glb": {
   "building": "fountain",
@@ -1472,6 +1602,19 @@
   "license": "własny (R-017)",
   "note": "wielka agora: plac z płyt wapienia z barwnym wzorem na 6 stoisk, droga przez środek"
  },
+ "grand_agora_ruin.glb": {
+  "building": "grand_agora",
+  "ruin": true,
+  "footprint": [
+   5,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, wielka agora: plac z płyt wapienia z barwnym wzorem na 6 stoisk, droga przez środek"
+ },
  "horse_trainer_stall_family.glb": {
   "building": "horse_trainer_stall",
   "footprint": [
@@ -1495,6 +1638,19 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "stoisko (horses); historia: rodzinny: donica z ziołami i stołek przy ladzie"
+ },
+ "horse_trainer_stall_family_ruin.glb": {
+  "building": "horse_trainer_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (horses); historia: rodzinny: donica z ziołami i stołek przy ladzie"
  },
  "horse_trainer_stall_festive.glb": {
   "building": "horse_trainer_stall",
@@ -1520,6 +1676,19 @@
   "license": "własny (R-017)",
   "note": "stoisko (horses); historia: świąteczny: girlandy i wstęgi wzdłuż markizy"
  },
+ "horse_trainer_stall_festive_ruin.glb": {
+  "building": "horse_trainer_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (horses); historia: świąteczny: girlandy i wstęgi wzdłuż markizy"
+ },
  "horse_trainer_stall_foreign.glb": {
   "building": "horse_trainer_stall",
   "footprint": [
@@ -1543,6 +1712,19 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "stoisko (horses); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
+ },
+ "horse_trainer_stall_foreign_ruin.glb": {
+  "building": "horse_trainer_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (horses); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
  },
  "observatory.glb": {
   "building": "observatory",
@@ -1580,6 +1762,19 @@
   "license": "własny (R-017)",
   "note": "stoisko (olive_oil); historia: rodzinny: donica z ziołami i stołek przy ladzie"
  },
+ "oil_vendor_stall_family_ruin.glb": {
+  "building": "oil_vendor_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (olive_oil); historia: rodzinny: donica z ziołami i stołek przy ladzie"
+ },
  "oil_vendor_stall_festive.glb": {
   "building": "oil_vendor_stall",
   "footprint": [
@@ -1604,6 +1799,19 @@
   "license": "własny (R-017)",
   "note": "stoisko (olive_oil); historia: świąteczny: girlandy i wstęgi wzdłuż markizy"
  },
+ "oil_vendor_stall_festive_ruin.glb": {
+  "building": "oil_vendor_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (olive_oil); historia: świąteczny: girlandy i wstęgi wzdłuż markizy"
+ },
  "oil_vendor_stall_foreign.glb": {
   "building": "oil_vendor_stall",
   "footprint": [
@@ -1627,6 +1835,19 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "stoisko (olive_oil); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
+ },
+ "oil_vendor_stall_foreign_ruin.glb": {
+  "building": "oil_vendor_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (olive_oil); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
  },
  "onion_farm_old.glb": {
   "building": "onion_farm",
@@ -1775,6 +1996,19 @@
   "license": "własny (R-017)",
   "note": "blokada drogi: belka w poprzek drogi między dwoma kamiennymi słupkami; historia: szlaban: belka na żelaznym czopie z kamieniem przywiązanym na krótszym końcu"
  },
+ "roadblock_beam_ruin.glb": {
+  "building": "roadblock",
+  "ruin": true,
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, blokada drogi: belka w poprzek drogi między dwoma kamiennymi słupkami; historia: szlaban: belka na żelaznym czopie z kamieniem przywiązanym na krótszym końcu"
+ },
  "roadblock_lod1.glb": {
   "building": "roadblock",
   "footprint": [
@@ -1786,6 +2020,19 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "blokada drogi: belka w poprzek drogi między dwoma kamiennymi słupkami"
+ },
+ "roadblock_ruin.glb": {
+  "building": "roadblock",
+  "ruin": true,
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, blokada drogi: belka w poprzek drogi między dwoma kamiennymi słupkami"
  },
  "roadblock_trestle.glb": {
   "building": "roadblock",
@@ -1810,6 +2057,19 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "blokada drogi: belka w poprzek drogi między dwoma kamiennymi słupkami; historia: kozły: dwa kozły z desek między słupkami, czerwona chusta na żerdzi"
+ },
+ "roadblock_trestle_ruin.glb": {
+  "building": "roadblock",
+  "ruin": true,
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, blokada drogi: belka w poprzek drogi między dwoma kamiennymi słupkami; historia: kozły: dwa kozły z desek między słupkami, czerwona chusta na żerdzi"
  },
  "storehouse.glb": {
   "building": "storehouse",
@@ -2094,6 +2354,19 @@
   "license": "własny (R-017)",
   "note": "stoisko (wine); historia: rodzinny: donica z ziołami i stołek przy ladzie"
  },
+ "wine_vendor_stall_family_ruin.glb": {
+  "building": "wine_vendor_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (wine); historia: rodzinny: donica z ziołami i stołek przy ladzie"
+ },
  "wine_vendor_stall_festive.glb": {
   "building": "wine_vendor_stall",
   "footprint": [
@@ -2118,6 +2391,19 @@
   "license": "własny (R-017)",
   "note": "stoisko (wine); historia: świąteczny: girlandy i wstęgi wzdłuż markizy"
  },
+ "wine_vendor_stall_festive_ruin.glb": {
+  "building": "wine_vendor_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (wine); historia: świąteczny: girlandy i wstęgi wzdłuż markizy"
+ },
  "wine_vendor_stall_foreign.glb": {
   "building": "wine_vendor_stall",
   "footprint": [
@@ -2141,5 +2427,18 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "stoisko (wine); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
+ },
+ "wine_vendor_stall_foreign_ruin.glb": {
+  "building": "wine_vendor_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (wine); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
  }
 }

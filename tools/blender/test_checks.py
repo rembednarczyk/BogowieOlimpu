@@ -41,5 +41,31 @@ expect("a box off the wall", lambda b: (b.solid("wall", 0, 0, 0, 4 * M, 0.4 * M,
                                         b.prop("box", 1 * M, 0.47 * M, 1 * M, 1.5 * M, 0.6 * M, 1.2 * M)), "box floats")
 expect("a prop in a wall", lambda b: (b.solid("wall", 0, 0, 0, 4 * M, 0.4 * M, 2 * M),
                                       b.prop("jar", 1 * M, 0.3 * M, 0, 1.2 * M, 0.5 * M, 0.4 * M)), "jar goes into wall")
+
+
+def swinging(allow):
+    """A work loop (bo_loop.check, owner 2026-11-29: the well sweep's bucket went through the haystack): a box swung
+    half round a post at 1 m, through a haystack's box on its way; `allow` names boxes it may enter."""
+    import math
+    from mathutils import Matrix
+    import bo_loop
+    A.reset()
+    b = A.Builder("swing", 2, 2)
+    b.prop("haystack", 0.2 * M, 1.5 * M, 0, 0.8 * M, 2.5 * M, 1.5 * M)
+    b.loop = 1
+    b.box(1.5 * M, 1.9 * M, 1.0 * M, 0.2 * M, 0.2 * M, 0.2 * M, "wood")  # east of the post (1, 2) at rest
+    b.loop = None
+    pivot = (1.0 * M, -2.0 * M, 0)
+    b.loop_anim = (4.0, lambda tt: Matrix.Translation(pivot) @ Matrix.Rotation(math.pi * min(tt / 2, 1), 4, "Z")
+                   @ Matrix.Translation(tuple(-c for c in pivot)) and {1: Matrix.Translation(pivot) @ Matrix.Rotation(
+                       math.pi * min(tt / 2, 1), 4, "Z") @ Matrix.Translation(tuple(-c for c in pivot))})
+    b.loop_allow = allow
+    return bo_loop.check(b)
+
+
+if not any("goes into haystack" in m for m in swinging(())):
+    failures.append("a loop through a haystack: expected 'goes into haystack'")
+if swinging(("haystack",)):
+    failures.append("a loop through an allowed box: expected nothing")
 print("\n".join(failures) or "test_checks: all passed")
 sys.exit(1 if failures else 0)

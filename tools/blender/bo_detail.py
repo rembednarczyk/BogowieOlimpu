@@ -552,6 +552,20 @@ def thatch_roof(b, x, y, w, d, z, rise, rng, hip=0.3, along_x=True, overhang=0.3
     """Thatch: layers of bundles, each a little smaller and higher, a ragged edge of straw at the eaves."""
     s0, s1 = stage
     x0, y0, x1, y1 = x - overhang, y - overhang, x + w + overhang, y + d + overhang
+    # Points on its two long slopes between the hips, for the checks (no wall of another part and no prop goes
+    # through it; Builder.check_props), 3 cm over the straw's lowest layer.
+    run_len = (x1 - x0) if along_x else (y1 - y0)
+    span = (y1 - y0) / 2 if along_x else (x1 - x0) / 2
+    pts = []
+    for side in (-1, 1):
+        n = _roof_normal(span, rise, along_x, side)
+        for ia in range(11):
+            for jf in range(8):
+                p = _roof_point(x0, y0, x1, y1, z, rise, along_x, side, run_len * (hip + (1 - 2 * hip) * ia / 10),
+                                jf / 7 * 0.9)
+                pts.append(tuple(t(p[k] + n[k] * 0.03) for k in range(3)))
+    pts += [(t(cx), t(cy), t(z + 0.03)) for cx in (x0, x1) for cy in (y0, y1)]  # the eaves' corners, past the hips
+    b.roof_points("main", pts)
     if not b.detail:  # the far view: as wide as the straw at the eaves reaches (13 cm out, 10 cm down)
         b.prism(t(x0 - 0.12), t(y0 - 0.12), t(z - 0.1), t(x1 - x0 + 0.24), t(y1 - y0 + 0.24), t(rise + 0.1), "thatch",
                 along_x=along_x, hip=hip, stage=s0)
@@ -818,6 +832,7 @@ def chimney_pot(b, x, y, z, rng, scale=1.0, stage=0.8):
           tint=0.6)
     if not b.detail:
         b.column(t(x), t(y), t(z + 0.08), t(0.12 * s_), t(0.4 * s_), "roof_tile", sides=8, stage=stage)
+        _pot_points(b, x, y, z, s_)
         return
     b.box(t(x - 0.18 * s_), t(y - 0.18 * s_), t(z + 0.06), t(0.36 * s_), t(0.36 * s_), t(0.035), "stone", stage=stage)
     ctrl = [(0.55, 0.0), (0.85, 0.15), (1.0, 0.38), (0.92, 0.6), (0.6, 0.78), (0.45, 0.88), (0.5, 0.96), (0.42, 1.0)]
@@ -832,6 +847,16 @@ def chimney_pot(b, x, y, z, rng, scale=1.0, stage=0.8):
               stage=stage)
     b.lathe(t(x), t(y), t(z + 0.095 + h + 0.065), [(t(0.02), 0), (t(0.13 * s_), t(0.02)), (t(0.08 * s_), t(0.06)),
                                                    (t(0.01), t(0.09))], "roof_tile", sides=20, stage=stage, tint=0.35)
+    _pot_points(b, x, y, z, s_)
+
+
+def _pot_points(b, x, y, z, s_):
+    """The smoke pot's collision (owner, 2026-11-29: every collision): points round its belly and its hat, held
+    with the roof's (Builder.roof_points): no prop and no other part's wall goes through it."""
+    top = z + 0.095 + 0.48 * s_ + 0.155
+    pts = [(t(x + r * math.cos(2 * math.pi * k / 8)), t(y + r * math.sin(2 * math.pi * k / 8)), t(zz))
+           for zz, r in ((z + 0.1, 0.12 * s_), (z + 0.3 * s_, 0.13 * s_), (top - 0.08, 0.12 * s_)) for k in range(8)]
+    b.roof_points("smoke pot", pts + [(t(x), t(y), t(top))])
 
 
 @finishing
@@ -860,7 +885,7 @@ def wreath(b, wall, at, up, radius=0.1, rng=None, stage=0.9):
 def potted_plant(b, x, y, scale=1.0, stage=0.95, rng=None, name="plant", z=0.0, bloom="random"):
     """A terracotta pot with a herb or a geranium: leaves on short stems round a stalk, flowers among them."""
     hp, rp = 0.32 * scale, 0.16 * scale
-    b.prop(name, t(x - rp * 1.8), t(y - rp * 1.8), t(z), t(x + rp * 1.8), t(y + rp * 1.8), t(z + hp + 0.55 * scale))
+    b.prop(name, t(x - rp * 1.8), t(y - rp * 1.8), t(z), t(x + rp * 1.8), t(y + rp * 1.8), t(z + hp + 0.75 * scale))
     if bloom == "random":
         bloom = rng.choice(["flower_red", "flower_red", "flower_white", "flower_yellow", None])
     if not b.detail:

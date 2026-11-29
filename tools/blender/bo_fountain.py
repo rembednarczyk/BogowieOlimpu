@@ -211,7 +211,13 @@ def _basin(b, rng):
                       "blue_paint" if (k + ring) % 2 else "ochre", stage=0.16, tint=0.5)
         _ring_block(b, R_IN - 0.006, R_IN + 0.004, 0, 2 * math.pi, POOL - 0.05, POOL + 0.01, "mortar", 0.17, 0.25,
                     steps=48)  # the water line: a dark band on the inside of the wall
-    b.solid("basin", t(CX - 1.08), t(CY - 1.08), t(PAVE), t(CX + 1.08), t(CY + 1.08), t(RIM), block="basin")
+    # Its solid: the round basin to its wall's outer face in bands across it, each inside the circle (owner,
+    # 2026-11-29: every collision; a square of 1.08 m left the wall itself out), the beds 6 cm off it.
+    bands = 8
+    for k in range(bands):
+        ya, yb = -R_OUT + 2 * R_OUT * k / bands, -R_OUT + 2 * R_OUT * (k + 1) / bands
+        half = math.sqrt(max(R_OUT ** 2 - max(ya * ya, yb * yb), 0.0))
+        b.solid("basin", t(CX - half), t(CY + ya), t(PAVE), t(CX + half), t(CY + yb), t(RIM), block="basin")
 
 
 def _pedestal(b, rng, story):
@@ -224,13 +230,17 @@ def _pedestal(b, rng, story):
     shaft = [(0.2 * (1.0 + 0.06 * math.sin(math.pi * f)), 0.24 + (1.36 - 0.24) * f) for f in (0.0, 0.25, 0.5, 0.75, 1.0)]
     top = [(0.26, 1.38), (0.26, 1.44), (0.14, 1.46)]
     prof = [(t(r), t(z)) for r, z in foot + shaft + top]
+    m = b.mark()
     b.lathe(t(CX), t(CY), t(FOOT), prof, "marble", sides=sides, stage=0.4, tint=0.55)
+    b.solid_since("pedestal", m, block="pedestal")
     # The bowl: shallow, its rim with 8 lips the water spills from.
     lips = lambda a: 1.0 + 0.06 * max(0.0, math.cos(8 * a)) ** 6
     bowl = [(0.14, 1.46), (0.32, 1.52), (0.5, 1.62), (BOWL_R + 0.05, 1.7), (BOWL_R + 0.04, 1.75), (BOWL_R, 1.75),
             (BOWL_R - 0.01, 1.70)]  # out and up to the rim, then in and down to its floor (capped)
+    m = b.mark()
     b.lathe(t(CX), t(CY), t(FOOT), [(t(r), t(z)) for r, z in bowl], "marble", sides=32 if b.detail else 12,
             stage=0.45, tint=0.6, shape=lips if b.detail else None, top="marble")
+    b.solid_since("bowl", m, block="pedestal")
     # The spill: from each lip the overflow leaves at about 0.45 m/s and falls freely to the basin (1.3 m: 0.5 s,
     # 4.9 m/s at the bottom, so it thins to half its width), from inside the lip, its start hidden in the rim.
     # The bowl is brimful (BOWL_FACE): at each lip the water runs over the rim's top and leaves its outer edge
@@ -591,10 +601,12 @@ def build(b, rng, story=None):
     _basin(b, rng)
     _pedestal(b, rng, story)
     TURN[0] = story in ("dolphin", "amphora")  # long figures side on to the camera, or they read foreshortened
+    m = b.mark()
     try:
         FIGURES[story](b, rng)
     finally:
         TURN[0] = False
+    b.solid_since("figure", m, block="pedestal")  # the figure (its box; the lion's pillar, the dolphin, the amphora)
     _pools(b, story)
     # Overgrown (owner, 2026-11-28): beds of flowers round the basin, shrubs in the corners, each fountain its
     # own (the generator from its name); the front left open, paved, where the women fill their jars.

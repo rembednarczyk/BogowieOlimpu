@@ -131,6 +131,20 @@ def main():
         for (n, cb), (cs, _) in zip(pb, ps):
             if [float(v) for v in cb.split(",")] != [float(v) for v in cs.split(",")]:
                 errors.append(f"palette {n}: blender ({cb}) shader ({cs})")
+    # Every material is written down (owner, 2026-11-29: "make sure all the materials are listed"): each line of
+    # bo_materials.MATERIALS has its row in docs/STYL-BUDOWLI.md ch. 12, and no row names a material it lacks.
+    style = (root / "docs" / "STYL-BUDOWLI.md").read_text()
+    if "## 12." in style and "## 13." in style:
+        ch12 = style[style.index("## 12."):style.index("## 13.")]
+        listed = set(re.findall(r"^\| `(\w+)`", ch12, re.M))
+        table = re.findall(r'^\s*"(\w+)": dict\(cls=', (root / "tools" / "blender" / "bo_materials.py").read_text(), re.M)
+        for n in table:
+            if n not in listed:
+                errors.append(f"material {n}: no row in docs/STYL-BUDOWLI.md ch. 12")
+        for n in sorted(listed - set(table)):
+            errors.append(f"docs/STYL-BUDOWLI.md ch. 12 lists {n}, not in tools/blender/bo_materials.py")
+    else:
+        errors.append("docs/STYL-BUDOWLI.md: chapter 12 (materials) not found")
     # Every material of the palette has its line in the game's material table (R-019): thickness, density, class.
     spec = importlib.util.spec_from_file_location("bo_materials", root / "tools" / "blender" / "bo_materials.py")
     mats = importlib.util.module_from_spec(spec)

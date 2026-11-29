@@ -346,6 +346,56 @@ func _process(_d: float) -> bool:
 		farm_fell = true
 		break
 	check(farm_fell, "a modelled farm in the demo to fall")
+	# An agora that burns (its fire risk, data/building_stats.json) gets its own ruin, and each of its stalls (gone
+	# with it, city.cpp remove_building) its own ruin in its place under the agora's.
+	var agora_fell := false
+	for b in game.sim.get_buildings():
+		var anode: Node3D = game.building_nodes.get(b["id"])
+		if not b["type"] in game.AGORAS or anode == null or not anode.has_node("Model"):
+			continue
+		var stalls := 0
+		for id in game.building_nodes:
+			var sp: Dictionary = game.building_nodes[id].get_meta("placed", {})
+			if game.STALL_STORIES.has(sp.get("building_type", "")) and game.building_nodes[id].has_node("Model") \
+					and int(sp.get("parent", 0)) == b["id"]:
+				stalls += 1
+		game._handle_events([{"type": "building_placed", "id": 990005, "building_type": "ruins", "x": b["x"], "y": b["y"],
+			"width": b["width"], "height": b["height"], "parent": 0}])
+		var ar: Node3D = game.building_nodes.get(990005)
+		var stall_ruins := 0
+		if ar != null:
+			for c in ar.get_children():
+				if String(c.name).begins_with("RuinStall"):
+					stall_ruins += 1
+		check(ar != null and ar.get_meta("ruin", "") == String(anode.get_meta("model")) + "_ruin" and stalls > 0
+			and stall_ruins == stalls, "a fallen agora: its own ruin and its %d stalls' ruins (%d)" % [stalls, stall_ruins])
+		game._run_falls(0.5)
+		var mid = null
+		for c in ar.get_children():
+			if String(c.name).begins_with("RuinStall"):
+				mid = (c as MeshInstance3D).get_instance_shader_parameter("collapse")
+				break
+		check(mid != null and absf(float(mid) - 0.5) < 0.01, "the stalls' ruins fall with the agora's: %s" % [mid])
+		game.falling.erase(990005)
+		game.building_nodes.erase(990005)
+		ar.free()
+		agora_fell = true
+		break
+	check(agora_fell, "a modelled agora in the demo to fall")
+	# A roadblock taken by the gods' earthquake (wrath.cpp: its road turns to rock) falls in its place: its ruin, its
+	# dust, falling, then at rest; cleared when a road is laid there again.
+	var rb_i: int = game.roadblock_nodes.keys()[0] if not game.roadblock_nodes.is_empty() else -1
+	if rb_i >= 0:
+		var rb: MeshInstance3D = game.roadblock_nodes[rb_i]
+		game._fall_roadblock(rb_i, rb)
+		var rr: MeshInstance3D = game.roadblock_ruins.get(rb_i)
+		check(rr != null and String(rr.get_meta("model")) == String(rb.get_meta("model")) + "_ruin" and rr.has_node("Dust")
+			and rr.transform == rb.transform, "a fallen roadblock: its own story's ruin, in its place and turn, with dust")
+		game._run_falls(game.RUIN_FALL + 0.1)
+		check(rr != null and rr.get_instance_shader_parameter("collapse") == -1.0, "the roadblock's ruin at rest after its fall")
+		game._update_roadblocks()  # its tile is still a road in the demo: the rubble goes
+		check(not game.roadblock_ruins.has(rb_i), "a road laid again clears the roadblock's rubble")
+	check(rb_i >= 0, "a roadblock in the demo to fall")
 	# Agoras and stalls (docs/STYL-BUDOWLI.md ch. 18): every model and its far view; a stall's goods from its units;
 	# each agora's road lane (the model's x 4-6 m) on the road; each stall turned to its road, or to the camera.
 	for kind in ["common_agora", "grand_agora"]:

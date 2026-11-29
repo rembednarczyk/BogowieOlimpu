@@ -199,6 +199,13 @@ def flower_bed(b, pieces, rim, z, rng, colours, shrubs=(), name="bed"):
                         or any(math.dist((x, y), (sx, sy)) < size / 2 + 0.04 for sx, sy, size, _ in shrubs):
                     continue
                 _flower(b, x, y, soil, colours[placed % len(colours)], rng)
+                # Its box (owner, 2026-11-29: every collision), where it fits: clear of the boxes already there
+                # and of the shrubs' to come; a flower without one stands within its neighbour's reach.
+                box = (t(x - 0.035), t(y - 0.035), t(soil), t(x + 0.035), t(y + 0.035), t(soil + 0.21))
+                clear = [(t(sx - size / 2), t(sy - size / 2), t(soil), t(sx + size / 2), t(sy + size / 2), t(soil + 1))
+                         for sx, sy, size, _ in shrubs] + [o for _, o in b.props]
+                if not any(all(box[i] < o[i + 3] - 0.004 and o[i] < box[i + 3] - 0.004 for i in range(3)) for o in clear):
+                    b.prop("flower %.2f %.2f" % (x, y), *box)
                 placed += 1
     for k, (sx, sy, size, kind) in enumerate(shrubs):
         shrub(b, sx, sy, soil, size, kind, rng, name="%s shrub %d" % (name, k + 1))
