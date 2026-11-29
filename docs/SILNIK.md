@@ -72,7 +72,7 @@ Zrobione:
 - B6 i B7 w wersji silnikowej: spacerujący celowy po drogach przez blokady; zapytanie o budynki w kwadracie.
 - Systemy dzienne: wysyłanie spacerujących (S-007) i zanik zasięgu. Format zapisu v3 z migracjami z v1 i v2. Złoty hash miasta 32×32 z agorą, bulwarem i cofnięciem.
 
-- Wysokość terenu (L-099, S-009, S-005): poziomy 0-15 na kaflu, rampy o jeden poziom, klify blokują kroki, sieci dróg, ścieżki, spacerujących i dostęp do drogi; budynki tylko na jednym poziomie i nie na rampie [ZAŁOŻENIE]; droga może biec po rampie (schody). Brak półspadków.
+- Wysokość terenu (L-099, S-009, S-005): poziomy 0-15 na kaflu, rampy o jeden poziom, klify blokują kroki, sieci dróg, ścieżki, spacerujących i dostęp do drogi; budynki tylko na jednym poziomie i nie na rampie [ZAŁOŻENIE]; droga może biec po rampie (schody). Półspadek (2026-11-29): różnica jednego poziomu na dwóch kafelkach, dolna połowa `1`-`4` i górna `5`-`8` w mapie tekstowej (kierunki N, E, S, W; `Tile.ramp` 5-12), drogi przez niego jak przez rampę, budynki nie; kafle ramp i półspadków nachylone w obrazie (`boot.gd` `tile_slope`).
 
 Przeniesione do modułów, które dają im sens: konkretni spacerujący celowi (doręczyciele, wozy, pasterze, myśliwi, rybacy) i molo (obrys złożony) do C; nabrzeże jeżowców (wymaga jeżowców na mapie) do C; mury, wieże, bramy do D; kładka hipodromu do C; wariant przeprawy mała/duża (statki) do D. Otwarte: wysokość terenu (L-099, brak specyfikacji).
 

@@ -489,6 +489,18 @@ static func road_look(road: bool, roadblock: bool, appeal: int) -> float:
 		return 0.0
 	return 2.0 if appeal > ROAD_PAVED_APPEAL else 1.0
 
+# A slope's tile (L-099, S-009; the core's Tile.ramp): a ramp rises one level (0.5) over its tile, a half slope's
+# two tiles half a level each (the lower from its level, the upper from half way up). Returns the tile's middle
+# above its level and its tilt (the direction it rises, x and z, times the rise per tile); none for flat land.
+static func tile_slope(ramp: int) -> Dictionary:
+	if ramp <= 0:
+		return {"lift": 0.0, "rise": Vector2.ZERO}
+	var dir := (ramp - 1) % 4 if ramp <= 4 else ((ramp - 5) % 4 if ramp <= 8 else (ramp - 9) % 4)
+	var v: Vector2 = [Vector2(0, -1), Vector2(1, 0), Vector2(0, 1), Vector2(-1, 0)][dir]
+	if ramp <= 4:
+		return {"lift": 0.25, "rise": v * 0.5}
+	return {"lift": 0.125 if ramp <= 8 else 0.375, "rise": v * 0.25}
+
 func _update_roads() -> void:
 	var w: int = sim.get_map_width()
 	for i in road_tiles:
@@ -524,7 +536,14 @@ func _rebuild_tiles() -> void:
 			if t["road"]:
 				color = ROADBLOCK_COLOR if t["roadblock"] else ROAD_COLOR
 			var i := y * w + x
-			mm.set_instance_transform(i, Transform3D(Basis(), Vector3(x + 0.5, height, y + 0.5)))
+			var slope := tile_slope(int(t.get("ramp", 0)))
+			var basis := Basis()
+			var rise: Vector2 = slope["rise"]
+			if rise != Vector2.ZERO:  # tilted to rise toward its direction, as long as the slope it covers
+				var along := Vector3(rise.x, 0, rise.y).normalized()
+				var angle := atan(rise.length())
+				basis = Basis(along.cross(Vector3.UP).normalized(), angle).scaled(Vector3.ONE + along.abs() * (1.0 / cos(angle) - 1.0))
+			mm.set_instance_transform(i, Transform3D(basis, Vector3(x + 0.5, height + slope["lift"], y + 0.5)))
 			mm.set_instance_color(i, color)
 			var look := road_look(t["road"], t["roadblock"], sim.get_appeal(x, y))
 			mm.set_instance_custom_data(i, Color(look, 0, 0, 0))

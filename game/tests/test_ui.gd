@@ -265,6 +265,12 @@ func _process(_d: float) -> bool:
 		check(game._model(fname) != null and game._model(fname + "_lod1") != null and game._model(fname + "_ruin") != null,
 			"fountain model, far view and ruin: " + fname)
 	check(fstories.size() == 3, "the three fountain stories all occur")
+	# Slopes in the picture (L-099): a ramp rises a level over its tile, a half slope's halves half a level each.
+	var rs: Dictionary = game.tile_slope(2)
+	var hl: Dictionary = game.tile_slope(6)
+	var hu: Dictionary = game.tile_slope(10)
+	check(game.tile_slope(0)["rise"] == Vector2.ZERO and rs["rise"] == Vector2(0.5, 0) and rs["lift"] == 0.25
+		and hl["rise"] == Vector2(0.25, 0) and hl["lift"] == 0.125 and hu["lift"] == 0.375, "slopes: ramp and half slope")
 	# The road's look follows the appeal (Z:156; S-008: paved above 3), presentation only.
 	check(game.road_look(true, false, 4) == 2.0 and game.road_look(true, false, 3) == 1.0
 		and game.road_look(true, true, 20) == 0.0 and game.road_look(false, false, 20) == 0.0, "road look thresholds")

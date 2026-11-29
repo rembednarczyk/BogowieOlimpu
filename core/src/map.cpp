@@ -79,6 +79,12 @@ std::optional<TileMap> parse_text_map(const std::vector<std::string>& rows, std:
                 tile.ramp = static_cast<std::uint8_t>(kRamps.find(c) + 1);
                 continue;
             }
+            const std::string_view kHalf = "12345678";  // half slopes (S-009): lower halves N E S W, then upper
+            if (kHalf.find(c) != std::string_view::npos) {
+                tile.terrain = Terrain::Grassland;
+                tile.ramp = static_cast<std::uint8_t>(kHalf.find(c) + 5);
+                continue;
+            }
             if (c == '=' || c == 'x') {
                 tile.terrain = Terrain::Grassland;
                 tile.road = true;
@@ -117,6 +123,24 @@ std::optional<TileMap> parse_text_map(const std::vector<std::string>& rows, std:
                     return std::nullopt;
                 }
                 map.at({static_cast<std::int32_t>(x), static_cast<std::int32_t>(y)}).elevation = static_cast<std::uint8_t>(v);
+            }
+        }
+    }
+    // A half slope comes in pairs (S-009): every lower half has its upper half next to it the way it rises, at
+    // its level, rising the same way, and every upper half its lower half behind it.
+    for (std::int32_t y = 0; y < map.height(); ++y) {
+        for (std::int32_t x = 0; x < map.width(); ++x) {
+            const Tile& t = map.at({x, y});
+            if (t.ramp < 5) {
+                continue;
+            }
+            const bool lower = t.ramp < 9;
+            const auto d = static_cast<Dir>(t.ramp - (lower ? 5 : 9));
+            const TilePos other = step({x, y}, lower ? d : opposite(d));
+            if (!map.in_bounds(other) || map.at(other).ramp != (lower ? t.ramp + 4 : t.ramp - 4) ||
+                map.at(other).elevation != t.elevation) {
+                error = "map.half_slope_unpaired";
+                return std::nullopt;
             }
         }
     }

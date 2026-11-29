@@ -80,7 +80,10 @@ struct Tile {
     std::uint8_t random_byte = 0;  // fixed per tile at map creation (engine family, doc 24)
     std::uint32_t road_network = 0;  // 0 = no road; recomputed by the road system
     // Terrain height (L-099, S-009): integer level 0-15 above flat land. A ramp tile lies at its own level and
-    // leads up one level in direction ramp - 1 (0 = no ramp). Any other change of level is a cliff.
+    // leads up one level in direction ramp - 1 (ramp 1-4; 0 = no ramp). A half slope spreads one level over two
+    // tiles (S-009): its lower half (ramp 5-8) lies at its own level and rises toward direction ramp - 5, where its
+    // upper half lies (ramp 9-12) at the same level, leading up one level in direction ramp - 9 as a ramp does.
+    // Any other change of level is a cliff.
     std::uint8_t elevation = 0;
     std::uint8_t ramp = 0;
     std::uint8_t feature = 0;  // map resource point: TileFeature (scenario data, Z:46-48, P:8)
@@ -130,9 +133,14 @@ public:
         if (ta.elevation == tb.elevation) {
             return true;
         }
-        const auto up = static_cast<std::uint8_t>(static_cast<std::uint8_t>(d) + 1);
-        const auto down = static_cast<std::uint8_t>(static_cast<std::uint8_t>(opposite(d)) + 1);
-        return (ta.ramp == up && tb.elevation == ta.elevation + 1) || (tb.ramp == down && ta.elevation == tb.elevation + 1);
+        return (leads_up(ta.ramp, d) && tb.elevation == ta.elevation + 1) ||
+               (leads_up(tb.ramp, opposite(d)) && ta.elevation == tb.elevation + 1);
+    }
+
+    // Whether a tile with this ramp value leads up one level in direction d: a ramp or a half slope's upper half.
+    [[nodiscard]] static bool leads_up(std::uint8_t ramp, Dir d) {
+        const auto k = static_cast<std::uint8_t>(d);
+        return ramp == k + 1 || ramp == k + 9;
     }
 
     // Fills random_byte for every tile from the map-generation stream.
@@ -148,6 +156,8 @@ private:
 // '.' grassland, ',' meadow, 'T' forest, 'm' marsh, 'b' beach, '#' rock, '~' water, 'c' copper, 's' silver,
 // 'q' marble quarry, 'o' orichalc, 'k' black marble, '=' road on grassland, 'x' roadblock on grassland,
 // '^' '>' 'v' '<' grassland ramp leading up to the north, east, south, west,
+// '1' '2' '3' '4' the lower half of a half slope rising to the north, east, south, west, '5' '6' '7' '8' its
+// upper half (the next tile that way, at the same level; checked),
 // 'h' boar spawn and 'd' deer spawn on grassland, 'f' fishing ground and 'u' urchins on water,
 // 'E' land entry (a road tile), 'S' sea entry (a water tile).
 // Optional `elevation` rows: one hex digit (0-f) per tile. All rows must have the same length.

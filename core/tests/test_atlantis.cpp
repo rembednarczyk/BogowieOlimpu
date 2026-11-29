@@ -118,6 +118,12 @@ TEST_CASE("hippodrome: the handler brings horses from the ranch; with 4 the race
     }
     CHECK(sim.state().hippodrome_horses == 4);  // as many as 4 stades need, one a trip
     CHECK(working_hippodrome(sim.state(), sim.catalog()) == 4);
+    ScenarioGoal goal;  // the episode goal "hippodrome" (S-008 workingHippodrome, L-093b): a working track of N stades
+    goal.type = "hippodrome";
+    goal.value = 4;
+    CHECK(goal_met(sim.state(), sim.catalog(), goal));
+    goal.value = 5;
+    CHECK_FALSE(goal_met(sim.state(), sim.catalog(), goal));
     const auto before = sim.state().finance.treasury;
     sim.mutable_state().finance.treasury = before;
     std::int64_t income = 0;

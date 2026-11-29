@@ -1,7 +1,7 @@
 // Module D5: episode goals (docs/gameplay/23; doc 23; L-093b). The types of the reference's editor as eZeus
 // reads them (S-008, eepisodegoal): population, treasury, sanctuary, rule (vassal), quest, housing (houses),
-// support, slay, set aside goods, survive until, complete before, trading partners, yearly production and profit. Pyramids
-// (monuments) and the hippodrome wait for those buildings (L-093b).
+// support, slay, set aside goods, survive until, complete before, trading partners, yearly production and profit,
+// monument (the Atlantean pyramids) and hippodrome (a working track).
 #include "bo/core/scenario.h"
 
 #include <algorithm>

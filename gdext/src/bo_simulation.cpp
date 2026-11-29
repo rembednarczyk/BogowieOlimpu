@@ -1001,7 +1001,7 @@ Dictionary BoSimulation::get_tile(int64_t x, int64_t y) const {
     const auto& t = sim_->state().city.map.at(p);
     d["terrain"] = String(std::string(bo::core::terrain_id(t.terrain)).c_str());
     d["elevation"] = static_cast<int64_t>(t.elevation);
-    d["ramp"] = static_cast<int64_t>(t.ramp);  // 0 none, 1 + direction up (N, E, S, W)
+    d["ramp"] = static_cast<int64_t>(t.ramp);  // 0 none; 1-4 ramp, 5-8 half slope lower, 9-12 upper (N, E, S, W)
     d["road"] = t.road;
     d["roadblock"] = t.roadblock;
     d["building"] = static_cast<int64_t>(t.building);

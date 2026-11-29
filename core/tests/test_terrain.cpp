@@ -68,3 +68,59 @@ TEST_CASE("road access does not reach across a cliff") {
     update_roads(c);
     CHECK(*find_road_access(c, {0, 0}, 2, 2) == TilePos{1, 2});
 }
+
+namespace {
+
+// A half slope (S-009: one level over two tiles) on row 2: its lower half at (3, 2), its upper half at (4, 2),
+// both at level 0, rising to the east onto level 1 (x >= 5).
+CityState half_slope(bool roads) {
+    std::string err;
+    CityState c;
+    std::vector<std::string> rows(5, std::string(10, '.'));
+    rows[2] = roads ? "===26=====" : "...26.....";
+    const std::vector<std::string> heights(5, "0000011111");
+    auto m = parse_text_map(rows, err, heights);
+    REQUIRE_MESSAGE(m, err);
+    c.map = *m;
+    c.map.at({3, 2}).road = roads;  // a road over the half slope (as over a ramp, S-005)
+    c.map.at({4, 2}).road = roads;
+    update_roads(c);
+    return c;
+}
+
+}  // namespace
+
+TEST_CASE("half slope (S-009, L-099): one level over two tiles, walked and built over like a ramp") {
+    const auto c = half_slope(false);
+    const TileMap& m = c.map;
+    CHECK(m.at({3, 2}).ramp == 6);   // lower half rising east
+    CHECK(m.at({4, 2}).ramp == 10);  // upper half
+    CHECK(m.can_step({2, 2}, Dir::East));        // onto the lower half from its level
+    CHECK(m.can_step({3, 2}, Dir::East));        // lower half to upper half
+    CHECK(m.can_step({4, 2}, Dir::East));        // up off the upper half
+    CHECK(m.can_step({5, 2}, Dir::West));        // and down onto it
+    CHECK(m.can_step({3, 2}, Dir::West));         // back off the low side: the same level
+    CHECK_FALSE(m.can_step({5, 1}, Dir::West));  // the upper level does not reach the slope's side
+    CHECK_FALSE(m.can_step({5, 3}, Dir::West));
+    // Roads over it join the two levels; buildings do not stand on it.
+    auto r = half_slope(true);
+    CHECK(r.map.at({0, 2}).road_network == r.map.at({9, 2}).road_network);
+    const auto p = find_path(r, {{0, 2}, {9, 2}, PathMode::Road});
+    REQUIRE(p);
+    CHECK(p->size() == 9);
+    const auto& cat = bo::test::catalog();
+    auto b = half_slope(false);
+    CHECK(place_building(b, cat, Difficulty::Hero, "fountain", {3, 1}).reason == "build.uneven_ground");
+    CHECK(place_building(b, cat, Difficulty::Hero, "fountain", {2, 2}).reason == "build.uneven_ground");
+    CHECK(place_road(b, cat, Difficulty::Hero, {3, 2}).ok());
+}
+
+TEST_CASE("a half slope comes in pairs: an unpaired half is a map error") {
+    std::string err;
+    CHECK_FALSE(parse_text_map({"..2..."}, err, {"000011"}));
+    CHECK(err == "map.half_slope_unpaired");
+    CHECK_FALSE(parse_text_map({"..6..."}, err, {"000011"}));
+    CHECK_FALSE(parse_text_map({"..27.."}, err, {"000011"}));  // upper half rising the other way
+    CHECK_FALSE(parse_text_map({"..26.."}, err, {"000111"}));  // its halves on two levels
+    CHECK(parse_text_map({"..26.."}, err, {"000011"}));
+}
