@@ -26,6 +26,10 @@ Pamięć projektu między sesjami. Nowe wpisy na górze sekcji. Nieaktualne ozna
 - Powód: odpowiedź właściciela "tak" na pytanie o pole położenia (L-135); położenia są cechą naszych map (R-002).
 - Wdrożone: `core/src/scenario.cpp`, `core/src/world.cpp` (`change_opinion` z powodem), `core/src/serialize_atlas.cpp`, `gdext` `get_cities`, `game/scenes/ui/world_map.gd`, `army_world_ui.gd`; położenia w generatorach siedmiu dem. Testy `core/tests/test_world_map.cpp`, `game/tests/test_ui.gd`.
 
+### 2026-11-29: Stoiska: dużo towaru, nieregularnie, chorągwie ze znakiem towaru; obrót do kamery zostaje
+- Polecenie właściciela: "Zostawmy tę zasadę. Proponuję wprowadzić trochę zgiełku i nieregularności towarów - oraz dużej ilości towarów na stoiskach. [...] Dałbym jakieś oflagowanie czym dane stoisko handluje - bardzo fajny klimat w oryginale ma stoisko z oliwą - jest jej dużo, nawet trochę rozlanej" (zrzuty S-013).
+- Decyzja: stoisko staje przodem do kamery, gdy droga jego agory leży za nim (przyjęte); stosy towaru w strefach wokół lady, nieregularne, naczynia przechylone i leżące; chorągiew w kolorze towaru z naszym znakiem; stoisko z oliwą najbogatsze, z kałużą rozlanej oliwy. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 18 punkty 4 i 5a.
+
 ### 2026-11-29: Agora i stoiska; barwne płyty posadzek placów
 - Polecenie właściciela: "Teraz kolejny budynek"; wybór: "Agora (Rekomendacja)".
 - Decyzje wykonawcze: plac agory z barwnym wzorem posadzki w kolorach z rozdz. 2 (fiolet, róż, turkus, zieleń; cztery nowe kamienie palety); stoiska 6 rodzajów (żywność, wełna, oliwa, wino, zbroja, konie) w historiach rodzinny, kupiec z daleka, świąteczny; markiza nad zapasem, lada i towar pod gołym niebem; stoisko staje przodem do kamery, gdy droga jego agory leży za nim (inaczej markiza zasłania towar); towar według `stall_units`. Stoisko z rydwanami (Atlantyda) później. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 18.

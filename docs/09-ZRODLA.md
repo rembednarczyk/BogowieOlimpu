@@ -114,3 +114,8 @@ Potrzebne do zamknięcia pozostałych luk P0 (`docs/gameplay/99-luki.md`: L-001,
 ### S-012: Zdjęcie figurki Hermesa od właściciela (2026-11-29)
 - Typ: zdjęcie współczesnej figurki w kolorze brązu (Hermes w skrzydlatym kapeluszu, z kaduceuszem, w chlamidzie, w skrzydlatych sandałach, z nogą na żółwiu, na cokole z napisem), przesłane w rozmowie jako wzór do przerobienia hermy blokady drogi.
 - Użycie: próba posągu Hermesa przy blokadzie drogi (tylko układ postaci i atrybuty), przerwana; posąg i herma usunięte tego samego dnia (`docs/DECYZJE.md`), z tego źródła nic nie zostało w repo. Zdjęcia nie ma w repo.
+
+### S-013: Zrzuty agory z gry referencyjnej od właściciela (2026-11-29)
+- Typ: trzy zrzuty ekranu gry referencyjnej (agora ze stoiskami, widok miasta), przesłane w rozmowie jako inspiracja do stoisk.
+- Użycie: obejrzane w rozmowie, poza repo; wnioski tylko słowami: stoiska mają nad sobą chorągiew ze znakiem towaru, towaru jest dużo, leży nieregularnie, przy stoisku z oliwą stoi wiele naczyń i trochę oliwy jest rozlane. Kształty, znaki i kolory nasze (`tools/blender/bo_market.py`), `docs/STYL-BUDOWLI.md` rozdz. 18.
+
