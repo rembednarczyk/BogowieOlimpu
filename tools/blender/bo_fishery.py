@@ -611,25 +611,45 @@ def urchin(b, x, y, z, size, rng):
             b.tube_path(_T([root, tip]), t(0.016 * size), "urchin", sides=3, stage=0.96, tint=0.15)
 
 
-def urchin_basket(b, cx, cy, rng, name, seed):
-    """A shallow basket heaped with urchins."""
-    b.prop(name, t(cx - 0.17), t(cy - 0.17), 0, t(cx + 0.17), t(cy + 0.17), t(0.3))
-    b.lathe(t(cx), t(cy), 0, [(t(0.12), 0), (t(0.15), t(0.12)), (t(0.16), t(0.14)), (t(0.13), t(0.14)),
+def urchin_basket(b, cx, cy, rng, name, seed, z0=0.0, top=0.21, layers=4):
+    """A shallow basket heaped with urchins, its foot at `z0` (on the ground, or set on two others' heaps); its box
+    up to the heap's top, so another may sit on it."""
+    b.prop(name, t(cx - 0.17), t(cy - 0.17), t(z0), t(cx + 0.17), t(cy + 0.17), t(z0 + top))
+    b.lathe(t(cx), t(cy), t(z0), [(t(0.12), 0), (t(0.15), t(0.12)), (t(0.16), t(0.14)), (t(0.13), t(0.14)),
                                     (t(0.12), t(0.05))], "hay", sides=16 if b.detail else 6, stage=0.95, tint=0.45)
     g = random.Random(seed)
-    for layer, (z, n, r) in enumerate(((0.05, 6, 0.08), (0.09, 5, 0.06), (0.13, 3, 0.035), (0.16, 1, 0.0))):
+    for layer, (z, n, r) in enumerate(((0.05, 6, 0.08), (0.09, 5, 0.06), (0.13, 3, 0.035), (0.16, 1, 0.0))[:layers]):
         for i in range(n if b.detail else min(n, 1)):
             a = 2 * math.pi * i / max(n, 1) + g.uniform(-0.3, 0.3) + layer
-            urchin(b, cx + r * math.cos(a), cy + r * math.sin(a), z, g.uniform(0.07, 0.09), g)
+            rr = r * g.uniform(0.7, 1.15)
+            urchin(b, cx + rr * math.cos(a), cy + rr * math.sin(a), z0 + z + g.uniform(-0.008, 0.008),
+                   g.uniform(0.07, 0.09), g)
+
+
+def _place_since(b, mark, matrix):
+    """Moves everything built since `mark` by `matrix` (Blender's frame, as bo_hunt._place_since)."""
+    b.bm.faces.ensure_lookup_table()
+    for v in {v for k in range(mark, len(b.bm.faces)) for v in b.bm.faces[k].verts}:
+        v.co = matrix @ v.co
 
 
 def urchin_catch(b, rng):
     """Baskets of urchins on the quay for the loads waiting (up to 5, data/production.json): slot 0 loads 1-4,
     slot 1 the fifth (boot.gd urchin_slots)."""
     code = GD.code("urchins")
-    for k in range(5):
+    # (x, y, foot, heap's layers): heaped by the crane where they come up rinsed, the third set on the first two;
+    # then along the quay westward, as the gatherers put them down (owner, 2026-11-29: not in a row, piled in one
+    # place, as real work leaves them)
+    spots = ((2.36, 0.45, 0.0, 4), (2.02, 0.5, 0.0, 3), (2.21, 0.47, 0.21, 4), (1.64, 0.44, 0.0, 4),
+             (1.02, 0.55, 0.0, 2))
+    for k, (cx, cy, z0, layers) in enumerate(spots):
         b.store = (0, code, k + 1) if k < 4 else (1, code, 1)
-        urchin_basket(b, 0.55 + k * 0.42, 0.45, rng, "urchin basket %d" % k, "urchins %d" % k)
+        mark = b.mark()
+        urchin_basket(b, cx, cy, rng, "urchin basket %d" % k, "urchins %d" % k, z0=z0, layers=layers)
+        if z0 > 0:  # set on two heaps of unlike height: it leans to the lower (the second basket's 3 layers)
+            from mathutils import Matrix
+            at = Matrix.Translation((t(cx), -t(cy), t(z0)))
+            _place_since(b, mark, at @ Matrix.Rotation(-0.12, 4, "Y") @ at.inverted())
     b.store = None
 
 
@@ -687,9 +707,13 @@ def rinsing_crane(b, rng):
     b.log((t(px), t(py), t(0.04)), (t(px), t(py), t(1.55)), t(0.04), sides=8, stage=0.5)
     b.log((t(px), t(py + 0.04), t(1.45)), (t(px), t(ay), t(1.45)), t(0.03), sides=8, stage=0.5)  # its arm north
     b.log((t(px), t(py), t(1.0)), (t(px), t(py - 0.35), t(1.43)), t(0.02), sides=6, stage=0.5)  # a brace
-    b.loop = 1 if b.detail else None
     top, low = 1.42, 0.55
-    b.tube_path(_T([(px, ay, top), (px, ay, low + 0.2)]), t(0.006), "rope", sides=4, stage=0.95)
+    hook = low + 0.27  # where the rope meets the basket's bail
+    b.loop = 2 if b.detail else None  # the rope: paid out with the basket, its whole length from the arm (owner)
+    b.tube_path(_T([(px, ay, top), (px, ay, hook)]), t(0.006), "rope", sides=4, stage=0.95)
+    b.loop = 1 if b.detail else None
+    b.tube_path(_T([(px - 0.115, ay, low + 0.17), (px, ay, hook), (px + 0.115, ay, low + 0.17)]), t(0.005), "rope",
+                sides=4, stage=0.95)  # the bail
     b.lathe(t(px), t(ay), t(low), [(t(0.1), 0), (t(0.13), t(0.16)), (t(0.12), t(0.18)), (t(0.1), t(0.04))], "hay",
             sides=14 if b.detail else 6, stage=0.95, tint=0.5)
     if b.detail:
@@ -699,13 +723,22 @@ def rinsing_crane(b, rng):
     b.loop = None
     if not b.detail:
         return
-    drop = low - (WATER - 0.08)  # down until the basket is under the water
+    drop = low - (WATER - 0.5)  # down until the basket's rim is 30 cm under the water (owner, 2026-11-29: deeper)
+    length = top - hook
 
     def pose(time):
         tt = time % URCHIN_PERIOD
         f = (lambda u: u * u * (3 - 2 * u))
-        d = f(min(tt / 1.4, 1.0)) if tt < 2.0 else 1.0 - f(min((tt - 2.0) / 1.4, 1.0))
-        return {1: Matrix.Translation((0.0, 0.0, -t(drop) * d))}
+        if tt < 1.3:
+            d = f(tt / 1.3)
+        elif tt < 2.2:  # under the water, jerked up and down to rinse
+            d = 1.0 - 0.05 * math.sin(math.pi * 2 * (tt - 1.3) / 0.45) ** 2
+        else:
+            d = 1.0 - f(min((tt - 2.2) / 1.3, 1.0))
+        down = t(drop) * d
+        rope = Matrix.Translation((0, 0, t(top))) @ Matrix.Diagonal((1, 1, (length + drop * d) / length, 1)) \
+            @ Matrix.Translation((0, 0, -t(top)))
+        return {1: Matrix.Translation((0.0, 0.0, -down)), 2: rope}
     b.loop_anim = (URCHIN_PERIOD, pose)
     b.loop_allow = ("crane post", "quay")
 
