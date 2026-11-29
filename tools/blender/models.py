@@ -1352,6 +1352,11 @@ def fishery(b, rng, story=None):
     _FI.build(b, rng, story or "smoke", _room)
 
 
+@model("fishery_boat", "fishery", "łódź rybacka na połowie (spacerujący rybak): kadłub, maszt z reją, żagiel rozwijany pasami i wypełniany wiatrem w pętli")
+def fishery_boat(b, rng):
+    _FI.fishing_boat(b, rng)
+
+
 for _story, _note in _FI.STORIES.items():
     MODELS["fishery_" + _story] = ((lambda b, rng, story=_story: fishery(b, rng, story)),
                                    "fishery", MODELS["fishery"][2] + "; historia: " + _note)

@@ -177,6 +177,76 @@ def real_fish(b, x, y, z, size, rng, pose="lie", yaw=0.0, tilt=0.0):
     H._place_since(b, m, place)
 
 
+SAIL_STAGES = 5  # the unfurled sail in strips from the yard down, their build stages 0.91, 0.93 ... (the boat's walker)
+SAIL_PERIOD = 3.0  # a gust (s)
+
+
+def rig(b, x0, x1, yc, zt, rng, furled=True):
+    """A fishing boat's rig (owner 2026-11-29: a wide sail on one yard): a mast stepped a little forward of
+    amidships, its yard across the boat near the top on a halyard, the sail furled along the yard and tied
+    (furled), or set (not furled): strips of linen from the yard down, bellied forward by the wind, a red band
+    across them, sheets from its foot to the stern; each strip its own build stage (it unfurls as the walker's
+    build rises, boot.gd) and its own loop group (it fills and slackens in the gusts). Returns the mast's x and the
+    yard's height."""
+    L = x1 - x0
+    mx = x0 + 0.58 * L
+    top = zt + 1.85
+    yz = top - 0.14
+    half = 0.95  # the yard's half length: a wide sail
+    b.log((t(mx), t(yc), t(zt - 0.3)), (t(mx), t(yc), t(top)), t(0.035), sides=10 if b.detail else 5, stage=0.9,
+          tint=0.55)
+    b.lathe(t(mx), t(yc), t(top), [(t(0.04), 0), (t(0.0), t(0.05))], "dark_wood", sides=8, stage=0.9)  # its truck
+    if furled:  # moored: the yard lowered along her, fore and aft, the sail furled on it and tied with gaskets
+        yz = zt + 0.55
+        b.tube_path(_T([(mx - half * 0.9, yc, yz - 0.03), (mx, yc, yz), (mx + half * 0.7, yc, yz - 0.02)]), t(0.024),
+                    "wood", sides=8 if b.detail else 4, stage=0.9, tint=0.5)
+        b.tube_path(_T([(mx - half * 0.85 + 1.5 * half * k / 10, yc, yz - 0.075 + 0.01 * math.sin(math.pi * k / 10))
+                        for k in range(11)]), t(0.05), "linen", sides=10 if b.detail else 5, stage=0.9, tint=0.7)
+        if b.detail:
+            for k in range(1, 8):
+                b.tube_path(_T([(mx - half * 0.85 + 1.5 * half * k / 8, yc + 0.056 * math.cos(a), yz - 0.075 + 0.056 *
+                                 math.sin(a)) for a in [2 * math.pi * i / 10 for i in range(11)]]), t(0.007), "rope",
+                            sides=4, stage=0.9, caps=False)
+            b.tube_path(_T([(mx + 0.03, yc, top - 0.02), (mx + 0.03, yc, yz + 0.03)]), t(0.006), "rope", sides=4,
+                        stage=0.9)  # the halyard
+        return mx, yz
+    b.tube_path(_T([(mx - half * 0.05, yc - half, yz - 0.03), (mx, yc, yz), (mx - half * 0.05, yc + half, yz - 0.03)]),
+                t(0.024), "wood", sides=8 if b.detail else 4, stage=0.9, tint=0.5)  # the yard, its arms drooping
+    if b.detail:
+        b.tube_path(_T([(mx + 0.03, yc, top - 0.02), (mx + 0.03, yc, yz + 0.03)]), t(0.006), "rope", sides=4, stage=0.9)
+        for side in (-1, 1):  # the stays to the bow and the stern
+            b.tube_path(_T([(mx, yc, top - 0.05), (x1 - 0.1 if side > 0 else x0 + 0.1, yc, zt + 0.05)]), t(0.005),
+                        "rope", sides=4, stage=0.9)
+    import bmesh
+    from bo_asset import STILL
+    H = 1.3  # the sail's height under the yard
+    cols, per = (12, 3) if b.detail else (4, 1)
+    def at(u, v):  # u across (0..1, south to north side), v down (0..1)
+        belly = 0.26 * math.sin(math.pi * u) * math.sin(math.pi * (0.15 + 0.85 * v))
+        return (mx + 0.03 + belly + 0.08 * v, yc - half * 0.95 * (1 - 0.06 * v) * (1 - 2 * u), yz - 0.05 - H * v)
+    for k in range(SAIL_STAGES):
+        b.loop = k + 1 if b.detail else None
+        part = "cloth" if k == 2 else "linen"  # a red band across the sail
+        vs = [[b.bm.verts.new((t(p_[0]), -t(p_[1]), t(p_[2]))) for p_ in
+               [at(c / cols, (k + r / per) / SAIL_STAGES) for c in range(cols + 1)]] for r in range(per + 1)]
+        faces = []
+        for r in range(per):
+            for c in range(cols):
+                q = [vs[r][c], vs[r][c + 1], vs[r + 1][c + 1], vs[r + 1][c]]
+                faces.append(b.bm.faces.new(q))
+        dup = bmesh.ops.duplicate(b.bm, geom=faces)
+        back = [g for g in dup["geom"] if isinstance(g, bmesh.types.BMFace)]
+        bmesh.ops.reverse_faces(b.bm, faces=back)
+        b._tag(faces + back, part, 0.91 + 0.02 * k, False, False, STILL, (0, 0), 0.6 if part == "linen" else 0.45)
+    b.loop = None
+    if b.detail:  # the sheets from the sail's foot corners aft (shown once it is set)
+        for u in (0.0, 1.0):
+            p_ = at(u, 1.0)
+            fs = b.tube_path(_T([p_, (x0 + 0.25, yc + (p_[1] - yc) * 0.5, zt + 0.02)]), t(0.005), "rope", sides=4,
+                             stage=0.99)
+    return mx, yz
+
+
 def fish(b, x, y, z, size, rng, hang=True):
     """The fish of the racks and vats: hung by the tail (x, y, z its tail) or lying along x."""
     if hang:
@@ -270,7 +340,7 @@ def boats(b, rng):
     bx0, bx1, by = BOAT
     b.store = (1, fish_, 1)
     zk = WATER - 0.1  # her keel 10 cm under the water: half her side above it (owner 2026-11-29: she sat too low)
-    b.prop("moored boat", t(bx0 - 0.02), t(by - 0.45), t(zk - 0.02), t(bx1 + 0.02), t(by + 0.45), t(zk + 0.6))
+    b.prop("moored boat", t(bx0 - 0.02), t(by - 0.45), t(zk - 0.02), t(bx1 + 0.02), t(by + 0.45), t(zk + 0.4 + 1.95))
     hull(b, bx0, bx1, by, zk, 0.8, 0.4, "wood", tint=0.45, sections=32 if b.detail else 8, around=16 if b.detail else 4)
     hull(b, bx0, bx1, by, zk, 0.8, 0.4, "wood", frame="keel")
     if b.detail:
@@ -282,6 +352,7 @@ def boats(b, rng):
         boat_dressing(b, bx0, bx1, by, zk + 0.4, rng)
         b.tube_path(_T([(bx1 - 0.15, by + 0.3, zk + 0.45), (2.92, -0.1, 0.05), (2.95, 0.06, 0.25)]), t(0.008), "rope",
                     sides=4, stage=0.96)  # her rope to the bollard
+    rig(b, bx0, bx1, by, zk + 0.4, rng, furled=True)  # her sail furled on its yard (it is set when she sails)
     b.store = None
 
 
@@ -355,57 +426,146 @@ def story(b, rng, name):
         for k in range(6 if b.detail else 2):  # the embers under it, a little smoke-black on the posts' feet
             b.cbox(t(2.95 + rng.uniform(0, 0.45)), t(3.3 + rng.uniform(0, 0.35)), 0, t(0.07), t(0.07),
                    t(rng.uniform(0.03, 0.07)), t(0.01), ("flower_red", "dark_wood", "ochre")[k % 3], stage=0.95)
-    elif name == "shrine":  # Poseidon's altar (owner 2026-11-29: a better altar and fish): a step, a moulded die,
-        # horns at its corners, embers on its top; a fish offered on a bronze dish, shells, a jug; his trident by it
-        b.solid("altar", t(2.8), t(3.15), 0, t(3.42), t(3.75), t(0.72), block="altar")
-        b.cbox(t(2.8), t(3.15), 0, t(0.62), t(0.6), t(0.08), t(0.015), "stone", stage=0.4, tint=0.45)  # its step
-        b.cbox(t(2.86), t(3.21), t(0.08), t(0.5), t(0.48), t(0.05), t(0.012), "stone_cool", stage=0.41, tint=0.6)  # base
-        b.cbox(t(2.9), t(3.25), t(0.13), t(0.42), t(0.4), t(0.5), t(0.01), "stone_cool", stage=0.42, tint=0.5)  # die
-        b.cbox(t(2.86), t(3.21), t(0.63), t(0.5), t(0.48), t(0.05), t(0.012), "stone_cool", stage=0.43, tint=0.6)  # cornice
-        b.cbox(t(2.88), t(3.23), t(0.68), t(0.46), t(0.44), t(0.04), t(0.01), "marble", stage=0.44)  # its top
-        for hx in (2.92, 3.3):  # the horns at its corners
-            for hy in (3.27, 3.63):
+    elif name == "shrine":  # Poseidon's altar (owner 2026-11-29): north of the yard by the water, its face to the
+        # sea (the model's north turns to the water: the player sees its key and trident from the water side). A step,
+        # a moulded die, horns at its corners, embers on its top; a fish on a bronze dish, shells, a jug; his trident.
+        ax0, ay0, ax1, ay1 = 2.95, 0.55, 3.57, 1.15  # the step
+        b.solid("altar", t(ax0), t(ay0), 0, t(ax1), t(ay1), t(0.72), block="altar")
+        b.cbox(t(ax0), t(ay0), 0, t(0.62), t(0.6), t(0.08), t(0.015), "stone", stage=0.4, tint=0.45)
+        b.cbox(t(ax0 + 0.06), t(ay0 + 0.06), t(0.08), t(0.5), t(0.48), t(0.05), t(0.012), "stone_cool", stage=0.41, tint=0.6)
+        b.cbox(t(ax0 + 0.1), t(ay0 + 0.1), t(0.13), t(0.42), t(0.4), t(0.5), t(0.01), "stone_cool", stage=0.42, tint=0.5)
+        b.cbox(t(ax0 + 0.06), t(ay0 + 0.06), t(0.63), t(0.5), t(0.48), t(0.05), t(0.012), "stone_cool", stage=0.43, tint=0.6)
+        b.cbox(t(ax0 + 0.08), t(ay0 + 0.08), t(0.68), t(0.46), t(0.44), t(0.04), t(0.01), "marble", stage=0.44)
+        for hx in (ax0 + 0.12, ax0 + 0.5):  # the horns at its corners
+            for hy in (ay0 + 0.12, ay0 + 0.48):
                 b.lathe(t(hx), t(hy), t(0.72), [(t(0.035), 0), (t(0.02), t(0.05)), (t(0.0), t(0.075))], "marble",
                         sides=12, stage=0.45)
+        fy = ay0 + 0.1  # the die's north face
         if b.detail:
-            D.meander(b, 2.92, 3.655, 0.38, 0.52, along_x=True, outward=1, unit=0.035, part="blue_paint", stage=0.45)
-            for dy in (-0.05, 0.0, 0.05):  # a trident painted on its face, under the key
-                b.box(t(3.11 + dy), t(3.652), t(0.24 + (0.04 if dy == 0 else 0.0)), t(0.012), t(0.004), t(0.16),
+            D.meander(b, ax0 + 0.12, fy - 0.005, 0.38, 0.52, along_x=True, outward=-1, unit=0.035, part="blue_paint",
+                      stage=0.45)
+            cx = ax0 + 0.31  # a trident painted on its north face, under the key
+            for dx in (-0.05, 0.0, 0.05):
+                b.box(t(cx + dx - 0.006), t(fy - 0.004), t(0.28 + (0.04 if dx == 0 else 0.0)), t(0.012), t(0.004), t(0.16),
                       "blue_paint", stage=0.46)
-            b.box(t(3.05), t(3.652), t(0.24), t(0.13), t(0.004), t(0.012), "blue_paint", stage=0.46)
-            b.box(t(3.105), t(3.652), t(0.14), t(0.012), t(0.004), t(0.12), "blue_paint", stage=0.46)
-        b.prop("offerings", t(2.92), t(3.27), t(0.72), t(3.36), t(3.6), t(0.86))
-        b.lathe(t(3.02), t(3.42), t(0.72), [(t(0.06), 0), (t(0.11), t(0.02)), (t(0.12), t(0.03)), (t(0.1), t(0.03)),
-                                            (t(0.0), t(0.025))], "bronze", sides=20, stage=0.95)  # the dish
-        real_fish(b, 3.02, 3.42, 0.775, 0.22, rng, yaw=0.3)
-        for k in range(5):  # embers on the hearth at its back, ash round them
-            b.cbox(t(3.18 + rng.uniform(0, 0.1)), t(3.3 + rng.uniform(0, 0.08)), t(0.72), t(0.04), t(0.04),
+            b.box(t(cx - 0.065), t(fy - 0.004), t(0.28), t(0.13), t(0.004), t(0.012), "blue_paint", stage=0.46)
+            b.box(t(cx - 0.006), t(fy - 0.004), t(0.16), t(0.012), t(0.004), t(0.12), "blue_paint", stage=0.46)
+        b.prop("offerings", t(ax0 + 0.12), t(ay0 + 0.12), t(0.72), t(ax0 + 0.5), t(ay0 + 0.48), t(0.86))
+        dx_, dy_ = ax0 + 0.24, ay0 + 0.3  # the dish (owner 2026-11-29: it was missing): a shallow bronze bowl, its rim
+        b.lathe(t(dx_), t(dy_), t(0.721), [(t(0.0), 0), (t(0.06), 0), (t(0.1), t(0.022)), (t(0.115), t(0.035)),
+                                            (t(0.105), t(0.04)), (t(0.09), t(0.03)), (t(0.05), t(0.016)), (t(0.0), t(0.014))],
+                "bronze", sides=24, stage=0.95, tint=0.6)
+        real_fish(b, dx_, dy_, 0.765, 0.2, rng, yaw=1.3)
+        for k in range(5):  # embers on the hearth at its back (south)
+            b.cbox(t(ax0 + 0.36 + rng.uniform(0, 0.08)), t(ay0 + 0.3 + rng.uniform(0, 0.12)), t(0.72), t(0.04), t(0.04),
                    t(rng.uniform(0.015, 0.03)), t(0.006), ("flower_red", "dark_wood", "ochre")[k % 3], stage=0.96)
-        for k, (sx, sy) in enumerate(((3.2, 3.5), (3.27, 3.53), (3.15, 3.55))):  # scallop shells, ribbed
+        for k, (sx, sy) in enumerate(((ax0 + 0.16, ay0 + 0.16), (ax0 + 0.22, ay0 + 0.14), (ax0 + 0.42, ay0 + 0.17))):
             b.lathe(t(sx), t(sy), t(0.72), [(t(0.035), 0), (t(0.02), t(0.012)), (t(0.0), t(0.015))], "marble",
                     sides=20, stage=0.96, tint=0.75, shape=lambda a: 1.0 + 0.12 * abs(math.sin(5 * a)))
-        b.prop("trident", t(3.45), t(3.3), 0, t(3.62), t(3.6), t(1.78))
-        b.log((t(3.55), t(3.45), t(0.0)), (t(3.5), t(3.45), t(1.5)), t(0.016), sides=8, stage=0.95)
-        b.tube_path(_T([(3.5, 3.36, 1.5), (3.5, 3.54, 1.5)]), t(0.012), "bronze", sides=6, stage=0.95)  # its crossbar
+        b.prop("trident", t(ax1 + 0.02), t(ay0 + 0.1), 0, t(ax1 + 0.18), t(ay0 + 0.5), t(1.78))
+        tx = ax1 + 0.1
+        b.log((t(tx + 0.03), t(ay0 + 0.3), t(0.0)), (t(tx), t(ay0 + 0.3), t(1.5)), t(0.016), sides=8, stage=0.95)
+        b.tube_path(_T([(tx, ay0 + 0.21, 1.5), (tx, ay0 + 0.39, 1.5)]), t(0.012), "bronze", sides=6, stage=0.95)
         for dy in (-0.09, 0.0, 0.09):  # three prongs, barbed at their tips
             top = 1.74 if dy == 0 else 1.68
-            b.tube_path(_T([(3.5, 3.45 + dy, 1.5), (3.5, 3.45 + dy * 1.05, top)]), t(0.009), "bronze", sides=6, stage=0.95)
-            b.tube_path(_T([(3.5, 3.45 + dy * 1.05, top), (3.5, 3.45 + dy * 1.05 + 0.02, top - 0.04)]), t(0.006),
+            b.tube_path(_T([(tx, ay0 + 0.3 + dy, 1.5), (tx, ay0 + 0.3 + dy * 1.05, top)]), t(0.009), "bronze", sides=6,
+                        stage=0.95)
+            b.tube_path(_T([(tx, ay0 + 0.3 + dy * 1.05, top), (tx, ay0 + 0.32 + dy * 1.05, top - 0.04)]), t(0.006),
                         "bronze", sides=5, stage=0.95)
-        D.hydria(b, 2.68, 3.86, scale=0.42, rng=rng, name="libation jug")
-    else:  # salt: vats of fish salting, jars of fish sauce, a heap of salt
-        b.prop("salting vats", t(2.75), t(3.15), 0, t(3.6), t(3.85), t(0.55))
-        for vx in (2.95, 3.38):
-            b.cbox(t(vx - 0.18), t(3.22), 0, t(0.36), t(0.56), t(0.42), t(0.02), "stone", stage=0.4, tint=0.5)
-            b.box(t(vx - 0.13), t(3.27), t(0.3), t(0.26), t(0.46), t(0.1), "oil", stage=0.95)
+        D.hydria(b, 3.25, 1.4, scale=0.42, rng=rng, name="libation jug")
+    else:  # salt (owner 2026-11-29: more detail): two hollow stone vats of fish in brine under salt, a gutting
+        # table with fish, a knife and a basket of guts; jars of fish sauce in a rack; a heap of salt with its scoop, a sack
+        b.prop("salting vats", t(2.76), t(3.16), 0, t(3.62), t(3.84), t(0.5))
+        for vx in (2.97, 3.41):  # each a stone tank: floor and four walls, brine inside, fish lying in it, salt on them
+            x0, y0, x1, y1 = vx - 0.2, 3.18, vx + 0.2, 3.82
+            b.cbox(t(x0), t(y0), 0, t(x1 - x0), t(y1 - y0), t(0.11), t(0.015), "stone", stage=0.4, tint=0.45)
+            for wx0, wy0, wx1, wy1 in ((x0, y0, x1, y0 + 0.07), (x0, y1 - 0.07, x1, y1), (x0, y0 + 0.07, x0 + 0.07, y1 - 0.07),
+                                       (x1 - 0.07, y0 + 0.07, x1, y1 - 0.07)):
+                b.cbox(t(wx0), t(wy0), t(0.11), t(wx1 - wx0), t(wy1 - wy0), t(0.33), t(0.012), "stone", stage=0.41,
+                       tint=0.5)
+            b.box(t(x0 + 0.07), t(y0 + 0.07), t(0.11), t(x1 - x0 - 0.14), t(y1 - y0 - 0.14), t(0.24), "oil", stage=0.95)
             if b.detail:
-                for i in range(3):
-                    fish(b, vx - 0.1, 3.35 + 0.12 * i, 0.38, 0.2, rng, hang=False)
-        for k, (jx, jy) in enumerate(((3.1, 1.3), (3.48, 1.35), (3.3, 1.72))):  # jars by the net, clear of the stocks
-            D.amphora(b, jx, jy, scale=0.7, rng=rng, name="sauce jar %d" % k)
-        b.prop("salt", t(3.25), t(2.0), 0, t(3.6), t(2.4), t(0.25))
-        b.lathe(t(3.42), t(2.2), 0, [(t(0.16), 0), (t(0.1), t(0.12)), (t(0.0), t(0.2))], "linen", sides=12, stage=0.95,
-                tint=0.8)
+                g = random.Random("vat %.2f" % vx)
+                for k in range(6):  # fish in the brine, every way, half under it
+                    real_fish(b, vx + g.uniform(-0.05, 0.05), 3.3 + k * 0.08, 0.36, g.uniform(0.18, 0.22), g,
+                              yaw=g.uniform(-0.5, 0.5) + (math.pi if k % 2 else 0.0), tilt=g.uniform(-0.3, 0.3))
+                for k in range(10):  # a crust of coarse salt over them
+                    b.cbox(t(vx + g.uniform(-0.11, 0.09)), t(3.27 + g.uniform(0, 0.46)), t(0.38), t(0.03), t(0.03), t(0.012),
+                           t(0.004), "linen", stage=0.96, tint=0.85)
+        # The gutting table south of the window.
+        b.prop("gutting table", t(2.78), t(2.25), 0, t(3.62), t(2.75), t(0.95))
+        for tx in (2.84, 3.5):
+            for ty in (2.3, 2.64):
+                b.box(t(tx), t(ty), 0, t(0.06), t(0.06), t(0.72), "dark_wood", stage=0.9, tint=0.4)
+        b.cbox(t(2.8), t(2.27), t(0.72), t(0.8), t(0.46), t(0.06), t(0.01), "wood", stage=0.9, tint=0.55)
+        if b.detail:
+            for k in range(3):
+                real_fish(b, 2.98 + k * 0.17, 2.48 + 0.03 * k, 0.805, 0.22, rng, yaw=1.57 + 0.2 * k)
+            b.box(t(3.42), t(2.35), t(0.785), t(0.14), t(0.02), t(0.006), "iron", stage=0.96)  # the knife's blade
+            b.box(t(3.36), t(2.345), t(0.78), t(0.07), t(0.03), t(0.015), "dark_wood", stage=0.96)  # its handle
+            b.lathe(t(3.45), t(2.58), t(0.78), [(t(0.05), 0), (t(0.07), t(0.05)), (t(0.06), t(0.05))], "hay", sides=12,
+                    stage=0.95)  # a little basket of guts
+            b.lathe(t(3.45), t(2.58), t(0.82), [(t(0.055), 0), (t(0.0), t(0.006))], "meat", sides=12, stage=0.96)
+        # Jars of fish sauce in a wooden rack north of the window, by the net.
+        b.prop("jar rack", t(2.9), t(1.2), 0, t(3.5), t(1.62), t(0.85))  # clear of the net's sway
+        for rx in (2.93, 3.42):
+            b.box(t(rx), t(1.22), 0, t(0.05), t(0.38), t(0.7), "dark_wood", stage=0.9, tint=0.4)
+        for z in (0.25, 0.62):
+            b.box(t(2.93), t(1.23), t(z), t(0.54), t(0.04), t(0.04), "wood", stage=0.9)
+            b.box(t(2.93), t(1.55), t(z), t(0.54), t(0.04), t(0.04), "wood", stage=0.9)
+        for k in range(3):  # leaning in the rack, their pointed feet in the lower bar's notch
+            ax = 3.05 + k * 0.16
+            b.lathe(t(ax), t(1.4), t(0.04), [(t(0.0), 0), (t(0.03), t(0.06)), (t(0.09), t(0.24)), (t(0.1), t(0.4)),
+                                             (t(0.06), t(0.58)), (t(0.03), t(0.64)), (t(0.035), t(0.7))], "roof_tile",
+                    sides=16 if b.detail else 6, stage=0.95, tint=0.4 + 0.1 * k)
+            if b.detail:
+                b.tube_path(_T([(ax - 0.03, 1.4, 0.62), (ax - 0.07, 1.4, 0.66), (ax - 0.05, 1.4, 0.5)]), t(0.009),
+                            "roof_tile", sides=5, stage=0.95, tint=0.4)
+        b.prop("salt", t(3.2), t(1.75), 0, t(3.62), t(2.15), t(0.42))
+        b.lathe(t(3.4), t(1.95), 0, [(t(0.19), 0), (t(0.14), t(0.1)), (t(0.06), t(0.2)), (t(0.0), t(0.24))], "linen",
+                sides=20 if b.detail else 8, stage=0.95, tint=0.85, shape=lambda a: 1.0 + 0.05 * math.sin(7 * a))
+        b.log((t(3.28), t(1.86), t(0.12)), (t(3.12 + 0.12), t(1.8), t(0.36)), t(0.012), sides=5, stage=0.96)  # its scoop
+        D.sack(b, 2.98, 1.93, scale=0.7, rng=rng, name="salt sack bag")
+
+
+def fishing_boat(b, rng):
+    """The boat out fishing (the fisherman walker, boot.gd): her hull and her rig with the sail set, centred on the
+    plot (x 0.9-3.1 m, bow east). Everything but the sail stands from the walker's start (stage 0.5); the sail's
+    strips come one by one as boot.gd raises its build from 0.9 to 1 (it unfurls), then fill and slacken in the
+    wind: groups 1-5 of the work loop, each swinging about the yard, the lower ones more."""
+    from mathutils import Matrix, Vector
+    b.water_north = 0.0
+    x0, x1, yc = 0.9, 3.1, 2.0
+    zk = WATER - 0.1
+    b.prop("boat", t(x0 - 0.02), t(yc - 0.45), t(zk - 0.02), t(x1 + 0.02), t(yc + 0.45), t(zk + 0.6))
+    hull(b, x0, x1, yc, zk, 0.8, 0.4, "wood", tint=0.45, sections=32 if b.detail else 8, around=16 if b.detail else 4)
+    hull(b, x0, x1, yc, zk, 0.8, 0.4, "wood", frame="keel")
+    if b.detail:
+        for s_ in (-1, 1):
+            pts = [(x0 + (x1 - x0) * f, yc + s_ * (0.4 * math.sin(math.pi * f) ** 0.7 + 0.005),
+                    zk + 0.4 + 0.12 * (2 * f - 1) ** 2 - 0.05) for f in [i / 20 for i in range(2, 19)]]
+            b.tube_path(_T(pts), t(0.02), "blue_paint", sides=6, stage=0.95, caps=False)
+        boat_dressing(b, x0, x1, yc, zk + 0.4, rng)
+    b.prop("mast", t(x0 + 0.58 * (x1 - x0) - 0.06), t(yc - 0.98), t(zk + 0.6), t(x0 + 0.58 * (x1 - x0) + 0.06),
+           t(yc + 0.98), t(zk + 0.4 + 1.95))
+    m = b.mark()
+    for f in b.bm.faces:  # all of her from the start, but the sail
+        for lp in f.loops:
+            col = lp[b.col]
+            lp[b.col] = (min(col[0], 0.5), col[1], col[2], col[3])
+    mx, yz = rig(b, x0, x1, yc, zk + 0.4, rng, furled=False)
+    if not b.detail:
+        return
+    pivot = Vector((t(mx), 0.0, t(yz - 0.05)))
+
+    def pose(time):
+        out = {}
+        for k in range(SAIL_STAGES):
+            a = math.radians(4 + 2.5 * k) * (0.55 + 0.45 * math.sin(2 * math.pi * time / SAIL_PERIOD - 0.5 * k))
+            out[k + 1] = Matrix.Translation(pivot) @ Matrix.Rotation(-a, 4, "Y") @ Matrix.Translation(-pivot)
+        return out
+    b.loop_anim = (SAIL_PERIOD, pose)
+    b.loop_allow = ("mast", "boat")
 
 
 STORIES = {"smoke": "wędzarnia: ruszt z rybami nad żarem",

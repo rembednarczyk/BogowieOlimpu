@@ -982,6 +982,14 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 # a turn by k quarters takes the model's north to north, west, south, east for k = 0..3.
 const COAST_MODELS := ["fishery"]
 
+# A boat's turn about +Y for its heading (the walker's dir 0 N, 1 E, 2 S, 3 W): the model's bow is its +x.
+static func boat_heading(dir: int) -> float:
+	return [PI / 2.0, 0.0, -PI / 2.0, PI][clampi(dir, 0, 3)]
+
+# Her sail's build after she sets out: 0.9 furled, 1 set; its 5 strips (stages 0.91 ... 0.99) come one by one.
+static func sail_build(seconds: float) -> float:
+	return 0.9 + 0.1 * clampf(seconds / SAIL_UNFURL_S, 0.0, 1.0)
+
 static func water_turn(rotation: int) -> int:
 	return (4 - rotation) % 4
 
@@ -1339,7 +1347,23 @@ func _redraw_track_at(x: int, y: int) -> void:
 	building_nodes.erase(id)
 	_add_building(e)
 
+# The fisherman sails his boat (tools/blender/bo_fishery.py fishing_boat, docs/STYL-BUDOWLI.md ch. 25): her model
+# instead of a walker's capsule, her bow along her heading; her sail unfurls strip by strip as her build rises from
+# 0.9 to 1 over SAIL_UNFURL_S after she sets out, then fills and slackens in the wind (her work loop).
+const BOAT_WALKERS := {"fisherman": "fishery_boat"}
+const SAIL_UNFURL_S := 2.5
+
 func _add_walker(id: int, type: String) -> void:
+	if BOAT_WALKERS.has(type) and _model(BOAT_WALKERS[type]) != null:
+		var boat := MeshInstance3D.new()
+		boat.mesh = _model(BOAT_WALKERS[type])
+		boat.material_override = _model_material(BOAT_WALKERS[type])
+		boat.set_instance_shader_parameter("build", 0.9)
+		boat.set_instance_shader_parameter("working", 1.0)
+		boat.set_meta("boat", Time.get_ticks_msec())
+		add_child(boat)
+		walker_nodes[id] = boat
+		return
 	var node := MeshInstance3D.new()
 	var capsule := CapsuleMesh.new()
 	capsule.radius = 0.18
@@ -1361,6 +1385,12 @@ func _sync_walkers() -> void:
 			node = walker_nodes[w["id"]]
 		# Entered the current tile at progress 0; approximate the next tile by the last direction.
 		var p: Vector2 = Vector2(w["x"] + 0.5, w["y"] + 0.5) + STEP[w["dir"]] * clampf(w["progress"], 0.0, 1.0) * 0.5
+		if node.has_meta("boat"):  # her bow (the model's +x) to her heading: N, E, S, W; her middle at the point
+			var basis := Basis(Vector3.UP, boat_heading(int(w["dir"])))
+			node.transform = Transform3D(basis, Vector3(p.x, 0, p.y) - basis * Vector3(1, 0, 1))
+			var since := (Time.get_ticks_msec() - int(node.get_meta("boat"))) / 1000.0
+			node.set_instance_shader_parameter("build", sail_build(since))
+			continue
 		node.position = Vector3(p.x, 0.35, p.y)
 
 func _build_environment() -> void:

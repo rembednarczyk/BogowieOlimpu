@@ -524,6 +524,13 @@ func _process(_d: float) -> bool:
 		"the fishery's states: the boat in 4 stages with its timber used up, moored with fish, out")
 	check(game.water_turn(0) == 0 and game.water_turn(1) == 3 and game.water_turn(2) == 2 and game.water_turn(3) == 1,
 		"a fishery's model turns its north to the water: N, E, S, W")
+	# The fisherman's boat (ch. 25): her model and loop (the sail in the wind, 3 s), her heading, her sail unfurling.
+	check(game._model("fishery_boat") != null and game._model_material("fishery_boat").get_shader_parameter("loop_len") == 72,
+		"the fishing boat's model and her sail's loop of 72 frames")
+	check(is_equal_approx(game.boat_heading(1), 0.0) and is_equal_approx(game.boat_heading(0), PI / 2.0)
+		and is_equal_approx(game.boat_heading(3), PI), "a boat's bow to her heading")
+	check(is_equal_approx(game.sail_build(0.0), 0.9) and is_equal_approx(game.sail_build(game.SAIL_UNFURL_S), 1.0)
+		and game.sail_build(1.0) > 0.92 and game.sail_build(1.0) < 0.97, "her sail unfurls strip by strip after she sets out")
 	# Agoras and stalls (docs/STYL-BUDOWLI.md ch. 18): every model and its far view; a stall's goods from its units;
 	# each agora's road lane (the model's x 4-6 m) on the road; each stall turned to its road, or to the camera.
 	for kind in ["common_agora", "grand_agora"]:

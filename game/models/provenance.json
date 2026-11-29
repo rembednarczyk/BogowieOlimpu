@@ -1220,6 +1220,30 @@
   "license": "własny (R-017)",
   "note": "łowisko: chata rybaków pod strzechą, nabrzeże z kamienia, pomost nad wodą, łódź na pochylni lub przy pomoście, kosze ryb, sieć suszona w pętli pracy"
  },
+ "fishery_boat.glb": {
+  "building": "fishery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "łódź rybacka na połowie (spacerujący rybak): kadłub, maszt z reją, żagiel rozwijany pasami i wypełniany wiatrem w pętli"
+ },
+ "fishery_boat_lod1.glb": {
+  "building": "fishery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "łódź rybacka na połowie (spacerujący rybak): kadłub, maszt z reją, żagiel rozwijany pasami i wypełniany wiatrem w pętli"
+ },
  "fishery_lod1.glb": {
   "building": "fishery",
   "footprint": [

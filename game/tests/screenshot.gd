@@ -355,9 +355,18 @@ func _build_view() -> void:
 				node._set_look(mi, {"age_days": 40, "workers": 10})
 				if row < 2:
 					mi.set_instance_shader_parameter("store", node.fishery_slots(states[i][0], states[i][1], states[i][2]))
+		for i in 3:  # the boat out fishing, her sail furled, half set, set (her build 0.9, 0.95, 1)
+			var boat := MeshInstance3D.new()
+			boat.mesh = node._model("fishery_boat")
+			boat.material_override = node._model_material("fishery_boat")
+			boat.position = Vector3(1 + i * 2.8, 0, 50)
+			node.add_child(boat)
+			boat.set_instance_shader_parameter("build", [0.9, 0.95, 1.0][i])
+			boat.set_instance_shader_parameter("working", 1.0)
+			boat.set_instance_shader_parameter("loop_at", 0.8 * i)
 		if zoom == 0.0:
-			node.cam_target = Vector3(4.8, 0, 44.5)
-			node.cam.size = 10.0
+			node.cam_target = Vector3(4.8, 0, 46.0)
+			node.cam.size = 11.5
 			node._place_camera()
 	elif build_view == 24:  # the expansion's hunting lodges (tools/blender/bo_hunt.py, prey "deer", docs/STYL-BUDOWLI.md
 		# ch. 24): the three stories at work, their carts with venison and pork 4+2, 2+0, 1+3; far views; ruins
