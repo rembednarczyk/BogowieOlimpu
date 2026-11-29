@@ -11,6 +11,8 @@ Each material:
   density    kg/m³ (a piece's weight: its size x the class's fill x this)
   coat       True: laid over other pieces (plaster, paint, mortar): built thin as it is, it goes with what it lies on
              when it falls, and only then counts as its thickness (the wall behind it)
+  only       "plant" or "food": a material of that thing only (a flower, a fruit, a fish), laid only inside a function
+             marked bo_asset.makes(...) or `with b.making(...)`, or as a good or a store (B-036)
   tears      True: a sheet that tears and burns through when the building is damaged or on fire (thatch, cloth,
              hides, hay, wool): building.gdshader's `soft` list, kept equal to it by check_models.py
   shape      what a piece of it is, in words (for the style guide)
@@ -63,24 +65,24 @@ MATERIALS = {
     "rope": dict(cls="soft", thickness=0.02, density=600, coat=False, shape="a rope, a cord"),
     "leaves": dict(cls="soft", thickness=0.003, density=600, coat=False, shape="leaves, a vine, ivy"),
     "grass": dict(cls="soft", thickness=0.003, density=500, coat=False, shape="grass blades"),
-    "flower_red": dict(cls="soft", thickness=0.003, density=500, coat=False, shape="flowers"),
-    "flower_yellow": dict(cls="soft", thickness=0.003, density=500, coat=False, shape="flowers"),
-    "flower_white": dict(cls="soft", thickness=0.003, density=500, coat=False, shape="flowers"),
+    "flower_red": dict(cls="soft", thickness=0.003, density=500, coat=False, only="plant", shape="flowers"),
+    "flower_yellow": dict(cls="soft", thickness=0.003, density=500, coat=False, only="plant", shape="flowers"),
+    "flower_white": dict(cls="soft", thickness=0.003, density=500, coat=False, only="plant", shape="flowers"),
     # Metal
     "bronze": dict(cls="metal", thickness=0.008, density=8800, coat=False, shape="bronze fitting, vessel, statue skin"),
     "iron": dict(cls="metal", thickness=0.008, density=7870, coat=False, shape="iron strap, hinge, tool, tie"),
     # Food in a granary's bins (each piece whole: a carrot, a cheese, a fish)
-    "carrot": dict(cls="food", thickness=0.03, density=1000, coat=False, shape="a carrot; carrots heaped in a bin"),
-    "onion": dict(cls="food", thickness=0.06, density=950, coat=False, shape="an onion; onions heaped in a bin"),
-    "cheese": dict(cls="food", thickness=0.08, density=1100, coat=False, shape="a cheese wheel; stacked"),
-    "fish": dict(cls="food", thickness=0.04, density=1050, coat=False, shape="a dried fish; laid in baskets"),
-    "urchin": dict(cls="food", thickness=0.06, density=1100, coat=False, shape="a sea urchin; in shallow baskets"),
-    "pork": dict(cls="food", thickness=0.12, density=1050, coat=False, shape="a ham; hung or laid in a row"),
-    "meat": dict(cls="food", thickness=0.10, density=1050, coat=False, shape="a joint of meat; on straw"),
-    "orange_fruit": dict(cls="food", thickness=0.08, density=900, coat=False, shape="an orange; heaped in a bin"),
+    "carrot": dict(cls="food", thickness=0.03, density=1000, coat=False, only="food", shape="a carrot; carrots heaped in a bin"),
+    "onion": dict(cls="food", thickness=0.06, density=950, coat=False, only="food", shape="an onion; onions heaped in a bin"),
+    "cheese": dict(cls="food", thickness=0.08, density=1100, coat=False, only="food", shape="a cheese wheel; stacked"),
+    "fish": dict(cls="food", thickness=0.04, density=1050, coat=False, only="food", shape="a dried fish; laid in baskets"),
+    "urchin": dict(cls="food", thickness=0.06, density=1100, coat=False, only="food", shape="a sea urchin; in shallow baskets"),
+    "pork": dict(cls="food", thickness=0.12, density=1050, coat=False, only="food", shape="a ham; hung or laid in a row"),
+    "meat": dict(cls="food", thickness=0.10, density=1050, coat=False, only="food", shape="a joint of meat; on straw"),
+    "orange_fruit": dict(cls="food", thickness=0.08, density=900, coat=False, only="food", shape="an orange; heaped in a bin"),
     # Goods in a storehouse's bays (2026-11-29)
-    "olive": dict(cls="food", thickness=0.02, density=1000, coat=False, shape="olives heaped in a basket"),
-    "grape": dict(cls="food", thickness=0.02, density=1050, coat=False, shape="bunches of grapes in a basket"),
+    "olive": dict(cls="food", thickness=0.02, density=1000, coat=False, only="food", shape="olives heaped in a basket"),
+    "grape": dict(cls="food", thickness=0.02, density=1050, coat=False, only="food", shape="bunches of grapes in a basket"),
     "orichalc": dict(cls="metal", thickness=0.04, density=8500, coat=False, shape="an orichalc ingot (Atlantis)"),
     "black_marble": dict(cls="masonry", thickness=0.14, density=2750, coat=False, shape="a black marble block"),
     "porphyry": dict(cls="masonry", thickness=0.14, density=2800, coat=False, shape="porphyry slab, violet (a square's pattern)"),

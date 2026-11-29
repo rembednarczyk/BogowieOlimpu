@@ -70,7 +70,7 @@ Krótki, po polsku, kończy się trzema listami: **zrobione, sprawdzone, niespra
 
 ## Agenci
 
-- Zlecenie: cel słowami właściciela, zakres i czego nie ruszać, co wiadomo, kryterium odbioru, wzorzec, commit bazowy, strony specyfikacji. Zlecenie dotyczące budynku (nowego lub sprawdzanego) wskazuje `docs/STYL-BUDOWLI.md` i rozdział kategorii; agent raportuje listę z rozdziału 3 punkt po punkcie.
+- Zlecenie: cel słowami właściciela, zakres i czego nie ruszać, co wiadomo, kryterium odbioru, wzorzec, commit bazowy, strony specyfikacji. Zlecenie dotyczące budynku (nowego lub sprawdzanego) wskazuje `docs/STYL-BUDOWLI.md`, rozdział kategorii oraz rozdz. 12 pkt 8a i rozdz. 27 (materiał według rzeczy, spis materiałów budynku); agent raportuje listę z rozdziału 3 punkt po punkcie.
 - Raport (ok. 30 linii): zrobione, sprawdzone (polecenia i wyniki), niesprawdzone, zmienione pliki, do decyzji.
 - Limit rund: po dwóch odrzuceniach nowy agent ze zwięzłym briefem.
 - Zakazy na wspólnej maszynie: `git stash`, `pkill` po nazwie, force-push, amend, `rm` bez pełnej ścieżki. Pliki tymczasowe z prefiksem zadania.

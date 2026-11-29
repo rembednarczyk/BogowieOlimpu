@@ -13,6 +13,7 @@ import random
 import bo_asset as A
 import functools
 from bo_asset import M
+from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
 BRICK_L = 0.40   # a mudbrick: 40 x 40 x 10 cm (Greek houses, e.g. Olynthus)
 BRICK_H = 0.10
@@ -795,6 +796,7 @@ def sack(b, x, y, scale=1.0, stage=0.9, rng=None, name="sack", z=0.0, part="line
     b.lathe(t(x), t(y), t(z + h * 0.86), [(t(r * 0.30), 0), (t(r * 0.30), t(0.02))], "rope", sides=16, stage=stage)
 
 
+@makes("food")
 @finishing
 def basket(b, x, y, produce, scale=1.0, stage=0.9, rng=None, name="basket", z=0.0):
     """A woven basket of produce (onions, figs, carrots' tops): ribs round its side, a rolled rim, the fruit
@@ -863,6 +865,7 @@ def loom(b, x, y, along_x=True, stage=0.9, rng=None, name="loom", toward=False):
     b.surface(cloth, 8, 3, "cloth", stage=stage, tint=0.5)
 
 
+@makes("plant")
 @finishing
 def blossom(b, p, r, colour, stage=0.95, tint=0.5):
     """A small open flower at p (metres): five round petals in a shallow cup, a yellow heart."""
@@ -931,6 +934,7 @@ def wreath(b, wall, at, up, radius=0.1, rng=None, stage=0.9):
         b.tube_path([tuple(t(v) for v in p) for p in pts], t(0.01), "cloth", sides=4, stage=stage)
 
 
+@makes("plant")
 @finishing
 def potted_plant(b, x, y, scale=1.0, stage=0.95, rng=None, name="plant", z=0.0, bloom="random"):
     """A terracotta pot with a herb or a geranium: leaves on short stems round a stalk, flowers among them."""
@@ -960,6 +964,7 @@ def potted_plant(b, x, y, scale=1.0, stage=0.95, rng=None, name="plant", z=0.0, 
             blossom(b, tip, 0.05 * max(scale, 0.7), bloom, stage=stage, tint=rng.uniform(0.35, 0.75))
 
 
+@makes("plant")
 @finishing
 def flower_box(b, x, y, z, length, rng, along_x=True, out=1, name="flower box"):
     """A wooden box of flowers under a window (metres): x, y the wall's outer face at the box's start, out the
@@ -1001,6 +1006,7 @@ def flower_box(b, x, y, z, length, rng, along_x=True, out=1, name="flower box"):
                      "leaves", stage=0.95, tint=rng.uniform(0.2, 0.6))
 
 
+@makes("food")
 @finishing
 def pergola(b, x0, y0, x1, y1, z, rng, name="pergola"):
     """A vine on a frame before the door (metres): two posts at the front, a beam on them, rafters back to the
@@ -1111,6 +1117,7 @@ def laundry_line(b, p0, p1, height, rng, name="laundry"):
         f += span + rng.uniform(0.04, 0.08)
 
 
+@makes("plant")
 @finishing
 def grass(b, rng, n=40, name="grass"):
     """Tufts of grass and wild flowers where the ground is free: round the footing, along the walls, at the

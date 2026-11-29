@@ -8,6 +8,7 @@ In metres, from the bin strip's north-west corner; every piece whole (R-019).
 import math
 
 from bo_detail import t
+from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
 FOODS = ["wheat", "carrots", "onions", "cheese", "fish", "urchins", "pork", "meat", "oranges"]
 
@@ -33,6 +34,7 @@ BED = {"wheat": "grain", "carrots": "carrot", "onions": "onion", "cheese": "hay"
        "urchins": "urchin", "pork": "hay", "meat": "hay", "oranges": "orange_fruit"}  # cheese and meat lie on straw
 
 
+@makes("food")
 def strip(b, food, x, y, z, w, d, rng):
     """One load of `food` over the strip (x, y, w, d) on the bin floor at z: a bed of it over the whole strip
     (read from above at a glance: a quarter of the bin per load, in the food's colour), its pieces on top."""

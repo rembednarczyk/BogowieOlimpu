@@ -14,6 +14,7 @@ Conventions:
 - the export is deterministic: the same script gives the same bytes.
 """
 import json
+import os
 import math
 import random
 import pathlib
@@ -104,6 +105,33 @@ PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 
 # How thick each material is, and which parts are built to it as boards: the game's material table (R-019).
 from bo_materials import BOARDS as _BOARDS, MATERIALS as _MATERIALS, THICKNESS  # noqa: E402
+
+# Where a material of a thing may be used (owner, 2026-11-29, B-036: "define the gaps from the start"): a material
+# with `only` in bo_materials.py (flowers: "plant", foods: "food") may be laid only inside a function marked
+# @makes(<domain>) (a flower, a basket of produce, a fish) or while the builder shows a good or a store; anywhere else
+# Builder._tag stops the export with the chain of functions, so a colour cannot be borrowed for something else.
+MAKERS = {}  # domain -> set of code objects
+
+
+def makes(*domains):
+    def mark(fn):
+        for d in domains:
+            MAKERS.setdefault(d, set()).add(fn.__code__)
+        return fn
+    return mark
+
+
+def _domain_ok(domain, depth=40):
+    import sys as _sys
+    codes = MAKERS.get(domain, ())
+    f = _sys._getframe(2)
+    chain = []
+    while f is not None and depth:
+        if f.f_code in codes:
+            return None
+        chain.append(f.f_code.co_name)
+        f, depth = f.f_back, depth - 1
+    return " < ".join(chain[:8])
 FILL_TINT = 0.0123  # the tint of hidden filling (a mortar bed under tiles): no material, the ruin leaves it out
 PALETTE_SIZE = 128  # UV0.x = (index + 0.5) / PALETTE_SIZE; 64 until 2026-11-29 (full with the materials of the R-019 audit)
 
@@ -264,6 +292,15 @@ class Builder:
         if self.store is not None:
             slot, food, load = self.store
             pivot = (-(1000.0 + slot * 1000 + food * 10 + load), 0.0)
+        only = _MATERIALS[part].get("only")
+        if only and self.good is None and self.store is None and only not in self.domains:
+            chain = _domain_ok(only)
+            if chain is not None and os.environ.get("BO_AUDIT"):
+                self.misplaced.add(f"{part} in {chain}")
+            elif chain is not None:
+                raise ValueError(f"{self.name}: {part} is a material of a {only} (bo_materials.py `only`), used in "
+                                 f"{chain}: mark the function @makes(\"{only}\") if it makes one, else give the "
+                                 f"piece the material of what it is (STYL-BUDOWLI ch. 12 point 8a)")
         u = (PALETTE_INDEX[part] + 0.5) / PALETTE_SIZE
         for f in faces:
             for loop in f.loops:
@@ -786,6 +823,69 @@ class Builder:
                 if where is not None:
                     where.setdefault(part, []).append(tuple(round((lo[i] + hi[i]) / 2 / M, 2) for i in range(3))
                                                       + (round((hi[2] - lo[2]) / M, 2),))
+        return out
+
+    misplaced = None  # BO_AUDIT: the uses of a thing's material outside its domain, instead of stopping
+    domains = frozenset()  # what the pieces being built are, set by `making` (bo_materials.py `only`)
+
+    def making(self, *domains):
+        """`with b.making("food"):` the pieces built inside are of a food (a cake, guts in a basket): the inline
+        form of @makes for a few lines inside a bigger function."""
+        import contextlib
+        b = self
+
+        @contextlib.contextmanager
+        def ctx():
+            old = b.domains
+            b.domains = old | set(domains)
+            try:
+                yield
+            finally:
+                b.domains = old
+        return ctx()
+
+    def unlaid_coats(self, tol=0.02, share=0.5, where=None):
+        """Coats laid on nothing (owner, 2026-11-29, B-036): a piece of a coat material (plaster, paint, mortar,
+        glaze: bo_materials.py `coat`) is a thin layer on another piece, so at least `share` of its vertices lie
+        within `tol` tiles (4 cm) of the ground, of a piece of a solid material, or of a coat itself laid (a painted
+        key on a plaster band on a wall). A door board, a fan of an antefix, a heap of embers or a float made of paint has
+        nothing under it. Not counted: the scaffold, hidden filling. Returns {part: count}; `where` gets the
+        pieces' middles (metres), the share of their vertices laid and their middle vertex's distance (metres)."""
+        import bo_collapse as C
+        from mathutils.bvhtree import BVHTree
+        name_of = {i: n for i, (n, _) in enumerate(PALETTE)}
+        def part_of(f):
+            return name_of.get(int(f.loops[0][self.uv].uv[0] * PALETTE_SIZE), "?")
+        def is_coat(f):
+            return _MATERIALS.get(part_of(f), {}).get("coat", False)
+        self.bm.verts.index_update()
+        verts = [tuple(v.co) for v in self.bm.verts]
+        support = [[v.index for v in f.verts] for f in self.bm.faces if not is_coat(f) and f.loops[0][self.col][0] <= 0.995]
+        coats = []
+        for faces in C._islands(self.bm):
+            lp = faces[0].loops[0]
+            if not is_coat(faces[0]) or lp[self.col][0] > 0.995 or abs(lp[self.uv].uv[1] - FILL_TINT) < 1e-4:
+                continue
+            coats.append((part_of(faces[0]), faces, list({v for f in faces for v in f.verts})))
+        def on(tree, v):  # on the ground, or on a piece
+            return v.co.z <= tol or (tree is not None and tree.find_nearest(v.co, tol)[0] is not None)
+        while True:  # a coat on a laid coat is laid too
+            tree = BVHTree.FromPolygons(verts, support) if support else None
+            laid = [c for c in coats if sum(1 for v in c[2] if on(tree, v)) >= share * len(c[2])]
+            if not laid:
+                break
+            for c in laid:
+                coats.remove(c)
+                support.extend([v.index for v in f.verts] for f in c[1])
+        out = {}
+        for part, faces, vs in coats:
+            out[part] = out.get(part, 0) + 1
+            if where is not None:
+                near = sum(1 for v in vs if on(tree, v))
+                far = sorted(((tree.find_nearest(v.co)[3] or 0.0) if tree else 9.0) for v in vs)
+                c = sum((v.co for v in vs), vs[0].co * 0) / len(vs)
+                where.setdefault(part, []).append((round(c.x / M, 2), round(-c.y / M, 2), round(c.z / M, 2),
+                                                   round(near / len(vs), 2), round(far[len(far) // 2] / M, 3)))
         return out
 
     def finish(self):

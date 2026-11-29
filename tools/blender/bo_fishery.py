@@ -23,6 +23,7 @@ import random
 import bo_detail as D
 import bo_goods as GD
 from bo_detail import t
+from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
 HUT = (0.3, 2.0, 2.2, 1.7)  # x, y, w, d of the hut's walls
 WALL_Z, WALL_H = 0.25, 1.9
@@ -133,12 +134,23 @@ def boat_dressing(b, x0, x1, yc, zt, rng):
         b.log((t(x0 + L * 0.2), t(yc + side * 0.12), t(zt - 0.06)), (t(x0 + L * 0.85), t(yc + side * 0.18), t(zt - 0.04)),
               t(0.018), sides=5, stage=0.95, tint=0.55)  # an oar
         b.box(t(x0 + L * 0.8), t(yc + side * 0.18 - 0.05), t(zt - 0.05), t(0.18), t(0.1), t(0.015), "wood", stage=0.95)
-        ex, ey = x1 - 0.32, yc + side * 0.29
-        b.lathe(t(ex), t(ey), t(zt - 0.06), [(t(0.045), 0), (t(0.0), t(0.002))], "plaster", sides=12, stage=0.96)
+        # The eye painted on the bow's side (B-036: a coat lies on the hull; it lay flat 8 cm off it): where the
+        # hull (`hull`, width 0.8, depth 0.4) is at 10 cm under her sheer, upright, facing out.
+        from mathutils import Matrix
+        L_, f_ = x1 - x0, 1.0 - 0.32 / (x1 - x0)
+        w_ = 0.4 * math.sin(math.pi * f_) ** 0.7
+        top_ = zt + 0.12 * (2 * f_ - 1) ** 2
+        d_ = 0.4 * (0.55 + 0.45 * math.sin(math.pi * f_))
+        c_ = math.sqrt(max(0.0, 1.0 - (0.1 / d_) ** 2))
+        ex, ey, ez = x1 - 0.32, yc + side * (w_ * c_ + 0.006), top_ - 0.1
+        mark = b.mark()
+        b.lathe(0, 0, 0, [(t(0.045), 0), (t(0.0), t(0.002))], "plaster", sides=12, stage=0.96)
+        _place_since(b, mark, Matrix.Translation((t(ex), -t(ey), t(ez))) @ Matrix.Rotation(side * math.pi / 2, 4, "X"))
     b.lathe(t(x0 + L * 0.5), t(yc), t(zt - 0.15), [(t(0.12), 0), (t(0.12), t(0.05)), (t(0.05), t(0.05))], "rope",
             sides=12, stage=0.96)
 
 
+@makes("food")
 def real_fish(b, x, y, z, size, rng, pose="lie", yaw=0.0, tilt=0.0):
     """A fish (owner 2026-11-29: real ones): a body flattened side to side, deepest a little behind the head,
     tapering to the tail's root; a forked tail fin, a dorsal fin, small fins under it, a dark eye on each side; built
@@ -358,6 +370,7 @@ def boats(b, rng):
     b.store = None
 
 
+@makes("food")
 def catch(b, rng):
     """Baskets of fish on the jetty while a load waits (slot 2): each full and heaped, fish lying every way."""
     b.store = (2, GD.code("fish"), 1)
@@ -509,7 +522,8 @@ def story(b, rng, name):
             b.box(t(3.36), t(2.345), t(0.78), t(0.07), t(0.03), t(0.015), "dark_wood", stage=0.96)  # its handle
             b.lathe(t(3.45), t(2.58), t(0.78), [(t(0.05), 0), (t(0.07), t(0.05)), (t(0.06), t(0.05))], "thatch", sides=12,
                     stage=0.95)  # a little basket of guts
-            b.lathe(t(3.45), t(2.58), t(0.82), [(t(0.055), 0), (t(0.0), t(0.006))], "meat", sides=12, stage=0.96)
+            with b.making("food"):  # the guts in it
+                b.lathe(t(3.45), t(2.58), t(0.82), [(t(0.055), 0), (t(0.0), t(0.006))], "meat", sides=12, stage=0.96)
         # Jars of fish sauce in a wooden rack north of the window, by the net.
         b.prop("jar rack", t(2.9), t(1.2), 0, t(3.5), t(1.62), t(0.85))  # clear of the net's sway
         for rx in (2.93, 3.42):
@@ -597,6 +611,7 @@ URCHIN_CRANE = (2.6, 0.12, -0.55)  # the rinsing crane: its post's x, y, its arm
 URCHIN_PERIOD = 4.0  # a dip of the rinsing basket (s)
 
 
+@makes("food")
 def urchin(b, x, y, z, size, rng):
     """A sea urchin: a flattened ball, dark violet, ribbed, its spines out all round (z its foot)."""
     b.lathe(t(x), t(y), t(z), [(t(0.0), 0), (t(0.5 * size), t(0.08 * size)), (t(0.62 * size), t(0.3 * size)),
@@ -682,16 +697,19 @@ def urchin_yard(b, rng):
     if b.detail:
         for k in range(4):  # urchins opened in half, their orange roe showing
             ux, uy = 0.75 + k * 0.17, 1.0 + 0.06 * (k % 2)
-            b.lathe(t(ux), t(uy), t(0.78), [(t(0.0), 0), (t(0.04), t(0.005)), (t(0.05), t(0.025)), (t(0.045), t(0.03)),
-                                            (t(0.0), t(0.03))], "urchin", sides=12, stage=0.96, tint=0.4)
+            with b.making("food"):
+                b.lathe(t(ux), t(uy), t(0.78), [(t(0.0), 0), (t(0.04), t(0.005)), (t(0.05), t(0.025)), (t(0.045), t(0.03)),
+                                                (t(0.0), t(0.03))], "urchin", sides=12, stage=0.96, tint=0.4)
             for i in range(5):
                 a = 2 * math.pi * i / 5
-                b.cbox(t(ux + 0.022 * math.cos(a) - 0.008), t(uy + 0.022 * math.sin(a) - 0.006), t(0.81), t(0.016),
-                       t(0.012), t(0.006), t(0.002), "orange_fruit", stage=0.97)  # roe (food, as orange_fruit: its colour)
+                with b.making("food"):
+                    b.cbox(t(ux + 0.022 * math.cos(a) - 0.008), t(uy + 0.022 * math.sin(a) - 0.006), t(0.81), t(0.016),
+                           t(0.012), t(0.006), t(0.002), "orange_fruit", stage=0.97)  # roe (food, as orange_fruit: its colour)
         for k, bx in enumerate((1.45, 1.62)):  # bowls of roe
             b.lathe(t(bx), t(1.22), t(0.78), [(t(0.04), 0), (t(0.07), t(0.04)), (t(0.065), t(0.045)), (t(0.0), t(0.04))],
                     "roof_tile", sides=14, stage=0.96, tint=0.5)
-            b.lathe(t(bx), t(1.22), t(0.81), [(t(0.06), 0), (t(0.0), t(0.012))], "orange_fruit", sides=14, stage=0.97)
+            with b.making("food"):
+                b.lathe(t(bx), t(1.22), t(0.81), [(t(0.06), 0), (t(0.0), t(0.012))], "orange_fruit", sides=14, stage=0.97)
         b.box(t(1.25), t(1.25), t(0.785), t(0.13), t(0.02), t(0.006), "iron", stage=0.96)
         b.box(t(1.19), t(1.245), t(0.78), t(0.07), t(0.03), t(0.015), "dark_wood", stage=0.96)
     b.prop("seawater tub", t(2.05), t(0.9), 0, t(2.5), t(1.35), t(0.4))
@@ -753,15 +771,17 @@ def urchin_story(b, rng, name):
     elif name == "shells":
         b.prop("shell heap", t(2.8), t(3.0), 0, t(3.6), t(3.8), t(0.4))
         g = random.Random("shells")
-        b.lathe(t(3.2), t(3.4), 0, [(t(0.36), 0), (t(0.28), t(0.08)), (t(0.15), t(0.17)), (t(0.0), t(0.2))], "urchin",
-                sides=18 if b.detail else 6, stage=0.95, tint=0.85,
-                shape=lambda a: 1.0 + 0.07 * math.sin(3 * a) + 0.04 * math.sin(7 * a))  # broken shell, crushed
+        with b.making("food"):
+            b.lathe(t(3.2), t(3.4), 0, [(t(0.36), 0), (t(0.28), t(0.08)), (t(0.15), t(0.17)), (t(0.0), t(0.2))], "urchin",
+                    sides=18 if b.detail else 6, stage=0.95, tint=0.85,
+                    shape=lambda a: 1.0 + 0.07 * math.sin(3 * a) + 0.04 * math.sin(7 * a))  # broken shell, crushed
         for k in range(48 if b.detail else 4):  # emptied shells on it, their spines gone
             a, r = g.uniform(0, 2 * math.pi), 0.32 * math.sqrt(g.random())
             z = (0.2 - 0.2 * (r / 0.36) ** 1.3) - 0.015
-            b.lathe(t(3.2 + r * math.cos(a)), t(3.4 + r * math.sin(a)), t(z), [(t(0.0), 0), (t(0.04), t(0.004)),
-                                                                             (t(0.05), t(0.025)), (t(0.0), t(0.035))],
-                    "urchin", sides=10, stage=0.96, tint=g.uniform(0.5, 0.9))
+            with b.making("food"):
+                b.lathe(t(3.2 + r * math.cos(a)), t(3.4 + r * math.sin(a)), t(z), [(t(0.0), 0), (t(0.04), t(0.004)),
+                                                                                 (t(0.05), t(0.025)), (t(0.0), t(0.035))],
+                        "urchin", sides=10, stage=0.96, tint=g.uniform(0.5, 0.9))
         for k, (jx, jy) in enumerate(((3.0, 1.35), (3.35, 1.4), (3.15, 1.8))):
             D.amphora(b, jx, jy, scale=0.6, rng=rng, name="roe jar %d" % k)
     else:  # sponges

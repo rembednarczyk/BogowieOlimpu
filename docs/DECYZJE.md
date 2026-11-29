@@ -107,6 +107,11 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
 - Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).
 
+### 2026-11-29: Trzy warstwy, żeby materiał od razu był właściwy
+- Polecenie właściciela: „Pomyślmy co zrobić, żeby w przyszłości od razu definiować już te braki”, po rekomendacji „Tak, zrób wszystkie trzy warstwy”.
+- Decyzja: (1) eksport przerywa się na powłoce bez podparcia (`Builder.unlaid_coats`); (2) materiały kwiatów i żywności mają w tabeli `only`, a eksport przerywa się, gdy pojawią się poza funkcją oznaczoną `@makes`, blokiem `with b.making` albo towarem lub dobrem; (3) zasada w liście z rozdz. 3 (pkt 12a), brief agenta w `CLAUDE.md` wskazuje rozdz. 12 pkt 8a i 27, raport pokazuje zmianę wiersza w spisie materiałów. Rozdzielenia koloru od materiału w kodzie nie robimy (przepisanie wszystkich wywołań).
+- Nie sprawdzono: czy kontrola powłok nie jest za ostra dla przyszłych modeli z bardzo zakrzywionymi powierzchniami (tolerancja 4 cm, połowa wierzchołków).
+
 ### 2026-11-29: Materiał według rzeczy, nie koloru; paleta 128
 - Polecenie właściciela: „Sprawdźmy teraz wstecz czy wszystkie budynki mają zdefiniowane materiały gęstości etc”, po raporcie „Tak napraw zgodnie z rekomendacją”.
 - Decyzja: 78 miejsc z materiałem wybranym dla koloru poprawione (B-036); nowe materiały żar, sól, malowana deska. Wykonawczo także: paleta z 64 do 128 miejsc (okiennice malowane ochrą potrzebowały czwartego miejsca, a eksport i tak obejmował wszystkie modele), przy tym wełna i ciemne płótno; flaga `tears` (lista `soft` shadera z tabeli); rozdz. 27 przewodnika ze spisem materiałów każdego budynku, pilnowany przez `check_models.py`.

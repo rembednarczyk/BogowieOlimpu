@@ -12,6 +12,7 @@ import math
 
 import bo_asset as A
 from bo_detail import blossom, finishing, t
+from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
 STONE_SIZE = 0.32  # metres between the stones' middles (the road shader uses the same)
 JOINT = 0.012  # each stone drawn this much in from its cell: the mortar between shows
@@ -114,6 +115,7 @@ def _ball(b, x, y, z, r, h, rng, tint, sides):
             shape=(lambda q: 1.0 + 0.13 * math.sin(3 * q + ph) * math.sin(5 * q + 2 * ph)) if b.detail else None)
 
 
+@makes("plant")
 @finishing
 def shrub(b, x, y, z, size, kind, rng, name="shrub"):
     """A shrub standing on the ground (or a bed) at z; `size` about its width in metres."""
@@ -161,6 +163,7 @@ def shrub(b, x, y, z, size, kind, rng, name="shrub"):
 FLOWERS = ("flower_red", "flower_yellow", "flower_white")
 
 
+@makes("plant")
 @finishing
 def flower_bed(b, pieces, rim, z, rng, colours, shrubs=(), name="bed"):
     """A raised bed of earth in a curb of small stones on the paving (z the paving's top). `pieces`: convex

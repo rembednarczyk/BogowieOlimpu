@@ -16,6 +16,7 @@ import random
 
 import bo_sculpt as K
 from bo_detail import t
+from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
 FIELD = (0.1, 2.1, 5.9, 5.9)  # x0, y0, x1, y1
 PLOTS = 5
@@ -43,6 +44,7 @@ def ground(b, rng):
                    stage=0.06, tint=rng.uniform(0.4, 0.62))
 
 
+@makes("food")
 def _plant(b, crop, stage, x, y, z, g):
     """One plant of `crop` at `stage` (1-5; 6 fallow weeds)."""
     lean = lambda s: (g.uniform(-s, s), g.uniform(-s, s))

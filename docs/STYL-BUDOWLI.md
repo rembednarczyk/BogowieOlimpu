@@ -70,6 +70,7 @@ Ta lista obowiązuje przy budowie nowego budynku i przy sprawdzaniu istniejąceg
 10. Eksport: `blender -b --factory-startup --python tools/blender/models.py -- game/models <model>`; przerywa się przy każdym naruszeniu z nazwą elementu.
 11. Kontrola: `python3 tools/checks/check_models.py .`, `python3 tools/checks/check_lod_fit.py .` (widok z daleka pasuje do widoku z bliska: obrys z góry i z obu stron kamery, najwyżej 0,45 m² różnicy na widok; `SAVE=<katalog>` zapisuje mapy różnic) i `blender -b --factory-startup --python tools/blender/test_checks.py`.
 12. Materiały (R-019, rozdział 12): każda część ma materiał z `tools/blender/bo_materials.py` z grubością, gęstością, klasą i kształtem; `Builder` sam buduje deski, cegły i płyty do grubości materiału, dachówki biorą ją z tabeli. Nowy kolor palety dostaje wpis w tabeli, inaczej `check_models.py` się zatrzymuje; nowy materiał dostaje też wiersz w spisie materiałów (rozdz. 12), kroki w rozdz. 20.
+12a. Materiał według rzeczy, nie koloru (rozdz. 12 pkt 8a, B-036): każdy nowy element dostaje materiał tego, czym jest; gdy w tabeli nie ma materiału w potrzebnym kolorze, dopisujemy wiersz (paleta mieści 128). Dwie kontrole eksportu pilnują tego same: powłoka (tynk, farba, zaprawa, glazura) musi leżeć na gruncie, na elemencie litym albo na podpartej powłoce (`Builder.unlaid_coats`), a materiał kwiatu (`only="plant"`) i żywności (`only="food"`) wolno położyć tylko w funkcji z `@makes(...)`, w bloku `with b.making(...)` albo jako towar lub dobro (`Builder._tag`). W raporcie: zmiana wiersza budynku w spisie z rozdz. 27 (`check_models.py --write-materials`) z jednym zdaniem, do czego jest każdy nowy materiał.
 13. Stany i kolejność budowy (rozdział 13): element dostaje fazę budowy według kolejności z placu budowy; rekwizyty i wykończenie przez funkcje z dekoratorem `finishing` (nowa funkcja rekwizytu też go dostaje). Budynek dostaje ruinę z `bo_collapse.py` przy eksporcie (dziś automatycznie domy: `common_housing_N` i szałasy według historii; inne budynki dopisujemy w `models.py` przy ich pierwszym pełnym modelu).
 13a. Zdobienia i życie przy budynku według rozdziału 2 i rozdziału kategorii (meander, antefiksy, akroteria, bluszcz, donice, dzbany): każde wymienione tam jest w modelu albo zapisane jako wyjątek.
 13b. Wejścia od strony kamery (kamera patrzy z południowego wschodu) wolne: przed drzwiami, na południe i wschód od nich, nie stoi rekwizyt, który je zasłania.
@@ -593,6 +594,15 @@ Kolejność przy nowym elemencie:
 3. Jeśli eksport zgłosi „pieces with no collision box”, uruchom `BO_AUDIT=2 ... -- <katalog> <model>`. Wypisze części bez kolizji z położeniem (x, y, z w metrach i wysokość), więc wiadomo, który element dodać.
 4. Jeśli zgłosi „goes into” (rekwizyt w bryle, w innym rekwizycie albo w dachu; grupa pętli w czymś), to elementy nachodzą na siebie naprawdę. Przesuń element albo go zmniejsz; nie pomniejszaj pudełka poniżej geometrii. Tak znalazły się słupki pergoli w okapach i skrzynia w ścianie (B-032).
 5. Dozwolone wyjątki: rusztowanie, towar i dobra (pokazuje je stan gry), woda, części pętli (mają własną kontrolę). Każdy inny wyjątek wymaga wpisu w tym przewodniku z uzasadnieniem.
+
+### Materiał według rzeczy: dwie kontrole eksportu (B-036)
+
+| Kontrola | Co sprawdza | Co zrobić, gdy pada |
+|---|---|---|
+| powłoka na czymś (`Builder.unlaid_coats`) | co najmniej połowa wierzchołków elementu z powłoki (`plaster`, `ochre`, `blue_paint`, `mortar`, `black_glaze`, `metal_paint`) leży do 4 cm od gruntu, elementu litego albo podpartej powłoki | element jest rzeczą, nie farbą: daj mu materiał rzeczy (deska `painted_wood`, terakota `roof_tile`, żar `embers`); jeśli to farba, przysuń ją do tego, na czym leży (oczy łodzi leżały 8 cm od burty) |
+| materiał rzeczy na miejscu (`Builder._tag`, `only` w `bo_materials.py`) | kwiat (`flower_*`) tylko w roślinie, żywność tylko w jedzeniu: w funkcji z `@makes("plant")` / `@makes("food")`, w `with b.making(...)` albo jako towar lub dobro (`b.store`, `b.good`) | jeśli funkcja naprawdę robi roślinę lub jedzenie, oznacz ją `@makes(...)` (kilka linii w większej funkcji: `with b.making(...)`); jeśli nie, daj elementowi materiał tego, czym jest |
+
+`BO_AUDIT=1` wypisuje oba wyniki dla każdego modelu (`COATS`, `DOMAIN`) bez zatrzymywania; `BO_AUDIT=2` z położeniem i odległością od podparcia. Dowód: `test_checks.py` (deska z farby bez podparcia, farba na murze, wzór na pasie tynku, zaprawa na gruncie; kwiat poza rośliną, kwiat w roślinie, placek w `making`, ryba w przegrodzie).
 
 ### Spis materiałów
 

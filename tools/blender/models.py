@@ -1397,6 +1397,7 @@ def main():
             level = int(name.split("_")[2]) if name.startswith("common_housing_") else 0
             D.ROOF_STEEP = 1.0 if PROFILE in ("B", "C") and 1 <= level <= 5 else 1.4  # B, C: low roofs up to level 5
             b = A.Builder(name + suffix, w, h, detail=detail)
+            b.misplaced = set()
             fn(b, random.Random(name))  # the same bricks every run
             # Every piece has its collision (owner, 2026-11-29): a prop, a solid or a roof holds it (Builder.uncovered).
             # BO_AUDIT=1 lists the pieces without one instead of exporting, BO_AUDIT=2 with where they are.
@@ -1407,9 +1408,18 @@ def main():
                     print("AUDIT", name, json.dumps(loose, sort_keys=True))
                     for part, at in sorted((where or {}).items()):
                         print("  ", part, at[:6])
+                    print("DOMAIN", name, json.dumps(sorted(b.misplaced)))
+                    spots = {}
+                    print("COATS", name, json.dumps(b.unlaid_coats(where=spots), sort_keys=True),
+                          json.dumps({k: v[:4] for k, v in spots.items()}) if os.environ.get("BO_AUDIT") == "2" else "")
                 continue
             if loose:
                 raise ValueError("%s: pieces with no collision box (prop, solid or roof): %s" % (name, loose))
+            # A coat lies on something (B-036): paint, plaster, mortar or glaze with no solid piece under it is a
+            # thing given a colour, not its material (STYL-BUDOWLI ch. 12 point 8a). BO_AUDIT=1 lists them (COATS).
+            bare = b.unlaid_coats(where=(spots := {})) if detail else {}
+            if bare:
+                raise ValueError("%s: coats laid on nothing (STYL-BUDOWLI ch. 12 point 8a): %s at %s" % (name, bare, spots))
             loop = b.loop_anim if detail else None
             if loop:  # its moving parts pass through nothing that stands (bo_loop.check)
                 import bo_loop

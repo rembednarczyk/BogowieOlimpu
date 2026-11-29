@@ -21,6 +21,7 @@ import random
 import bo_detail as D
 import bo_goods as GD
 from bo_detail import t
+from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
 LODGE = (0.3, 0.3, 2.5, 1.9)  # x, y, w, d of the lodge's walls
 WALL_Z, WALL_H = 0.25, 1.9
@@ -165,6 +166,7 @@ def deer_head(b, x, y, z, facing="s", scale=1.0, tilt=0.35, rng=None, antlers=Tr
     _place_since(b, m, _head_matrix(x, y, z, facing, tilt if facing != "d" else 0.0))
 
 
+@makes("food")
 def butchery(b, rng, prey="boar"):
     """The gallows with the boar, the hams and the skull; the chopping block with its cleaver and cuts. Groups 1
     (the cleaver) and 2 (the boar and its rope) of the work loop."""
@@ -287,6 +289,7 @@ def butchery(b, rng, prey="boar"):
     b.loop_allow = ("gallows", "chopping block")  # the boar on its own gallows, the cleaver in its own block
 
 
+@makes("food")
 def meat_cart(b, rng, prey="boar"):
     """The meat waiting to be carried off (owner 2026-11-29; the reference's overlay of waiting meat): a two-wheeled
     handcart of boards in the plot's south-east corner, its shafts to the path, straw on its bed and on it a side

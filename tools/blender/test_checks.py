@@ -118,5 +118,60 @@ if not any("goes into haystack" in m for m in swinging(())):
     failures.append("a loop through a haystack: expected 'goes into haystack'")
 if swinging(("haystack",)):
     failures.append("a loop through an allowed box: expected nothing")
+
+
+# B-036: a coat lies on something; a material of a thing is used only where that thing is made.
+def coats(build):
+    A.reset()
+    b = A.Builder("coats", 2, 2)
+    build(b)
+    return b.unlaid_coats()
+
+
+wall = lambda b: b.box(0, 0, 0, 2 * M, 0.3 * M, 2 * M, "stone")  # a stone wall 2 m long, 30 cm thick
+if coats(lambda b: b.box(1 * M, 1 * M, 0.5 * M, 0.6 * M, 0.05 * M, 1.0 * M, "ochre")) != {"ochre": 1}:
+    failures.append("a board of paint standing alone (the shutters of 2026-11-29): expected one unlaid ochre")
+if coats(lambda b: (wall(b), b.box(0.2 * M, 0.3 * M, 0.5 * M, 0.6 * M, 0.01 * M, 0.4 * M, "ochre"))):
+    failures.append("paint on a wall: expected nothing")
+if coats(lambda b: (wall(b), b.box(0.2 * M, 0.3 * M, 1.0 * M, 1.2 * M, 0.01 * M, 0.3 * M, "plaster"),
+                    b.box(0.3 * M, 0.31 * M, 1.05 * M, 0.2 * M, 0.01 * M, 0.2 * M, "ochre"))):
+    failures.append("a painted key on a plaster band on a wall: expected nothing")
+if coats(lambda b: b.box(0.5 * M, 0.5 * M, 0, 1.0 * M, 1.0 * M, 0.02 * M, "mortar")):
+    failures.append("a mortar bed on the ground: expected nothing")
+
+
+def flower_alone(b):
+    b.box(1 * M, 1 * M, 0, 0.05 * M, 0.05 * M, 0.05 * M, "flower_red")  # embers in a flower's colour
+
+
+@A.makes("plant")
+def flower_made(b):
+    b.box(1 * M, 1 * M, 0, 0.05 * M, 0.05 * M, 0.05 * M, "flower_red")
+
+
+def domain(build):
+    A.reset()
+    b = A.Builder("domain", 2, 2)
+    try:
+        build(b)
+    except ValueError as e:
+        return str(e)
+    return None
+
+
+if "flower_red is a material of a plant" not in (domain(flower_alone) or ""):
+    failures.append("a flower's material outside a plant (the embers of 2026-11-29): expected it stopped")
+if domain(flower_made):
+    failures.append("a flower made in a @makes('plant') function: expected nothing, got %s" % domain(flower_made))
+def cake(b):
+    with b.making("food"):
+        b.box(1 * M, 1 * M, 0, 0.05 * M, 0.05 * M, 0.03 * M, "cheese")
+if domain(cake):
+    failures.append("a cake with b.making('food'): expected nothing")
+def stored(b):
+    b.store = (0, 1, 1)
+    b.box(1 * M, 1 * M, 0, 0.05 * M, 0.05 * M, 0.05 * M, "fish")
+if domain(stored):
+    failures.append("a fish in a store's slot: expected nothing")
 print("\n".join(failures) or "test_checks: all passed")
 sys.exit(1 if failures else 0)

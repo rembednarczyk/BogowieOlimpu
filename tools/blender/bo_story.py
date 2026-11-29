@@ -11,6 +11,7 @@ import math
 import bo_detail as D
 from bo_detail import finishing
 from bo_detail import t
+from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
 
 # ---------------------------------------------------------------- the free ground
@@ -461,6 +462,7 @@ def awning(b, x0, x1, y, z, depth, drop, rng, name="awning", poles=False, pots=4
                 tint=rng.uniform(0.3, 0.8), smooth=2)
 
 
+@makes("food")
 @finishing
 def vine_canopy(b, x0, x1, y, z, depth, rng, root, name="vine"):
     """A vine trained over a light frame out from the wall (face at y, facing +y) at height z: two brackets, a
@@ -521,6 +523,7 @@ def column_vine(b, x, y, z0, z1, radius, rng):
             b.strand(_pt(q), _pt(tip), t(0.07), "leaves", stage=0.92, tint=rng.uniform(0.2, 0.9))
 
 
+@makes("food", "plant")
 @finishing
 def garland(b, x0, x1, y, z, rng, grapes=True):
     """Vine leaves along a beam's face, sagging a little between, bunches of grapes under them."""
@@ -589,6 +592,7 @@ def vine_stem(b, pts, rng):
                  tint=rng.uniform(0.3, 0.8))
 
 
+@makes("food")
 @finishing
 def roof_vine(b, x0, x1, y0, y1, rng, density=560):
     """A vine lying over a roof between x0-x1 and y0-y1 (y1 the eave): leaves on the tiles where rays from

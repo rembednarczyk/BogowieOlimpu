@@ -198,8 +198,9 @@ def story(b, rng, name):
         for k in range(8 if b.detail else 3):  # bundles hung head down
             y = 5.78 + k * (1.35 / (7 if b.detail else 2))
             b.tube_path(_T([(7.03, y, 1.43), (7.03, y, 1.28)]), t(0.005), "rope", sides=4, stage=0.95)
-            b.lathe(t(7.03), t(y), t(0.98), [(t(0.0), 0), (t(0.07), t(0.12)), (t(0.05), t(0.26)), (t(0.02), t(0.3))],
-                    ("leaves", "hay", "flower_yellow")[k % 3], sides=8, stage=0.95, tint=rng.uniform(0.3, 0.7))
+            with b.making("plant"):
+                b.lathe(t(7.03), t(y), t(0.98), [(t(0.0), 0), (t(0.07), t(0.12)), (t(0.05), t(0.26)), (t(0.02), t(0.3))],
+                        ("leaves", "hay", "flower_yellow")[k % 3], sides=8, stage=0.95, tint=rng.uniform(0.3, 0.7))
     elif name == "baths":  # a stone tub of water, towels drying on a line
         # The tub (owner 2026-11-29: the first one was a solid block): on four feet, a floor and four walls of
         # 12 cm dressed stone (R-019: 3/4 of a stone's 14 cm at least), a rim over them, water inside to 10 cm
@@ -260,8 +261,9 @@ def story(b, rng, name):
         b.lathe(t(6.01), t(5.845), t(0.76), [(t(0.05), 0), (t(0.12), t(0.03)), (t(0.13), t(0.05))], "roof_tile", sides=12,
                 stage=0.95)  # a clay dish
         for k in range(3 if b.detail else 1):  # the cakes on it
-            b.lathe(t(5.97 + 0.05 * k), t(5.82 + 0.03 * (k % 2)), t(0.79), [(t(0.04), 0), (t(0.04), t(0.03)),
-                                                                          (t(0.0), t(0.035))], "cheese", sides=10, stage=0.96, tint=0.7)  # honey cakes: food
+            with b.making("food"):
+                b.lathe(t(5.97 + 0.05 * k), t(5.82 + 0.03 * (k % 2)), t(0.79), [(t(0.04), 0), (t(0.04), t(0.03)),
+                                                                              (t(0.0), t(0.035))], "cheese", sides=10, stage=0.96, tint=0.7)  # honey cakes: food
         tx, ty = 6.55, 5.82  # the incense stand
         b.prop("incense stand", t(tx - 0.15), t(ty - 0.15), 0, t(tx + 0.15), t(ty + 0.15), t(1.08))
         b.lathe(t(tx), t(ty), 0, [(t(0.13), 0), (t(0.12), t(0.04)), (t(0.03), t(0.1)), (t(0.025), t(0.85)),
