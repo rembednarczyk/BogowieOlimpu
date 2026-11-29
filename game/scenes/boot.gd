@@ -539,11 +539,23 @@ func _rebuild_tiles() -> void:
 			var slope := tile_slope(int(t.get("ramp", 0)))
 			var basis := Basis()
 			var rise: Vector2 = slope["rise"]
-			if rise != Vector2.ZERO:  # tilted to rise toward its direction, as long as the slope it covers
+			var sink := 0.0
+			if rise != Vector2.ZERO:  # tilted to rise toward its direction, as long as the slope it covers, and deep
+				# enough that its raised end still reaches the ground (no gap under it)
 				var along := Vector3(rise.x, 0, rise.y).normalized()
 				var angle := atan(rise.length())
-				basis = Basis(along.cross(Vector3.UP).normalized(), angle).scaled(Vector3.ONE + along.abs() * (1.0 / cos(angle) - 1.0))
-			mm.set_instance_transform(i, Transform3D(basis, Vector3(x + 0.5, height + slope["lift"], y + 0.5)))
+				var deep := (0.1 + 2.0 * (float(slope["lift"]) + rise.length())) / 0.1
+				var tilt := Basis(along.cross(Vector3.UP).normalized(), angle)
+				basis = tilt * Basis.from_scale(Vector3(1.0 / cos(angle) if along.x != 0 else 1.0, deep, 1.0 / cos(angle) if along.z != 0 else 1.0))
+				sink = (deep - 1.0) * 0.05
+			var centre := height + float(slope["lift"]) - sink
+			if rise == Vector2.ZERO and t["elevation"] > 0 and t["terrain"] != "water":
+				# A raised tile reaches down to the ground: its sides are the cliff's face, no gap shows under it.
+				var top := height + 0.05
+				var depth := top + 0.1
+				basis = Basis().scaled(Vector3(1, depth / 0.1, 1))
+				centre = top - depth / 2.0
+			mm.set_instance_transform(i, Transform3D(basis, Vector3(x + 0.5, centre, y + 0.5)))
 			mm.set_instance_color(i, color)
 			var look := road_look(t["road"], t["roadblock"], sim.get_appeal(x, y))
 			mm.set_instance_custom_data(i, Color(look, 0, 0, 0))

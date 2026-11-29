@@ -53,7 +53,7 @@ bool read_tile(ByteReader& r, Tile& t, std::uint32_t version) {
     t.roadblock = (flags & 2U) != 0;
     std::uint8_t height = 0;
     if (version >= 8) {
-        if (!r.u8(height) || (height >> 4U) > 4) {
+        if (!r.u8(height) || (height >> 4U) > 12) {  // ramps 1-4, half slopes 5-12 (L-099)
             return false;
         }
         t.elevation = height & 0x0FU;

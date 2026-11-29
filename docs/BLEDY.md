@@ -30,6 +30,13 @@ Brak.
 
 ## Naprawione
 
+### B-027 [S1] Zapis z półspadkiem nie dawał się wczytać
+- Status: naprawione
+- Miejsce i liczba wystąpień: `core/src/serialize_city.cpp` `read_tile`; każdy zapis mapy z półspadkiem (demo greckie od dodania wzgórza, 2026-11-29).
+- Dowód: `test_ui.gd` „the save was loaded” i „the file holds the state exactly” padały; `BoSimulation.load` zwracało `save.corrupt`.
+- Test "co dziś pada": "a map with ramps and half slopes saves and loads (L-099; the loader took only ramps 1-4)" (`core/tests/test_save.cpp`), pada bez poprawki.
+- Przyczyna: odczyt kafla odrzucał wartość rampy powyżej 4, a półspadek (commit def00ba) używa 5-12. Format bez zmian, odczyt przyjmuje teraz 0-12.
+
 ### B-023 [S2] Dane w postaci obiektu po cichu dawały wartość domyślną
 - Status: naprawione
 - Miejsce i liczba wystąpień: `core/src/data_economy.cpp` `load_production`; `max_storage_distance` przystani i nabrzeża jeżowców (300 zamiast pomiaru 25/40) oraz `loads_per_year` w postaci `{"close": n, "dist20": m}` u przystani, nabrzeża, odlewni, rafinerii i innych wydobywczych (0 zamiast 13).

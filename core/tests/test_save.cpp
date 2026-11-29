@@ -420,3 +420,20 @@ TEST_CASE("a building keeps the day it was placed through a save; a v50 save loa
         CHECK(building.placed_day == 0);
     }
 }
+
+TEST_CASE("a map with ramps and half slopes saves and loads (L-099; the loader took only ramps 1-4)") {
+    SimulationConfig cfg{7, Difficulty::Hero, 5000};
+    cfg.text_map = {"..^...", "..26..", "......"};
+    cfg.elevation_map = {"000111", "000011", "000000"};
+    cfg.text_map[0][2] = '^';
+    cfg.elevation_map[0] = "001111";
+    Simulation a(bo::test::catalog(), cfg);
+    a.step(10);
+    const auto bytes = a.save();
+    std::string error;
+    auto b = Simulation::load(bo::test::catalog(), bytes, error);
+    REQUIRE_MESSAGE(b.has_value(), error);
+    CHECK(b->state().city.map.at({2, 1}).ramp == 6);
+    CHECK(b->state().city.map.at({3, 1}).ramp == 10);
+    CHECK(a.state_hash() == b->state_hash());
+}

@@ -51,6 +51,15 @@ grid[8][20] = "d"                  # deer
 grid[47][3] = "w"                  # wolves by the south-west shore (Z:45)
 grid[30][W - 2] = "i"              # invasion point east of the wall (Z:136)
 grid[10][66] = "M"                 # monster point (doc 23), by the main road: Medusa meets its walkers (Z:128)
+# A hill north of the main road, a level up (L-099, S-009): grass cut in the rock, two ramps and two half slopes
+# (a level over two tiles) down to the road's side; a road climbs each of a ramp and a half slope (stairs, S-005).
+HILL = (79, 3, 103, 7)
+fill(*HILL, ".")
+for x in (82, 100):
+    grid[8][x] = "^"               # ramp: level 0, leading up to the north
+for x in (90, 95):
+    grid[9][x] = "1"               # half slope, its lower half: level 0, rising to the north
+    grid[8][x] = "5"               # its upper half, leading up onto the hill
 
 # --- Roads ----------------------------------------------------------------------------------------------
 grid[11][1] = "E"
@@ -88,7 +97,8 @@ scenario = {
     "treasury": 40000,
     "difficulty": "M",
     "map": ["".join(r) for r in grid],
-    "elevation": ["".join("1" if (x < 2 and y < 11) else "0" for x in range(W)) for y in range(H)],
+    "elevation": ["".join("1" if (x < 2 and y < 11) or (HILL[0] <= x <= HILL[2] and HILL[1] <= y <= HILL[3]) else "0"
+                          for x in range(W)) for y in range(H)],
     "cities": world,
     "events": [
         {"type": "gift", "city": "corinth", "good": "drachmas", "amount": 500, "year": 0, "month": 2},
@@ -154,7 +164,9 @@ priorities(FOOD, [4, 1, 5, 5, 3, 2, 2, 1])
 priorities(CULTURE, [4, 3, 5, 5, 3, 4, 3, 1])
 priorities(ARMY, [4, 3, 5, 5, 3, 4, 3, 2])
 priorities(MYTH + 400, [4, 3, 5, 5, 3, 4, 3, 4])  # the armory staffed: armour for the mansions (Z:33)
-steps.append({"day": 0, "auto_defend": True})  # the generals defend the city on their own (Z:145)
+steps.append({"day": 0, "auto_defend": True})
+steps.append({"day": 0, "road": [82, 10, 82, 4]})  # up the ramp onto the hill: stairs (S-005)
+steps.append({"day": 0, "road": [90, 10, 90, 4]})  # up the half slope  # the generals defend the city on their own (Z:145)
 put("palace", 53, 12)  # first: the Tax Office, the trireme wharf and the towers need it (Z:96, Z:141, Z:146)
 
 # Stage FOOD: houses, water, maintenance, safety, farms, granaries, the first agora, fishing.
