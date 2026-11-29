@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <fstream>
 #include <map>
+#include <set>
 #include <sstream>
 
 #include "bo/core/appeal.h"
@@ -121,7 +122,36 @@ DemoRun run_demo(std::uint64_t years) {
         for (const auto& c : due_commands(run.order, sim, day, true)) {  // a tick into the day (BuildStep::later)
             sim.issue(c);
         }
-        sim.step(kTicksPerDay - 1);
+        if (std::getenv("BO_DEMO_HILL") != nullptr) {  // walkers on the hill's roads (x 82 and 90, rows 4-10), tick by tick
+            static std::map<std::string, std::uint64_t> on_hill, roaming;
+            static std::map<std::string, std::set<WalkerId>> who;
+            for (std::uint64_t k = 0; k + 1 < kTicksPerDay; ++k) {
+                sim.step(1);
+                for (const auto& [id, w] : sim.state().walkers.items) {
+                    if (w.kind != WalkerKind::Roaming) {
+                        continue;
+                    }
+                    ++roaming[w.type];
+                    if ((w.tile.x == 82 || w.tile.x == 90) && w.tile.y >= 4 && w.tile.y <= 10) {
+                        ++on_hill[w.type];
+                        who[w.type].insert(id);
+                    }
+                }
+            }
+            if ((day + 1) % (kDaysPerMonth * kMonthsPerYear) == 0) {
+                std::printf("HILL year %llu:", static_cast<unsigned long long>((day + 1) / (kDaysPerMonth * kMonthsPerYear)));
+                for (const auto& [type, n] : roaming) {
+                    const auto h = on_hill.count(type) ? on_hill[type] : 0;
+                    if (h > 0) {
+                        std::printf(" %s %llu/%llu walkers %zu;", type.c_str(), static_cast<unsigned long long>(h),
+                                    static_cast<unsigned long long>(n), who[type].size());
+                    }
+                }
+                std::printf("\n");
+            }
+        } else {
+            sim.step(kTicksPerDay - 1);
+        }
         const auto events = sim.drain_events();
         count_events(events, run.seen);
         note_events(events, run.seen);
