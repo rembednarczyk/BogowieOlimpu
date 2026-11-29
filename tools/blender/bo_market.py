@@ -336,40 +336,157 @@ def _oil_spill(b, g, x, y):
     K.plate(b, pts, (0, 0, 1), 0.003, "oil", stage=0.96, tint=0.3)
 
 
+# The oil and wine stalls' amphorae and their display (owner, 2026-11-29: "concentrate the wine and the oil as on
+# the reference's screens, a great many stacked, some on the counter, some before it, as a display, as if you meant
+# to advertise them and sell them; oil amphorae orange with a Greek key, wine purple with a clear neck"; S-013).
+# Profiles: (radius, height) as shares of the height, from the toe up.
+AMPHORAE = {
+    "olive_oil": dict(part="orange_clay", mouth="oil",
+                      prof=[(0.04, 0), (0.1, 0.06), (0.2, 0.25), (0.25, 0.5), (0.22, 0.66), (0.12, 0.78), (0.075, 0.82),
+                            (0.07, 0.93), (0.095, 0.96), (0.09, 1.0)]),
+    # wine: a slimmer body and a long, narrow neck under a collared lip
+    "wine": dict(part="purple_clay", mouth="wine",
+                 prof=[(0.04, 0), (0.09, 0.06), (0.18, 0.22), (0.22, 0.42), (0.2, 0.55), (0.1, 0.64), (0.052, 0.69),
+                       (0.046, 0.88), (0.08, 0.9), (0.085, 0.96), (0.06, 1.0)])}
+KEY = [(0, 0, 1, 0), (1, 0, 1, 1), (1, 1, 0.33, 1), (0.33, 1, 0.33, 0.33), (0.33, 0.33, 0.66, 0.33), (0.66, 0.33, 0.66, 0.66),
+       (1, 0, 2, 0)]  # one unit of the key (bo_detail.meander), two cells wide
+
+
+def _radius_at(prof, f):
+    for (r0, f0), (r1, f1) in zip(prof, prof[1:]):
+        if f <= f1:
+            return r0 + (r1 - r0) * (f - f0) / max(f1 - f0, 1e-6)
+    return prof[-1][0]
+
+
+def amphora(b, good, base, axis, h, tint):
+    """An amphora of the stall's good, its toe at `base`, along `axis`: its body, its mouth showing the oil or the
+    wine, two handles from neck to shoulder; the oil's with a black key round the shoulder between two bands."""
+    a = AMPHORAE[good]
+    prof = a["prof"] if b.detail else a["prof"][::2] + [a["prof"][-1]]
+    sides = 14 if b.detail else 5  # the far view: some forty of them within its 5000 triangles
+    _, (ax, u, v) = K.revolve(b, base, axis, [(r * h, f * h) for r, f in prof], a["part"], sides=sides, stage=0.95,
+                              tint=tint, top=a["mouth"])
+
+    def at(f, ang, out=0.0):
+        r = _radius_at(a["prof"], f) * h + out
+        return tuple(base[i] + ax[i] * f * h + (u[i] * math.cos(ang) + v[i] * math.sin(ang)) * r for i in range(3))
+    if good == "olive_oil":  # two black bands round the shoulder
+        for f in (0.53, 0.645):
+            K.revolve(b, tuple(base[i] + ax[i] * f * h for i in range(3)), ax,
+                      [(_radius_at(a["prof"], f) * h + 0.002, 0.0), (_radius_at(a["prof"], f + 0.012) * h + 0.002, 0.012 * h)],
+                      "black_glaze", sides=sides, stage=0.96, tint=0.5)
+    if not b.detail:
+        return
+    neck_f, shoulder_f = (0.86, 0.7) if good == "olive_oil" else (0.84, 0.6)
+    for s in (0.0, math.pi):  # the handles: a loop from the neck out and down to the shoulder
+        pts = [at(neck_f, s, 0.003), at(neck_f - 0.02, s, 0.05 * h / 0.5), at(shoulder_f + 0.06, s, 0.055 * h / 0.5),
+               at(shoulder_f, s, 0.003)]
+        fs = b.tube_path([K._tiles(p) for p in pts], t(0.008 * h / 0.5), a["part"], sides=5, stage=0.95, tint=tint)
+        b.smooth.update(fs)
+    if good != "olive_oil":
+        return
+    # The key between the bands: strokes as thin plates 2 mm off the body, unit after unit round it.
+    f0, f1 = 0.545, 0.64
+    rr = _radius_at(a["prof"], (f0 + f1) / 2) * h
+    units = max(6, int(2 * math.pi * rr / (0.11 * h / 0.5)))
+    cell = 2 * math.pi / units / 2
+    lw = 0.12
+    for k in range(units):
+        a0 = 2 * math.pi * k / units
+        for x0, z0, x1, z1 in KEY:
+            if x0 == x1:  # an upright stroke
+                quad = [(x0 - lw / 2, min(z0, z1) - lw / 2), (x0 + lw / 2, min(z0, z1) - lw / 2),
+                        (x0 + lw / 2, max(z0, z1) + lw / 2), (x0 - lw / 2, max(z0, z1) + lw / 2)]
+            else:
+                quad = [(min(x0, x1) - lw / 2, z0 - lw / 2), (max(x0, x1) + lw / 2, z0 - lw / 2),
+                        (max(x0, x1) + lw / 2, z0 + lw / 2), (min(x0, x1) - lw / 2, z0 + lw / 2)]
+            pts = [at(f0 + (f1 - f0) * (0.1 + 0.8 * zz), a0 + xx * cell, 0.003) for xx, zz in quad]
+            mid = at((f0 + f1) / 2, a0 + cell, 0.0)
+            centre = tuple(base[i] + ax[i] * (f0 + f1) / 2 * h for i in range(3))
+            nrm = K._norm(tuple(mid[i] - centre[i] for i in range(3)))
+            K.plate(b, pts, nrm, 0.0015, "black_glaze", stage=0.96, tint=0.5)
+
+
+def _display(b, g, good, rng):
+    """The display: on the counter a riser of boards with a row of amphorae on it and another before it; before
+    the counter, on the west, a pyramid of amphorae lying on two bearers (4, 3, 2, 1), their mouths to the road; on
+    the east a stand of three steps with a row of amphorae standing on each, the lowest at the front."""
+    x0, y0, x1, y1 = COUNTER
+    tint = lambda: g.rng.uniform(0.4, 0.62)
+    # The counter: a riser along its back, a row on it, a row before it.
+    b.solid("riser", t(x0 + 0.05), t(y0 + 0.03), t(TOP), t(x1 - 0.05), t(y0 + 0.26), t(TOP + 0.2), block="riser")
+    b.box(t(x0 + 0.05), t(y0 + 0.03), t(TOP), t(x1 - x0 - 0.1), t(0.23), t(0.2), "dark_wood", stage=0.9, tint=0.45)
+    h1 = 0.44
+    for row, (yy, zz, n) in enumerate(((y0 + 0.145, TOP + 0.2, 8), (y0 + 0.43, TOP, 9))):
+        b.prop("counter row %d" % row, t(x0 + 0.1), t(yy - 0.1), t(zz), t(x1 - 0.1), t(yy + 0.1), t(zz + h1 + 0.03))
+        for k in range(n):
+            x = x0 + 0.2 + (x1 - x0 - 0.4) * (k + 0.5 * row) / (n - 0.5)
+            amphora(b, good, (x + g.rng.uniform(-0.01, 0.01), yy, zz), (0, 0, 1), h1 * g.rng.uniform(0.92, 1.05), tint())
+    # The pyramid, west of the front.
+    hl, R = 0.5, 0.25 * 0.5 + 0.004
+    px0, py0 = 0.3, 2.72  # its first amphora's toe
+    for yb in (py0 + 0.12, py0 + 0.36):
+        b.solid("bearer %d" % int(yb * 100), t(px0 - 0.05), t(yb), t(Z0), t(px0 + 8 * R + 0.05), t(yb + 0.06),
+                t(Z0 + 0.06), block="bearer")
+        b.box(t(px0 - 0.05), t(yb), t(Z0), t(8 * R + 0.1), t(0.06), t(0.06), "wood", stage=0.9, tint=0.5)
+    b.prop("pyramid", t(px0 - 0.02), t(py0), t(Z0 + 0.06), t(px0 + 8 * R + 0.02), t(py0 + hl), t(Z0 + 0.06 + 8 * R))
+    for level in range(4):
+        for k in range(4 - level):
+            cx = px0 + R + level * R + k * 2 * R
+            cz = Z0 + 0.06 + R + level * 2 * R * 0.87
+            amphora(b, good, (cx, py0, cz), (0, 1, 0), hl * g.rng.uniform(0.97, 1.0), tint())
+    # The stand of three steps, east of the front.
+    sx0, sx1 = 1.95, 3.55  # clear of the family story's pot at the east corner
+    h2 = 0.42
+    for step, (ya, yb, top) in enumerate(((3.3, 3.72, 0.07), (2.95, 3.3, 0.3), (2.62, 2.95, 0.53))):
+        b.solid("step %d" % step, t(sx0), t(ya), t(Z0), t(sx1), t(yb), t(Z0 + top), block="step")
+        b.box(t(sx0), t(ya), t(Z0), t(sx1 - sx0), t(yb - ya), t(top), "wood", stage=0.9, tint=0.42 + 0.06 * step)
+        ym = (ya + yb) / 2
+        b.prop("step row %d" % step, t(sx0 + 0.05), t(ym - 0.12), t(Z0 + top), t(sx1 - 0.05), t(ym + 0.12),
+               t(Z0 + top + h2 + 0.03))
+        n = 4
+        for k in range(n):
+            x = sx0 + 0.2 + (sx1 - sx0 - 0.4) * (k + (0.5 if step % 2 else 0.0)) / (n - 0.5)
+            amphora(b, good, (x, ym, Z0 + top), (0, 0, 1), h2 * g.rng.uniform(0.92, 1.05), tint())
+    g.taken += [(0.3 + 4 * R, 3.0, 0.62), (2.75, 3.15, 0.85)]
+
+
 def _goods_oil(b, rng, g):
-    """The most of it (S-013: much oil, some spilt): flasks crowding the counter, amphorae heaped before it and at
-    its ends, some leaning, some lying; great pithoi in the stock; a basket of olives; a tipped jug and its spill."""
+    """The most of it (S-013): the display of orange amphorae, pithoi and amphorae in the stock, a basket of olives
+    at the west end, a tipped jug and its spill at the east."""
     with D.goods(b, "olive_oil"):
-        _counter_row(b, g, "flask", 16, 0.22, rng, "oil", rows=3)
-        _jars(b, g, "front", "amphora", 9, 0.6, rng, "oil", "amphora", lie=0.15, lean=0.25)
-        _jars(b, g, "west", "amphora", 3, 0.6, rng, "oil", "west amphora", lean=0.3)
-        _jars(b, g, "east", "jar", 3, 0.42, rng, "oil", "east jar", lean=0.2)
+        _display(b, g, "olive_oil", rng)
         _jars(b, g, "back", "pithos", 4, 0.85, rng, "oil", "pithos")
-        _jars(b, g, "back", "amphora", 6, 0.6, rng, "oil", "stock amphora", lean=0.4)
-        spot = g.put("front", 0.3)  # the tipped jug, its mouth to the spill
+        for i in range(5):
+            spot = g.put("back", 0.17)
+            if spot:
+                b.prop("stock amphora %d" % i, t(spot[0] - 0.12), t(spot[1] - 0.12), t(Z0), t(spot[0] + 0.12),
+                       t(spot[1] + 0.12), t(Z0 + 0.6))
+                amphora(b, "olive_oil", (spot[0], spot[1], Z0), (0, 0, 1), 0.58, g.rng.uniform(0.4, 0.6))
+        spot = g.put("east", 0.21)  # the tipped jug, its mouth to the spill
         if spot:
             x, y = spot
-            b.prop("tipped jug", t(x - 0.21), t(y - 0.21), t(Z0), t(x + 0.21), t(y + 0.21), t(Z0 + 0.2))
-            _vessel(b, "jar", x - 0.18, y, Z0 + 0.1, 0.36, rng, top="oil", axis=(1.0, 0.0, 0.08))
-            _oil_spill(b, g, x + 0.2, y + 0.02)
-        spot = g.put("front", 0.2)
+            b.prop("tipped jug", t(x - 0.15), t(y - 0.15), t(Z0), t(x + 0.15), t(y + 0.15), t(Z0 + 0.2))
+            _vessel(b, "jar", x - 0.12, y + 0.1, Z0 + 0.1, 0.3, rng, top="oil", axis=(0.3, -1.0, 0.08))
+            _oil_spill(b, g, x + 0.02, y - 0.25)
+        spot = g.put("west", 0.2)
         if spot:
             D.basket(b, spot[0], spot[1], "olives", scale=0.7, rng=rng, z=Z0, name="olives")
 
 
 def _goods_wine(b, rng, g):
-    x0, y0, x1, y1 = COUNTER
     with D.goods(b, "wine"):
-        for i in range(4):  # mixing bowls of wine on the counter, cups crowding round them
-            cx = x0 + 0.4 + i * 0.75 + g.rng.uniform(-0.05, 0.05)
-            _vessel(b, "krater", cx, (y0 + y1) / 2 + g.rng.uniform(-0.05, 0.05), TOP, 0.24, rng, top="wine")
-        _counter_row(b, g, "cup", 10, 0.06, rng, "wine", jitter=0.06, rows=2)
-        _jars(b, g, "front", "amphora", 9, 0.6, rng, "wine", "amphora", band="wine", lie=0.12, lean=0.25)
-        _jars(b, g, "west", "jar", 3, 0.42, rng, "wine", "west jar", lean=0.2)
+        _display(b, g, "wine", rng)
         _jars(b, g, "back", "pithos", 3, 0.85, rng, "wine", "pithos")
-        _jars(b, g, "back", "amphora", 6, 0.6, rng, "wine", "stock amphora", band="wine", lean=0.3)
-        for i in range(3):  # wineskins lying by the counter's east end
-            spot = g.put("east", 0.16)
+        for i in range(5):
+            spot = g.put("back", 0.17)
+            if spot:
+                b.prop("stock amphora %d" % i, t(spot[0] - 0.12), t(spot[1] - 0.12), t(Z0), t(spot[0] + 0.12),
+                       t(spot[1] + 0.12), t(Z0 + 0.6))
+                amphora(b, "wine", (spot[0], spot[1], Z0), (0, 0, 1), 0.58, g.rng.uniform(0.4, 0.6))
+        for i in range(3):  # wineskins lying by the counter's ends
+            spot = g.put(("west", "east")[i % 2], 0.16)
             if spot is None:
                 continue
             x, y = spot

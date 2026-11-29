@@ -84,6 +84,10 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("green_stone", (0.44, 0.60, 0.46)),
     ("saffron_cloth", (0.93, 0.74, 0.30)),
     ("purple_cloth", (0.64, 0.40, 0.66)),
+    # The stalls' amphorae (owner, 2026-11-29): orange for oil with a black key on the shoulder, purple for wine.
+    ("orange_clay", (0.95, 0.56, 0.26)),
+    ("purple_clay", (0.56, 0.30, 0.58)),
+    ("black_glaze", (0.16, 0.12, 0.10)),
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 

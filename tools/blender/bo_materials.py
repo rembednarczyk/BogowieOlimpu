@@ -86,6 +86,9 @@ MATERIALS = {
     "teal_stone": dict(cls="masonry", thickness=0.14, density=2700, coat=False, shape="turquoise stone slab (a square's pattern)"),
     "green_stone": dict(cls="masonry", thickness=0.14, density=2750, coat=False, shape="green stone slab (a square's pattern)"),
     "saffron_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, shape="dyed cloth (saffron), an awning"),
+    "orange_clay": dict(cls="tile", thickness=0.012, density=1900, coat=False, shape="an orange-fired amphora (oil)"),
+    "purple_clay": dict(cls="tile", thickness=0.012, density=1900, coat=False, shape="a purple-slipped amphora (wine)"),
+    "black_glaze": dict(cls="tile", thickness=0.002, density=1900, coat=True, shape="black glaze painted on a pot: a key, bands"),
     "purple_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, shape="dyed cloth (purple), an awning"),
     # What fills vessels and sacks
     "grain": dict(cls="loose", thickness=0.0, density=750, coat=False, shape="grain in bulk; spills, does not tumble"),
