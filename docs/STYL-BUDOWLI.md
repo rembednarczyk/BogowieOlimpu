@@ -122,6 +122,7 @@ Zasada: wariant opowiada, kto w budynku mieszka albo pracuje. Zmienia akcenty ko
 |---|---|---|
 | Domy zwykłe (przyjęte) | pasterze, garncarze, ogrodnicy i pszczelarze | wełna, markiza z garnkami, winorośl |
 | Domy elity | rodzina atlety, kupiec morski, kapłańska rodzina | mała palestra z dyskami; żagiel jako markiza i amfory transportowe; ołtarzyk i herma przy bramie |
+| Biuro utrzymania (przyjęte 2026-11-29, `maintenance_office_<historia>`, rozdz. 21) | strażacki, budowlany, warsztatowy | stojak ze skórzanymi wiadrami i dzban wody; belki, drabina i koryto z wapnem; stół ciesielski i beczka z narzędziami |
 | Gospodarstwa (przyjęte 2026-11-29, `<rodzaj>_farm_<historia>`, rozdz. 19) i sady | stara zagroda, młode gospodarstwo, zamożny gospodarz | stóg i żuraw studni przy pracy (pętla, rozdz. 15); nowy płot i sadzonki; wóz, bogata brama, dach z dachówki i ceglany murek |
 | Warsztaty i wydobycie | warsztat rodzinny, cech z uczniami, stary mistrz | wytwór rzemiosła na pokaz (stos desek, bloki kamienia, rząd amfor wina), szyld cechu, zarośnięta pracownia z kotem |
 | Spichlerze (przyjęte 2026-11-28, `granary_<historia>`) | drewniany (hala z desek na cokole), kamienny (hala z ciosów), z żurawiem (drzwi na strych) | rampa z desek i stos worków przy zachodniej bramie; wyższy mur dziedzińca z blankami; żuraw w przejściu podciągający sieć worków pod drzwi strychu |
@@ -460,6 +461,20 @@ Mechanika bez zmian (Z:39-40, `docs/gameplay/04-zywnosc.md`, `data/production.js
 7. Budżet: 9 pól, z bliska 88-108 tys. trójkątów (270 tys.), z daleka 3,1-3,5 tys. (11,25 tys.).
 8. Zrzut: `screenshot.gd ... build_view=18`, pętla żurawia i ruiny `build_view=19`; przeglądarka: pozycja 13 „gospodarstwo”.
 9. Zawalenie i pożar (rozdz. 13, `data/building_stats.json`: gospodarstwa mają ryzyko pożaru i zawalenia): każde z 9 gospodarstw ma swoją ruinę (`<model>_ruin`, `bo_collapse.py`): dom, dach i rzeczy historii spadają, rośliny pola znikają z towarem, pole zostaje jako ziemia.
+
+## 21. Biuro utrzymania (przyjęte 2026-11-29)
+
+Mechanika bez zmian (Z:89-90, `docs/gameplay/07-higiena-bezpieczenstwo.md`, `data/building_stats.json`): 2×2 przy drodze, 5 pracowników, ryzyko pożaru (od poziomu trudności M), bez zawalenia; nadzorcy (superintendent, 44 klatki chodu, `docs/gameplay/17-czas-i-ruch.md`) obniżają ryzyko pożaru i zawalenia w mijanych budynkach. Wzorzec z oryginału (S-008, eZeus `buildings/emaintenanceoffice.cpp`, `spriteData/maintenanceOffice30.h`, analiza bez kopiowania): jeden obraz 118×93 px przy kaflu 30 px (niski dom, ok. 34 px nad rombem, jak fontanna) i nakładka 35×44 px w pętli 44 klatek, biuro przy pracy.
+
+1. Plan 4 × 4 m (`tools/blender/bo_works.py`): z tyłu kantor 2,4 × 1,7 m z ciosów niebieskoszarego kamienia (`stone_cool`, budynki publiczne, rozdz. 2) na cokole, pod dachówką łupkową (`roof_slate`) z antefiksami, szczyty z kamienia; drzwi we wschodniej części frontu z wieńcem nad nimi, okna na południe i wschód; meander na wschodniej ścianie szczytowej pod dachem.
+2. Przed drzwiami brukowana ścieżka z płyt 11 cm do drogi (południe), wolna (rozdz. 3 punkt 13b); w grze drzwi patrzą na najbliższą drogę jak w domu (`boot.gd` `DOOR_TO_ROAD`, `door_turns`).
+3. Praca w pętli (R-020, rozdz. 15): na zachód od ścieżki ściernica, koło z piaskowca (`sandstone`, nowy materiał) na osi w ramie z kozłów nad korytem z wodą, korba, piasta z klinami (widać obrót); obraca się raz na 3 s, gdy biuro pracuje; z dzbana na słupku kapie na kamień woda (`FLOW`, tylko przy pracy). `b.loop_allow` = rama ściernicy.
+4. Historie (rozdz. 5, `BUILDING_STORIES`): **strażacki** stojak z czterema skórzanymi wiadrami (`hide`) na kołkach, bosak oparty o belkę, duży dzban wody; **budowlany** belki w trzech warstwach na legarach, drabina oparta o wschodnią ścianę, koryto z wapnem; **warsztatowy** stół ciesielski z piłą, ciosłem, pobijakiem i wiórami, beczka z narzędziami na długich trzonkach (szpadel, grabie, kilof). Wszystko przy wschodniej ścianie, z boku drzwi, okno wschodnie wolne.
+5. Zdobienia i życie (rozdz. 2): wieniec nad drzwiami, antefiksy, meander, donica z kwiatami na zachodnim rogu frontu, trawa.
+6. Materiały (R-019): ściany i szczyty `stone_cool`, cokół i ścieżka `stone`, dach `roof_slate`, drewno `wood`/`dark_wood`, kamień szlifierski `sandstone`, okucia `iron`, wiadra `hide`, dzban na wodę `roof_tile`, woda `water`, wapno `plaster`.
+7. Budżet: z bliska 31-40 tys. trójkątów (120 tys.), z daleka 2,1-2,4 tys. (5 tys.); ruina 29-38 tys.
+8. Zawalenie i pożar (rozdz. 13): każda historia ma ruinę (`maintenance_office_<historia>_ruin`).
+9. Zrzut: `screenshot.gd ... build_view=20` (trzy historie w pracy, widoki z daleka, ruiny); przeglądarka: pozycja 14 „biuro utrzymania”.
 
 ## 20. Kolizje i spis materiałów: jak dodać (przyjęte 2026-11-29)
 

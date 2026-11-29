@@ -26,6 +26,11 @@ Pamięć projektu między sesjami. Nowe wpisy na górze sekcji. Nieaktualne ozna
 - Powód: odpowiedź właściciela "tak" na pytanie o pole położenia (L-135); położenia są cechą naszych map (R-002).
 - Wdrożone: `core/src/scenario.cpp`, `core/src/world.cpp` (`change_opinion` z powodem), `core/src/serialize_atlas.cpp`, `gdext` `get_cities`, `game/scenes/ui/world_map.gd`, `army_world_ui.gd`; położenia w generatorach siedmiu dem. Testy `core/tests/test_world_map.cpp`, `game/tests/test_ui.gd`.
 
+### 2026-11-29: Biuro utrzymania: kantor, ściernica w pętli pracy, trzy historie
+- Polecenie właściciela: "Wszystko super, robimy następny budynek"; wybór: "Biuro utrzymania (Rekomendacja)".
+- Decyzja wykonawcza: kantor publiczny (kamień niebieskoszary, dachówka łupkowa, rozdz. 2) z drzwiami do drogi jak dom; animowaną nakładkę oryginału (S-008) zastępuje ściernica obracająca się w pętli z kapiącą wodą (R-020); historie strażacka, budowlana, warsztatowa (praca nadzorców: gaszenie i naprawy, Z:89-90). Nowy materiał `sandstone`. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 21.
+- Odrzucone: postać przy ściernicy (budynki nie mają postaci; nadzorcy chodzą ulicami); stojak na narzędzia na ścianie wschodniej (zasłaniał okno).
+
 ### 2026-11-29: Zdobienia zamożnego gospodarstwa; cała przeglądarka odświeżona
 - Polecenie właściciela: "aktualizuj całą przeglądarkę domów", "dodaj zdobienia na zamożnych gospodarstwach jak na innych budynkach".
 - Decyzja wykonawcza: zdobienia jak na domach poziomów 3-5 (rozdz. 2 punkt 3): akroteria na szczytach, meander na wschodniej ścianie szczytowej, skrzynka z kwiatami pod oknem, obok już istniejących antefiksów, komina i wieńca. Przeglądarka: wszystkie modele z `game/models` po B-033.
