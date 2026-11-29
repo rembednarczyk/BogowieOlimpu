@@ -116,41 +116,128 @@ def fixed_rail(b, rng):
 
 @finishing
 def _herm(b, rng):
-    """A herm by the south post, on the camera's side of the barrier (east of it): a square marble pillar narrowing
-    to its foot, a bearded head of Hermes on it, stubs for arms; a laurel wreath on its shoulders and a bowl of
-    offerings at its foot."""
-    import bo_sculpt as K
+    """A herm by the south post, on the camera's side of the barrier (east of it), as the archaic herms stood at
+    roads and boundaries: a square marble pillar, shoulders with square tenons for arms, the bearded head of
+    Hermes facing the road's east (the camera); his hair bound in a band of curls over the brow, two locks down
+    each side to the shoulders; a laurel wreath of single leaves; at his foot, on the road, a terracotta bowl
+    heaped with olives."""
     x, y = 1.42, 1.72
-    b.prop("herm", t(x - 0.15), t(y - 0.27), 0, t(x + 0.15), t(y + 0.15), t(1.42))
+    b.prop("herm", t(x - 0.15), t(y - 0.27), 0, t(x + 0.35), t(y + 0.15), t(1.42))
     b.cbox(t(x - 0.15), t(y - 0.15), 0, t(0.3), t(0.3), t(0.1), t(0.015), "marble", stage=0.9, tint=0.5)
     # The pillar: a square shaft, 0.18 m wide, with a wider block at the shoulders.
     b.cbox(t(x - 0.09), t(y - 0.09), t(0.1), t(0.18), t(0.18), t(0.82), t(0.015), "marble", stage=0.9, tint=0.65)
     b.cbox(t(x - 0.1), t(y - 0.125), t(0.92), t(0.2), t(0.25), t(0.1), t(0.02), "marble", stage=0.9, tint=0.62)
-    # The neck and the head of Hermes, bearded as the old herms had him, facing the road's east (the camera's
-    # side): an ellipsoid with its beard, nose, brows and hair as bumps (bo_sculpt).
-    b.lathe(t(x), t(y), t(1.0), [(t(0.055), 0), (t(0.05), t(0.16))], "marble", sides=10 if b.detail else 6,
+    for s in (-1, 1):  # the arm tenons, square, out of the shoulders
+        b.box(t(x - 0.0475), t(y + (0.125 if s > 0 else -0.22)), t(0.925), t(0.095), t(0.095), t(0.095),
+              "marble", stage=0.9, tint=0.6)
+    b.lathe(t(x), t(y), t(1.0), [(t(0.052), 0), (t(0.046), t(0.16))], "marble", sides=10 if b.detail else 6,
             stage=0.9, tint=0.68)
-    hz = 1.23
+    _head(b, (x, y, 1.23))
+    _offering(b, x + 0.24, y + 0.02)
 
-    def head(a, e, f):
-        r = 0.1 / math.sqrt(a * a + (e / 1.18) ** 2 + (f / 1.05) ** 2)
-        if b.detail:
-            r += 0.08 * K.bump3(a, e, f, 0, -0.6, 0.55, 0.35, 0.2, 0.25)  # the beard, wedge-shaped, down the chin
-            r += 0.03 * K.bump3(a, e, f, 0, 0.05, 1.0, 0.015, 0.06, 0.05)  # the nose
-            r += 0.012 * K.bump3(a, e, f, 0, 0.32, 0.92, 0.25, 0.01, 0.04)  # the brows
-            r += 0.015 * K.bump3(a, e, f, 0, 0.55, -0.35, 0.6, 0.25, 0.4)  # the hair, bound at the back
-        return r
-    K.blob(b, (x, y, hz), (0, 1, 0), (0, 0, 1), (1, 0, 0), head, "marble", rings=14 if b.detail else 4,
-           segs=16 if b.detail else 6, tint=0.7)
-    if b.detail:
-        for s in (-1, 1):  # the arm stubs, square, out of the shoulders
-            b.box(t(x - 0.0475), t(y + (0.125 if s > 0 else -0.22)), t(0.925), t(0.095), t(0.095), t(0.095),
-                  "marble", stage=0.9, tint=0.6)
-        ring = [(t(x + 0.102 * math.cos(2 * math.pi * k / 20)), t(y + 0.102 * math.sin(2 * math.pi * k / 20)),
-                 t(hz + 0.05 - 0.02 * math.cos(2 * math.pi * k / 20))) for k in range(21)]
-        b.tube_path(ring, t(0.02), "leaves", sides=6, stage=0.95, caps=False)  # a laurel crown, low on the brow
-        b.lathe(t(x), t(y - 0.18), t(0.1), [(t(0.06), 0), (t(0.09), t(0.04)), (t(0.085), t(0.045))],
-                "roof_tile", sides=12, stage=0.95, tint=0.5, top="olive")  # a bowl of olives at its foot
+
+def _head(b, c):
+    """The bearded head (bo_sculpt.blob in the frame: side +y, up, forward +x), about 0.17 m wide and 0.23 m from
+    the crown to the beard's point; the face, the beard and the hair as bumps on an ellipsoid."""
+    import bo_sculpt as K
+    B = K.bump3
+
+    def r(a, e, f):
+        v = 1.0 / math.sqrt((a / 0.085) ** 2 + (e / 0.106) ** 2 + (f / 0.09) ** 2)
+        beard = 0.05 * B(a, e, f, 0, -0.75, 0.45, 0.2, 0.09, 0.12) + 0.045 * B(a, e, f, 0, -0.98, 0.15, 0.1, 0.05, 0.1)
+        if b.detail:  # the beard in tresses: grooves down it
+            beard *= 1.0 + 0.12 * math.cos(46 * a)
+        v += beard
+        if b.detail:  # the features at least two of the face's vertex spacings wide (rings and segs below)
+            v += 0.026 * B(a, e, f, 0, 0.02, 0.99, 0.02, 0.06, 0.03)  # the nose, straight from the brow
+            v += 0.01 * B(a, e, f, 0, 0.27, 0.93, 0.2, 0.006, 0.03)  # the brows' ridge
+            v += 0.009 * B(a, e, f, 0, -0.26, 0.94, 0.1, 0.006, 0.03)  # the moustache
+            v -= 0.008 * B(a, e, f, 0, -0.36, 0.93, 0.04, 0.003, 0.03)  # the mouth between it and the beard
+            for s in (-1, 1):
+                v -= 0.016 * B(a, e, f, s * 0.34, 0.15, 0.9, 0.025, 0.015, 0.03)  # the eye's socket
+                v += 0.014 * B(a, e, f, s * 0.97, 0.05, -0.05, 0.02, 0.04, 0.03)  # the ear
+            v += 0.012 * B(a, e, f, 0, 0.6, -0.3, 0.8, 0.3, 0.5)  # the hair over the crown and the back
+        return v
+
+    def surface(d):
+        n = math.sqrt(sum(q * q for q in d))
+        d = (d[0] / n, d[1] / n, d[2] / n)  # (a, e, f)
+        k = r(*d)
+        return (c[0] + d[2] * k, c[1] + d[0] * k, c[2] + d[1] * k)  # forward x, side y, up z
+
+    K.blob(b, c, (0, 1, 0), (0, 0, 1), (1, 0, 0), r, "marble", rings=44 if b.detail else 5,
+           segs=56 if b.detail else 7, tint=0.7)  # 4 degrees a ring: 7 mm on the face
+    if not b.detail:
+        return
+    for s in (-1, 1):  # the eyes, cut in the marble as on the herms (white stone, a dark iris), lids of marble
+        p = surface((s * 0.34, 0.15, 0.9))
+        K.eye(b, (p[0] - 0.002, p[1], p[2]), (1, 0, 0), (0, 0, 1), 0.016, iris="dark_wood", lid="marble")
+    # The band of curls over the brow, ear to ear.
+    for k in range(11):
+        th = -1.15 + 2.3 * k / 10
+        p = surface((math.sin(th), 0.56, math.cos(th)))
+        K.blob(b, p, (0, 1, 0), (0, 0, 1), (1, 0, 0), lambda a, e, f: 0.013, "marble", rings=4, segs=6, tint=0.66)
+    # Two locks down each side, from behind the ear to the shoulder, each a wavy tress narrowing to its end.
+    for s in (-1, 1):
+        for n, dx in enumerate((-0.014, 0.012)):
+            top = surface((s * 0.92, 0.1, -0.3 + 0.2 * n))
+            end = (c[0] + dx - 0.005, c[1] + s * 0.088, 1.024)
+            pts = []
+            for k in range(9):
+                q = k / 8
+                wave = 0.006 * math.sin(q * 3 * math.pi + n)
+                pts.append(K._tiles((top[0] + (end[0] - top[0]) * q + wave, top[1] + (end[1] - top[1]) * q,
+                                     top[2] + (end[2] - top[2]) * q)))
+            fs = b.tube_path(pts, lambda q: t(0.011 * (1.0 - 0.45 * q)), "marble", sides=6, stage=0.9, tint=0.64)
+            b.smooth.update(fs)
+    _wreath(b, surface)
+
+
+def _wreath(b, surface):
+    """A laurel wreath: a thin withy round the head over the curls, leaves on it in pairs, from the back to the
+    front on each side, where the two halves meet over the brow."""
+    import bo_sculpt as K
+    ring = []
+    for k in range(25):
+        th = 2 * math.pi * k / 24
+        ring.append(surface((math.sin(th), 0.66, math.cos(th))))
+    b.tube_path([K._tiles(q) for q in ring], t(0.004), "bark", sides=4, stage=0.95, caps=False)
+    for s in (-1, 1):
+        for k in range(9):
+            th = s * (math.pi - 0.2 - (math.pi - 0.45) * k / 8)  # from the back toward the brow
+            base = surface((math.sin(th), 0.66, math.cos(th)))
+            out = (math.cos(th), math.sin(th), 0.0)  # outward from the head (x forward, y side)
+            along = (s * math.sin(th), -s * math.cos(th), 0.0)  # round the head, toward the brow on this side
+            for lift in (0.6, -0.15):  # a pair: one leaf tilted up, one down, both lying on the head
+                d = K._norm((along[0], along[1], lift))
+                w = K._norm(K._cross(out, d))  # the leaf's width, in the plane against the head
+                pts = [tuple(base[i] + out[i] * 0.004 + d[i] * u + w[i] * v for i in range(3))
+                       for u, v in ((0.0, 0.0), (0.012, 0.006), (0.026, 0.008), (0.04, 0.005), (0.05, 0.0),
+                                    (0.04, -0.005), (0.026, -0.008), (0.012, -0.006))]
+                K.plate(b, pts, out, 0.003, "leaves", stage=0.95, tint=0.35 + 0.15 * ((k + (lift > 0)) % 3))
+
+
+def _offering(b, x, y):
+    """A terracotta bowl on its low foot, set on the road at the herm's foot, heaped with olives."""
+    import bo_sculpt as K
+    prof = [(0.036, 0.0), (0.04, 0.012), (0.052, 0.014), (0.085, 0.042), (0.1, 0.06), (0.099, 0.066), (0.091, 0.064),
+            (0.076, 0.046), (0.046, 0.024), (0.0, 0.021)]
+    if not b.detail:  # the far view: the bowl, its heap of olives as a dome
+        b.lathe(t(x), t(y), 0, [(t(0.04), 0), (t(0.1), t(0.06)), (t(0.07), t(0.08)), (t(0.0), t(0.09))], "roof_tile",
+                sides=6, stage=0.95, tint=0.5, top="olive")
+        return
+    b.lathe(t(x), t(y), 0, [(t(r_), t(h)) for r_, h in prof], "roof_tile", sides=16, stage=0.95, tint=0.45)
+    import random
+    rng = random.Random("olives")
+    for k in range(64):  # a heap: the olives on a dome inside the bowl
+        rho = 0.072 * math.sqrt(rng.random())
+        ang = rng.uniform(0, 2 * math.pi)
+        z = 0.03 + 0.04 * (1 - (rho / 0.078) ** 2) + rng.uniform(-0.004, 0.004)
+        lean = rng.uniform(0, math.pi)
+        u = (math.cos(lean), math.sin(lean), 0.0)
+        K.blob(b, (x + rho * math.cos(ang), y + rho * math.sin(ang), z), u, (0, 0, 1), K._cross(u, (0, 0, 1)),
+               lambda a, e, f: 1.0 / math.sqrt((a / 0.012) ** 2 + (e / 0.0085) ** 2 + (f / 0.0085) ** 2), "olive",
+               rings=4, segs=6, tint=rng.uniform(0.2, 0.7))
 
 
 STORIES = {"beam": ("szlaban: belka na żelaznym czopie z kamieniem przywiązanym na krótszym końcu", swing_beam),
