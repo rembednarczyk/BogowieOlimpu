@@ -26,9 +26,21 @@ Priorytet = ważność × zasięg / koszt. S1 zawsze pierwsze.
 
 ## Otwarte
 
-Brak.
+### B-031 [S3] Ruina tego samego modelu wychodzi inna przy każdym eksporcie
+- Status: otwarte (znalezione 2026-11-29 przy kolizjach; nie naprawiane, żeby nie zmieniać wszystkich ruin w tej zmianie)
+- Miejsce i liczba wystąpień: `tools/blender/bo_collapse.py` (`ruin`); każda ruina: `common_housing_2_ruin.glb` z niezmienionego modelu ma przy każdym eksporcie te same 7 863 072 bajty, ale inną zawartość (trzy eksporty, trzy różne sumy SHA-256).
+- Dowód: `blender -b --factory-startup --python tools/blender/models.py -- <katalog> common_housing_2` dwa razy: inne `common_housing_2_ruin.glb`; `common_housing_2.glb` za każdym razem ten sam.
+- Test "co dziś pada": do napisania: dwa eksporty jednej ruiny, ta sama suma.
+- Przyczyna (do sprawdzenia): kolejność wierzchołków brana ze zbioru (`list({v for f in faces ...})`) zależy od adresów w pamięci; środek kawałka i dalsze losowanie idą w innej kolejności. Rekomendacja: sortować po indeksie wierzchołka, jedna zmiana wszystkich ruin w osobnym commicie.
 
 ## Naprawione
+
+### B-032 [S2] Elementy budynków bez kolizji; części ruchome przez stóg
+- Status: naprawione (2026-11-29)
+- Miejsce i liczba wystąpień: dachy wszystkich budynków (dachówki, strzecha, gąsiory, antefiksy, komin) poza kontrolą rekwizytów; bez pudełek: płoty magazynu drewnianego i młodego gospodarstwa, koła i dyszel wozu, nadproże bramy, boczne poręcze balkonów, kołki szałasu, belka żurawia magazynu, kwiaty w rabatach i donicach, mur basenu (bryła 1,08 m przy murze do 1,58 m), cokół, czasza i rzeźby fontann, obserwatorium; w pętli żurawia studziennego wiadro przez stóg. Kontrole znalazły przy tym kolizje: słupki pergoli i markizy w okapach skrzydeł domu poziomu 5 (ogrodnicy, garncarze), skrzynię żurawia magazynu 15 cm w ścianie kantoru, wagę magazynu drewnianego w płocie.
+- Dowód: zgłoszenie właściciela (wiadro przez stóg); audyt `BO_AUDIT=1`: 48 modeli z elementami bez kolizji (np. `common_housing_7_gardeners`: 1332 liście, 490 elementów `ochre`, 310 dachówek).
+- Test "co dziś pada": `test_checks.py` (pętla przez stóg zgłoszona, przez dozwolony nie); eksport każdego modelu przerywa się na elemencie bez kolizji (`Builder.uncovered`) i na rekwizycie w dachu; 199 modeli przechodzi.
+- Przyczyna: kontrole sprawdzały tylko zarejestrowane pudełka, nie to, czy każdy element jakieś ma; części ruchome nie miały kontroli wcale.
 
 ### B-030 [S3] Kępa trawy przy krawędzi działki mogła wyjść poza obrys
 - Status: naprawione (przed commitem, przy szczegółach gospodarstw 2026-11-29)

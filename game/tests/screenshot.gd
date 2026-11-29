@@ -9,6 +9,7 @@ var speed := 0.0  # ticks per second of the demo; 0 keeps the scene default
 var build_view := 0  # 1: a category column open, 2: houses dragged as a rectangle (E7), 3: the city report, 4: the army, 5: the world, 6: monuments layer by layer (P:26-28), 16: the demo's roadblocks, 17: agoras and stalls, 18: farms
 var demo := ""  # demo=atlantis_gods and the like
 var zoom := 0.0
+var ruins := false  # build_view=17 ruins=1: the agoras, their stalls and two roadblocks fallen, at rest
 var at := Vector2(-1, -1)
 var view := ""  # view=water and the like: a special view (docs/gameplay/16)
 var side := false  # side=1: build_view 9 from the side (heights)
@@ -32,6 +33,8 @@ func _init() -> void:
 			demo = arg.substr(5)
 		elif arg.begins_with("view="):
 			view = arg.substr(5)
+		elif arg == "ruins=1":
+			ruins = true
 		elif arg.begins_with("zoom="):  # the camera's size in tiles (closer: smaller)
 			zoom = float(arg.substr(5))
 		elif arg.begins_with("at="):  # the tile the camera looks at
@@ -235,22 +238,31 @@ func _process(_delta: float) -> bool:
 				["horse_trainer_stall_festive", 3, 4]]],
 				["common_agora", Vector2(9, 28), [["oil_vendor_stall_family", 0, 0], ["oil_vendor_stall_foreign", 0, 2],
 				["oil_vendor_stall_festive", 0, 4]]], ["common_agora", Vector2(14, 28), []]]
+			var sfx := "_ruin" if ruins else ""
 			for set in sets:
 				var base := MeshInstance3D.new()
-				base.mesh = node._model(set[0])
-				base.material_override = node._building_material()
+				base.mesh = node._model(set[0] + sfx)
+				base.material_override = node._ruin_material(set[0] + sfx) if ruins else node._building_material()
 				base.position = Vector3(set[1].x, 0, set[1].y)
 				node.add_child(base)
 				node._set_look(base, {"age_days": 40})
 				for st in set[2]:
 					var mi := MeshInstance3D.new()
-					mi.mesh = node._model(st[0])
-					mi.material_override = node._building_material()
+					mi.mesh = node._model(st[0] + sfx)
+					mi.material_override = node._ruin_material(st[0] + sfx) if ruins else node._building_material()
 					var basis := Basis(Vector3.UP, PI / 2.0)  # front east, toward the road lane (and the camera)
 					mi.transform = Transform3D(basis, Vector3(set[1].x + st[1] + 1, 0, set[1].y + st[2] + 1) - basis * Vector3(1, 0, 1))
 					node.add_child(mi)
 					node._set_look(mi, {"age_days": 40, "workers": 4})
 					mi.set_instance_shader_parameter("goods", 32767.0)
+			for i in (2 if ruins else 0):  # the roadblocks' ruins (an earthquake took them, boot.gd _fall_roadblock)
+				var rb := MeshInstance3D.new()
+				var rname: String = ["roadblock_beam_ruin", "roadblock_trestle_ruin"][i]
+				rb.mesh = node._model(rname)
+				rb.material_override = node._ruin_material(rname)
+				rb.position = Vector3(17 + i * 1.5, 0, 29)
+				node.add_child(rb)
+				rb.set_instance_shader_parameter("damage", 2.0)
 			if zoom == 0.0:
 				node.cam_target = Vector3(9.5, 0, 31)
 				node.cam.size = 14.0
