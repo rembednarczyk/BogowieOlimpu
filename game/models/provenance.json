@@ -1874,6 +1874,154 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, stoisko (horses); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
  },
+ "hunting_lodge.glb": {
+  "building": "hunting_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata łowiecka (dodatek): jak chata myśliwych, z łanią na szubienicy, głową jelenia z porożem i wózkiem z dziczyzną i wieprzowiną"
+ },
+ "hunting_lodge_hides.glb": {
+  "building": "hunting_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata łowiecka (dodatek): jak chata myśliwych, z łanią na szubienicy, głową jelenia z porożem i wózkiem z dziczyzną i wieprzowiną; historia: skóry: skóra rozpięta w ramie, kadź garbarska ze skórą na krawędzi"
+ },
+ "hunting_lodge_hides_lod1.glb": {
+  "building": "hunting_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata łowiecka (dodatek): jak chata myśliwych, z łanią na szubienicy, głową jelenia z porożem i wózkiem z dziczyzną i wieprzowiną; historia: skóry: skóra rozpięta w ramie, kadź garbarska ze skórą na krawędzi"
+ },
+ "hunting_lodge_hides_ruin.glb": {
+  "building": "hunting_lodge",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, chata łowiecka (dodatek): jak chata myśliwych, z łanią na szubienicy, głową jelenia z porożem i wózkiem z dziczyzną i wieprzowiną; historia: skóry: skóra rozpięta w ramie, kadź garbarska ze skórą na krawędzi"
+ },
+ "hunting_lodge_kennel.glb": {
+  "building": "hunting_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata łowiecka (dodatek): jak chata myśliwych, z łanią na szubienicy, głową jelenia z porożem i wózkiem z dziczyzną i wieprzowiną; historia: psiarnia: buda dla psów myśliwskich, miska i smycze na kołkach"
+ },
+ "hunting_lodge_kennel_lod1.glb": {
+  "building": "hunting_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata łowiecka (dodatek): jak chata myśliwych, z łanią na szubienicy, głową jelenia z porożem i wózkiem z dziczyzną i wieprzowiną; historia: psiarnia: buda dla psów myśliwskich, miska i smycze na kołkach"
+ },
+ "hunting_lodge_kennel_ruin.glb": {
+  "building": "hunting_lodge",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, chata łowiecka (dodatek): jak chata myśliwych, z łanią na szubienicy, głową jelenia z porożem i wózkiem z dziczyzną i wieprzowiną; historia: psiarnia: buda dla psów myśliwskich, miska i smycze na kołkach"
+ },
+ "hunting_lodge_lod1.glb": {
+  "building": "hunting_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata łowiecka (dodatek): jak chata myśliwych, z łanią na szubienicy, głową jelenia z porożem i wózkiem z dziczyzną i wieprzowiną"
+ },
+ "hunting_lodge_ruin.glb": {
+  "building": "hunting_lodge",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, chata łowiecka (dodatek): jak chata myśliwych, z łanią na szubienicy, głową jelenia z porożem i wózkiem z dziczyzną i wieprzowiną"
+ },
+ "hunting_lodge_trophies.glb": {
+  "building": "hunting_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata łowiecka (dodatek): jak chata myśliwych, z łanią na szubienicy, głową jelenia z porożem i wózkiem z dziczyzną i wieprzowiną; historia: trofea: tablica z głowami jeleni z porożem i skrzyżowanymi oszczepami, sieć"
+ },
+ "hunting_lodge_trophies_lod1.glb": {
+  "building": "hunting_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata łowiecka (dodatek): jak chata myśliwych, z łanią na szubienicy, głową jelenia z porożem i wózkiem z dziczyzną i wieprzowiną; historia: trofea: tablica z głowami jeleni z porożem i skrzyżowanymi oszczepami, sieć"
+ },
+ "hunting_lodge_trophies_ruin.glb": {
+  "building": "hunting_lodge",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, chata łowiecka (dodatek): jak chata myśliwych, z łanią na szubienicy, głową jelenia z porożem i wózkiem z dziczyzną i wieprzowiną; historia: trofea: tablica z głowami jeleni z porożem i skrzyżowanymi oszczepami, sieć"
+ },
  "infirmary.glb": {
   "building": "infirmary",
   "footprint": [

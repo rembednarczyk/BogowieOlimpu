@@ -976,7 +976,7 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 
 # Buildings whose door (the model's south) looks at the nearest road, as a house's: of the turns that do, the id
 # picks one (docs/STYL-BUDOWLI.md ch. 21: the works office's path runs from its door to the road).
-const DOOR_TO_ROAD := ["maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge"]  # and the watch post (ch. 22), the infirmary (ch. 23)
+const DOOR_TO_ROAD := ["maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge"]  # and the watch post (ch. 22), the infirmary (ch. 23)
 
 # The agora and its stalls (docs/STYL-BUDOWLI.md ch. 18). An agora's model has its lanes along x and its road lane
 # at x 4-6 m (the third lane); a turn by k quarters counter-clockwise from above takes the model's +x to east,
@@ -1035,7 +1035,8 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"arms_vendor_stall": STALL_STORY_NAMES, "horse_trainer_stall": STALL_STORY_NAMES,
 	"wheat_farm": FARM_STORIES, "carrot_farm": FARM_STORIES, "onion_farm": FARM_STORIES,
 	"maintenance_office": ["fire", "builders", "tools"], "watchpost": ["arms", "watchfire", "stocks"],
-	"infirmary": ["herbs", "baths", "votives"], "boar_hunters_lodge": ["trophies", "kennel", "hides"]}
+	"infirmary": ["herbs", "baths", "votives"], "boar_hunters_lodge": ["trophies", "kennel", "hides"],
+	"hunting_lodge": ["trophies", "kennel", "hides"]}
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
 
@@ -1131,6 +1132,8 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 	mi.set_instance_shader_parameter("goods", float(held))
 	if b.has("output_loads") and b.get("type", "") == "boar_hunters_lodge":  # its meat cart: a side a finished load
 		mi.set_instance_shader_parameter("store", store_slots({"pork": b["output_loads"]}, ["pork"]))
+	if b.has("fruit_units") and b.get("type", "") == "hunting_lodge":  # its cart: venison and pork apart
+		mi.set_instance_shader_parameter("store", lodge_slots(b["fruit_units"]))
 	if b.has("stock_loads") and b.get("type", "") in ["granary", "storehouse"]:
 		var order: Array = FOOD_ORDER if b["type"] == "granary" else STOREHOUSE_ORDER
 		mi.set_instance_shader_parameter("store", store_slots(b["stock_loads"], order))
@@ -1163,6 +1166,17 @@ static func farm_slots(growth: float, staffing: int) -> Vector4:
 	for slot in FARM_PLOTS:
 		var v := ((stage if slot < sown else FARM_FALLOW) + 1) * 5 + 1
 		packed[slot / 2] |= v << (8 * (slot % 2))
+	return Vector4(packed[0], packed[1], packed[2], packed[3])
+
+# The expansion's hunting lodge keeps venison and pork apart (wildlife.cpp, 100 units a load): its cart's rows,
+# venison in slot 0 and pork in slot 1, 4 loads each at most (docs/STYL-BUDOWLI.md ch. 24).
+static func lodge_slots(units: Dictionary) -> Vector4:
+	var packed := [0, 0, 0, 0]
+	for slot in 2:
+		var good: String = ["meat", "pork"][slot]
+		var n := mini(int(units.get(good, 0)) / 100, 4)
+		if n > 0:
+			packed[0] |= ((STORE_GOODS.find(good) + 1) * 5 + n) << (8 * slot)
 	return Vector4(packed[0], packed[1], packed[2], packed[3])
 
 static func store_slots(loads: Dictionary, order: Array = FOOD_ORDER) -> Vector4:

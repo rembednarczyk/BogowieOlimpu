@@ -88,6 +88,9 @@ Pamięć projektu między sesjami. Nowe wpisy na górze sekcji. Nieaktualne ozna
 - Polecenie właściciela: "Teraz budujemy blokadę drogi".
 - Decyzja wykonawcza: niska przeszkoda między dwoma kamiennymi słupkami w połowie kafla, wysokość pasa, jak obrazek oryginału (S-008, eZeus `eroad.cpp`, 58 × 30 px przy kaflu 30 px); historie szlaban, kozły (herma usunięta tego samego dnia); obrót w poprzek drogi i historia z numeru kafla w `boot.gd`, bo w rdzeniu blokada to cecha kafla. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 17.
 
+### 2026-11-29: Chata łowiecka dodatku: wariant z jeleniami
+Właściciel poprosił o wariant z łowcami jeleni (`hunting_lodge`, P:8). Ten sam model chaty myśliwych z łanią na szubienicy, głowami jeleni z porożem i wózkiem w dwóch rzędach (dziczyzna i wieprzowina osobno, jak w rdzeniu). Wcześniej tego dnia: wózek z mięsem czekającym na wywiezienie (właściciel; we wzorcu osobna nakładka), poprawione kły i uszy dzika. `docs/STYL-BUDOWLI.md` rozdz. 24.
+
 ### 2026-11-29: Chata myśliwych: chata pod strzechą, rzeźnia, tasak w pętli
 Właściciel wybrał chatę myśliwych jako następny budynek (rekomendacja: łańcuch żywności z gospodarstwami i spichlerzem). Wzorzec (S-008): niski dom, nakładka pracy w pętli i nakładka mięsa; nasza chata pod strzechą, szubienica z dzikiem i pniak z tasakiem (3 s), trzy historie: trofea, psiarnia, skóry. `docs/STYL-BUDOWLI.md` rozdz. 24. Przy okazji w lecznicy wanna z prawdziwym wnętrzem i stół ofiarny z kadzielnicą zamiast donic (właściciel).
 

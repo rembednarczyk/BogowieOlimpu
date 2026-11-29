@@ -476,6 +476,22 @@ func _process(_d: float) -> bool:
 	var cart: Vector4 = game.store_slots({"pork": 3}, ["pork"])
 	check(int(cart.x) == (game.STORE_GOODS.find("pork") + 1) * 5 + 3 and cart.y == 0.0,
 		"the hunters' lodge's cart shows its 3 waiting loads of pork (%s)" % str(cart))
+	# The expansion's hunting lodge (ch. 24, prey "deer"): models, its loop as the boars' lodge's, the model by id,
+	# its door to the road; its cart's rows: venison in slot 0, pork in slot 1, from the lodge's units.
+	for story in game.BUILDING_STORIES["hunting_lodge"]:
+		var dname: String = "hunting_lodge_" + story
+		check(game._model(dname) != null and game._model(dname + "_lod1") != null and game._model(dname + "_ruin") != null,
+			"hunting lodge model, far view and ruin: " + dname)
+		check(game._model_material(dname).get_shader_parameter("loop_len") == 72, "the hunting lodge's loop: " + dname)
+	var deer_ok: bool = "hunting_lodge" in game.DOOR_TO_ROAD
+	for id in range(6):
+		deer_ok = deer_ok and game._model_name("hunting_lodge", 0, id) == "hunting_lodge_" + game.building_story("hunting_lodge", id)
+	check(deer_ok, "a hunting lodge takes its story's model by its id and turns its door to its road")
+	var rows: Vector4 = game.lodge_slots({"meat": 250, "pork": 700})
+	var meat_code: int = (game.STORE_GOODS.find("meat") + 1) * 5
+	var pork_code: int = (game.STORE_GOODS.find("pork") + 1) * 5
+	check(int(rows.x) == (meat_code + 2) | ((pork_code + 4) << 8), "the hunting lodge's cart: 2 loads of venison, 4 (of 7) of pork (%s)" % str(rows))
+	check(int(game.lodge_slots({"pork": 100}).x) == (pork_code + 1) << 8, "the hunting lodge's cart: pork in its own row without venison")
 	# Agoras and stalls (docs/STYL-BUDOWLI.md ch. 18): every model and its far view; a stall's goods from its units;
 	# each agora's road lane (the model's x 4-6 m) on the road; each stall turned to its road, or to the camera.
 	for kind in ["common_agora", "grand_agora"]:

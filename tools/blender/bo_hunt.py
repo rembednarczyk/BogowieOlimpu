@@ -111,65 +111,153 @@ def _plaque(b, x, y, z, facing="s"):
         b.cbox(t(x), t(y - 0.12), t(z - 0.15), t(0.04), t(0.24), t(0.3), t(0.012), "dark_wood", stage=0.94, tint=0.4)
 
 
-def butchery(b, rng):
+def deer_head(b, x, y, z, facing="s", scale=1.0, tilt=0.35, rng=None, antlers=True):
+    """A red deer's head (the expansion's hunting lodge, P:8): longer and slimmer than a boar's, a dark nose, big
+    eyes, large ears standing out to the sides, and a stag's antlers: a beam from each side of the crown sweeping
+    up and back, three tines forward off it, thinning to their points. Built along +z as boar_head; (x, y, z) the
+    neck. A hind (antlers=False) hangs on the gallows."""
+    s_ = scale
+    m = b.mark()
+    deep = 1.2
+    if facing == "e":
+        shape = lambda a: 1.0 / math.sqrt((math.cos(a) / deep) ** 2 + math.sin(a) ** 2)
+        up = (-1.0, 0.0)
+    else:
+        shape = lambda a: 1.0 / math.sqrt(math.cos(a) ** 2 + (math.sin(a) / deep) ** 2)
+        up = (0.0, 1.0)
+    prof = [(0.09, 0.0), (0.1, 0.05), (0.095, 0.12), (0.078, 0.2), (0.058, 0.28), (0.044, 0.35), (0.038, 0.385),
+            (0.034, 0.4)]
+    sides = 24 if b.detail else 8
+    b.lathe(0, 0, 0, [(t(r * s_), t(h * s_)) for r, h in prof], "hide", sides=sides, stage=0.95, tint=0.62,
+            shape=shape)
+    b.lathe(0, 0, t(0.4 * s_), [(t(0.034 * s_), 0), (t(0.03 * s_), t(0.01 * s_)), (t(0.0), t(0.013 * s_))],
+            "dark_wood", sides=sides, stage=0.95, tint=0.15)  # the nose
+    def local(u, v, h):
+        return (t((u * up[1] + v * up[0]) * s_), t((v * up[1] - u * up[0]) * s_), t(h * s_))
+    def taper(pts, r0, r1, part, tint):  # a tapering curve: segments thinning from r0 to r1
+        n = len(pts) - 1
+        for k in range(n):
+            b.tube_path(pts[k:k + 2], t((r0 + (r1 - r0) * k / max(n - 1, 1)) * s_), part, sides=8, stage=0.96,
+                        tint=tint)
+    if b.detail:
+        for side in (-1, 1):
+            ex = local(side * 0.07, 0.055, 0.17)  # an eye, big and dark
+            b.lathe(ex[0], ex[1], ex[2] - t(0.016 * s_), [(t(0.0), 0), (t(0.019 * s_), t(0.016 * s_)),
+                                                         (t(0.0), t(0.032 * s_))], "dark_wood", sides=10, stage=0.96)
+            # An ear: a long cupped leaf standing out to the side, its hollow to the front.
+            ra, rb = local(side * 0.06, 0.09, 0.1), local(side * 0.085, 0.07, 0.03)
+            mf, mb = local(side * 0.13, 0.15, 0.1), local(side * 0.16, 0.12, 0.01)
+            tip, hollow = local(side * 0.21, 0.19, 0.05), local(side * 0.12, 0.12, 0.05)
+            for tri in ((ra, mf, hollow), (mf, tip, hollow), (tip, mb, hollow), (mb, rb, hollow), (rb, ra, hollow)):
+                b.poly(list(tri), "hide", stage=0.95, tint=0.55)
+                b.poly(list(reversed(tri)), "hide", stage=0.95, tint=0.55)
+            if antlers:  # the beam up and back from the crown, three tines forward off it
+                beam = [local(side * 0.04, 0.1, 0.06), local(side * 0.08, 0.2, 0.04), local(side * 0.13, 0.32, 0.0),
+                        local(side * 0.15, 0.44, -0.06), local(side * 0.13, 0.54, -0.1)]
+                taper(beam, 0.022, 0.009, "end_grain", 0.35)
+                for k, (base, tip_) in enumerate((((0.075, 0.18, 0.045), (0.1, 0.24, 0.16)),
+                                                  ((0.12, 0.3, 0.005), (0.15, 0.4, 0.1)),
+                                                  ((0.145, 0.42, -0.05), (0.2, 0.5, 0.02)))):
+                    taper([local(side * base[0], base[1], base[2]),
+                           local(side * (base[0] + tip_[0]) / 2, (base[1] + tip_[1]) / 2 + 0.01, (base[2] + tip_[2]) / 2),
+                           local(side * tip_[0], tip_[1], tip_[2])], 0.012, 0.006, "end_grain", 0.4)
+    _place_since(b, m, _head_matrix(x, y, z, facing, tilt if facing != "d" else 0.0))
+
+
+def butchery(b, rng, prey="boar"):
     """The gallows with the boar, the hams and the skull; the chopping block with its cleaver and cuts. Groups 1
     (the cleaver) and 2 (the boar and its rope) of the work loop."""
     from mathutils import Matrix, Vector
     x0, x1, gy, bz = GALLOWS
-    b.prop("gallows", t(x0 - 0.12), t(gy - 0.12), 0, t(x1 + 0.1), t(gy + 0.42), t(bz + 0.12))  # the skull's tusks in front
+    b.prop("gallows", t(x0 - 0.12 - (0.12 if prey == "deer" else 0.0)), t(gy - 0.12), 0, t(x1 + 0.1), t(gy + 0.42),
+           t(bz + (0.32 if prey == "deer" else 0.12)))  # the trophy's tusks or antlers in front and over it
     for px in (x0, x1):
         b.log((t(px), t(gy), 0), (t(px), t(gy), t(bz + 0.06)), t(0.05), sides=8, stage=0.9, tint=0.5)
     b.log((t(x0 - 0.08), t(gy), t(bz)), (t(x1 + 0.08), t(gy), t(bz)), t(0.045), sides=8, stage=0.9, tint=0.45)
     _plaque(b, x0, gy + 0.05, bz - 0.3)  # a boar's head on its plaque, nailed to the west post, facing the road
-    boar_head(b, x0, gy + 0.09, bz - 0.3, "s", scale=0.75, rng=rng)
-    for hx in (x0 + 0.13, x1 - 0.13):  # two hams hung from the beam's ends
+    if prey == "deer":  # a stag's head, its antlers over the post
+        deer_head(b, x0, gy + 0.09, bz - 0.3, "s", scale=0.75, rng=rng)
+    else:
+        boar_head(b, x0, gy + 0.09, bz - 0.3, "s", scale=0.75, rng=rng)
+    for k, hx in enumerate((x0 + 0.13, x1 - 0.13)):  # two hams hung from the beam's ends (a haunch of venison)
         b.tube_path(_T([(hx, gy, bz - 0.04), (hx, gy, bz - 0.22)]), t(0.006), "rope", sides=4, stage=0.95)
         b.lathe(t(hx), t(gy), t(bz - 0.6), [(t(0.0), 0), (t(0.08), t(0.08)), (t(0.1), t(0.22)), (t(0.06), t(0.34)),
-                                            (t(0.025), t(0.38))], "pork", sides=12 if b.detail else 6, stage=0.95,
-                tint=rng.uniform(0.35, 0.6))
+                                            (t(0.025), t(0.38))], "meat" if prey == "deer" and k == 0 else "pork",
+                sides=12 if b.detail else 6, stage=0.95, tint=rng.uniform(0.35, 0.6))
     cx = (x0 + x1) / 2
     anim = b.detail
-    # 2: the boar head down, its hind legs tied to the beam by the hocks (owner 2026-11-29: a better carcass): the
-    # body oval, deeper (back to belly) than wide, its back to the north, thick hams up to the hocks, the forelegs
-    # hanging beside the head, a crest of bristles down its back, a curled tail; the head as the trophies'.
-    b.loop = 2 if anim else None
-    b.tube_path(_T([(cx, gy, bz - 0.04), (cx, gy, bz - 0.2)]), t(0.008), "rope", sides=4, stage=0.95)
-    b.tube_path(_T([(cx - 0.08, gy, bz - 0.2), (cx, gy, bz - 0.18), (cx + 0.08, gy, bz - 0.2)]), t(0.008), "rope",
-                sides=4, stage=0.95)
-    z0 = bz - 1.0  # the body's foot: the head's neck
-    deep = lambda a: 1.0 / math.sqrt(math.cos(a) ** 2 + (math.sin(a) / 1.2) ** 2)
-    b.lathe(t(cx), t(gy), t(z0), [(t(0.11), 0), (t(0.15), t(0.07)), (t(0.19), t(0.18)), (t(0.21), t(0.32)),
-                                   (t(0.205), t(0.44)), (t(0.17), t(0.53)), (t(0.1), t(0.58)), (t(0.0), t(0.6))],
-            "hide", sides=24 if b.detail else 8, stage=0.95, tint=0.35, shape=deep)
-    for side in (-1, 1):
-        # A ham: a tapering thigh from the rump up to the hock, then the shank to the rope.
-        hip, hock, hoof = (cx + side * 0.09, gy, z0 + 0.5), (cx + side * 0.08, gy, bz - 0.24), (cx + side * 0.075, gy, bz - 0.16)
-        b.lathe(t(hip[0]), t(gy), t(hip[2] - 0.05), [(t(0.08), 0), (t(0.075), t(0.12)), (t(0.05), t(0.22)),
-                                                     (t(0.03), t(hock[2] - hip[2] + 0.05))], "hide", sides=12 if b.detail else 6,
-                stage=0.95, tint=0.33)
-        b.log(_T([hock])[0], _T([hoof])[0], t(0.02), sides=6, stage=0.95)
-        b.cbox(t(hoof[0] - 0.02), t(gy - 0.025), t(hoof[2]), t(0.04), t(0.05), t(0.04), t(0.008), "dark_wood", stage=0.95)
-        # A foreleg hanging beside the head, its hoof at the bottom.
-        sh, fo = (cx + side * 0.1, gy + 0.06, z0 + 0.12), (cx + side * 0.13, gy + 0.12, z0 - 0.2)
-        b.log(_T([sh])[0], _T([fo])[0], t(0.025), sides=6, stage=0.95)
-        b.cbox(t(fo[0] - 0.02), t(fo[1] - 0.025), t(fo[2] - 0.04), t(0.04), t(0.05), t(0.045), t(0.008), "dark_wood",
-               stage=0.95)
-    if b.detail:
-        for k in range(10):  # the crest of bristles down its back (north)
-            zz = z0 + 0.05 + 0.05 * k
-            b.strand((t(cx), t(gy - 0.2 - 0.02 * math.sin(k)), t(zz)), (t(cx), t(gy - 0.27), t(zz + 0.03)), t(0.04),
-                     "dark_wood", stage=0.96, tint=0.2)
-        b.tube_path(_T([(cx, gy - 0.12, z0 + 0.57), (cx, gy - 0.17, z0 + 0.62), (cx + 0.03, gy - 0.15, z0 + 0.66),
-                        (cx + 0.01, gy - 0.12, z0 + 0.63)]), t(0.008), "hide", sides=5, stage=0.96)  # the tail
-    boar_head(b, cx, gy, z0 + 0.005, "d", scale=0.95, rng=rng)
+    if prey == "deer":
+        # 2: a hind head down, its hind legs tied to the beam by the hocks: slimmer than the boar, long legs, red-brown
+        # with a pale belly and the white of its rump, a short tail; the head as the stag's, without antlers.
+        b.loop = 2 if anim else None
+        b.tube_path(_T([(cx, gy, bz - 0.04), (cx, gy, bz - 0.2)]), t(0.008), "rope", sides=4, stage=0.95)
+        b.tube_path(_T([(cx - 0.07, gy, bz - 0.2), (cx, gy, bz - 0.18), (cx + 0.07, gy, bz - 0.2)]), t(0.008), "rope",
+                    sides=4, stage=0.95)
+        z0 = bz - 1.08
+        deep = lambda a: 1.0 / math.sqrt(math.cos(a) ** 2 + (math.sin(a) / 1.25) ** 2)
+        b.lathe(t(cx), t(gy), t(z0), [(t(0.06), 0), (t(0.08), t(0.12)), (t(0.14), t(0.26)), (t(0.16), t(0.4)),
+                                       (t(0.155), t(0.52)), (t(0.12), t(0.6)), (t(0.06), t(0.64)), (t(0.0), t(0.65))],
+                "hide", sides=24 if b.detail else 8, stage=0.95, tint=0.62, shape=deep)
+        for side in (-1, 1):
+            hip, hock, hoof = (cx + side * 0.07, gy, z0 + 0.56), (cx + side * 0.07, gy, bz - 0.26), (cx + side * 0.065, gy, bz - 0.17)
+            b.lathe(t(hip[0]), t(gy), t(hip[2] - 0.05), [(t(0.06), 0), (t(0.055), t(0.1)), (t(0.03), t(0.2)),
+                                                         (t(0.02), t(hock[2] - hip[2] + 0.05))], "hide", sides=12 if b.detail else 6,
+                    stage=0.95, tint=0.6)
+            b.log(_T([hock])[0], _T([hoof])[0], t(0.014), sides=6, stage=0.95)
+            b.cbox(t(hoof[0] - 0.015), t(gy - 0.02), t(hoof[2]), t(0.03), t(0.04), t(0.035), t(0.006), "dark_wood", stage=0.95)
+            # A long foreleg hanging down past the head.
+            sh, fo = (cx + side * 0.07, gy + 0.05, z0 + 0.14), (cx + side * 0.11, gy + 0.11, z0 - 0.36)
+            b.log(_T([sh])[0], _T([fo])[0], t(0.017), sides=6, stage=0.95)
+            b.cbox(t(fo[0] - 0.015), t(fo[1] - 0.02), t(fo[2] - 0.04), t(0.03), t(0.04), t(0.04), t(0.006), "dark_wood",
+                   stage=0.95)
+        if b.detail:  # the pale belly (south), the white rump and the short tail at the top
+            b.cbox(t(cx - 0.07), t(gy + 0.13), t(z0 + 0.2), t(0.14), t(0.04), t(0.32), t(0.015), "linen", stage=0.96, tint=0.4)
+            b.lathe(t(cx), t(gy - 0.06), t(z0 + 0.6), [(t(0.07), 0), (t(0.05), t(0.04)), (t(0.0), t(0.05))], "linen",
+                    sides=12, stage=0.96, tint=0.7)
+            b.tube_path(_T([(cx, gy - 0.09, z0 + 0.62), (cx, gy - 0.13, z0 + 0.67)]), t(0.018), "hide", sides=6, stage=0.96)
+        deer_head(b, cx, gy, z0 + 0.005, "d", scale=0.9, rng=rng, antlers=False)
+    else:
+        # 2: the boar head down, its hind legs tied to the beam by the hocks (owner 2026-11-29: a better carcass): the
+        # body oval, deeper (back to belly) than wide, its back to the north, thick hams up to the hocks, the forelegs
+        # hanging beside the head, a crest of bristles down its back, a curled tail; the head as the trophies'.
+        b.loop = 2 if anim else None
+        b.tube_path(_T([(cx, gy, bz - 0.04), (cx, gy, bz - 0.2)]), t(0.008), "rope", sides=4, stage=0.95)
+        b.tube_path(_T([(cx - 0.08, gy, bz - 0.2), (cx, gy, bz - 0.18), (cx + 0.08, gy, bz - 0.2)]), t(0.008), "rope",
+                    sides=4, stage=0.95)
+        z0 = bz - 1.0  # the body's foot: the head's neck
+        deep = lambda a: 1.0 / math.sqrt(math.cos(a) ** 2 + (math.sin(a) / 1.2) ** 2)
+        b.lathe(t(cx), t(gy), t(z0), [(t(0.11), 0), (t(0.15), t(0.07)), (t(0.19), t(0.18)), (t(0.21), t(0.32)),
+                                       (t(0.205), t(0.44)), (t(0.17), t(0.53)), (t(0.1), t(0.58)), (t(0.0), t(0.6))],
+                "hide", sides=24 if b.detail else 8, stage=0.95, tint=0.35, shape=deep)
+        for side in (-1, 1):
+            # A ham: a tapering thigh from the rump up to the hock, then the shank to the rope.
+            hip, hock, hoof = (cx + side * 0.09, gy, z0 + 0.5), (cx + side * 0.08, gy, bz - 0.24), (cx + side * 0.075, gy, bz - 0.16)
+            b.lathe(t(hip[0]), t(gy), t(hip[2] - 0.05), [(t(0.08), 0), (t(0.075), t(0.12)), (t(0.05), t(0.22)),
+                                                         (t(0.03), t(hock[2] - hip[2] + 0.05))], "hide", sides=12 if b.detail else 6,
+                    stage=0.95, tint=0.33)
+            b.log(_T([hock])[0], _T([hoof])[0], t(0.02), sides=6, stage=0.95)
+            b.cbox(t(hoof[0] - 0.02), t(gy - 0.025), t(hoof[2]), t(0.04), t(0.05), t(0.04), t(0.008), "dark_wood", stage=0.95)
+            # A foreleg hanging beside the head, its hoof at the bottom.
+            sh, fo = (cx + side * 0.1, gy + 0.06, z0 + 0.12), (cx + side * 0.13, gy + 0.12, z0 - 0.2)
+            b.log(_T([sh])[0], _T([fo])[0], t(0.025), sides=6, stage=0.95)
+            b.cbox(t(fo[0] - 0.02), t(fo[1] - 0.025), t(fo[2] - 0.04), t(0.04), t(0.05), t(0.045), t(0.008), "dark_wood",
+                   stage=0.95)
+        if b.detail:
+            for k in range(10):  # the crest of bristles down its back (north)
+                zz = z0 + 0.05 + 0.05 * k
+                b.strand((t(cx), t(gy - 0.2 - 0.02 * math.sin(k)), t(zz)), (t(cx), t(gy - 0.27), t(zz + 0.03)), t(0.04),
+                         "dark_wood", stage=0.96, tint=0.2)
+            b.tube_path(_T([(cx, gy - 0.12, z0 + 0.57), (cx, gy - 0.17, z0 + 0.62), (cx + 0.03, gy - 0.15, z0 + 0.66),
+                            (cx + 0.01, gy - 0.12, z0 + 0.63)]), t(0.008), "hide", sides=5, stage=0.96)  # the tail
+        boar_head(b, cx, gy, z0 + 0.005, "d", scale=0.95, rng=rng)
     b.loop = None
     # The chopping block, cuts of pork on it, the cleaver stuck in it.
     kx, ky, kz = BLOCK
     b.prop("chopping block", t(kx - 0.25), t(ky - 0.25), 0, t(kx + 0.6), t(ky + 0.25), t(kz + 0.15))
     b.log((t(kx), t(ky), 0), (t(kx), t(ky), t(kz)), t(0.22), sides=16 if b.detail else 8, stage=0.9, tint=0.5)
     for k in range(2):
-        b.cbox(t(kx - 0.16 + k * 0.14), t(ky - 0.12 + k * 0.08), t(kz), t(0.12), t(0.09), t(0.05), t(0.012), "pork",
-               stage=0.95, tint=rng.uniform(0.4, 0.6))
+        b.cbox(t(kx - 0.16 + k * 0.14), t(ky - 0.12 + k * 0.08), t(kz), t(0.12), t(0.09), t(0.05), t(0.012),
+               "meat" if prey == "deer" and k == 0 else "pork", stage=0.95, tint=rng.uniform(0.4, 0.6))
     b.loop = 1 if anim else None
     hx0, hz = kx + 0.1, kz + 0.06
     b.box(t(kx - 0.04), t(ky - 0.008), t(kz - 0.02), t(0.15), t(0.016), t(0.1), "iron", stage=0.95)  # the blade
@@ -198,7 +286,7 @@ def butchery(b, rng):
     b.loop_allow = ("gallows", "chopping block")  # the boar on its own gallows, the cleaver in its own block
 
 
-def meat_cart(b, rng):
+def meat_cart(b, rng, prey="boar"):
     """The meat waiting to be carried off (owner 2026-11-29; the reference's overlay of waiting meat): a two-wheeled
     handcart of boards in the plot's south-east corner, its shafts to the path, straw on its bed and on it a side
     of pork for each finished load at the lodge (up to 4, data/production.json storage_loads): each side is a
@@ -222,20 +310,24 @@ def meat_cart(b, rng):
         b.prop("wheel %d" % int(yy * 100), t(3.0), t(yy - 0.06 if sgn < 0 else y1), t(0.03), t(3.7),
                t(y0 if sgn < 0 else yy + 0.06), t(0.66))  # on its axle under the bed
     zm = zb + 0.1  # the meat on the straw
-    for load in range(1, 5):  # a side of pork a load, west to east
-        lx = x0 + 0.09 + (load - 1) * 0.155
-        b.store = (0, 99, load)
-        if b.detail:
-            b.cbox(t(lx), t(y0 + 0.1), t(zm), t(0.14), t(y1 - y0 - 0.2), t(0.07), t(0.025), "pork", stage=0.99,
-                   tint=rng.uniform(0.4, 0.6))
-            b.cbox(t(lx + 0.02), t(y0 + 0.13), t(zm + 0.065), t(0.1), t(y1 - y0 - 0.26), t(0.02), t(0.008), "meat",
-                   stage=0.99, tint=rng.uniform(0.3, 0.5))  # the lean on its top
-        else:
-            b.box(t(lx), t(y0 + 0.1), t(zm), t(0.14), t(y1 - y0 - 0.2), t(0.08), "pork", stage=0.99)
-        b.store = None
+    # The boars' lodge: a side of pork a load (slot 0), the bed's width. The expansion's lodge keeps venison and
+    # pork apart (wildlife.cpp): two rows, venison north (slot 0), pork south (slot 1), 4 loads each.
+    rows = [(0, "pork", y0 + 0.1, y1 - y0 - 0.2)] if prey != "deer" else [
+        (0, "meat", y0 + 0.09, (y1 - y0) / 2 - 0.11), (1, "pork", (y0 + y1) / 2 + 0.02, (y1 - y0) / 2 - 0.11)]
+    for slot, part, ry, rd in rows:
+        for load in range(1, 5):  # a side a load, west to east
+            lx = x0 + 0.09 + (load - 1) * 0.155
+            b.store = (slot, 99, load)
+            if b.detail:
+                b.cbox(t(lx), t(ry), t(zm), t(0.14), t(rd), t(0.07), t(0.025), part, stage=0.99, tint=rng.uniform(0.4, 0.6))
+                b.cbox(t(lx + 0.02), t(ry + 0.03), t(zm + 0.065), t(0.1), t(rd - 0.06), t(0.02), t(0.008), "meat",
+                       stage=0.99, tint=rng.uniform(0.3, 0.5))  # the lean on its top
+            else:
+                b.box(t(lx), t(ry), t(zm), t(0.14), t(rd), t(0.08), part, stage=0.99)
+            b.store = None
 
 
-def story(b, rng, name):
+def story(b, rng, name, prey="boar"):
     """The story's big thing east of the lodge (x 2.95-3.95, y 0.35-2.3), the east window (y 1.1-1.5 m, from 1.25 m
     up) clear."""
     if name == "trophies":  # a board of skulls north of the window, spears crossed on it; a boar net south of it
@@ -245,7 +337,10 @@ def story(b, rng, name):
         b.cbox(t(3.06), t(0.42), t(0.9), t(0.04), t(0.6), t(0.95), t(0.01), "wood", stage=0.9, tint=0.4)
         for k, (sy, sz) in enumerate(((0.58, 1.62), (0.88, 1.62), (0.73, 1.22))):  # three boars' heads, facing east
             _plaque(b, 3.1, sy, sz, "e")
-            boar_head(b, 3.14, sy, sz, "e", scale=0.65, rng=rng)
+            if prey == "deer":  # stags' heads, their antlers up the board
+                deer_head(b, 3.14, sy, sz, "e", scale=0.5, rng=rng)
+            else:
+                boar_head(b, 3.14, sy, sz, "e", scale=0.65, rng=rng)
         for a, c in ((0.44, 1.02), (1.02, 0.44)):  # two spears crossed over the board
             b.log((t(3.13), t(a), t(0.95)), (t(3.13), t(c), t(1.85)), t(0.012), sides=5, stage=0.95)
         b.prop("boar net", t(2.95), t(1.65), 0, t(3.9), t(2.3), t(1.25))
@@ -302,9 +397,11 @@ def story(b, rng, name):
 STORIES = {"trophies": "trofea: tablica z czaszkami dzików i skrzyżowanymi oszczepami, sieć na dziki",
            "kennel": "psiarnia: buda dla psów myśliwskich, miska i smycze na kołkach",
            "hides": "skóry: skóra rozpięta w ramie, kadź garbarska ze skórą na krawędzi"}
+DEER_STORIES = {"trophies": "trofea: tablica z głowami jeleni z porożem i skrzyżowanymi oszczepami, sieć",
+                "kennel": STORIES["kennel"], "hides": STORIES["hides"]}
 
 
-def build(b, rng, story_name, room):
+def build(b, rng, story_name, room, prey="boar"):
     """`room` lays four walls as every house's (models._room)."""
     x, y, w, d = LODGE
     D.footing(b, x - 0.05, y - 0.05, w + 0.1, d + 0.1, h=WALL_Z, rng=rng)
@@ -322,9 +419,9 @@ def build(b, rng, story_name, room):
         b.cbox(t(sx), t(yy), 0, t(g.uniform(0.4, 0.5)), t(0.32), t(0.11), t(0.03), "stone", stage=0.1,
                tint=g.uniform(0.35, 0.65))
         yy += 0.42
-    butchery(b, rng)
-    meat_cart(b, rng)
-    story(b, rng, story_name)
+    butchery(b, rng, prey)
+    meat_cart(b, rng, prey)
+    story(b, rng, story_name, prey)
     D.potted_plant(b, 1.45, 3.8, scale=0.4, rng=rng, name="door plant")
     D.grass(b, rng, 24)
     b.scaffold(height=t(3.3))
