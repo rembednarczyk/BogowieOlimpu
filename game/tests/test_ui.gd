@@ -420,6 +420,30 @@ func _process(_d: float) -> bool:
 		offices_ok = offices_ok and String(onode.get_meta("model")) == "maintenance_office_" + game.building_story("maintenance_office", b["id"]) \
 			and int(om.get_meta("turn")) in road_turns
 	check(offices > 0 and offices_ok, "every works office in the demo: its story's model, its door to its road (%d)" % offices)
+	# The watch post (docs/STYL-BUDOWLI.md ch. 22): each story's model, far view, ruin and work loop (the pennant,
+	# 2.25 s at 24 frames); in the demo each post takes its story's model and turns its door to its road.
+	for story in game.BUILDING_STORIES["watchpost"]:
+		var pname: String = "watchpost_" + story
+		check(game._model(pname) != null and game._model(pname + "_lod1") != null and game._model(pname + "_ruin") != null,
+			"watch post model, far view and ruin: " + pname)
+		var pmat: ShaderMaterial = game._model_material(pname)
+		check(pmat != game._building_material() and pmat.get_shader_parameter("loop_len") == 54,
+			"the watch post's pennant flies in a loop of 54 frames (2.25 s): " + pname)
+	var posts := 0
+	var posts_ok := true
+	for b in game.sim.get_buildings():
+		if b["type"] != "watchpost":
+			continue
+		var pnode: Node3D = game.building_nodes.get(b["id"])
+		if pnode == null or not pnode.has_node("Model"):
+			posts_ok = false
+			continue
+		posts += 1
+		var pm: MeshInstance3D = pnode.get_node("Model")
+		var post_turns: Array = game.door_turns(b["x"], b["y"], b["width"], b["height"])
+		posts_ok = posts_ok and String(pnode.get_meta("model")) == "watchpost_" + game.building_story("watchpost", b["id"]) \
+			and int(pm.get_meta("turn")) in post_turns
+	check(posts > 0 and posts_ok, "every watch post in the demo: its story's model, its door to its road (%d)" % posts)
 	# Agoras and stalls (docs/STYL-BUDOWLI.md ch. 18): every model and its far view; a stall's goods from its units;
 	# each agora's road lane (the model's x 4-6 m) on the road; each stall turned to its road, or to the camera.
 	for kind in ["common_agora", "grand_agora"]:

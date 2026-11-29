@@ -88,6 +88,9 @@ Pamięć projektu między sesjami. Nowe wpisy na górze sekcji. Nieaktualne ozna
 - Polecenie właściciela: "Teraz budujemy blokadę drogi".
 - Decyzja wykonawcza: niska przeszkoda między dwoma kamiennymi słupkami w połowie kafla, wysokość pasa, jak obrazek oryginału (S-008, eZeus `eroad.cpp`, 58 × 30 px przy kaflu 30 px); historie szlaban, kozły (herma usunięta tego samego dnia); obrót w poprzek drogi i historia z numeru kafla w `boot.gd`, bo w rdzeniu blokada to cecha kafla. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 17.
 
+### 2026-11-29: Strażnica: wieża z galerią i proporzec w pętli
+Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka trójkę bezpieczeństwa z fontanną i biurem utrzymania). Wzorzec (S-008): niska wieża i wysoka nakładka w pętli 54 klatek; nasza wieża z galerią obserwacyjną, proporzec na maszcie (2,25 s = 54 klatki), trzy historie: zbrojny, ognisko straży, dyby. `docs/STYL-BUDOWLI.md` rozdz. 22.
+
 ### 2026-11-29: Blokady u stóp dróg na wzgórze w demo
 - Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
 - Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).

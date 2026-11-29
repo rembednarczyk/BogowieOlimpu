@@ -123,6 +123,7 @@ Zasada: wariant opowiada, kto w budynku mieszka albo pracuje. Zmienia akcenty ko
 |---|---|---|
 | Domy zwykłe (przyjęte) | pasterze, garncarze, ogrodnicy i pszczelarze | wełna, markiza z garnkami, winorośl |
 | Domy elity | rodzina atlety, kupiec morski, kapłańska rodzina | mała palestra z dyskami; żagiel jako markiza i amfory transportowe; ołtarzyk i herma przy bramie |
+| Strażnica (przyjęte 2026-11-29, `watchpost_<historia>`, rozdz. 22) | zbrojny, ognisko straży, dyby | stojak z włóczniami i tarcze z brązu; żelazny kosz z żarem i sąg; dyby na pomoście i bielona tablica ogłoszeń |
 | Biuro utrzymania (przyjęte 2026-11-29, `maintenance_office_<historia>`, rozdz. 21) | strażacki, budowlany, warsztatowy | stojak ze skórzanymi wiadrami i dzban wody; belki, drabina i koryto z wapnem; stół ciesielski i beczka z narzędziami |
 | Gospodarstwa (przyjęte 2026-11-29, `<rodzaj>_farm_<historia>`, rozdz. 19) i sady | stara zagroda, młode gospodarstwo, zamożny gospodarz | stóg i żuraw studni przy pracy (pętla, rozdz. 15); nowy płot i sadzonki; wóz, bogata brama, dach z dachówki i ceglany murek |
 | Warsztaty i wydobycie | warsztat rodzinny, cech z uczniami, stary mistrz | wytwór rzemiosła na pokaz (stos desek, bloki kamienia, rząd amfor wina), szyld cechu, zarośnięta pracownia z kotem |
@@ -476,6 +477,20 @@ Mechanika bez zmian (Z:89-90, `docs/gameplay/07-higiena-bezpieczenstwo.md`, `dat
 7. Budżet: z bliska 34-42 tys. trójkątów (limit 120 tys.), z daleka 2,1-2,4 tys. (limit 5 tys.); ruina 33-41 tys.
 8. Zawalenie i pożar (rozdz. 13): każda historia ma ruinę (`maintenance_office_<historia>_ruin`).
 9. Zrzut: `screenshot.gd ... build_view=20` (trzy historie w pracy, widoki z daleka, ruiny); przeglądarka: pozycja 14 „biuro utrzymania”.
+
+## 22. Strażnica (przyjęte 2026-11-29)
+
+Mechanika bez zmian (`docs/gameplay/07-higiena-bezpieczenstwo.md`, `data/building_stats.json`): 2×2 przy drodze, 6 pracowników, ryzyko zawalenia, bez ryzyka pożaru; strażnicy (watchman, 44 klatki chodu, `docs/gameplay/17-czas-i-ruch.md`) obniżają szansę wyjścia przestępcy z mijanego domu i jako jedyni obok szlachcica z domu elity zatrzymują przestępcę na ulicy. Wzorzec z oryginału (S-008, eZeus `buildings/ewatchpost.cpp`, `spriteData/watchpost30.h`, `watchPostOverlay30.h`, analiza bez kopiowania): obraz 118×108 px przy kaflu 30 px, o 15 px wyższy od biura utrzymania (93 px), czyli niska wieża; nakładka 57×92 px w pętli 54 klatek, wysoka i wąska: ruch wysoko nad budynkiem.
+
+1. Plan 4 × 4 m (`tools/blender/bo_watch.py`): wieża 2,1 × 1,9 m z ciosów niebieskoszarego kamienia (`stone_cool`, budynki publiczne, rozdz. 2), mur 2,9 m na cokole 0,25 m, drzwi 0,75 × 1,6 m od południa z wieńcem nad nimi, okienka: nad drzwiami od zachodu, na wschód, na zachód. Na szczycie galeria obserwacyjna: legary wysunięte 0,15 m poza mur, podłoga z desek, zamknięta balustrada z desek 0,8 m z meandrem na południowym licu, cztery słupy 1,1 m, oczepy, dach z dachówki łupkowej (`roof_slate`) z antefiksami i akroteriami, szczyty z desek; kalenica około 5,1 m.
+2. Przed drzwiami brukowana ścieżka z płyt 11 cm do drogi (południe), wolna (rozdz. 3 punkt 13b); w grze drzwi patrzą na najbliższą drogę (`boot.gd` `DOOR_TO_ROAD`).
+3. Praca w pętli (R-020, rozdz. 15): maszt na kamiennej stopie w północno-wschodnim rogu (5,85 m, trzy odcinki spięte żelaznymi obręczami, żeby przy zawaleniu każdy położył się na gruzie), na szczycie czerwony proporzec z czterech odcinków lecący na zachód nad dachem; każdy odcinek obraca się na zawiasie poprzedniego z opóźnieniem (fala biegnąca ku końcowi, wychylenie 9-24°), pętla 2,25 s = 54 klatki jak nakładka wzorca; proporzec łopocze, gdy strażnica ma obsadę. `b.loop_allow` = maszt.
+4. Historie (rozdz. 5, `BUILDING_STORIES`), wszystko na wschód od wieży, okno wschodnie (y 1,46-1,81 m, od 1,25 m) wolne: **zbrojny** stojak z pięcioma włóczniami na północ od okna i trzy tarcze z brązu z malowanym umbem w rzędzie na południe od niego; **ognisko straży** żelazny kosz z żarem na trójnogu na południe od okna, sąg drewna z pniakiem i siekierą na północ; **dyby** drewniane dyby na niskim pomoście na południe od okna i bielona tablica ogłoszeń z liniami napisów na północ, zwrócona na południe.
+5. Zdobienia i życie (rozdz. 2): wieniec nad drzwiami, antefiksy, akroteria, meander na balustradzie galerii, bluszcz na wschodniej ścianie na południe od okna, kamienna ława przy drzwiach od zachodu, hydria, donica z kwiatami, trawa. Bez prania i dóbr (`goods`): strażnica nie ma zapasów.
+6. Materiały (R-019): mur `stone_cool`, cokół, ścieżka, ława i stopa masztu `stone`, dach `roof_slate`, galeria i maszt `wood`/`dark_wood`, proporzec `cloth`, tarcze i głowica masztu `bronze`, groty, kosz i okucia `iron`, żar `flower_red`/`ochre`, sąg `bark`/`end_grain`, tablica `plaster` z napisami `black_glaze`, meander i palmety `ochre`, wieniec i bluszcz `leaves`.
+7. Budżet: z bliska 44-45 tys. trójkątów (limit 120 tys.), z daleka 2,7-2,9 tys. (limit 5 tys.); ruina 45-46 tys.
+8. Zawalenie (rozdz. 13): każda historia ma ruinę (`watchpost_<historia>_ruin`).
+9. Zrzut: `screenshot.gd ... build_view=21` (trzy historie przy pracy, widoki z daleka, ruiny).
 
 ## 20. Kolizje i spis materiałów: jak dodać (przyjęte 2026-11-29)
 
