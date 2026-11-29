@@ -70,8 +70,8 @@ def boar_head(b, x, y, z, facing="s", scale=1.0, tilt=0.35, rng=None):
     sides = 24 if b.detail else 8
     b.lathe(0, 0, 0, [(t(r * s_), t(h * s_)) for r, h in prof], "hide", sides=sides, stage=0.95,
             tint=rng.uniform(0.3, 0.45) if rng else 0.35, shape=shape)
-    b.lathe(0, 0, t(0.4 * s_), [(t(0.05 * s_), 0), (t(0.045 * s_), t(0.012 * s_)), (t(0.0), t(0.015 * s_))], "meat",
-            sides=sides, stage=0.95, tint=0.3)  # the snout's disc
+    b.lathe(0, 0, t(0.4 * s_), [(t(0.05 * s_), 0), (t(0.045 * s_), t(0.012 * s_)), (t(0.0), t(0.015 * s_))], "pork",
+            sides=sides, stage=0.95, tint=0.15)  # the snout's disc, a dull pink
     def local(u, v, h):  # u across, v up (in the head's own frame), h along it
         return (t((u * up[1] + v * up[0]) * s_), t((v * up[1] - u * up[0]) * s_), t(h * s_))
     if b.detail:
@@ -81,13 +81,20 @@ def boar_head(b, x, y, z, facing="s", scale=1.0, tilt=0.35, rng=None):
             ex = local(side * 0.085, 0.07, 0.15)  # an eye
             b.lathe(ex[0], ex[1], ex[2] - t(0.012 * s_), [(t(0.0), 0), (t(0.014 * s_), t(0.012 * s_)),
                                                          (t(0.0), t(0.024 * s_))], "dark_wood", sides=10, stage=0.96)
-            # An ear: a flattened cone laid back over the head's crown.
-            root, tip = local(side * 0.08, 0.1, 0.07), local(side * 0.12, 0.2, -0.03)
-            b.tube_path([root, tuple((root[k] + tip[k]) / 2 for k in range(3)), tip], t(0.03 * s_), "hide", sides=6,
-                        stage=0.95, tint=0.25)
-            # A tusk from the lower jaw, curving up and back.
-            b.tube_path([local(side * 0.05, -0.035, 0.33), local(side * 0.075, -0.01, 0.35),
-                         local(side * 0.085, 0.035, 0.33)], t(0.009 * s_), "marble", sides=6, stage=0.96, tint=0.75)
+            # An ear (owner 2026-11-29: they read as horns): a pointed leaf standing up and out from the crown,
+            # cupped, its hollow to the front; both faces, a fan round a point set back in the hollow.
+            ra, rb = local(side * 0.07, 0.12, 0.13), local(side * 0.1, 0.1, 0.05)
+            mf, mb = local(side * 0.105, 0.19, 0.12), local(side * 0.14, 0.17, 0.035)
+            tip, hollow = local(side * 0.155, 0.255, 0.065), local(side * 0.1, 0.165, 0.065)
+            for tri in ((ra, mf, hollow), (mf, tip, hollow), (tip, mb, hollow), (mb, rb, hollow), (rb, ra, hollow)):
+                b.poly(list(tri), "hide", stage=0.95, tint=0.22)
+                b.poly(list(reversed(tri)), "hide", stage=0.95, tint=0.22)
+            # A tusk (owner 2026-11-29: fix them): one from each side of the lower jaw, thick at the lip, curving
+            # out, up and back past the snout to a point, ivory (a second, upper pair read as claws).
+            low = [local(side * 0.045, -0.032, 0.345), local(side * 0.08, -0.022, 0.352), local(side * 0.102, 0.008, 0.346),
+                   local(side * 0.108, 0.042, 0.33), local(side * 0.096, 0.068, 0.312)]
+            for k, rr in enumerate((0.02, 0.017, 0.013, 0.008)):
+                b.tube_path(low[k:k + 2], t(rr * s_), "marble", sides=10, stage=0.96, tint=0.8)
         for k in range(9):  # the crest of bristles along its top, from the crown towards the neck
             h = 0.02 + 0.03 * k
             root = local(rng.uniform(-0.01, 0.01) if rng else 0.0, 0.14 - 0.12 * h, h)
@@ -191,6 +198,43 @@ def butchery(b, rng):
     b.loop_allow = ("gallows", "chopping block")  # the boar on its own gallows, the cleaver in its own block
 
 
+def meat_cart(b, rng):
+    """The meat waiting to be carried off (owner 2026-11-29; the reference's overlay of waiting meat): a two-wheeled
+    handcart of boards in the plot's south-east corner, its shafts to the path, straw on its bed and on it a side
+    of pork for each finished load at the lodge (up to 4, data/production.json storage_loads): each side is a
+    store piece of slot 0 (b.store), shown while the lodge holds that many loads (boot.gd sets `store` from the
+    building's output_loads). Nobody pulls it yet: there are no carriers' models."""
+    import bo_market as M
+    x0, x1, y0, y1, zb = 2.95, 3.75, 3.25, 3.75, 0.34  # the bed, its floor's foot
+    b.solid("cart", t(x0), t(y0), 0, t(x1), t(y1), t(zb + 0.07), block="cart")  # its bed on its wheels
+    b.cbox(t(x0), t(y0), t(zb), t(x1 - x0), t(y1 - y0), t(0.07), t(0.01), "wood", stage=0.6, tint=0.55)
+    b.prop("cart sides", t(x0), t(y0), t(zb + 0.07), t(x1), t(y1), t(zb + 0.25))
+    for yy in (y0, y1 - 0.07):  # its sides of boards
+        b.box(t(x0), t(yy), t(zb + 0.07), t(x1 - x0), t(0.07), t(0.16), "wood", stage=0.6, tint=0.5)
+    for xx in (x0, x1 - 0.07):
+        b.box(t(xx), t(y0 + 0.07), t(zb + 0.07), t(0.07), t(y1 - y0 - 0.14), t(0.12), "wood", stage=0.6, tint=0.45)
+    b.box(t(x0 + 0.07), t(y0 + 0.07), t(zb + 0.07), t(x1 - x0 - 0.14), t(y1 - y0 - 0.14), t(0.03), "hay", stage=0.9)
+    b.prop("shafts", t(2.5), t(y0 + 0.04), t(0.08), t(x0), t(y1 - 0.04), t(zb + 0.07))
+    for yy in (y0 + 0.09, y1 - 0.09):  # the shafts, west to the path, their ends on the ground
+        b.tube_path([(t(x0), t(yy), t(zb + 0.03)), (t(2.55), t(yy), t(0.12))], t(0.025), "wood", sides=6, stage=0.6)
+    for yy, sgn in ((y0 - 0.06, -1), (y1 + 0.06, 1)):
+        M._wheel(b, 3.35, yy, 0.33, (0.0, sgn, 0.0), r=0.3)
+        b.prop("wheel %d" % int(yy * 100), t(3.0), t(yy - 0.06 if sgn < 0 else y1), t(0.03), t(3.7),
+               t(y0 if sgn < 0 else yy + 0.06), t(0.66))  # on its axle under the bed
+    zm = zb + 0.1  # the meat on the straw
+    for load in range(1, 5):  # a side of pork a load, west to east
+        lx = x0 + 0.09 + (load - 1) * 0.155
+        b.store = (0, 99, load)
+        if b.detail:
+            b.cbox(t(lx), t(y0 + 0.1), t(zm), t(0.14), t(y1 - y0 - 0.2), t(0.07), t(0.025), "pork", stage=0.99,
+                   tint=rng.uniform(0.4, 0.6))
+            b.cbox(t(lx + 0.02), t(y0 + 0.13), t(zm + 0.065), t(0.1), t(y1 - y0 - 0.26), t(0.02), t(0.008), "meat",
+                   stage=0.99, tint=rng.uniform(0.3, 0.5))  # the lean on its top
+        else:
+            b.box(t(lx), t(y0 + 0.1), t(zm), t(0.14), t(y1 - y0 - 0.2), t(0.08), "pork", stage=0.99)
+        b.store = None
+
+
 def story(b, rng, name):
     """The story's big thing east of the lodge (x 2.95-3.95, y 0.35-2.3), the east window (y 1.1-1.5 m, from 1.25 m
     up) clear."""
@@ -279,6 +323,7 @@ def build(b, rng, story_name, room):
                tint=g.uniform(0.35, 0.65))
         yy += 0.42
     butchery(b, rng)
+    meat_cart(b, rng)
     story(b, rng, story_name)
     D.potted_plant(b, 1.45, 3.8, scale=0.4, rng=rng, name="door plant")
     D.grass(b, rng, 24)

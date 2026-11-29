@@ -1129,6 +1129,8 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 	if b.has("stall_units"):  # a stall: what it has to sell (Z:70-72)
 		held = stall_goods(b["stall_units"])
 	mi.set_instance_shader_parameter("goods", float(held))
+	if b.has("output_loads") and b.get("type", "") == "boar_hunters_lodge":  # its meat cart: a side a finished load
+		mi.set_instance_shader_parameter("store", store_slots({"pork": b["output_loads"]}, ["pork"]))
 	if b.has("stock_loads") and b.get("type", "") in ["granary", "storehouse"]:
 		var order: Array = FOOD_ORDER if b["type"] == "granary" else STOREHOUSE_ORDER
 		mi.set_instance_shader_parameter("store", store_slots(b["stock_loads"], order))

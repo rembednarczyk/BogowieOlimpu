@@ -472,6 +472,10 @@ func _process(_d: float) -> bool:
 	for id in range(6):
 		lodge_ok = lodge_ok and game._model_name("boar_hunters_lodge", 0, id) == "boar_hunters_lodge_" + game.building_story("boar_hunters_lodge", id)
 	check(lodge_ok, "a hunters' lodge takes its story's model by its id and turns its door to its road")
+	# Its meat cart (ch. 24): slot 0 holds the lodge's finished loads of pork, (pork + 1) x 5 + loads, 4 at most.
+	var cart: Vector4 = game.store_slots({"pork": 3}, ["pork"])
+	check(int(cart.x) == (game.STORE_GOODS.find("pork") + 1) * 5 + 3 and cart.y == 0.0,
+		"the hunters' lodge's cart shows its 3 waiting loads of pork (%s)" % str(cart))
 	# Agoras and stalls (docs/STYL-BUDOWLI.md ch. 18): every model and its far view; a stall's goods from its units;
 	# each agora's road lane (the model's x 4-6 m) on the road; each stall turned to its road, or to the camera.
 	for kind in ["common_agora", "grand_agora"]:

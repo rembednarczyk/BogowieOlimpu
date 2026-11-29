@@ -354,6 +354,8 @@ func _build_view() -> void:
 				node._set_look(mi, {"age_days": 40, "workers": 8})
 				if row == 0:
 					mi.set_instance_shader_parameter("loop_at", at_s[i])
+				if row < 2:  # the meat cart: 4, 2 and 1 loads waiting
+					mi.set_instance_shader_parameter("store", node.store_slots({"pork": [4, 2, 1][i]}, ["pork"]))
 		if zoom == 0.0:
 			node.cam_target = Vector3(4.5, 0, 43.5)
 			node.cam.size = 9.0
