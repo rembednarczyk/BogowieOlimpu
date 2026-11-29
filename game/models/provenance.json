@@ -1847,7 +1847,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem; historia: wotywny: półki z glinianymi wotami uzdrowionych i marmurowa stela"
+  "note": "lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem; historia: wotywny: półki z glinianymi wotami uzdrowionych, marmurowa stela, stół ofiarny i kadzielnica"
  },
  "infirmary_votives_lod1.glb": {
   "building": "infirmary",
@@ -1859,7 +1859,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem; historia: wotywny: półki z glinianymi wotami uzdrowionych i marmurowa stela"
+  "note": "lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem; historia: wotywny: półki z glinianymi wotami uzdrowionych, marmurowa stela, stół ofiarny i kadzielnica"
  },
  "infirmary_votives_ruin.glb": {
   "building": "infirmary",
@@ -1872,7 +1872,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem; historia: wotywny: półki z glinianymi wotami uzdrowionych i marmurowa stela"
+  "note": "ruina po zawaleniu, lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem; historia: wotywny: półki z glinianymi wotami uzdrowionych, marmurowa stela, stół ofiarny i kadzielnica"
  },
  "maintenance_office.glb": {
   "building": "maintenance_office",

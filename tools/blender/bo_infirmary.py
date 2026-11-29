@@ -201,10 +201,29 @@ def story(b, rng, name):
             b.lathe(t(7.03), t(y), t(0.98), [(t(0.0), 0), (t(0.07), t(0.12)), (t(0.05), t(0.26)), (t(0.02), t(0.3))],
                     ("leaves", "hay", "flower_yellow")[k % 3], sides=8, stage=0.95, tint=rng.uniform(0.3, 0.7))
     elif name == "baths":  # a stone tub of water, towels drying on a line
-        b.prop("tub", t(5.3), t(5.6), 0, t(6.75), t(6.45), t(0.62))
-        b.cbox(t(5.32), t(5.62), 0, t(1.4), t(0.8), t(0.58), t(0.03), "stone_cool", stage=0.4, tint=0.5)
-        b.box(t(5.42), t(5.72), t(0.48), t(1.2), t(0.6), t(0.08), "water", stage=0.95)
-        D.hydria(b, 6.0, 6.85, scale=0.8, rng=rng, name="tub jar")
+        # The tub (owner 2026-11-29: the first one was a solid block): on four feet, a floor and four walls of
+        # 12 cm dressed stone (R-019: 3/4 of a stone's 14 cm at least), a rim over them, water inside to 10 cm
+        # under the rim; a stone step on its south side to climb in.
+        x0, y0, x1, y1, wall = 5.32, 5.62, 6.72, 6.42, 0.12
+        zf, zt = 0.1, 0.62  # the floor's foot, the walls' top
+        b.prop("tub", t(x0 - 0.02), t(y0 - 0.02), 0, t(x1 + 0.02), t(y1 + 0.02), t(zt + 0.05))
+        for fx in (x0 + 0.05, x1 - 0.17):
+            for fy in (y0 + 0.05, y1 - 0.17):
+                b.cbox(t(fx), t(fy), 0, t(0.12), t(0.12), t(zf), t(0.015), "stone", stage=0.4, tint=0.45)
+        b.cbox(t(x0), t(y0), t(zf), t(x1 - x0), t(y1 - y0), t(0.11), t(0.015), "stone_cool", stage=0.41, tint=0.5)
+        for wx0, wy0, wx1, wy1 in ((x0, y0, x1, y0 + wall), (x0, y1 - wall, x1, y1), (x0, y0 + wall, x0 + wall, y1 - wall),
+                                   (x1 - wall, y0 + wall, x1, y1 - wall)):
+            b.cbox(t(wx0), t(wy0), t(zf + 0.11), t(wx1 - wx0), t(wy1 - wy0), t(zt - zf - 0.11), t(0.012), "stone_cool",
+                   stage=0.42, tint=0.5)
+        if b.detail:  # the rim: a rounded lip standing a little out over the walls
+            for wx0, wy0, wx1, wy1 in ((x0 - 0.02, y0 - 0.02, x1 + 0.02, y0 + wall), (x0 - 0.02, y1 - wall, x1 + 0.02, y1 + 0.02),
+                                       (x0 - 0.02, y0 + wall, x0 + wall, y1 - wall), (x1 - wall, y0 + wall, x1 + 0.02, y1 - wall)):
+                b.cbox(t(wx0), t(wy0), t(zt), t(wx1 - wx0), t(wy1 - wy0), t(0.04), t(0.015), "marble", stage=0.43)
+        b.box(t(x0 + wall), t(y0 + wall), t(zf + 0.11), t(x1 - x0 - 2 * wall), t(y1 - y0 - 2 * wall), t(zt - 0.1 - zf - 0.11),
+              "water", stage=0.95)
+        b.solid("tub step", t(5.62), t(6.47), 0, t(6.02), t(6.72), t(0.22), block="tub step")
+        b.cbox(t(5.62), t(6.47), 0, t(0.4), t(0.25), t(0.22), t(0.02), "stone", stage=0.4, tint=0.55)
+        D.hydria(b, 6.4, 6.95, scale=0.8, rng=rng, name="tub jar")  # east of the step
         D.laundry_line(b, (7.2, 5.6), (7.2, 7.3), 1.6, rng, name="towels")
     else:  # shelves of clay votives from the healed, a marble stele of thanks
         b.prop("votive shelves", t(5.3), t(6.85), 0, t(6.75), t(7.3), t(1.5))
@@ -230,13 +249,34 @@ def story(b, rng, name):
         b.cbox(t(6.9), t(5.75), 0, t(0.4), t(0.3), t(0.12), t(0.015), "stone", stage=0.4)
         b.cbox(t(6.95), t(5.83), t(0.12), t(0.3), t(0.14), t(1.2), t(0.01), "marble", stage=0.45)
         D.palmette(b, (7.1, 5.98, 1.32), True, 1, 0.14, part="marble")
-        for k in range(3):
-            D.potted_plant(b, 5.45 + k * 0.5, 5.75, scale=0.45, rng=rng, name="votive plant %d" % k)
+        # Before the shelves (owner 2026-11-29: not pots again): a marble offering table with a basket of figs and
+        # honey cakes on it, and a bronze incense stand with embers in its bowl.
+        b.solid("offering table", t(5.3), t(5.62), 0, t(6.2), t(6.07), t(0.76), block="offering table")
+        for lx in (5.36, 6.02):  # two slab legs, their feet carved out
+            b.cbox(t(lx), t(5.68), 0, t(0.12), t(0.33), t(0.7), t(0.015), "marble", stage=0.45, tint=0.45)
+        b.cbox(t(5.3), t(5.62), t(0.7), t(0.9), t(0.45), t(0.06), t(0.012), "marble", stage=0.46, tint=0.55)
+        D.basket(b, 5.6, 5.85, "figs", scale=0.55, rng=rng, name="offering figs", z=0.76)
+        b.prop("honey cakes", t(5.88), t(5.7), t(0.76), t(6.15), t(5.99), t(0.84))
+        b.lathe(t(6.01), t(5.845), t(0.76), [(t(0.05), 0), (t(0.12), t(0.03)), (t(0.13), t(0.05))], "roof_tile", sides=12,
+                stage=0.95)  # a clay dish
+        for k in range(3 if b.detail else 1):  # the cakes on it
+            b.lathe(t(5.97 + 0.05 * k), t(5.82 + 0.03 * (k % 2)), t(0.79), [(t(0.04), 0), (t(0.04), t(0.03)),
+                                                                          (t(0.0), t(0.035))], "grain", sides=10, stage=0.96)
+        tx, ty = 6.55, 5.82  # the incense stand
+        b.prop("incense stand", t(tx - 0.15), t(ty - 0.15), 0, t(tx + 0.15), t(ty + 0.15), t(1.08))
+        b.lathe(t(tx), t(ty), 0, [(t(0.13), 0), (t(0.12), t(0.04)), (t(0.03), t(0.1)), (t(0.025), t(0.85)),
+                                  (t(0.05), t(0.9)), (t(0.12), t(0.98)), (t(0.13), t(1.02)), (t(0.1), t(1.02)),
+                                  (t(0.08), t(0.96))], "bronze", sides=16 if b.detail else 6, stage=0.92, tint=0.5)
+        if b.detail:
+            for k in range(4):  # embers of incense in its bowl
+                a = k * math.pi / 2 + 0.3
+                b.cbox(t(tx + 0.04 * math.cos(a) - 0.02), t(ty + 0.04 * math.sin(a) - 0.02), t(0.97), t(0.04), t(0.04),
+                       t(0.03), t(0.006), ("flower_red", "ochre")[k % 2], stage=0.96)
 
 
 STORIES = {"herbs": "zielarski: podwyższone grządki ziół i stojak z suszącymi się pękami",
            "baths": "kąpielowy: kamienna wanna z wodą, ręczniki na sznurze i hydria",
-           "votives": "wotywny: półki z glinianymi wotami uzdrowionych i marmurowa stela"}
+           "votives": "wotywny: półki z glinianymi wotami uzdrowionych, marmurowa stela, stół ofiarny i kadzielnica"}
 
 
 def build(b, rng, story_name, room):
