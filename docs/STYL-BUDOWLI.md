@@ -329,7 +329,7 @@ Magazyn (przyjęty 2026-11-29; wzorzec S-008, `buildings/ewarehouse.cpp` w eZeus
 3. Każdy towar ma kształt i kolor czytelny z góry, na podkładzie w swoim kolorze: worki pszenicy, kosze oliwek i winogron, bele runa po dwie w górę, amfory oliwy i wina (wino z pasem na barku), bloki marmuru i czarnego marmuru, sztaby brązu i orichalku w kształcie skóry wołu warstwami na krzyż, kłody w trójkącie, hełmy z grzebieniem i tarcze na desce, rzeźba w szacie na cokole z liną. Nowe kolory palety: `olive`, `grape`, `wine`, `orichalc`, `black_marble` (paleta ma 47 kolorów w 64 miejscach), wpisy w tabeli R-019.
 4. Z daleka każda ćwiartka to blok w kolorze tego, co leży na polu.
 5. Budżet: 9 pól, 270 tys. trójkątów z bliska (wynik 182-189 tys.), 11,25 tys. z daleka.
-6. Historie (rozdz. 5): drewniany (płoty z desek wokół przegród, belka wagi), kamienny (krawężniki z ciosów, stela z miarami), z żurawiem (żuraw na murze kantoru podnosi skrzynię w pętli 10 s, gdy są pracownicy, R-020). Każda ma ruinę. Magazyn się nie obraca, jak spichlerz.
+6. Historie (rozdz. 5): drewniany (płoty z desek wokół przegród, belka wagi), kamienny (krawężniki z ciosów, stela z miarami), z żurawiem (żuraw na murze kantoru podnosi skrzynię w pętli 10 s, gdy są pracownicy, R-020; belka wspornikowa przez mur pod okapem, z ogonem na murach wewnątrz, bez zastrzałów, bo pod belką są drzwi strychu z okiennicami, 2026-11-29). Każda ma ruinę. Magazyn się nie obraca, jak spichlerz.
 
 ## 15. Animacja pracy w pętli (R-020, przyjęta 2026-11-28)
 

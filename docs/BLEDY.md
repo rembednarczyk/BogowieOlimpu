@@ -30,6 +30,13 @@ Brak.
 
 ## Naprawione
 
+### B-028 [S3] Zepsuty shader budynku przechodził testy bez okna
+- Status: naprawione (luka w testach)
+- Miejsce i liczba wystąpień: `game/shaders/building.gdshader`, raz przy przebudowie palety magazynu (przecinki palety w komentarzach, 2026-11-29); wyłapał go dopiero zrzut.
+- Dowód: `test_ui.gd` przechodził, choć shader się nie kompilował; Godot w trybie bez okna zgłasza błąd shadera tylko w logu i kończy z kodem 0.
+- Test "co dziś pada": `game/tests/test_shaders.gd` kompiluje każdy `*.gdshader` gry i łapie zgłoszenia przez `Logger`; najpierw sprawdza, że wykrywa celowo zepsuty shader. Z zepsutą stałą palety w `building.gdshader` kończy z kodem 1.
+- Przyczyna: żaden test bez okna nie kompilował shaderów. Test jest w CI.
+
 ### B-027 [S1] Zapis z półspadkiem nie dawał się wczytać
 - Status: naprawione
 - Miejsce i liczba wystąpień: `core/src/serialize_city.cpp` `read_tile`; każdy zapis mapy z półspadkiem (demo greckie od dodania wzgórza, 2026-11-29).

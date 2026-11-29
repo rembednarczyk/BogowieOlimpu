@@ -916,15 +916,17 @@ def _weighing_beam(b, x, y, z):
 
 
 def _storehouse_crane(b, rng, z0, hw):
-    """The crane story's big thing (R-020): a wall crane over the office's loft door: a beam out east from the wall
-    top over the next bay, a brace under it, a pulley at its end; its rope lifts a crate from that bay to the door,
+    """The crane story's big thing (R-020): a wall crane over the office's loft door: a hoist beam out east from the
+    wall top over the next bay, a pulley at its end; its rope lifts a crate from that bay to the door,
     the crate runs in on the beam, the empty rope comes down again (10 s). Groups: 1 the rope, 2 the crate."""
     from mathutils import Matrix
     wall_x, y = 1.75, 0.85  # the office's east face; the loft door's middle
     top = z0 + hw - 0.15
     px = 3.0  # the pulley, over the bay (1, 0)
-    b.box(t(wall_x - 0.1), t(y - 0.07), t(top - 0.08), t(px + 0.12 - wall_x), t(0.14), t(0.14), "dark_wood", stage=0.62)
-    b.log((t(wall_x), t(y), t(top - 0.8)), (t(wall_x + 0.75), t(y), t(top - 0.05)), t(0.04), sides=6, stage=0.62)
+    # A hoist beam, as on old granaries: cantilevered out through the wall under the eaves, its tail inside lying
+    # across the walls to the west wall (inner face x 0.45 m), no brace under it: the wall below is all loft door
+    # and open shutters, which a brace would cross.
+    b.box(t(0.45), t(y - 0.08), t(top - 0.1), t(px + 0.12 - 0.45), t(0.16), t(0.16), "dark_wood", stage=0.62)
     b.log((t(px), t(y - 0.06), t(top - 0.12)), (t(px), t(y + 0.06), t(top - 0.12)), t(0.06), sides=10 if b.detail else 6,
           stage=0.63)
     floor = z0 + 0.03
