@@ -284,10 +284,10 @@ def story(b, rng, name):
         # hands): two posts, a board in two halves, the upper one lifted off on its hinge when it opens.
         b.solid("stocks floor", t(2.75), t(2.6), 0, t(3.85), t(3.15), t(0.12), block="stocks")
         b.cbox(t(2.75), t(2.6), 0, t(1.1), t(0.55), t(0.12), t(0.015), "wood", stage=0.85, tint=0.4)
-        b.prop("stocks", t(2.83), t(2.8), t(0.12), t(3.77), t(2.94), t(1.82))
+        b.prop("stocks", t(2.83), t(2.8), t(0.12), t(3.77), t(2.94), t(1.4))
         for x in (2.85, 3.67):
-            b.cbox(t(x), t(2.82), t(0.12), t(0.08), t(0.1), t(1.66), t(0.01), "dark_wood", stage=0.9, tint=0.45)
-        zm = 1.42  # the halves' joint
+            b.cbox(t(x), t(2.82), t(0.12), t(0.08), t(0.1), t(1.24), t(0.01), "dark_wood", stage=0.9, tint=0.45)
+        zm = 1.0  # the halves' joint: low, the wrongdoer kneels (owner 2026-11-29: lower)
         holes = [(3.3, zm, 0.1), (3.04, zm, 0.045), (3.56, zm, 0.045)]  # the head, the hands
         _board_half(b, 2.93, 3.67, 2.83, 0.08, zm - 0.15, zm, holes, True, 0.6)
         _board_half(b, 2.93, 3.67, 2.83, 0.08, zm, zm + 0.15, holes, False, 0.55)
