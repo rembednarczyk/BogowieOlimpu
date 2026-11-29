@@ -8,7 +8,7 @@ copied): one sprite 118 x 93 px on a 30 px tile (a low house, about 34 px over i
 overlay looping 44 frames of 35 x 44 px, the office at work.
 
 Ours (4 x 4 m): at the back a small office of blue-grey dressed stone (public buildings, ch. 2) under slate-blue
-tiles, its door at the east end of the front, a laurel wreath over it, antefixes, a painted key on its east gable;
+tiles, its door in the east half of the front, a laurel wreath over it, antefixes, a painted key on its east gable;
 before the door a paved path to the road, free (ch. 3 point 13b). West of the path the work loop (R-020, ch. 15):
 a grindstone in its frame over a water trough, turning while the office works, a pot over it dripping water on the
 stone. Beside the house, east, the story's big thing (ch. 5): "fire" a rack of leather fire buckets and a great
@@ -22,7 +22,8 @@ from bo_detail import t
 
 HOUSE = (0.3, 0.3, 2.4, 1.7)  # x, y, w, d of the office's walls
 WALL_Z, WALL_H = 0.25, 2.1  # on its socle
-DOOR = (1.7, 0.8, 1.8)  # along the front from its west end, width, height
+DOOR = (1.2, 0.8, 1.8)  # along the front from its west end, width, height: 0.4 m of wall left east of it (at
+# 1.7 the opening ran into the east wall's 34 cm and left a slit at the corner, 2026-11-29)
 WHEEL = (0.75, 3.05, 0.62, 0.3)  # the grindstone: its axle's middle (x, y, z) and radius; the axle runs along x
 PERIOD = 3.0  # a turn of the stone (s)
 

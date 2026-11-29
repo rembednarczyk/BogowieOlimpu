@@ -120,6 +120,21 @@ class Wall:
         return b.obox((t(cx), t(cy), t(cz)), ax, ay, az, part, **kw)
 
 
+def openings_in_corners(walls, thick, width):
+    """The openings of a room's four walls ({"n", "s", "w", "e": Wall}) that run into a corner, as messages. In the
+    front and back walls (the room's full width) an opening stays clear of the side walls' thickness at both ends,
+    in the side walls within their length (B-034: the works office's door ran into the east wall and left a slit at
+    the corner, 2026-11-29)."""
+    found = []
+    for side, wall in walls.items():
+        lo, hi = (thick, width - thick) if side in ("n", "s") else (0.0, wall.length)
+        for o in wall.openings:
+            if o["at"] < lo - 1e-6 or o["at"] + o["w"] > hi + 1e-6:
+                found.append("the %s in the %s wall (%.2f-%.2f m) runs into the corner (wall %.2f-%.2f m)" % (
+                    o["kind"], side, o["at"], o["at"] + o["w"], lo, hi))
+    return found
+
+
 def brick_wall(b, wall, rng, part="mudbrick", stage=(0.1, 0.6), plaster=None, block=None, both=False, group="main"):
     """Lays the wall course by course; `plaster` (a palette part) coats the outer face; `block` (length, height)
     for stone blocks instead of mudbricks."""

@@ -58,6 +58,14 @@ def _room(b, rng, x, y, w, d, z, h, thick=0.38, part="mudbrick", plaster=None, d
         walls[side].door(at, *rest)
     for side, at, *rest in windows:
         walls[side].window(at, *rest)
+    # An opening stays in its own wall: in the front and back walls (their full width) clear of the side walls'
+    # thickness at both ends, in the side walls within their length (2026-11-29: the works office's door ran into
+    # the east wall and left a slit at the corner).
+    for msg in D.openings_in_corners(walls, thick, w):
+        if os.environ.get("BO_AUDIT"):  # the audit lists every one
+            print("CORNER", b.name + ": " + msg)
+        else:
+            raise ValueError(b.name + ": " + msg)
     for wall in walls.values():
         wall.ornate = ornate
         wall.wreath = wreath
@@ -337,8 +345,8 @@ def homestead(b, rng, story=None):
           wreath=story in (None, "shepherds"),  # the awning and the vine take the wreath's place
           windows=[("s", 1.8), ("w", 0.6), ("n", 1.6)])
     D.footing(b, 2.25, 2.15, 1.5, 1.6, h=0.4, rng=rng, group="wing")
-    _room(b, rng, 2.3, 2.2, 1.4, 1.5, 0.4, 2.0, plaster="plaster", doors=[("w", 0.3, 0.8, 1.7)],
-          windows=[("s", 0.5), ("e", 0.4)], stage=(0.15, 0.55), group="wing")
+    _room(b, rng, 2.3, 2.2, 1.4, 1.5, 0.4, 2.0, plaster="plaster", doors=[("w", 0.04, 0.66, 1.7)],  # in its 0.74 m wall
+          windows=[("s", 0.5), ("e", 0.15)], stage=(0.15, 0.55), group="wing")
     ridge = D.tiled_roof(b, 0.3, 0.3, 3.4, 1.9, 2.75, 0.75, rng, along_x=True, overhang=0.16)
     D.chimney_pot(b, 1.1, 1.25, ridge(1.1), rng)
     D.shed_roof(b, 2.3, 2.2, 1.4, 1.5, 2.4, 2.7, rng, falls="s", overhang=0.18, group="wing")
@@ -378,7 +386,7 @@ def row_house(b, rng, story=None):
     _room(b, rng, 0.4, 0.4, 3.2, 3.0, 0.3, hg, thick=0.45, part="stone", block=(0.62, 0.32),
           doors=[("s", 0.6, 0.9, hd)], windows=[("s", 2.2, 0.4, 1.2, 0.45), ("e", 1.2, 0.4, 1.2, 0.45)])
     _room(b, rng, 0.4, 0.4, 3.2, 3.0, zu, hu, plaster="plaster", doors=[("s", 1.2, 0.8, hd)],
-          windows=[("s", 0.35), ("s", 2.45), ("e", 1.2), ("w", 1.2), ("n", 1.5)], stage=(0.5, 0.68))
+          windows=[("s", 0.4), ("s", 2.37), ("e", 1.2), ("w", 1.2), ("n", 1.5)], stage=(0.5, 0.68))  # clear of the corners
     # The balcony in front of the upper floor's door: a floor on beams and carved consoles, closed on its three
     # open sides by a railing of turned balusters between corner posts, all of it on the floor.
     fx0, fx1, fy0, fy1, fz = 0.45, 3.55, 3.40, 3.92, zu + 0.05  # the floor's top
@@ -476,8 +484,8 @@ def flat(b, rng, story=None):
     D.footing(b, 0.3, 0.3, 3.4, 1.6, h=0.35, rng=rng)
     _room(b, rng, 0.35, 0.35, 3.3, 1.5, 0.35, up(2.2), plaster="plaster", doors=[("s", 1.3, 0.9, 1.85 if d1 == 0 else 1.7)],
           wreath=d1 == 0,
-          windows=[("s", 0.45), ("s", 2.5), ("n", 0.9), ("n", 2.3)])
-    _room(b, rng, 0.35, 0.35, 3.3, 1.5, up(2.55), 2.0 + d2, plaster="plaster", windows=[("s", 0.5, 0.45, wz), ("s", 1.5, 0.45, wz), ("s", 2.5, 0.45, wz),
+          windows=[("s", 0.45), ("s", 2.45), ("n", 0.9), ("n", 2.3)])  # clear of the east corner
+    _room(b, rng, 0.35, 0.35, 3.3, 1.5, up(2.55), 2.0 + d2, plaster="plaster", windows=[("s", 0.5, 0.45, wz), ("s", 1.5, 0.45, wz), ("s", 2.45, 0.45, wz),
           ("w", (1.5 - 2 * 0.38 - 0.45) / 2), ("e", (1.5 - 2 * 0.38 - 0.45) / 2)], stage=(0.5, 0.66), ornate=True)  # side windows in the
     # middle of their walls (between the corners, 0.74 m): 2026-11-28, they stood at the south corner
     b.box(t(0.32), t(0.32), t(up(2.5)), t(3.36), t(1.56), t(0.12), "ochre", stage=0.5, plaster=True)  # the band
@@ -487,8 +495,8 @@ def flat(b, rng, story=None):
     for x in (0.35, 2.6):  # the wings, each on its own stone footing (2026-11-28: they hung 30 cm over the ground)
         wing = "west wing" if x < 1 else "east wing"
         D.footing(b, x - 0.05, 1.85, 1.15, 1.9, h=0.3, rng=rng, group=wing)
-        _room(b, rng, x, 1.85, 1.05, 1.85, 0.3, 1.75, plaster="plaster", doors=[("e" if x < 1 else "w", 0.6, 0.75, 1.6)],
-              windows=[("s", 0.3)], stage=(0.15, 0.55), group=wing)
+        _room(b, rng, x, 1.85, 1.05, 1.85, 0.3, 1.75, plaster="plaster", doors=[("e" if x < 1 else "w", 0.25, 0.75, 1.6)],
+              windows=[("s", 0.4, 0.25)], stage=(0.15, 0.55), group=wing)  # both clear of the corners (1.09 m, 0.29 m)
         D.shed_roof(b, x, 1.85, 1.05, 1.85, 2.05, 2.47, rng, falls="s", overhang=0.12, group=wing)
     ridge = D.tiled_roof(b, 0.35, 0.35, 3.3, 1.5, top(4.57), 0.7, rng, along_x=True, overhang=0.16, antefix=True)
     D.chimney_pot(b, 2.55, 1.1, ridge(2.55), rng)
@@ -510,7 +518,7 @@ def flat(b, rng, story=None):
     with D.goods(b, "fleece"):
         D.wool_bale(b, 1.62, 3.45, scale=0.6, rng=rng)
     D.pithos(b, 2.35, 3.42, scale=0.55, rng=rng, lid=True, name="water jar")  # level 5 holds no oil (data/housing.json)
-    for i, at in enumerate((0.5, 1.5, 2.5)):  # flowers under the upper windows
+    for i, at in enumerate((0.5, 1.5, 2.45)):  # flowers under the upper windows
         D.flower_box(b, 0.35 + at - 0.03, 1.85, up(3.36) + wz - 1.05, 0.51, rng, name="flower box %d" % (i + 1))
     D.ivy(b, 3.65, 0.7, 1.05, 0.35, up(2.5), rng, along_x=False, out=1)
     D.hydria(b, 1.99, 2.25, scale=0.55, rng=rng)
@@ -628,7 +636,7 @@ def granary(b, rng, story=None):
     zh, hh, rise = 0.3, 3.6, 1.35  # tiled_roof makes it steep (ROOF_STEEP)
     walls = {"timber": dict(part="wood", block=(1.3, 0.22)), "stone": dict(part="stone", block=(0.6, 0.32))}.get(
         story, dict(plaster="plaster"))
-    windows = [("n", 1.2), ("n", 3.6), ("n", 6.0)] + ([("s", 6.3, 0.8, 2.6, 0.9)] if story == "crane" else [])
+    windows = [("n", 1.2), ("n", 3.6), ("n", 6.0)] + ([("s", 6.0, 0.8, 2.6, 0.9)] if story == "crane" else [])  # clear of the east corner
     _room(b, rng, 0.4, 0.4, 7.2, 2.45, zh, hh, thick=0.4, doors=[("s", 1.6, 1.1, 2.2), ("s", 4.9, 1.1, 2.2)],
           windows=windows, group="hall", **walls)
     # Its ornament, plain as a store's (R-018 point 5a): a painted key under the eaves, antefixes along them,
@@ -710,7 +718,7 @@ def _granary_crane(b, rng):
     4 the windlass's drum and wheel."""
     import math as m_
     from mathutils import Matrix
-    mx, my = 7.0, 5.15  # the mast (metres)
+    mx, my = 6.8, 5.15  # the mast (metres), under the loft door's middle (x 6.4-7.2 m) when the jib swings to it
     top, reach = 4.35, 1.8  # the collar's height; the jib's reach (to the west at rest, over the aisle)
     px, py, pz = mx - reach, my, top + 0.4  # the pulley at the jib's end
     ground = 0.12

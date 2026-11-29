@@ -109,6 +109,7 @@ Ta lista obowiązuje przy budowie nowego budynku i przy sprawdzaniu istniejąceg
 | Waga magazynu drewnianego zasłaniała drzwi kantoru (2026-11-29) | rekwizyt historii postawiony na osi drzwi od strony kamery | rozdz. 3 punkt 13b; waga przy płocie, dzban i donica na zachód od drzwi |
 | Czarne plamy w pyle | materiał cząstek z teksturą gradientu w rendererze Mobile | własny shader `dust.gdshader` bez tekstury |
 | Lico murku przy granicy działki migotało (2026-11-29, B-033) | ręczne wybrzuszenie (`_wonk`) przycinało wierzchołki do krawędzi działki: cegła i zaprawa na jednej płaszczyźnie | przesunięcie wygasa przy krawędzi; test w `test_checks.py` |
+| Szczelina przy drzwiach biura utrzymania; okna domów 4-6 i drzwi strychowe spichlerza w narożniku (2026-11-29, B-034) | położenie otworu liczone od zewnętrznego narożnika, bez grubości ściany bocznej | eksport odrzuca otwór w narożniku (`bo_detail.openings_in_corners`); otwór od `grubość` do `szerokość - grubość` |
 | Wiadro żurawia studziennego przechodziło przez stóg siana (2026-11-29) | części ruchome pętli bez kontroli kolizji | rozdz. 3 punkt 6b (`bo_loop.check`); żuraw obraca się przez wschód |
 | Elementy bez kolizji: dachy, komin, płoty, koła wozu, boczne poręcze balkonu, kwiaty, cokół i rzeźby fontann, obserwatorium; słupki pergoli i markizy przebijały okapy skrzydeł domu poziomu 5, skrzynia żurawia wjeżdżała w ścianę kantoru (2026-11-29, B-032) | kontrola widziała tylko zarejestrowane pudełka | rozdz. 3 punkt 6a (`Builder.uncovered`, rekwizyty a dach) |
 

@@ -78,6 +78,20 @@ def edge_relief():
     return face(brick), face(mortar)
 
 
+def corner(door_at):
+    """B-034: the works office's door (0.8 m) in a 2.4 m front wall with 0.3 m side walls: at 1.7 m it ran into the
+    east wall (a slit at the corner), at 1.2 m it stands clear."""
+    import bo_detail as D
+    walls = {"n": D.Wall(0, 0, 2.4, "x", 0.25, 2.1, 0.3), "s": D.Wall(0, 1.7, 2.4, "x", 0.25, 2.1, 0.3, outward=-1),
+             "w": D.Wall(0, 0.3, 1.1, "y", 0.25, 2.1, 0.3), "e": D.Wall(2.4, 0.3, 1.1, "y", 0.25, 2.1, 0.3, outward=-1)}
+    walls["s"].door(door_at, 0.8, 1.8)
+    return D.openings_in_corners(walls, 0.3, 2.4)
+
+
+if not any("door in the s wall" in m for m in corner(1.7)):
+    failures.append("a door into the corner: expected 'door in the s wall ... runs into the corner'")
+if corner(1.2):
+    failures.append("a door clear of the corner: expected nothing, got %s" % corner(1.2))
 front, behind = edge_relief()
 if not 0.0 <= front < behind:
     failures.append(f"the swell at the plot's edge: the brick's face {front:.5f} must stay before the mortar's {behind:.5f}")

@@ -35,6 +35,13 @@ Priorytet = ważność × zasięg / koszt. S1 zawsze pierwsze.
 
 ## Naprawione
 
+### B-034 [S2] Otwory w narożniku: szczelina przy drzwiach biura utrzymania
+- Status: naprawione (2026-11-29, zgłoszenie właściciela: „szczelina w ścianie przy drzwiach”)
+- Miejsce i liczba wystąpień: `models.py` `_room` i `bo_works.py`: otwór ściany frontowej lub tylnej sięgał w grubość ściany bocznej, więc przy narożniku zostawała szczelina od ziemi po nadproże. Pięć modeli z historiami: biuro utrzymania (drzwi 1,7-2,5 m przy ścianie do 2,1 m), dom poziomu 4 (drzwi i okno skrzydła), dom poziomu 5 (okno parteru 2,50-2,95 m przy 2,92 m, okno piętra, drzwi i okno skrzydeł), dom poziomu 6 (dwa okna piętra), spichlerz z dźwigiem (drzwi strychowe 6,30-7,10 m przy 6,80 m).
+- Dowód: zrzut biura z bliska (prześwit przy wschodnim narożniku); `BO_AUDIT=1` wypisuje wiersze `CORNER`, przed poprawką 9 otworów, po niej 0.
+- Test "co dziś pada": `test_checks.py` „a door into the corner”: drzwi 0,8 m na 1,7 m w ścianie 2,4 m z bocznymi po 0,3 m zgłoszone, na 1,2 m nie; eksport każdego modelu przerywa się na otworze w narożniku (`bo_detail.openings_in_corners`).
+- Przyczyna: położenie otworu liczone od zewnętrznego narożnika bez odjęcia grubości ściany bocznej. Poprawka: otwory przesunięte (drzwi biura na 1,2 m, okna domów o 5-15 cm, drzwi strychowe spichlerza na 6,0 m i maszt dźwigu na 6,8 m, żeby ładunek trafiał w środek drzwi); modele wyeksportowane ponownie.
+
 ### B-033 [S2] Lico przy granicy działki migotało (murek zamożnego gospodarza)
 - Status: naprawione (2026-11-29, zgłoszenie właściciela: „interferująca tekstura na murku”)
 - Miejsce i liczba wystąpień: `tools/blender/bo_asset.py`, `Builder._wonk` (ręczne wybrzuszenie i przechył brył): wierzchołek wypchnięty poza działkę był przycinany do jej krawędzi, więc wszystko przy krawędzi lądowało na jednej płaszczyźnie; dotyczyło każdego modelu (np. dom poziomu 3: 778 wierzchołków, młode gospodarstwo: 2677, agora: 264), widoczne na murku z cegły przy granicy działki (cegła i zaprawa na jednej płaszczyźnie walczyły o głębokość).
