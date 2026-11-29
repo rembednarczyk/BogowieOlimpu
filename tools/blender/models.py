@@ -1145,6 +1145,13 @@ def farm(b, rng, crop, story):
     if wealthy:  # a wealthy farmer's house under terracotta (owner, 2026-11-29), antefixes, a smoke pot on the ridge
         ridge = D.tiled_roof(b, 0.35, 0.3, 3.1, 1.5, 2.15, 0.75, rng, along_x=True, overhang=0.28, antefix=True)
         D.chimney_pot(b, 2.6, 1.05, ridge(2.6), rng, scale=0.8)
+        # The ornament of a wealthy house (STYL-BUDOWLI.md ch. 2 point 3, as on the town houses of levels 3-5; owner,
+        # 2026-11-29): a painted key along the east gable wall under the roof (the front's top is under the deep
+        # eaves, out of the camera's sight), palmettes on the gables, a box of flowers under the front window.
+        if b.detail:
+            D.meander(b, 3.475, 0.3, 1.5, 1.86, along_x=False, outward=1, unit=0.055, part="ochre", stage=0.67)
+            _acroteria(b, 0.35, 0.3, 3.1, 1.5, 2.15, 0.75 * D.ROOF_STEEP, 0.28, size=0.3)
+        D.flower_box(b, 2.52, 1.8, 0.96, 0.46, rng, name="window flowers")
     else:
         D.thatch_roof(b, 0.35, 0.3, 3.1, 1.5, 2.15, 1.0 * D.ROOF_STEEP, rng, hip=0.3, overhang=0.28)
     D.ivy(b, 0.35, 0.6, 0.8, 0.25, 1.8, rng, along_x=False, out=-1)
