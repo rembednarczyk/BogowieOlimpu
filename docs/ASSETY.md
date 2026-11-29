@@ -135,7 +135,7 @@ Części ruchome sterowane `working` (kanał A): obserwatorium atlantydzkie obra
 |---|---|
 | Farmy (pszenica, marchew, cebula) | zrobione 2026-11-29 (`<rodzaj>_farm_<historia>`, `tools/blender/bo_farm.py`): dom pod strzechą, 5 poletek w 6 fazach wzrostu i odłogu, historie stara zagroda, młode gospodarstwo, zamożny gospodarz pod dachówką (`docs/STYL-BUDOWLI.md` rozdz. 19); żuraw studzienny w pętli pracy podlewa pole, 9 ruin |
 | Drzewo oliwne, winorośl, drzewo pomarańczowe | 6 faz dojrzewania |
-| Growers' Lodge, Orange Tenders' Lodge, Dairy, Carding Shed, Hunting Lodge, Corral | budynek + animacja pracy; Corral: ubój i bydło w zagrodzie |
+| Growers' Lodge, Orange Tenders' Lodge, Dairy, Carding Shed, Hunting Lodge, Corral | budynek + animacja pracy; Corral: ubój i bydło w zagrodzie; Boar Hunter's Lodge zrobione 2026-11-29 (`boar_hunters_lodge_<historia>`, `tools/blender/bo_hunt.py`, tasak i dzik w pętli pracy, 3 historie, ruiny; `docs/STYL-BUDOWLI.md` rozdz. 24); Hunting Lodge dodatku bez modelu |
 | Fishery, Urchin Quay | 4 orientacje na brzegu; budowa łodzi, rozładunek |
 | Granary | zrobione 2026-11-28 (`granary` w `tools/blender/models.py`, żywność `bo_food.py`): hala z dachem z patyny i dziedziniec z 8 przegrodami w 2 rzędach po 4; w przegrodzie jeden rodzaj żywności, 4 pasy po jednym ładunku, widoczne z góry; z daleka bloki w kolorze żywności; trzy historie: drewniany, kamienny, z żurawiem (`granary_<historia>`; żuraw z kołowrotem przenosi worki w pętli 10 s, R-020); ruina i pył każdej (`docs/STYL-BUDOWLI.md` rozdz. 5 i 14) |
 | Storehouse | budynek + **19 towarów × 4 poziomy wypełnienia** na polu + rzeźba |

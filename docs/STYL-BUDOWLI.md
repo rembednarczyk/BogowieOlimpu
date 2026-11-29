@@ -124,6 +124,7 @@ Zasada: wariant opowiada, kto w budynku mieszka albo pracuje. Zmienia akcenty ko
 |---|---|---|
 | Domy zwykłe (przyjęte) | pasterze, garncarze, ogrodnicy i pszczelarze | wełna, markiza z garnkami, winorośl |
 | Domy elity | rodzina atlety, kupiec morski, kapłańska rodzina | mała palestra z dyskami; żagiel jako markiza i amfory transportowe; ołtarzyk i herma przy bramie |
+| Chata myśliwych (przyjęte 2026-11-29, `boar_hunters_lodge_<historia>`, rozdz. 24) | trofea, psiarnia, skóry | tablica z czaszkami dzików i oszczepami, sieć; buda, miska i smycze; skóra w ramie i kadź garbarska |
 | Lecznica (przyjęte 2026-11-29, `infirmary_<historia>`, rozdz. 23) | zielarski, kąpielowy, wotywny | grządki ziół i stojak z pękami; kamienna wanna ze stopniem i ręczniki na sznurze; półki z wotami, marmurowa stela, stół ofiarny i kadzielnica |
 | Strażnica (przyjęte 2026-11-29, `watchpost_<historia>`, rozdz. 22) | zbrojny, ognisko straży, dyby | stojak z włóczniami i tarcze z brązu; żelazny kosz z żarem i sąg; dyby na pomoście i bielona tablica ogłoszeń |
 | Biuro utrzymania (przyjęte 2026-11-29, `maintenance_office_<historia>`, rozdz. 21) | strażacki, budowlany, warsztatowy | stojak ze skórzanymi wiadrami i dzban wody; belki, drabina i koryto z wapnem; stół ciesielski i beczka z narzędziami |
@@ -508,6 +509,21 @@ Mechanika bez zmian (Z:84-85, `docs/gameplay/07-higiena-bezpieczenstwo.md`, `dat
 8. Budżet (limit rośnie z działką: 30 tys. z bliska i 1,25 tys. z daleka na kafel, dla 4×4 kafli 480 tys. i 20 tys.): z bliska 114-118 tys., z daleka 4,6-5,1 tys.; ruina 115-123 tys.
 9. Zawalenie i pożar (rozdz. 13): każda historia ma ruinę (`infirmary_<historia>_ruin`).
 10. Zrzut: `screenshot.gd ... build_view=22` (trzy historie przy pracy, widoki z daleka, ruiny). W demo pierwsza lecznica staje 160. dnia, po chwili, w której działa `test_ui.gd`; test sprawdza więc model historii dla id i bramę do drogi tą samą drogą co biuro i strażnica.
+
+## 24. Chata myśliwych (przyjęte 2026-11-29)
+
+Mechanika bez zmian (Z:46, `docs/gameplay/04-zywnosc.md`, `data/building_stats.json` `boar_hunters_lodge`): 2×2 przy drodze, 8 pracowników, ryzyko pożaru i zawalenia; myśliwi chodzą do stada dzików, dziki mogą ich zabić; upolowany dzik po przygotowaniu pełnej porcji daje wieprzowinę do spichlerza albo na eksport. Wzorzec z oryginału (S-008, eZeus `buildings/ehuntinglodge.cpp`, `spriteData/huntingLodge30.h`, analiza bez kopiowania): obraz 118×95 px przy kaflu 30 px, niski dom jak biuro utrzymania; nakładka 54×52 px w pętli 16 klatek (praca) i osobna nakładka mięsa czekającego na wywiezienie.
+
+1. Plan 4 × 4 m (`tools/blender/bo_hunt.py`): z tyłu chata 2,5 × 1,9 m z cegły suszonej pod tynkiem (jak dom gospodarstwa; deski ze spoinami czytały się z kamery jak cegła), mur 1,9 m na kamiennym cokole 0,25 m, strzecha czterospadowa (wiejska produkcja żywności, kolor dachu gospodarstw, rozdz. 2); drzwi 0,8 × 1,6 m we wschodniej części frontu, okna na południe i wschód.
+2. Przed drzwiami ścieżka z kamieni 11 cm do drogi (południe), wolna (rozdz. 3 punkt 13b); w grze drzwi patrzą na najbliższą drogę (`boot.gd` `DOOR_TO_ROAD`).
+3. Rzeźnia pod gołym niebem na zachód od ścieżki: szubienica z dwóch słupów i belki (2 m), na niej dzik głową w dół, przywiązany za tylne nogi (skóra `hide`, uszy, przednie nogi, kły), dwie szynki na końcach belki, czaszka dzika z kłami przybita do zachodniego słupa (znak myśliwych, zamiast wieńca); pniak z kawałkami wieprzowiny i tasakiem.
+4. Praca w pętli (R-020, rozdz. 15): tasak powoli się unosi (55°) i spada w pniak, dzik lekko kołysze się na linie (±4°); 3 s = 72 klatki, gdy chata ma obsadę. `b.loop_allow` = szubienica, pniak.
+5. Historie (rozdz. 5, `BUILDING_STORIES`), przy wschodniej ścianie, okno wschodnie (y 1,1-1,5 m, od 1,25 m) wolne: **trofea** tablica z trzema czaszkami dzików i skrzyżowanymi oszczepami na północ od okna, sieć na dziki na dwóch tyczkach na południe; **psiarnia** buda dla psów pod daszkiem z desek, miska z wodą, kość, tablica z kołkami i skórzanymi smyczami; **skóry** skóra rozpięta sznurkami w ramie z żerdzi, kadź garbarska z garbnikiem i skórą na krawędzi, skrobak.
+6. Zdobienia i życie (rozdz. 2, gospodarstwa i wieś proste): czaszka dzika, donica przy ścieżce, trawa. Bez antefiksów i akroteriów (strzecha), bez prania i dóbr (`goods`): mięso pokazuje historia i rzeźnia. Różnica wobec wzorca: nakładka mięsa czekającego na wywiezienie (stan zapasu) nie jest jeszcze podpięta do stanu gry; szynki i kawałki na pniaku stoją zawsze.
+7. Materiały (R-019): mur `mudbrick` pod `plaster`, cokół i ścieżka `stone`, strzecha `thatch`, szubienica, tyczki, buda i rama `wood`/`dark_wood`, dzik i skóry `hide`, szynki i kawałki `pork`, czaszki i kły `marble`, tasak i okucia `iron`, liny i sieć `rope`, kadź `wood` z garbnikiem `oil`.
+8. Budżet: z bliska 22-23 tys. trójkątów (limit 120 tys.), z daleka 1,8-2,3 tys. (limit 5 tys.); ruina 41-47 tys.
+9. Zawalenie i pożar (rozdz. 13): każda historia ma ruinę (`boar_hunters_lodge_<historia>_ruin`).
+10. Zrzut: `screenshot.gd ... build_view=23` (trzy historie przy pracy, widoki z daleka, ruiny). Chata łowiecka dodatku (`hunting_lodge`, jelenie i dziki, P:8) nie ma jeszcze modelu; rekomendacja: ten sam model z jeleniem na szubienicy i porożem zamiast czaszki.
 
 ## 20. Kolizje i spis materiałów: jak dodać (przyjęte 2026-11-29)
 

@@ -1325,13 +1325,25 @@ def infirmary(b, rng, story=None):
 for _story, _note in _IN.STORIES.items():
     MODELS["infirmary_" + _story] = ((lambda b, rng, story=_story: infirmary(b, rng, story)),
                                      "infirmary", MODELS["infirmary"][2] + "; historia: " + _note)
+import bo_hunt as _HU
+
+
+@model("boar_hunters_lodge", "boar_hunters_lodge", "chata myśliwych: chata z desek na kamiennym cokole pod strzechą, rzeźnia z dzikiem na szubienicy, tasak w pętli pracy, czaszka dzika")
+def boar_hunters_lodge(b, rng, story=None):
+    _HU.build(b, rng, story or "trophies", _room)
+
+
+for _story, _note in _HU.STORIES.items():
+    MODELS["boar_hunters_lodge_" + _story] = ((lambda b, rng, story=_story: boar_hunters_lodge(b, rng, story)),
+                                              "boar_hunters_lodge", MODELS["boar_hunters_lodge"][2] + "; historia: " + _note)
 RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_crane",
           "granary", "granary_timber", "granary_stone", "granary_crane",
           "fountain", "fountain_bowls", "fountain_dolphin", "fountain_amphora") + tuple(
     f + "_" + st for f in FARM_CROPS for st in FARM_STORIES) + ("common_agora", "grand_agora", "roadblock") + tuple(
     "roadblock_" + st for st in _R.STORIES) + tuple(k + "_" + st for k in _M.STALLS for st in _M.STORIES) + (
     "maintenance_office",) + tuple("maintenance_office_" + st for st in _W.STORIES) + ("watchpost",) + tuple(
-    "watchpost_" + st for st in _WP.STORIES) + ("infirmary",) + tuple("infirmary_" + st for st in _IN.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
+    "watchpost_" + st for st in _WP.STORIES) + ("infirmary",) + tuple("infirmary_" + st for st in _IN.STORIES) + (
+    "boar_hunters_lodge",) + tuple("boar_hunters_lodge_" + st for st in _HU.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
 def main():
@@ -1343,7 +1355,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = A.footprint(building)
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             A.reset()
             level = int(name.split("_")[2]) if name.startswith("common_housing_") else 0

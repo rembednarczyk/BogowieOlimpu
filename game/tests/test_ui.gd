@@ -459,6 +459,19 @@ func _process(_d: float) -> bool:
 	for id in range(6):
 		inf_ok = inf_ok and game._model_name("infirmary", 0, id) == "infirmary_" + game.building_story("infirmary", id)
 	check(inf_ok, "an infirmary takes its story's model by its id and turns its gate to its road")
+	# The boar hunters' lodge (docs/STYL-BUDOWLI.md ch. 24): each story's model, far view, ruin and work loop (the
+	# cleaver and the boar, 3 s at 24 frames); the model each id takes, the door to the road.
+	for story in game.BUILDING_STORIES["boar_hunters_lodge"]:
+		var hname: String = "boar_hunters_lodge_" + story
+		check(game._model(hname) != null and game._model(hname + "_lod1") != null and game._model(hname + "_ruin") != null,
+			"hunters' lodge model, far view and ruin: " + hname)
+		var hmat: ShaderMaterial = game._model_material(hname)
+		check(hmat != game._building_material() and hmat.get_shader_parameter("loop_len") == 72,
+			"the hunters' lodge's cleaver chops in a loop of 72 frames (3 s): " + hname)
+	var lodge_ok: bool = "boar_hunters_lodge" in game.DOOR_TO_ROAD
+	for id in range(6):
+		lodge_ok = lodge_ok and game._model_name("boar_hunters_lodge", 0, id) == "boar_hunters_lodge_" + game.building_story("boar_hunters_lodge", id)
+	check(lodge_ok, "a hunters' lodge takes its story's model by its id and turns its door to its road")
 	# Agoras and stalls (docs/STYL-BUDOWLI.md ch. 18): every model and its far view; a stall's goods from its units;
 	# each agora's road lane (the model's x 4-6 m) on the road; each stall turned to its road, or to the camera.
 	for kind in ["common_agora", "grand_agora"]:
