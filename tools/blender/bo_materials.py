@@ -115,6 +115,8 @@ MATERIALS = {
     "red_paint": dict(cls="masonry", thickness=0.10, density=1700, coat=True, shape="red paint on plaster or a pot: a frieze, a band"),
     "sponge": dict(cls="soft", thickness=0.05, density=100, coat=False, only="sponge", shape="a dried sea sponge, light and full of holes"),
     "black_paint": dict(cls="masonry", thickness=0.10, density=1500, coat=True, shape="black paint on wood or plaster: an eye's outline, a line"),
+    "dark_flesh": dict(cls="food", thickness=0.0, density=1050, coat=False, shape="an animal's eye, nose and nostrils (a fish's, a boar's, a deer's)"),
+    "horn": dict(cls="wood", thickness=0.01, density=1300, coat=False, shape="horn: an animal's hooves"),
 }
 
 THICKNESS = {name: m["thickness"] for name, m in MATERIALS.items()}
@@ -126,7 +128,7 @@ BOARDS = tuple(name for name, m in MATERIALS.items() if CLASSES[m["cls"]]["board
 GOOD_DOMAINS = {
     "food": ("food", "grain", "cloth"), "wheat": ("grain", "cloth"), "carrots": ("food",), "onions": ("food",),
     "cheese": ("food", "straw"), "fish": ("food", "reed"), "urchins": ("food", "reed"), "pork": ("food", "straw"),
-    "meat": ("food", "straw"), "oranges": ("food",), "olives": ("food",), "grapes": ("food",), "fleece": ("wool", "cloth"),
+    "meat": ("food", "straw"), "oranges": ("food",), "olives": ("food",), "grapes": ("food",), "fleece": ("wool",),
     "olive_oil": ("oil",), "wine": ("wine", "hide"), "armor": ("cloth", "hide"), "horses": ("hide", "straw", "cloth", "water", "grain"),
     "marble": (), "wood": (), "bronze": (), "sculpture": (), "orichalc": (), "black_marble": (),
 }

@@ -80,10 +80,10 @@ def boar_head(b, x, y, z, facing="s", scale=1.0, tilt=0.35, rng=None):
     if b.detail:
         for side in (-1, 1):
             nx = local(side * 0.018, 0.005, 0.412)  # a nostril
-            b.lathe(nx[0], nx[1], nx[2], [(t(0.008 * s_), 0), (t(0.0), t(0.004 * s_))], "dark_wood", sides=8, stage=0.96)
+            b.lathe(nx[0], nx[1], nx[2], [(t(0.008 * s_), 0), (t(0.0), t(0.004 * s_))], "dark_flesh", sides=8, stage=0.96)
             ex = local(side * 0.085, 0.07, 0.15)  # an eye
             b.lathe(ex[0], ex[1], ex[2] - t(0.012 * s_), [(t(0.0), 0), (t(0.014 * s_), t(0.012 * s_)),
-                                                         (t(0.0), t(0.024 * s_))], "dark_wood", sides=10, stage=0.96)
+                                                         (t(0.0), t(0.024 * s_))], "dark_flesh", sides=10, stage=0.96)
             # An ear (owner 2026-11-29: they read as horns): a pointed leaf standing up and out from the crown,
             # cupped, its hollow to the front; both faces, a fan round a point set back in the hollow.
             ra, rb = local(side * 0.07, 0.12, 0.13), local(side * 0.1, 0.1, 0.05)
@@ -135,7 +135,7 @@ def deer_head(b, x, y, z, facing="s", scale=1.0, tilt=0.35, rng=None, antlers=Tr
     b.lathe(0, 0, 0, [(t(r * s_), t(h * s_)) for r, h in prof], "hide", sides=sides, stage=0.95, tint=0.62,
             shape=shape)
     b.lathe(0, 0, t(0.4 * s_), [(t(0.034 * s_), 0), (t(0.03 * s_), t(0.01 * s_)), (t(0.0), t(0.013 * s_))],
-            "dark_wood", sides=sides, stage=0.95, tint=0.15)  # the nose
+            "dark_flesh", sides=sides, stage=0.95, tint=0.5)  # the nose
     def local(u, v, h):
         return (t((u * up[1] + v * up[0]) * s_), t((v * up[1] - u * up[0]) * s_), t(h * s_))
     def taper(pts, r0, r1, part, tint):  # a tapering curve: segments thinning from r0 to r1
@@ -147,7 +147,7 @@ def deer_head(b, x, y, z, facing="s", scale=1.0, tilt=0.35, rng=None, antlers=Tr
         for side in (-1, 1):
             ex = local(side * 0.07, 0.055, 0.17)  # an eye, big and dark
             b.lathe(ex[0], ex[1], ex[2] - t(0.016 * s_), [(t(0.0), 0), (t(0.019 * s_), t(0.016 * s_)),
-                                                         (t(0.0), t(0.032 * s_))], "dark_wood", sides=10, stage=0.96)
+                                                         (t(0.0), t(0.032 * s_))], "dark_flesh", sides=10, stage=0.96)
             # An ear: a long cupped leaf standing out to the side, its hollow to the front.
             ra, rb = local(side * 0.06, 0.09, 0.1), local(side * 0.085, 0.07, 0.03)
             mf, mb = local(side * 0.13, 0.15, 0.1), local(side * 0.16, 0.12, 0.01)
@@ -209,11 +209,11 @@ def butchery(b, rng, prey="boar"):
                                                          (t(0.02), t(hock[2] - hip[2] + 0.05))], "hide", sides=12 if b.detail else 6,
                     stage=0.95, tint=0.6)
             b.log(_T([hock])[0], _T([hoof])[0], t(0.014), sides=6, stage=0.95)
-            b.cbox(t(hoof[0] - 0.015), t(gy - 0.02), t(hoof[2]), t(0.03), t(0.04), t(0.035), t(0.006), "dark_wood", stage=0.95)
+            b.cbox(t(hoof[0] - 0.015), t(gy - 0.02), t(hoof[2]), t(0.03), t(0.04), t(0.035), t(0.006), "horn", stage=0.95)
             # A long foreleg hanging down past the head.
             sh, fo = (cx + side * 0.07, gy + 0.05, z0 + 0.14), (cx + side * 0.11, gy + 0.11, z0 - 0.36)
             b.log(_T([sh])[0], _T([fo])[0], t(0.017), sides=6, stage=0.95)
-            b.cbox(t(fo[0] - 0.015), t(fo[1] - 0.02), t(fo[2] - 0.04), t(0.03), t(0.04), t(0.04), t(0.006), "dark_wood",
+            b.cbox(t(fo[0] - 0.015), t(fo[1] - 0.02), t(fo[2] - 0.04), t(0.03), t(0.04), t(0.04), t(0.006), "horn",
                    stage=0.95)
         if b.detail:  # the pale belly (south), the white rump and the short tail at the top
             b.cbox(t(cx - 0.07), t(gy + 0.13), t(z0 + 0.2), t(0.14), t(0.04), t(0.32), t(0.015), "wool", stage=0.96, tint=0.4)  # pale fur
@@ -241,11 +241,11 @@ def butchery(b, rng, prey="boar"):
                                                          (t(0.03), t(hock[2] - hip[2] + 0.05))], "hide", sides=12 if b.detail else 6,
                     stage=0.95, tint=0.33)
             b.log(_T([hock])[0], _T([hoof])[0], t(0.02), sides=6, stage=0.95)
-            b.cbox(t(hoof[0] - 0.02), t(gy - 0.025), t(hoof[2]), t(0.04), t(0.05), t(0.04), t(0.008), "dark_wood", stage=0.95)
+            b.cbox(t(hoof[0] - 0.02), t(gy - 0.025), t(hoof[2]), t(0.04), t(0.05), t(0.04), t(0.008), "horn", stage=0.95)
             # A foreleg hanging beside the head, its hoof at the bottom.
             sh, fo = (cx + side * 0.1, gy + 0.06, z0 + 0.12), (cx + side * 0.13, gy + 0.12, z0 - 0.2)
             b.log(_T([sh])[0], _T([fo])[0], t(0.025), sides=6, stage=0.95)
-            b.cbox(t(fo[0] - 0.02), t(fo[1] - 0.025), t(fo[2] - 0.04), t(0.04), t(0.05), t(0.045), t(0.008), "dark_wood",
+            b.cbox(t(fo[0] - 0.02), t(fo[1] - 0.025), t(fo[2] - 0.04), t(0.04), t(0.05), t(0.045), t(0.008), "horn",
                    stage=0.95)
         if b.detail:
             for k in range(10):  # the crest of bristles down its back (north)

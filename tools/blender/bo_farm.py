@@ -104,7 +104,7 @@ def crops(b, crop):
     for slot, (px0, py0, px1, py1) in enumerate(plots()):
         w = (px1 - px0) / ROWS
         for stage in (1, 2, 3, 4, 5, FALLOW):
-            b.store = (slot, stage, 1)
+            b.store, b.store_good = (slot, stage, 1), False  # the slot holds a stage, not a good
             if not b.detail:  # the far view: the crop as a low block over each ridge, its height and colour the stage's
                 h = {"wheat": (0, 0.08, 0.28, 0.55, 0.78, 0.86), "carrots": (0, 0.05, 0.12, 0.2, 0.27, 0.28),
                      "onions": (0, 0.07, 0.18, 0.3, 0.35, 0.2)}[crop]
@@ -118,7 +118,7 @@ def crops(b, crop):
                     cx = px0 + (r + 0.5) * w
                     b.box(t(cx - w * 0.3), t(py0 + 0.1), t(0.1), t(w * 0.6), t(py1 - py0 - 0.2), t(max(hh, 0.02)), part,
                           stage=0.95, tint=0.55)
-                b.store = None
+                b.store, b.store_good = None, True
                 continue
             for r in range(ROWS):
                 cx = px0 + (r + 0.5) * w
@@ -127,7 +127,7 @@ def crops(b, crop):
                     if stage != FALLOW or g.random() < 0.35:
                         _plant(b, crop, stage, cx + g.uniform(-0.03, 0.03), y + g.uniform(-0.03, 0.03), 0.1, g)
                     y += STEP
-            b.store = None
+            b.store, b.store_good = None, True
 
 
 # The old farm's well sweep (owner, 2026-11-29: "the sweep turns and waters the field, tipping its bucket and

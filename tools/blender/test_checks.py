@@ -139,6 +139,41 @@ if coats(lambda b: (wall(b), b.box(0.2 * M, 0.3 * M, 1.0 * M, 1.2 * M, 0.01 * M,
 if coats(lambda b: b.box(0.5 * M, 0.5 * M, 0, 1.0 * M, 1.0 * M, 0.02 * M, "mortar")):
     failures.append("a mortar bed on the ground: expected nothing")
 
+def films(build):
+    A.reset()
+    b = A.Builder("films", 2, 2)
+    build(b)
+    return b.solid_paint()
+
+
+def pot(b):  # a terracotta pot: an open surface of revolution
+    b.lathe(1 * M, 1 * M, 0, [(0.1 * M, 0), (0.15 * M, 0.2 * M), (0.1 * M, 0.4 * M)], "roof_tile", sides=16)
+
+
+def jar(b):  # a straight-sided jar
+    b.lathe(1 * M, 1 * M, 0, [(0.15 * M, 0), (0.15 * M, 0.4 * M)], "roof_tile", sides=16)
+
+
+if films(lambda b: (jar(b), b.cbox(1.15 * M, 0.995 * M, 0.2 * M, 0.001 * M, 0.01 * M, 0.01 * M, 0.0002 * M, "dark_wood"))) \
+        != {"dark_wood": 1}:
+    failures.append("a fish's eye, a speck of wood 1 mm thin on a jar (2026-11-29): expected one")
+
+
+def band(b):
+    import bo_detail as D
+    D._painted_band(b, 1.0, 1.0, 0, 0.4, 0.15, [(0.6, 0.0), (1.0, 0.5), (0.6, 1.0)], 0.4, 0.6, "dark_wood", 0.9)
+
+
+try:
+    A.reset()
+    band(A.Builder("band", 2, 2))
+    failures.append("a frieze painted in dark wood on a jar (the amphorae of 2026-11-29): expected it stopped")
+except ValueError as e:
+    if "not a coat" not in str(e):
+        failures.append("a frieze in dark wood: expected 'not a coat', got %s" % e)
+if films(lambda b: (pot(b), b.box(0.8 * M, 0.7 * M, 0, 0.4 * M, 0.05 * M, 0.3 * M, "wood"))):
+    failures.append("a board leaning on a pot: expected nothing")
+
 
 def flower_alone(b):
     b.box(1 * M, 1 * M, 0, 0.05 * M, 0.05 * M, 0.05 * M, "flower_red")  # embers in a flower's colour

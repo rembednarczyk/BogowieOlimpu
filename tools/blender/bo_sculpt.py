@@ -143,7 +143,7 @@ def eye(b, c, fwd, up, size, iris="ochre", lid="bronze", at=_tiles):
          iris, rings=6, segs=12, tint=0.6, at=at)
     pupil = tuple(c[i] + fwd[i] * size * 0.53 for i in range(3))
     blob(b, pupil, side, up, fwd, lambda a, e, f: size / math.sqrt((a / 0.2) ** 2 + (e / 0.2) ** 2 + (f / 0.08) ** 2),
-         "dark_wood", rings=5, segs=8, tint=0.08, at=at)
+         "black_marble", rings=5, segs=8, tint=0.08, at=at)  # inlaid dark stone
     for top, reach, th in ((1, 0.66, 0.2), (-1, 0.5, 0.13)):  # the lids: arcs over and under the eyeball
         pts = []
         for k in range(7):

@@ -213,7 +213,7 @@ def real_fish(b, x, y, z, size, rng, pose="lie", yaw=0.0, tilt=0.0):
         for side in (-1, 1):
             e = pt(side * 0.034, 0.03, 0.85)
             b.cbox(e[0] - t(0.007 * s_), e[1] - t(0.007 * s_), e[2] - t(0.007 * s_), t(0.014 * s_), t(0.014 * s_),
-                   t(0.014 * s_), t(0.003 * s_), "dark_wood", stage=0.97)
+                   t(0.014 * s_), t(0.003 * s_), "dark_flesh", stage=0.97)
     if pose == "hang":
         place = Matrix.Translation((t(x), -t(y), t(z))) @ Matrix.Rotation(math.pi, 4, "X")
     else:

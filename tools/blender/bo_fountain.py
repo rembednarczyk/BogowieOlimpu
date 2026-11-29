@@ -518,7 +518,7 @@ def dolphin(b, rng):
         for s_ in (-1, 1):
             e = tuple(p[i] + sd[i] * s_ * _table(W, 0.855) * 0.97 - d[i] * 0.012 for i in range(3))
             look = _norm3(tuple(sd[i] * s_ + tg[i] * 0.35 for i in range(3)))
-            K.eye(b, e, look, d, 0.018, iris="wood", lid="bronze", at=_pt)
+            K.eye(b, e, look, d, 0.018, iris="ochre", lid="bronze", at=_pt)  # a painted iris (B-036: was wood)
     tip, (tg, d, sd) = at_f(1.0)
     mouth = tuple(tip[i] - tg[i] * 0.006 for i in range(3))  # from the mouth at the beak's tip, the way it points
     aimed(b, mouth, tg, (CX, CY + 0.47, BOWL_FACE), 0.02 if b.detail else 0.03, n=12 if b.detail else 5,

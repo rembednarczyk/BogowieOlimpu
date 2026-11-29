@@ -1417,6 +1417,9 @@ def main():
                     for part, at in sorted((where or {}).items()):
                         print("  ", part, at[:6])
                     print("DOMAIN", name, json.dumps(sorted(b.misplaced)))
+                    fspots = {}
+                    print("FILMS", name, json.dumps(b.solid_paint(where=fspots), sort_keys=True),
+                          json.dumps({k: v[:4] for k, v in fspots.items()}) if os.environ.get("BO_AUDIT") == "2" else "")
                     spots = {}
                     print("COATS", name, json.dumps(b.unlaid_coats(where=spots), sort_keys=True),
                           json.dumps({k: v[:4] for k, v in spots.items()}) if os.environ.get("BO_AUDIT") == "2" else "")
@@ -1428,6 +1431,9 @@ def main():
             bare = b.unlaid_coats(where=(spots := {})) if detail else {}
             if bare:
                 raise ValueError("%s: coats laid on nothing (STYL-BUDOWLI ch. 12 point 8a): %s at %s" % (name, bare, spots))
+            films = b.solid_paint(where=(fspots := {})) if detail else {}
+            if films:  # paint made of wood or metal: a thin skin lying on another piece (B-036)
+                raise ValueError("%s: paint made of a solid material (STYL-BUDOWLI ch. 12 point 8a): %s at %s" % (name, films, fspots))
             loop = b.loop_anim if detail else None
             if loop:  # its moving parts pass through nothing that stands (bo_loop.check)
                 import bo_loop

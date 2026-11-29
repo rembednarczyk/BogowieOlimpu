@@ -683,6 +683,7 @@ class goods:
 def _painted_band(b, x, y, z, h, r, ctrl, f0, f1, part, stage, steps=6):
     """A painted zone on a jar (the black glaze of a frieze, a red band): a thin skin over the body's profile
     between the heights f0 and f1 (shares of h), standing 6 mm off it."""
+    A.paint_only(b, part, "_painted_band")
     def radius(f):
         for (a0, c0), (a1, c1) in zip(ctrl, ctrl[1:]):
             if c0 <= f <= c1 and c1 > c0:
@@ -1270,6 +1271,7 @@ def cornice(b, x, y, w, d, z, steps=((0.06, 0.05), (0.10, 0.04), (0.14, 0.05)), 
 
 def meander(b, x0, y0, length, z, along_x=True, outward=-1, unit=0.10, part="ochre", stage=0.6):
     """A meander (Greek key) in low relief along a facade: its strokes as small raised bars."""
+    A.paint_only(b, part, "meander", carved=True)
     n = int(length / (unit * 2))
     strokes = [(0, 0, 1, 0), (1, 0, 1, 1), (1, 1, 0.33, 1), (0.33, 1, 0.33, 0.33), (0.33, 0.33, 0.66, 0.33),
                (0.66, 0.33, 0.66, 0.66)]

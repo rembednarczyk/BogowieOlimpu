@@ -610,53 +610,54 @@ def _goods_fleece(b, rng, g):
             spot = g.put(("front", "front", "west", "east")[i % 4], 0.24 * sc * 1.6)
             if spot:
                 D.wool_bale(b, spot[0], spot[1], scale=sc, rng=rng, z=Z0, name="bale %d" % i)
-        colours = ("cloth", "sky_cloth", "saffron_cloth", "purple_cloth", "sage_cloth")
-        for i in range(2):  # baskets of dyed skeins, the second tipped over, a strand trailing from it
-            spot = g.put("front", 0.3)
-            if spot is None:
-                continue
-            x, y = spot
-            q = 0.21
-            b.prop("skeins %d" % i, t(x - q), t(y - q), t(Z0), t(x + q), t(y + q), t(Z0 + 0.4))
-            if i == 0:
-                b.lathe(t(x), t(y), t(Z0), [(t(0.14), 0), (t(0.2), t(0.22)), (t(0.21), t(0.25))], "wood",
-                        sides=12 if b.detail else 6, stage=0.95, tint=0.6)
-                for k in range(7 if b.detail else 3):
-                    a = 2 * math.pi * k / 7
-                    K.blob(b, (x + 0.09 * math.cos(a) * (k > 0), y + 0.09 * math.sin(a) * (k > 0), Z0 + 0.26),
-                           (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda a_, e, f: 0.06, colours[k % 5], rings=4, segs=6,
-                           tint=0.55)
-            else:
-                a = g.rng.uniform(0, 2 * math.pi)
-                ax = (math.cos(a), math.sin(a), 0.0)
-                K.revolve(b, (x - ax[0] * 0.15, y - ax[1] * 0.15, Z0 + 0.15), ax, [(0.14, 0.0), (0.2, 0.22), (0.21, 0.25)],
-                          "wood", sides=12 if b.detail else 6, stage=0.95, tint=0.6)
-                for k in range(3):
-                    K.blob(b, (x + ax[0] * (0.15 + k * 0.1), y + ax[1] * (0.15 + k * 0.1) + (k - 1) * 0.05, Z0 + 0.05),
-                           (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda a_, e, f: 0.055, colours[k], rings=4, segs=6,
-                           tint=0.55)
-                if b.detail:  # a strand of yarn trailing away over the slabs
-                    pts = [(t(x + ax[0] * (0.4 + 0.12 * k) + 0.06 * math.sin(k)), t(y + ax[1] * (0.4 + 0.12 * k)
-                            + 0.06 * math.cos(k * 1.3)), t(Z0 + 0.006)) for k in range(6)]
-                    b.tube_path(pts, t(0.005), "cloth", sides=4, stage=0.95)
-        spot = g.put("east", 0.12)
-        if spot and b.detail:  # a distaff with its fleece, a spindle by it, leant at the counter's end
-            x, y = spot
-            b.prop("distaff", t(x - 0.08), t(y - 0.08), t(Z0), t(x + 0.08), t(y + 0.08), t(Z0 + 1.05))
-            b.tube_path([(t(x), t(y), t(Z0)), (t(x - 0.05), t(y), t(Z0 + 1.0))], t(0.012), "wood", sides=5, stage=0.95)
-            K.blob(b, (x - 0.045, y, Z0 + 0.9), (1, 0, 0), (0, 0, 1), (0, 1, 0),
-                   lambda a, e, f: 1.0 / math.sqrt((a / 0.05) ** 2 + (e / 0.1) ** 2 + (f / 0.05) ** 2), "wool",
-                   rings=6, segs=8, tint=0.8)
-            b.tube_path([(t(x + 0.05), t(y), t(Z0)), (t(x + 0.03), t(y), t(Z0 + 0.35))], t(0.006), "wood", sides=4,
-                        stage=0.95)
-            b.lathe(t(x + 0.045), t(y), t(Z0 + 0.05), [(t(0.03), 0), (t(0.03), t(0.012))], "roof_tile", sides=8, stage=0.95)
-        if b.detail:  # skeins of dyed wool hung on a line between the back posts
-            line = [(t(0.3), t(0.32), t(Z0 + 1.8)), (t(3.7), t(0.32), t(Z0 + 1.8))]
-            b.tube_path(line, t(0.006), "rope", sides=4, stage=0.95)
-            for k in range(14):
-                x = 0.45 + k * 0.23
-                b.tube_path([(t(x), t(0.32), t(Z0 + 1.8)), (t(x + 0.02), t(0.33), t(Z0 + 1.45 - (k % 3) * 0.05))],
-                            t(0.025), colours[k % 5], sides=5, stage=0.95, tint=0.55)
+        with b.making("cloth"):  # dyed yarn, in the cloths' colours (bo_story.skeins)
+            colours = ("cloth", "sky_cloth", "saffron_cloth", "purple_cloth", "sage_cloth")
+            for i in range(2):  # baskets of dyed skeins, the second tipped over, a strand trailing from it
+                spot = g.put("front", 0.3)
+                if spot is None:
+                    continue
+                x, y = spot
+                q = 0.21
+                b.prop("skeins %d" % i, t(x - q), t(y - q), t(Z0), t(x + q), t(y + q), t(Z0 + 0.4))
+                if i == 0:
+                    b.lathe(t(x), t(y), t(Z0), [(t(0.14), 0), (t(0.2), t(0.22)), (t(0.21), t(0.25))], "wood",
+                            sides=12 if b.detail else 6, stage=0.95, tint=0.6)
+                    for k in range(7 if b.detail else 3):
+                        a = 2 * math.pi * k / 7
+                        K.blob(b, (x + 0.09 * math.cos(a) * (k > 0), y + 0.09 * math.sin(a) * (k > 0), Z0 + 0.26),
+                               (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda a_, e, f: 0.06, colours[k % 5], rings=4, segs=6,
+                               tint=0.55)
+                else:
+                    a = g.rng.uniform(0, 2 * math.pi)
+                    ax = (math.cos(a), math.sin(a), 0.0)
+                    K.revolve(b, (x - ax[0] * 0.15, y - ax[1] * 0.15, Z0 + 0.15), ax, [(0.14, 0.0), (0.2, 0.22), (0.21, 0.25)],
+                              "wood", sides=12 if b.detail else 6, stage=0.95, tint=0.6)
+                    for k in range(3):
+                        K.blob(b, (x + ax[0] * (0.15 + k * 0.1), y + ax[1] * (0.15 + k * 0.1) + (k - 1) * 0.05, Z0 + 0.05),
+                               (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda a_, e, f: 0.055, colours[k], rings=4, segs=6,
+                               tint=0.55)
+                    if b.detail:  # a strand of yarn trailing away over the slabs
+                        pts = [(t(x + ax[0] * (0.4 + 0.12 * k) + 0.06 * math.sin(k)), t(y + ax[1] * (0.4 + 0.12 * k)
+                                + 0.06 * math.cos(k * 1.3)), t(Z0 + 0.006)) for k in range(6)]
+                        b.tube_path(pts, t(0.005), "cloth", sides=4, stage=0.95)
+            spot = g.put("east", 0.12)
+            if spot and b.detail:  # a distaff with its fleece, a spindle by it, leant at the counter's end
+                x, y = spot
+                b.prop("distaff", t(x - 0.08), t(y - 0.08), t(Z0), t(x + 0.08), t(y + 0.08), t(Z0 + 1.05))
+                b.tube_path([(t(x), t(y), t(Z0)), (t(x - 0.05), t(y), t(Z0 + 1.0))], t(0.012), "wood", sides=5, stage=0.95)
+                K.blob(b, (x - 0.045, y, Z0 + 0.9), (1, 0, 0), (0, 0, 1), (0, 1, 0),
+                       lambda a, e, f: 1.0 / math.sqrt((a / 0.05) ** 2 + (e / 0.1) ** 2 + (f / 0.05) ** 2), "wool",
+                       rings=6, segs=8, tint=0.8)
+                b.tube_path([(t(x + 0.05), t(y), t(Z0)), (t(x + 0.03), t(y), t(Z0 + 0.35))], t(0.006), "wood", sides=4,
+                            stage=0.95)
+                b.lathe(t(x + 0.045), t(y), t(Z0 + 0.05), [(t(0.03), 0), (t(0.03), t(0.012))], "roof_tile", sides=8, stage=0.95)
+            if b.detail:  # skeins of dyed wool hung on a line between the back posts
+                line = [(t(0.3), t(0.32), t(Z0 + 1.8)), (t(3.7), t(0.32), t(Z0 + 1.8))]
+                b.tube_path(line, t(0.006), "rope", sides=4, stage=0.95)
+                for k in range(14):
+                    x = 0.45 + k * 0.23
+                    b.tube_path([(t(x), t(0.32), t(Z0 + 1.8)), (t(x + 0.02), t(0.33), t(Z0 + 1.45 - (k % 3) * 0.05))],
+                                t(0.025), colours[k % 5], sides=5, stage=0.95, tint=0.55)
 
 
 def _greave(b, x, y, z, tint, up=True):

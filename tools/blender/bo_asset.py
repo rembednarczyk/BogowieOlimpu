@@ -103,6 +103,8 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("red_paint", (0.78, 0.26, 0.20)),  # red paint: a frieze on a wall, bands on a pot (the colour of cloth)
     ("sponge", (0.88, 0.56, 0.26)),  # sea sponges, dried (the colour of ochre)
     ("black_paint", (0.12, 0.11, 0.10)),  # black paint on wood: an eye's outline on a boat's bow
+    ("dark_flesh", (0.10, 0.08, 0.07)),  # an animal's eye, nose and nostrils: dark, wet
+    ("horn", (0.30, 0.24, 0.20)),  # horn: hooves, a tusk's root
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 
@@ -133,6 +135,16 @@ def makes(*domains):
             MAKERS.setdefault(d, set()).add(inner.__code__)
         return fn
     return mark
+
+
+def paint_only(b, part, fn, carved=False):
+    """A function that paints (a band on a jar, a key on a frieze) takes a coat material (B-036: the amphorae's
+    frieze was painted in dark wood, their bands in red cloth); `carved`: or a stone it is cut in (a meander in
+    low relief)."""
+    m = _MATERIALS.get(part, {})
+    if not m.get("coat") and not (carved and m.get("cls") == "masonry"):
+        raise ValueError(f"{b.name}: {fn} paints in {part}, which is not a coat (bo_materials.py `coat`): use "
+                         f"black_glaze, red_paint, ochre, blue_paint, plaster, black_paint (STYL-BUDOWLI ch. 12 point 8a)")
 
 
 def _domain_ok(domain, depth=40):
@@ -839,11 +851,15 @@ class Builder:
                                                       + (round((hi[2] - lo[2]) / M, 2),))
         return out
 
+    store_good = True  # False while `store` holds no good (a farm's plot: its crop's stage)
+
     def _good_domains(self):
         """What a good or a store's slot being shown is made of (bo_materials.GOOD_DOMAINS): the fleece in a bay is
         wool, a ham on a stall is food on straw; a slot of any good (code 99, the far view) may be anything."""
         import bo_materials as _M
         name = self.good
+        if self.store is not None and not self.store_good:
+            return ()
         if self.store is not None:
             import bo_goods as _G
             food = self.store[1]
@@ -915,6 +931,51 @@ class Builder:
                 c = sum((v.co for v in vs), vs[0].co * 0) / len(vs)
                 where.setdefault(part, []).append((round(c.x / M, 2), round(-c.y / M, 2), round(c.z / M, 2),
                                                    round(near / len(vs), 2), round(far[len(far) // 2] / M, 3)))
+        return out
+
+    def solid_paint(self, tol=0.0015, share=0.9, where=None):
+        """Paint made of a solid material (owner, 2026-11-29, B-036: "the same class must be found too"): a thin
+        piece (an open surface, or thinner than 2 * `tol`) of wood whose vertices lie,
+        at least `share` of them, within `tol` tiles (3 mm) of another piece of another material is a coat painted
+        on it (a dark frieze on a pot in dark wood): it takes a coat material (black_glaze, red_paint, ...).
+        Returns {part: count}."""
+        import bo_collapse as C
+        from mathutils.bvhtree import BVHTree
+        name_of = {i: n for i, (n, _) in enumerate(PALETTE)}
+        def part_of(f):
+            return name_of.get(int(f.loops[0][self.uv].uv[0] * PALETTE_SIZE), "?")
+        self.bm.verts.index_update()
+        self.bm.faces.index_update()
+        islands = C._islands(self.bm)
+        island_of = {}
+        for k, faces in enumerate(islands):
+            for f in faces:
+                island_of[f.index] = k
+        faces_all = list(self.bm.faces)
+        tree = BVHTree.FromPolygons([tuple(v.co) for v in self.bm.verts], [[v.index for v in f.verts] for f in faces_all])
+        out = {}
+        for k, faces in enumerate(islands):
+            part = part_of(faces[0])
+            m = _MATERIALS.get(part, {})
+            if m.get("coat") or m.get("cls") != "wood" or faces[0].loops[0][self.col][0] > 0.995:  # thin metal is real (a bronze lid)
+                continue
+            vs = list({v for f in faces for v in f.verts})
+            edges = {e for f in faces for e in f.edges}
+            open_ = any(len([g for g in e.link_faces if g in set(faces)]) < 2 for e in edges) if len(faces) < 400 else True
+            if not open_:  # closed: thin when its least extent (its oriented box) is under 2 * tol
+                _, he, _ = C._obb(vs)
+                if 2 * min(he) >= 2 * tol:
+                    continue
+            near = 0
+            for v in vs:
+                hits = tree.find_nearest_range(v.co, tol)
+                if any(island_of.get(h[2]) != k and part_of(faces_all[h[2]]) != part for h in hits):
+                    near += 1
+            if near >= share * len(vs):
+                out[part] = out.get(part, 0) + 1
+                if where is not None:
+                    c = sum((v.co for v in vs), vs[0].co * 0) / len(vs)
+                    where.setdefault(part, []).append((round(c.x / M, 2), round(-c.y / M, 2), round(c.z / M, 2)))
         return out
 
     def finish(self):

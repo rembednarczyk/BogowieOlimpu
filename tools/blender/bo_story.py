@@ -566,7 +566,7 @@ def hanging_pots(b, x0, x1, y, z, rng, n=3, name="hung pots"):
                                                       (t(r * 0.5), t(r * 2.0)), (t(r * 0.6), t(r * 2.2))],
                 "roof_tile", sides=16, stage=0.92, tint=rng.uniform(0.3, 0.8), smooth=2)
         D._painted_band(b, px, y, z - hang - r * 2.2, r * 2.2, r, [(0.4, 0), (1, 0.4), (0.75, 0.77), (0.5, 0.9), (0.6, 1)],
-                        0.35, 0.6, "dark_wood", 0.92, steps=2)
+                        0.35, 0.6, "black_glaze", 0.92, steps=2)  # black glaze (B-036: was dark wood)
 
 
 @makes("wine")
