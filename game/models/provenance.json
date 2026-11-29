@@ -2451,7 +2451,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "strażnica: wieża z niebieskoszarego kamienia z galerią pod dachówką łupkową, proporzec na maszcie w pętli pracy, ława przy drzwiach; historia: dyby: drewniane dyby na pomoście i bielona tablica ogłoszeń"
+  "note": "strażnica: wieża z niebieskoszarego kamienia z galerią pod dachówką łupkową, proporzec na maszcie w pętli pracy, ława przy drzwiach; historia: dyby: pręgierz z otworami na głowę i ręce na pomoście, bielona tablica z greckim napisem"
  },
  "watchpost_stocks_lod1.glb": {
   "building": "watchpost",
@@ -2463,7 +2463,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "strażnica: wieża z niebieskoszarego kamienia z galerią pod dachówką łupkową, proporzec na maszcie w pętli pracy, ława przy drzwiach; historia: dyby: drewniane dyby na pomoście i bielona tablica ogłoszeń"
+  "note": "strażnica: wieża z niebieskoszarego kamienia z galerią pod dachówką łupkową, proporzec na maszcie w pętli pracy, ława przy drzwiach; historia: dyby: pręgierz z otworami na głowę i ręce na pomoście, bielona tablica z greckim napisem"
  },
  "watchpost_stocks_ruin.glb": {
   "building": "watchpost",
@@ -2476,7 +2476,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, strażnica: wieża z niebieskoszarego kamienia z galerią pod dachówką łupkową, proporzec na maszcie w pętli pracy, ława przy drzwiach; historia: dyby: drewniane dyby na pomoście i bielona tablica ogłoszeń"
+  "note": "ruina po zawaleniu, strażnica: wieża z niebieskoszarego kamienia z galerią pod dachówką łupkową, proporzec na maszcie w pętli pracy, ława przy drzwiach; historia: dyby: pręgierz z otworami na głowę i ręce na pomoście, bielona tablica z greckim napisem"
  },
  "watchpost_watchfire.glb": {
   "building": "watchpost",
