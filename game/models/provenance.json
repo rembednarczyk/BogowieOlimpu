@@ -1726,6 +1726,154 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, stoisko (horses); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
  },
+ "maintenance_office.glb": {
+  "building": "maintenance_office",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "biuro utrzymania: kantor z niebieskoszarego kamienia pod dachówką łupkową, ściernica z kołem w pętli pracy, wolna ścieżka do drzwi"
+ },
+ "maintenance_office_builders.glb": {
+  "building": "maintenance_office",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "biuro utrzymania: kantor z niebieskoszarego kamienia pod dachówką łupkową, ściernica z kołem w pętli pracy, wolna ścieżka do drzwi; historia: budowlany: belki na legarach, drabina przy ścianie, koryto z wapnem"
+ },
+ "maintenance_office_builders_lod1.glb": {
+  "building": "maintenance_office",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "biuro utrzymania: kantor z niebieskoszarego kamienia pod dachówką łupkową, ściernica z kołem w pętli pracy, wolna ścieżka do drzwi; historia: budowlany: belki na legarach, drabina przy ścianie, koryto z wapnem"
+ },
+ "maintenance_office_builders_ruin.glb": {
+  "building": "maintenance_office",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, biuro utrzymania: kantor z niebieskoszarego kamienia pod dachówką łupkową, ściernica z kołem w pętli pracy, wolna ścieżka do drzwi; historia: budowlany: belki na legarach, drabina przy ścianie, koryto z wapnem"
+ },
+ "maintenance_office_fire.glb": {
+  "building": "maintenance_office",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "biuro utrzymania: kantor z niebieskoszarego kamienia pod dachówką łupkową, ściernica z kołem w pętli pracy, wolna ścieżka do drzwi; historia: strażacki: stojak ze skórzanymi wiadrami, dzban wody i bosak"
+ },
+ "maintenance_office_fire_lod1.glb": {
+  "building": "maintenance_office",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "biuro utrzymania: kantor z niebieskoszarego kamienia pod dachówką łupkową, ściernica z kołem w pętli pracy, wolna ścieżka do drzwi; historia: strażacki: stojak ze skórzanymi wiadrami, dzban wody i bosak"
+ },
+ "maintenance_office_fire_ruin.glb": {
+  "building": "maintenance_office",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, biuro utrzymania: kantor z niebieskoszarego kamienia pod dachówką łupkową, ściernica z kołem w pętli pracy, wolna ścieżka do drzwi; historia: strażacki: stojak ze skórzanymi wiadrami, dzban wody i bosak"
+ },
+ "maintenance_office_lod1.glb": {
+  "building": "maintenance_office",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "biuro utrzymania: kantor z niebieskoszarego kamienia pod dachówką łupkową, ściernica z kołem w pętli pracy, wolna ścieżka do drzwi"
+ },
+ "maintenance_office_ruin.glb": {
+  "building": "maintenance_office",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, biuro utrzymania: kantor z niebieskoszarego kamienia pod dachówką łupkową, ściernica z kołem w pętli pracy, wolna ścieżka do drzwi"
+ },
+ "maintenance_office_tools.glb": {
+  "building": "maintenance_office",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "biuro utrzymania: kantor z niebieskoszarego kamienia pod dachówką łupkową, ściernica z kołem w pętli pracy, wolna ścieżka do drzwi; historia: warsztatowy: stół ciesielski z piłą, ciosłem i pobijakiem, beczka z narzędziami"
+ },
+ "maintenance_office_tools_lod1.glb": {
+  "building": "maintenance_office",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "biuro utrzymania: kantor z niebieskoszarego kamienia pod dachówką łupkową, ściernica z kołem w pętli pracy, wolna ścieżka do drzwi; historia: warsztatowy: stół ciesielski z piłą, ciosłem i pobijakiem, beczka z narzędziami"
+ },
+ "maintenance_office_tools_ruin.glb": {
+  "building": "maintenance_office",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, biuro utrzymania: kantor z niebieskoszarego kamienia pod dachówką łupkową, ściernica z kołem w pętli pracy, wolna ścieżka do drzwi; historia: warsztatowy: stół ciesielski z piłą, ciosłem i pobijakiem, beczka z narzędziami"
+ },
  "observatory.glb": {
   "building": "observatory",
   "footprint": [

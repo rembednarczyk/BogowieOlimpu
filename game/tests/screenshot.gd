@@ -66,7 +66,7 @@ func _init() -> void:
 # The showcases of models stand on the demo's far shore (tools/make_demo.py: rows 60-99 south of the strait, open
 # meadow), off the city and off the water (owner, 2026-11-29): each view lays them out as before, in rows
 # 28-57, and they are moved this far with the camera; `at=` is given in those same coordinates.
-const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19]
+const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20]
 const SHOWCASE_SHIFT := Vector3(8, 0, 33)  # 8 tiles off the map's west edge
 
 func _process(_delta: float) -> bool:
@@ -316,6 +316,26 @@ func _build_view() -> void:
 		if zoom == 0.0:
 			node.cam_target = Vector3(7, 0, 34)
 			node.cam.size = 12.0
+			node._place_camera()
+	elif build_view == 20:  # works offices (tools/blender/bo_works.py, docs/STYL-BUDOWLI.md ch. 21): the three stories
+		# at work, their grindstone at 0, 1 and 2 s of its loop; their far views; their ruins at rest
+		node.ui.visible = false
+		var stories := ["fire", "builders", "tools"]
+		for i in stories.size():
+			for row in 3:
+				var name: String = "maintenance_office_" + stories[i] + ["", "_lod1", "_ruin"][row]
+				var mi := MeshInstance3D.new()
+				mi.mesh = node._model(name)
+				mi.material_override = node._ruin_material(name) if row == 2 else node._model_material(
+					"maintenance_office_" + stories[i])
+				mi.position = Vector3(1 + i * 2.6, 0, 40 + row * 2.6)
+				node.add_child(mi)
+				node._set_look(mi, {"age_days": 40, "workers": 5})
+				if row == 0:
+					mi.set_instance_shader_parameter("loop_at", float(i))
+		if zoom == 0.0:
+			node.cam_target = Vector3(4.5, 0, 43.5)
+			node.cam.size = 9.0
 			node._place_camera()
 	elif build_view == 19:  # the old farm's well sweep at work (bo_farm.well_sweep, R-020) at 7.4, 8.2 (pouring), 5.5, 0, 1.8
 		# and 10.2 s of its loop, the wheat ripe; a row of the farms' ruins at rest (R-018 point 10)

@@ -396,6 +396,30 @@ func _process(_d: float) -> bool:
 		game._update_roadblocks()  # its tile is still a road in the demo: the rubble goes
 		check(not game.roadblock_ruins.has(rb_i), "a road laid again clears the roadblock's rubble")
 	check(rb_i >= 0, "a roadblock in the demo to fall")
+	# The works office (docs/STYL-BUDOWLI.md ch. 21): each story's model, far view, ruin and work loop (the grindstone,
+	# 3 s at 24 frames); in the demo each office takes its story's model and turns its door to its road.
+	for story in game.BUILDING_STORIES["maintenance_office"]:
+		var wname: String = "maintenance_office_" + story
+		check(game._model(wname) != null and game._model(wname + "_lod1") != null and game._model(wname + "_ruin") != null,
+			"works office model, far view and ruin: " + wname)
+		var wmat: ShaderMaterial = game._model_material(wname)
+		check(wmat != game._building_material() and wmat.get_shader_parameter("loop_len") == 72,
+			"the works office's grindstone turns in a loop of 72 frames (3 s): " + wname)
+	var offices := 0
+	var offices_ok := true
+	for b in game.sim.get_buildings():
+		if b["type"] != "maintenance_office":
+			continue
+		var onode: Node3D = game.building_nodes.get(b["id"])
+		if onode == null or not onode.has_node("Model"):
+			offices_ok = false
+			continue
+		offices += 1
+		var om: MeshInstance3D = onode.get_node("Model")
+		var road_turns: Array = game.door_turns(b["x"], b["y"], b["width"], b["height"])
+		offices_ok = offices_ok and String(onode.get_meta("model")) == "maintenance_office_" + game.building_story("maintenance_office", b["id"]) \
+			and int(om.get_meta("turn")) in road_turns
+	check(offices > 0 and offices_ok, "every works office in the demo: its story's model, its door to its road (%d)" % offices)
 	# Agoras and stalls (docs/STYL-BUDOWLI.md ch. 18): every model and its far view; a stall's goods from its units;
 	# each agora's road lane (the model's x 4-6 m) on the road; each stall turned to its road, or to the camera.
 	for kind in ["common_agora", "grand_agora"]:

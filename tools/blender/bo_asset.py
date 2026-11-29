@@ -92,6 +92,7 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("hay", (0.86, 0.76, 0.42)),  # dried grass: stacks, bales, a horse's fodder (owner, 2026-11-29)
     ("metal_paint", (0.11, 0.10, 0.10)),  # paint on bronze: a hoplite shield's device (owner, 2026-11-29)
     ("brick", (0.70, 0.34, 0.22)),  # fired brick, darker than the tiles: a wealthy farmer's wall (owner, 2026-11-29)
+    ("sandstone", (0.58, 0.54, 0.48)),  # grey sandstone: a grindstone (the works office, 2026-11-29)
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 

@@ -966,10 +966,17 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 	elif e["building_type"] in STALL_STORIES:
 		turn = stall_turn(e["x"], e["y"], e.get("parent", 0))
 		basis = Basis(Vector3.UP, turn * PI / 2.0)
+	elif e["building_type"] in DOOR_TO_ROAD:
+		turn = house_turn(e["id"], door_turns(e["x"], e["y"], int(w), int(h)))
+		basis = Basis(Vector3.UP, turn * PI / 2.0)
 	mi.set_meta("turn", turn)
 	var mw := w if turn % 2 == 0 else h  # the model's own footprint: a quarter turn swaps it
 	var mh := h if turn % 2 == 0 else w
 	mi.transform = Transform3D(basis, centre - basis * Vector3(mw / 2.0, 0, mh / 2.0))
+
+# Buildings whose door (the model's south) looks at the nearest road, as a house's: of the turns that do, the id
+# picks one (docs/STYL-BUDOWLI.md ch. 21: the works office's path runs from its door to the road).
+const DOOR_TO_ROAD := ["maintenance_office"]
 
 # The agora and its stalls (docs/STYL-BUDOWLI.md ch. 18). An agora's model has its lanes along x and its road lane
 # at x 4-6 m (the third lane); a turn by k quarters counter-clockwise from above takes the model's +x to east,
@@ -1026,7 +1033,8 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"storehouse": ["timber", "stone", "crane"], "food_vendor_stall": STALL_STORY_NAMES,
 	"fleece_vendor_stall": STALL_STORY_NAMES, "oil_vendor_stall": STALL_STORY_NAMES, "wine_vendor_stall": STALL_STORY_NAMES,
 	"arms_vendor_stall": STALL_STORY_NAMES, "horse_trainer_stall": STALL_STORY_NAMES,
-	"wheat_farm": FARM_STORIES, "carrot_farm": FARM_STORIES, "onion_farm": FARM_STORIES}
+	"wheat_farm": FARM_STORIES, "carrot_farm": FARM_STORIES, "onion_farm": FARM_STORIES,
+	"maintenance_office": ["fire", "builders", "tools"]}
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
 

@@ -1290,11 +1290,23 @@ def roadblock(b, rng, story=None):
 for _story, (_note, _fn) in _R.STORIES.items():
     MODELS["roadblock_" + _story] = ((lambda b, rng, story=_story: roadblock(b, rng, story)), "roadblock",
                                      MODELS["roadblock"][2] + "; historia: " + _note)
+import bo_works as _W
+
+
+@model("maintenance_office", "maintenance_office", "biuro utrzymania: kantor z niebieskoszarego kamienia pod dachówką łupkową, ściernica z kołem w pętli pracy, wolna ścieżka do drzwi")
+def maintenance_office(b, rng, story=None):
+    _W.build(b, rng, story or "fire", _room)
+
+
+for _story, _note in _W.STORIES.items():
+    MODELS["maintenance_office_" + _story] = ((lambda b, rng, story=_story: maintenance_office(b, rng, story)),
+                                              "maintenance_office", MODELS["maintenance_office"][2] + "; historia: " + _note)
 RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_crane",
           "granary", "granary_timber", "granary_stone", "granary_crane",
           "fountain", "fountain_bowls", "fountain_dolphin", "fountain_amphora") + tuple(
     f + "_" + st for f in FARM_CROPS for st in FARM_STORIES) + ("common_agora", "grand_agora", "roadblock") + tuple(
-    "roadblock_" + st for st in _R.STORIES) + tuple(k + "_" + st for k in _M.STALLS for st in _M.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
+    "roadblock_" + st for st in _R.STORIES) + tuple(k + "_" + st for k in _M.STALLS for st in _M.STORIES) + (
+    "maintenance_office",) + tuple("maintenance_office_" + st for st in _W.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
 def main():
@@ -1306,7 +1318,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = A.footprint(building)
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             A.reset()
             level = int(name.split("_")[2]) if name.startswith("common_housing_") else 0
