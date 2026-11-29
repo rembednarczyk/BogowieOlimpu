@@ -818,8 +818,18 @@ def storehouse(b, rng, story=None):
     windows = [("e", 0.18, 0.44, 1.0, 0.45)] + ([("e", 0.14, 0.52, 1.95, 0.9)] if story == "crane" else [])
     _room(b, rng, 0.15, 0.15, 1.6, 1.4, zw, hw, thick=0.3, doors=[("s", 0.45, 0.7, 1.75)], windows=windows,
           group="office", **walls)
+    # Its ornament, plain as a store's (ch. 14 point 7a, as the granary's): a painted key under the eaves on the
+    # faces the camera sees (the east one only where no crane beam runs through it), antefixes along the eaves in
+    # both views, palmettes on the gables.
+    if b.detail:
+        D.meander(b, 0.2, 1.575, 1.5, zw + hw - 0.25, along_x=True, outward=1, unit=0.06, part="ochre", stage=0.6)
+        if story != "crane":
+            D.meander(b, 1.775, 0.2, 1.3, zw + hw - 0.25, along_x=False, outward=1, unit=0.06, part="ochre",
+                      stage=0.6)
     D.tiled_roof(b, 0.15, 0.15, 1.6, 1.4, zw + hw, 0.55, rng, along_x=True, overhang=0.18, tiles="roof_patina",
-                 antefix=b.detail, group="office")
+                 antefix=True, group="office")
+    if b.detail:
+        _acroteria(b, 0.15, 0.15, 1.6, 1.4, zw + hw, 0.55 * D.ROOF_STEEP, 0.18, size=0.24)
     # The bays: low walls round each 2 x 2 m tile but the office's, each wall once; a boarded floor.
     curb = 0.12
     ch = 0.55 if story == "stone" else 0.38
@@ -872,6 +882,7 @@ def storehouse(b, rng, story=None):
             b.store = None
     # The porch before the office's door (y 1.6-1.9): a water jar, the story's thing.
     D.hydria(b, 1.55, 1.74, scale=0.5, rng=rng, z=z0)
+    D.potted_plant(b, 0.2, 1.76, scale=0.35, rng=rng, z=z0)  # a pot of herbs in the porch's corner
     if story == "timber":
         _weighing_beam(b, 0.75, 1.74, z0)
     elif story == "stone":
