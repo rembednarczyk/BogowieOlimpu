@@ -1208,6 +1208,154 @@
   "license": "własny (R-017)",
   "note": "dom miejski: portyk na kolumnach doryckich z fryzem tryglifów, gzyms, meander, antefiksy i akroteria, obramienia okien; dobra na portyku; historia: pasterze"
  },
+ "fishery.glb": {
+  "building": "fishery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "łowisko: chata rybaków pod strzechą, nabrzeże z kamienia, pomost nad wodą, łódź na pochylni lub przy pomoście, kosze ryb, sieć suszona w pętli pracy"
+ },
+ "fishery_lod1.glb": {
+  "building": "fishery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "łowisko: chata rybaków pod strzechą, nabrzeże z kamienia, pomost nad wodą, łódź na pochylni lub przy pomoście, kosze ryb, sieć suszona w pętli pracy"
+ },
+ "fishery_ruin.glb": {
+  "building": "fishery",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, łowisko: chata rybaków pod strzechą, nabrzeże z kamienia, pomost nad wodą, łódź na pochylni lub przy pomoście, kosze ryb, sieć suszona w pętli pracy"
+ },
+ "fishery_salt.glb": {
+  "building": "fishery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "łowisko: chata rybaków pod strzechą, nabrzeże z kamienia, pomost nad wodą, łódź na pochylni lub przy pomoście, kosze ryb, sieć suszona w pętli pracy; historia: solarnia: kadzie z solonymi rybami, amfory sosu rybnego, kopiec soli"
+ },
+ "fishery_salt_lod1.glb": {
+  "building": "fishery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "łowisko: chata rybaków pod strzechą, nabrzeże z kamienia, pomost nad wodą, łódź na pochylni lub przy pomoście, kosze ryb, sieć suszona w pętli pracy; historia: solarnia: kadzie z solonymi rybami, amfory sosu rybnego, kopiec soli"
+ },
+ "fishery_salt_ruin.glb": {
+  "building": "fishery",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, łowisko: chata rybaków pod strzechą, nabrzeże z kamienia, pomost nad wodą, łódź na pochylni lub przy pomoście, kosze ryb, sieć suszona w pętli pracy; historia: solarnia: kadzie z solonymi rybami, amfory sosu rybnego, kopiec soli"
+ },
+ "fishery_shrine.glb": {
+  "building": "fishery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "łowisko: chata rybaków pod strzechą, nabrzeże z kamienia, pomost nad wodą, łódź na pochylni lub przy pomoście, kosze ryb, sieć suszona w pętli pracy; historia: ołtarzyk Posejdona: brązowy trójząb, muszle i ryba na ofiarę"
+ },
+ "fishery_shrine_lod1.glb": {
+  "building": "fishery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "łowisko: chata rybaków pod strzechą, nabrzeże z kamienia, pomost nad wodą, łódź na pochylni lub przy pomoście, kosze ryb, sieć suszona w pętli pracy; historia: ołtarzyk Posejdona: brązowy trójząb, muszle i ryba na ofiarę"
+ },
+ "fishery_shrine_ruin.glb": {
+  "building": "fishery",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, łowisko: chata rybaków pod strzechą, nabrzeże z kamienia, pomost nad wodą, łódź na pochylni lub przy pomoście, kosze ryb, sieć suszona w pętli pracy; historia: ołtarzyk Posejdona: brązowy trójząb, muszle i ryba na ofiarę"
+ },
+ "fishery_smoke.glb": {
+  "building": "fishery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "łowisko: chata rybaków pod strzechą, nabrzeże z kamienia, pomost nad wodą, łódź na pochylni lub przy pomoście, kosze ryb, sieć suszona w pętli pracy; historia: wędzarnia: ruszt z rybami nad żarem"
+ },
+ "fishery_smoke_lod1.glb": {
+  "building": "fishery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "łowisko: chata rybaków pod strzechą, nabrzeże z kamienia, pomost nad wodą, łódź na pochylni lub przy pomoście, kosze ryb, sieć suszona w pętli pracy; historia: wędzarnia: ruszt z rybami nad żarem"
+ },
+ "fishery_smoke_ruin.glb": {
+  "building": "fishery",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, łowisko: chata rybaków pod strzechą, nabrzeże z kamienia, pomost nad wodą, łódź na pochylni lub przy pomoście, kosze ryb, sieć suszona w pętli pracy; historia: wędzarnia: ruszt z rybami nad żarem"
+ },
  "fleece_vendor_stall_family.glb": {
   "building": "fleece_vendor_stall",
   "footprint": [

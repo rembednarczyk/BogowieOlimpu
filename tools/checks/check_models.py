@@ -20,6 +20,10 @@ import sys
 EPS = 1e-3
 TRIS = {0: 120000, 1: 5000}  # a house's plot (2 x 2 tiles); a bigger building gets TRIS_PER_TILE per tile
 TRIS_PER_TILE = {0: 30000, 1: 1250}
+# Coast buildings whose model reaches over the water on its north side (the water side, core placement.cpp
+# place_on_coast: that row is always water) and down to the water's face (boot.gd: water tiles 0.3 m under the
+# ground): how far north and how far down, in tiles (2 m). The fishery's jetty and its moored boat (STYL ch. 25).
+WATER_SIDE = {"fishery": (0.8, 0.25)}
 
 
 def glb_json(path):
@@ -92,7 +96,8 @@ def main():
         w, h = footprint(root, entry["building"])
         acc = g["accessors"][attrs["POSITION"]]
         lo, hi = acc["min"], acc["max"]
-        if lo[0] < -EPS or lo[2] < -EPS or hi[0] > w + EPS or hi[2] > h + EPS or lo[1] < -EPS:
+        north, down = WATER_SIDE.get(entry["building"], (0.0, 0.0))
+        if lo[0] < -EPS or lo[2] < -north - EPS or hi[0] > w + EPS or hi[2] > h + EPS or lo[1] < -down - EPS:
             errors.append(f"{name}: bounds {lo}..{hi} leave the {w}x{h} footprint or go under the ground")
         if entry.get("ruin"):  # its fall (tools/blender/bo_collapse.py) beside it: "BORU", frames, chunks, fps, rows
             fall = models / name.replace(".glb", ".bin")

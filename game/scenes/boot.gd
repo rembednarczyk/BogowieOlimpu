@@ -969,10 +969,33 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 	elif e["building_type"] in DOOR_TO_ROAD:
 		turn = house_turn(e["id"], door_turns(e["x"], e["y"], int(w), int(h)))
 		basis = Basis(Vector3.UP, turn * PI / 2.0)
+	elif e["building_type"] in COAST_MODELS:
+		turn = water_turn(int(e.get("rotation", 0)))
+		basis = Basis(Vector3.UP, turn * PI / 2.0)
 	mi.set_meta("turn", turn)
 	var mw := w if turn % 2 == 0 else h  # the model's own footprint: a quarter turn swaps it
 	var mh := h if turn % 2 == 0 else w
 	mi.transform = Transform3D(basis, centre - basis * Vector3(mw / 2.0, 0, mh / 2.0))
+
+# Coast buildings whose model has the water on its north (tools/blender/bo_fishery.py, docs/STYL-BUDOWLI.md ch. 25):
+# the core keeps the water side as the building's rotation (placement.cpp place_on_coast: 0 N, 1 E, 2 S, 3 W);
+# a turn by k quarters takes the model's north to north, west, south, east for k = 0..3.
+const COAST_MODELS := ["fishery"]
+
+static func water_turn(rotation: int) -> int:
+	return (4 - rotation) % 4
+
+# A fishery's states for its model (`store`, as a granary's slots): slot 0 its boat on the stocks (being built),
+# slot 1 the boat moored by the jetty, slot 2 baskets of fish while a load waits; the boat out shows neither.
+static func fishery_slots(boat: int, loads: int) -> Vector4:
+	var on := (STORE_GOODS.find("fish") + 1) * 5 + 1
+	var packed := 0
+	if boat == 0:
+		packed |= on
+	elif boat == 1:
+		packed |= on << 8
+	var second := on if loads > 0 else 0
+	return Vector4(packed, second, 0, 0)
 
 # Buildings whose door (the model's south) looks at the nearest road, as a house's: of the turns that do, the id
 # picks one (docs/STYL-BUDOWLI.md ch. 21: the works office's path runs from its door to the road).
@@ -1036,7 +1059,7 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"wheat_farm": FARM_STORIES, "carrot_farm": FARM_STORIES, "onion_farm": FARM_STORIES,
 	"maintenance_office": ["fire", "builders", "tools"], "watchpost": ["arms", "watchfire", "stocks"],
 	"infirmary": ["herbs", "baths", "votives"], "boar_hunters_lodge": ["trophies", "kennel", "hides"],
-	"hunting_lodge": ["trophies", "kennel", "hides"]}
+	"hunting_lodge": ["trophies", "kennel", "hides"], "fishery": ["smoke", "shrine", "salt"]}
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
 
@@ -1132,6 +1155,8 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 	mi.set_instance_shader_parameter("goods", float(held))
 	if b.has("output_loads") and b.get("type", "") == "boar_hunters_lodge":  # its meat cart: a side a finished load
 		mi.set_instance_shader_parameter("store", store_slots({"pork": b["output_loads"]}, ["pork"]))
+	if b.has("boat") and b.get("type", "") == "fishery":  # its boat and its catch
+		mi.set_instance_shader_parameter("store", fishery_slots(int(b["boat"]), int(b.get("output_loads", 0))))
 	if b.has("fruit_units") and b.get("type", "") == "hunting_lodge":  # its cart: venison and pork apart
 		mi.set_instance_shader_parameter("store", lodge_slots(b["fruit_units"]))
 	if b.has("stock_loads") and b.get("type", "") in ["granary", "storehouse"]:

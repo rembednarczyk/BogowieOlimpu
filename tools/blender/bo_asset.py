@@ -172,7 +172,7 @@ class Builder:
             return all(a[i] < b[i + 3] - eps and b[i] < a[i + 3] - eps for i in range(3))
         bad = []
         for i, (pn, pa) in enumerate(self.props):
-            if pa[0] < -eps or pa[1] < -eps or pa[3] > self.width + eps or pa[4] > self.height + eps:
+            if pa[0] < -eps or pa[1] < -self.water_north - eps or pa[3] > self.width + eps or pa[4] > self.height + eps:
                 bad.append(f"{pn} leaves the plot")
             for sn, sa, _ in self.solids:
                 if hit(pa, sa):
@@ -732,14 +732,17 @@ class Builder:
         for v, (dx, dy, f) in zip(self.bm.verts, moves):
             x, y, z = v.co
             room_x = x if dx < 0 else self.width - x  # how far it is from the edge it moves toward
-            room_y = (y + self.height) if dy < 0 else -y
+            room_y = (y + self.height) if dy < 0 else self.water_north - y
             nx = x + dx * min(max(room_x / band, 0.0), 1.0)
             ny = y + dy * min(max(room_y / band, 0.0), 1.0)
-            self.clamped += (not -1e-6 <= nx <= self.width + 1e-6) or (not -self.height - 1e-6 <= ny <= 1e-6)
+            self.clamped += (not -1e-6 <= nx <= self.width + 1e-6) or (not -self.height - 1e-6 <= ny <= self.water_north + 1e-6)
             v.co.x = min(max(nx, 0.0), self.width)
-            v.co.y = min(max(ny, -self.height), 0.0)
+            v.co.y = min(max(ny, -self.height), self.water_north)
             v.co.z = z + wave * f * f * math.sin(x * 2.1 + ph) * math.cos(y * 1.7 - ph)
 
+    # How far (tiles) a coast building reaches north over the water (its water side, placement.cpp place_on_coast):
+    # props and the hand-drawn swell may go there (the fishery's jetty and boat; check_models.py WATER_SIDE).
+    water_north = 0.0
     mirror = False  # the house built the other way round (a story's variant, bo_story.py)
 
     def _mirror(self):

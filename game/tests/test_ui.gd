@@ -492,6 +492,34 @@ func _process(_d: float) -> bool:
 	var pork_code: int = (game.STORE_GOODS.find("pork") + 1) * 5
 	check(int(rows.x) == (meat_code + 2) | ((pork_code + 4) << 8), "the hunting lodge's cart: 2 loads of venison, 4 (of 7) of pork (%s)" % str(rows))
 	check(int(game.lodge_slots({"pork": 100}).x) == (pork_code + 1) << 8, "the hunting lodge's cart: pork in its own row without venison")
+	# The fishery (docs/STYL-BUDOWLI.md ch. 25): each story's model, far view, ruin and work loop (the net, 4 s);
+	# in the demo each fishery takes its story's model and turns its north to the water side the core found; its
+	# states: the boat on the stocks, moored (with the fish of a waiting load), out.
+	for story in game.BUILDING_STORIES["fishery"]:
+		var fname: String = "fishery_" + story
+		check(game._model(fname) != null and game._model(fname + "_lod1") != null and game._model(fname + "_ruin") != null,
+			"fishery model, far view and ruin: " + fname)
+		check(game._model_material(fname).get_shader_parameter("loop_len") == 96, "the fishery's net sways in 96 frames: " + fname)
+	var fisheries := 0
+	var fish_ok := true
+	for b in game.sim.get_buildings():
+		if b["type"] != "fishery":
+			continue
+		var fnode: Node3D = game.building_nodes.get(b["id"])
+		if fnode == null or not fnode.has_node("Model"):
+			fish_ok = false
+			continue
+		fisheries += 1
+		var fm: MeshInstance3D = fnode.get_node("Model")
+		fish_ok = fish_ok and String(fnode.get_meta("model")) == "fishery_" + game.building_story("fishery", b["id"]) \
+			and int(fm.get_meta("turn")) == game.water_turn(int(b["rotation"])) and b.has("boat") \
+			and fm.get_instance_shader_parameter("store") == game.fishery_slots(int(b["boat"]), int(b["output_loads"]))
+	check(fisheries > 0 and fish_ok, "every fishery in the demo: its story's model, its north to the water, its boat's state (%d)" % fisheries)
+	var on: int = (game.STORE_GOODS.find("fish") + 1) * 5 + 1
+	check(game.fishery_slots(0, 0) == Vector4(on, 0, 0, 0) and game.fishery_slots(1, 1) == Vector4(on << 8, on, 0, 0)
+		and game.fishery_slots(2, 0) == Vector4(0, 0, 0, 0), "the fishery's states: stocks, moored with fish, out")
+	check(game.water_turn(0) == 0 and game.water_turn(1) == 3 and game.water_turn(2) == 2 and game.water_turn(3) == 1,
+		"a fishery's model turns its north to the water: N, E, S, W")
 	# Agoras and stalls (docs/STYL-BUDOWLI.md ch. 18): every model and its far view; a stall's goods from its units;
 	# each agora's road lane (the model's x 4-6 m) on the road; each stall turned to its road, or to the camera.
 	for kind in ["common_agora", "grand_agora"]:

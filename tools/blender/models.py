@@ -1344,6 +1344,17 @@ def hunting_lodge(b, rng, story=None):
 for _story, _note in _HU.DEER_STORIES.items():
     MODELS["hunting_lodge_" + _story] = ((lambda b, rng, story=_story: hunting_lodge(b, rng, story)),
                                          "hunting_lodge", MODELS["hunting_lodge"][2] + "; historia: " + _note)
+import bo_fishery as _FI
+
+
+@model("fishery", "fishery", "łowisko: chata rybaków pod strzechą, nabrzeże z kamienia, pomost nad wodą, łódź na pochylni lub przy pomoście, kosze ryb, sieć suszona w pętli pracy")
+def fishery(b, rng, story=None):
+    _FI.build(b, rng, story or "smoke", _room)
+
+
+for _story, _note in _FI.STORIES.items():
+    MODELS["fishery_" + _story] = ((lambda b, rng, story=_story: fishery(b, rng, story)),
+                                   "fishery", MODELS["fishery"][2] + "; historia: " + _note)
 RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_crane",
           "granary", "granary_timber", "granary_stone", "granary_crane",
           "fountain", "fountain_bowls", "fountain_dolphin", "fountain_amphora") + tuple(
@@ -1352,7 +1363,7 @@ RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_cra
     "maintenance_office",) + tuple("maintenance_office_" + st for st in _W.STORIES) + ("watchpost",) + tuple(
     "watchpost_" + st for st in _WP.STORIES) + ("infirmary",) + tuple("infirmary_" + st for st in _IN.STORIES) + (
     "boar_hunters_lodge",) + tuple("boar_hunters_lodge_" + st for st in _HU.STORIES) + ("hunting_lodge",) + tuple(
-    "hunting_lodge_" + st for st in _HU.DEER_STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
+    "hunting_lodge_" + st for st in _HU.DEER_STORIES) + ("fishery",) + tuple("fishery_" + st for st in _FI.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
 def main():
@@ -1364,7 +1375,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = A.footprint(building)
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             A.reset()
             level = int(name.split("_")[2]) if name.startswith("common_housing_") else 0

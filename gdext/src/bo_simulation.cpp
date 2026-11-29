@@ -1161,6 +1161,14 @@ Array BoSimulation::get_buildings() const {
             d["output_loads"] = static_cast<int64_t>(b.producer->output_loads);
             d["input_loads"] = static_cast<int64_t>(b.producer->input_loads);
             d["fruit_units"] = counts(b.producer->units);
+            // A fishery's boat (wildlife.cpp, Z:47): 0 being built, 1 moored at the fishery, 2 out fishing
+            // (presentation: the boat on its stocks or by the jetty, docs/STYL-BUDOWLI.md ch. 25).
+            const auto bp = catalog_->production.find(b.type);
+            if (bp != catalog_->production.end() && bp->second.boat_build_days > 0) {
+                d["boat"] = b.producer->progress < static_cast<std::uint32_t>(bp->second.boat_build_days) ? 0
+                            : b.producer->field_workers.empty()                                          ? 1
+                                                                                                         : 2;
+            }
             // A farm's crop since its last harvest, 0-1 of a full year's growth at full staff (logistics.cpp
             // advance_production; presentation: its fields' stage, docs/STYL-BUDOWLI.md ch. 19).
             const auto pp = catalog_->production.find(b.type);

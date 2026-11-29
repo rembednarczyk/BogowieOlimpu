@@ -66,7 +66,7 @@ func _init() -> void:
 # The showcases of models stand on the demo's far shore (tools/make_demo.py: rows 60-99 south of the strait, open
 # meadow), off the city and off the water (owner, 2026-11-29): each view lays them out as before, in rows
 # 28-57, and they are moved this far with the camera; `at=` is given in those same coordinates.
-const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24]
+const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25]
 const SHOWCASE_SHIFT := Vector3(8, 0, 33)  # 8 tiles off the map's west edge
 
 func _process(_delta: float) -> bool:
@@ -336,6 +336,28 @@ func _build_view() -> void:
 		if zoom == 0.0:
 			node.cam_target = Vector3(4.5, 0, 43.5)
 			node.cam.size = 9.0
+			node._place_camera()
+	elif build_view == 25:  # fisheries (tools/blender/bo_fishery.py, docs/STYL-BUDOWLI.md ch. 25): the three stories,
+		# their boat on its stocks, moored with a load of fish waiting, out fishing; far views; ruins (on the
+		# showcase's meadow: the water side over grass)
+		node.ui.visible = false
+		var stories := ["smoke", "shrine", "salt"]
+		var states := [[0, 0], [1, 1], [2, 0]]
+		for i in stories.size():
+			for row in 3:
+				var name: String = "fishery_" + stories[i] + ["", "_lod1", "_ruin"][row]
+				var mi := MeshInstance3D.new()
+				mi.mesh = node._model(name)
+				mi.material_override = node._ruin_material(name) if row == 2 else node._model_material(
+					"fishery_" + stories[i])
+				mi.position = Vector3(1 + i * 2.8, 0, 41 + row * 3.0)
+				node.add_child(mi)
+				node._set_look(mi, {"age_days": 40, "workers": 10})
+				if row < 2:
+					mi.set_instance_shader_parameter("store", node.fishery_slots(states[i][0], states[i][1]))
+		if zoom == 0.0:
+			node.cam_target = Vector3(4.8, 0, 44.5)
+			node.cam.size = 10.0
 			node._place_camera()
 	elif build_view == 24:  # the expansion's hunting lodges (tools/blender/bo_hunt.py, prey "deer", docs/STYL-BUDOWLI.md
 		# ch. 24): the three stories at work, their carts with venison and pork 4+2, 2+0, 1+3; far views; ruins

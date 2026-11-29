@@ -19,6 +19,7 @@ import math
 import random
 
 import bo_detail as D
+import bo_goods as GD
 from bo_detail import t
 
 LODGE = (0.3, 0.3, 2.5, 1.9)  # x, y, w, d of the lodge's walls
@@ -317,7 +318,7 @@ def meat_cart(b, rng, prey="boar"):
     for slot, part, ry, rd in rows:
         for load in range(1, 5):  # a side a load, west to east
             lx = x0 + 0.09 + (load - 1) * 0.155
-            b.store = (slot, 99, load)
+            b.store = (slot, GD.code(part), load)  # its own good: 99 would repaint the lean in the good's colour
             if b.detail:
                 b.cbox(t(lx), t(ry), t(zm), t(0.14), t(rd), t(0.07), t(0.025), part, stage=0.99, tint=rng.uniform(0.4, 0.6))
                 b.cbox(t(lx + 0.02), t(ry + 0.03), t(zm + 0.065), t(0.1), t(rd - 0.06), t(0.02), t(0.008), "meat",

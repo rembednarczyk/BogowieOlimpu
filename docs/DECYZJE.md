@@ -88,6 +88,9 @@ Pamięć projektu między sesjami. Nowe wpisy na górze sekcji. Nieaktualne ozna
 - Polecenie właściciela: "Teraz budujemy blokadę drogi".
 - Decyzja wykonawcza: niska przeszkoda między dwoma kamiennymi słupkami w połowie kafla, wysokość pasa, jak obrazek oryginału (S-008, eZeus `eroad.cpp`, 58 × 30 px przy kaflu 30 px); historie szlaban, kozły (herma usunięta tego samego dnia); obrót w poprzek drogi i historia z numeru kafla w `boot.gd`, bo w rdzeniu blokada to cecha kafla. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 17.
 
+### 2026-11-29: Łowisko: chata nad nabrzeżem, pomost, stany łodzi
+Właściciel wybrał łowisko jako następny budynek (rekomendacja: domyka łańcuch żywności). Wzorzec (S-008): cztery ułożenia wobec wody i nakładki budowy łodzi, czekania i rozładunku. Nasz model ma wodę od północy i obraca się do wody (`rotation` z rdzenia), sięga nad wodę (wyjątek `WATER_SIDE`), pokazuje łódź na pochylni, przy pomoście albo jej brak (nowe pole `boat` w GDExtension) i kosze ryb przy czekającym ładunku; sieć kołysze się w pętli; historie: wędzarnia, ołtarzyk Posejdona, solarnia. `docs/STYL-BUDOWLI.md` rozdz. 25.
+
 ### 2026-11-29: Chata łowiecka dodatku: wariant z jeleniami
 Właściciel poprosił o wariant z łowcami jeleni (`hunting_lodge`, P:8). Ten sam model chaty myśliwych z łanią na szubienicy, głowami jeleni z porożem i wózkiem w dwóch rzędach (dziczyzna i wieprzowina osobno, jak w rdzeniu). Wcześniej tego dnia: wózek z mięsem czekającym na wywiezienie (właściciel; we wzorcu osobna nakładka), poprawione kły i uszy dzika. `docs/STYL-BUDOWLI.md` rozdz. 24.
 
