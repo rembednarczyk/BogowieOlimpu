@@ -107,6 +107,10 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
 - Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).
 
+### 2026-11-30: Pracownia rzeźbiarska
+- Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
+- Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
+
 ### 2026-11-30: Mennica
 - Polecenie właściciela: „Ok następny budynek” (kolejny budynek wydobycia: Mint, Z:53).
 - Decyzja: mały dom z kamienia z portykiem czterech kolumn pod brązową dachówką, stół z monetami pod portykiem od 200 jednostek srebra, kowadło z matrycą i młotem w pętli i kociołek srebra na podwórzu (pod portykiem okap zasłaniał pracę), kosze rudy srebra po 75 jednostek, trzy historie (STYL-BUDOWLI rozdz. 38). Monety idą prosto do skarbca (rdzeń), więc nie ma towaru na wóz; stan z `fruit_units["silver"]`, gdext bez zmian. Nowe materiały `silver_ore` i `silver`.

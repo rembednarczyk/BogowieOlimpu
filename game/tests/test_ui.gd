@@ -583,6 +583,17 @@ func _process(_d: float) -> bool:
 	check(game.timber_slots({"wood": 75}, 6) == Vector4((wood_u + 3) | ((wood_u + 4) << 8), 0, 0, 0),
 		"three trips at most, four loads at most")
 	check("timber_mill" in game.DOOR_TO_ROAD, "the timber mill's door looks at the road")
+	# The sculpture studio (ch. 39): stories, far views, ruins, the hammer's loop; the bronze in, the statues out.
+	for story in game.BUILDING_STORIES["sculpture_studio"]:
+		var scname: String = "sculpture_studio_" + story
+		check(game._model(scname) != null and game._model(scname + "_lod1") != null and game._model(scname + "_ruin") != null,
+			"sculpture studio model, far view and ruin: " + scname)
+		check(game._model_material(scname).get_shader_parameter("loop_len") == 96, "the chasing hammer in 96 frames: " + scname)
+	var bz_u: int = (game.STORE_GOODS.find("bronze") + 1) * 5
+	var sc_u: int = (game.STORE_GOODS.find("sculpture") + 1) * 5
+	check(game.sculpture_slots(4, 0) == Vector4(bz_u + 4, 0, 0, 0), "four loads of bronze, no statue waiting")
+	check(game.sculpture_slots(1, 5) == Vector4((bz_u + 1) | ((sc_u + 2) << 8), 0, 0, 0), "two statues shown at most")
+	check("sculpture_studio" in game.DOOR_TO_ROAD, "the sculpture studio faces the road")
 	# The mint (ch. 38): stories, far views, ruins, the hammer's loop; the silver baskets, the flans at 200 units.
 	for story in game.BUILDING_STORIES["mint"]:
 		var mtname: String = "mint_" + story

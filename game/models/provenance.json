@@ -4383,6 +4383,154 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, blokada drogi: belka w poprzek drogi między dwoma kamiennymi słupkami; historia: kozły: dwa kozły z desek między słupkami, czerwona chusta na żerdzi"
  },
+ "sculpture_studio.glb": {
+  "building": "sculpture_studio",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pracownia rzeźbiarska: wiata z brązowej dachówki na murze z kamienia łamanego, pod nią stół z glinianymi modelami i połówkami formy oraz ława, na której młot cyzeluje odlane ramię w pętli pracy; na środku posąg z brązu bez prawego ramienia na kamiennym cokole z drabiną; sztaby brązu według zapasu, gotowe posągi owinięte liną czekają na wóz"
+ },
+ "sculpture_studio_bust.glb": {
+  "building": "sculpture_studio",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pracownia rzeźbiarska: wiata z brązowej dachówki na murze z kamienia łamanego, pod nią stół z glinianymi modelami i połówkami formy oraz ława, na której młot cyzeluje odlane ramię w pętli pracy; na środku posąg z brązu bez prawego ramienia na kamiennym cokole z drabiną; sztaby brązu według zapasu, gotowe posągi owinięte liną czekają na wóz; historia: model: gliniane popiersie na stojaku, wzór głowy posągu"
+ },
+ "sculpture_studio_bust_lod1.glb": {
+  "building": "sculpture_studio",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pracownia rzeźbiarska: wiata z brązowej dachówki na murze z kamienia łamanego, pod nią stół z glinianymi modelami i połówkami formy oraz ława, na której młot cyzeluje odlane ramię w pętli pracy; na środku posąg z brązu bez prawego ramienia na kamiennym cokole z drabiną; sztaby brązu według zapasu, gotowe posągi owinięte liną czekają na wóz; historia: model: gliniane popiersie na stojaku, wzór głowy posągu"
+ },
+ "sculpture_studio_bust_ruin.glb": {
+  "building": "sculpture_studio",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, pracownia rzeźbiarska: wiata z brązowej dachówki na murze z kamienia łamanego, pod nią stół z glinianymi modelami i połówkami formy oraz ława, na której młot cyzeluje odlane ramię w pętli pracy; na środku posąg z brązu bez prawego ramienia na kamiennym cokole z drabiną; sztaby brązu według zapasu, gotowe posągi owinięte liną czekają na wóz; historia: model: gliniane popiersie na stojaku, wzór głowy posągu"
+ },
+ "sculpture_studio_hephaestus.glb": {
+  "building": "sculpture_studio",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pracownia rzeźbiarska: wiata z brązowej dachówki na murze z kamienia łamanego, pod nią stół z glinianymi modelami i połówkami formy oraz ława, na której młot cyzeluje odlane ramię w pętli pracy; na środku posąg z brązu bez prawego ramienia na kamiennym cokole z drabiną; sztaby brązu według zapasu, gotowe posągi owinięte liną czekają na wóz; historia: ołtarzyk Hefajstosa: ołtarz z brązowym młotem i szczypcami"
+ },
+ "sculpture_studio_hephaestus_lod1.glb": {
+  "building": "sculpture_studio",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pracownia rzeźbiarska: wiata z brązowej dachówki na murze z kamienia łamanego, pod nią stół z glinianymi modelami i połówkami formy oraz ława, na której młot cyzeluje odlane ramię w pętli pracy; na środku posąg z brązu bez prawego ramienia na kamiennym cokole z drabiną; sztaby brązu według zapasu, gotowe posągi owinięte liną czekają na wóz; historia: ołtarzyk Hefajstosa: ołtarz z brązowym młotem i szczypcami"
+ },
+ "sculpture_studio_hephaestus_ruin.glb": {
+  "building": "sculpture_studio",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, pracownia rzeźbiarska: wiata z brązowej dachówki na murze z kamienia łamanego, pod nią stół z glinianymi modelami i połówkami formy oraz ława, na której młot cyzeluje odlane ramię w pętli pracy; na środku posąg z brązu bez prawego ramienia na kamiennym cokole z drabiną; sztaby brązu według zapasu, gotowe posągi owinięte liną czekają na wóz; historia: ołtarzyk Hefajstosa: ołtarz z brązowym młotem i szczypcami"
+ },
+ "sculpture_studio_lod1.glb": {
+  "building": "sculpture_studio",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pracownia rzeźbiarska: wiata z brązowej dachówki na murze z kamienia łamanego, pod nią stół z glinianymi modelami i połówkami formy oraz ława, na której młot cyzeluje odlane ramię w pętli pracy; na środku posąg z brązu bez prawego ramienia na kamiennym cokole z drabiną; sztaby brązu według zapasu, gotowe posągi owinięte liną czekają na wóz"
+ },
+ "sculpture_studio_mould.glb": {
+  "building": "sculpture_studio",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pracownia rzeźbiarska: wiata z brązowej dachówki na murze z kamienia łamanego, pod nią stół z glinianymi modelami i połówkami formy oraz ława, na której młot cyzeluje odlane ramię w pętli pracy; na środku posąg z brązu bez prawego ramienia na kamiennym cokole z drabiną; sztaby brązu według zapasu, gotowe posągi owinięte liną czekają na wóz; historia: forma: otwarta gliniana forma tułowia, dwie połówki na ziemi"
+ },
+ "sculpture_studio_mould_lod1.glb": {
+  "building": "sculpture_studio",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pracownia rzeźbiarska: wiata z brązowej dachówki na murze z kamienia łamanego, pod nią stół z glinianymi modelami i połówkami formy oraz ława, na której młot cyzeluje odlane ramię w pętli pracy; na środku posąg z brązu bez prawego ramienia na kamiennym cokole z drabiną; sztaby brązu według zapasu, gotowe posągi owinięte liną czekają na wóz; historia: forma: otwarta gliniana forma tułowia, dwie połówki na ziemi"
+ },
+ "sculpture_studio_mould_ruin.glb": {
+  "building": "sculpture_studio",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, pracownia rzeźbiarska: wiata z brązowej dachówki na murze z kamienia łamanego, pod nią stół z glinianymi modelami i połówkami formy oraz ława, na której młot cyzeluje odlane ramię w pętli pracy; na środku posąg z brązu bez prawego ramienia na kamiennym cokole z drabiną; sztaby brązu według zapasu, gotowe posągi owinięte liną czekają na wóz; historia: forma: otwarta gliniana forma tułowia, dwie połówki na ziemi"
+ },
+ "sculpture_studio_ruin.glb": {
+  "building": "sculpture_studio",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, pracownia rzeźbiarska: wiata z brązowej dachówki na murze z kamienia łamanego, pod nią stół z glinianymi modelami i połówkami formy oraz ława, na której młot cyzeluje odlane ramię w pętli pracy; na środku posąg z brązu bez prawego ramienia na kamiennym cokole z drabiną; sztaby brązu według zapasu, gotowe posągi owinięte liną czekają na wóz"
+ },
  "sheep.glb": {
   "building": "sheep",
   "footprint": [
