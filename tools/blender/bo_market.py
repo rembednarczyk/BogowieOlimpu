@@ -1191,7 +1191,7 @@ def _stroke(pts, w):
     return quads
 
 
-def _sign(good):
+def _sign(good, far=False):
     """The sign's pieces: (part, outline) in the banner's plane, (u across, v up) from its middle, metres."""
     if good == "food":  # a sheaf of wheat (owner 2026-11-30: "flagę na żywności, żeby była bardziej widoczna z
         # daleka"): three big ears on stalks fanned out from a band, each shape edged dark against the pale banner;
@@ -1254,8 +1254,8 @@ def _sign(good):
         jar = jar + [(2 * ox - x, v) for x, v in reversed(jar)]
         pieces = [("dark_cloth", _grow(jar, 0.014)), ("bronze_cloth", jar, 1)]
         for sd in (-1, 1):  # the handles, from the neck out and down to the shoulder
-            h = _smooth([(ox + sd * 0.035, 0.19), (ox + sd * 0.085, 0.2), (ox + sd * 0.1, 0.15), (ox + sd * 0.09, 0.1)], 3,
-                        closed=False)
+            h = _smooth([(ox + sd * 0.035, 0.19), (ox + sd * 0.085, 0.2), (ox + sd * 0.1, 0.15), (ox + sd * 0.09, 0.1)],
+                        1 if far else 3, closed=False)
             pieces += [("dark_cloth", q) for q in _stroke(h, 0.034)]
             pieces += [("bronze_cloth", q, 1.5) for q in _stroke(h, 0.014)]
         for v in (0.065, 0.02):  # the bands round the shoulder
@@ -1266,13 +1266,14 @@ def _sign(good):
             x0 = ox - 0.08 + k * 0.024
             meander += [(x0, 0.03), (x0, 0.055), (x0 + 0.014, 0.055), (x0 + 0.014, 0.038), (x0 + 0.024, 0.038)]
         pieces += [("dark_cloth", q, 2) for q in _stroke(meander, 0.005)]
-        branch = _smooth([(0.2, -0.2), (0.17, -0.08), (0.15, 0.04), (0.13, 0.16), (0.1, 0.24)], 3, closed=False)
+        branch = _smooth([(0.2, -0.2), (0.17, -0.08), (0.15, 0.04), (0.13, 0.16), (0.1, 0.24)], 1 if far else 3,
+                         closed=False)
         pieces += [("dark_cloth", q, 1) for q in _stroke(branch, 0.014)]
         for k, (f, sd) in enumerate(((0.15, 1), (0.3, -1), (0.45, 1), (0.6, -1), (0.75, 1), (0.9, -1))):
             px, py = branch[int(f * (len(branch) - 1))]
             ang = sd * 0.9 + 0.15
             leaf = _leaf(px - math.sin(ang) * 0.05, py + math.cos(ang) * 0.05, ang, 0.1, 0.032)
-            pieces += [("dark_cloth", _grow(leaf, 0.009)), ("leaf_cloth", leaf, 1)]
+            pieces += ([] if far else [("dark_cloth", _grow(leaf, 0.009))]) + [("leaf_cloth", leaf, 1)]
         for cx, cy in ((0.19, -0.05), (0.205, -0.085), (0.12, 0.09)):  # the olives
             olive = _circle(cx, cy, 0.022, 10)
             pieces += [("dark_cloth", _grow(olive, 0.006), 1.2), ("black_cloth", olive, 1.5)]  # over the leaves
@@ -1373,12 +1374,12 @@ def _banner(b, good):
     K.plate(b, cloth, (0, 1, 0), 0.008, STRIPES[good], stage=0.62, tint=0.55)
     cu, cv = (u0 + u1) / 2, (v0 + v1) / 2 + 0.03
     for side in (1, -1):
-        for part, outline, *layer in _sign(good):
+        for part, outline, *layer in _sign(good, far=not b.detail):
             A.made_of(b, part, "_banner's sign", ("cloth",))  # cut cloth sewn on the banner
             if not b.detail:  # the far view: the figure's outline, every third point, without its details
                 if layer and layer[0] >= 2:  # the fine detail (2) goes; the edge (0) and the fills (1, 1.5) stay
                     continue
-                outline = outline[::3] if len(outline) > 40 else outline
+                outline = outline[::3] if len(outline) > 40 else outline[::2] if len(outline) > 8 else outline
             off = 0.02 + 0.006 * (layer[0] if layer else 0)  # off the cloth (whose swell, Builder._wonk, differs from
             # the figure's a little); a detail (an eye, a mane) sewn over the figure
             pts = []
