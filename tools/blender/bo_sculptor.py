@@ -11,9 +11,9 @@ foundry cup): the statue modelled in clay, cast in parts in moulds, the parts jo
 base, the cast surface chased with chisels and hammers and polished.
 
 The studio (4 x 4 m): a lean-to of brown tiles (a workshop, R-018) against a rubble wall at the back on two posts;
-under it the table with the clay models and the halves of a mould, and the banker where an arm cast for the statue
-is chased, the hammer striking the chisel on it (group 1 of the work loop); in the middle of the yard the statue
-being finished on its base, its right arm still off, a ladder by it; south-west the bronze, three ox-hide ingots a
+under it the table with the clay models and the halves of a mould, and the banker where an arm cast for a statue
+is chased, the hammer striking the chisel on it (group 1 of the work loop); in the middle of the yard the studio's
+masterpiece on its base, Hermes in flight in full detail (bo_hermes.py), a ladder by it; south-west the bronze, three ox-hide ingots a
 load (slot 0, loads 1-4, data/production.json input_capacity); south-east the finished statues waiting for the cart,
 roped on their bases (slot 1, 1-2); the story in the strip east of the statue.
 """
@@ -31,11 +31,11 @@ from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing ma
 SHED = (0.3, 0.3, 3.7, 1.55)  # the lean-to: x0, y0 (the back wall's outer face), x1, y1 (its front edge)
 BACK_H, FRONT_H = 2.5, 2.0
 POSTS = (1.35, 2.65)
-STATUE = (1.6, 2.25)  # the statue being finished: its base's middle
+STATUE = (3.05, 3.35)  # the masterpiece: its base's middle, in the corner nearest the camera
 BASE_H = 0.3
 BANKER = (2.6, 1.0)  # the banker with the cast arm, under the lean-to, west of its east return
 STOCK = (0.25, 2.95)  # the bronze: its north-west corner (2 x 2 loads of 0.5 m)
-DONE = ((2.75, 3.4), (3.45, 3.4))  # the finished statues waiting for the cart
+DONE = ((0.45, 2.25), (1.0, 2.25))  # the finished statues waiting for the cart, along the west edge
 PATH = (1.35, 1.85)
 PERIOD = 4.0
 STORIES = {"hephaestus": "ołtarzyk Hefajstosa: ołtarz z brązowym młotem i szczypcami",
@@ -125,19 +125,22 @@ def figure(b, x, y, z, h, part="bronze", right_arm=True, raised=False, robed=Fal
 
 
 def statue(b, rng):
-    """The statue being finished on its stone base, its right arm off; a ladder leant by it."""
+    """The masterpiece of the studio in the middle of the yard, finished and being polished: Hermes in flight in
+    full detail (bo_hermes.py; owner 2026-11-30: "jeden posąg w detalu"), on a stone base; a ladder leant by it."""
+    import bo_hermes as HE
     sx, sy = STATUE
     b.solid("statue base", t(sx - 0.3), t(sy - 0.3), 0, t(sx + 0.3), t(sy + 0.3), t(BASE_H))
     b.cbox(t(sx - 0.3), t(sy - 0.3), 0, t(0.6), t(0.6), t(BASE_H), t(0.02), "stone", stage=0.4, tint=0.55)
-    b.prop("statue", t(sx - 0.28), t(sy - 0.2), t(BASE_H), t(sx + 0.28), t(sy + 0.2), t(BASE_H + 1.65))
-    figure(b, sx, sy, BASE_H, 1.62, right_arm=False, tint=0.4)
-    # A ladder leant against the base's west side, its rails, its rungs.
-    lx = sx - 0.52
-    b.prop("ladder", t(lx - 0.12), t(sy - 0.2), 0, t(lx + 0.18), t(sy + 0.2), t(1.6))
-    for oy in (-0.17, 0.17):
-        b.box(t(lx - 0.1), t(sy + oy - 0.02), 0, t(0.04), t(0.04), t(1.55), "wood", stage=0.6, tint=0.5)
+    first = b.mark()
+    h = HE.hermes(b, sx, sy, BASE_H, s=0.85, yaw=0.3)
+    b.solid_since("statue", first)
+    # A ladder behind it, against the base's north side (out of the camera's way): its rails, its rungs.
+    ly = sy - 0.5
+    b.prop("ladder", t(sx - 0.2), t(ly - 0.12), 0, t(sx + 0.2), t(ly + 0.18), t(1.6))
+    for ox in (-0.17, 0.17):
+        b.box(t(sx + ox - 0.02), t(ly - 0.1), 0, t(0.04), t(0.04), t(1.55), "wood", stage=0.6, tint=0.5)
     for k in range(5):
-        b.box(t(lx - 0.1), t(sy - 0.17), t(0.25 + k * 0.3), t(0.04), t(0.34), t(0.03), "wood", stage=0.6, tint=0.45)
+        b.box(t(sx - 0.17), t(ly - 0.1), t(0.25 + k * 0.3), t(0.34), t(0.04), t(0.03), "wood", stage=0.6, tint=0.45)
 
 
 @makes("plant")
@@ -203,9 +206,9 @@ def finished(b, rng):
 
 def path(b, rng):
     px0, px1 = PATH
-    b.solid("path", t(px0), t(STATUE[1] + 0.32), 0, t(px1), t(3.98), t(0.11), block="path")
+    b.solid("path", t(px0), t(1.62), 0, t(px1), t(3.98), t(0.11), block="path")
     g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " path")
-    yy = STATUE[1] + 0.35
+    yy = 1.65
     while yy < 3.8:
         for cx in (px0 + g.uniform(0.02, 0.05), px0 + 0.25 + g.uniform(0.0, 0.03)):
             b.cbox(t(cx), t(yy), 0, t(g.uniform(0.2, 0.22)), t(0.36), t(0.11), t(0.03), "stone", stage=0.1,

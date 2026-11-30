@@ -107,6 +107,11 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
 - Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).
 
+### 2026-11-30: Hermes w locie, posąg w pełnym detalu
+- Polecenie właściciela (ze zdjęciem brązowej kopii Hermesa w locie): „Jeden posąg w detalu, będziesz iterował aż do skutku”.
+- Decyzja: posąg Hermesa w pozie ze zdjęcia jako arcydzieło pracowni rzeźbiarskiej, w rogu najbliżej kamery (STYL-BUDOWLI rozdz. 39 pkt 2, `tools/blender/bo_hermes.py`); ciało z metakul (mięśnie jako osobne bryły), głowa z funkcji promienia z rysami twarzy i lokami, ok. 55 tys. trójkątów. Poza jest naszą rekonstrukcją typu „latający Hermes”; zdjęcie służy tylko do analizy (poza repozytorium).
+- Iteracje (zrzuty z Blendera: przód, bok, tył, trzy czwarte jak na zdjęciu, zbliżenie twarzy): 1 tułów z rur i węże z drutu; 2 cięższe ramiona i głowa wiatru; 3 skrzydła z jednej płyty, czupryna, łopatki i kręgosłup; 4 gładsze kończyny, większe skrzydła kapelusza; 5 twarz z funkcji promienia; 6 kapelusz odsunięty na tył głowy, krótsza broda; 7 mocniejsze nogi, uniesiony bark; 8 zgięta noga jak na zdjęciu, węże z głowami. Dalsze poprawki według uwag właściciela.
+
 ### 2026-11-30: Pracownia rzeźbiarska
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
