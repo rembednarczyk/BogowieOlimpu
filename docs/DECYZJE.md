@@ -110,6 +110,7 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 ### 2026-11-30: Tartak
 - Polecenie właściciela: „Ok, następny budynek” (kolejny warsztat wydobycia po kamieniarni: Timber Mill, Z:54).
 - Decyzja: chata pod brązową dachówką, kłody od drwali na legarach, kłoda na kozłach rozpiłowywana piłą ramową w pętli, tarcica na wóz w stosach na krzyż, drewno opałowe z pieńkiem, trzy historie (STYL-BUDOWLI rozdz. 36). Stos kłód pokazuje surowe drewno w budynku jak w oryginale (S-008, eZeus `eresourcecollectbuilding.cpp`): u nas jednostki poniżej ładunku, które rdzeń już trzyma (`fruit_units["wood"]`, 25 na kurs), więc bez założeń i bez zmian w rdzeniu.
+- Podgląd modeli (artefakt) doszedł z tartakiem do ok. 253 z 256 MiB limitu wersji; właściciel: „na dalsze budynki założymy nowy plik”. Kolejne budynki trafiają do nowego podglądu, obecny zostaje z budynkami do tartaku włącznie.
 
 ### 2026-11-30: Kamieniarnia
 - Polecenie właściciela: „ok, następny budynek” (pierwszy budynek przemysłu: Masonry Shop, Z:52).
