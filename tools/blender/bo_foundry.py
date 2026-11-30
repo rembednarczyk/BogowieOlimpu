@@ -41,7 +41,7 @@ DOME_TOP = 1.45  # where the brick dome closes round the chimney
 CHIMNEY = (0.17, 2.4)  # the chimney's radius and its top (m)
 MOUTH = (0.36, 0.38)  # the fire mouth in the dome's foot, south: its width and height over the hearth
 SPOUT_A = 0.35  # the tap hole's direction (radians from east towards the south)
-MOULD = (2.25, 2.72)  # the ingot mould the bronze runs into
+MOULDS = ((2.08, 2.75), (2.37, 2.75))  # the two ingot moulds: the first filled now, the second cast before
 BELLOWS = ((0.3, 2.0), (0.3, 2.62))  # the two bellows' centres
 BAG_R, BAG_H = 0.17, 0.24
 STOCK = (0.25, 2.95)  # the bronze: its north-west corner (2 x 2 loads of 0.55 m)
@@ -300,19 +300,24 @@ def spout_point():
 
 @makes("fire")
 def tapping(b, rng):
-    """The tap hole: a clay spout out of the plinth's foot to the east, a stone channel down from it to an ingot
-    mould on the ground; the molten bronze running down the channel while the furnace is tapped (group 5) and
-    glowing in the mould while it works."""
+    """The tap hole: a clay spout out of the plinth's foot to the east, a stone channel down from it to two stone
+    ingot moulds on the ground, each with an ox-hide hollow (owner 2026-11-30: "formy, do których spływa, takie jak
+    już gotowy brąz"): in the second the ingot cast before, set and dull, as the bronze waiting for the cart; in the
+    first the ingot setting, the fresh metal over it glowing while it works; the molten bronze running down the
+    channel while the furnace is tapped (group 5); a crust of set bronze along the channel and a drip on the
+    spout's lip."""
     fx, fy = FURNACE
     ca, sa = math.cos(SPOUT_A), math.sin(SPOUT_A)
-    b.prop("spout and mould", t(fx + R0 + 0.01), t(MOULD[1] - 0.45), 0, t(2.5), t(MOULD[1] + 0.16), t(0.42))
+    (ax_, ay_), (bx_, by_) = MOULDS
+    b.prop("spout and mould", t(fx + R0 + 0.01), t(ay_ - 0.3), 0, t(bx_ + 0.16), t(ay_ + 0.27), t(0.42))
     x0, y0 = fx + (R0 - 0.05) * ca, fy + (R0 - 0.05) * sa
     x1, y1, z1 = spout_point()
     b.tube_path([(t(x0), t(y0), t(0.36)), (t(x1), t(y1), t(z1))], t(0.04), "roof_tile", sides=8 if b.detail else 4,
                 stage=0.6, tint=0.35)  # the clay spout, its plug pulled
-    mx, my = MOULD
-    # The channel: a sloping stone gutter from under the spout to the mould's edge.
-    ex, ey, ez = mx - 0.02, my - 0.12, 0.17  # over the mould's edge (its top at 14 cm)
+    b.obox((t(x1 + 0.03 * ca), t(y1 + 0.03 * sa), t(z1 - 0.035)), (t(0.025), 0, 0), (0, t(0.02), 0), (0, 0, t(0.012)),
+           "bronze", stage=0.96, tint=0.35)  # set metal on its lip
+    # The channel: a sloping stone gutter from under the spout to the first mould's north edge.
+    ex, ey, ez = ax_, ay_ - 0.17, 0.17  # over the mould's edge (its top at 14 cm)
     dx, dy, dz = ex - x1, ey - y1, ez - (z1 - 0.06)
     L = math.sqrt(dx * dx + dy * dy + dz * dz)
     ux, uy, uz = dx / L, dy / L, dz / L
@@ -320,23 +325,26 @@ def tapping(b, rng):
     cx, cy, cz = (x1 + ex) / 2, (y1 + ey) / 2, (z1 - 0.06 + ez) / 2
     b.obox((t(cx), t(cy), t(cz - 0.075)), (t(ux * L / 2), t(uy * L / 2), t(uz * L / 2)), (t(sxv * 0.08), t(syv * 0.08), 0),
            (0, 0, t(0.07)), "stone", stage=0.6, tint=0.45)  # a stone as thick as the table's (14 cm)
-    # Its legs: stones under its upper end.
-    b.cbox(t(x1 - 0.06), t(y1 - 0.06), 0, t(0.12), t(0.12), t(z1 - 0.1), t(0.01), "stone", stage=0.55, tint=0.4)
-    # The mould: a stone block, an ox-hide hollow in it with the metal in it.
-    b.cbox(t(mx - 0.2), t(my - 0.12), 0, t(0.4), t(0.28), t(0.14), t(0.01), "stone", stage=0.6, tint=0.55)
-    b.obox((t(mx), t(my + 0.02), t(0.1405)), (t(0.15), 0, 0), (0, t(0.09), 0), (0, 0, t(0.0015)), "molten_bronze",
-           stage=0.97, tint=0.5)
+    b.obox((t(cx), t(cy), t(cz + 0.0)), (t(ux * L / 2), t(uy * L / 2), t(uz * L / 2)), (t(sxv * 0.045), t(syv * 0.045), 0),
+           (0, 0, t(0.004)), "bronze", stage=0.96, tint=0.3)  # the crust of set bronze along it
+    b.cbox(t(x1 - 0.06), t(y1 - 0.06), 0, t(0.12), t(0.12), t(z1 - 0.1), t(0.01), "stone", stage=0.55, tint=0.4)  # its leg
+    # The moulds: stone blocks with an ox-hide hollow, the ingot in each to the block's face.
+    for k, (mx, my) in enumerate(MOULDS):
+        b.cbox(t(mx - 0.145), t(my - 0.24), 0, t(0.29), t(0.48), t(0.14), t(0.01), "stone", stage=0.6, tint=0.5 + 0.1 * k)
+        ingot(b, mx, my, 0.095, False, 0.45 if k else 0.6)  # set: the first still warm, brighter
+    ingot(b, MOULDS[0][0], MOULDS[0][1], 0.1455, False, 0.5, part="molten_bronze", th=0.004)  # fresh, glowing at work
     b.loop = 5 if b.detail else None  # the stream down the channel
-    b.obox((t(cx), t(cy), t(cz + 0.008)), (t(ux * L / 2), t(uy * L / 2), t(uz * L / 2)), (t(sxv * 0.035), t(syv * 0.035), 0),
+    b.obox((t(cx), t(cy), t(cz + 0.012)), (t(ux * L / 2), t(uy * L / 2), t(uz * L / 2)), (t(sxv * 0.035), t(syv * 0.035), 0),
            (0, 0, t(0.012)), "molten_bronze", stage=0.97, tint=0.5)
     b.loop = None
 
 
-def ingot(b, cx, cy, z, along_x, tint):
+def ingot(b, cx, cy, z, along_x, tint, part="bronze", th=0.05):
     """An ox-hide ingot of bronze: a thick slab, its four sides drawn in so its corners stand out like the legs of
-    a hide (one piece: the outline as a polygon, top, bottom and sides)."""
+    a hide (one piece: the outline as a polygon, top, bottom and sides). The same outline as a thin layer of
+    `molten_bronze` is the metal just poured into a mould."""
     hx, hy = (0.19, 0.12) if along_x else (0.12, 0.19)
-    th, cave = 0.05, 0.035
+    cave = 0.035
     n = 5 if b.detail else 2
     corners = [(-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy)]
     ring = []
@@ -355,7 +363,7 @@ def ingot(b, cx, cy, z, along_x, tint):
     for i in range(len(ring)):
         j = (i + 1) % len(ring)
         faces.append(b.bm.faces.new([bot[i], bot[j], top[j], top[i]]))
-    b._tag(faces, "bronze", 0.97, False, False, STILL, (0, 0), tint)
+    b._tag(faces, part, 0.97, False, False, STILL, (0, 0), tint)
 
 
 def stock(b, rng):
