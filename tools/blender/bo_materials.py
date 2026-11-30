@@ -107,6 +107,9 @@ MATERIALS = {
     "wine": dict(cls="liquid", thickness=0.0, density=990, coat=False, only="wine", shape="wine; drains away when it falls"),
     "milk": dict(cls="liquid", thickness=0.0, density=1030, coat=False, only="milk", shape="goat's milk in a pail or a cauldron; drains away when it falls"),
     "goat_hair": dict(cls="soft", thickness=0.01, density=900, coat=False, only="hide", tears=True, shape="a goat's short hair: its body, neck, head and legs"),
+    "cattle_brown": dict(cls="soft", thickness=0.01, density=900, coat=False, only="hide", tears=True, shape="red-brown cattle: the coat of a cow, a bull or a calf"),
+    "cattle_black": dict(cls="soft", thickness=0.01, density=900, coat=False, only="hide", tears=True, shape="black cattle (the bull): the coat of a cow, a bull or a calf"),
+    "cattle_fawn": dict(cls="soft", thickness=0.01, density=900, coat=False, only="hide", tears=True, shape="fawn cattle: the coat of a cow, a bull or a calf"),
     "oil": dict(cls="liquid", thickness=0.0, density=920, coat=False, only="oil", shape="olive oil; drains away when it falls"),
     # The R-019 audit (owner, 2026-11-29): pieces that had a material only for its colour get their own.
     "embers": dict(cls="loose", thickness=0.0, density=250, coat=False, only="fire", shape="embers and charcoal heaped on a hearth; settle, do not tumble"),

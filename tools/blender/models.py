@@ -1481,6 +1481,30 @@ def goat(b, rng):
     _DA.goat_model(b, rng)
 
 
+import bo_corral as _CO
+
+
+@model("corral", "corral", "zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu")
+def corral(b, rng, story=None):
+    _CO.build(b, rng, story or "hera", _room)
+
+
+for _story, _note in _CO.STORIES.items():
+    MODELS["corral_" + _story] = ((lambda b, rng, story=_story: corral(b, rng, story)),
+                                  "corral", MODELS["corral"][2] + "; historia: " + _note)
+
+
+@model("cattle", "cattle", "krowa na łące, maść ruda: krępy tułów, rogi łukiem w górę, wymię, chwost na ogonie, skubie trawę i macha ogonem w pętli")
+def cattle(b, rng):
+    _CO.cattle_model(b, rng, "brown")
+
+
+for _coat, _note in (("brown", "krowa maści rudej"), ("black", "krowa maści czarnej"), ("fawn", "krowa maści płowej"),
+                     ("bull", "byk: masywniejszy, kłąb mięśni nad łopatkami, krótka gruba szyja, krótkie grube rogi, maść czarna")):
+    MODELS["cattle_" + _coat] = ((lambda b, rng, coat=_coat: _CO.cattle_model(b, rng, coat)), "cattle",
+                                 "bydło na łące: " + _note + "; skubie trawę i macha ogonem w pętli")
+
+
 RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_crane",
           "granary", "granary_timber", "granary_stone", "granary_crane",
           "fountain", "fountain_bowls", "fountain_dolphin", "fountain_amphora") + tuple(
@@ -1496,7 +1520,8 @@ RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_cra
     "olive_press_" + st for st in _PR.STORIES) + ("winery",) + tuple(
     "winery_" + st for st in _WI.STORIES) + ("carding_shed",) + tuple(
     "carding_shed_" + st for st in _CA.STORIES) + ("dairy",) + tuple(
-    "dairy_" + st for st in _DA.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
+    "dairy_" + st for st in _DA.STORIES) + ("corral",) + tuple(
+    "corral_" + st for st in _CO.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
 def main():
@@ -1508,7 +1533,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = A.footprint(building)
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             A.reset()
             level = int(name.split("_")[2]) if name.startswith("common_housing_") else 0

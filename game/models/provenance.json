@@ -517,6 +517,126 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, gospodarstwo (carrots); historia: młode gospodarstwo: nowy płot wokół pól i sadzonki"
  },
+ "cattle.glb": {
+  "building": "cattle",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "krowa na łące, maść ruda: krępy tułów, rogi łukiem w górę, wymię, chwost na ogonie, skubie trawę i macha ogonem w pętli"
+ },
+ "cattle_black.glb": {
+  "building": "cattle",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "bydło na łące: krowa maści czarnej; skubie trawę i macha ogonem w pętli"
+ },
+ "cattle_black_lod1.glb": {
+  "building": "cattle",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "bydło na łące: krowa maści czarnej; skubie trawę i macha ogonem w pętli"
+ },
+ "cattle_brown.glb": {
+  "building": "cattle",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "bydło na łące: krowa maści rudej; skubie trawę i macha ogonem w pętli"
+ },
+ "cattle_brown_lod1.glb": {
+  "building": "cattle",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "bydło na łące: krowa maści rudej; skubie trawę i macha ogonem w pętli"
+ },
+ "cattle_bull.glb": {
+  "building": "cattle",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "bydło na łące: byk: masywniejszy, kłąb mięśni nad łopatkami, krótka gruba szyja, krótkie grube rogi, maść czarna; skubie trawę i macha ogonem w pętli"
+ },
+ "cattle_bull_lod1.glb": {
+  "building": "cattle",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "bydło na łące: byk: masywniejszy, kłąb mięśni nad łopatkami, krótka gruba szyja, krótkie grube rogi, maść czarna; skubie trawę i macha ogonem w pętli"
+ },
+ "cattle_fawn.glb": {
+  "building": "cattle",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "bydło na łące: krowa maści płowej; skubie trawę i macha ogonem w pętli"
+ },
+ "cattle_fawn_lod1.glb": {
+  "building": "cattle",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "bydło na łące: krowa maści płowej; skubie trawę i macha ogonem w pętli"
+ },
+ "cattle_lod1.glb": {
+  "building": "cattle",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "krowa na łące, maść ruda: krępy tułów, rogi łukiem w górę, wymię, chwost na ogonie, skubie trawę i macha ogonem w pętli"
+ },
  "common_agora.glb": {
   "building": "common_agora",
   "footprint": [
@@ -1355,6 +1475,154 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "dom miejski: portyk na kolumnach doryckich z fryzem tryglifów, gzyms, meander, antefiksy i akroteria, obramienia okien; dobra na portyku; historia: pasterze"
+ },
+ "corral.glb": {
+  "building": "corral",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu"
+ },
+ "corral_calf.glb": {
+  "building": "corral",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu; historia: cielę: krowa płowa z cielęciem przy boku"
+ },
+ "corral_calf_lod1.glb": {
+  "building": "corral",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu; historia: cielę: krowa płowa z cielęciem przy boku"
+ },
+ "corral_calf_ruin.glb": {
+  "building": "corral",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu; historia: cielę: krowa płowa z cielęciem przy boku"
+ },
+ "corral_hera.glb": {
+  "building": "corral",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu; historia: ołtarzyk Hery: ołtarz z glinianą krówką i misą, granaty u stóp"
+ },
+ "corral_hera_lod1.glb": {
+  "building": "corral",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu; historia: ołtarzyk Hery: ołtarz z glinianą krówką i misą, granaty u stóp"
+ },
+ "corral_hera_ruin.glb": {
+  "building": "corral",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu; historia: ołtarzyk Hery: ołtarz z glinianą krówką i misą, granaty u stóp"
+ },
+ "corral_lod1.glb": {
+  "building": "corral",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu"
+ },
+ "corral_ruin.glb": {
+  "building": "corral",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu"
+ },
+ "corral_yoke.glb": {
+  "building": "corral",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu; historia: jarzmo: radło z żelaznym lemieszem i jarzmo na dwóch kamieniach, zwój liny"
+ },
+ "corral_yoke_lod1.glb": {
+  "building": "corral",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu; historia: jarzmo: radło z żelaznym lemieszem i jarzmo na dwóch kamieniach, zwój liny"
+ },
+ "corral_yoke_ruin.glb": {
+  "building": "corral",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu; historia: jarzmo: radło z żelaznym lemieszem i jarzmo na dwóch kamieniach, zwój liny"
  },
  "dairy.glb": {
   "building": "dairy",

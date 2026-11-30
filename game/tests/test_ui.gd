@@ -535,6 +535,24 @@ func _process(_d: float) -> bool:
 	check(game.goat_slots(0.0) == Vector4(6, 0, 0, 0) and game.goat_slots(0.9) == Vector4(11, 0, 0, 0),
 		"the goat milked, its udder full")
 	check("dairy" in game.DOOR_TO_ROAD, "the dairy's door looks at the road")
+	# The corral and its cattle (ch. 34): stories, far views, ruins, loops; the haunches of beef; the coats, the bull.
+	for story in game.BUILDING_STORIES["corral"]:
+		var oname: String = "corral_" + story
+		check(game._model(oname) != null and game._model(oname + "_lod1") != null and game._model(oname + "_ruin") != null,
+			"corral model, far view and ruin: " + oname)
+		check(game._model_material(oname).get_shader_parameter("loop_len") == 96, "the cow at the manger in 96 frames: " + oname)
+	for coat in ["brown", "black", "fawn", "bull"]:
+		check(game._model("cattle_" + coat) != null and game._model("cattle_" + coat + "_lod1") != null,
+			"the cattle's model and far view: " + coat)
+		check(game._model_material("cattle_" + coat).get_shader_parameter("loop_len") == 96, "cattle graze in 96 frames: " + coat)
+	check(game._model_name("cattle", 0, 5, true) == "cattle_bull", "the corral's bull has its own model")
+	check(game._model_name("cattle", 0, 5).begins_with("cattle_") and game._model_name("cattle", 0, 5) != "cattle_bull",
+		"a cow's coat by its id")
+	var coats_seen := {}
+	for cid in 40:
+		coats_seen[game._model_name("cattle", 0, cid)] = true
+	check(coats_seen.size() == 3, "the cows come in three coats")
+	check("corral" in game.DOOR_TO_ROAD, "the corral's door looks at the road")
 	# The carding shed and its sheep (ch. 32): stories, far views, ruins, loops; bales of fleece, the sheep's fleece.
 	for story in game.BUILDING_STORIES["carding_shed"]:
 		var cname: String = "carding_shed_" + story

@@ -1165,6 +1165,20 @@ Array BoSimulation::get_buildings() const {
                          // (husbandry.cpp: a year between them; presentation: a sheep shorn, half grown, in full
                          // fleece, docs/STYL-BUDOWLI.md ch. 32)
             d["fleece"] = std::clamp(1.0 - static_cast<double>(b.animal->days_to_ready) / 192.0, 0.0, 1.0);  // a year: 192 days (husbandry.cpp kDaysPerYear)
+            if (b.type == "cattle") {  // the corral's bull: the first head of its shed by id, never slaughtered
+                                       // (husbandry.cpp dispatch_field_workers, P:7; presentation: a bull, ch. 34)
+                bool bull = true;
+                for (const auto& [oid, o] : sim_->state().city.buildings.items) {
+                    if (oid >= id) {
+                        break;
+                    }
+                    if (o.animal && o.animal->shed == b.animal->shed) {
+                        bull = false;
+                        break;
+                    }
+                }
+                d["bull"] = bull;
+            }
         }
         if (b.producer) {
             d["output_loads"] = static_cast<int64_t>(b.producer->output_loads);

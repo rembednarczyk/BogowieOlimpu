@@ -107,6 +107,10 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
 - Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).
 
+### 2026-11-30: Zagroda bydła i bydło
+- Polecenie właściciela: „robimy następny budynek” (kolejny budynek hodowli po mleczarni: zagroda bydła dodatku, Corral, P:7).
+- Decyzja wykonawcza: `tools/blender/bo_corral.py`: obora z cegły mułowej pod strzechą, wybieg z żerdzi z krową przy żłobie (pętla: szyja, głowa, ogon), koryto z wodą, stóg siana, wiata z udźcami wołowiny według `output_loads` (`crate_slots("meat")`); historie ołtarzyk Hery, cielę, jarzmo. Bydło jako model na kafelku łąki w trzech maściach z identyfikatora i byk; nowe pole gdext `bull` (pierwsza sztuka zagrody według id, ta sama reguła co `husbandry.cpp`; tylko prezentacja). Nowe materiały `cattle_brown`, `cattle_black`, `cattle_fawn`. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 34.
+
 ### 2026-11-30: Mleczarnia i koza
 - Polecenie właściciela: „ok, lecimy z następnym budynkiem” (kolejny budynek hodowli po zgrzeblarni: mleczarnia, Dairy, Z:44).
 - Decyzja wykonawcza: `tools/blender/bo_dairy.py`: chłodna izba serowni z kamienia pod strzechą, zagroda z plecionek (wspólne `bo_carding.hurdles`) z kozą dojoną do skopka, kocioł mleka nad ogniem z mieszadłem, stół z koszykami skrzepu; pętla kozy przy drabince i mieszadła; pary serów według `output_loads` (`crate_slots("cheese")`); historie twaróg, ołtarzyk Pana, koźlęta. Koza jako model na kafelku łąki: wymię w 2 stanach z pola gdext `fleece` (to samo `days_to_ready`, bez zmiany gdext), skubanie w pętli, spacer jak owca (`sheep_pose`). Nowy materiał `milk`. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 33.

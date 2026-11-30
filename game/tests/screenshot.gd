@@ -66,7 +66,7 @@ func _init() -> void:
 # The showcases of models stand on the demo's far shore (tools/make_demo.py: rows 60-99 south of the strait, open
 # meadow), off the city and off the water (owner, 2026-11-29): each view lays them out as before, in rows
 # 28-57, and they are moved this far with the camera; `at=` is given in those same coordinates.
-const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
 const SHOWCASE_SHIFT := Vector3(8, 0, 33)  # 8 tiles off the map's west edge
 
 func _process(_delta: float) -> bool:
@@ -336,6 +336,37 @@ func _build_view() -> void:
 		if zoom == 0.0:
 			node.cam_target = Vector3(4.5, 0, 43.5)
 			node.cam.size = 9.0
+			node._place_camera()
+	elif build_view == 33:  # corrals and cattle (tools/blender/bo_corral.py, docs/STYL-BUDOWLI.md ch. 34): the three
+		# stories with 1, 3 and 5 haunches of beef at three moments of the loop, far views, ruins; the cattle in their
+		# three coats and the bull, close and far
+		node.ui.visible = false
+		var ostories := ["hera", "calf", "yoke"]
+		for i in ostories.size():
+			for row in 3:
+				var name: String = "corral_" + ostories[i] + ["", "_lod1", "_ruin"][row]
+				var mi := MeshInstance3D.new()
+				mi.mesh = node._model(name)
+				mi.material_override = node._ruin_material(name) if row == 2 else node._model_material(
+					"corral_" + ostories[i])
+				mi.position = Vector3(1 + i * 5.0, 0, 38 + row * 5.0)
+				node.add_child(mi)
+				node._set_look(mi, {"age_days": 40, "workers": 25})
+				if row < 2:
+					mi.set_instance_shader_parameter("store", node.crate_slots("meat", [1, 3, 5][i]))
+					mi.set_instance_shader_parameter("loop_at", [0.4, 1.2, 2.6][i])
+		var coats := ["cattle_brown", "cattle_black", "cattle_fawn", "cattle_bull"]
+		for k in 8:
+			var ct := MeshInstance3D.new()
+			ct.mesh = node._model(coats[k % 4] + ("" if k < 4 else "_lod1"))
+			ct.material_override = node._model_material(coats[k % 4])
+			ct.position = Vector3(1 + (k % 4) * 1.5, 0, 53.5 + (k / 4) * 1.4)
+			node.add_child(ct)
+			node._set_look(ct, {"age_days": 40, "workers": 1})
+			ct.set_instance_shader_parameter("loop_at", 0.7 * k)
+		if zoom == 0.0:
+			node.cam_target = Vector3(7.5, 0, 46.0)
+			node.cam.size = 16.0
 			node._place_camera()
 	elif build_view == 32:  # dairies and goats (tools/blender/bo_dairy.py, docs/STYL-BUDOWLI.md ch. 33): the three stories
 		# with 1, 3 and 5 pairs of cheeses at three moments of the loop, far views, ruins; a row of goats milked and full

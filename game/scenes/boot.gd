@@ -33,14 +33,15 @@ const BUILDING_COLORS := {
 	"mint": Color(0.80, 0.80, 0.82), "masonry_shop": Color(0.85, 0.85, 0.80), "sculpture_studio": Color(0.90, 0.90, 0.88),
 	"armory": Color(0.45, 0.45, 0.50), "olive_press": Color(0.55, 0.60, 0.25), "winery": Color(0.50, 0.20, 0.35),
 	"growers_lodge": Color(0.50, 0.60, 0.30), "olive_tree": Color(0.40, 0.55, 0.25), "grapevine": Color(0.45, 0.25, 0.45),
-	"dairy": Color(0.95, 0.92, 0.80), "goat": Color(0.85, 0.80, 0.70), "wheat_farm": Color(0.90, 0.80, 0.35),
+	"dairy": Color(0.95, 0.92, 0.80), "goat": Color(0.85, 0.80, 0.70), "corral": Color(0.70, 0.55, 0.35),
+	"cattle": Color(0.55, 0.35, 0.22), "wheat_farm": Color(0.90, 0.80, 0.35),
 	"fishery": Color(0.40, 0.55, 0.70), "urchin_quay": Color(0.45, 0.35, 0.55), "pier": Color(0.50, 0.40, 0.30),
 	"trireme_wharf": Color(0.40, 0.35, 0.30), "flower_garden": Color(0.60, 0.80, 0.40), "gazebo": Color(0.85, 0.85, 0.75),
 	"column": Color(0.92, 0.92, 0.90), "boar_hunters_lodge": Color(0.45, 0.30, 0.25), "hunting_lodge": Color(0.50, 0.40, 0.30),
 }
 const CROSSWALK_COLOR := Color(0.85, 0.75, 0.55)
 const FLAT_BUILDINGS := {"common_agora": 0.06, "grand_agora": 0.06, "boulevard": 0.25, "avenue": 0.25, "ruins": 0.2,
-	"carrot_farm": 0.15, "onion_farm": 0.15, "wheat_farm": 0.15, "sheep": 0.3, "goat": 0.3, "olive_tree": 0.8,
+	"carrot_farm": 0.15, "onion_farm": 0.15, "wheat_farm": 0.15, "sheep": 0.3, "goat": 0.3, "cattle": 0.4, "olive_tree": 0.8,
 	"grapevine": 0.5, "flower_garden": 0.2, "hippodrome": 0.12}
 const WALKER_COLORS := {
 	"deliveryman": Color(0.55, 0.35, 0.15), "food_vendor": Color(0.95, 0.80, 0.30), "fleece_vendor": Color(0.9, 0.9, 0.9),
@@ -689,14 +690,14 @@ func _add_building(e: Dictionary) -> void:
 		_add_layers(node, e, mat)
 	elif e["building_type"] == "ruins" and _add_ruin(node, e):
 		pass
-	elif _model(_model_name(e["building_type"], e.get("house_level", 0), e["id"])) != null:  # stalls too (their slot)
+	elif _model(_model_name(e["building_type"], e.get("house_level", 0), e["id"], e.get("bull", false))) != null:  # stalls too (their slot)
 		var mi := MeshInstance3D.new()  # the building's model, its state set by _update_looks
 		mi.name = "Model"
-		mi.mesh = _view_mesh(_model_name(e["building_type"], e.get("house_level", 0), e["id"]))
-		mi.material_override = _model_material(_model_name(e["building_type"], e.get("house_level", 0), e["id"]))
+		mi.mesh = _view_mesh(_model_name(e["building_type"], e.get("house_level", 0), e["id"], e.get("bull", false)))
+		mi.material_override = _model_material(_model_name(e["building_type"], e.get("house_level", 0), e["id"], e.get("bull", false)))
 		_place_model(mi, e)
 		node.add_child(mi)
-		node.set_meta("model", _model_name(e["building_type"], e.get("house_level", 0), e["id"]))
+		node.set_meta("model", _model_name(e["building_type"], e.get("house_level", 0), e["id"], e.get("bull", false)))
 		var placed: float = e.get("placed_day", sim.get_tick() / float(TICKS_PER_DAY))
 		_set_look(mi, {"age_days": e.get("age_days", 0)})
 		if e.get("age_days", 0) < BUILD_VISUAL_DAYS:
@@ -984,7 +985,7 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 		turn = water_turn(int(e.get("rotation", 0)))
 		basis = Basis(Vector3.UP, turn * PI / 2.0)
 	mi.set_meta("turn", turn)
-	if e["building_type"] in ["sheep", "goat"]:  # it strolls about its tile (_process, sheep_pose)
+	if e["building_type"] in ["sheep", "goat", "cattle"]:  # it strolls about its tile (_process, sheep_pose)
 		mi.set_meta("centre", centre)
 		sheep_models[e["id"]] = mi
 	var mw := w if turn % 2 == 0 else h  # the model's own footprint: a quarter turn swaps it
@@ -1113,7 +1114,7 @@ static func tree_slots(ripeness: float) -> Vector4:
 # Buildings whose door (the model's south) looks at the nearest road, as a house's: of the turns that do, the id
 # picks one (docs/STYL-BUDOWLI.md ch. 21: the works office's path runs from its door to the road).
 const DOOR_TO_ROAD := ["maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge",
-	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy"]  # and the watch post (ch. 22), the infirmary (ch. 23)
+	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral"]  # and the watch post (ch. 22), the infirmary (ch. 23)
 
 # The agora and its stalls (docs/STYL-BUDOWLI.md ch. 18). An agora's model has its lanes along x and its road lane
 # at x 4-6 m (the third lane); a turn by k quarters counter-clockwise from above takes the model's +x to east,
@@ -1177,7 +1178,8 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"urchin_quay": ["shrine", "shells", "sponges"], "orange_tenders_lodge": ["hera", "nursery", "cart"],
 	"growers_lodge": ["athena", "dionysus", "pruning"], "olive_press": ["vats", "pithoi", "pomace"],
 	"winery": ["dolia", "raisins", "dionysus"], "carding_shed": ["dyes", "loom", "athena"],
-	"dairy": ["whey", "pan", "kids"]}
+	"dairy": ["whey", "pan", "kids"], "corral": ["hera", "calf", "yoke"],
+	"cattle": ["brown", "black", "fawn"]}  # cattle: a cow's coat by its id; the bull its own model (_model_name)
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
 
@@ -1185,7 +1187,9 @@ static func building_story(type: String, id: int) -> String:
 	var stories: Array = BUILDING_STORIES.get(type, [])
 	return "" if stories.is_empty() else stories[(_house_bits(id) >> 5) % stories.size()]
 
-func _model_name(type: String, house_level: int, id: int = 0) -> String:
+func _model_name(type: String, house_level: int, id: int = 0, bull := false) -> String:
+	if bull and type == "cattle" and _model("cattle_bull") != null:  # the corral's bull (gdext `bull`, ch. 34)
+		return "cattle_bull"
 	if type != "common_housing":
 		var story := building_story(type, id)
 		return type + "_" + story if story != "" and _model(type + "_" + story) != null else type
@@ -1291,6 +1295,8 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 		mi.set_instance_shader_parameter("store", crate_slots("fleece", int(b["output_loads"])))
 	if b.has("fleece") and b.get("type", "") == "goat":  # its udder, milked or full
 		mi.set_instance_shader_parameter("store", goat_slots(float(b["fleece"])))
+	if b.has("output_loads") and b.get("type", "") == "corral":  # its haunches of beef in the shade (up to 5)
+		mi.set_instance_shader_parameter("store", crate_slots("meat", int(b["output_loads"])))
 	if b.has("output_loads") and b.get("type", "") == "dairy":  # its pairs of cheese wheels (up to 5)
 		mi.set_instance_shader_parameter("store", crate_slots("cheese", int(b["output_loads"])))
 	if b.has("ripeness") and b.get("type", "") in ["orange_tree", "olive_tree", "grapevine"]:  # its fruit
@@ -1364,7 +1370,7 @@ func _update_looks() -> void:
 		if node == null or not node.has_meta("model"):
 			continue
 		var mi: MeshInstance3D = node.get_node("Model")
-		var name := _model_name(b["type"], b.get("house_level", 0), b["id"])
+		var name := _model_name(b["type"], b.get("house_level", 0), b["id"], b.get("bull", false))
 		if name != node.get_meta("model") and _model(name) != null:
 			mi.mesh = _view_mesh(name)
 			mi.material_override = _model_material(name)
