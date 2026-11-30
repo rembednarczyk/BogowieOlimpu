@@ -35,6 +35,13 @@ Priorytet = ważność × zasięg / koszt. S1 zawsze pierwsze.
 
 ## Naprawione
 
+### B-038 [S3] Mury i słupy wychodzą przez wygiętą połać dachu
+- Status: naprawione (2026-11-30)
+- Miejsce i liczba wystąpień: kamieniarnia (4 modele: występy muru pod wiatą, białe odpryski kamienia na połaci), zagroda bydła (4 modele: przednie słupy wiaty z mięsem, 5 cm nad połacią).
+- Dowód: zrzut przeglądarki z bliska (właściciel 2026-11-30: „aby nie przebijał przez niego spód”); kontrola `Builder._through_roof` na wszystkich 144 modelach: 8 modeli przed poprawką, 0 po.
+- Test "co dziś pada": `test_checks.py` „a post through the roof”, „a wall through the roof”; kontrola przy eksporcie w `check_props`.
+- Przyczyna: wysokość muru i słupa liczona z prostej krawędzi połaci, a połać jest wygięta łukiem (`curve`) i nad końcem występu leży niżej; dotychczasowa kontrola dachów patrzyła tylko na ściany innej części domu. Naprawa: występy do stopy szczytu (2,0 m), słupy wiaty pod połacią (2,22 m), reguła STYL-BUDOWLI rozdz. 3 pkt 4a z kontrolą przy eksporcie.
+
 ### B-037 [S3] Agory w przeglądarce w złych kolorach; stoiska w innych kolorach niż przed B-036
 - Status: naprawione (2026-11-30)
 - Miejsce i liczba wystąpień: przeglądarka domów, 6 złożonych modeli agor (plac ze stoiskami, 3 historie, zwykła i wielka) z ruinami; w grze 15 modeli stoisk.

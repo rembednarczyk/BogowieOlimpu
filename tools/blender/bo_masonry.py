@@ -48,8 +48,9 @@ def shed(b, rng):
     T = 0.36
     back = D.Wall(x0, y0, x1 - x0, "x", 0.0, BACK_H, T)
     D.brick_wall(b, back, rng, part="stone", block=(0.45, 0.28), stage=(0.08, 0.5))
-    for xx, out in ((x0, 1), (x1, -1)):  # the returns, as high as the lean-to's low edge
-        w = D.Wall(xx, y0 + T, 0.9, "y", 0.0, FRONT_H + 0.15, T, outward=out)
+    for xx, out in ((x0, 1), (x1, -1)):  # the returns, as high as the lean-to's low edge: the gable over them
+        # follows the bowed slope (owner 2026-11-30: their tops came out through the tiles at 2.15 m)
+        w = D.Wall(xx, y0 + T, 0.9, "y", 0.0, FRONT_H, T, outward=out)
         D.brick_wall(b, w, rng, part="stone", block=(0.45, 0.28), stage=(0.08, 0.5))
     for px in POSTS:
         b.prop("lean-to post %.2f" % px, t(px - 0.07), t(y1 - 0.15), 0, t(px + 0.07), t(y1 - 0.01), t(FRONT_H - 0.12))

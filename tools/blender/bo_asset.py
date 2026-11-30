@@ -289,9 +289,45 @@ class Builder:
                     if all(pa[i] + e < p[i] < pa[i + 3] - e for i in range(3)):
                         bad.append(f"{pn} goes into the roof of {block} at {tuple(round(v, 3) for v in p)}")
                         break
+        bad += self._through_roof()
         bad += self._unsupported()
         if bad:
             raise ValueError(self.name + ": " + "; ".join(bad))
+
+    def _through_roof(self, tol=0.02 * M):
+        """Nothing under a roof comes out through it (owner, 2026-11-30: "aby nie przebijał przez niego spód",
+        STYL-BUDOWLI ch. 3 point 4a): a wall, a post or a prop whose box starts under a roof's slope and ends over
+        it, within the roof's plan, is an error; a thing standing on the slope (its foot on or over it) is not.
+        The slope's height at a point from the four nearest points of the roof's sampled slopes (roof_points,
+        3 cm out along their normal), weighted by distance; the box's top sampled at its corners and centre."""
+        bad = []
+        roofs = [(block, pts) for block, pts in self.roofs if len(pts) >= 20]
+        if not roofs:
+            return bad
+        # A wall's solid stands 5 cm over the wall (brick_wall): its real top is what may not pass the slope.
+        things = [(n, a if n != "wall" else a[:5] + (a[5] - 0.05 * M,)) for n, a, _ in self.solids if n != "path"] \
+            + list(self.props)
+        for block, pts in roofs:
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            lo_x, hi_x, lo_y, hi_y = min(xs), max(xs), min(ys), max(ys)
+
+            def slope_at(x, y):
+                near = sorted(pts, key=lambda p: (p[0] - x) ** 2 + (p[1] - y) ** 2)[:4]
+                w = [1.0 / max(1e-6, math.hypot(p[0] - x, p[1] - y)) for p in near]
+                return sum(wi * p[2] for wi, p in zip(w, near)) / sum(w) - 0.03 * M
+            for name, a in things:
+                x0, y0, z0, x1, y1, z1 = a
+                e = min(0.01 * M, (x1 - x0) / 4, (y1 - y0) / 4)
+                for x, y in ((x0 + e, y0 + e), (x1 - e, y0 + e), (x0 + e, y1 - e), (x1 - e, y1 - e),
+                             ((x0 + x1) / 2, (y0 + y1) / 2)):
+                    if not (lo_x < x < hi_x and lo_y < y < hi_y):
+                        continue
+                    zr = slope_at(x, y)
+                    if z0 < zr - tol and z1 > zr + tol:
+                        bad.append(f"{name} comes out through the roof of {block} at "
+                                   f"{(round(x / M, 2), round(y / M, 2), round(z1 / M, 2))} (the slope at {round(zr / M, 2)})")
+                        break
+        return bad
 
     def _unsupported(self, tol=0.0125):
         """Nothing floats (the owner's rule, 2026-11-28, R-018 point 7; the flat's wings hung 30 cm over the

@@ -408,7 +408,7 @@ def shade(b, rng):
     data/production.json storage_loads)."""
     x0, x1, y0, y1 = SHADE
     for xx in (x0 + 0.08, x1 - 0.08):
-        for yy, hh in ((y0 + 0.08, 1.9), (y1 - 0.08, 2.3)):
+        for yy, hh in ((y0 + 0.08, 1.9), (y1 - 0.08, 2.22)):  # under the slope (2.3 at its edge, bowed lower)
             b.prop("shade post %.1f %.1f" % (xx, yy), t(xx - 0.06), t(yy - 0.06), 0, t(xx + 0.06), t(yy + 0.06), t(hh))
             b.log((t(xx), t(yy), 0), (t(xx), t(yy), t(hh)), t(0.05), sides=7 if b.detail else 4, stage=0.5, tint=0.4)
     D.shed_roof(b, x0, y0, x1 - x0, y1 - y0, 1.9, 2.3, rng, falls="n", overhang=0.12, gable="wood", tiles="roof_tile")
