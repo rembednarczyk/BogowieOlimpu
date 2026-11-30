@@ -29,7 +29,11 @@ DOOR = (0.6, 0.8, 1.7)  # from its front's west end: x 0.9-1.7 m
 MILL = (2.35, 3.05)  # the crushing mill's middle (m)
 BEAM_X = 3.12  # the press beam's line (m)
 ANCHOR = (BEAM_X, 0.55, 1.25)  # where the beam's end sits in the pier (m)
-PERIOD = 4.0
+PERIOD = 8.0  # the work loop: the mill's rollers go round once, the press works twice (4 s each)
+PRESS_CYCLES = 2
+ROLLER_R, ROLLER_D, ROLLER_W = 0.2, 0.2, 0.16  # the mill's rollers: radius, their middle's distance from the upright,
+# their width (m); rolling without slipping each turns once on its own axle per turn round the upright (D = R)
+AXLE_Z = 0.44
 
 
 def hall(b, rng, room):
@@ -48,16 +52,22 @@ def hall(b, rng, room):
         yy += 0.42
 
 
+LEAN_LOW, LEAN_HIGH = 1.66, 1.88  # the lean-to roof's eave and its high edge at the workshop's gable (m)
+
+
 def lean_to(b, rng):
     """The lean-to east of the workshop over the press: three posts on its east side, its roof falling east from the
     workshop's gable."""
     x0 = HALL[0] + HALL[2]
     for py in (0.4, 1.35, 2.25):
-        b.prop("post %.2f" % py, t(3.74), t(py - 0.06), 0, t(3.86), t(py + 0.06), t(1.86))
-        b.log((t(3.8), t(py), 0), (t(3.8), t(py), t(1.88)), t(0.05), sides=8, stage=0.5, tint=0.45)
-    b.prop("eave beam", t(3.74), t(0.34), t(1.86), t(3.86), t(2.31), t(1.96))
-    b.log((t(3.8), t(0.34), t(1.91)), (t(3.8), t(2.31), t(1.91)), t(0.045), sides=8, stage=0.55, tint=0.5)
-    D.shed_roof(b, x0 + 0.03, 0.28, 3.95 - x0 - 0.03, 2.1, 1.96, WALL_Z + WALL_H, rng, falls="e", overhang=0.0,
+        b.prop("post %.2f" % py, t(3.74), t(py - 0.06), 0, t(3.86), t(py + 0.06), t(LEAN_LOW - 0.1))
+        b.log((t(3.8), t(py), 0), (t(3.8), t(py), t(LEAN_LOW - 0.08)), t(0.05), sides=8, stage=0.5, tint=0.45)
+    b.prop("eave beam", t(3.74), t(0.34), t(LEAN_LOW - 0.1), t(3.86), t(2.31), t(LEAN_LOW))
+    b.log((t(3.8), t(0.34), t(LEAN_LOW - 0.05)), (t(3.8), t(2.31), t(LEAN_LOW - 0.05)), t(0.045), sides=8, stage=0.55,
+          tint=0.5)
+    # its high edge tucked under the workshop's gable eaves (owner 2026-11-30: the lean-to cut into the roof): the
+    # workshop's eaves fall to about 2 m at its corners, over the lean-to's first 0.22 m
+    D.shed_roof(b, x0 + 0.03, 0.28, 3.95 - x0 - 0.03, 2.1, LEAN_LOW, LEAN_HIGH, rng, falls="e", overhang=0.0,
                 tiles="roof_brown")
 
 
@@ -161,7 +171,9 @@ def press(b, rng):
 
 def mill(b, rng):
     """The crushing mill (trapetum) in front: a round stone basin heaped with olives, an upright in its middle, two
-    half-round stones on a wooden axle across it; they turn round the upright (group 1, half a turn in 4 s)."""
+    stone rollers on a wooden axle across it. They go round the upright once in the loop (8 s: a whole turn, so the
+    loop joins without a jump) and roll on the paste, each turning on the axle (groups 1 the axle, 5 and 6 the
+    rollers; an iron cross on each one's outer face shows it turning)."""
     from mathutils import Matrix
     cx, cy = MILL
     b.prop("mill", t(cx - 0.55), t(cy - 0.55), 0, t(cx + 0.55), t(cy + 0.55), t(0.86))
@@ -182,22 +194,35 @@ def mill(b, rng):
                 GR.berry(b, cx + r * math.cos(a), cy + r * math.sin(a), 0.25, 0.013, ("olive_ripe", "olive")[k % 4 == 0],
                          tint=g.uniform(0.3, 0.7))
     b.loop = 1 if b.detail else None
-    az_ = 0.43
-    b.log((t(cx - 0.38), t(cy), t(az_)), (t(cx + 0.38), t(cy), t(az_)), t(0.03), sides=8, stage=0.6, tint=0.45)  # the axle
-    for side in (-1, 1):  # the two stones, half-round, their flat face to the upright
-        K.revolve(b, (cx + side * 0.13, cy, az_), (side, 0.0, 0.0), [(0.0, 0.0), (0.2, 0.0), (0.22, 0.04), (0.21, 0.12),
-                                                                     (0.17, 0.18), (0.0, 0.19)], "stone",
-                  sides=18 if b.detail else 8, stage=0.6, tint=0.62)
+    az_ = AXLE_Z
+    b.log((t(cx - 0.36), t(cy), t(az_)), (t(cx + 0.36), t(cy), t(az_)), t(0.03), sides=8, stage=0.6, tint=0.45)  # the axle
+    r, d, w = ROLLER_R, ROLLER_D, ROLLER_W
+    for side, group in ((-1, 5), (1, 6)):  # the two rollers, bevelled cylinders of stone
+        b.loop = group if b.detail else None
+        K.revolve(b, (cx + side * (d - w / 2), cy, az_), (side, 0.0, 0.0),
+                  [(0.0, 0.0), (r - 0.03, 0.0), (r - 0.005, 0.012), (r, 0.035), (r, w - 0.035), (r - 0.005, w - 0.012),
+                   (r - 0.03, w), (0.0, w)], "stone", sides=20 if b.detail else 8, stage=0.6, tint=0.62)
+        if b.detail:
+            fx = cx + side * (d + w / 2 + 0.004)
+            for dy, dz in ((1, 0), (0, 1)):  # an iron cross clamped on the outer face
+                b.tube_path([(t(fx), t(cy - dy * 0.15), t(az_ - dz * 0.15)), (t(fx), t(cy + dy * 0.15), t(az_ + dz * 0.15))],
+                            t(0.012), "iron", sides=5, stage=0.62)
     b.loop = None
     if not b.detail:
         return
     from mathutils import Vector
     mid = (t(cx), -t(cy), 0.0)
+    hub = Vector((0.0, -t(cy), t(az_)))
 
     def pose(time):
         tt = (time % PERIOD) / PERIOD
-        turn = Matrix.Translation(mid) @ Matrix.Rotation(math.pi * tt, 4, "Z") @ Matrix.Translation((-mid[0], -mid[1], 0.0))
-        return {1: turn, **press_matrices(tt)}
+        a = 2 * math.pi * tt
+        turn = Matrix.Translation(mid) @ Matrix.Rotation(a, 4, "Z") @ Matrix.Translation((-mid[0], -mid[1], 0.0))
+        out = {1: turn, **press_matrices((PRESS_CYCLES * tt) % 1.0)}
+        for side, group in ((-1, 5), (1, 6)):  # rolling: the roller on +x moving +y turns backwards round x
+            out[group] = turn @ Matrix.Translation(hub) @ Matrix.Rotation(-side * a * ROLLER_D / ROLLER_R, 4, "X") \
+                @ Matrix.Translation(-hub)
+        return out
     b.loop_anim = (PERIOD, pose)
     b.loop_allow = ("mill", "press beam", "press beam end", "weight", "press stack", "pier")
 

@@ -107,6 +107,10 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
 - Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).
 
+### 2026-11-30: Tłocznia oliwy: walce młyna, płynna pętla, wiata pod okapem
+- Polecenie właściciela: „Popraw walce prasy i płynność animacji bo narazie ją przerywa (w tym moździerzu); wiata wcina się w dach”.
+- Decyzja wykonawcza: przyczyna przerwy to pół obrotu na pętlę (shader wygładza ostatnią klatkę do pierwszej, walce przeskakiwały o 180°): pętla 8 s z pełnym obrotem, prasa dwa razy po 4 s. Półkuliste kamienie zastąpione walcami toczącymi się bez poślizgu, każdy w swojej grupie, z żelaznym krzyżem. Wiata obniżona (okap 1,66 m, wysoka krawędź 1,88 m) pod okap szczytu hali.
+
 ### 2026-11-30: Tłocznia oliwy: mocny docisk prasy, więcej oliwy
 - Polecenie właściciela: „Zwiększ [ruch] tłoczni, niech obciążone drewno wyraźnie i mocno go naciska. Dodaj więcej oliwy do basenu”.
 - Decyzja wykonawcza: belka leży na klocku i w pętli ściska stos do 70% wysokości z rozpłaszczeniem worków; lina i obciążnik w osobnej grupie wiszą pionowo. „Basen” odczytany jako misa młyna (widoczna z kamery): oliwa 6 cm nad dnem, z miazgi wystaje grzbiet; kadź przeniesiona na wschód od łoża, w zasięgu kamery, pełna po brzegi; oliwa w rowku łoża i na wylewce.

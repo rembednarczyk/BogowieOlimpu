@@ -529,7 +529,7 @@ func _process(_d: float) -> bool:
 		var pname: String = "olive_press_" + story
 		check(game._model(pname) != null and game._model(pname + "_lod1") != null and game._model(pname + "_ruin") != null,
 			"olive press model, far view and ruin: " + pname)
-		check(game._model_material(pname).get_shader_parameter("loop_len") == 96, "the press's mill turns in 96 frames: " + pname)
+		check(game._model_material(pname).get_shader_parameter("loop_len") == 192, "the press's mill goes round once in 192 frames: " + pname)
 	var pol: int = (game.STORE_GOODS.find("olives") + 1) * 5
 	var poi: int = (game.STORE_GOODS.find("olive_oil") + 1) * 5
 	check(game.press_slots(0, 0) == Vector4(0, 0, 0, 0) and game.press_slots(2, 0) == Vector4(pol + 2, 0, 0, 0)
