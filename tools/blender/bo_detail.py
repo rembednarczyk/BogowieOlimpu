@@ -913,12 +913,18 @@ def loom(b, x, y, along_x=True, stage=0.9, rng=None, name="loom", toward=False):
     w, d, h = (1.1, 0.35, 1.7)
     sx, sy = (w, d) if along_x else (d, w)
     b.prop(name, t(x), t(y), 0, t(x + sx), t(y + sy), t(h))
-    if not b.detail:
-        return
+
     def p(a, dd, zz):  # toward: the wall at the far side (+depth), the loom's top leaning on it
         if toward:
             dd = d + 0.045 - dd  # its top 5 mm off the plaster
         return (t(x + a), t(y + dd), t(zz)) if along_x else (t(x + dd), t(y + a), t(zz))
+    if not b.detail:  # the far view: the uprights, the beam and the warp with its cloth as one sheet
+        for a in (0.04, w - 0.04):
+            b.log(p(a, 0.28, 0.03), p(a, 0.06, h), t(0.03), sides=5, stage=stage)
+        b.log(p(0.0, 0.07, h - 0.08), p(w, 0.07, h - 0.08), t(0.035), sides=5, stage=stage)
+        sheet = lambda u, v: p(0.1 + (w - 0.2) * u, 0.075 + 0.13 * v, h - 0.1 - (h - 0.48) * v)
+        b.surface(sheet, 2, 2, "cloth", stage=stage, tint=0.5)
+        return
     for a in (0.04, w - 0.04):
         b.log(p(a, 0.28, 0.03), p(a, 0.06, h), t(0.03), sides=10, stage=stage)
     b.log(p(0.0, 0.07, h - 0.08), p(w, 0.07, h - 0.08), t(0.035), sides=12, stage=stage)  # the cloth beam

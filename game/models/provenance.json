@@ -258,6 +258,154 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, chata myśliwych: chata z desek na kamiennym cokole pod strzechą, rzeźnia z dzikiem na szubienicy, tasak w pętli pracy, czaszka dzika; historia: trofea: tablica z czaszkami dzików i skrzyżowanymi oszczepami, sieć na dziki"
  },
+ "carding_shed.glb": {
+  "building": "carding_shed",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zgrzeblarnia: magazyn wełny z cegły suszonej pod strzechą, zagroda z plecionek z owcą strzyżoną nożycami w pętli pracy, ława z grzebieniami gręplarskimi, bele runa według zapasu"
+ },
+ "carding_shed_athena.glb": {
+  "building": "carding_shed",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zgrzeblarnia: magazyn wełny z cegły suszonej pod strzechą, zagroda z plecionek z owcą strzyżoną nożycami w pętli pracy, ława z grzebieniami gręplarskimi, bele runa według zapasu; historia: ołtarzyk Ateny: ołtarz z brązową sową, opiekunką przędzalnictwa"
+ },
+ "carding_shed_athena_lod1.glb": {
+  "building": "carding_shed",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zgrzeblarnia: magazyn wełny z cegły suszonej pod strzechą, zagroda z plecionek z owcą strzyżoną nożycami w pętli pracy, ława z grzebieniami gręplarskimi, bele runa według zapasu; historia: ołtarzyk Ateny: ołtarz z brązową sową, opiekunką przędzalnictwa"
+ },
+ "carding_shed_athena_ruin.glb": {
+  "building": "carding_shed",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, zgrzeblarnia: magazyn wełny z cegły suszonej pod strzechą, zagroda z plecionek z owcą strzyżoną nożycami w pętli pracy, ława z grzebieniami gręplarskimi, bele runa według zapasu; historia: ołtarzyk Ateny: ołtarz z brązową sową, opiekunką przędzalnictwa"
+ },
+ "carding_shed_dyes.glb": {
+  "building": "carding_shed",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zgrzeblarnia: magazyn wełny z cegły suszonej pod strzechą, zagroda z plecionek z owcą strzyżoną nożycami w pętli pracy, ława z grzebieniami gręplarskimi, bele runa według zapasu; historia: farbiarnia: dwie kadzie barwnika, motki farbowanej wełny schnące na drągu"
+ },
+ "carding_shed_dyes_lod1.glb": {
+  "building": "carding_shed",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zgrzeblarnia: magazyn wełny z cegły suszonej pod strzechą, zagroda z plecionek z owcą strzyżoną nożycami w pętli pracy, ława z grzebieniami gręplarskimi, bele runa według zapasu; historia: farbiarnia: dwie kadzie barwnika, motki farbowanej wełny schnące na drągu"
+ },
+ "carding_shed_dyes_ruin.glb": {
+  "building": "carding_shed",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, zgrzeblarnia: magazyn wełny z cegły suszonej pod strzechą, zagroda z plecionek z owcą strzyżoną nożycami w pętli pracy, ława z grzebieniami gręplarskimi, bele runa według zapasu; historia: farbiarnia: dwie kadzie barwnika, motki farbowanej wełny schnące na drągu"
+ },
+ "carding_shed_lod1.glb": {
+  "building": "carding_shed",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zgrzeblarnia: magazyn wełny z cegły suszonej pod strzechą, zagroda z plecionek z owcą strzyżoną nożycami w pętli pracy, ława z grzebieniami gręplarskimi, bele runa według zapasu"
+ },
+ "carding_shed_loom.glb": {
+  "building": "carding_shed",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zgrzeblarnia: magazyn wełny z cegły suszonej pod strzechą, zagroda z plecionek z owcą strzyżoną nożycami w pętli pracy, ława z grzebieniami gręplarskimi, bele runa według zapasu; historia: krosno: krosno pionowe z ciężarkami i zaczętą tkaniną"
+ },
+ "carding_shed_loom_lod1.glb": {
+  "building": "carding_shed",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zgrzeblarnia: magazyn wełny z cegły suszonej pod strzechą, zagroda z plecionek z owcą strzyżoną nożycami w pętli pracy, ława z grzebieniami gręplarskimi, bele runa według zapasu; historia: krosno: krosno pionowe z ciężarkami i zaczętą tkaniną"
+ },
+ "carding_shed_loom_ruin.glb": {
+  "building": "carding_shed",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, zgrzeblarnia: magazyn wełny z cegły suszonej pod strzechą, zagroda z plecionek z owcą strzyżoną nożycami w pętli pracy, ława z grzebieniami gręplarskimi, bele runa według zapasu; historia: krosno: krosno pionowe z ciężarkami i zaczętą tkaniną"
+ },
+ "carding_shed_ruin.glb": {
+  "building": "carding_shed",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, zgrzeblarnia: magazyn wełny z cegły suszonej pod strzechą, zagroda z plecionek z owcą strzyżoną nożycami w pętli pracy, ława z grzebieniami gręplarskimi, bele runa według zapasu"
+ },
  "carrot_farm_old.glb": {
   "building": "carrot_farm",
   "footprint": [
@@ -3350,6 +3498,30 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, blokada drogi: belka w poprzek drogi między dwoma kamiennymi słupkami; historia: kozły: dwa kozły z desek między słupkami, czerwona chusta na żerdzi"
+ },
+ "sheep.glb": {
+  "building": "sheep",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "owca na łące: runo w trzech stanach (ostrzyżona, podrośnięta, pełna), skubie trawę w pętli"
+ },
+ "sheep_lod1.glb": {
+  "building": "sheep",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "owca na łące: runo w trzech stanach (ostrzyżona, podrośnięta, pełna), skubie trawę w pętli"
  },
  "storehouse.glb": {
   "building": "storehouse",

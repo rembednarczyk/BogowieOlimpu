@@ -524,6 +524,17 @@ func _process(_d: float) -> bool:
 		"the fishery's states: the boat in 4 stages with its timber used up, moored with fish, out")
 	check(game.water_turn(0) == 0 and game.water_turn(1) == 3 and game.water_turn(2) == 2 and game.water_turn(3) == 1,
 		"a fishery's model turns its north to the water: N, E, S, W")
+	# The carding shed and its sheep (ch. 32): stories, far views, ruins, loops; bales of fleece, the sheep's fleece.
+	for story in game.BUILDING_STORIES["carding_shed"]:
+		var cname: String = "carding_shed_" + story
+		check(game._model(cname) != null and game._model(cname + "_lod1") != null and game._model(cname + "_ruin") != null,
+			"carding shed model, far view and ruin: " + cname)
+		check(game._model_material(cname).get_shader_parameter("loop_len") == 96, "the shears and the card in 96 frames: " + cname)
+	check(game._model("sheep") != null and game._model("sheep_lod1") != null, "the sheep's model and far view")
+	check(game._model_material("sheep").get_shader_parameter("loop_len") == 96, "the sheep grazes in 96 frames")
+	check(game.sheep_slots(0.0) == Vector4(6, 0, 0, 0) and game.sheep_slots(0.5) == Vector4(11, 0, 0, 0)
+		and game.sheep_slots(1.0) == Vector4(16, 0, 0, 0), "the sheep shorn, half grown, in full fleece")
+	check("carding_shed" in game.DOOR_TO_ROAD, "the carding shed's door looks at the road")
 	# The winery (ch. 31): stories, far views, ruins, the loop; grapes in, wine out.
 	for story in game.BUILDING_STORIES["winery"]:
 		var wname: String = "winery_" + story

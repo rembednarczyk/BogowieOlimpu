@@ -63,6 +63,8 @@ def footprint(root, building):
     if building == "common_housing":
         return 2, 2
     stats = {o["id"]: o for o in json.loads((root / "data" / "building_stats.json").read_text())}
+    if stats[building]["size"] == "m":  # sheep, goats: one meadow tile (tools/blender/bo_asset.footprint)
+        return 1, 1
     w, h = stats[building]["size"].replace("×", "x").split("x")[:2]
     return int(w), int("".join(c for c in h if c.isdigit()))
 
