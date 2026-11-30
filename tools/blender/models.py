@@ -1484,7 +1484,7 @@ def goat(b, rng):
 import bo_corral as _CO
 
 
-@model("corral", "corral", "zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu")
+@model("corral", "corral", "zagroda bydła: dom pasterza z tynkowanej cegły pod dachówką, sekcja bydła w murach z bramą, żłób pod daszkiem z trzema miejscami (krowa i siano na każdym według obłożenia zagrody), kamienne koryto z wodą, dziedziniec w niskim murze z belami siana, wiatą z udźcami wołowiny według zapasu i pieńkiem rzeźnika z tasakiem w pętli pracy")
 def corral(b, rng, story=None):
     _CO.build(b, rng, story or "hera", _room)
 

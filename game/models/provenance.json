@@ -1486,7 +1486,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu"
+  "note": "zagroda bydła: dom pasterza z tynkowanej cegły pod dachówką, sekcja bydła w murach z bramą, żłób pod daszkiem z trzema miejscami (krowa i siano na każdym według obłożenia zagrody), kamienne koryto z wodą, dziedziniec w niskim murze z belami siana, wiatą z udźcami wołowiny według zapasu i pieńkiem rzeźnika z tasakiem w pętli pracy"
  },
  "corral_calf.glb": {
   "building": "corral",
@@ -1498,7 +1498,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu; historia: cielę: krowa płowa z cielęciem przy boku"
+  "note": "zagroda bydła: dom pasterza z tynkowanej cegły pod dachówką, sekcja bydła w murach z bramą, żłób pod daszkiem z trzema miejscami (krowa i siano na każdym według obłożenia zagrody), kamienne koryto z wodą, dziedziniec w niskim murze z belami siana, wiatą z udźcami wołowiny według zapasu i pieńkiem rzeźnika z tasakiem w pętli pracy; historia: cielę: krowa płowa z cielęciem przy boku"
  },
  "corral_calf_lod1.glb": {
   "building": "corral",
@@ -1510,7 +1510,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu; historia: cielę: krowa płowa z cielęciem przy boku"
+  "note": "zagroda bydła: dom pasterza z tynkowanej cegły pod dachówką, sekcja bydła w murach z bramą, żłób pod daszkiem z trzema miejscami (krowa i siano na każdym według obłożenia zagrody), kamienne koryto z wodą, dziedziniec w niskim murze z belami siana, wiatą z udźcami wołowiny według zapasu i pieńkiem rzeźnika z tasakiem w pętli pracy; historia: cielę: krowa płowa z cielęciem przy boku"
  },
  "corral_calf_ruin.glb": {
   "building": "corral",
@@ -1523,7 +1523,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu; historia: cielę: krowa płowa z cielęciem przy boku"
+  "note": "ruina po zawaleniu, zagroda bydła: dom pasterza z tynkowanej cegły pod dachówką, sekcja bydła w murach z bramą, żłób pod daszkiem z trzema miejscami (krowa i siano na każdym według obłożenia zagrody), kamienne koryto z wodą, dziedziniec w niskim murze z belami siana, wiatą z udźcami wołowiny według zapasu i pieńkiem rzeźnika z tasakiem w pętli pracy; historia: cielę: krowa płowa z cielęciem przy boku"
  },
  "corral_hera.glb": {
   "building": "corral",
@@ -1535,7 +1535,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu; historia: ołtarzyk Hery: ołtarz z glinianą krówką i misą, granaty u stóp"
+  "note": "zagroda bydła: dom pasterza z tynkowanej cegły pod dachówką, sekcja bydła w murach z bramą, żłób pod daszkiem z trzema miejscami (krowa i siano na każdym według obłożenia zagrody), kamienne koryto z wodą, dziedziniec w niskim murze z belami siana, wiatą z udźcami wołowiny według zapasu i pieńkiem rzeźnika z tasakiem w pętli pracy; historia: ołtarzyk Hery: ołtarz z glinianą krówką i misą, granaty u stóp"
  },
  "corral_hera_lod1.glb": {
   "building": "corral",
@@ -1547,7 +1547,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu; historia: ołtarzyk Hery: ołtarz z glinianą krówką i misą, granaty u stóp"
+  "note": "zagroda bydła: dom pasterza z tynkowanej cegły pod dachówką, sekcja bydła w murach z bramą, żłób pod daszkiem z trzema miejscami (krowa i siano na każdym według obłożenia zagrody), kamienne koryto z wodą, dziedziniec w niskim murze z belami siana, wiatą z udźcami wołowiny według zapasu i pieńkiem rzeźnika z tasakiem w pętli pracy; historia: ołtarzyk Hery: ołtarz z glinianą krówką i misą, granaty u stóp"
  },
  "corral_hera_ruin.glb": {
   "building": "corral",
@@ -1560,7 +1560,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu; historia: ołtarzyk Hery: ołtarz z glinianą krówką i misą, granaty u stóp"
+  "note": "ruina po zawaleniu, zagroda bydła: dom pasterza z tynkowanej cegły pod dachówką, sekcja bydła w murach z bramą, żłób pod daszkiem z trzema miejscami (krowa i siano na każdym według obłożenia zagrody), kamienne koryto z wodą, dziedziniec w niskim murze z belami siana, wiatą z udźcami wołowiny według zapasu i pieńkiem rzeźnika z tasakiem w pętli pracy; historia: ołtarzyk Hery: ołtarz z glinianą krówką i misą, granaty u stóp"
  },
  "corral_lod1.glb": {
   "building": "corral",
@@ -1572,7 +1572,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu"
+  "note": "zagroda bydła: dom pasterza z tynkowanej cegły pod dachówką, sekcja bydła w murach z bramą, żłób pod daszkiem z trzema miejscami (krowa i siano na każdym według obłożenia zagrody), kamienne koryto z wodą, dziedziniec w niskim murze z belami siana, wiatą z udźcami wołowiny według zapasu i pieńkiem rzeźnika z tasakiem w pętli pracy"
  },
  "corral_ruin.glb": {
   "building": "corral",
@@ -1585,7 +1585,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu"
+  "note": "ruina po zawaleniu, zagroda bydła: dom pasterza z tynkowanej cegły pod dachówką, sekcja bydła w murach z bramą, żłób pod daszkiem z trzema miejscami (krowa i siano na każdym według obłożenia zagrody), kamienne koryto z wodą, dziedziniec w niskim murze z belami siana, wiatą z udźcami wołowiny według zapasu i pieńkiem rzeźnika z tasakiem w pętli pracy"
  },
  "corral_yoke.glb": {
   "building": "corral",
@@ -1597,7 +1597,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu; historia: jarzmo: radło z żelaznym lemieszem i jarzmo na dwóch kamieniach, zwój liny"
+  "note": "zagroda bydła: dom pasterza z tynkowanej cegły pod dachówką, sekcja bydła w murach z bramą, żłób pod daszkiem z trzema miejscami (krowa i siano na każdym według obłożenia zagrody), kamienne koryto z wodą, dziedziniec w niskim murze z belami siana, wiatą z udźcami wołowiny według zapasu i pieńkiem rzeźnika z tasakiem w pętli pracy; historia: jarzmo: radło z żelaznym lemieszem i jarzmo na dwóch kamieniach, zwój liny"
  },
  "corral_yoke_lod1.glb": {
   "building": "corral",
@@ -1609,7 +1609,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu; historia: jarzmo: radło z żelaznym lemieszem i jarzmo na dwóch kamieniach, zwój liny"
+  "note": "zagroda bydła: dom pasterza z tynkowanej cegły pod dachówką, sekcja bydła w murach z bramą, żłób pod daszkiem z trzema miejscami (krowa i siano na każdym według obłożenia zagrody), kamienne koryto z wodą, dziedziniec w niskim murze z belami siana, wiatą z udźcami wołowiny według zapasu i pieńkiem rzeźnika z tasakiem w pętli pracy; historia: jarzmo: radło z żelaznym lemieszem i jarzmo na dwóch kamieniach, zwój liny"
  },
  "corral_yoke_ruin.glb": {
   "building": "corral",
@@ -1622,7 +1622,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, zagroda bydła: obora z cegły mułowej pod strzechą z szerokimi drzwiami, wybieg z żerdzi z krową przy żłobie z sianem (je i macha ogonem w pętli pracy), kamienne koryto z wodą, stóg siana na tyczce, wiata z udźcami wołowiny według zapasu; historia: jarzmo: radło z żelaznym lemieszem i jarzmo na dwóch kamieniach, zwój liny"
+  "note": "ruina po zawaleniu, zagroda bydła: dom pasterza z tynkowanej cegły pod dachówką, sekcja bydła w murach z bramą, żłób pod daszkiem z trzema miejscami (krowa i siano na każdym według obłożenia zagrody), kamienne koryto z wodą, dziedziniec w niskim murze z belami siana, wiatą z udźcami wołowiny według zapasu i pieńkiem rzeźnika z tasakiem w pętli pracy; historia: jarzmo: radło z żelaznym lemieszem i jarzmo na dwóch kamieniach, zwój liny"
  },
  "dairy.glb": {
   "building": "dairy",

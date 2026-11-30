@@ -28,23 +28,31 @@ import bo_sculpt as K
 from bo_detail import t
 from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
-ROOM = (0.4, 0.4, 3.4, 2.4)  # the byre's walls (m)
 WALL_Z, WALL_H = 0.3, 2.1
-DOOR = (1.2, 1.4, 1.9)  # from its front's west end: x 1.6-3.0 m, wide for the cattle
-YARD = (4.5, 0.4, 7.8, 5.0)  # the yard inside its rails (m)
-COW = (5.75, 2.2)  # the cow in the yard: its body's centre, heading east to the manger
-MANGER = (7.15, 7.68, 1.55, 2.85)  # x0, x1, y0, y1
-SHADE = (0.3, 1.5, 4.9, 6.3)  # the meat's lean-to: x0, x1, y0, y1
-STACK = (3.9, 6.0)  # the haystack's pole
+HOUSE = (0.4, 0.4, 3.6, 2.6)  # the herdsman's house's walls (m): x, y, w, d
+DOOR = (2.0, 1.0, 1.9)  # from its front's west end: x 2.4-3.4 m
+PEN = (4.35, 0.4, 7.65, 4.5)  # the cattle's section: x0, y0, x1, y1 of its walls (owner 2026-11-30: a walled
+# section of the building, as in the drawing he sent)
+GATE = (6.1, 7.0)  # the gate in the pen's front wall
+POSTS = (5.55, 6.45)  # the lean-to's posts, between the places at the manger
+STALLS = (5.1, 6.0, 6.9)  # the three places at the manger (x of each cow)
+COW_Y = 2.45  # the cows' bodies' centre, heading north to the manger
+PEN_SCALE = 0.85
+TROUGH = (4.75, 5.85, 3.38, 3.98)
+YARD_X1 = 4.1  # the courtyard's east wall
+SHADE = (0.55, 2.1, 3.7, 5.05)  # the meat's lean-to: x0, x1, y0, y1
+BALES = (0.62, 5.5)
+BLOCK = (1.5, 6.95, 0.62)  # the butcher's block (x, y, its top)
 PERIOD = 4.0
 COATS = {"brown": "cattle_brown", "black": "cattle_black", "fawn": "cattle_fawn"}
 
 # A head's proportions (m, s = 1): the body's centre height, half length, half height (above, below), half width;
 # the neck's root (along, up from the body's centre), the poll (along, up); the face's length and its tilt down.
-COW_SHAPE = dict(bz=0.8, L=0.62, Hu=0.27, Hd=0.31, W=0.3, root=(0.5, -0.02), poll=(1.0, 0.16), face=0.48, tilt=1.0,
-                 legs=(0.44, 0.19), horn=0.18)
-BULL_SHAPE = dict(bz=0.84, L=0.66, Hu=0.3, Hd=0.33, W=0.35, root=(0.52, 0.0), poll=(0.98, 0.1), face=0.46, tilt=1.0,
-                  legs=(0.46, 0.22), horn=0.13)
+COW_SHAPE = dict(bz=0.92, L=0.78, Hu=0.3, Hd=0.33, W=0.32, root=(0.62, 0.06), poll=(1.16, 0.26), face=0.52, tilt=1.05,
+                 legs=(0.56, 0.19), horn=0.16)  # owner 2026-11-30: a body as long as a cow's (1.6 m), not a deer's
+BULL_SHAPE = dict(bz=0.96, L=0.84, Hu=0.33, Hd=0.37, W=0.4, root=(0.66, 0.1), poll=(1.14, 0.24), face=0.54, tilt=1.0,
+                  legs=(0.58, 0.23), horn=0.17)
+MEADOW_SCALE = 0.82  # a head of cattle on its 2 m tile of meadow
 
 
 def _unit(v):
@@ -109,7 +117,7 @@ def cattle(b, x, y, z=0.0, ang=0.0, s=1.0, coat="cattle_brown", kind="cow", neck
         chest = 0.5 + 0.5 * a
         deep = Hu if e > 0 else Hd * (0.92 + 0.12 * chest)
         wide = W * (0.92 + 0.1 * chest)
-        n = 2.5
+        n = 3.0  # boxy: a straight back, flat flanks
         return s / ((abs(a) / L) ** n + (abs(e) / deep) ** n + (abs(f) / wide) ** n) ** (1.0 / n)
     K.blob(b, at(0.0, 0.0, bz), fwd, up, side, body, coat, rings=rings, segs=segs, tint=0.5)
     if kind == "bull":  # the crest of muscle over the withers and the shoulders
@@ -117,11 +125,11 @@ def cattle(b, x, y, z=0.0, ang=0.0, s=1.0, coat="cattle_brown", kind="cow", neck
                lambda a, e, f: s / math.sqrt((a / 0.34) ** 2 + (e / 0.15) ** 2 + (f / 0.25) ** 2), coat,
                rings=10 if b.detail else 4, segs=14 if b.detail else 6, tint=0.45)
     if kind == "cow":  # the udder between the hind legs, four teats
-        K.blob(b, at(-0.3, 0.0, bz - Hd + 0.02), fwd, up, side,
+        K.blob(b, at(-0.44, 0.0, bz - Hd + 0.02), fwd, up, side,
                lambda a, e, f: s / math.sqrt((a / 0.13) ** 2 + (e / 0.1) ** 2 + (f / 0.11) ** 2), "hide",
                rings=8 if b.detail else 3, segs=10 if b.detail else 4, tint=0.9)
         if b.detail:
-            for du in (-0.35, -0.24):
+            for du in (-0.5, -0.38):
                 for dv in (-0.05, 0.05):
                     p0, p1 = at(du, dv, bz - Hd - 0.04), at(du, dv, bz - Hd - 0.1)
                     b.tube_path([tuple(t(c) for c in p0), tuple(t(c) for c in p1)], t(0.012 * s), "hide", sides=5,
@@ -129,14 +137,14 @@ def cattle(b, x, y, z=0.0, ang=0.0, s=1.0, coat="cattle_brown", kind="cow", neck
     # The legs: the forelegs straight with a knee, the hind ones bent back at the hock; thick to the knee, then the
     # slim cannon to the fetlock and the split hoof.
     fl, dv0 = sh["legs"]
-    lr = 0.04 * s * (1.15 if kind == "bull" else 1.0)
+    lr = 0.045 * s * (1.2 if kind == "bull" else 1.0)
     for du, dv, hind in ((fl, dv0, False), (fl, -dv0, False), (-fl, dv0, True), (-fl, -dv0, True)):
         if hind:
-            path = [(du + 0.06, bz - 0.12), (du - 0.06, 0.5), (du - 0.1, 0.44), (du - 0.04, 0.12), (du - 0.02, 0.06)]
+            path = [(du + 0.06, bz - 0.05), (du - 0.07, 0.52), (du - 0.1, 0.45), (du - 0.04, 0.12), (du - 0.02, 0.06)]
         else:
-            path = [(du, bz - 0.12), (du + 0.02, 0.4), (du, 0.35), (du + 0.02, 0.12), (du + 0.03, 0.06)]
+            path = [(du, bz - 0.05), (du + 0.02, 0.42), (du, 0.36), (du + 0.02, 0.12), (du + 0.03, 0.06)]
         pts = [at(u, dv, h) for u, h in path]
-        limb(b, pts, [lr * 2.1, lr * 1.3, lr * 1.2, lr * 0.95, lr * 1.0], coat, tint=0.45, fine=b.detail)  # the
+        limb(b, pts, [lr * 2.8, lr * 1.45, lr * 1.25, lr * 0.95, lr * 1.0], coat, tint=0.45, fine=b.detail)  # the
         # forearm or the gaskin thick, the knee or the hock, the slim cannon, the fetlock
         hu = path[-1][0] + 0.01
         for k in ((-1, 1) if b.detail else (0,)):  # the hoof, split in two claws
@@ -156,12 +164,12 @@ def cattle(b, x, y, z=0.0, ang=0.0, s=1.0, coat="cattle_brown", kind="cow", neck
            rings=5 if b.detail else 3, segs=7 if b.detail else 4, tint=0.15)
     # The neck, from the chest up and forward to the poll; a dewlap hanging under it (neck_group).
     b.loop = neck_group if b.detail else None
-    nr = at(sh["root"][0] - 0.12, 0.0, bz + sh["root"][1] + 0.02)
+    nr = at(sh["root"][0] - 0.2, 0.0, bz + sh["root"][1] - 0.08)  # deep in the chest: the neck grows out of it
     pl = at(sh["poll"][0] - 0.08, 0.0, bz + sh["poll"][1] - 0.04)
     nax = _unit(tuple(pl[k] - nr[k] for k in range(3)))
     nup = _unit((-nax[0] * nax[2], -nax[1] * nax[2], nax[0] ** 2 + nax[1] ** 2))
     dn = math.sqrt(sum((pl[k] - nr[k]) ** 2 for k in range(3)))
-    thick = (0.24, 0.2) if kind == "bull" else (0.19, 0.15)
+    thick = (0.27, 0.24) if kind == "bull" else (0.19, 0.16)
     K.blob(b, tuple((nr[k] + pl[k]) / 2 for k in range(3)), nax, nup, side,
            lambda a, e, f: 1.0 / math.sqrt((a / (dn * 0.68)) ** 2 + (e / (thick[0] * s)) ** 2 + (f / (thick[1] * s)) ** 2),
            coat, rings=10 if b.detail else 4, segs=14 if b.detail else 6, tint=0.5)
@@ -182,7 +190,8 @@ def cattle(b, x, y, z=0.0, ang=0.0, s=1.0, coat="cattle_brown", kind="cow", neck
 
     def face(a, e, f):  # long, the forehead broad and flat, narrowing a little to a broad muzzle
         taper = 1.0 - 0.2 * max(a, 0.0)
-        return s / math.sqrt((a / (F * 0.5)) ** 2 + (e / (0.105 * taper)) ** 2 + (f / (0.11 * taper)) ** 2)
+        broad = 1.15 if kind == "bull" else 1.0  # a bull's forehead broad and curly
+        return s / math.sqrt((a / (F * 0.5)) ** 2 + (e / (0.12 * taper * broad)) ** 2 + (f / (0.13 * taper * broad)) ** 2)
     K.blob(b, hc, hax, hup, side, face, coat, rings=12 if b.detail else 4, segs=14 if b.detail else 6, tint=0.5)
 
     def on_face(along, upv, across):  # a point in the face's frame (m from its centre)
@@ -205,18 +214,18 @@ def cattle(b, x, y, z=0.0, ang=0.0, s=1.0, coat="cattle_brown", kind="cow", neck
         return
     H = sh["horn"]
     for k in (-1, 1):  # a horn from the poll: out to the side, then up and a little forward (a bull's short, thick)
-        if kind == "bull":
-            ctrl = [(-0.03, 0.0, 0.07), (-0.03, 0.02, 0.07 + H * 0.6), (0.0, 0.07, 0.07 + H * 0.95),
-                    (0.04, 0.11, 0.07 + H)]
-        else:
-            ctrl = [(-0.03, 0.0, 0.07), (-0.02, 0.03, 0.07 + H * 0.5), (0.01, 0.1, 0.07 + H * 0.85),
-                    (0.05, 0.17, 0.07 + H * 0.95)]
+        if kind == "bull":  # out to the side and forward, short and thick
+            ctrl = [(-0.03, 0.02, 0.09), (0.0, 0.04, 0.09 + H * 0.7), (0.05, 0.08, 0.09 + H * 0.95),
+                    (0.1, 0.12, 0.09 + H * 0.85)]
+        else:  # a lyre: out, then up, the tips turned in a little
+            ctrl = [(-0.03, 0.02, 0.09), (-0.01, 0.05, 0.09 + H * 0.6), (0.02, 0.05 + H * 0.6, 0.09 + H * 0.9),
+                    (0.05, 0.05 + H * 1.05, 0.09 + H * 0.7)]
         pts = []
         for du, dz, dvs in ctrl:
             pts.append((poll[0] + (du * ca - k * dvs * sa) * s, poll[1] + (du * sa + k * dvs * ca) * s, poll[2] + dz * s))
-        base_r = (0.045 if kind == "bull" else 0.032) * s
+        base_r = (0.05 if kind == "bull" else 0.034) * s
         if b.detail:
-            limb(b, pts, [base_r, base_r * 0.8, base_r * 0.5, base_r * 0.15], "horn", tint=0.65)
+            limb(b, pts, [base_r, base_r * 0.8, base_r * 0.5, base_r * 0.15], "horn", tint=0.85)
         else:
             limb(b, [pts[0], pts[-1]], [base_r, base_r * 0.4], "horn", tint=0.65, fine=False)
     b.loop = None
@@ -250,9 +259,9 @@ def cattle_model(b, rng, coat="brown"):
     (groups 1 and 3: the neck down, the head turned up at the poll, a bite, up again; 4 s), its tail swishing
     (group 2)."""
     kind = "bull" if coat == "bull" else "cow"
-    x, y = 0.74, 1.0
-    b.prop("cattle", t(0.06), t(y - 0.38), 0, t(1.98), t(y + 0.38), t(1.4))
-    cattle(b, x, y, coat=COATS.get(coat, "cattle_black"), kind=kind, neck_group=1, tail_group=2, head_group=3)
+    x, y, S = 0.8, 1.0, MEADOW_SCALE
+    b.prop("cattle", t(0.02), t(y - 0.45), 0, t(1.98), t(y + 0.45), t(1.4))
+    cattle(b, x, y, s=S, coat=COATS.get(coat, "cattle_black"), kind=kind, neck_group=1, tail_group=2, head_group=3)
     D.grass(b, rng, 14)
     if not b.detail:
         return
@@ -260,110 +269,149 @@ def cattle_model(b, rng, coat="brown"):
     def pose(time):
         tt = (time % PERIOD) / PERIOD
         down = (0.5 - 0.5 * math.cos(2 * math.pi * tt)) + 0.04 * math.sin(10 * math.pi * tt) * (tt > 0.35) * (tt < 0.65)
-        neck, head = graze_matrices(x, y, 0.0, 1.0, kind, down)
-        return {1: neck, 2: tail_matrix(x, y, 0.0, 1.0, kind, 0.3 * math.sin(4 * math.pi * tt)), 3: head}
+        neck, head = graze_matrices(x, y, 0.0, S, kind, down)
+        return {1: neck, 2: tail_matrix(x, y, 0.0, S, kind, 0.3 * math.sin(4 * math.pi * tt)), 3: head}
     b.loop_anim = (PERIOD, pose)
     b.loop_allow = ("cattle",)
 
 
-def byre(b, rng, wall):
-    x, y, w, d = ROOM
+def house(b, rng, wall):
+    """The herdsman's house in the north-west: plastered mudbrick under terracotta, the door south to the path."""
+    x, y, w, d = HOUSE
     D.footing(b, x - 0.05, y - 0.05, w + 0.1, d + 0.1, h=WALL_Z, rng=rng)
-    wall(b, rng, x, y, w, d, WALL_Z, WALL_H, thick=0.4, doors=[("s", DOOR[0], DOOR[1], DOOR[2])],
+    wall(b, rng, x, y, w, d, WALL_Z, WALL_H, thick=0.38, plaster="plaster", doors=[("s", DOOR[0], DOOR[1], DOOR[2])],
          windows=[("w", "mid", 0.4, 1.2, 0.35)])
-    D.thatch_roof(b, x, y, w, d, WALL_Z + WALL_H, 1.1 * D.ROOF_STEEP, rng, hip=0.4, overhang=0.35)
-    dx = x + DOOR[0]  # stepping stones from the door to the road (south)
+    D.tiled_roof(b, x, y, w, d, WALL_Z + WALL_H, 0.75 * D.ROOF_STEEP, rng, along_x=True, overhang=0.3,
+                 tiles="roof_tile")
+    dx = x + DOOR[0]  # stepping stones from the door to the road (south), through the courtyard's gate
     b.solid("path", t(dx - 0.05), t(y + d + 0.05), 0, t(dx + DOOR[1] + 0.05), t(7.98), t(0.11), block="path")
     g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " path")
     yy = y + d + 0.12
     while yy < 7.75:
-        for cx in (dx + g.uniform(0.04, 0.14), dx + 0.72 + g.uniform(0.0, 0.1)):
-            b.cbox(t(cx), t(yy), 0, t(g.uniform(0.5, 0.58)), t(0.4), t(0.11), t(0.03), "stone", stage=0.1,
+        for cx in (dx + g.uniform(0.02, 0.1), dx + 0.5 + g.uniform(0.0, 0.06)):
+            b.cbox(t(cx), t(yy), 0, t(g.uniform(0.4, 0.46)), t(0.4), t(0.11), t(0.03), "stone", stage=0.1,
                    tint=g.uniform(0.35, 0.65))
         yy += 0.5
 
 
-def rails(b, runs, g, h=1.25, name="rails"):
-    """Post-and-rail fencing: posts every 1.1 m, two split rails between them (the far view the same, coarser)."""
-    for k, ((ax, ay), (bx, by)) in enumerate(runs):
-        L = math.hypot(bx - ax, by - ay)
-        n = max(2, int(L / 1.1) + 1)
-        lo_x, hi_x, lo_y, hi_y = min(ax, bx) - 0.06, max(ax, bx) + 0.06, min(ay, by) - 0.06, max(ay, by) + 0.06
-        if ax == bx:
-            lo_y, hi_y = lo_y + 0.12, hi_y - 0.12
-        b.prop("%s %d" % (name, k), t(lo_x), t(lo_y), 0, t(hi_x), t(hi_y), t(h + 0.05))
-        for i in range(n):
-            f = i / (n - 1)
-            sx, sy = ax + (bx - ax) * f, ay + (by - ay) * f
-            b.log((t(sx), t(sy), 0), (t(sx), t(sy), t(h + 0.03)), t(0.055), sides=7 if b.detail else 4, stage=0.5,
-                  tint=g.uniform(0.35, 0.55))
-        for zz in (0.55, 1.05):
-            b.log((t(ax), t(ay), t(zz)), (t(bx), t(by), t(zz + g.uniform(-0.03, 0.03))), t(0.04),
-                  sides=6 if b.detail else 4, stage=0.55, tint=g.uniform(0.4, 0.6))
+def low_wall(b, rng, x, y, length, axis, h, thick=0.26, outward=1, name="low wall"):
+    """A free-standing mudbrick wall `h` high, plastered on both faces, a stone coping (the pen's and the courtyard's)."""
+    w = D.Wall(x, y, length, axis, WALL_Z * 0.0, h, thick, outward=outward)
+    D.brick_wall(b, w, rng, part="mudbrick", stage=(0.08, 0.5), plaster="plaster", block=None, both=True)
+    if not b.detail:  # the far view: the coping as near (brick_wall lays it only in the close view)
+        w.put_c(b, -0.02, -0.04, h, length + 0.04, thick + 0.08, 0.06, 0.015, "stone", stage=0.5)
 
 
 @makes("straw", "water")
-def yard(b, rng):
-    """East of the byre: a yard of post-and-rail fencing, a gate gap to the front; inside a cow at a hay manger on
-    the east rails (groups 1 and 3: it eats; group 2: its tail swishes) and a stone trough of water."""
-    x0, y0, x1, y1 = YARD
-    g = random.Random(b.name.replace("_lod1", "") + " yard")
-    rails(b, [((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x0, y0), (x0, y1)), ((x0, y1), (x0 + 1.3, y1)),
-              ((x0 + 2.4, y1), (x1, y1))], g)
-    mx0, mx1, my0, my1 = MANGER  # the manger: a slatted rack over a box on four legs, hay in it
-    b.prop("manger", t(mx0), t(my0), 0, t(mx1), t(my1), t(1.15))
-    for xx in (mx0 + 0.05, mx1 - 0.05):
-        for yy in (my0 + 0.05, my1 - 0.05):
-            b.log((t(xx), t(yy), 0), (t(xx), t(yy), t(1.1)), t(0.035), sides=6, stage=0.5, tint=0.42)
-    b.box(t(mx0), t(my0), t(0.45), t(mx1 - mx0), t(my1 - my0), t(0.22), "wood", stage=0.52, tint=0.5)
-    with b.making("straw"):
-        b.box(t(mx0 + 0.04), t(my0 + 0.04), t(0.67), t(mx1 - mx0 - 0.08), t(my1 - my0 - 0.08), t(0.12), "hay",
-              stage=0.95, tint=0.55)
-    for k in range(9 if b.detail else 0):  # the rack's slats, leaning out over the box
-        yy = my0 + 0.1 + k * (my1 - my0 - 0.2) / 8
-        b.log((t(mx0 + 0.1), t(yy), t(0.68)), (t(mx0 - 0.02), t(yy), t(1.08)), t(0.014), sides=4, stage=0.55, tint=0.45)
-    if b.detail:
-        b.log((t(mx0 - 0.02), t(my0 + 0.05), t(1.08)), (t(mx0 - 0.02), t(my1 - 0.05), t(1.08)), t(0.025), sides=5,
+def pen(b, rng):
+    """The cattle's section in the north-east: plastered walls, high at the back and at the manger, a gate in the
+    south wall; a lean-to of terracotta over the manger on two posts; three places at the manger, a cow in each
+    while the herdsman holds one there (slot 2: 1-3 head, gdext `penned`), hay put in its part of the manger with it
+    (owner 2026-11-30: the hay by how full the pen is); a stone trough of water."""
+    x0, y0, x1, y1 = PEN
+    T = 0.3
+    low_wall(b, rng, x0, y0, x1 - x0, "x", 2.4, thick=T, name="pen back")  # the back, under the lean-to
+    for xx, out in ((x0, 1), (x1, -1)):  # the sides: high under the lean-to, then low
+        low_wall(b, rng, xx, y0 + T, 1.0, "y", 1.95, thick=T, outward=out)
+        low_wall(b, rng, xx, y0 + T + 1.0, y1 - y0 - 2 * T - 1.0, "y", 1.3, thick=T, outward=out)
+    gx0, gx1 = GATE
+    low_wall(b, rng, x0, y1, gx0 - x0, "x", 1.3, thick=T, outward=-1)  # the front, the gate in it
+    low_wall(b, rng, gx1, y1, x1 - gx1, "x", 1.3, thick=T, outward=-1)
+    for k, gx in enumerate((gx0 + 0.04, gx1 - 0.04)):  # the gate posts, the gate swung open inwards
+        b.prop("gate post %d" % k, t(gx - 0.05), t(y1 - T - 0.12), 0, t(gx + 0.05), t(y1 - T - 0.01), t(1.45))
+        b.log((t(gx), t(y1 - T - 0.065), 0), (t(gx), t(y1 - T - 0.065), t(1.4)), t(0.045), sides=7 if b.detail else 4, stage=0.5,
+              tint=0.4)
+    gl = gx1 - gx0 - 0.12  # the gate: a frame of rails, open against the front wall inside
+    b.prop("gate", t(gx0 - gl - 0.02), t(y1 - T - 0.2), t(0.15), t(gx0 - 0.06), t(y1 - T - 0.12), t(1.2))
+    for zz in (0.25, 0.7, 1.15):
+        b.log((t(gx0 - 0.08), t(y1 - T - 0.16), t(zz)), (t(gx0 - gl), t(y1 - T - 0.16), t(zz)), t(0.03), sides=5,
               stage=0.55, tint=0.45)
-    # The stone trough by the south rails, water in it.
-    tx0, tx1, ty0, ty1 = 5.3, 6.7, 4.35, 4.8
+    for xx in (gx0 - 0.1, gx0 - gl * 0.5, gx0 - gl + 0.02):
+        b.log((t(xx), t(y1 - T - 0.16), t(0.18)), (t(xx), t(y1 - T - 0.16), t(1.18)), t(0.028), sides=5, stage=0.55,
+              tint=0.45)
+    # The lean-to over the manger, from the back wall down to two posts.
+    ly = y0 + T + 1.0
+    for px in POSTS:
+        b.prop("lean-to post %.2f" % px, t(px - 0.06), t(ly - 0.08), 0, t(px + 0.06), t(ly + 0.04), t(1.83))
+        b.log((t(px), t(ly - 0.02), 0), (t(px), t(ly - 0.02), t(1.84)), t(0.055), sides=7 if b.detail else 4,
+              stage=0.5, tint=0.4)
+    b.prop("lean-to beam", t(x0 + T), t(ly - 0.08), t(1.83), t(x1 - T), t(ly + 0.04), t(1.95))
+    b.log((t(x0 + T), t(ly - 0.02), t(1.89)), (t(x1 - T), t(ly - 0.02), t(1.89)), t(0.05), sides=7 if b.detail else 4,
+          stage=0.55, tint=0.45)
+    D.shed_roof(b, x0 + T, y0 + T, x1 - x0 - 2 * T, 1.0, 1.95, 2.4, rng, falls="s", overhang=0.15, gable="plaster",
+                tiles="roof_tile")
+    # The manger along the back wall: a trough of boards on legs, hay in it at each place.
+    mx0, mx1, my0, my1 = x0 + T + 0.05, x1 - T - 0.05, y0 + T + 0.03, y0 + T + 0.45
+    b.prop("manger", t(mx0), t(my0), 0, t(mx1), t(my1), t(0.72))
+    for xx in (mx0 + 0.06, (mx0 + mx1) / 2, mx1 - 0.06):
+        for yy in (my0 + 0.06, my1 - 0.06):
+            b.log((t(xx), t(yy), 0), (t(xx), t(yy), t(0.45)), t(0.03), sides=5, stage=0.5, tint=0.4)
+    b.box(t(mx0), t(my0), t(0.45), t(mx1 - mx0), t(my1 - my0), t(0.06), "wood", stage=0.52, tint=0.5)
+    for yy in (my0, my1 - 0.04):
+        b.box(t(mx0), t(yy), t(0.45), t(mx1 - mx0), t(0.04), t(0.25), "wood", stage=0.52, tint=0.45)
+    code = __import__("bo_goods").code("meat")
+    for k, cx in enumerate(STALLS):
+        b.store, b.store_good = (2, code, k + 1), True  # hay at this place while a cow stands at it
+        with b.making("straw"):
+            b.lathe(t(cx), t((my0 + my1) / 2), t(0.5), [(t(0.3), 0), (t(0.28), t(0.1)), (t(0.16), t(0.2)), (t(0.0), t(0.23))],
+                    "hay", sides=12 if b.detail else 5, stage=0.95, tint=0.55,
+                    shape=(lambda a: 1.0 + 0.08 * math.sin(5 * a)) if b.detail else None)
+            if b.detail:  # wisps hanging over the manger's edge
+                for j in range(5):
+                    sx = cx - 0.2 + j * 0.1
+                    b.tube_path([(t(sx), t(my1 - 0.02), t(0.69)), (t(sx + 0.02), t(my1 + 0.04), t(0.62))], t(0.006),
+                                "hay", sides=3, stage=0.95, tint=0.6)
+        b.prop("pen cow %d" % k, t(cx - 0.33), t(COW_Y - 1.3), 0, t(cx + 0.33), t(COW_Y + 0.82), t(1.35))
+        cattle(b, cx, COW_Y, ang=-math.pi / 2, s=PEN_SCALE, coat=("cattle_brown", "cattle_black", "cattle_fawn")[k],
+               kind="cow")
+    b.store, b.store_good = None, True
+    # The stone trough by the front wall, water in it.
+    tx0, tx1, ty0, ty1 = TROUGH
     b.prop("water trough", t(tx0), t(ty0), 0, t(tx1), t(ty1), t(0.5))
     b.cbox(t(tx0), t(ty0), 0, t(tx1 - tx0), t(ty1 - ty0), t(0.48), t(0.03), "stone", stage=0.5, tint=0.5)
     with b.making("water"):
         b.box(t(tx0 + 0.07), t(ty0 + 0.07), t(0.42), t(tx1 - tx0 - 0.14), t(ty1 - ty0 - 0.14), t(0.065), "water",
               stage=0.95, tint=0.5)
-    cx, cy = COW
-    b.prop("yard cow", t(cx - 0.8), t(cy - 0.38), 0, t(cx + 1.38), t(cy + 0.38), t(1.4))
-    cattle(b, cx, cy, coat="cattle_brown", kind="cow", neck_group=1, tail_group=2, head_group=3)
+
+
+def courtyard(b, rng):
+    """In front of the house: a low plastered wall round the courtyard, a gap for the path."""
+    x0, x1 = 0.3, YARD_X1
+    low_wall(b, rng, x0, HOUSE[1] + HOUSE[3] + 0.4, 7.7 - (HOUSE[1] + HOUSE[3] + 0.4), "y", 0.85)
+    px0 = HOUSE[0] + DOOR[0] - 0.12
+    px1 = HOUSE[0] + DOOR[0] + DOOR[1] + 0.12
+    low_wall(b, rng, x0 + 0.26, 7.7, px0 - x0 - 0.26, "x", 0.85, outward=-1)
+    low_wall(b, rng, px1, 7.7, x1 - px1, "x", 0.85, outward=-1)
+    low_wall(b, rng, x1 - 0.26, PEN[3] + 0.05, 7.7 - 0.26 - PEN[3] - 0.05, "y", 0.85)
 
 
 @makes("straw")
-def haystack(b, rng):
-    """In front of the yard, east of the path: a haystack built round a pole, a cone on a broad base, its top bound."""
-    sx, sy = STACK
-    b.prop("haystack", t(sx - 0.85), t(sy - 0.85), 0, t(sx + 0.85), t(sy + 0.85), t(2.6))
+def hay_bales(b, rng):
+    """Bales of hay stacked against the courtyard's west wall: the herd's fodder."""
+    g = random.Random(b.name.replace("_lod1", "") + " bales")
+    bx, by = BALES
+    b.prop("hay bales", t(bx), t(by), 0, t(bx + 0.62), t(by + 1.32), t(0.86))
     with b.making("straw"):
-        b.lathe(t(sx), t(sy), 0, [(t(0.7), 0), (t(0.82), t(0.5)), (t(0.75), t(1.2)), (t(0.5), t(1.8)), (t(0.18), t(2.15)),
-                                  (t(0.0), t(2.25))], "hay", sides=18 if b.detail else 6, stage=0.9, tint=0.55,
-                shape=(lambda a: 1.0 + 0.04 * math.sin(7 * a)) if b.detail else None, smooth=1 if b.detail else 0)
-    b.log((t(sx), t(sy), t(2.1)), (t(sx), t(sy), t(2.55)), t(0.04), sides=6, stage=0.92, tint=0.4)  # the pole's top
-    if b.detail:
-        b.lathe(t(sx), t(sy), t(2.12), [(t(0.12), 0), (t(0.12), t(0.05)), (t(0.0), t(0.05))], "rope", sides=10,
-                stage=0.93, tint=0.5)
+        for k, (dx, dy, dz) in enumerate(((0.0, 0.0, 0.0), (0.0, 0.66, 0.0), (0.02, 0.33, 0.42))):
+            b.cbox(t(bx + dx + 0.01), t(by + dy + 0.01), t(dz), t(0.58), t(0.64), t(0.42), t(0.04), "hay", stage=0.9,
+                   tint=g.uniform(0.45, 0.65))
+            if b.detail:  # the two cords round each bale
+                for f in (0.3, 0.7):
+                    yy = by + dy + 0.01 + 0.64 * f
+                    b.box(t(bx + dx), t(yy - 0.008), t(dz + 0.42), t(0.6), t(0.016), t(0.006), "rope", stage=0.92)
 
 
 @makes("food")
 def shade(b, rng):
-    """West of the path: a tiled lean-to on four posts, a beam under it, the haunches of beef hanging from
-    it in the shade, one a load waiting for the cart (up to 5: slot 0 loads 1-4, slot 1 the fifth;
+    """In the courtyard, west of the path: a tiled lean-to on four posts, a beam under it, the haunches of beef hanging
+    from it in the shade, one a load waiting for the cart (up to 5: slot 0 loads 1-4, slot 1 the fifth;
     data/production.json storage_loads)."""
     x0, x1, y0, y1 = SHADE
     for xx in (x0 + 0.08, x1 - 0.08):
         for yy, hh in ((y0 + 0.08, 1.9), (y1 - 0.08, 2.3)):
             b.prop("shade post %.1f %.1f" % (xx, yy), t(xx - 0.06), t(yy - 0.06), 0, t(xx + 0.06), t(yy + 0.06), t(hh))
             b.log((t(xx), t(yy), 0), (t(xx), t(yy), t(hh)), t(0.05), sides=7 if b.detail else 4, stage=0.5, tint=0.4)
-    D.shed_roof(b, x0, y0, x1 - x0, y1 - y0, 1.9, 2.3, rng, falls="n", overhang=0.15, gable="wood", tiles="roof_tile")  # high to
-    # the front: the meat under it in sight of the camera
+    D.shed_roof(b, x0, y0, x1 - x0, y1 - y0, 1.9, 2.3, rng, falls="n", overhang=0.12, gable="wood", tiles="roof_tile")
     bm = y1 - 0.08  # the beam between the two front posts, pegged into them
     b.prop("meat beam", t(x0 + 0.14), t(bm - 0.05), t(1.55), t(x1 - 0.14), t(bm + 0.05), t(1.65))
     b.log((t(x0 + 0.08), t(bm), t(1.6)), (t(x1 - 0.08), t(bm), t(1.6)), t(0.045), sides=7 if b.detail else 4,
@@ -378,6 +426,23 @@ def shade(b, rng):
                                          (t(0.025), t(0.5)), (t(0.017), t(0.53))], "meat", sides=12 if b.detail else 6,
                 stage=0.95, tint=0.4 + 0.08 * (k % 3))
     b.store = None
+
+
+@makes("food")
+def block(b, rng):
+    """The butcher's block in the courtyard, cuts of beef on it, a cleaver (group 1 of the work loop: it rises and
+    chops)."""
+    kx, ky, kz = BLOCK
+    b.prop("chopping block", t(kx - 0.25), t(ky - 0.25), 0, t(kx + 0.6), t(ky + 0.25), t(kz + 0.15))
+    b.log((t(kx), t(ky), 0), (t(kx), t(ky), t(kz)), t(0.22), sides=16 if b.detail else 8, stage=0.9, tint=0.5)
+    for k in range(2):
+        b.cbox(t(kx - 0.16 + k * 0.14), t(ky - 0.12 + k * 0.08), t(kz), t(0.12), t(0.09), t(0.05), t(0.012), "meat",
+               stage=0.95, tint=rng.uniform(0.4, 0.6))
+    b.loop = 1 if b.detail else None
+    hx0, hz = kx + 0.1, kz + 0.06
+    b.box(t(kx - 0.04), t(ky - 0.008), t(kz - 0.02), t(0.15), t(0.016), t(0.1), "iron", stage=0.95)  # the blade
+    b.log((t(hx0), t(ky), t(hz)), (t(hx0 + 0.3), t(ky), t(hz + 0.05)), t(0.016), sides=6, stage=0.95)  # its haft
+    b.loop = None
 
 
 @makes("hide", "food", "plant")
@@ -454,21 +519,29 @@ STORIES = {"hera": "ołtarzyk Hery: ołtarz z glinianą krówką i misą, granat
 
 
 def build(b, rng, story_name, wall):
-    byre(b, rng, wall)
-    yard(b, rng)
-    haystack(b, rng)
+    house(b, rng, wall)
+    pen(b, rng)
+    courtyard(b, rng)
+    hay_bales(b, rng)
     shade(b, rng)
+    block(b, rng)
     story(b, rng, story_name)
     D.grass(b, rng, 40)
     b.scaffold(height=t(3.6))
     if not b.detail:
         return
-    cx, cy = COW
+    from mathutils import Matrix, Vector
+    kx, ky, kz = BLOCK
+    pivot = Vector((t(kx + 0.42), -t(ky), t(kz + 0.11)))
 
     def pose(time):
-        tt = (time % PERIOD) / PERIOD
-        down = 0.28 + 0.14 * (0.5 - 0.5 * math.cos(4 * math.pi * tt))  # it pulls hay from the rack twice a loop
-        neck, head = graze_matrices(cx, cy, 0.0, 1.0, "cow", down)
-        return {1: neck, 2: tail_matrix(cx, cy, 0.0, 1.0, "cow", 0.3 * math.sin(2 * math.pi * tt)), 3: head}
+        tt = time % PERIOD
+        if tt < 1.6:  # the cleaver rises slowly
+            a = math.radians(55) * (lambda f: f * f * (3 - 2 * f))(tt / 1.6)
+        elif tt < 1.85:  # and falls
+            a = math.radians(55) * (1.0 - (tt - 1.6) / 0.25) ** 2
+        else:
+            a = 0.0
+        return {1: Matrix.Translation(pivot) @ Matrix.Rotation(a, 4, "Y") @ Matrix.Translation(-pivot)}
     b.loop_anim = (PERIOD, pose)
-    b.loop_allow = ("yard cow", "manger")
+    b.loop_allow = ("chopping block",)
