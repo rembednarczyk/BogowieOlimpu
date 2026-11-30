@@ -1252,6 +1252,10 @@ def _banner(b, good):
     for side in (1, -1):
         for part, outline, *layer in _sign(good):
             A.made_of(b, part, "_banner's sign", ("cloth",))  # cut cloth sewn on the banner
+            if not b.detail:  # the far view: the figure's outline, every third point, without its details
+                if layer and layer[0] > 0:
+                    continue
+                outline = outline[::3] if len(outline) > 12 else outline
             off = 0.02 + 0.006 * (layer[0] if layer else 0)  # off the cloth (whose swell, Builder._wonk, differs from
             # the figure's a little); a detail (an eye, a mane) sewn over the figure
             pts = []
@@ -1271,7 +1275,7 @@ def _banner(b, good):
             fine = []
             while tris:
                 a_, b_, c_ = tris.pop()
-                if max(math.dist(a_, b_), math.dist(b_, c_), math.dist(c_, a_)) < t(0.1):
+                if not b.detail or max(math.dist(a_, b_), math.dist(b_, c_), math.dist(c_, a_)) < t(0.1):
                     fine.append((a_, b_, c_))
                     continue
                 ab, bc, ca = [tuple((p_[i] + q_[i]) / 2 for i in range(3)) for p_, q_ in ((a_, b_), (b_, c_), (c_, a_))]
