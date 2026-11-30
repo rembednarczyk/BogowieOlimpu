@@ -1153,17 +1153,53 @@ def _sign(good):
             for k in range(n):
                 pieces.append(("linen", _circle((k - (n - 1) / 2) * 0.07, 0.1 - row * 0.065, 0.034, 8)))
         return pieces
-    if good == "armor":  # a crested helmet, side on
-        return [("bronze_cloth", [(-0.13, -0.16), (-0.13, 0.03), (-0.08, 0.12), (0.0, 0.15), (0.09, 0.11), (0.13, 0.02),
-                            (0.13, -0.05), (0.05, -0.05), (0.05, -0.16)]),
-                ("linen", [(-0.16, 0.16), (-0.05, 0.25), (0.08, 0.24), (0.15, 0.13), (0.0, 0.17)])]
-    # a horse's head, side on, facing the road
-    return [("linen", [(-0.12, -0.22), (0.0, -0.22), (0.03, -0.05), (0.16, -0.02), (0.19, 0.05), (0.12, 0.1),
-                       (0.03, 0.15), (-0.02, 0.2), (-0.07, 0.12), (-0.12, 0.0)]),
-            ("linen", [(-0.03, 0.17), (0.0, 0.29), (0.02, 0.18)])]
+    if good == "armor":  # a Corinthian helmet side on, facing right (owner 2026-11-30: "popraw flagę hełmu")
+        pieces = [
+            # the bowl; the nose guard hanging down at the front; the cheek piece behind it (the gap between them the
+            # mouth's opening); the neck guard flaring at the back (the notch between it and the cheek)
+            ("bronze_cloth", [(-0.13, -0.03), (-0.12, 0.06), (-0.06, 0.115), (0.02, 0.125), (0.085, 0.1), (0.125, 0.045),
+                              (0.137, 0.01), (0.05, -0.02), (-0.05, -0.04)]),
+            ("bronze_cloth", [(0.112, 0.01), (0.137, 0.01), (0.142, -0.09), (0.127, -0.105), (0.114, -0.06)]),
+            ("bronze_cloth", [(0.0, -0.03), (0.09, -0.035), (0.1, -0.06), (0.096, -0.12), (0.078, -0.17), (0.035, -0.18),
+                              (0.0, -0.13)]),
+            ("bronze_cloth", [(-0.13, -0.03), (-0.05, -0.04), (-0.028, -0.13), (-0.085, -0.165), (-0.175, -0.182),
+                              (-0.155, -0.1)]),
+            ("dark_cloth", [(0.035, -0.012), (0.075, 0.008), (0.115, 0.0), (0.112, -0.028), (0.07, -0.034)], 1),  # the eye
+            ("dark_cloth", [(-0.02, 0.045), (0.128, 0.03), (0.13, 0.04), (-0.02, 0.055)], 1),  # the brow ridge
+            # the crest of horsehair along the crown, from over the brow high and back, falling to the nape
+            ("linen", [(0.11, 0.105), (0.125, 0.17), (0.07, 0.235), (-0.02, 0.255), (-0.03, 0.135), (0.05, 0.125)]),
+            ("linen", [(-0.03, 0.135), (-0.02, 0.255), (-0.1, 0.245), (-0.155, 0.19), (-0.11, 0.105)]),
+            ("linen", [(-0.11, 0.105), (-0.155, 0.19), (-0.205, 0.11), (-0.22, -0.01), (-0.17, 0.02), (-0.13, 0.07)]),
+        ]
+        for a in (0.2, 0.75, 1.3, 1.85, 2.4):  # strands of the horsehair, fanning from the crown
+            ca, sa = math.cos(a), math.sin(a)
+            cx, cy = -0.03, 0.1
+            pieces.append(("dark_cloth", [(cx + ca * 0.08, cy + sa * 0.08), (cx + ca * 0.15, cy + sa * 0.15),
+                                          (cx + ca * 0.15 - sa * 0.006, cy + sa * 0.15 + ca * 0.006),
+                                          (cx + ca * 0.08 - sa * 0.006, cy + sa * 0.08 + ca * 0.006)], 1))
+        return pieces
+    # a horse's head and neck, side on, facing the road (owner 2026-11-30: "flagę konia na bardziej realistyczną"):
+    # the neck rising from the banner's foot, the head bowed forward, a long face, the muzzle rounded, two ears up,
+    # the mane in tufts down the neck's crest, an eye, a nostril, the line of the lips
+    return [
+        ("linen", [(-0.22, -0.26), (-0.05, -0.26), (0.02, -0.07), (0.05, 0.08), (0.03, 0.15), (-0.06, 0.13),
+                   (-0.17, 0.0)]),  # the neck
+        ("linen", [(0.0, 0.0), (0.05, -0.05), (0.15, -0.085), (0.2, -0.08), (0.225, -0.06), (0.235, -0.025),
+                   (0.225, 0.005), (0.13, 0.08), (0.06, 0.155), (0.02, 0.15)]),  # the head
+        ("linen", [(0.025, 0.14), (0.05, 0.15), (0.05, 0.235), (0.035, 0.24)]),  # the near ear
+        ("linen", [(0.0, 0.14), (0.022, 0.148), (0.012, 0.22), (0.0, 0.222)]),  # the far ear
+        ("dark_cloth", [(-0.185, -0.03), (-0.15, 0.0), (-0.145, -0.035), (-0.17, -0.06)], 1),  # the mane, in tufts
+        ("dark_cloth", [(-0.155, 0.005), (-0.1, 0.06), (-0.095, 0.02), (-0.14, -0.02)], 1),
+        ("dark_cloth", [(-0.105, 0.065), (-0.04, 0.125), (-0.04, 0.09), (-0.095, 0.03)], 1),
+        ("dark_cloth", [(-0.045, 0.13), (0.01, 0.16), (0.02, 0.215), (0.0, 0.14), (-0.035, 0.1)], 1),  # the forelock
+        ("dark_cloth", [(0.075, 0.08), (0.095, 0.085), (0.098, 0.07), (0.08, 0.065)], 1),  # the eye
+        ("dark_cloth", [(0.205, -0.025), (0.22, -0.02), (0.22, -0.035), (0.208, -0.038)], 1),  # the nostril
+        ("dark_cloth", [(0.16, -0.062), (0.228, -0.052), (0.228, -0.046), (0.16, -0.056)], 1),  # the lips' line
+        ("dark_cloth", [(0.03, -0.03), (0.16, -0.05), (0.16, -0.04), (0.035, -0.02)], 1),  # the cheek strap of a bridle
+    ]
+
+
 @makes("cloth", "hide")
-
-
 def _banner(b, good):
     x, y = BANNER
     top = Z0 + 3.3
@@ -1175,9 +1211,10 @@ def _banner(b, good):
     K.plate(b, cloth, (0, 1, 0), 0.008, STRIPES[good], stage=0.62, tint=0.55)
     cu, cv = (u0 + u1) / 2, (v0 + v1) / 2 + 0.03
     for side in (1, -1):
-        for part, outline in _sign(good):
+        for part, outline, *layer in _sign(good):
             A.made_of(b, part, "_banner's sign", ("cloth",))  # cut cloth sewn on the banner
-            pts = [(cu + side * u * 1.35, y + side * 0.007, cv + v * 1.35) for u, v in outline]
+            off = 0.007 + 0.003 * (layer[0] if layer else 0)  # a detail (an eye, a mane) sewn over the figure
+            pts = [(cu + side * u * 1.35, y + side * off, cv + v * 1.35) for u, v in outline]
             if side < 0:
                 pts = list(reversed(pts))
             K.plate(b, pts, (0, side, 0), 0.002, part, stage=0.63, tint=0.5)
