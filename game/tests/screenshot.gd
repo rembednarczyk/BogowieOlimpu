@@ -353,7 +353,7 @@ func _build_view() -> void:
 				node._set_look(mi, {"age_days": 40, "workers": 12})
 				if row < 2:
 					mi.set_instance_shader_parameter("store", node.press_slots([1, 2, 3][i], [1, 3, 4][i]))
-					mi.set_instance_shader_parameter("loop_at", 30.0 * i)
+					mi.set_instance_shader_parameter("loop_at", [0.4, 2.6, 3.4][i])  # the beam falling, pressing, wound up
 		if zoom == 0.0:
 			node.cam_target = Vector3(4.8, 0, 44.5)
 			node.cam.size = 10.5
@@ -433,7 +433,7 @@ func _build_view() -> void:
 				node._set_look(mi, {"age_days": 40, "workers": 10})
 				if row < 2:
 					mi.set_instance_shader_parameter("store", node.urchin_slots([1, 3, 5][i]))
-					mi.set_instance_shader_parameter("loop_at", 30.0 * i)
+					mi.set_instance_shader_parameter("loop_at", [0.4, 2.6, 3.4][i])  # the beam falling, pressing, wound up
 		if zoom == 0.0:
 			node.cam_target = Vector3(4.8, 0, 44.5)
 			node.cam.size = 10.5

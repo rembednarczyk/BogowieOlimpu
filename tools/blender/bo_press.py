@@ -61,6 +61,57 @@ def lean_to(b, rng):
                 tiles="roof_brown")
 
 
+STACK_Z, STACK_TOP = 0.32, 0.98  # the press bed's top, the block's top (under the beam)
+BEAM_END = (2.18, 0.0)  # the beam's south end (y, z): set below so the beam lies on the block
+SQUEEZE = 0.7  # the stack pressed to this share of its height, the oil run out
+BULGE = 0.4  # the frails spread out as they are squeezed: width share per share of height lost
+
+
+def _beam_drop(top):
+    """The beam's angle (rad, down) lying on a block whose top is at `top`: the beam (radius 0.08) bears on the
+    block's middle (y 1.28), bedded 2 cm into its top so that it reads as pressing from the camera."""
+    ax_, ay_, az_ = ANCHOR
+    a = 0.0
+    for _ in range(20):
+        a = math.atan2(az_ - (top + 0.08 / math.cos(a) - 0.02), 1.28 - ay_)
+    return a
+
+
+def press_pose(tt):
+    """The press through the loop (share 0-1 of it): the stack's height share and the beam's dip from lying on the
+    full stack. The wound-up beam drops onto the stack (0-0.2), the weight squeezes it (0.2-0.7, slowing as the
+    paste gives), the beam is wound up off it and the frails restacked (0.7-1)."""
+    ease = lambda u: u * u * (3 - 2 * u)
+    lift = -0.07
+    rest = _beam_drop(STACK_TOP)
+    contact = lambda s: _beam_drop(STACK_Z + (STACK_TOP - STACK_Z) * s) - rest
+    if tt < 0.2:
+        return 1.0, lift * (1 - (tt / 0.2) ** 2)  # falling, faster as it goes
+    if tt < 0.7:
+        u = (tt - 0.2) / 0.5
+        s = 1 - (1 - SQUEEZE) * (1 - (1 - u) ** 3)
+        return s, contact(s)
+    u = ease((tt - 0.7) / 0.3)
+    return SQUEEZE + (1 - SQUEEZE) * u, contact(SQUEEZE) + (lift - contact(SQUEEZE)) * u
+
+
+BEAM_END = (2.18, ANCHOR[2] - (2.18 - ANCHOR[1]) * math.tan(_beam_drop(STACK_TOP)))
+
+
+def press_matrices(tt):
+    """The press's loop groups at share `tt` of the loop (Blender's frame): 2 the beam turning on its anchor, 3 the
+    stack squeezed down onto the bed and spreading, 4 the rope and weight hanging straight from the beam's end."""
+    from mathutils import Matrix, Vector
+    s, dip = press_pose(tt)
+    pivot = Vector((t(ANCHOR[0]), -t(ANCHOR[1]), t(ANCHOR[2])))
+    beam = Matrix.Translation(pivot) @ Matrix.Rotation(dip, 4, "X") @ Matrix.Translation(-pivot)
+    end = Vector((t(ANCHOR[0]), -t(BEAM_END[0]), t(BEAM_END[1])))
+    mid = Vector((t(ANCHOR[0]), -t(1.28), t(STACK_Z)))
+    w = 1 + BULGE * (1 - s)
+    squeeze = Matrix.Translation(mid) @ Matrix.Diagonal((w, w, s, 1.0)) @ Matrix.Translation(-mid)
+    return {2: beam, 3: squeeze, 4: Matrix.Translation(beam @ end - end)}
+
+
 @makes("food", "reed", "oil")
 def press(b, rng):
     """The beam press under the lean-to: a stone pier at the north holding the beam's end, a stone bed with a
@@ -75,12 +126,17 @@ def press(b, rng):
     b.cbox(t(ax - 0.3), t(1.0), 0, t(0.6), t(0.56), t(0.32), t(0.02), "stone", stage=0.3, tint=0.55)
     b.lathe(t(ax), t(1.28), t(0.32), [(t(0.25), 0), (t(0.25), t(0.02)), (t(0.21), t(0.02)), (t(0.21), t(0.005))], "stone",
             sides=20 if b.detail else 8, stage=0.32, tint=0.6)  # the groove's lip
-    b.prop("spout", t(2.67), t(1.24), t(0.22), t(ax - 0.3), t(1.32), t(0.3))
-    b.box(t(2.6), t(1.25), t(0.24), t(ax - 0.3 - 2.6), t(0.06), t(0.04), "stone", stage=0.33, tint=0.5)  # over the vat's mouth
-    b.prop("oil vat", t(2.42), t(1.1), 0, t(2.66), t(1.46), t(0.26))
-    b.lathe(t(2.54), t(1.28), 0, [(t(0.1), 0), (t(0.12), t(0.22)), (t(0.11), t(0.24)), (t(0.09), t(0.05))], "stone",
-            sides=16 if b.detail else 6, stage=0.33, tint=0.4, top="oil")
+    b.lathe(t(ax), t(1.28), t(0.32), [(t(0.245), 0), (t(0.212), t(0.004))], "oil", sides=20 if b.detail else 8,
+            stage=0.96)  # oil pressed out, run into the groove
+    vx, vy = 3.58, 1.2  # the vat east of the bed, towards the camera under the lean-to
+    b.prop("spout", t(ax + 0.3), t(vy - 0.04), t(0.24), t(3.5), t(vy + 0.04), t(0.3))
+    b.box(t(ax + 0.3), t(vy - 0.03), t(0.24), t(3.5 - ax - 0.3), t(0.06), t(0.04), "stone", stage=0.33, tint=0.5)  # over the vat's mouth
+    b.box(t(ax + 0.3), t(vy - 0.01), t(0.28), t(3.49 - ax - 0.3), t(0.02), t(0.004), "oil", stage=0.96)  # oil running down it
+    b.prop("oil vat", t(vx - 0.15), t(vy - 0.15), 0, t(vx + 0.15), t(vy + 0.15), t(0.24))
+    b.lathe(t(vx), t(vy), 0, [(t(0.12), 0), (t(0.145), t(0.22)), (t(0.135), t(0.24)), (t(0.12), t(0.215))], "stone",
+            sides=18 if b.detail else 6, stage=0.33, tint=0.4, top="oil")  # full to the brim
     b.prop("press stack", t(ax - 0.22), t(1.06), t(0.32), t(ax + 0.22), t(1.5), t(0.98))
+    b.loop = 3 if b.detail else None  # the stack, squeezed under the beam
     for k in range(4):  # frails of reed, the paste pressed between them
         z = 0.32 + k * 0.08
         b.lathe(t(ax), t(1.28), t(z), [(t(0.0), 0), (t(0.2), t(0.005)), (t(0.21), t(0.03)), (t(0.2), t(0.055)), (t(0.0), t(0.06))],
@@ -89,13 +145,15 @@ def press(b, rng):
     b.box(t(ax - 0.21), t(1.07), t(0.64), t(0.42), t(0.42), t(0.07), "wood", stage=0.9, tint=0.5)  # the board on top
     b.box(t(ax - 0.08), t(1.2), t(0.71), t(0.16), t(0.16), t(0.27), "wood", stage=0.9, tint=0.4)  # a block under the beam
     b.loop = 2 if b.detail else None
-    end_y, end_z = 2.18, 0.98
-    b.prop("press beam", t(ax - 0.1), t(0.72), t(0.98), t(ax + 0.1), t(end_y + 0.08), t(az + 0.1))
-    b.log((t(ax), t(ay), t(az)), (t(ax), t(end_y), t(end_z + 0.02)), t(0.08), sides=10 if b.detail else 6, stage=0.6,
-          tint=0.35)
+    end_y, end_z = BEAM_END
+    b.prop("press beam", t(ax - 0.1), t(0.72), t(STACK_TOP), t(ax + 0.1), t(1.5), t(az + 0.1))  # over the stack
+    b.prop("press beam end", t(ax - 0.1), t(1.5), t(end_z - 0.09), t(ax + 0.1), t(end_y + 0.08), t(STACK_TOP + 0.04))
+    b.log((t(ax), t(ay), t(az)), (t(ax), t(end_y), t(end_z)), t(0.08), sides=10 if b.detail else 6, stage=0.6,
+          tint=0.35)  # lying on the block
+    b.loop = 4 if b.detail else None  # the rope and weight hang straight from the beam's end
     b.tube_path([(t(ax), t(end_y - 0.05), t(end_z)), (t(ax), t(end_y - 0.05), t(0.66))], t(0.012), "rope", sides=5,
                 stage=0.6)
-    b.prop("weight", t(ax - 0.18), t(end_y - 0.23), t(0.3), t(ax + 0.18), t(end_y + 0.13), t(0.98))  # with its rope, hung from the beam
+    b.prop("weight", t(ax - 0.18), t(end_y - 0.23), t(0.3), t(ax + 0.18), t(end_y + 0.13), t(end_z - 0.09))  # with its rope, hung from the beam
     b.lathe(t(ax), t(end_y - 0.05), t(0.32), [(t(0.0), 0), (t(0.15), t(0.03)), (t(0.17), t(0.18)), (t(0.13), t(0.32)),
                                               (t(0.0), t(0.34))], "stone", sides=14 if b.detail else 6, stage=0.6, tint=0.45)
     b.loop = None
@@ -111,6 +169,9 @@ def mill(b, rng):
                               (t(0.12), t(0.2)), (t(0.1), t(0.2))], "stone", sides=28 if b.detail else 10, stage=0.3, tint=0.5)
     b.lathe(t(cx), t(cy), t(0.2), [(t(0.09), 0), (t(0.08), t(0.55)), (t(0.1), t(0.6)), (t(0.06), t(0.62))], "stone",
             sides=12 if b.detail else 6, stage=0.32, tint=0.6)  # the upright
+    with b.making("oil"):  # the oil crushed out, standing in the basin round the paste
+        b.lathe(t(cx), t(cy), t(0.2), [(t(0.45), 0), (t(0.45), t(0.06)), (t(0.11), t(0.06)), (t(0.11), 0)], "oil",
+                sides=28 if b.detail else 10, stage=0.96)
     with b.making("food"):  # olives in the basin, round the stones' path
         b.lathe(t(cx), t(cy), t(0.2), [(t(0.42), 0), (t(0.4), t(0.04)), (t(0.3), t(0.07)), (t(0.14), t(0.04)), (t(0.12), t(0.0))],
                 "olive_ripe", sides=24 if b.detail else 8, stage=0.96, tint=0.45, shape=lambda a: 1.0 + 0.03 * math.sin(9 * a))
@@ -130,17 +191,15 @@ def mill(b, rng):
     b.loop = None
     if not b.detail:
         return
+    from mathutils import Vector
     mid = (t(cx), -t(cy), 0.0)
-    pivot = (t(ANCHOR[0]), -t(ANCHOR[1]), t(ANCHOR[2]))
 
     def pose(time):
         tt = (time % PERIOD) / PERIOD
         turn = Matrix.Translation(mid) @ Matrix.Rotation(math.pi * tt, 4, "Z") @ Matrix.Translation((-mid[0], -mid[1], 0.0))
-        dip = 0.025 * (1 - math.cos(2 * math.pi * tt)) / 2  # the beam settles and is wound up again
-        press_ = Matrix.Translation(pivot) @ Matrix.Rotation(dip, 4, "X") @ Matrix.Translation((-pivot[0], -pivot[1], -pivot[2]))
-        return {1: turn, 2: press_}
+        return {1: turn, **press_matrices(tt)}
     b.loop_anim = (PERIOD, pose)
-    b.loop_allow = ("mill", "press beam", "weight", "press stack", "pier")
+    b.loop_allow = ("mill", "press beam", "press beam end", "weight", "press stack", "pier")
 
 
 def stock(b, rng):

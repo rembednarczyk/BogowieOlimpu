@@ -107,6 +107,10 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
 - Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).
 
+### 2026-11-30: Tłocznia oliwy: mocny docisk prasy, więcej oliwy
+- Polecenie właściciela: „Zwiększ [ruch] tłoczni, niech obciążone drewno wyraźnie i mocno go naciska. Dodaj więcej oliwy do basenu”.
+- Decyzja wykonawcza: belka leży na klocku i w pętli ściska stos do 70% wysokości z rozpłaszczeniem worków; lina i obciążnik w osobnej grupie wiszą pionowo. „Basen” odczytany jako misa młyna (widoczna z kamery): oliwa 6 cm nad dnem, z miazgi wystaje grzbiet; kadź przeniesiona na wschód od łoża, w zasięgu kamery, pełna po brzegi; oliwa w rowku łoża i na wylewce.
+
 ### 2026-11-30: Tłocznia oliwy
 - Polecenie właściciela: „Ok, zróbmy następny budynek”; wybór: „Tłocznia oliwy (Recommended)”.
 - Decyzja wykonawcza: `tools/blender/bo_press.py`: hala pod dachówką, wiata z prasą belkową i obciążnikiem, młyn z dwoma kamieniami w pętli; kosze oliwek (do 3) i amfory oliwy (do 4) według `input_loads`/`output_loads` (`press_slots`); historie kadzie, pitosy, wytłoki. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 30.
