@@ -152,7 +152,8 @@ def ore_lump(b, x, y, z, s, g, out):
     k1, k2, k3 = g.uniform(0, 6.3), g.uniform(0, 6.3), g.uniform(0.15, 0.3)
     flat = g.uniform(0.55, 0.75)
     hz = s * 0.5 * flat
-    cz = z + hz * 0.9
+    # on a heap it settles a little into the lumps under it; on the ground its lowest bump rests on the ground
+    cz = z + hz * (1.0 + k3) + 0.002 if z <= 0.001 else z + hz * 0.9
 
     def rfn(u, v, w):
         return s * 0.5 * (1.0 + k3 * math.sin(3 * u + k1) * math.cos(2 * w + k2)) / math.sqrt(u * u + (v / flat) ** 2 + w * w)
