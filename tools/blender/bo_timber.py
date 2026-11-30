@@ -22,6 +22,7 @@ output_loads); east of the path firewood and a chopping block with its axe; the 
 import math
 import random
 
+import bo_corral as CO
 import bo_detail as D
 import bo_growers as GR
 import bo_market as M
@@ -178,16 +179,9 @@ def story(b, rng, name):
         b.box(t(0.55), t(3.87), 0, t(0.06), t(0.07), t(0.015), "iron", stage=0.95)
     else:  # artemis: an altar, a stag's shed antlers on it, a sprig of pine at its foot
         GR._altar(b, 0.45, 3.25)
-        b.prop("antlers", t(0.47), t(3.27), t(0.78), t(0.93), t(3.59), t(0.92))
-        for k, (ax, ay, dirx) in enumerate(((0.52, 3.36, 1), (0.88, 3.5, -1))):
-            beam = [(ax + dirx * 0.3 * f, ay + 0.06 * math.sin(math.pi * f) * (1 if k else -1), 0.8 + 0.08 * math.sin(math.pi * f * 0.8))
-                    for f in [i / 6 for i in range(7)]]
-            b.tube_path([(t(px), t(py), t(pz)) for px, py, pz in beam], t(0.016), "horn", sides=5 if b.detail else 3,
-                        stage=0.93, tint=0.6)
-            for f in ((0.2, 0.45, 0.75) if b.detail else ()):  # the tines up off the beam
-                bx, by, bz = beam[int(f * 6)]
-                b.tube_path([(t(bx), t(by), t(bz)), (t(bx + dirx * 0.03), t(by), t(bz + 0.08))], t(0.009), "horn",
-                            sides=4, stage=0.94, tint=0.65)
+        b.prop("antlers", t(0.43), t(3.19), t(0.78), t(0.99), t(3.63), t(0.9))
+        for k, (ax, ay) in enumerate(((0.5, 3.37), (0.45, 3.57))):  # the pair laid side by side, tines to the north
+            antler(b, ax, ay, 0.78, 0.42 - 0.02 * k, seed=k)
         with b.making("plant"):
             b.prop("pine sprig", t(0.45), t(3.72), 0, t(0.95), t(3.86), t(0.04))
             b.log((t(0.48), t(3.79), t(0.012)), (t(0.92), t(3.79), t(0.012)), t(0.01), sides=4, stage=0.95, tint=0.4)
@@ -195,6 +189,52 @@ def story(b, rng, name):
                 lx = 0.52 + k * 0.05
                 b.obox((t(lx), t(3.79), t(0.02)), (t(0.02), 0, 0), (0, t(0.045), 0), (0, 0, t(0.004)), "leaves",
                        stage=0.95, tint=0.25)
+
+
+def antler(b, x, y, z0, length, seed=0):
+    """A red deer's shed antler lying on its side on a flat top, its base (x, y) to the west, the beam east: the
+    burr, a ring of knobs where it parted from the skull; the beam thick and rough at the base, bowed and thinning
+    to the crown; the brow and bez tines low on it, the trez tine halfway, the crown a fork; each tine curving up
+    out of the beam and tapering to a pale polished point (the beam darker). The beam rests at its base and its
+    crown, lifted a little between them; it lies rolled a little, so its tines point north (-y), away from the
+    camera, and rise slantwise off the top (owner 2026-11-30: "popraw poroże"). Beam and tines smooth tapering
+    tubes (bo_corral.limb, as the cattle's horns)."""
+    g = random.Random(b.name.replace("_lod1", "") + " antler %d" % seed)
+    n = 12 if b.detail else 5
+
+    def r_at(f):  # the beam's radius: 2.4 cm over the burr to 1.2 cm at the crown
+        return 0.024 - 0.012 * f
+
+    def beam_pt(f):
+        cy = 0.025 * math.sin(math.pi * f) - 0.03 * f ** 3  # bowed away from the tines, the crown turning back
+        return (x + length * f, y + cy, z0 + r_at(f) + 0.022 * math.sin(math.pi * f))
+
+    pts = [beam_pt(i / n) for i in range(n + 1)]
+    CO.limb(b, pts, [r_at(i / n) for i in range(n + 1)], "antler", tint=0.35, fine=b.detail)  # one smooth tapering beam
+    if b.detail:  # the burr: a knobbly ring round the base
+        bx, by, bz = pts[0]
+        for k in range(9):
+            a = 2 * math.pi * k / 9
+            K.blob(b, (bx + 0.004, by + 0.028 * math.cos(a), bz + 0.028 * math.sin(a)), (1, 0, 0), (0, 0, 1),
+                   (0, 1, 0), lambda a_, e, f: 0.008, "antler", rings=3, segs=5, tint=0.25)
+        K.blob(b, (bx - 0.002, by, bz), (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda a_, e, f: 0.024, "antler", rings=4,
+               segs=8, tint=0.35)  # the pedicle's scar
+    # The tines: (where on the beam, length, angle off the beam, rise); the crown's fork at the end.
+    tines = [(0.08, 0.14, 1.1, 0.09), (0.2, 0.1, 1.0, 0.07), (0.52, 0.11, 1.15, 0.08), (0.84, 0.08, 0.8, 0.06),
+             (0.93, 0.07, -0.35, 0.05)]  # brow, bez, trez, the crown's fork (the last off the beam's far side)
+    if not b.detail:
+        tines = tines[:1] + tines[2:3]
+    for f, ln, ang, rise in tines:
+        ln *= g.uniform(0.9, 1.1)
+        bx, by, bz = beam_pt(f)
+        m = 5 if b.detail else 2
+        tp = []
+        for i in range(m + 1):  # out of the beam nearly level, then curving up and forward to its point
+            u = i / m
+            a = ang * (1.0 - 0.3 * u)
+            tp.append((bx + ln * u * math.cos(a), by - ln * u * math.sin(a), bz + rise * u ** 1.8))
+        CO.limb(b, tp, [r_at(f) * 0.8 * (1.0 - 0.85 * (i / m) ** 1.3) for i in range(m + 1)], "antler", tint=0.75,
+                fine=b.detail)
 
 
 def build(b, rng, story_name, wall):

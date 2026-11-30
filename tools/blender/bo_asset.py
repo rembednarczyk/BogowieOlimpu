@@ -125,6 +125,7 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("cattle_brown", (0.52, 0.29, 0.17)),  # red-brown cattle' short hair (the corral, 2026-11-30)
     ("cattle_black", (0.20, 0.17, 0.15)),  # black cattle (the bull)' short hair (the corral, 2026-11-30)
     ("cattle_fawn", (0.80, 0.66, 0.46)),  # fawn cattle' short hair (the corral, 2026-11-30)
+    ("antler", (0.78, 0.70, 0.58)),  # a deer's antler: pale grey-brown bone, the tines polished to ivory (owner 2026-11-30)
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 
