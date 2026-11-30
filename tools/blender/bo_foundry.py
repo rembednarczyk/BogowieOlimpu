@@ -27,7 +27,7 @@ import bo_detail as D
 import bo_growers as GR
 import bo_sculpt as K
 from bo_detail import t
-from bo_asset import STILL, makes  # noqa: E402  (B-036: where a material of a thing may be used)
+from bo_asset import LOOP, STILL, makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
 WALL_Z, WALL_H = 0.3, 1.95
 SMITHY = (2.05, 0.35, 1.7, 1.5)  # the smithy's walls (m): x, y, w, d
@@ -42,8 +42,14 @@ CHIMNEY = (0.17, 2.4)  # the chimney's radius and its top (m)
 MOUTH = (0.36, 0.38)  # the fire mouth in the dome's foot, south: its width and height over the hearth
 SPOUT_A = 0.35  # the tap hole's direction (radians from east towards the south)
 MOULDS = ((2.08, 2.75), (2.37, 2.75))  # the two ingot moulds: the first filled now, the second cast before
-BELLOWS = ((0.3, 2.0), (0.3, 2.62))  # the two bellows' centres
-BAG_R, BAG_H = 0.17, 0.24
+# The great bellows west of the furnace, worked by a weighted beam as the olive press's (owner 2026-11-30: "użyj
+# miechów z tłoczni"): boards from x BEL_X0 (the back) to BEL_X1 (the hinge and nozzle), on the furnace's line.
+BEL_X0, BEL_X1, BEL_Z = 0.1, 0.6, 0.2  # the bottom board's top at BEL_Z
+BEL_HALF = (0.17, 0.08)  # its half width at the back and at the hinge
+BEL_OPEN, BEL_SHUT = 0.26, 0.1  # the top board's back over the bottom board, open and pressed
+BEL_HINGE = 0.04  # the leather's height at the hinge
+BEAM_PIVOT = (0.15, 1.5)  # the beam's pivot in its stone post (x, y); it runs south over the bellows' back
+BEAM_END_Y = 2.74  # the beam's south end, the weight hung from it
 STOCK = (0.25, 2.95)  # the bronze: its north-west corner (2 x 2 loads of 0.55 m)
 PERIOD = 4.0
 SMOKE_PUFFS = 6
@@ -71,7 +77,7 @@ def smithy(b, rng, wall):
         yy += 0.45
 
 
-def heap(b, cx, cy, r, h, z0, n, size, lump, seed, core=0.5):
+def heap(b, cx, cy, r, h, z0, n, size, lump, seed, core=0.5, walled=False):
     """A heap of lumps as it would lie (owner 2026-11-30: "prawdziwa kupa węgla", the ore likewise): a low hidden
     core, then lumps dropped one by one all over it, each coming to rest on the highest of what lies under its foot
     (a height map in 1.5 cm cells) and kept only if it stays within the heap's slope (else it would roll off), so
@@ -93,6 +99,8 @@ def heap(b, cx, cy, r, h, z0, n, size, lump, seed, core=0.5):
         a, d = g.uniform(0, 2 * math.pi), r * math.sqrt(g.random())
         x, y = cx + d * math.cos(a), cy + d * math.sin(a)
         s = g.uniform(*size)
+        if walled and d > r - s * 0.45:
+            continue  # inside a basket: no lump hangs out over its rim
         half = s * 0.35
         cells = [(i, j) for i in range(int((x - half) / cell), int((x + half) / cell) + 1)
                  for j in range(int((y - half) / cell), int((y + half) / cell) + 1)]
@@ -111,9 +119,9 @@ def heap(b, cx, cy, r, h, z0, n, size, lump, seed, core=0.5):
             x, y = cx + i * step + g.uniform(-0.008, 0.008), cy + j * step + g.uniform(-0.008, 0.008)
             d = math.hypot(x - cx, y - cy)
             ci, cj = int(x / cell), int(y / cell)
-            if d > r * 0.97 or (ci, cj) in hm:
-                continue
             s = g.uniform(size[0], (size[0] + size[1]) / 2)
+            if d > r * 0.97 or (ci, cj) in hm or (walled and d > r - s * 0.45):
+                continue
             half = s * 0.35
             cells = [(a_, b_) for a_ in range(int((x - half) / cell), int((x + half) / cell) + 1)
                      for b_ in range(int((y - half) / cell), int((y + half) / cell) + 1)]
@@ -172,7 +180,13 @@ def ore(b, rng):
         b.lathe(t(cx), t(cy), t(0.05), [(t(0.165), 0), (t(0.19), t(0.15)), (t(0.0), t(0.15 if b.detail else 0.27))],
                 "ore_rock", sides=12 if b.detail else 6, stage=0.96, tint=0.3)  # the ore under the lumps
         if b.detail:
-            heap(b, cx, cy, 0.2, 0.2, 0.17, 36, (0.05, 0.09), ore_lump, "ore %d" % k, core=0.25)
+            # heaped over the rim at about the angle such broken rock rests at (some 35 degrees), none over the edge
+            heap(b, cx, cy, 0.19, 0.13, 0.19, 34, (0.045, 0.085), ore_lump, "ore %d" % k, core=0.3, walled=True)
+            g = random.Random(b.name + " spilled %d" % k)
+            for i in range(3):  # a few lumps spilled on the ground by it, as they were tipped in
+                a = g.uniform(-0.4, 1.9)
+                dd = g.uniform(0.27, 0.34)
+                ore_lump(b, cx + dd * math.cos(a), cy + dd * math.sin(a), 0.0, g.uniform(0.045, 0.07), g, a)
         else:  # far: the heap's shape in the rock's colour, as the lumps read from afar
             b.lathe(t(cx), t(cy), t(0.2), [(t(0.19), 0), (t(0.1), t(0.06)), (t(0.0), t(0.08))], "ore_rock", sides=6,
                     stage=0.96, tint=0.5)
@@ -186,7 +200,7 @@ def furnace(b, rng):
     pulsing); flames licking out of the chimney (group 4), sparks (groups 6-11) and smoke (groups 12-17) over it
     while it works; the two goatskin bellows west of it blowing into its foot by turns (groups 1 and 2)."""
     fx, fy = FURNACE
-    b.prop("furnace", t(0.1), t(fy - R0 - 0.02), 0, t(fx + R0), t(fy + R0 + 0.08), t(CHIMNEY[1] + 0.02))
+    b.prop("furnace", t(fx - R0 - 0.02), t(fy - R0 - 0.02), 0, t(fx + R0), t(fy + R0 + 0.08), t(CHIMNEY[1] + 0.02))
     mouth_a = math.pi / 2  # south (+y)
     half_mouth = math.asin(MOUTH[0] / 2 / R0) + 0.06
     # The plinth: two courses of stone blocks round a rubble core.
@@ -254,18 +268,8 @@ def furnace(b, rng):
            "charcoal", stage=0.58, tint=0.2)  # the sooted back of the hearth
     b.lathe(t(fx), t(my - 0.05), t(PLINTH_H), [(t(mw / 2 - 0.02), 0), (t(mw / 2 - 0.05), t(0.04)), (t(0.0), t(0.06))],
             "embers", sides=12 if b.detail else 6, stage=0.95, tint=0.7)
-    for k, ox in enumerate((-0.1, 0.0, 0.1)):  # the flames in the mouth (group 3)
-        b.loop = 3 if b.detail else None
-        hh = (0.2, 0.3, 0.22)[k]
-        b.lathe(t(fx + ox), t(my - 0.05), t(PLINTH_H + 0.03), [(t(0.055), 0), (t(0.05), t(hh * 0.35)), (t(0.025), t(hh * 0.75)),
-                                                                (t(0.0), t(hh))], "flame", sides=8 if b.detail else 4,
-                stage=0.97, tint=0.5)
-    for k, (ox, oy) in enumerate(((-0.05, 0.02), (0.05, -0.03), (0.0, 0.05))):  # out of the chimney (group 4)
-        b.loop = 4 if b.detail else None
-        hh = (0.28, 0.22, 0.18)[k]
-        b.lathe(t(fx + ox), t(fy + oy), t(ctop - 0.04), [(t(0.07), 0), (t(0.06), t(hh * 0.35)), (t(0.03), t(hh * 0.75)),
-                                                         (t(0.0), t(hh))], "flame", sides=8 if b.detail else 4,
-                stage=0.97, tint=0.5)
+    flames(b, fx, my - 0.06, PLINTH_H + 0.03, mw / 2 - 0.04, 0.04, (0.14, 0.34), 7, (3, 20), "mouth")
+    flames(b, fx, fy, ctop - 0.04, 0.08, 0.08, (0.16, 0.38), 6, (4, 21), "chimney")
     b.loop = None
     if b.detail:
         g = random.Random(b.name + " sparks")
@@ -280,17 +284,123 @@ def furnace(b, rng):
                    lambda u, v, w, k=k: 0.16 * (1.0 + 0.15 * math.sin(4 * u + k) * math.cos(3 * w + k)), "smoke",
                    rings=5, segs=8, tint=0.5)
         b.loop = None
-    for k, (bx, by) in enumerate(BELLOWS):
-        # The nozzle: a clay pipe from the bag's side low into the plinth's foot.
-        b.tube_path([(t(bx + BAG_R - 0.02), t(by), t(0.1)), (t(fx - R0 - 0.02), t(fy + (by - fy) * 0.5), t(0.16))],
-                    t(0.035), "roof_tile", sides=8 if b.detail else 4, stage=0.6, tint=0.45)
-        b.loop = (k + 1) if b.detail else None
-        b.lathe(t(bx), t(by), 0, [(t(BAG_R * 0.9), 0), (t(BAG_R), t(BAG_H * 0.35)), (t(BAG_R * 0.92), t(BAG_H * 0.8)),
-                                  (t(BAG_R * 0.75), t(BAG_H))], "hide", sides=14 if b.detail else 6, stage=0.9,
-                tint=0.45, shape=lambda a: 1.0 + 0.05 * math.sin(4 * a))
-        b.lathe(t(bx), t(by), t(BAG_H), [(t(BAG_R * 0.8), 0), (t(BAG_R * 0.8), t(0.03)), (t(0.0), t(0.03))], "wood",
-                sides=14 if b.detail else 6, stage=0.92, tint=0.5)  # the lid the smith presses down
-        b.loop = None
+    bellows(b, rng)
+
+def flames(b, x, y, z, half_w, half_d, heights, n, groups, seed):
+    """Tongues of fire rising off a bed of embers (owner 2026-11-30: "popraw ogień w piecu"): each a smooth tube
+    swelling from its root and tapering to a point, its path wavering and leaning as a flame licks up; the tongues
+    in two groups of the work loop flickering by turns (building.gdshader makes them glow and run with colour)."""
+    from bo_corral import limb
+    g = random.Random(b.name.replace("_lod1", "") + " flames " + seed)
+    for k in range(n if b.detail else 2):
+        b.loop = groups[k % 2] if b.detail else None
+        bx = x + (-half_w + 2 * half_w * (k + 0.5) / n if b.detail else (-0.4 + 0.8 * k) * half_w)
+        by = y + g.uniform(-half_d, half_d)
+        hgt = g.uniform(*heights) * (1.0 - 0.35 * abs(bx - x) / max(half_w, 0.01))
+        lean, ph, wob = g.uniform(-0.06, 0.06), g.uniform(0, 6.3), g.uniform(0.015, 0.03)
+        m = 6 if b.detail else 2
+        pts = [(bx + lean * (i / m) ** 1.5 + wob * math.sin(ph + 4.5 * i / m) * (i / m), by + wob * 0.6 * math.cos(ph + 3.5 * i / m) * (i / m),
+                z + hgt * i / m) for i in range(m + 1)]
+        root = g.uniform(0.035, 0.05)
+        radii = [root * (0.8 + 0.5 * math.sin(math.pi * min(1.0, i / m * 1.6))) * (1.0 - i / m) ** 0.8 + 0.002 for i in range(m + 1)]
+        limb(b, pts, radii, "flame", tint=0.5, fine=b.detail)
+    b.loop = None
+
+
+def slab(b, ring, z_of, th, part, tint):
+    """A board shaped by `ring` (x, y outline, counter-clockwise as ingot's): its underside at z_of(x), `th`
+    thick; one closed body (shared corners) so the export turns its faces out."""
+    top = [b.bm.verts.new((t(px), -t(py), t(z_of(px) + th))) for px, py in ring]
+    bot = [b.bm.verts.new((t(px), -t(py), t(z_of(px)))) for px, py in ring]
+    faces = [b.bm.faces.new(top), b.bm.faces.new(list(reversed(bot)))]
+    for i in range(len(ring)):
+        j = (i + 1) % len(ring)
+        faces.append(b.bm.faces.new([bot[i], bot[j], top[j], top[i]]))
+    b._tag(faces, part, 0.9, False, False, STILL, (0, 0), tint)
+
+
+def bellows_ring(inset=0.0):
+    """The bellows' outline: wide and round at the back, narrowing to the hinge (pear-shaped), `inset` in."""
+    y0 = FURNACE[1]
+    hb, hf = BEL_HALF[0] - inset, BEL_HALF[1] - inset
+    pts = []
+    for i in range(9):  # the round back, from its north side over the west to its south side
+        a = math.pi / 2 + math.pi * i / 8
+        pts.append((BEL_X0 + 0.12 + 0.12 * math.cos(a) + inset, y0 - hb * math.sin(a)))
+    pts.append((BEL_X1 - inset, y0 + hf))
+    pts.append((BEL_X1 - inset, y0 - hf))
+    pts.reverse()
+    return pts
+
+
+@makes("hide")
+def bellows(b, rng):
+    """The great bellows: a bottom board on two stones, a top board hinged at the nozzle end, the leather between
+    them pleated once round; a bronze-tipped nozzle into the furnace's foot. Over its back a beam runs south from a
+    stone post where it turns (as the olive press's beam in its pier), lying on a block on the top board, a stone
+    weight hung from its end: the weight brings the beam down, the beam presses the bellows shut and the air goes
+    into the furnace; the smith hauls the beam up and the bellows fill again (groups 1, 2, 18 and 19)."""
+    fx, fy = FURNACE
+    px, py = BEAM_PIVOT
+    b.prop("bellows", t(0.01), t(py - 0.12), 0, t(BEL_X1 + 0.005), t(BEAM_END_Y + 0.16), t(0.78))
+    for sx in (BEL_X0 + 0.12, BEL_X1 - 0.1):  # the stones under the bottom board
+        b.cbox(t(sx - 0.07), t(fy - 0.08), 0, t(0.14), t(0.16), t(BEL_Z - 0.05), t(0.01), "stone", stage=0.5, tint=0.45)
+    slab(b, bellows_ring(), lambda x: BEL_Z - 0.05, 0.05, "wood", 0.45)  # the bottom board
+    tan_open = (BEL_OPEN - BEL_HINGE) / (BEL_X1 - BEL_X0)
+    under = lambda x: BEL_Z + BEL_HINGE + (BEL_X1 - x) * tan_open  # the top board's underside, open
+    b.loop = 18 if b.detail else None  # the leather, pleated once
+    ring_o, ring_i = bellows_ring(0.004), bellows_ring(0.035)
+    rows = [[b.bm.verts.new((t(x_), -t(y_), t(BEL_Z + f * (under(x_) - BEL_Z)))) for x_, y_ in r]
+            for f, r in ((0.0, ring_o), (0.5, ring_i), (1.0, ring_o))]
+    faces = [b.bm.faces.new(list(reversed(rows[0]))), b.bm.faces.new(rows[-1])]
+    for r0, r1 in zip(rows, rows[1:]):
+        for i in range(len(r0)):
+            j = (i + 1) % len(r0)
+            faces.append(b.bm.faces.new([r0[i], r0[j], r1[j], r1[i]]))
+    b._tag(faces, "hide", 0.9, False, False, LOOP if b.detail else STILL, (18.0, 0.0) if b.detail else (0, 0), 0.4)
+    b.loop = 2 if b.detail else None  # the top board and the block the beam lies on
+    slab(b, bellows_ring(), under, 0.04, "wood", 0.55)
+    bk = BEL_X0 + 0.06
+    b.box(t(bk - 0.04), t(fy - 0.06), t(under(bk) + 0.04), t(0.1), t(0.12), t(0.06), "wood", stage=0.9, tint=0.4)
+    b.loop = None
+    b.tube_path([(t(BEL_X1 - 0.02), t(fy), t(BEL_Z + 0.02)), (t(fx - R0 + 0.06), t(fy), t(BEL_Z + 0.02))], t(0.03),
+                "roof_tile", sides=8 if b.detail else 4, stage=0.6, tint=0.45)  # the clay nozzle into the furnace
+    # The post the beam turns in, the beam lying on the block, the weight on its rope.
+    b.cbox(t(px - 0.1), t(py - 0.1), 0, t(0.2), t(0.2), t(0.74), t(0.02), "stone", stage=0.3, tint=0.5)
+    bz = under(bk) + 0.1 + 0.06  # the beam's axis over the block
+    b.loop = 1 if b.detail else None
+    b.log((t(px), t(py), t(bz)), (t(px), t(BEAM_END_Y), t(bz)), t(0.06), sides=10 if b.detail else 6, stage=0.6, tint=0.35)
+    b.loop = 19 if b.detail else None
+    b.tube_path([(t(px), t(BEAM_END_Y - 0.04), t(bz)), (t(px), t(BEAM_END_Y - 0.04), t(0.62))], t(0.012), "rope", sides=5,
+                stage=0.6)
+    b.lathe(t(px), t(BEAM_END_Y - 0.04), t(0.34), [(t(0.0), 0), (t(0.12), t(0.03)), (t(0.13), t(0.15)), (t(0.1), t(0.27)),
+                                                    (t(0.0), t(0.29))], "stone", sides=14 if b.detail else 6, stage=0.6, tint=0.45)
+    b.loop = None
+
+
+def bellows_pose(c):
+    """The bellows' parts at `c`, 0 open to 1 pressed shut: the beam's turn, the top board's turn on its hinge, the
+    leather's squash, the weight's drop (Blender matrices)."""
+    from mathutils import Matrix, Vector
+    fy = FURNACE[1]
+    px, py = BEAM_PIVOT
+    tan_open = (BEL_OPEN - BEL_HINGE) / (BEL_X1 - BEL_X0)
+    h = BEL_OPEN + (BEL_SHUT - BEL_OPEN) * c  # the back's height over the bottom board now
+    tan_now = (h - BEL_HINGE) / (BEL_X1 - BEL_X0)
+    turn = math.atan(tan_open) - math.atan(tan_now)
+    hinge = Vector((t(BEL_X1), 0.0, t(BEL_Z + BEL_HINGE)))
+    board = Matrix.Translation(hinge) @ Matrix.Rotation(-turn, 4, "Y") @ Matrix.Translation(-hinge)
+    base = Vector((0.0, 0.0, t(BEL_Z)))
+    k = h / BEL_OPEN
+    leather = Matrix.Translation(base) @ Matrix.Diagonal((1.0, 1.0, k, 1.0)) @ Matrix.Translation(-base)
+    bk = BEL_X0 + 0.06
+    drop = BEL_OPEN - h  # the block (and the beam on it) comes down as much as the back
+    bz = BEL_Z + BEL_HINGE + (BEL_X1 - bk) * tan_open + 0.16
+    phi = math.atan2(drop, fy - py)
+    pivot = Vector((t(px), -t(py), t(bz)))
+    beam = Matrix.Translation(pivot) @ Matrix.Rotation(phi, 4, "X") @ Matrix.Translation(-pivot)
+    end = Vector((t(px), -t(BEAM_END_Y - 0.04), t(bz)))
+    return {1: beam, 2: board, 18: leather, 19: Matrix.Translation(beam @ end - end)}
 
 
 def spout_point():
@@ -472,21 +582,23 @@ def build(b, rng, story_name, wall):
         p = Vector((t(x), -t(y), t(z)))
         return Matrix.Translation(p) @ Matrix.Diagonal((sx, sy, sz, 1.0)) @ Matrix.Translation(-p)
 
-    def press(bx, by, s):  # a bag pressed down about its foot
-        return about(bx, by, 0.0, 1.0, 1.0, s)
-
     sx1, sy1, sz1 = spout_point()
     g = random.Random(b.name + " sparks")
     sparks = [(g.uniform(0, 1), g.uniform(-0.25, 0.25), g.uniform(-0.25, 0.25), g.uniform(0.6, 1.1)) for _ in range(6)]
 
     def pose(time):
         tt = time % PERIOD
-        f = 0.5 - 0.5 * math.cos(4 * math.pi * tt / PERIOD)  # the bellows: 0 to 1 and back, twice a loop
-        out = {1: press(*BELLOWS[0], 1.0 - 0.4 * f), 2: press(*BELLOWS[1], 0.6 + 0.4 * f)}
-        # The flames pulse with the bellows' blast, flickering on top of it.
-        blast = 0.85 + 0.3 * f + 0.08 * math.sin(2 * math.pi * 7 * tt / PERIOD)
-        out[3] = about(fx, fy + R0 - 0.11, PLINTH_H + 0.03, 0.9 + 0.15 * f, 0.9 + 0.15 * f, blast)
-        out[4] = about(fx, fy, ctop - 0.04, 0.9 + 0.1 * f, 0.9 + 0.1 * f, 0.7 + 0.5 * f + 0.1 * math.sin(2 * math.pi * 9 * tt / PERIOD))
+        # The bellows, twice a loop: the weight brings the beam down and presses them shut in 0.6 s, the smith hauls
+        # it up again in 1.4 s.
+        u = (tt % (PERIOD / 2)) / (PERIOD / 2)
+        c = (lambda v: v * v * (3 - 2 * v))(min(1.0, u / 0.3)) if u < 0.3 else 1.0 - (lambda v: v * v * (3 - 2 * v))((u - 0.3) / 0.7)
+        out = bellows_pose(c)
+        # The flames roar up with the blast and fall back as the bellows fill, the two halves flickering by turns.
+        fl = lambda k: 0.08 * math.sin(2 * math.pi * k * tt / PERIOD)
+        for grp, (zx, zy, zz), k in ((3, (fx, fy + R0 - 0.12, PLINTH_H + 0.03), 11), (20, (fx, fy + R0 - 0.12, PLINTH_H + 0.03), 13),
+                                     (4, (fx, fy, ctop - 0.04), 9), (21, (fx, fy, ctop - 0.04), 15)):
+            up = (0.75 + 0.45 * c if grp in (3, 20) else 0.6 + 0.6 * c) + fl(k) * (1 if grp in (3, 4) else -1)
+            out[grp] = about(zx, zy, zz, 0.9 + 0.12 * c, 0.9 + 0.12 * c, up)
         # The bronze runs from the spout down the channel from 0.8 s, stops at 2.8 s.
         pour = min(1.0, max(0.0, (tt - 0.8) / 0.4)) * min(1.0, max(0.0, (2.8 - tt) / 0.4))
         out[5] = about(sx1, sy1, sz1 - 0.06, max(pour, 0.001), max(pour, 0.001), max(pour, 0.001))
@@ -500,4 +612,4 @@ def build(b, rng, story_name, wall):
             out[12 + k] = Matrix.Translation(Vector((t(0.45 * u * u), 0.0, t(2.0 * u)))) @ about(fx, fy, ctop + 0.2, grow, grow, grow)
         return out
     b.loop_anim = (PERIOD, pose)
-    b.loop_allow = ("furnace", "spout and mould")
+    b.loop_allow = ("furnace", "spout and mould", "bellows")
