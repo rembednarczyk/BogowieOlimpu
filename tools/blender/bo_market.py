@@ -1123,6 +1123,34 @@ def _circle(cx, cz, r, n=10):
     return [(cx + r * math.cos(2 * math.pi * k / n), cz + r * math.sin(2 * math.pi * k / n)) for k in range(n)]
 
 
+def _smooth(pts, n=4, closed=True):
+    """A Catmull-Rom curve through the points, n per span: a figure's outline drawn smooth."""
+    out = []
+    m = len(pts)
+    spans = m if closed else m - 1
+    for i in range(spans):
+        p0 = pts[(i - 1) % m] if closed or i > 0 else pts[0]
+        p1, p2 = pts[i], pts[(i + 1) % m]
+        p3 = pts[(i + 2) % m] if closed or i + 2 < m else pts[-1]
+        for k in range(n):
+            q = k / n
+            out.append(tuple(0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * q + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * q * q
+                                    + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * q ** 3) for j in range(2)))
+    if not closed:
+        out.append(pts[-1])
+    return out
+
+
+def _stroke(pts, w):
+    """A line of width w along the points (a strap, an edge, a strand), as quads."""
+    quads = []
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        L = math.hypot(x1 - x0, y1 - y0) or 1.0
+        nx, ny = -(y1 - y0) / L * w / 2, (x1 - x0) / L * w / 2
+        quads.append([(x0 - nx, y0 - ny), (x1 - nx, y1 - ny), (x1 + nx, y1 + ny), (x0 + nx, y0 + ny)])
+    return quads
+
+
 def _sign(good):
     """The sign's pieces: (part, outline) in the banner's plane, (u across, v up) from its middle, metres."""
     if good == "food":  # an ear of wheat: its stalk, kernels in pairs up it, an awn on top
@@ -1153,50 +1181,61 @@ def _sign(good):
             for k in range(n):
                 pieces.append(("linen", _circle((k - (n - 1) / 2) * 0.07, 0.1 - row * 0.065, 0.034, 8)))
         return pieces
-    if good == "armor":  # a Corinthian helmet side on, facing right (owner 2026-11-30: "popraw flagę hełmu")
-        pieces = [
-            # the bowl; the nose guard hanging down at the front; the cheek piece behind it (the gap between them the
-            # mouth's opening); the neck guard flaring at the back (the notch between it and the cheek)
-            ("bronze_cloth", [(-0.13, -0.03), (-0.12, 0.06), (-0.06, 0.115), (0.02, 0.125), (0.085, 0.1), (0.125, 0.045),
-                              (0.137, 0.01), (0.05, -0.02), (-0.05, -0.04)]),
-            ("bronze_cloth", [(0.112, 0.01), (0.137, 0.01), (0.142, -0.09), (0.127, -0.105), (0.114, -0.06)]),
-            ("bronze_cloth", [(0.0, -0.03), (0.09, -0.035), (0.1, -0.06), (0.096, -0.12), (0.078, -0.17), (0.035, -0.18),
-                              (0.0, -0.13)]),
-            ("bronze_cloth", [(-0.13, -0.03), (-0.05, -0.04), (-0.028, -0.13), (-0.085, -0.165), (-0.175, -0.182),
-                              (-0.155, -0.1)]),
-            ("dark_cloth", [(0.035, -0.012), (0.075, 0.008), (0.115, 0.0), (0.112, -0.028), (0.07, -0.034)], 1),  # the eye
-            ("dark_cloth", [(-0.02, 0.045), (0.128, 0.03), (0.13, 0.04), (-0.02, 0.055)], 1),  # the brow ridge
-            # the crest of horsehair along the crown, from over the brow high and back, falling to the nape
-            ("linen", [(0.11, 0.105), (0.125, 0.17), (0.07, 0.235), (-0.02, 0.255), (-0.03, 0.135), (0.05, 0.125)]),
-            ("linen", [(-0.03, 0.135), (-0.02, 0.255), (-0.1, 0.245), (-0.155, 0.19), (-0.11, 0.105)]),
-            ("linen", [(-0.11, 0.105), (-0.155, 0.19), (-0.205, 0.11), (-0.22, -0.01), (-0.17, 0.02), (-0.13, 0.07)]),
-        ]
-        for a in (0.2, 0.75, 1.3, 1.85, 2.4):  # strands of the horsehair, fanning from the crown
-            ca, sa = math.cos(a), math.sin(a)
-            cx, cy = -0.03, 0.1
-            pieces.append(("dark_cloth", [(cx + ca * 0.08, cy + sa * 0.08), (cx + ca * 0.15, cy + sa * 0.15),
-                                          (cx + ca * 0.15 - sa * 0.006, cy + sa * 0.15 + ca * 0.006),
-                                          (cx + ca * 0.08 - sa * 0.006, cy + sa * 0.08 + ca * 0.006)], 1))
+    if good == "armor":  # a Corinthian helmet side on, facing right (owner 2026-11-30: "popracuj nad hełmem")
+        # One sheet of bronze: the crown, the brow, the long nose guard; the mouth's gap behind it, the cheek piece
+        # coming to a point at the chin, the notch under the ear, the neck guard flaring out at the back.
+        body = _smooth([(-0.17, -0.225), (-0.14, -0.15), (-0.145, -0.04), (-0.125, 0.05), (-0.07, 0.115), (0.0, 0.135),
+                        (0.07, 0.12), (0.115, 0.075), (0.136, 0.025)], 3, closed=False)[:-1]
+        body += [(0.136, 0.025), (0.142, -0.04), (0.15, -0.125), (0.13, -0.135), (0.122, -0.04), (0.098, -0.035)]
+        body += _smooth([(0.098, -0.035), (0.104, -0.1), (0.1, -0.17), (0.072, -0.23)], 3, closed=False)[:-1]
+        body += [(0.072, -0.23), (0.03, -0.22), (0.006, -0.17), (-0.022, -0.14), (-0.05, -0.175), (-0.1, -0.21)]
+        pieces = [("bronze_cloth", body)]
+        # the eyes' slot, dark inside, running forward to the gap down the front (the opening's T)
+        pieces.append(("dark_cloth", _smooth([(0.02, -0.005), (0.07, 0.018), (0.122, 0.006), (0.124, -0.03),
+                                              (0.07, -0.032)], 3), 1))
+        for line in ([(-0.12, 0.04), (-0.02, 0.058), (0.06, 0.05), (0.132, 0.034)],):  # the brow ridge
+            pieces += [("dark_cloth", q, 1) for q in _stroke(_smooth(line, 3, closed=False), 0.009)]
+        # The crest of horsehair on its holder along the crown, high over it, its tail falling to the nape.
+        crest = _smooth([(0.095, 0.125), (0.03, 0.145), (-0.05, 0.14), (-0.11, 0.1), (-0.155, 0.03), (-0.175, -0.04),
+                         (-0.225, -0.07), (-0.24, 0.03), (-0.215, 0.13), (-0.145, 0.225), (-0.04, 0.27), (0.055, 0.258),
+                         (0.115, 0.215), (0.13, 0.16)], 3)
+        pieces.append(("linen", crest))
+        pieces += [("dark_cloth", q, 1) for q in _stroke(_smooth([(0.09, 0.122), (0.03, 0.142), (-0.05, 0.137),
+                                                                  (-0.11, 0.097), (-0.152, 0.03)], 3, closed=False), 0.012)]
+        for f in (0.25, 0.5, 0.75):  # strands of the horsehair along the crest
+            strand = [(0.09 - 0.02 * f, 0.13 + 0.09 * f), (0.0, 0.15 + 0.1 * f), (-0.1, 0.12 + 0.1 * f),
+                      (-0.165 - 0.04 * f, 0.03 + 0.06 * f), (-0.19 - 0.03 * f, -0.04 + 0.04 * f)]
+            pieces += [("dark_cloth", q, 1) for q in _stroke(_smooth(strand, 3, closed=False), 0.005)]
         return pieces
-    # a horse's head and neck, side on, facing the road (owner 2026-11-30: "flagę konia na bardziej realistyczną"):
-    # the neck rising from the banner's foot, the head bowed forward, a long face, the muzzle rounded, two ears up,
-    # the mane in tufts down the neck's crest, an eye, a nostril, the line of the lips
-    return [
-        ("linen", [(-0.22, -0.26), (-0.05, -0.26), (0.02, -0.07), (0.05, 0.08), (0.03, 0.15), (-0.06, 0.13),
-                   (-0.17, 0.0)]),  # the neck
-        ("linen", [(0.0, 0.0), (0.05, -0.05), (0.15, -0.085), (0.2, -0.08), (0.225, -0.06), (0.235, -0.025),
-                   (0.225, 0.005), (0.13, 0.08), (0.06, 0.155), (0.02, 0.15)]),  # the head
-        ("linen", [(0.025, 0.14), (0.05, 0.15), (0.05, 0.235), (0.035, 0.24)]),  # the near ear
-        ("linen", [(0.0, 0.14), (0.022, 0.148), (0.012, 0.22), (0.0, 0.222)]),  # the far ear
-        ("dark_cloth", [(-0.185, -0.03), (-0.15, 0.0), (-0.145, -0.035), (-0.17, -0.06)], 1),  # the mane, in tufts
-        ("dark_cloth", [(-0.155, 0.005), (-0.1, 0.06), (-0.095, 0.02), (-0.14, -0.02)], 1),
-        ("dark_cloth", [(-0.105, 0.065), (-0.04, 0.125), (-0.04, 0.09), (-0.095, 0.03)], 1),
-        ("dark_cloth", [(-0.045, 0.13), (0.01, 0.16), (0.02, 0.215), (0.0, 0.14), (-0.035, 0.1)], 1),  # the forelock
-        ("dark_cloth", [(0.075, 0.08), (0.095, 0.085), (0.098, 0.07), (0.08, 0.065)], 1),  # the eye
-        ("dark_cloth", [(0.205, -0.025), (0.22, -0.02), (0.22, -0.035), (0.208, -0.038)], 1),  # the nostril
-        ("dark_cloth", [(0.16, -0.062), (0.228, -0.052), (0.228, -0.046), (0.16, -0.056)], 1),  # the lips' line
-        ("dark_cloth", [(0.03, -0.03), (0.16, -0.05), (0.16, -0.04), (0.035, -0.02)], 1),  # the cheek strap of a bridle
-    ]
+    # A horse's head and neck side on, facing the road (owner 2026-11-30: "popraw jeszcze konia"): an arched neck,
+    # the poll between the ears, the forehead and the long straight face, the muzzle rounded at the nose, the lips,
+    # the chin, the round jaw and the throat; the mane down the neck's crest, a forelock; an eye, a nostril; a bridle.
+    head = _smooth([(-0.205, -0.27), (-0.198, -0.13), (-0.16, -0.01), (-0.1, 0.085), (-0.035, 0.148), (0.012, 0.165),
+                    (0.052, 0.15), (0.1, 0.108), (0.158, 0.05), (0.205, 0.0), (0.234, -0.038), (0.236, -0.066),
+                    (0.217, -0.088), (0.186, -0.096), (0.135, -0.074), (0.078, -0.07), (0.034, -0.085), (0.0, -0.125),
+                    (-0.028, -0.2), (-0.04, -0.27), (-0.12, -0.272)], 3)
+    pieces = [("linen", head)]
+    pieces.append(("linen", _smooth([(0.0, 0.148), (0.026, 0.205), (0.04, 0.262), (0.05, 0.2), (0.046, 0.15)], 3)))
+    pieces.append(("linen", _smooth([(-0.034, 0.14), (-0.022, 0.19), (-0.012, 0.24), (0.0, 0.19), (0.004, 0.15)], 3)))
+    mane = []  # tufts along the crest of the neck, ragged
+    crestline = [(-0.2, -0.16), (-0.18, -0.06), (-0.14, 0.02), (-0.09, 0.085), (-0.035, 0.138)]
+    for (x0, y0), (x1, y1) in zip(crestline, crestline[1:]):
+        L = math.hypot(x1 - x0, y1 - y0)
+        nx, ny = -(y1 - y0) / L, (x1 - x0) / L  # out of the neck, up and back
+        mane.append(("dark_cloth", [(x0 - nx * 0.012, y0 - ny * 0.012), (x1 - nx * 0.012, y1 - ny * 0.012),
+                                    (x1 + nx * 0.03, y1 + ny * 0.03), ((x0 + x1) / 2 + nx * 0.045, (y0 + y1) / 2 + ny * 0.045),
+                                    (x0 + nx * 0.028, y0 + ny * 0.028)], 1))
+    pieces += mane
+    pieces.append(("dark_cloth", _smooth([(-0.02, 0.15), (0.02, 0.165), (0.05, 0.13), (0.06, 0.09), (0.035, 0.12)], 3), 1))  # forelock
+    pieces.append(("dark_cloth", _smooth([(0.07, 0.07), (0.09, 0.08), (0.104, 0.068), (0.086, 0.06)], 3), 1))  # the eye
+    pieces.append(("dark_cloth", _smooth([(0.207, -0.035), (0.222, -0.028), (0.225, -0.045), (0.212, -0.048)], 3), 1))  # nostril
+    for line, w in (([(0.17, -0.068), (0.2, -0.07), (0.232, -0.064)], 0.006),  # the lips' line
+                    ([(0.034, 0.14), (0.05, 0.06), (0.075, -0.005), (0.165, -0.035)], 0.012),  # the cheek strap
+                    ([(0.165, -0.0), (0.172, -0.035), (0.185, -0.085)], 0.014),  # the noseband
+                    ([(0.04, 0.12), (0.02, 0.03), (0.01, -0.06), (0.03, -0.085)], 0.009),  # the throat latch
+                    ([(0.065, -0.068), (0.1, -0.03), (0.11, 0.01)], 0.005)):  # the jaw's round edge
+        pieces += [("dark_cloth", q, 1) for q in _stroke(_smooth(line, 3, closed=False), w)]
+    return pieces
 
 
 @makes("cloth", "hide")
@@ -1213,11 +1252,34 @@ def _banner(b, good):
     for side in (1, -1):
         for part, outline, *layer in _sign(good):
             A.made_of(b, part, "_banner's sign", ("cloth",))  # cut cloth sewn on the banner
-            off = 0.007 + 0.003 * (layer[0] if layer else 0)  # a detail (an eye, a mane) sewn over the figure
-            pts = [(cu + side * u * 1.35, y + side * off, cv + v * 1.35) for u, v in outline]
-            if side < 0:
-                pts = list(reversed(pts))
-            K.plate(b, pts, (0, side, 0), 0.002, part, stage=0.63, tint=0.5)
+            off = 0.02 + 0.006 * (layer[0] if layer else 0)  # off the cloth (whose swell, Builder._wonk, differs from
+            # the figure's a little); a detail (an eye, a mane) sewn over the figure
+            pts = []
+            for u, v in outline:  # a figure's outline, its curve's repeated points out
+                q = (t(cu + side * u * 1.35), t(y + side * off), t(cv + v * 1.35))
+                if not pts or abs(q[0] - pts[-1][0]) + abs(q[2] - pts[-1][2]) > 1e-6:
+                    pts.append(q)
+            if abs(pts[0][0] - pts[-1][0]) + abs(pts[0][2] - pts[-1][2]) < 1e-6:
+                pts.pop()
+            # Cut into triangles by Blender's polygon fill (hollowed outlines too; plates per triangle showed their
+            # edges), each one face turned out of the banner's side, its normal kept as built.
+            from mathutils import Vector
+            from mathutils.geometry import tessellate_polygon
+            # Each triangle cut to edges under 10 cm so that it bends as the model's swell does, both windings, the
+            # other a hair nearer the cloth.
+            tris = [[pts[k] for k in tri] for tri in tessellate_polygon([[Vector(q) for q in pts]])]
+            fine = []
+            while tris:
+                a_, b_, c_ = tris.pop()
+                if max(math.dist(a_, b_), math.dist(b_, c_), math.dist(c_, a_)) < t(0.1):
+                    fine.append((a_, b_, c_))
+                    continue
+                ab, bc, ca = [tuple((p_[i] + q_[i]) / 2 for i in range(3)) for p_, q_ in ((a_, b_), (b_, c_), (c_, a_))]
+                tris += [[a_, ab, ca], [ab, b_, bc], [ca, bc, c_], [ab, bc, ca]]
+            for a_, b_, c_ in fine:
+                b.two_sided.update(b.poly([a_, b_, c_], part, stage=0.63, tint=0.5))
+                nb = [(q[0], q[1] - side * t(0.0005), q[2]) for q in (c_, b_, a_)]
+                b.two_sided.update(b.poly(nb, part, stage=0.63, tint=0.5))
 
 
 @makes("cloth")
