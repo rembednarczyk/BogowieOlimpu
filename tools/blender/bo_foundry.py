@@ -34,12 +34,19 @@ SMITHY = (2.05, 0.35, 1.7, 1.5)  # the smithy's walls (m): x, y, w, d
 DOOR = (0.45, 0.8, 1.75)  # from its front's west end: x 2.5-3.3 m
 PATH = (2.55, 3.25)  # the path from the door to the road
 ORE = ((0.6, 0.85), (1.15, 1.0), (1.7, 0.8))  # the ore baskets, a trip each
-FURNACE = (1.7, 2.35)  # the shaft furnace's centre
-FURNACE_H = 1.15
-BELLOWS = ((0.85, 2.12), (0.85, 2.6))  # the two bellows' centres
+FURNACE = (1.2, 2.3)  # the furnace's centre (its box clear of the smithy's eaves)
+R0 = 0.58  # its plinth's radius (m)
+PLINTH_H = 0.5  # its stone plinth, the hearth inside at this height
+DOME_TOP = 1.45  # where the brick dome closes round the chimney
+CHIMNEY = (0.17, 2.4)  # the chimney's radius and its top (m)
+MOUTH = (0.36, 0.38)  # the fire mouth in the dome's foot, south: its width and height over the hearth
+SPOUT_A = 0.35  # the tap hole's direction (radians from east towards the south)
+MOULD = (2.25, 2.72)  # the ingot mould the bronze runs into
+BELLOWS = ((0.3, 2.0), (0.3, 2.62))  # the two bellows' centres
 BAG_R, BAG_H = 0.17, 0.24
-STOCK = (0.3, 2.95)  # the bronze: its north-west corner (2 x 2 loads of 0.55 m)
+STOCK = (0.25, 2.95)  # the bronze: its north-west corner (2 x 2 loads of 0.55 m)
 PERIOD = 4.0
+SMOKE_PUFFS = 6
 STORIES = {"tripod": "trójnóg: brązowy trójnóg z kotłem na kamiennym cokole, wotum na pokaz",
            "moulds": "formy: kamienne formy na sztaby i siekiery na ławie, tygiel i szczypce",
            "hephaestus": "ołtarzyk Hefajstosa: ołtarz z brązowym młotem i szczypcami, kowadełko u stóp"}
@@ -64,44 +71,183 @@ def smithy(b, rng, wall):
         yy += 0.45
 
 
+def heap(b, cx, cy, r, h, z0, n, size, lump, seed, core=0.75):
+    """A heap of lumps as it would lie (owner 2026-11-30: "prawdziwa kupa węgla", the ore likewise): a hidden core
+    of the heap, then lumps dropped one by one, each coming to rest on the highest of what lies under its foot
+    (a height map in 2 cm cells), never higher than the heap's slope; `lump(x, y, z, s, g)` lays one lump of size
+    `s` resting at z (its foot)."""
+    g = random.Random(b.name.replace("_lod1", "") + " heap " + seed)
+    cell = 0.02
+    hm = {}
+
+    def under(x, y):  # the core's top
+        d = math.hypot(x - cx, y - cy)
+        return z0 + max(0.0, core * h * (1.0 - d / r))
+
+    def height(i, j):
+        return hm.get((i, j), under(i * cell, j * cell))
+    placed = tries = 0
+    while placed < n and tries < n * 8:
+        tries += 1
+        a, d = g.uniform(0, 2 * math.pi), r * 0.95 * math.sqrt(g.random())
+        x, y = cx + d * math.cos(a), cy + d * math.sin(a)
+        s = g.uniform(*size)
+        half = s * 0.4
+        cells = [(i, j) for i in range(int((x - half) / cell), int((x + half) / cell) + 1)
+                 for j in range(int((y - half) / cell), int((y + half) / cell) + 1)]
+        foot = max(height(i, j) for i, j in cells)
+        if foot + s * 0.4 > z0 + h * (1.0 - d / r) + s * 0.3:
+            continue  # it would roll off the slope
+        lump(b, x, y, foot, s, g)
+        for c in cells:
+            hm[c] = max(height(*c), foot + s * 0.38)
+        placed += 1
+
+
+def charcoal_lump(b, x, y, z, s, g):
+    """A lump of charcoal: split wood burned black, square-ish and longer than wide, lying any way round."""
+    yaw, tilt = g.uniform(0, math.pi), g.uniform(-0.3, 0.3)
+    L, W, H = s * 0.5, s * g.uniform(0.2, 0.28), s * 0.2
+    ax = (L * math.cos(yaw) * math.cos(tilt), L * math.sin(yaw) * math.cos(tilt), L * math.sin(tilt))
+    ay = (-W * math.sin(yaw), W * math.cos(yaw), 0.0)
+    az = (-H * math.cos(yaw) * math.sin(tilt), -H * math.sin(yaw) * math.sin(tilt), H * math.cos(tilt))
+    zc = z + abs(ax[2]) + H * math.cos(tilt) * 0.9
+    b.obox((t(x), t(y), t(zc)), tuple(t(c) for c in ax), tuple(t(c) for c in ay), tuple(t(c) for c in az), "charcoal",
+           stage=0.96, tint=g.uniform(0.25, 0.75))
+
+
+def ore_lump(b, x, y, z, s, g):
+    """A lump of copper ore: broken rock crusted green, flattish, its faces uneven."""
+    k1, k2, k3 = g.uniform(0, 6.3), g.uniform(0, 6.3), g.uniform(0.15, 0.3)
+    flat = g.uniform(0.55, 0.75)
+
+    def rfn(u, v, w):
+        return s * 0.5 * (1.0 + k3 * math.sin(3 * u + k1) * math.cos(2 * w + k2)) / math.sqrt(u * u + (v / flat) ** 2 + w * w)
+    K.blob(b, (x, y, z + s * 0.5 * flat * 0.85), (1, 0, 0), (0, 0, 1), (0, 1, 0), rfn, "copper_ore", rings=3, segs=5,
+           tint=g.uniform(0.15, 0.85))
+
+
 @makes("reed")
 def ore(b, rng):
-    """The ore the miners brought: a reed basket heaped with malachite-green lumps a trip (slot 0, trips 1-3)."""
+    """The ore the miners brought: a reed basket heaped with lumps of green copper ore a trip (slot 0, trips 1-3)."""
     code = __import__("bo_goods").code("bronze")
-    g = random.Random(b.name.replace("_lod1", "") + " ore")
     for k, (cx, cy) in enumerate(ORE):
         b.store = (0, code, k + 1)
-        b.prop("ore basket %d" % k, t(cx - 0.24), t(cy - 0.24), 0, t(cx + 0.24), t(cy + 0.24), t(0.4))
+        b.prop("ore basket %d" % k, t(cx - 0.24), t(cy - 0.24), 0, t(cx + 0.24), t(cy + 0.24), t(0.42))
         b.lathe(t(cx), t(cy), 0, [(t(0.16), 0), (t(0.2), t(0.2)), (t(0.215), t(0.24)), (t(0.19), t(0.24)),
                                   (t(0.16), t(0.05))], "thatch", sides=16 if b.detail else 6, stage=0.95, tint=0.45)
-        b.lathe(t(cx), t(cy), t(0.2), [(t(0.19), 0), (t(0.14), t(0.07)), (t(0.0), t(0.1))], "copper_ore",
-                sides=14 if b.detail else 6, stage=0.97, tint=0.4, shape=lambda a: 1.0 + 0.06 * math.sin(5 * a))
-        for i in range(9 if b.detail else 0):  # lumps on the heap
-            a, r = g.uniform(0, 2 * math.pi), 0.15 * math.sqrt(g.random())
-            z = 0.2 + 0.1 * (1 - (r / 0.19) ** 2)
-            s = g.uniform(0.03, 0.05)
-            b.obox((t(cx + r * math.cos(a)), t(cy + r * math.sin(a)), t(z)), (t(s), 0, 0), (0, t(s * 0.8), 0),
-                   (0, 0, t(s * 0.6)), "copper_ore", stage=0.97, tint=g.uniform(0.25, 0.75))
+        b.lathe(t(cx), t(cy), t(0.05), [(t(0.165), 0), (t(0.19), t(0.17)), (t(0.12), t(0.24)), (t(0.0), t(0.27 if not b.detail else 0.2))],
+                "copper_ore", sides=12 if b.detail else 6, stage=0.96, tint=0.4)  # the ore under the top lumps
+        if b.detail:
+            heap(b, cx, cy, 0.19, 0.15, 0.2, 18, (0.045, 0.075), ore_lump, "ore %d" % k, core=0.3)
     b.store = None
 
 
 @makes("fire", "hide")
 def furnace(b, rng):
-    """The shaft furnace of clay, embers glowing in its mouth; the two goatskin bellows west of it, each a bag under
-    a wooden lid with a clay nozzle into the furnace's foot (groups 1 and 2: blowing by turns)."""
+    """The furnace: a round stone plinth holding the hearth, a brick dome over it closing round a brick chimney;
+    the fire mouth in the dome's foot to the south framed by a stone arch, flames over the embers in it (group 3,
+    pulsing); flames licking out of the chimney (group 4), sparks (groups 6-11) and smoke (groups 12-17) over it
+    while it works; the two goatskin bellows west of it blowing into its foot by turns (groups 1 and 2)."""
     fx, fy = FURNACE
-    b.prop("furnace", t(0.6), t(1.9), 0, t(fx + 0.42), t(2.8), t(FURNACE_H + 0.02))
-    b.lathe(t(fx), t(fy), 0, [(t(0.4), 0), (t(0.41), t(0.2)), (t(0.36), t(0.6)), (t(0.27), t(0.95)),
-                              (t(0.21), t(FURNACE_H)), (t(0.15), t(FURNACE_H)), (t(0.15), t(FURNACE_H - 0.06))],
-            "mudbrick", sides=20 if b.detail else 8, stage=0.5, tint=0.55,
-            shape=lambda a: 1.0 + 0.02 * math.sin(3 * a))
-    b.lathe(t(fx), t(fy), t(FURNACE_H - 0.06), [(t(0.15), 0), (t(0.08), t(0.025)), (t(0.0), t(0.03))], "embers",
-            sides=14 if b.detail else 6, stage=0.95, tint=0.7)  # the charcoal glowing in its mouth
+    b.prop("furnace", t(0.1), t(fy - R0 - 0.02), 0, t(fx + R0), t(fy + R0 + 0.08), t(CHIMNEY[1] + 0.02))
+    mouth_a = math.pi / 2  # south (+y)
+    half_mouth = math.asin(MOUTH[0] / 2 / R0) + 0.06
+    # The plinth: two courses of stone blocks round a rubble core.
+    b.lathe(t(fx), t(fy), 0, [(t(R0 - 0.14), 0), (t(R0 - 0.14), t(PLINTH_H)), (t(0.0), t(PLINTH_H))], "stone",
+            sides=16 if b.detail else 8, stage=0.3, tint=0.4)
+    if b.detail:
+        for course in range(2):
+            n = 14
+            for k in range(n):
+                a = 2 * math.pi * (k + 0.5 * course) / n
+                ca, sa = math.cos(a), math.sin(a)
+                rr = R0 - 0.08
+                b.obox((t(fx + rr * ca), t(fy + rr * sa), t(0.125 + 0.25 * course)), (t(-0.125 * sa), t(0.125 * ca), 0),
+                       (t(0.075 * ca), t(0.075 * sa), 0), (0, 0, t(0.118)), "stone", stage=0.32,
+                       tint=rng.uniform(0.3, 0.7))
+    else:
+        b.lathe(t(fx), t(fy), 0, [(t(R0), 0), (t(R0), t(PLINTH_H)), (t(R0 - 0.14), t(PLINTH_H))], "stone", sides=8,
+                stage=0.32, tint=0.5)
+
+    def dome_r(z):  # the dome's outer radius at height z: a low dome from the plinth to the chimney
+        f = (z - PLINTH_H) / (DOME_TOP - PLINTH_H)
+        return max(CHIMNEY[0] + 0.03, (R0 - 0.04) * math.cos(f * math.pi / 2) ** 0.8)
+    zs = [PLINTH_H + (DOME_TOP - PLINTH_H) * i / 10 for i in range(11)]
+    b.lathe(t(fx), t(fy), t(PLINTH_H), [(t(dome_r(z) - 0.05), t(z - PLINTH_H)) for z in zs] + [(t(0.0), t(DOME_TOP - PLINTH_H))],
+            "mortar", sides=20 if b.detail else 8, stage=0.5, tint=0.4)  # the bed of the bricks
+    if b.detail:  # the bricks course by course, leaning in with the dome, the fire mouth left open
+        z = PLINTH_H
+        course = 0
+        while z < DOME_TOP - 0.05:
+            r = dome_r(z + 0.045)
+            slope = math.atan2(dome_r(z) - dome_r(z + 0.09), 0.09)
+            n = max(6, int(2 * math.pi * r / 0.25))
+            for k in range(n):
+                a = 2 * math.pi * (k + 0.5 * (course % 2)) / n
+                if z < PLINTH_H + MOUTH[1] and abs(math.atan2(math.sin(a - mouth_a), math.cos(a - mouth_a))) < half_mouth:
+                    continue
+                ca, sa = math.cos(a), math.sin(a)
+                half_t = math.pi * r / n - 0.006
+                b.obox((t(fx + (r - 0.025) * ca), t(fy + (r - 0.025) * sa), t(z + 0.045)), (t(-half_t * sa), t(half_t * ca), 0),
+                       (t(0.03 * ca * math.cos(slope)), t(0.03 * sa * math.cos(slope)), t(0.03 * math.sin(slope))),
+                       (t(-0.042 * ca * math.sin(slope)), t(-0.042 * sa * math.sin(slope)), t(0.042 * math.cos(slope))),
+                       "brick", stage=0.55, tint=rng.uniform(0.3, 0.75))
+            z += 0.09
+            course += 1
+    else:
+        b.lathe(t(fx), t(fy), t(PLINTH_H), [(t(dome_r(z)), t(z - PLINTH_H)) for z in zs[::2]], "brick", sides=8,
+                stage=0.55, tint=0.5)
+    # The chimney: a brick stack out of the dome's crown, its mouth sooted inside.
+    cr, ctop = CHIMNEY
+    b.lathe(t(fx), t(fy), t(DOME_TOP - 0.1), [(t(cr), 0), (t(cr), t(ctop - DOME_TOP + 0.1)), (t(cr - 0.04), t(ctop - DOME_TOP + 0.1)),
+                                               (t(cr - 0.04), t(ctop - DOME_TOP))],
+            "brick", sides=14 if b.detail else 6, stage=0.6, tint=0.45, top="charcoal")
+    b.lathe(t(fx), t(fy), t(ctop - 0.06), [(t(cr + 0.025), 0), (t(cr + 0.025), t(0.05)), (t(cr - 0.04), t(0.05))], "stone",
+            sides=14 if b.detail else 6, stage=0.62, tint=0.5)  # its capstone ring
+    # The fire mouth: a stone arch round it, the sooted hearth inside, embers on it, flames over them.
+    my = fy + R0 - 0.06
+    mw, mh = MOUTH
+    if b.detail:
+        arch = [(fx - mw / 2 - 0.04 + (mw + 0.08) * (0.5 - 0.5 * math.cos(math.pi * i / 10)), my + 0.03,
+                 PLINTH_H + mh - 0.08 + 0.12 * math.sin(math.pi * i / 10)) for i in range(11)]
+        b.tube_path([(t(fx - mw / 2 - 0.04), t(my + 0.03), t(PLINTH_H))] + [tuple(t(c) for c in p) for p in arch]
+                    + [(t(fx + mw / 2 + 0.04), t(my + 0.03), t(PLINTH_H))], t(0.045), "stone", sides=6, stage=0.58,
+                    tint=0.55)
+    b.obox((t(fx), t(my - 0.13), t(PLINTH_H + mh / 2)), (t(mw / 2), 0, 0), (0, t(0.01), 0), (0, 0, t(mh / 2)),
+           "charcoal", stage=0.58, tint=0.2)  # the sooted back of the hearth
+    b.lathe(t(fx), t(my - 0.05), t(PLINTH_H), [(t(mw / 2 - 0.02), 0), (t(mw / 2 - 0.05), t(0.04)), (t(0.0), t(0.06))],
+            "embers", sides=12 if b.detail else 6, stage=0.95, tint=0.7)
+    for k, ox in enumerate((-0.1, 0.0, 0.1)):  # the flames in the mouth (group 3)
+        b.loop = 3 if b.detail else None
+        hh = (0.2, 0.3, 0.22)[k]
+        b.lathe(t(fx + ox), t(my - 0.05), t(PLINTH_H + 0.03), [(t(0.055), 0), (t(0.05), t(hh * 0.35)), (t(0.025), t(hh * 0.75)),
+                                                                (t(0.0), t(hh))], "flame", sides=8 if b.detail else 4,
+                stage=0.97, tint=0.5)
+    for k, (ox, oy) in enumerate(((-0.05, 0.02), (0.05, -0.03), (0.0, 0.05))):  # out of the chimney (group 4)
+        b.loop = 4 if b.detail else None
+        hh = (0.28, 0.22, 0.18)[k]
+        b.lathe(t(fx + ox), t(fy + oy), t(ctop - 0.04), [(t(0.07), 0), (t(0.06), t(hh * 0.35)), (t(0.03), t(hh * 0.75)),
+                                                         (t(0.0), t(hh))], "flame", sides=8 if b.detail else 4,
+                stage=0.97, tint=0.5)
+    b.loop = None
+    if b.detail:
+        g = random.Random(b.name + " sparks")
+        for k in range(6):  # sparks (groups 6-11): bits of embers thrown up out of the chimney
+            b.loop = 6 + k
+            sx, sy = fx + g.uniform(-0.06, 0.06), fy + g.uniform(-0.06, 0.06)
+            b.obox((t(sx), t(sy), t(ctop + 0.05)), (t(0.012), 0, 0), (0, t(0.012), 0), (0, 0, t(0.012)), "embers",
+                   stage=0.97, tint=0.9)
+        for k in range(SMOKE_PUFFS):  # puffs of smoke (groups 12-17): the shader thins them by how far they have risen
+            b.loop = 12 + k
+            K.blob(b, (fx, fy, ctop + 0.2), (1, 0, 0), (0, 0, 1), (0, 1, 0),
+                   lambda u, v, w, k=k: 0.16 * (1.0 + 0.15 * math.sin(4 * u + k) * math.cos(3 * w + k)), "smoke",
+                   rings=5, segs=8, tint=0.5)
+        b.loop = None
     for k, (bx, by) in enumerate(BELLOWS):
-        # The nozzle: a clay pipe from the bag's side low into the furnace's foot.
-        b.tube_path([(t(bx + BAG_R - 0.02), t(by), t(0.1)), (t(fx - 0.25), t(fy + (by - fy) * 0.35), t(0.14)),
-                     (t(fx - 0.36), t(fy + (by - fy) * 0.2), t(0.16))], t(0.035), "roof_tile",
-                    sides=8 if b.detail else 4, stage=0.6, tint=0.45)
+        # The nozzle: a clay pipe from the bag's side low into the plinth's foot.
+        b.tube_path([(t(bx + BAG_R - 0.02), t(by), t(0.1)), (t(fx - R0 - 0.02), t(fy + (by - fy) * 0.5), t(0.16))],
+                    t(0.035), "roof_tile", sides=8 if b.detail else 4, stage=0.6, tint=0.45)
         b.loop = (k + 1) if b.detail else None
         b.lathe(t(bx), t(by), 0, [(t(BAG_R * 0.9), 0), (t(BAG_R), t(BAG_H * 0.35)), (t(BAG_R * 0.92), t(BAG_H * 0.8)),
                                   (t(BAG_R * 0.75), t(BAG_H))], "hide", sides=14 if b.detail else 6, stage=0.9,
@@ -109,6 +255,45 @@ def furnace(b, rng):
         b.lathe(t(bx), t(by), t(BAG_H), [(t(BAG_R * 0.8), 0), (t(BAG_R * 0.8), t(0.03)), (t(0.0), t(0.03))], "wood",
                 sides=14 if b.detail else 6, stage=0.92, tint=0.5)  # the lid the smith presses down
         b.loop = None
+
+
+def spout_point():
+    fx, fy = FURNACE
+    return fx + (R0 + 0.2) * math.cos(SPOUT_A), fy + (R0 + 0.2) * math.sin(SPOUT_A), 0.3
+
+
+@makes("fire")
+def tapping(b, rng):
+    """The tap hole: a clay spout out of the plinth's foot to the east, a stone channel down from it to an ingot
+    mould on the ground; the molten bronze running down the channel while the furnace is tapped (group 5) and
+    glowing in the mould while it works."""
+    fx, fy = FURNACE
+    ca, sa = math.cos(SPOUT_A), math.sin(SPOUT_A)
+    b.prop("spout and mould", t(fx + R0 + 0.01), t(MOULD[1] - 0.45), 0, t(2.5), t(MOULD[1] + 0.16), t(0.42))
+    x0, y0 = fx + (R0 - 0.05) * ca, fy + (R0 - 0.05) * sa
+    x1, y1, z1 = spout_point()
+    b.tube_path([(t(x0), t(y0), t(0.36)), (t(x1), t(y1), t(z1))], t(0.04), "roof_tile", sides=8 if b.detail else 4,
+                stage=0.6, tint=0.35)  # the clay spout, its plug pulled
+    mx, my = MOULD
+    # The channel: a sloping stone gutter from under the spout to the mould's edge.
+    ex, ey, ez = mx - 0.02, my - 0.12, 0.17  # over the mould's edge (its top at 14 cm)
+    dx, dy, dz = ex - x1, ey - y1, ez - (z1 - 0.06)
+    L = math.sqrt(dx * dx + dy * dy + dz * dz)
+    ux, uy, uz = dx / L, dy / L, dz / L
+    sxv, syv = -uy / math.hypot(ux, uy), ux / math.hypot(ux, uy)
+    cx, cy, cz = (x1 + ex) / 2, (y1 + ey) / 2, (z1 - 0.06 + ez) / 2
+    b.obox((t(cx), t(cy), t(cz - 0.075)), (t(ux * L / 2), t(uy * L / 2), t(uz * L / 2)), (t(sxv * 0.08), t(syv * 0.08), 0),
+           (0, 0, t(0.07)), "stone", stage=0.6, tint=0.45)  # a stone as thick as the table's (14 cm)
+    # Its legs: stones under its upper end.
+    b.cbox(t(x1 - 0.06), t(y1 - 0.06), 0, t(0.12), t(0.12), t(z1 - 0.1), t(0.01), "stone", stage=0.55, tint=0.4)
+    # The mould: a stone block, an ox-hide hollow in it with the metal in it.
+    b.cbox(t(mx - 0.2), t(my - 0.12), 0, t(0.4), t(0.28), t(0.14), t(0.01), "stone", stage=0.6, tint=0.55)
+    b.obox((t(mx), t(my + 0.02), t(0.1405)), (t(0.15), 0, 0), (0, t(0.09), 0), (0, 0, t(0.0015)), "molten_bronze",
+           stage=0.97, tint=0.5)
+    b.loop = 5 if b.detail else None  # the stream down the channel
+    b.obox((t(cx), t(cy), t(cz + 0.008)), (t(ux * L / 2), t(uy * L / 2), t(uz * L / 2)), (t(sxv * 0.035), t(syv * 0.035), 0),
+           (0, 0, t(0.012)), "molten_bronze", stage=0.97, tint=0.5)
+    b.loop = None
 
 
 def ingot(b, cx, cy, z, along_x, tint):
@@ -152,23 +337,22 @@ def stock(b, rng):
 
 
 def charcoal(b, rng):
-    """East of the path: the charcoal heaped for the furnace, a basket of it by the heap."""
-    b.prop("charcoal", t(3.35), t(2.0), 0, t(3.95), t(3.0), t(0.45))
-    b.lathe(t(3.65), t(2.5), 0, [(t(0.3), 0), (t(0.22), t(0.2)), (t(0.1), t(0.36)), (t(0.0), t(0.4))], "charcoal",
-            sides=16 if b.detail else 6, stage=0.95, tint=0.5, shape=lambda a: 1.0 + 0.08 * math.sin(3 * a + 1.0))
-    g = random.Random(b.name.replace("_lod1", "") + " charcoal")
-    for i in range(10 if b.detail else 0):  # lumps rolled off the heap
-        a = g.uniform(0, 2 * math.pi)
-        r = g.uniform(0.27, 0.31)
-        s = g.uniform(0.025, 0.045)
-        b.obox((t(3.65 + r * math.cos(a)), t(2.5 + r * math.sin(a)), t(s * 0.5 + 0.002)), (t(s), 0, 0), (0, t(s * 0.7), 0),
-               (0, 0, t(s * 0.5)), "charcoal", stage=0.96, tint=g.uniform(0.3, 0.7))
+    """East of the path: the charcoal heaped for the furnace, lump on lump, a basket of it by the heap."""
+    b.prop("charcoal", t(3.33), t(2.18), 0, t(3.97), t(2.82), t(0.48))
+    if b.detail:
+        b.lathe(t(3.65), t(2.5), 0, [(t(0.26), 0), (t(0.0), t(0.32))], "charcoal", sides=12, stage=0.95, tint=0.3)
+        heap(b, 3.65, 2.5, 0.3, 0.45, 0.0, 140, (0.05, 0.1), charcoal_lump, "charcoal", core=0.7)
+    else:
+        b.lathe(t(3.65), t(2.5), 0, [(t(0.3), 0), (t(0.2), t(0.22)), (t(0.08), t(0.4)), (t(0.0), t(0.44))], "charcoal",
+                sides=8, stage=0.95, tint=0.4)
     with b.making("reed"):
-        b.prop("charcoal basket", t(3.42), t(3.15), 0, t(3.9), t(3.63), t(0.34))
+        b.prop("charcoal basket", t(3.42), t(3.15), 0, t(3.9), t(3.63), t(0.36))
         b.lathe(t(3.66), t(3.39), 0, [(t(0.17), 0), (t(0.21), t(0.24)), (t(0.19), t(0.24)), (t(0.16), t(0.05))],
                 "thatch", sides=16 if b.detail else 6, stage=0.95, tint=0.4)
-        b.lathe(t(3.66), t(3.39), t(0.2), [(t(0.19), 0), (t(0.12), t(0.06)), (t(0.0), t(0.08))], "charcoal",
-                sides=12 if b.detail else 6, stage=0.96, tint=0.45)
+        b.lathe(t(3.66), t(3.39), t(0.05), [(t(0.165), 0), (t(0.19), t(0.17)), (t(0.0), t(0.2))], "charcoal",
+                sides=12 if b.detail else 6, stage=0.96, tint=0.3)
+        if b.detail:
+            heap(b, 3.66, 3.39, 0.19, 0.12, 0.2, 22, (0.05, 0.08), charcoal_lump, "basket", core=0.2)
 
 
 def story(b, rng, name):
@@ -228,6 +412,7 @@ def build(b, rng, story_name, wall):
     smithy(b, rng, wall)
     ore(b, rng)
     furnace(b, rng)
+    tapping(b, rng)
     stock(b, rng)
     charcoal(b, rng)
     story(b, rng, story_name)
@@ -236,13 +421,39 @@ def build(b, rng, story_name, wall):
     if not b.detail:
         return
     from mathutils import Matrix, Vector
+    fx, fy = FURNACE
+    ctop = CHIMNEY[1]
 
-    def press(bx, by, s):  # the bag pressed down about its foot
-        base = Vector((t(bx), -t(by), 0.0))
-        return Matrix.Translation(base) @ Matrix.Diagonal((1.0, 1.0, s, 1.0)) @ Matrix.Translation(-base)
+    def about(x, y, z, sx, sy, sz):  # a scale about a point (metres, plot)
+        p = Vector((t(x), -t(y), t(z)))
+        return Matrix.Translation(p) @ Matrix.Diagonal((sx, sy, sz, 1.0)) @ Matrix.Translation(-p)
+
+    def press(bx, by, s):  # a bag pressed down about its foot
+        return about(bx, by, 0.0, 1.0, 1.0, s)
+
+    sx1, sy1, sz1 = spout_point()
+    g = random.Random(b.name + " sparks")
+    sparks = [(g.uniform(0, 1), g.uniform(-0.25, 0.25), g.uniform(-0.25, 0.25), g.uniform(0.6, 1.1)) for _ in range(6)]
 
     def pose(time):
-        f = 0.5 - 0.5 * math.cos(4 * math.pi * (time % PERIOD) / PERIOD)  # 0 to 1 and back, eased, twice a loop
-        return {1: press(*BELLOWS[0], 1.0 - 0.4 * f), 2: press(*BELLOWS[1], 0.6 + 0.4 * f)}
+        tt = time % PERIOD
+        f = 0.5 - 0.5 * math.cos(4 * math.pi * tt / PERIOD)  # the bellows: 0 to 1 and back, twice a loop
+        out = {1: press(*BELLOWS[0], 1.0 - 0.4 * f), 2: press(*BELLOWS[1], 0.6 + 0.4 * f)}
+        # The flames pulse with the bellows' blast, flickering on top of it.
+        blast = 0.85 + 0.3 * f + 0.08 * math.sin(2 * math.pi * 7 * tt / PERIOD)
+        out[3] = about(fx, fy + R0 - 0.11, PLINTH_H + 0.03, 0.9 + 0.15 * f, 0.9 + 0.15 * f, blast)
+        out[4] = about(fx, fy, ctop - 0.04, 0.9 + 0.1 * f, 0.9 + 0.1 * f, 0.7 + 0.5 * f + 0.1 * math.sin(2 * math.pi * 9 * tt / PERIOD))
+        # The bronze runs from the spout down the channel from 0.8 s, stops at 2.8 s.
+        pour = min(1.0, max(0.0, (tt - 0.8) / 0.4)) * min(1.0, max(0.0, (2.8 - tt) / 0.4))
+        out[5] = about(sx1, sy1, sz1 - 0.06, max(pour, 0.001), max(pour, 0.001), max(pour, 0.001))
+        for k, (ph, dx, dy, rise) in enumerate(sparks):  # thrown up, drifting, burning out
+            u = (tt / PERIOD * 2 + ph) % 1.0
+            m = Matrix.Translation(Vector((t(dx * u), -t(dy * u), t(rise * u - 0.4 * u * u))))
+            out[6 + k] = m @ about(fx, fy, ctop + 0.05, 1.0 - u, 1.0 - u, 1.0 - u) if u < 0.98 else about(fx, fy, ctop, 0.0, 0.0, 0.0)
+        for k in range(SMOKE_PUFFS):  # the smoke: a puff every 2/3 s, rising 2 m, swelling and drifting east
+            u = (tt / PERIOD + k / SMOKE_PUFFS) % 1.0
+            grow = (0.6 + 1.9 * u) * min(1.0, (1.0 - u) / 0.12) * min(1.0, u / 0.08 + 0.3)
+            out[12 + k] = Matrix.Translation(Vector((t(0.45 * u * u), 0.0, t(2.0 * u)))) @ about(fx, fy, ctop + 0.2, grow, grow, grow)
+        return out
     b.loop_anim = (PERIOD, pose)
-    b.loop_allow = ("furnace",)
+    b.loop_allow = ("furnace", "spout and mould")

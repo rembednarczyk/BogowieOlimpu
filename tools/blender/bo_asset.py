@@ -127,7 +127,10 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("cattle_fawn", (0.80, 0.66, 0.46)),  # fawn cattle' short hair (the corral, 2026-11-30)
     ("antler", (0.78, 0.70, 0.58)),
     ("copper_ore", (0.30, 0.56, 0.46)),  # copper ore: malachite green lumps (the foundry, 2026-11-30)
-    ("charcoal", (0.17, 0.16, 0.16)),  # charcoal: black lumps in a heap or a basket (the foundry, 2026-11-30)  # a deer's antler: pale grey-brown bone, the tines polished to ivory (owner 2026-11-30)
+    ("charcoal", (0.17, 0.16, 0.16)),  # charcoal: black lumps in a heap or a basket (the foundry, 2026-11-30)
+    ("flame", (1.00, 0.62, 0.20)),  # flames: tongues of fire in a furnace's mouth or its chimney; glow, only at work
+    ("smoke", (0.62, 0.60, 0.58)),  # smoke: puffs rising from a chimney, thinning out as they rise; only at work
+    ("molten_bronze", (1.00, 0.70, 0.28)),  # molten bronze: the metal poured into a mould, glowing; only at work  # a deer's antler: pale grey-brown bone, the tines polished to ivory (owner 2026-11-30)
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 

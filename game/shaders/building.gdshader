@@ -43,7 +43,7 @@ mat4 baked(sampler2D frames, int c, int f0, int f1, float w) {
 }
 
 const int PALETTE_SIZE = 128;  // the UV slots (tools/blender/bo_asset.py); PALETTE holds the colours in use
-const vec3 PALETTE[93] = vec3[93](
+const vec3 PALETTE[96] = vec3[96](
 	vec3(0.96, 0.91, 0.80),  // plaster
 	vec3(0.82, 0.77, 0.66),  // stone
 	vec3(0.82, 0.40, 0.26),  // roof_tile
@@ -136,15 +136,23 @@ const vec3 PALETTE[93] = vec3[93](
 	vec3(0.80, 0.66, 0.46),  // cattle_fawn
 	vec3(0.78, 0.70, 0.58),  // antler
 	vec3(0.30, 0.56, 0.46),  // copper_ore
-	vec3(0.17, 0.16, 0.16)  // charcoal
+	vec3(0.17, 0.16, 0.16),  // charcoal
+	vec3(1.00, 0.62, 0.20),  // flame
+	vec3(0.62, 0.60, 0.58),  // smoke
+	vec3(1.00, 0.70, 0.28)  // molten_bronze
 );
 const int STONE = 1;
 const int WATER = 6;
+const int EMBERS = 61;
+const int FLAME = 93;
+const int SMOKE = 94;
+const int MOLTEN = 95;
 
 varying vec4 v_mask;
 varying vec3 v_local;
 varying float v_hidden;
 varying float v_water;  // running water: the sun's glint in light()
+varying vec3 v_rest;  // where the vertex is before the work loop moves it (the smoke's own grain)
 varying flat int v_food;  // a slot's prop coloured by what the slot holds (the far view), else -1
 // The goods' order (boot.gd STORE_GOODS: the granary's foods, then the storehouse's goods) -> their palette part.
 const int FOOD_PART[21] = int[21](11, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 1, 21, 44, 7, 16, 8, 7, 22, 45, 46);
@@ -185,6 +193,12 @@ void vertex() {
 	// works (owner, 2026-11-28: a working fountain, on a road, is full; without it the basin stands dry).
 	if ((abs(COLOR.a - 0.5) < 0.1 || abs(COLOR.a - 0.625) < 0.05 || abs(COLOR.a - 0.375) < 0.05) && working < 0.5) {
 		shown = false;  // running water and its spray
+	}
+	// Fire at work (the foundry's furnace, docs/STYL-BUDOWLI.md ch. 37): flames, smoke and molten metal only while
+	// the building works.
+	int vpart = int(UV.x * float(PALETTE_SIZE));
+	if ((vpart == FLAME || vpart == SMOKE || vpart == MOLTEN) && working < 0.5) {
+		shown = false;
 	}
 	v_hidden = shown ? 0.0 : 1.0;
 	vec3 rest = VERTEX;
@@ -227,6 +241,7 @@ void vertex() {
 		VERTEX.xz = pivot + vec2(d.x * cos(a) - d.y * sin(a), d.x * sin(a) + d.y * cos(a));
 	}
 	v_local = ruin_len > 0 ? rest : VERTEX;  // a fallen brick keeps its cracks and grime
+	v_rest = rest;
 }
 
 void fragment() {
@@ -365,6 +380,24 @@ void fragment() {
 	// A painted look (owner, 2026-11-28, "a bit of Ghibli"): colour pools slightly in broad soft patches, as
 	// brushwork would; light() then lays the light in soft bands with cool, bluish shade.
 	base *= v_water > 0.5 ? 1.0 : 0.94 + 0.12 * noise(v_local * 1.3);
+	// Fire at work (docs/STYL-BUDOWLI.md ch. 37): flames glow and flicker, embers glow and pulse, molten metal glows
+	// steadily; smoke thins out as it rises (how far the work loop has lifted it from where it rests).
+	if (part == FLAME) {
+		float fl = noise(vec3(v_local.x * 14.0, v_local.y * 9.0 - TIME * 5.0, v_local.z * 14.0));
+		base = mix(pow(vec3(1.0, 0.36, 0.06), vec3(2.2)), pow(vec3(1.0, 0.86, 0.42), vec3(2.2)), fl);
+		glow += base * (2.2 + 1.2 * sin(TIME * 11.0 + fl * 6.0));
+	} else if (part == EMBERS) {
+		float e = noise(v_local * 18.0 + vec3(0.0, TIME * 0.7, 0.0));
+		glow += pow(vec3(1.0, 0.34, 0.08), vec3(2.2)) * (0.6 + 1.1 * e) * (0.8 + 0.2 * sin(TIME * 3.0 + e * 9.0));
+	} else if (part == MOLTEN) {
+		glow += base * (1.6 + 0.3 * noise(v_local * 12.0 + vec3(TIME * 0.5)));
+	} else if (part == SMOKE) {
+		float thin = smoothstep(0.1, 0.8, v_local.y - v_rest.y);
+		if (noise(v_rest * 16.0 + vec3(0.0, TIME * 0.3, 0.0)) < 0.1 + thin * 0.85) {
+			discard;
+		}
+		base = mix(base, base * 1.18, thin);
+	}
 	ALBEDO = base;
 	ROUGHNESS = part == WATER ? 0.15 : 0.9;
 	EMISSION = glow;
