@@ -45,10 +45,12 @@ def orange(b, x, y, z, r, part="orange_fruit", tint=None, rng=None, fine=True):
 
 
 @makes("food")
-def crate(b, x0, y0, z0, rng, name, full=True):
-    """A crate of slats on a board floor, corner posts, full to the rim with oranges (m; x0, y0 its north-west)."""
+def crate(b, x0, y0, z0, rng, name, full=True, prop=True):
+    """A crate of slats on a board floor, corner posts, full to the rim with oranges (m; x0, y0 its north-west);
+    `prop` False inside another's box (on a cart's bed)."""
     L, W, H = CRATE
-    b.prop(name, t(x0), t(y0), t(z0), t(x0 + L), t(y0 + W), t(z0 + H + 0.01))
+    if prop:
+        b.prop(name, t(x0), t(y0), t(z0), t(x0 + L), t(y0 + W), t(z0 + H + 0.01))
     if not b.detail:
         b.box(t(x0), t(y0), t(z0), t(L), t(W), t(H - 0.02), "lath", stage=0.95, tint=0.55)
         if full:
@@ -300,26 +302,19 @@ def story(b, rng, name):
         b.lathe(t(3.47), t(2.45), 0, [(t(0.13), 0), (t(0.13), t(0.36)), (t(0.15), t(0.38))], "wood",
                 sides=12 if b.detail else 5, stage=0.9, tint=0.5)
         b.box(t(3.42), t(2.4), t(0.38), t(0.12), t(0.02), t(0.006), "iron", stage=0.95)  # the grafting knife
-    else:  # cart
-        b.prop("cart", t(3.0), t(0.55), t(0.3), t(3.8), t(1.35), t(0.38))  # its bed, on its wheels
-        b.cbox(t(3.0), t(0.55), t(0.3), t(0.8), t(0.8), t(0.08), t(0.01), "wood", stage=0.9, tint=0.5)
-        for wy in (0.48, 1.42):  # two wheels and their axle
-            b.prop("wheel %.2f" % wy, t(3.2), t(wy - 0.05), 0, t(3.6), t(wy + 0.05), t(0.4))
-            K.revolve(b, (3.4, wy, 0.2), (0.0, 1.0, 0.0), [(0.03, -0.03), (0.2, -0.03), (0.2, 0.03), (0.03, 0.03)],
-                      "dark_wood", sides=14 if b.detail else 6, stage=0.9, tint=0.4)
-        b.log((t(3.4), t(0.45), t(0.2)), (t(3.4), t(1.45), t(0.2)), t(0.025), sides=6, stage=0.9)
-        for side in (0.62, 1.28):  # the shafts, west down to the ground
-            b.prop("shaft %.2f" % side, t(2.8), t(side - 0.03), 0, t(2.98), t(side + 0.03), t(0.32))
-            b.log((t(3.0), t(side), t(0.34)), (t(2.82), t(side), t(0.02)), t(0.02), sides=5, stage=0.9)
-        for k, (cx, cy) in enumerate(((3.04, 0.58), (3.27, 0.97))):
-            crate(b, cx, cy, 0.38, rng, "cart crate %d" % k)
+    else:  # cart: the hunters' handcart (bo_hunt.handcart), north-south, its shafts south clear of the house
+        import bo_hunt as HU
+        v0, v1, u0, u1, zb = 3.03, 3.71, 0.5, 1.42, 0.34
+        HU.handcart(b, u0, u1, v0, v1, zb, along="y", shaft_end=1.95, bed=None)
+        for k in range(2):  # two crates of oranges on its bed
+            crate(b, v0 + 0.09, u0 + 0.08 + k * 0.38, zb + 0.07, rng, "cart crate %d" % k, prop=False)
         for k in range(3):  # empty crates stacked by the house
             crate(b, 3.05 + 0.02 * k, 2.2 + 0.015 * k, k * (CRATE[2] + 0.01), rng, "empty crate %d" % k, full=False)
 
 
 STORIES = {"hera": "ołtarzyk Hery: kamienny ołtarz z brązową misą pomarańczy, wieniec, żar, młode drzewko w donicy",
            "nursery": "szkółka: ława z sadzonkami w doniczkach, pęk palików, dzban wody, stołek z nożem do szczepienia",
-           "cart": "wózek: dwukołowy wózek ze skrzyniami pomarańczy, stos pustych skrzyń"}
+           "cart": "wózek: dwukołowy wózek z burtami (ten sam co u myśliwych) ze skrzyniami pomarańczy, stos pustych skrzyń"}
 
 
 def build(b, rng, story_name, room):

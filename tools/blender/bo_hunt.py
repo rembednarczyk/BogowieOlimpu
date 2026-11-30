@@ -291,6 +291,44 @@ def butchery(b, rng, prey="boar"):
     b.loop_allow = ("gallows", "chopping block")  # the boar on its own gallows, the cleaver in its own block
 
 
+@makes("straw")
+def handcart(b, u0, u1, v0, v1, zb=0.34, along="x", shaft_end=2.55, bed="hay", name="cart"):
+    """A two-wheeled handcart of boards (m): its bed from u0 to u1 along `along` ("x" or "y") and v0 to v1 across,
+    its floor's foot at zb, sides of boards, a layer of `bed` (straw) on its floor or none; its shafts from the bed's
+    end to `shaft_end` on that axis, their ends on the ground; a wheel each side under the middle. The hunters' meat
+    cart and the orange tenders' cart (docs/STYL-BUDOWLI.md ch. 24, 28)."""
+    import bo_market as M
+    def xy(u, v):
+        return (u, v) if along == "x" else (v, u)
+    def box(u, v, su, sv, z, sz, part, **kw):
+        x, y = xy(u, v)
+        sx, sy = (su, sv) if along == "x" else (sv, su)
+        b.box(t(x), t(y), t(z), t(sx), t(sy), t(sz), part, **kw)
+    (x0, y0), (x1, y1) = xy(u0, v0), xy(u1, v1)
+    b.solid(name, t(x0), t(y0), 0, t(x1), t(y1), t(zb + 0.07), block=name)  # its bed on its wheels
+    b.cbox(t(x0), t(y0), t(zb), t(x1 - x0), t(y1 - y0), t(0.07), t(0.01), "wood", stage=0.6, tint=0.55)
+    b.prop(name + " sides", t(x0), t(y0), t(zb + 0.07), t(x1), t(y1), t(zb + 0.25))
+    for vv in (v0, v1 - 0.07):  # its long sides of boards
+        box(u0, vv, u1 - u0, 0.07, zb + 0.07, 0.16, "wood", stage=0.6, tint=0.5)
+    for uu in (u0, u1 - 0.07):  # its ends
+        box(uu, v0 + 0.07, 0.07, v1 - v0 - 0.14, zb + 0.07, 0.12, "wood", stage=0.6, tint=0.45)
+    if bed:
+        box(u0 + 0.07, v0 + 0.07, u1 - u0 - 0.14, v1 - v0 - 0.14, zb + 0.07, 0.03, bed, stage=0.9)
+    start = u0 if shaft_end < u0 else u1
+    lo, hi = sorted((start, shaft_end))
+    (sx0, sy0), (sx1, sy1) = xy(lo, v0 + 0.04), xy(hi, v1 - 0.04)
+    b.prop(name + " shafts", t(sx0), t(sy0), t(0.08), t(sx1), t(sy1), t(zb + 0.07))
+    for vv in (v0 + 0.09, v1 - 0.09):  # the shafts, their ends on the ground
+        (ax, ay), (bx, by) = xy(start, vv), xy(shaft_end, vv)
+        b.tube_path([(t(ax), t(ay), t(zb + 0.03)), (t(bx), t(by), t(0.12))], t(0.025), "wood", sides=6, stage=0.6)
+    um = (u0 + u1) / 2
+    for vv, sgn in ((v0 - 0.06, -1), (v1 + 0.06, 1)):
+        wx, wy = xy(um, vv)
+        M._wheel(b, wx, wy, 0.33, (0.0, sgn, 0.0) if along == "x" else (sgn, 0.0, 0.0), r=0.3)
+        (px0, py0), (px1, py1) = xy(um - 0.35, vv - 0.06 if sgn < 0 else v1), xy(um + 0.35, v0 if sgn < 0 else vv + 0.06)
+        b.prop("wheel %d" % int(vv * 100), t(px0), t(py0), t(0.03), t(px1), t(py1), t(0.66))  # on its axle under the bed
+
+
 @makes("food", "straw")
 def meat_cart(b, rng, prey="boar"):
     """The meat waiting to be carried off (owner 2026-11-29; the reference's overlay of waiting meat): a two-wheeled
@@ -298,23 +336,8 @@ def meat_cart(b, rng, prey="boar"):
     of pork for each finished load at the lodge (up to 4, data/production.json storage_loads): each side is a
     store piece of slot 0 (b.store), shown while the lodge holds that many loads (boot.gd sets `store` from the
     building's output_loads). Nobody pulls it yet: there are no carriers' models."""
-    import bo_market as M
     x0, x1, y0, y1, zb = 2.95, 3.75, 3.25, 3.75, 0.34  # the bed, its floor's foot
-    b.solid("cart", t(x0), t(y0), 0, t(x1), t(y1), t(zb + 0.07), block="cart")  # its bed on its wheels
-    b.cbox(t(x0), t(y0), t(zb), t(x1 - x0), t(y1 - y0), t(0.07), t(0.01), "wood", stage=0.6, tint=0.55)
-    b.prop("cart sides", t(x0), t(y0), t(zb + 0.07), t(x1), t(y1), t(zb + 0.25))
-    for yy in (y0, y1 - 0.07):  # its sides of boards
-        b.box(t(x0), t(yy), t(zb + 0.07), t(x1 - x0), t(0.07), t(0.16), "wood", stage=0.6, tint=0.5)
-    for xx in (x0, x1 - 0.07):
-        b.box(t(xx), t(y0 + 0.07), t(zb + 0.07), t(0.07), t(y1 - y0 - 0.14), t(0.12), "wood", stage=0.6, tint=0.45)
-    b.box(t(x0 + 0.07), t(y0 + 0.07), t(zb + 0.07), t(x1 - x0 - 0.14), t(y1 - y0 - 0.14), t(0.03), "hay", stage=0.9)
-    b.prop("shafts", t(2.5), t(y0 + 0.04), t(0.08), t(x0), t(y1 - 0.04), t(zb + 0.07))
-    for yy in (y0 + 0.09, y1 - 0.09):  # the shafts, west to the path, their ends on the ground
-        b.tube_path([(t(x0), t(yy), t(zb + 0.03)), (t(2.55), t(yy), t(0.12))], t(0.025), "wood", sides=6, stage=0.6)
-    for yy, sgn in ((y0 - 0.06, -1), (y1 + 0.06, 1)):
-        M._wheel(b, 3.35, yy, 0.33, (0.0, sgn, 0.0), r=0.3)
-        b.prop("wheel %d" % int(yy * 100), t(3.0), t(yy - 0.06 if sgn < 0 else y1), t(0.03), t(3.7),
-               t(y0 if sgn < 0 else yy + 0.06), t(0.66))  # on its axle under the bed
+    handcart(b, x0, x1, y0, y1, zb, along="x", shaft_end=2.55, bed="hay")
     zm = zb + 0.1  # the meat on the straw
     # The boars' lodge: a side of pork a load (slot 0), the bed's width. The expansion's lodge keeps venison and
     # pork apart (wildlife.cpp): two rows, venison north (slot 0), pork south (slot 1), 4 loads each.
