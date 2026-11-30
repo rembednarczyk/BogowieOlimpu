@@ -1047,6 +1047,17 @@ static func corral_slots(loads: int, penned: int) -> Vector4:
 	v.y = (STORE_GOODS.find("meat") + 1) * 5 + n if n > 0 else 0
 	return v
 
+# The masonry shop (docs/STYL-BUDOWLI.md ch. 35): the block on its sleepers, 8 slabs when it comes in, a slab cut a
+# month, a new block when 3 are left (doc 19; S-008 eZeus emasonryshop.cpp shows the block by the slabs left): the
+# slabs over four on slot 0 (loads 0-4), counted from the shop's age while it works [ZAŁOŻENIE L-102: the core keeps
+# no block, only 12 loads a year]; the dressed blocks waiting for the cart on slot 1 (loads 1-4).
+const MASONRY_MONTH_DAYS := 16.0  # a month of 192 / 12 days
+static func masonry_slots(loads: int, age_days: float, working: bool) -> Vector4:
+	var u := (STORE_GOODS.find("marble") + 1) * 5
+	var over := 4 - int(age_days / MASONRY_MONTH_DAYS) % 5 if working else 4  # 8, 7, 6, 5, 4 slabs, then a new block
+	var n := clampi(loads, 0, 4)
+	return Vector4((u + over if over > 0 else 0) | ((u + n if n > 0 else 0) << 8), 0, 0, 0)
+
 # The growers' lodge's baskets (docs/STYL-BUDOWLI.md ch. 29): olives and grapes apart (husbandry.cpp, 100 units a
 # load, up to 5 each): olives slot 0 loads 1-4 and slot 1 the fifth, grapes slots 2 and 3.
 static func growers_slots(units: Dictionary) -> Vector4:
@@ -1122,7 +1133,7 @@ static func tree_slots(ripeness: float) -> Vector4:
 # Buildings whose door (the model's south) looks at the nearest road, as a house's: of the turns that do, the id
 # picks one (docs/STYL-BUDOWLI.md ch. 21: the works office's path runs from its door to the road).
 const DOOR_TO_ROAD := ["maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge",
-	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral"]  # and the watch post (ch. 22), the infirmary (ch. 23)
+	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop"]  # and the watch post (ch. 22), the infirmary (ch. 23)
 
 # The agora and its stalls (docs/STYL-BUDOWLI.md ch. 18). An agora's model has its lanes along x and its road lane
 # at x 4-6 m (the third lane); a turn by k quarters counter-clockwise from above takes the model's +x to east,
@@ -1186,7 +1197,7 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"urchin_quay": ["shrine", "shells", "sponges"], "orange_tenders_lodge": ["hera", "nursery", "cart"],
 	"growers_lodge": ["athena", "dionysus", "pruning"], "olive_press": ["vats", "pithoi", "pomace"],
 	"winery": ["dolia", "raisins", "dionysus"], "carding_shed": ["dyes", "loom", "athena"],
-	"dairy": ["whey", "pan", "kids"], "corral": ["hera", "calf", "yoke"],
+	"dairy": ["whey", "pan", "kids"], "corral": ["hera", "calf", "yoke"], "masonry_shop": ["capital", "stele", "atlas"],
 	"cattle": ["brown", "black", "fawn"]}  # cattle: a cow's coat by its id; the bull its own model (_model_name)
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
@@ -1305,6 +1316,9 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 		mi.set_instance_shader_parameter("store", goat_slots(float(b["fleece"])))
 	if b.has("output_loads") and b.get("type", "") == "corral":  # its haunches of beef, its cows in the pen
 		mi.set_instance_shader_parameter("store", corral_slots(int(b["output_loads"]), int(b.get("penned", 0))))
+	if b.has("output_loads") and b.get("type", "") == "masonry_shop":  # its block slab by slab, its marble waiting
+		mi.set_instance_shader_parameter("store", masonry_slots(int(b["output_loads"]), float(b.get("age_days", 0)),
+			int(b.get("workers", 0)) > 0))
 	if b.has("output_loads") and b.get("type", "") == "dairy":  # its pairs of cheese wheels (up to 5)
 		mi.set_instance_shader_parameter("store", crate_slots("cheese", int(b["output_loads"])))
 	if b.has("ripeness") and b.get("type", "") in ["orange_tree", "olive_tree", "grapevine"]:  # its fruit

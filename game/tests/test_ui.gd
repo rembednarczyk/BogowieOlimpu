@@ -557,6 +557,19 @@ func _process(_d: float) -> bool:
 	check(game.corral_slots(2, 0) == Vector4(meat_u + 2, 0, 0, 0), "an empty pen: no cow, no hay, the beef as crates")
 	check(int(game.corral_slots(0, 2).y) == meat_u + 2 and int(game.corral_slots(5, 7).y) == meat_u + 3,
 		"the pen holds the cows ready for slaughter, at most 3 (slot 2)")
+	# The masonry shop (ch. 35): stories, far views, ruins, the mallet's loop; the block slab by slab, the marble.
+	for story in game.BUILDING_STORIES["masonry_shop"]:
+		var mname: String = "masonry_shop_" + story
+		check(game._model(mname) != null and game._model(mname + "_lod1") != null and game._model(mname + "_ruin") != null,
+			"masonry shop model, far view and ruin: " + mname)
+		check(game._model_material(mname).get_shader_parameter("loop_len") == 96, "the mallet strikes in 96 frames: " + mname)
+	var marble_u: int = (game.STORE_GOODS.find("marble") + 1) * 5
+	check(game.masonry_slots(0, 0.0, true) == Vector4(marble_u + 4, 0, 0, 0), "a new block: 8 slabs, no marble waiting")
+	check(game.masonry_slots(2, 64.0, true) == Vector4((marble_u + 2) << 8, 0, 0, 0),
+		"four months on: 4 slabs left, 2 loads waiting")
+	check(game.masonry_slots(0, 80.0, true) == Vector4(marble_u + 4, 0, 0, 0), "at 3 slabs a new block comes in")
+	check(game.masonry_slots(0, 40.0, false) == Vector4(marble_u + 4, 0, 0, 0), "an idle shop shows a whole block")
+	check("masonry_shop" in game.DOOR_TO_ROAD, "the masonry shop faces the road")
 	# The carding shed and its sheep (ch. 32): stories, far views, ruins, loops; bales of fleece, the sheep's fleece.
 	for story in game.BUILDING_STORIES["carding_shed"]:
 		var cname: String = "carding_shed_" + story

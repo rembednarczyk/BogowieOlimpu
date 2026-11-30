@@ -3250,6 +3250,154 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, biuro utrzymania: kantor z niebieskoszarego kamienia pod dachówką łupkową, ściernica z kołem w pętli pracy, wolna ścieżka do drzwi; historia: warsztatowy: stół ciesielski z piłą, ciosłem i pobijakiem, beczka z narzędziami"
  },
+ "masonry_shop.glb": {
+  "building": "masonry_shop",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kamieniarnia: wiata z brązowej dachówki na murze z kamienia łamanego i dwóch słupach, pod nią blok marmuru na podkładach cięty na płyty (płyt ubywa z każdym miesiącem pracy), piła ramowa pod murem, dzban wody; przed wiatą ława kamieniarska z płytą, młotek uderza w dłuto w pętli pracy, odpryski marmuru; ociosane bloki marmuru na płozach według zapasu"
+ },
+ "masonry_shop_atlas.glb": {
+  "building": "masonry_shop",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kamieniarnia: wiata z brązowej dachówki na murze z kamienia łamanego i dwóch słupach, pod nią blok marmuru na podkładach cięty na płyty (płyt ubywa z każdym miesiącem pracy), piła ramowa pod murem, dzban wody; przed wiatą ława kamieniarska z płytą, młotek uderza w dłuto w pętli pracy, odpryski marmuru; ociosane bloki marmuru na płozach według zapasu; historia: ołtarzyk Atlasa: ołtarz z marmurową kulą nieba na szczycie, gałązka oliwna u stóp"
+ },
+ "masonry_shop_atlas_lod1.glb": {
+  "building": "masonry_shop",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kamieniarnia: wiata z brązowej dachówki na murze z kamienia łamanego i dwóch słupach, pod nią blok marmuru na podkładach cięty na płyty (płyt ubywa z każdym miesiącem pracy), piła ramowa pod murem, dzban wody; przed wiatą ława kamieniarska z płytą, młotek uderza w dłuto w pętli pracy, odpryski marmuru; ociosane bloki marmuru na płozach według zapasu; historia: ołtarzyk Atlasa: ołtarz z marmurową kulą nieba na szczycie, gałązka oliwna u stóp"
+ },
+ "masonry_shop_atlas_ruin.glb": {
+  "building": "masonry_shop",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, kamieniarnia: wiata z brązowej dachówki na murze z kamienia łamanego i dwóch słupach, pod nią blok marmuru na podkładach cięty na płyty (płyt ubywa z każdym miesiącem pracy), piła ramowa pod murem, dzban wody; przed wiatą ława kamieniarska z płytą, młotek uderza w dłuto w pętli pracy, odpryski marmuru; ociosane bloki marmuru na płozach według zapasu; historia: ołtarzyk Atlasa: ołtarz z marmurową kulą nieba na szczycie, gałązka oliwna u stóp"
+ },
+ "masonry_shop_capital.glb": {
+  "building": "masonry_shop",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kamieniarnia: wiata z brązowej dachówki na murze z kamienia łamanego i dwóch słupach, pod nią blok marmuru na podkładach cięty na płyty (płyt ubywa z każdym miesiącem pracy), piła ramowa pod murem, dzban wody; przed wiatą ława kamieniarska z płytą, młotek uderza w dłuto w pętli pracy, odpryski marmuru; ociosane bloki marmuru na płozach według zapasu; historia: kapitel: niedokończony kapitel joński na kozłach, jedna woluta wykuta, druga zarysowana"
+ },
+ "masonry_shop_capital_lod1.glb": {
+  "building": "masonry_shop",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kamieniarnia: wiata z brązowej dachówki na murze z kamienia łamanego i dwóch słupach, pod nią blok marmuru na podkładach cięty na płyty (płyt ubywa z każdym miesiącem pracy), piła ramowa pod murem, dzban wody; przed wiatą ława kamieniarska z płytą, młotek uderza w dłuto w pętli pracy, odpryski marmuru; ociosane bloki marmuru na płozach według zapasu; historia: kapitel: niedokończony kapitel joński na kozłach, jedna woluta wykuta, druga zarysowana"
+ },
+ "masonry_shop_capital_ruin.glb": {
+  "building": "masonry_shop",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, kamieniarnia: wiata z brązowej dachówki na murze z kamienia łamanego i dwóch słupach, pod nią blok marmuru na podkładach cięty na płyty (płyt ubywa z każdym miesiącem pracy), piła ramowa pod murem, dzban wody; przed wiatą ława kamieniarska z płytą, młotek uderza w dłuto w pętli pracy, odpryski marmuru; ociosane bloki marmuru na płozach według zapasu; historia: kapitel: niedokończony kapitel joński na kozłach, jedna woluta wykuta, druga zarysowana"
+ },
+ "masonry_shop_lod1.glb": {
+  "building": "masonry_shop",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kamieniarnia: wiata z brązowej dachówki na murze z kamienia łamanego i dwóch słupach, pod nią blok marmuru na podkładach cięty na płyty (płyt ubywa z każdym miesiącem pracy), piła ramowa pod murem, dzban wody; przed wiatą ława kamieniarska z płytą, młotek uderza w dłuto w pętli pracy, odpryski marmuru; ociosane bloki marmuru na płozach według zapasu"
+ },
+ "masonry_shop_ruin.glb": {
+  "building": "masonry_shop",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, kamieniarnia: wiata z brązowej dachówki na murze z kamienia łamanego i dwóch słupach, pod nią blok marmuru na podkładach cięty na płyty (płyt ubywa z każdym miesiącem pracy), piła ramowa pod murem, dzban wody; przed wiatą ława kamieniarska z płytą, młotek uderza w dłuto w pętli pracy, odpryski marmuru; ociosane bloki marmuru na płozach według zapasu"
+ },
+ "masonry_shop_stele.glb": {
+  "building": "masonry_shop",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kamieniarnia: wiata z brązowej dachówki na murze z kamienia łamanego i dwóch słupach, pod nią blok marmuru na podkładach cięty na płyty (płyt ubywa z każdym miesiącem pracy), piła ramowa pod murem, dzban wody; przed wiatą ława kamieniarska z płytą, młotek uderza w dłuto w pętli pracy, odpryski marmuru; ociosane bloki marmuru na płozach według zapasu; historia: stela: płyta nagrobna z rozetą w szczycie, wsparta o blok, dłuto i cyrkiel obok"
+ },
+ "masonry_shop_stele_lod1.glb": {
+  "building": "masonry_shop",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kamieniarnia: wiata z brązowej dachówki na murze z kamienia łamanego i dwóch słupach, pod nią blok marmuru na podkładach cięty na płyty (płyt ubywa z każdym miesiącem pracy), piła ramowa pod murem, dzban wody; przed wiatą ława kamieniarska z płytą, młotek uderza w dłuto w pętli pracy, odpryski marmuru; ociosane bloki marmuru na płozach według zapasu; historia: stela: płyta nagrobna z rozetą w szczycie, wsparta o blok, dłuto i cyrkiel obok"
+ },
+ "masonry_shop_stele_ruin.glb": {
+  "building": "masonry_shop",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, kamieniarnia: wiata z brązowej dachówki na murze z kamienia łamanego i dwóch słupach, pod nią blok marmuru na podkładach cięty na płyty (płyt ubywa z każdym miesiącem pracy), piła ramowa pod murem, dzban wody; przed wiatą ława kamieniarska z płytą, młotek uderza w dłuto w pętli pracy, odpryski marmuru; ociosane bloki marmuru na płozach według zapasu; historia: stela: płyta nagrobna z rozetą w szczycie, wsparta o blok, dłuto i cyrkiel obok"
+ },
  "observatory.glb": {
   "building": "observatory",
   "footprint": [

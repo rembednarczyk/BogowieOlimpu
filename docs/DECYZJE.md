@@ -107,6 +107,10 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
 - Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).
 
+### 2026-11-30: Kamieniarnia
+- Polecenie właściciela: „ok, następny budynek” (pierwszy budynek przemysłu: Masonry Shop, Z:52).
+- Decyzja: wiata warsztatu z brązowej dachówki na murze z kamienia łamanego, blok marmuru cięty na płyty, ława z młotkiem i dłutem w pętli, bloki marmuru według zapasu, trzy historie (STYL-BUDOWLI rozdz. 35). Blok według płyt, które zostały, jak w oryginale (S-008, eZeus `emasonryshop.cpp`); rdzeń liczy tylko stałe tempo, więc obraz liczy miesiące pracy od postawienia budynku [ZAŁOŻENIE L-102, tylko obraz].
+
 ### 2026-11-30: Zagroda bydła w układzie z rysunku właściciela, bydło w proporcjach bydła
 - Polecenie właściciela: „krowa i byki wymagają poprawy”; „zagrodę bydła przerób na taką w stylu z załącznika (kolor dachu do potwierdzenia) - w każdym razie krowy/byki są w wydzielonej sekcji budynku, widać też zapas siana dla zwierząt zależny od obłożenia”. Dach: dachówka terakota (odpowiedź właściciela). Siano: „tak jak w definicji oryginalnej gry”.
 - Decyzja: dom pasterza pod dachówką, sekcja bydła w otynkowanych murach z trzema miejscami przy żłobie pod daszkiem, dziedziniec w niskim murze (STYL-BUDOWLI rozdz. 34). Obłożenie 0-3 jak w oryginale (S-008, eZeus `ecorral.cpp`: do 3 sztuk w zagrodzie, obraz według liczby); krowa i jej siano na każdym zajętym miejscu. Nasz rdzeń nie trzyma sztuk w zagrodzie (ubój na łące, L-132), więc pole gdext `penned` liczy dorosłe sztuki gotowe do uboju bez byka, najwyżej 3 [ZAŁOŻENIE, tylko obraz]. Rekomendacja na osobną gałąź: ubój w zagrodzie jak w oryginale (pasterz prowadzi sztukę do zagrody, do 3 naraz), zmiana symulacji.
