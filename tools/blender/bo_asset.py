@@ -121,6 +121,7 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("green_olive", (0.38, 0.58, 0.26)),  # green olives fresh from the tree, on a stall (the colour of leaves)
     ("flower_ochre", (0.88, 0.56, 0.26)),  # a yellow flower's heart (the colour of ochre, as before B-036)
     ("milk", (0.96, 0.94, 0.86)),  # goat's milk in a pail or a cauldron (the dairy, 2026-11-30)
+    ("goat_hair", (0.40, 0.27, 0.17)),  # a goat's short dark brown hair (owner 2026-11-30: the goat read as a roe deer)
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 

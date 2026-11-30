@@ -40,89 +40,127 @@ UDDER = {0: (0.05, 0.045), 1: (0.085, 0.075)}  # the udder's half width and dept
 NECK = 0.27  # the neck's root along the goat, the same in every udder (the head turns about it)
 
 
-@makes("hide")
-def goat(b, x, y, z=0.0, ang=0.0, stage=1, s=1.0, coat=0.35, head_group=None, parts="all"):
-    """A goat standing (m; z its hooves, ang its heading from +x): a lean body of short hair (`hide`, `coat` its tint),
-    four slim legs on dark hooves (`horn`), the neck up, a narrow head with horns swept back (`horn`), a beard, ears
-    out to the sides, dark eyes, a short tail cocked up; the udder between the hind legs (UDDER[stage]). `parts`:
-    "udder" the udder only (what changes with the milk, the caller sets its store), "rest" all but the udder (a work
-    loop's part may not carry a store slot: both live in UV2.x). The head and the neck in `head_group` (it browses)."""
+@makes("hide", "horn", "dark_flesh")
+def goat(b, x, y, z=0.0, ang=0.0, stage=1, s=1.0, coat=0.5, head_group=None, parts="all"):
+    """A goat standing (m; z its hooves, ang its heading from +x): a sturdy barrel of short dark brown hair (`goat_hair`,
+    `coat` its tint), deep in the chest, the withers above the rump; slim legs darker below the
+    knee, the hind ones bent at the hock, on split dark hooves (`horn`); a thick neck up to a straight-nosed head with
+    a dark muzzle, horns swept back in a curve (`horn`), a beard, ears out to the sides, dark eyes; a short tail
+    cocked up; the udder between the hind legs (UDDER[stage]). `parts`: "udder" the udder only (what changes with
+    the milk, the caller sets its store), "rest" all but the udder (a work loop's part may not carry a store slot:
+    both live in UV2.x). The head and the neck in `head_group` (it browses)."""
     ca, sa = math.cos(ang), math.sin(ang)
+    fwd, up, side = (ca, sa, 0.0), (0.0, 0.0, 1.0), (-sa, ca, 0.0)
 
     def at(u, v):  # along the goat, across it, to the plot
         return x + (u * ca - v * sa) * s, y + (u * sa + v * ca) * s
-    bz = z + 0.5 * s
-    rings, segs = (10, 16) if b.detail else (4, 6)
+    bz = z + 0.44 * s  # short legs: a goat stands lower than a deer
+    rings, segs = (18, 28) if b.detail else (5, 7)
     if parts in ("all", "udder"):
         uw, ud = UDDER[stage]
         ux, uy = at(-0.14, 0.0)
-        K.blob(b, (ux, uy, bz - 0.13 * s - ud * 0.4 * s), (ca, sa, 0.0), (0.0, 0.0, 1.0), (-sa, ca, 0.0),
+        K.blob(b, (ux, uy, bz - 0.13 * s - ud * 0.4 * s), fwd, up, side,
                lambda a, e, f: 1.0 / math.sqrt((a / (uw * 1.1 * s)) ** 2 + (e / (ud * s)) ** 2 + (f / (uw * s)) ** 2), "hide",
-               rings=6 if b.detail else 3, segs=8 if b.detail else 4, tint=0.85)
+               rings=8 if b.detail else 3, segs=10 if b.detail else 4, tint=0.85)
         if parts == "udder":
             return
+
+    def body(a, e, f):  # a barrel: deep at the chest, the withers high, a little narrower at the rump
+        chest = 0.5 + 0.5 * a  # 0 at the rump, 1 at the chest
+        deep = (0.15 + 0.02 * chest if e > 0 else 0.15 + 0.035 * chest)
+        wide = 0.14 + 0.02 * chest
+        n = 2.4
+        return s / ((abs(a) / 0.34) ** n + (abs(e) / deep) ** n + (abs(f) / wide) ** n) ** (1.0 / n)
     cx, cy = at(0.0, 0.0)
-    K.blob(b, (cx, cy, bz), (ca, sa, 0.0), (0.0, 0.0, 1.0), (-sa, ca, 0.0),
-           lambda a, e, f: 1.0 / math.sqrt((a / (0.34 * s)) ** 2 + (e / ((0.15 if e > 0 else 0.13) * s)) ** 2 + (f / (0.12 * s)) ** 2),
-           "hide", rings=rings, segs=segs, tint=coat)
+    K.blob(b, (cx, cy, bz), fwd, up, side, body, "goat_hair", rings=rings, segs=segs, tint=coat)
     tx, ty = at(-0.33, 0.0)  # the tail, cocked up
-    K.blob(b, (tx, ty, bz + 0.1 * s), (-ca * 0.5, -sa * 0.5, 0.87), (ca * 0.87, sa * 0.87, 0.5), (-sa, ca, 0.0),
-           lambda a, e, f: 1.0 / math.sqrt((a / (0.07 * s)) ** 2 + (e / (0.025 * s)) ** 2 + (f / (0.022 * s)) ** 2), "hide",
-           rings=4, segs=6, tint=coat * 0.7)
-    for du, dv in ((0.22, 0.07), (0.22, -0.07), (-0.22, 0.07), (-0.22, -0.07)):  # the legs, the hooves
-        lx, ly = at(du, dv)
-        b.log((t(lx), t(ly), t(z + 0.04 * s)), (t(lx), t(ly), t(bz - 0.06 * s)), t(0.026 * s), sides=6 if b.detail else 4,
-              stage=0.9, tint=coat * 0.8)
-        b.lathe(t(lx), t(ly), t(z), [(t(0.025 * s), 0), (t(0.023 * s), t(0.04 * s)), (t(0.0), t(0.045 * s))], "horn",
-                sides=6, stage=0.9, tint=0.3)
+    K.blob(b, (tx, ty, bz + 0.1 * s), (-ca * 0.5, -sa * 0.5, 0.87), (ca * 0.87, sa * 0.87, 0.5), side,
+           lambda a, e, f: 1.0 / math.sqrt((a / (0.07 * s)) ** 2 + (e / (0.025 * s)) ** 2 + (f / (0.022 * s)) ** 2), "goat_hair",
+           rings=5 if b.detail else 3, segs=7 if b.detail else 5, tint=coat * 0.4)
+    lr = 0.024 * s
+    for du, dv, hind in ((0.22, 0.075, False), (0.22, -0.075, False), (-0.22, 0.08, True), (-0.22, -0.08, True)):
+        if hind:
+            path = [(du + 0.03, bz - 0.04 * s), (du - 0.03, z + 0.24 * s), (du - 0.05, z + 0.2 * s),
+                    (du - 0.01, z + 0.06 * s), (du, z + 0.035 * s)]
+        else:
+            path = [(du, bz - 0.04 * s), (du + 0.01, z + 0.22 * s), (du, z + 0.19 * s), (du + 0.01, z + 0.06 * s),
+                    (du + 0.015, z + 0.035 * s)]
+        pts = []
+        for u, h in path:
+            px, py = at(u, dv)
+            pts.append((t(px), t(py), t(h)))
+        b.tube_path(pts[:2], t(lr * 1.6), "goat_hair", sides=7 if b.detail else 4, stage=0.9, tint=coat)  # the upper leg
+        b.tube_path(pts[1:], t(lr), "goat_hair", sides=6 if b.detail else 4, stage=0.9, tint=0.02)
+        hx_, hy_ = at(path[-1][0] + 0.005, dv)
+        for k in ((-1, 1) if b.detail else (0,)):  # the hoof, split in two claws
+            cx_, cy_ = hx_ + side[0] * 0.008 * k * s, hy_ + side[1] * 0.008 * k * s
+            b.lathe(t(cx_), t(cy_), t(z), [(t(0.016 * s if k else 0.024 * s), 0), (t(0.014 * s if k else 0.022 * s),
+                                           t(0.03 * s)), (t(0.0), t(0.04 * s))], "horn", sides=6, stage=0.9, tint=0.2)
     b.loop = head_group if b.detail else None
-    nx, ny = at(NECK, 0.0)
+    # The neck, thick, up and forward from the chest; the head at its top, the face down and forward.
+    nx, ny = at(NECK - 0.02, 0.0)
     hx, hy = at(NECK + 0.14, 0.0)
     hz = bz + 0.24 * s
-    b.log((t(nx), t(ny), t(bz + 0.02 * s)), (t(hx), t(hy), t(hz)), t(0.055 * s), sides=8 if b.detail else 5, stage=0.9,
-          tint=coat)  # the neck, up and forward
+    dx, dy, dz = hx - nx, hy - ny, hz - (bz + 0.04 * s)
+    dn = math.sqrt(dx * dx + dy * dy + dz * dz)
+    nax = (dx / dn, dy / dn, dz / dn)
+    nup = (-nax[0] * nax[2], -nax[1] * nax[2], nax[0] ** 2 + nax[1] ** 2)
+    un = math.sqrt(sum(c * c for c in nup))
+    nup = tuple(c / un for c in nup)
+    K.blob(b, ((nx + hx) / 2, (ny + hy) / 2, (bz + 0.04 * s + hz) / 2), nax, nup, side,
+           lambda a, e, f: 1.0 / math.sqrt((a / (dn * 0.7)) ** 2 + (e / (0.075 * s)) ** 2 + (f / (0.06 * s)) ** 2),
+           "goat_hair", rings=8 if b.detail else 4, segs=10 if b.detail else 5, tint=coat)
     tilt = -0.75  # the face pointing down and forward
     fu, fz = math.cos(tilt), math.sin(tilt)
-    fx, fy = hx + ca * 0.07 * s * fu, hy + sa * 0.07 * s * fu
-    K.blob(b, (fx, fy, hz + 0.07 * s * fz), (ca * fu, sa * fu, fz), (-ca * fz, -sa * fz, fu), (-sa, ca, 0.0),
-           lambda a, e, f: 1.0 / math.sqrt((a / (0.12 * s)) ** 2 + (e / (0.05 * s)) ** 2 + (f / (0.045 * s)) ** 2), "hide",
-           rings=8 if b.detail else 4, segs=10 if b.detail else 6, tint=coat)
+    hax = (ca * fu, sa * fu, fz)
+    hup = (-ca * fz, -sa * fz, fu)
+    hc = (hx + hax[0] * 0.07 * s, hy + hax[1] * 0.07 * s, hz + hax[2] * 0.07 * s)
+
+    def face(a, e, f):  # long and narrowing to the muzzle, a straight nose
+        taper = 1.0 - 0.35 * max(a, 0.0)
+        return s / math.sqrt((a / 0.12) ** 2 + (e / (0.05 * taper)) ** 2 + (f / (0.045 * taper)) ** 2)
+    K.blob(b, hc, hax, hup, side, face, "goat_hair", rings=10 if b.detail else 4, segs=12 if b.detail else 6, tint=coat)
+
+    def on_face(along, upv, across):  # a point in the face's frame (m from its centre)
+        return tuple(hc[k] + (hax[k] * along + hup[k] * upv + side[k] * across) * s for k in range(3))
     if b.detail:
-        bx_, by_ = at(NECK + 0.14 + 0.13 * fu - 0.02, 0.0)  # the beard under the chin
-        K.blob(b, (bx_, by_, hz + 0.13 * fz - 0.07 * s), (0, 0, 1), (ca, sa, 0.0), (-sa, ca, 0.0),
-               lambda a, e, f: 1.0 / math.sqrt((a / (0.05 * s)) ** 2 + (e / (0.015 * s)) ** 2 + (f / (0.015 * s)) ** 2), "hide",
-               rings=4, segs=6, tint=0.1)
-        for side in (-1, 1):
-            ex, ey = at(NECK + 0.17, side * 0.042)
-            K.blob(b, (ex, ey, hz + 0.0 * s), (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda a, e, f: 0.011 * s, "dark_flesh",
-                   rings=3, segs=6, tint=0.5)  # an eye
-            ax_, ay_ = at(NECK + 0.11, side * 0.05)
-            ox, oy = at(NECK + 0.09, side * 0.15)
-            K.blob(b, ((ax_ + ox) / 2, (ay_ + oy) / 2, hz + 0.01 * s), (ox - ax_, oy - ay_, -0.02), (0, 0, 1),
-                   (-(oy - ay_), ox - ax_, 0.0),
-                   lambda a, e, f: 1.0 / math.sqrt((a / 0.05) ** 2 + (e / 0.01) ** 2 + (f / 0.022) ** 2), "hide",
-                   rings=4, segs=6, tint=coat * 0.8)  # an ear, out to the side
-            pts = []  # a horn swept back over the neck, ridged, tapering in a few steps
-            for k in range(6):
-                f = k / 5
-                u = NECK + 0.15 - 0.17 * f
-                v = side * (0.025 + 0.03 * f)
-                pts.append((*at(u, v), hz + 0.05 * s + 0.12 * s * math.sin(math.pi * 0.6 * f)))
-            for k in range(3):
-                b.tube_path([(t(px), t(py), t(pz)) for px, py, pz in pts[k * 2:k * 2 + 3]], t((0.016 - 0.004 * k) * s),
-                            "horn", sides=6, stage=0.9, tint=0.55)
+        K.blob(b, on_face(0.1, -0.003, 0.0), hax, hup, side,
+               lambda a, e, f: s / math.sqrt((a / 0.022) ** 2 + (e / 0.026) ** 2 + (f / 0.03) ** 2), "dark_flesh",
+               rings=4, segs=8, tint=0.4)  # the muzzle, dark
+        chin = on_face(0.07, -0.035, 0.0)
+        K.blob(b, (chin[0], chin[1], chin[2] - 0.045 * s), (0.0, 0.0, 1.0), fwd, side,
+               lambda a, e, f: s / math.sqrt((a / 0.055) ** 2 + (e / 0.02) ** 2 + (f / 0.018) ** 2), "goat_hair",
+               rings=5, segs=8, tint=0.0)  # the beard under the chin, hanging
+        for k in (-1, 1):
+            K.blob(b, on_face(-0.02, 0.02, k * 0.04), hax, hup, side,
+                   lambda a, e, f: 0.011 * s, "dark_flesh", rings=4, segs=6, tint=0.15)  # an eye
+            ex, ey, ez = on_face(-0.06, 0.015, k * 0.042)
+            ed = (side[0] * k * 0.9 - ca * 0.2, side[1] * k * 0.9 - sa * 0.2, -0.3)  # out to the side, a little down
+            en = math.sqrt(sum(c * c for c in ed))
+            ed = tuple(c / en for c in ed)
+            ec = (ex + ed[0] * 0.065 * s, ey + ed[1] * 0.065 * s, ez + ed[2] * 0.065 * s)
+            K.blob(b, ec, ed, (0.0, 0.0, 1.0), (-ed[1], ed[0], 0.0),
+                   lambda a, e, f: s / math.sqrt((a / 0.07) ** 2 + (e / 0.012) ** 2 + (f / 0.028) ** 2), "goat_hair",
+                   rings=5, segs=8, tint=coat * 0.5)  # an ear
+            pts = []  # a horn from the crown, swept up and back in a curve over the neck, tapering
+            for i in range(7):
+                f = i / 6
+                p = on_face(-0.07 - 0.2 * f, 0.035 + 0.13 * math.sin(math.pi * 0.6 * f), k * (0.022 + 0.04 * f))
+                pts.append((t(p[0]), t(p[1]), t(p[2] - 0.08 * s * f * f)))
+            for i in range(3):
+                b.tube_path(pts[i * 2:i * 2 + 3], t((0.019 - 0.005 * i) * s), "horn", sides=7, stage=0.9, tint=0.5)
     else:
-        for side in (-1, 1):
-            hx0, hy0 = at(NECK + 0.15, side * 0.03)
-            hx1, hy1 = at(NECK - 0.02, side * 0.05)
-            b.log((t(hx0), t(hy0), t(hz + 0.04 * s)), (t(hx1), t(hy1), t(hz + 0.12 * s)), t(0.014 * s), sides=4, stage=0.9,
+        for k in (-1, 1):
+            p0 = on_face(-0.07, 0.035, k * 0.022)
+            p1 = on_face(-0.25, 0.13, k * 0.062)
+            b.log((t(p0[0]), t(p0[1]), t(p0[2])), (t(p1[0]), t(p1[1]), t(p1[2])), t(0.014 * s), sides=4, stage=0.9,
                   tint=0.55)
     b.loop = None
 
 
 def goat_pivot(x, y, z=0.0, s=1.0):
     """Where the head turns as it browses (m): the neck's root of a goat heading +x."""
-    return x + NECK * s, y, z + 0.52 * s
+    return x + NECK * s, y, z + 0.46 * s
 
 
 @makes("hide")
@@ -345,8 +383,8 @@ def story(b, rng, name):
         b.box(t(3.12), t(3.2), 0, t(0.68), t(0.18), t(0.16), "wood", stage=0.6, tint=0.45)
         with b.making("straw"):
             b.box(t(3.15), t(3.23), t(0.16), t(0.62), t(0.12), t(0.02), "hay", stage=0.95, tint=0.5)
-        for k, (kx, ky, ang, coat) in enumerate(((3.25, 3.67, -1.4, 0.75), (3.65, 3.67, -1.75, 0.3))):
-            b.prop("kid %d" % k, t(kx - 0.17), t(ky - 0.25), 0, t(kx + 0.17), t(ky + 0.17), t(0.58))
+        for k, (kx, ky, ang, coat) in enumerate(((3.25, 3.71, -1.4, 0.75), (3.65, 3.71, -1.75, 0.3))):
+            b.prop("kid %d" % k, t(kx - 0.17), t(ky - 0.31), 0, t(kx + 0.17), t(ky + 0.17), t(0.58))
             goat(b, kx, ky, ang=ang, stage=0, s=0.6, coat=coat)
 
 
