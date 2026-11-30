@@ -1141,6 +1141,36 @@ def _smooth(pts, n=4, closed=True):
     return out
 
 
+def _grow(poly, d):
+    """The outline moved out by d (a dark edge round a figure, to read on the banner from afar)."""
+    n = len(poly)
+    area = sum(poly[i][0] * poly[(i + 1) % n][1] - poly[(i + 1) % n][0] * poly[i][1] for i in range(n))
+    sgn = 1.0 if area > 0 else -1.0
+    out = []
+    for i in range(n):
+        (x0, y0), (x1, y1), (x2, y2) = poly[i - 1], poly[i], poly[(i + 1) % n]
+        nx, ny = 0.0, 0.0
+        for (ax, ay), (bx, by) in (((x0, y0), (x1, y1)), ((x1, y1), (x2, y2))):
+            L = math.hypot(bx - ax, by - ay) or 1.0
+            nx += sgn * (by - ay) / L
+            ny -= sgn * (bx - ax) / L
+        L = math.hypot(nx, ny) or 1.0
+        out.append((x1 + nx / L * d, y1 + ny / L * d))
+    return out
+
+
+def _ear_of_wheat(cx, cy, ang, length=0.2, width=0.085):
+    """An ear of wheat's outline: a long almond pointed at the tip, round at the foot, along `ang` (rad from up)."""
+    pts = []
+    for k in range(24):
+        a = 2 * math.pi * k / 24
+        along, across = math.cos(a), math.sin(a)
+        w = width / 2 * (1 - 0.35 * max(0.0, along))  # narrower to the tip
+        u, v = across * w, along * length / 2 * (1.15 if along > 0 else 1.0)
+        pts.append((cx + u * math.cos(ang) - v * math.sin(ang), cy + u * math.sin(ang) + v * math.cos(ang)))
+    return pts
+
+
 def _stroke(pts, w):
     """A line of width w along the points (a strap, an edge, a strand), as quads."""
     quads = []
@@ -1153,22 +1183,55 @@ def _stroke(pts, w):
 
 def _sign(good):
     """The sign's pieces: (part, outline) in the banner's plane, (u across, v up) from its middle, metres."""
-    if good == "food":  # an ear of wheat: its stalk, kernels in pairs up it, an awn on top
-        pieces = [("dark_cloth", [(-0.01, -0.24), (0.01, -0.24), (0.01, 0.05), (-0.01, 0.05)])]
-        for k in range(4):
-            v = -0.08 + k * 0.07
-            for s in (-1, 1):
-                pieces.append(("wheat_cloth", [(s * 0.005, v - 0.03), (s * 0.05, v + 0.0), (s * 0.06, v + 0.05),
-                                         (s * 0.015, v + 0.02)]))
-        pieces.append(("wheat_cloth", [(-0.02, 0.2), (0.0, 0.16), (0.02, 0.2), (0.0, 0.28)]))
+    if good == "food":  # a sheaf of wheat (owner 2026-11-30: "flagę na żywności, żeby była bardziej widoczna z
+        # daleka"): three big ears on stalks fanned out from a band, each shape edged dark against the pale banner;
+        # the kernels' rows and the awns as fine detail
+        pieces = []
+        ears = [(-0.13, 0.11, 0.45), (0.0, 0.15, 0.0), (0.13, 0.11, -0.45)]
+        for cx, cy, ang in ears:
+            foot = (cx + math.sin(ang) * 0.1, cy - math.cos(ang) * 0.1)
+            stalk = _smooth([(cx * 0.25, -0.26), (cx * 0.2, -0.12), foot], 3, closed=False)
+            pieces += [("dark_cloth", q) for q in _stroke(stalk, 0.05)]
+            pieces += [("wheat_cloth", q, 1) for q in _stroke(stalk, 0.026)]
+        for cx, cy, ang in ears:
+            ear = _ear_of_wheat(cx, cy, ang)
+            pieces.append(("dark_cloth", _grow(ear, 0.014)))
+            pieces.append(("wheat_cloth", ear, 1))
+            for k in range(5):  # the kernels' rows: chevrons up the ear
+                f = -0.07 + k * 0.032
+                row = [(-0.03, f - 0.012), (0.0, f + 0.006), (0.03, f - 0.012)]
+                pieces += [("dark_cloth", q, 2) for q in _stroke([(cx + u * math.cos(ang) - v * math.sin(ang),
+                                                                   cy + u * math.sin(ang) + v * math.cos(ang))
+                                                                  for u, v in row], 0.006)]
+            for du in (-0.02, 0.0, 0.02):  # the awns
+                tip0 = (cx + du * math.cos(ang) - 0.1 * math.sin(ang), cy + du * math.sin(ang) + 0.1 * math.cos(ang))
+                tip1 = (tip0[0] - math.sin(ang + du * 4) * 0.07, tip0[1] + math.cos(ang + du * 4) * 0.07)
+                pieces += [("dark_cloth", q, 2) for q in _stroke([tip0, tip1], 0.005)]
+        band = [(-0.06, -0.15), (0.06, -0.15), (0.065, -0.11), (-0.065, -0.11)]  # the band round the sheaf
+        pieces.append(("dark_cloth", band, 1.5))  # over the stalks
         return pieces
-    if good == "fleece":  # a sheep: its woolly body, a dark head, four legs
-        pieces = [("linen", _circle(-0.03, 0.02, 0.14, 12))]
-        for cx, cz in ((-0.12, 0.08), (0.06, 0.1), (-0.13, -0.04), (0.07, -0.05)):
-            pieces.append(("linen", _circle(cx, cz, 0.07, 8)))
-        pieces.append(("dark_cloth", [(0.1, 0.06), (0.2, 0.08), (0.22, 0.0), (0.12, -0.02)]))
-        for u in (-0.13, -0.07, 0.03, 0.08):
-            pieces.append(("dark_cloth", [(u, -0.12), (u + 0.025, -0.12), (u + 0.025, -0.22), (u, -0.22)]))
+    if good == "fleece":  # a sheep side on, facing the road (owner 2026-11-30: "popraw owcę w tym stylu"): a
+        # cloud of fleece, a dark face with an ear, four thin legs, a stub of a tail; curls on the fleece
+        body = []
+        for k in range(48):
+            a = 2 * math.pi * k / 48
+            bump = 0.014 * abs(math.sin(5.5 * a))  # the fleece's curly edge
+            body.append((-0.03 + (0.165 + bump) * math.cos(a), 0.03 + (0.11 + bump) * math.sin(a)))
+        head = _smooth([(0.1, 0.07), (0.15, 0.1), (0.2, 0.085), (0.245, 0.03), (0.25, 0.0), (0.225, -0.015),
+                        (0.17, 0.0), (0.12, 0.02)], 3)
+        pieces = []
+        for u0 in (-0.13, -0.08, 0.04, 0.09):  # the legs, each a dark line with a hoof
+            leg = [(u0, -0.04), (u0 + 0.003, -0.15), (u0 + 0.006, -0.235)]
+            pieces += [("dark_cloth", q) for q in _stroke(leg, 0.03)]
+        pieces.append(("dark_cloth", _grow(body, 0.014)))
+        pieces.append(("linen", body, 1))
+        pieces.append(("dark_cloth", head, 1.5))  # over the fleece
+        pieces.append(("dark_cloth", _smooth([(0.115, 0.075), (0.09, 0.105), (0.07, 0.095), (0.105, 0.06)], 3), 1.5))  # ear
+        pieces.append(("linen", _circle(0.175, 0.05, 0.012, 8), 2.5))  # the eye, on the face
+        pieces.append(("dark_cloth", _circle(-0.2, 0.06, 0.02, 8), 1))  # the tail's stub
+        for cx, cy in ((-0.1, 0.07), (-0.02, 0.09), (0.05, 0.06), (-0.12, -0.01), (-0.04, 0.0), (0.04, -0.02)):
+            curl = [(cx - 0.02, cy), (cx - 0.01, cy + 0.015), (cx + 0.01, cy + 0.012), (cx + 0.015, cy - 0.005)]
+            pieces += [("sky_cloth", q, 2) for q in _stroke(_smooth(curl, 2, closed=False), 0.006)]
         return pieces
     if good == "olive_oil":  # an amphora
         prof = [(0.02, -0.24), (0.06, -0.17), (0.11, -0.06), (0.12, 0.03), (0.08, 0.11), (0.035, 0.15), (0.035, 0.21),
@@ -1192,20 +1255,20 @@ def _sign(good):
         pieces = [("bronze_cloth", body)]
         # the eyes' slot, dark inside, running forward to the gap down the front (the opening's T)
         pieces.append(("dark_cloth", _smooth([(0.02, -0.005), (0.07, 0.018), (0.122, 0.006), (0.124, -0.03),
-                                              (0.07, -0.032)], 3), 1))
+                                              (0.07, -0.032)], 3), 2))
         for line in ([(-0.12, 0.04), (-0.02, 0.058), (0.06, 0.05), (0.132, 0.034)],):  # the brow ridge
-            pieces += [("dark_cloth", q, 1) for q in _stroke(_smooth(line, 3, closed=False), 0.009)]
+            pieces += [("dark_cloth", q, 2) for q in _stroke(_smooth(line, 3, closed=False), 0.009)]
         # The crest of horsehair on its holder along the crown, high over it, its tail falling to the nape.
         crest = _smooth([(0.095, 0.125), (0.03, 0.145), (-0.05, 0.14), (-0.11, 0.1), (-0.155, 0.03), (-0.175, -0.04),
                          (-0.225, -0.07), (-0.24, 0.03), (-0.215, 0.13), (-0.145, 0.225), (-0.04, 0.27), (0.055, 0.258),
                          (0.115, 0.215), (0.13, 0.16)], 3)
         pieces.append(("linen", crest))
-        pieces += [("dark_cloth", q, 1) for q in _stroke(_smooth([(0.09, 0.122), (0.03, 0.142), (-0.05, 0.137),
+        pieces += [("dark_cloth", q, 2) for q in _stroke(_smooth([(0.09, 0.122), (0.03, 0.142), (-0.05, 0.137),
                                                                   (-0.11, 0.097), (-0.152, 0.03)], 3, closed=False), 0.012)]
         for f in (0.25, 0.5, 0.75):  # strands of the horsehair along the crest
             strand = [(0.09 - 0.02 * f, 0.13 + 0.09 * f), (0.0, 0.15 + 0.1 * f), (-0.1, 0.12 + 0.1 * f),
                       (-0.165 - 0.04 * f, 0.03 + 0.06 * f), (-0.19 - 0.03 * f, -0.04 + 0.04 * f)]
-            pieces += [("dark_cloth", q, 1) for q in _stroke(_smooth(strand, 3, closed=False), 0.005)]
+            pieces += [("dark_cloth", q, 2) for q in _stroke(_smooth(strand, 3, closed=False), 0.005)]
         return pieces
     # A horse's head and neck side on, facing the road (owner 2026-11-30: "popraw jeszcze konia"): an arched neck,
     # the poll between the ears, the forehead and the long straight face, the muzzle rounded at the nose, the lips,
@@ -1224,17 +1287,17 @@ def _sign(good):
         nx, ny = -(y1 - y0) / L, (x1 - x0) / L  # out of the neck, up and back
         mane.append(("dark_cloth", [(x0 - nx * 0.012, y0 - ny * 0.012), (x1 - nx * 0.012, y1 - ny * 0.012),
                                     (x1 + nx * 0.03, y1 + ny * 0.03), ((x0 + x1) / 2 + nx * 0.045, (y0 + y1) / 2 + ny * 0.045),
-                                    (x0 + nx * 0.028, y0 + ny * 0.028)], 1))
+                                    (x0 + nx * 0.028, y0 + ny * 0.028)], 2))
     pieces += mane
-    pieces.append(("dark_cloth", _smooth([(-0.02, 0.15), (0.02, 0.165), (0.05, 0.13), (0.06, 0.09), (0.035, 0.12)], 3), 1))  # forelock
-    pieces.append(("dark_cloth", _smooth([(0.07, 0.07), (0.09, 0.08), (0.104, 0.068), (0.086, 0.06)], 3), 1))  # the eye
-    pieces.append(("dark_cloth", _smooth([(0.207, -0.035), (0.222, -0.028), (0.225, -0.045), (0.212, -0.048)], 3), 1))  # nostril
+    pieces.append(("dark_cloth", _smooth([(-0.02, 0.15), (0.02, 0.165), (0.05, 0.13), (0.06, 0.09), (0.035, 0.12)], 3), 2))  # forelock
+    pieces.append(("dark_cloth", _smooth([(0.07, 0.07), (0.09, 0.08), (0.104, 0.068), (0.086, 0.06)], 3), 2))  # the eye
+    pieces.append(("dark_cloth", _smooth([(0.207, -0.035), (0.222, -0.028), (0.225, -0.045), (0.212, -0.048)], 3), 2))  # nostril
     for line, w in (([(0.17, -0.068), (0.2, -0.07), (0.232, -0.064)], 0.006),  # the lips' line
                     ([(0.034, 0.14), (0.05, 0.06), (0.075, -0.005), (0.165, -0.035)], 0.012),  # the cheek strap
                     ([(0.165, -0.0), (0.172, -0.035), (0.185, -0.085)], 0.014),  # the noseband
                     ([(0.04, 0.12), (0.02, 0.03), (0.01, -0.06), (0.03, -0.085)], 0.009),  # the throat latch
                     ([(0.065, -0.068), (0.1, -0.03), (0.11, 0.01)], 0.005)):  # the jaw's round edge
-        pieces += [("dark_cloth", q, 1) for q in _stroke(_smooth(line, 3, closed=False), w)]
+        pieces += [("dark_cloth", q, 2) for q in _stroke(_smooth(line, 3, closed=False), w)]
     return pieces
 
 
@@ -1253,7 +1316,7 @@ def _banner(b, good):
         for part, outline, *layer in _sign(good):
             A.made_of(b, part, "_banner's sign", ("cloth",))  # cut cloth sewn on the banner
             if not b.detail:  # the far view: the figure's outline, every third point, without its details
-                if layer and layer[0] > 0:
+                if layer and layer[0] >= 2:  # the fine detail (2) goes; the edge (0) and the fills (1, 1.5) stay
                     continue
                 outline = outline[::3] if len(outline) > 12 else outline
             off = 0.02 + 0.006 * (layer[0] if layer else 0)  # off the cloth (whose swell, Builder._wonk, differs from
