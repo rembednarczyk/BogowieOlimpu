@@ -83,10 +83,21 @@ def ruin(b, out_dir, name):
     dead = [f for f in bm.faces if f.loops[0][b.col][0] > 0.995 or f.loops[0][b.pivot].uv[0] < -0.5
             or abs(f.loops[0][b.uv].uv[1] - A.FILL_TINT) < 1e-4 or kind(f) == "liquid"]
     bmesh.ops.delete(bm, geom=dead, context="FACES")
+    # Loose straws blow away as the thatch comes down: 4 in 10 of the blades (Builder.strand, two-sided) go, chosen
+    # by their middle so that a blade's two faces go together (the thatch's courses, 2026-11-30: the ruins' budget).
+    straws = [f for f in bm.faces if f in b.two_sided and kind(f) == "soft" and len(f.verts) == 4]
+    gone = []
+    for f in straws:
+        c = f.calc_center_median()
+        if random.Random("straw %.3f %.3f %.3f" % (c.x, c.y, c.z)).random() < 0.4:
+            gone.append(f)
+    bmesh.ops.delete(bm, geom=gone, context="FACES")
     # A sheet of thatch or canvas tears along its own weave: its big faces are cut fine first, so that a torn
     # shard has a ragged edge and is not a cut-out triangle.
     for _ in range(4):
-        long_edges = [e for e in bm.edges if e.calc_length() > 0.1 and any(kind(f) == "soft" for f in e.link_faces)]
+        long_edges = [e for e in bm.edges if e.calc_length() > 0.1
+                      and any(kind(f) == "soft" and f not in b.two_sided for f in e.link_faces)]  # a straw, a blade
+        # (two-sided, Builder.strand) falls whole: tearing it would only multiply a thatch's thousands of straws
         if not long_edges:
             break
         bmesh.ops.subdivide_edges(bm, edges=long_edges, cuts=1, use_grid_fill=True)

@@ -107,6 +107,11 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
 - Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).
 
+### 2026-11-30: Strzecha warstwami, sowa Ateny, hełmy korynckie i manekin
+- Polecenie właściciela: „popraw słomowość wszystkich słomianych dachów w budynkach; w chacie ogrodników na ołtarzyku Ateny popraw to zwierzę; na agorze z uzbrojeniem popraw manekina ze zbroją oraz hoplickie hełmy”.
+- Decyzja wykonawcza: `thatch_roof` kryje połacie 5 pasami źdźbeł (co 3 cm, `_thatch_courses`) zamiast niewidocznych zagnieżdżonych brył; w ruinie źdźbła nie są cięte i 4 z 10 odlatuje (budżet ruin 120 tys. trójkątów). Sowa jako pójdźka z monet ateńskich (bez pęczków piór na uszach). Hełm koryncki z osłoną twarzy z blach z otworami na oczy i szczeliną, ciemna wyściółka w otworach. Manekin: pancerz anatomiczny (`_cuirass`), lniane pteryges.
+- Nie sprawdzono: wszystkich budynków ze strzechą z bliska (obejrzane: chata ogrodników).
+
 ### 2026-11-30: Agory w kolorach sprzed zmiany materiałów
 - Polecenie właściciela: „Sprawdź agory, mają rozjechane kolory, chcę, żeby miały dokładnie takie jak przed zmianą mappingu kolorów i materiałów”.
 - Decyzja wykonawcza: materiał zostaje według rzeczy (R-019), kolor wraca do sprzed B-036 przez materiały tego samego rodzaju w starym kolorze (wzorzec `painted_wood` w kolorze `blue_paint`); paleta 85 z 128. Agory w przeglądarce złożone od nowa z aktualnych modeli. B-037.

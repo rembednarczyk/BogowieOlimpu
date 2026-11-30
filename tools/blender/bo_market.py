@@ -725,22 +725,102 @@ def _shield(b, base, axis, tint, deco=True):
 
 
 def _helmet(b, x, y, z, tint, axis=None, crest="cloth"):
-    """A bronze helmet; standing, a tall crest of horsehair on a stilt over it, front to back (along y)."""
+    """A bronze helmet. Lying (`axis`): a plain shell. Standing: a Corinthian helmet, the hoplite's (owner
+    2026-11-30: "popraw hoplickie hełmy"), facing the road (+y): a domed crown with a raised brow ridge; below it
+    the face guard, beaten in one with the crown, open only at the eyes, either side of the long nose guard, and
+    in a slit down between the cheek pieces; the cheeks drawn in to the chin, the neck guard flaring at the back;
+    a dark leather lining inside, so the openings read; a tall crest of horsehair on a stilt, front to back."""
     prof = [(0.11, 0.0), (0.12, 0.08), (0.08, 0.16), (0.01, 0.2)]
     if axis is not None:
         K.revolve(b, (x, y, z), axis, prof, "bronze", sides=12 if b.detail else 6, stage=0.95, tint=tint)
         return
-    b.lathe(t(x), t(y), t(z), [(t(r), t(h)) for r, h in prof], "bronze", sides=12 if b.detail else 6, stage=0.95,
-            tint=tint)
-    b.box(t(x - 0.01), t(y - 0.01), t(z + 0.17), t(0.02), t(0.02), t(0.07), "bronze", stage=0.95)  # the stilt
+    elong = lambda a: 1.0 + 0.1 * math.sin(a) ** 2  # longer front to back than across
+    if not b.detail:
+        b.lathe(t(x), t(y), t(z), [(t(0.1), 0), (t(0.11), t(0.13)), (t(0.08), t(0.2)), (t(0.01), t(0.235))], "bronze",
+                sides=6, stage=0.95, tint=tint)
+    else:
+        hb = 0.15  # the brow's height: the face guard below it, as tall as a face
+        b.lathe(t(x), t(y), t(z + hb), [(t(0.106), 0), (t(0.1), t(0.045)), (t(0.075), t(0.08)), (t(0.035), t(0.097)),
+                                        (t(0.0), t(0.1))], "bronze", sides=20, stage=0.95, tint=tint, shape=elong)
+        b.lathe(t(x), t(y), t(z + hb - 0.008), [(t(0.108), 0), (t(0.113), t(0.008)), (t(0.108), t(0.016))], "bronze",
+                sides=20, stage=0.95, tint=tint - 0.12, shape=elong)  # the brow ridge
+        b.lathe(t(x), t(y), t(z + 0.004), [(t(0.088), 0), (t(0.09), t(hb + 0.05)), (t(0.0), t(hb + 0.08))], "hide",
+                sides=12, stage=0.95, tint=0.15, shape=elong)  # the lining, dark through the openings
+        bands = (0.0, 0.045, 0.085, 0.122, hb)
+        n = 20
+        for k in range(n):
+            a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
+            am = (a0 + a1) / 2
+            front = math.sin(am)  # +1 at the front (+y), -1 at the back
+            for m in range(4):
+                if front > 0.95 and m < 2:  # the slit between the cheek pieces
+                    continue
+                if m == 2 and 0.3 < front < 0.97:  # the eyes, either side of the nose guard
+                    continue
+
+                def pt(a, h):
+                    f = math.sin(a)
+                    low = 1 - h / hb
+                    r = (0.1 + 0.006 * h / hb - 0.03 * low * max(0.0, f) ** 2 + 0.038 * low * max(0.0, -f)) * elong(a)
+                    return (x + r * math.cos(a), y + r * math.sin(a), z + h)
+                h0, h1 = bands[m], bands[m + 1]
+                K.plate(b, [pt(a0, h0), pt(a1, h0), pt(a1, h1), pt(a0, h1)], (math.cos(am), math.sin(am), 0.0), 0.006,
+                        "bronze", stage=0.95, tint=tint)
+    b.box(t(x - 0.01), t(y - 0.01), t(z + 0.235), t(0.02), t(0.02), t(0.04), "bronze", stage=0.95)  # the stilt
     n = 9 if b.detail else 4
     top = []
     for k in range(n + 1):  # the crest's arc, high over the crown, falling to the nape
         q = k / n
         yy = -0.2 + 0.38 * q
-        top.append((x, y + yy, z + 0.24 + 0.2 * math.sin(math.pi * (0.15 + 0.75 * q)) - 0.05 * q))
-    bottom = [(x, y + 0.18, z + 0.22), (x, y - 0.2, z + 0.22)]
+        top.append((x, y + yy, z + 0.27 + 0.2 * math.sin(math.pi * (0.15 + 0.75 * q)) - 0.05 * q))
+    bottom = [(x, y + 0.18, z + 0.25), (x, y - 0.2, z + 0.25)]
     K.plate(b, top + bottom, (1, 0, 0), 0.04, crest, stage=0.95, tint=0.5)
+
+
+def _cuirass(b, x, y, z, tint):
+    """A bronze muscle cuirass on the dummy's shoulders (z its waist's foot): a torso broad at the chest and narrow
+    at the waist, the breast's muscles raised, the belly's lines beaten in, a rolled rim at the waist; under it
+    two rows of leather strips (pteruges) hanging to the thighs."""
+    cz = z + 0.27
+
+    def torso(a, e, f):  # a rounded box: square shoulders, broad at the chest, narrow at the waist
+        rx = 0.155 + 0.04 * max(-1.0, min(1.0, (e + 0.1) * 1.4))
+        across = (abs(a / rx) ** 2.4 + abs(f / 0.112) ** 2.4) ** (1 / 2.4)  # the section: a rounded oblong
+        return 1.0 / (across ** 5 + abs(e / 0.27) ** 5) ** 0.2  # flat-topped: the shoulders square
+    K.blob(b, (x, y, cz), (1, 0, 0), (0, 0, 1), (0, 1, 0), torso, "bronze", rings=10 if b.detail else 4,
+           segs=16 if b.detail else 6, tint=tint)
+    if not b.detail:
+        return
+    fy = lambda zz, xx=0.0: y + 0.112 * max(0.0, 1 - abs(xx / 0.19) ** 2.4) ** (1 / 2.4) * max(0.0, 1 - abs((zz - cz) / 0.27) ** 5) ** 0.2 + 0.002
+    for sd in (-1, 1):  # the breast's muscles drawn by their lower edges, curving up to the armpits
+        pec = [(t(x + sd * u), t(fy(cz + 0.07 + 0.06 * (u / 0.15) ** 2, u) + 0.004), t(cz + 0.07 + 0.06 * (u / 0.15) ** 2))
+               for u in (0.01, 0.05, 0.09, 0.13)]
+        b.tube_path(pec, t(0.005), "bronze", sides=4, stage=0.96, tint=tint - 0.08)
+    b.tube_path([(t(x), t(fy(cz + 0.04)), t(cz + 0.04)), (t(x), t(fy(cz - 0.2)), t(cz - 0.2))], t(0.004), "bronze",
+                sides=4, stage=0.96, tint=tint - 0.08)  # the breastbone's and the belly's middle line
+    zr = cz - 0.235  # the rim at the waist
+    rim = [(t(x + 0.112 * math.cos(2 * math.pi * k / 16)), t(y + 0.09 * math.sin(2 * math.pi * k / 16)), t(zr))
+           for k in range(17)]
+    b.tube_path(rim, t(0.012), "bronze", sides=6, stage=0.96, tint=tint - 0.1)
+    with b.making("cloth"):  # the pteruges: strips of stiffened linen in two rows, a fringe at their ends
+        for row, (rr, zt, ln) in enumerate(((0.118, zr + 0.01, 0.2), (0.125, zr - 0.05, 0.2))):
+            m = 12
+            for k in range(m):
+                a = 2 * math.pi * (k + 0.5 * row) / m
+                ca, sa = math.cos(a), math.sin(a)
+                px, py = x + rr * ca, y + rr * 0.8 * sa
+                w = 0.03
+                spread = 0.05
+                K.plate(b, [(px - sa * w, py + ca * w * 0.8, zt), (px + sa * w, py - ca * w * 0.8, zt),
+                            (px + sa * w + ca * spread, py - ca * w * 0.8 + sa * spread * 0.8, zt - ln),
+                            (px - sa * w + ca * spread, py + ca * w * 0.8 + sa * spread * 0.8, zt - ln)],
+                        (ca, sa, 0.0), 0.006, "linen", stage=0.96, tint=0.55 + 0.2 * ((k + row) % 2))
+                if row == 1:  # the fringe
+                    for q in (-0.6, 0.0, 0.6):
+                        fx0 = px + ca * spread + sa * w * q
+                        fy0 = py + sa * spread * 0.8 - ca * w * 0.8 * q
+                        b.tube_path([(t(fx0), t(fy0), t(zt - ln)), (t(fx0 + ca * 0.01), t(fy0 + sa * 0.008), t(zt - ln - 0.04))],
+                                    t(0.004), "linen", sides=3, stage=0.96, tint=0.6)
 
 
 def _xiphos(b, x, y, ztop, tint, sheath=False):
@@ -802,11 +882,9 @@ def _goods_armor(b, rng, g):
         b.box(t(dx - 0.25), t(dy - 0.04), t(Z0), t(0.5), t(0.08), t(0.06), "dark_wood", stage=0.95)
         b.box(t(dx - 0.04), t(dy - 0.2), t(Z0), t(0.08), t(0.4), t(0.06), "dark_wood", stage=0.95)
         b.box(t(dx - 0.03), t(dy - 0.03), t(Z0), t(0.06), t(0.06), t(1.55), "dark_wood", stage=0.95)
-        b.box(t(dx - 0.22), t(dy - 0.025), t(Z0 + 1.28), t(0.44), t(0.05), t(0.05), "dark_wood", stage=0.95)
-        K.blob(b, (dx, dy, Z0 + 1.1), (1, 0, 0), (0, 0, 1), (0, 1, 0),
-               lambda a, e, f: 1.0 / math.sqrt((a / 0.18) ** 2 + (e / 0.26) ** 2 + (f / 0.12) ** 2), "bronze",
-               rings=8 if b.detail else 4, segs=12 if b.detail else 6, tint=0.55)  # the cuirass
-        _helmet(b, dx, dy, Z0 + 1.42, 0.5, crest="cloth")
+        b.box(t(dx - 0.13), t(dy - 0.025), t(Z0 + 1.28), t(0.26), t(0.05), t(0.05), "dark_wood", stage=0.95)  # in the cuirass
+        _cuirass(b, dx, dy, Z0 + 0.84, 0.55)  # its waist at the hips' height of a man
+        _helmet(b, dx, dy, Z0 + 1.38, 0.5, crest="cloth")  # on the post over the cuirass, as on a head
         for s in (-1, 1):
             _greave(b, dx + s * 0.07, dy + 0.06, Z0 + 0.12, 0.5)
         _shield(b, (dx + 0.05, dy + 0.18, Z0 + 0.36), (0.1, 1.0, 0.3), 0.45)

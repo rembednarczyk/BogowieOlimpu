@@ -617,10 +617,53 @@ def _gables(b, x, y, w, d, z, rise, along_x, part, stage, sides=(-1, 1)):
             else:
                 eave = x if sides[0] < 0 else x + w
                 tri([(t(eave), t(gy), t(z)), (t(mid), t(gy), t(z)), (t(mid), t(gy), t(top))])
+def _thatch_courses(b, x0, y0, x1, y1, z, rise, hip, along_x, rng, s0, s1, courses, pitch=0.03, lap=0.32):
+    """The straw laid in courses from the eaves up (owner 2026-11-30: "popraw słomowość słomianych dachów"): in each
+    course straws side by side down the slope, every `pitch` metres, their ears up under the course above and
+    their cut butts at the course's foot, so the roof reads as combed straw in steps. On all four slopes of the
+    hipped roof; each straw 2-3 cm off the body so the courses stand out."""
+    run_len = (x1 - x0) if along_x else (y1 - y0)
+    hx = hip * run_len  # the hips' run at the ridge
+    mid_a = ((y0 + y1) / 2) if along_x else ((x0 + x1) / 2)
+
+    def contour(f):  # the course line at slope share f: its rectangle (the slopes' and the hips' share alike)
+        if along_x:
+            return (x0 + f * hx, y0 + f * (mid_a - y0), x1 - f * hx, y1 - f * (y1 - mid_a), z + rise * f)
+        return (x0 + f * (mid_a - x0), y0 + f * hx, x1 - f * (x1 - mid_a), y1 - f * hx, z + rise * f)
+
+    span_l = ((y1 - y0) / 2) if along_x else ((x1 - x0) / 2)  # a long slope's run
+    nl = math.hypot(span_l, rise)
+    nh = math.hypot(hx, rise)
+    for k in range(courses):
+        f_bot = 0.04 + 0.9 * k / courses
+        f_top = min(0.97, f_bot + lap * (1 if k < courses - 1 else 0.7))
+        a0, b0, a1, b1, zb = contour(f_bot)
+        c0, d0, c1, d1, zt = contour(f_top)
+        tint_k = 0.35 + 0.3 * (k % 2)
+        edges = (((a0, b0), (a1, b0), (c0, d0), (c1, d0), (0, -1)),  # north (or the west hip when along y)
+                 ((a1, b0), (a1, b1), (c1, d0), (c1, d1), (1, 0)),
+                 ((a1, b1), (a0, b1), (c1, d1), (c0, d1), (0, 1)),
+                 ((a0, b1), (a0, b0), (c0, d1), (c0, d0), (-1, 0)))
+        for (p0, p1, q0, q1, (ox, oy)) in edges:
+            long_side = (oy != 0) == along_x
+            run, ln = (span_l, nl) if long_side else (hx, nh)
+            out_h, out_v = rise / ln, run / ln  # the slope's normal: out and up
+            length = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+            n = max(2, int(length / pitch))
+            for i in range(n):
+                u = (i + rng.uniform(0.15, 0.85)) / n
+                lift = rng.uniform(0.02, 0.035)
+                butt = (p0[0] + (p1[0] - p0[0]) * u + ox * (out_h * lift), p0[1] + (p1[1] - p0[1]) * u + oy * (out_h * lift),
+                        zb + out_v * lift)
+                ue = min(1.0, max(0.0, u + rng.uniform(-0.02, 0.02)))
+                ear = (q0[0] + (q1[0] - q0[0]) * ue + ox * (out_h * lift * 0.5), q0[1] + (q1[1] - q0[1]) * ue + oy * (out_h * lift * 0.5),
+                       zt + out_v * lift * 0.5)
+                b.strand(tuple(t(v) for v in butt), tuple(t(v) for v in ear), t(rng.uniform(0.022, 0.034)), "thatch",
+                         stage=s0 + (s1 - s0) * (0.2 + 0.7 * k / courses), tint=min(0.95, max(0.05, tint_k + rng.uniform(-0.25, 0.25))))
+
+
 @makes("reed")
-
-
-def thatch_roof(b, x, y, w, d, z, rise, rng, hip=0.3, along_x=True, overhang=0.35, stage=(0.65, 0.95), layers=6):
+def thatch_roof(b, x, y, w, d, z, rise, rng, hip=0.3, along_x=True, overhang=0.35, stage=(0.65, 0.95), layers=5):
     """Thatch: layers of bundles, each a little smaller and higher, a ragged edge of straw at the eaves."""
     s0, s1 = stage
     x0, y0, x1, y1 = x - overhang, y - overhang, x + w + overhang, y + d + overhang
@@ -642,13 +685,8 @@ def thatch_roof(b, x, y, w, d, z, rise, rng, hip=0.3, along_x=True, overhang=0.3
         b.prism(t(x0 - 0.12), t(y0 - 0.12), t(z - 0.1), t(x1 - x0 + 0.24), t(y1 - y0 + 0.24), t(rise + 0.1), "thatch",
                 along_x=along_x, hip=hip, stage=s0)
         return
-    for k in range(layers):
-        f = k / layers
-        inset = f * min(x1 - x0, y1 - y0) * 0.42
-        lift = f * rise * 0.82
-        b.prism(t(x0 + inset), t(y0 + inset), t(z + lift), t(x1 - x0 - 2 * inset), t(y1 - y0 - 2 * inset),
-                t(rise - lift + 0.05), "thatch", along_x=along_x, hip=hip, stage=s0 + (s1 - s0) * f,
-                )
+    b.prism(t(x0), t(y0), t(z), t(x1 - x0), t(y1 - y0), t(rise + 0.05), "thatch", along_x=along_x, hip=hip, stage=s0)
+    _thatch_courses(b, x0, y0, x1, y1, z, rise, hip, along_x, rng, s0, s1, layers)
     # The eaves: straw cut ragged, blade by blade, in two rows (the outer longer), each blade along the slope.
     perim = [((x0, y0), (x1, y0), (0, -1)), ((x1, y0), (x1, y1), (1, 0)), ((x1, y1), (x0, y1), (0, 1)),
              ((x0, y1), (x0, y0), (-1, 0))]

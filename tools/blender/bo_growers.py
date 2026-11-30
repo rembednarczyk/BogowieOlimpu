@@ -153,20 +153,60 @@ def _altar(b, x, y, top_part="marble"):
 
 
 def owl(b, x, y, z, s=1.0):
-    """Athena's owl in bronze, sitting (m; z its feet): a round body, a big head, ear tufts, inlaid eyes."""
-    K.blob(b, (x, y, z + 0.1 * s), (1, 0, 0), (0, 0, 1), (0, 1, 0),
-           lambda a, e, f: 0.08 * s / math.sqrt(a * a + (e / 1.35) ** 2 + f * f), "bronze", rings=8, segs=12, tint=0.55)
-    K.blob(b, (x, y, z + 0.23 * s), (1, 0, 0), (0, 0, 1), (0, 1, 0),
-           lambda a, e, f: 0.065 * s / math.sqrt(a * a + (e / 0.9) ** 2 + f * f), "bronze", rings=8, segs=12, tint=0.6)
+    """Athena's little owl in bronze, a votive statuette (owner 2026-11-30: "popraw to zwierzę"; the owl of the
+    Athenian coins: no ear tufts, a broad round head grown into the body, big eyes looking ahead): a round plinth,
+    the body an upright egg, the wings folded on its sides over a short tail, the facial discs ringed, inlaid eyes
+    (white marble, black pupils) under stern brows, a hooked beak, rows of scale-like feathers on the breast,
+    the talons gripping the plinth. Facing south (+y); m, z the plinth's foot."""
+    def ell(cx, cy, cz, rx, ry, rz, tint):  # an ellipsoid: rx across, ry up, rz forward
+        K.blob(b, (cx, cy, cz), (1, 0, 0), (0, 0, 1), (0, 1, 0),
+               lambda a, e, f: 1.0 / math.sqrt((a / rx) ** 2 + (e / ry) ** 2 + (f / rz) ** 2), "bronze",
+               rings=10, segs=14, tint=tint)
+    zp = z + 0.022 * s  # the plinth's top
+    b.lathe(t(x), t(y), t(z), [(t(0.072 * s), 0), (t(0.075 * s), t(0.006 * s)), (t(0.07 * s), t(0.016 * s)),
+                               (t(0.066 * s), t(0.022 * s))], "bronze", sides=20, stage=0.95, tint=0.35, top="bronze")
+    zb = zp + 0.08 * s  # the body's middle
+    ell(x, y, zb, 0.058 * s, 0.082 * s, 0.054 * s, 0.6)
+    zh = zp + 0.178 * s  # the head's middle
+    ell(x, y + 0.004 * s, zh, 0.066 * s, 0.05 * s, 0.056 * s, 0.62)
     for side in (-1, 1):
-        b.tube_path([(t(x + side * 0.035 * s), t(y), t(z + 0.28 * s)), (t(x + side * 0.05 * s), t(y), t(z + 0.33 * s))],
-                    t(0.012 * s), "bronze", sides=5, stage=0.95)  # an ear tuft
-        b.lathe(t(x + side * 0.028 * s), t(y + 0.052 * s), t(z + 0.225 * s), [(t(0.0), 0), (t(0.02 * s), t(0.006 * s)),
-                                                                           (t(0.0), t(0.012 * s))], "marble", sides=8,
-                stage=0.96)  # the eye's white stone; its dark pupil
-        b.lathe(t(x + side * 0.028 * s), t(y + 0.058 * s), t(z + 0.228 * s), [(t(0.0), 0), (t(0.009 * s), t(0.003 * s)),
-                                                                           (t(0.0), t(0.006 * s))], "black_marble",
-                sides=6, stage=0.96)
+        # a folded wing: a flat oval on the body's side, its tip reaching back over the tail
+        K.blob(b, (x + side * 0.047 * s, y - 0.012 * s, zb + 0.008 * s), (1, 0, 0), (0, -0.35, 0.94), (0, 0.94, 0.35),
+               lambda a, e, f: 1.0 / math.sqrt((a / (0.016 * s)) ** 2 + (e / (0.078 * s)) ** 2 + (f / (0.042 * s)) ** 2),
+               "bronze", rings=8, segs=12, tint=0.48)
+        ex, ey, ez = x + side * 0.026 * s, y + 0.045 * s, zh + 0.002 * s  # the eye
+        K.revolve(b, (ex, ey - 0.004 * s, ez), (side * 0.25, 1.0, 0.0), [(0.031 * s, 0.0), (0.033 * s, 0.006 * s),
+                                                                        (0.028 * s, 0.009 * s)],
+                  "bronze", sides=16, tint=0.4)  # the facial disc's rim
+        K.revolve(b, (ex, ey, ez), (side * 0.25, 1.0, 0.0), [(0.0, 0.0), (0.019 * s, 0.002 * s), (0.017 * s, 0.009 * s),
+                                                             (0.0, 0.011 * s)], "marble", sides=16, tint=0.6)
+        K.revolve(b, (ex + side * 0.0015 * s, ey + 0.009 * s, ez + 0.001 * s), (side * 0.25, 1.0, 0.0),
+                  [(0.0, 0.0), (0.0095 * s, 0.001 * s), (0.0085 * s, 0.004 * s), (0.0, 0.005 * s)], "black_marble",
+                  sides=12, tint=0.5)
+        b.tube_path([(t(x + side * 0.05 * s), t(y + 0.04 * s), t(zh + 0.028 * s)),
+                     (t(x + side * 0.004 * s), t(y + 0.06 * s), t(zh + 0.012 * s))], t(0.005 * s), "bronze", sides=5,
+                    stage=0.96, tint=0.3)  # a stern brow, down to the beak
+        for k in range(3):  # the talons over the plinth's edge
+            a = side * 0.25 + (k - 1) * 0.35
+            fx, fy = x + side * 0.022 * s, y + 0.032 * s
+            b.tube_path([(t(fx), t(fy), t(zp + 0.008 * s)), (t(fx + 0.02 * s * math.sin(a)), t(fy + 0.022 * s * math.cos(a)),
+                                                               t(zp + 0.002 * s))], t(0.0045 * s), "bronze", sides=4,
+                        stage=0.96, tint=0.35)
+    K.revolve(b, (x, y + 0.055 * s, zh - 0.008 * s), (0.0, 0.55, -0.83), [(0.008 * s, 0.0), (0.006 * s, 0.01 * s),
+                                                                          (0.0, 0.022 * s)], "bronze", sides=8,
+              tint=0.3)  # the hooked beak
+    K.blob(b, (x, y - 0.05 * s, zp + 0.03 * s), (1, 0, 0), (0, 0, 1), (0, 1, 0),  # the short tail, back and down
+           lambda a, e, f: 1.0 / math.sqrt((a / (0.028 * s)) ** 2 + (e / (0.014 * s)) ** 2 + (f / (0.03 * s)) ** 2),
+           "bronze", rings=6, segs=10, tint=0.45)
+    for row in range(4):  # the breast's feathers: rows of small chevrons, offset row by row
+        zr = zb + 0.035 * s - row * 0.022 * s
+        n = 3 if row % 2 == 0 else 2
+        for k in range(n):
+            cx = x + (k - (n - 1) / 2) * 0.022 * s
+            cy = y + 0.054 * s * math.sqrt(max(0.0, 1 - ((cx - x) / (0.058 * s)) ** 2 - ((zr - zb) / (0.082 * s)) ** 2))
+            b.tube_path([(t(cx - 0.008 * s), t(cy - 0.002 * s), t(zr + 0.006 * s)), (t(cx), t(cy + 0.002 * s), t(zr)),
+                         (t(cx + 0.008 * s), t(cy - 0.002 * s), t(zr + 0.006 * s))], t(0.0028 * s), "bronze", sides=4,
+                        stage=0.96, tint=0.3)
 
 
 def kantharos(b, x, y, z, s=1.0):
