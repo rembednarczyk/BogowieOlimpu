@@ -66,7 +66,7 @@ func _init() -> void:
 # The showcases of models stand on the demo's far shore (tools/make_demo.py: rows 60-99 south of the strait, open
 # meadow), off the city and off the water (owner, 2026-11-29): each view lays them out as before, in rows
 # 28-57, and they are moved this far with the camera; `at=` is given in those same coordinates.
-const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
 const SHOWCASE_SHIFT := Vector3(8, 0, 33)  # 8 tiles off the map's west edge
 
 func _process(_delta: float) -> bool:
@@ -336,6 +336,34 @@ func _build_view() -> void:
 		if zoom == 0.0:
 			node.cam_target = Vector3(4.5, 0, 43.5)
 			node.cam.size = 9.0
+			node._place_camera()
+	elif build_view == 27:  # orange tenders' lodges (tools/blender/bo_orchard.py, docs/STYL-BUDOWLI.md ch. 28): the
+		# three stories with 1, 3 and 5 crates waiting, far views, ruins; a row of orange trees, ripeness 0-5
+		node.ui.visible = false
+		var ostories := ["hera", "nursery", "cart"]
+		for i in ostories.size():
+			for row in 3:
+				var name: String = "orange_tenders_lodge_" + ostories[i] + ["", "_lod1", "_ruin"][row]
+				var mi := MeshInstance3D.new()
+				mi.mesh = node._model(name)
+				mi.material_override = node._ruin_material(name) if row == 2 else node._model_material(
+					"orange_tenders_lodge_" + ostories[i])
+				mi.position = Vector3(1 + i * 2.8, 0, 41 + row * 3.0)
+				node.add_child(mi)
+				node._set_look(mi, {"age_days": 40, "workers": 12})
+				if row < 2:
+					mi.set_instance_shader_parameter("store", node.crate_slots("oranges", [1, 3, 5][i]))
+		for k in 6:  # the trees, each a tile
+			var tr := MeshInstance3D.new()
+			tr.mesh = node._model("orange_tree")
+			tr.material_override = node._model_material("orange_tree")
+			tr.position = Vector3(1 + k * 1.3, 0, 50.5)
+			node.add_child(tr)
+			node._set_look(tr, {"age_days": 40})
+			tr.set_instance_shader_parameter("store", node.tree_slots(k / 5.0))
+		if zoom == 0.0:
+			node.cam_target = Vector3(4.8, 0, 46.0)
+			node.cam.size = 11.5
 			node._place_camera()
 	elif build_view == 26:  # urchin quays (tools/blender/bo_fishery.py, docs/STYL-BUDOWLI.md ch. 26): the three
 		# stories with 1, 3 and 5 baskets waiting; far views; ruins

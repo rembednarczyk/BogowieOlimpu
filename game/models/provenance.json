@@ -2724,6 +2724,178 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, gospodarstwo (onions); historia: młode gospodarstwo: nowy płot wokół pól i sadzonki"
  },
+ "orange_tenders_lodge.glb": {
+  "building": "orange_tenders_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata sadowników pomarańczy: dom z cegły suszonej pod strzechą, skrzynie pomarańczy według zapasu, bezmian z koszem pomarańczy w pętli pracy, drabina"
+ },
+ "orange_tenders_lodge_cart.glb": {
+  "building": "orange_tenders_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata sadowników pomarańczy: dom z cegły suszonej pod strzechą, skrzynie pomarańczy według zapasu, bezmian z koszem pomarańczy w pętli pracy, drabina; historia: wózek: dwukołowy wózek ze skrzyniami pomarańczy, stos pustych skrzyń"
+ },
+ "orange_tenders_lodge_cart_lod1.glb": {
+  "building": "orange_tenders_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata sadowników pomarańczy: dom z cegły suszonej pod strzechą, skrzynie pomarańczy według zapasu, bezmian z koszem pomarańczy w pętli pracy, drabina; historia: wózek: dwukołowy wózek ze skrzyniami pomarańczy, stos pustych skrzyń"
+ },
+ "orange_tenders_lodge_cart_ruin.glb": {
+  "building": "orange_tenders_lodge",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, chata sadowników pomarańczy: dom z cegły suszonej pod strzechą, skrzynie pomarańczy według zapasu, bezmian z koszem pomarańczy w pętli pracy, drabina; historia: wózek: dwukołowy wózek ze skrzyniami pomarańczy, stos pustych skrzyń"
+ },
+ "orange_tenders_lodge_hera.glb": {
+  "building": "orange_tenders_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata sadowników pomarańczy: dom z cegły suszonej pod strzechą, skrzynie pomarańczy według zapasu, bezmian z koszem pomarańczy w pętli pracy, drabina; historia: ołtarzyk Hery: kamienny ołtarz z brązową misą pomarańczy, wieniec, żar, młode drzewko w donicy"
+ },
+ "orange_tenders_lodge_hera_lod1.glb": {
+  "building": "orange_tenders_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata sadowników pomarańczy: dom z cegły suszonej pod strzechą, skrzynie pomarańczy według zapasu, bezmian z koszem pomarańczy w pętli pracy, drabina; historia: ołtarzyk Hery: kamienny ołtarz z brązową misą pomarańczy, wieniec, żar, młode drzewko w donicy"
+ },
+ "orange_tenders_lodge_hera_ruin.glb": {
+  "building": "orange_tenders_lodge",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, chata sadowników pomarańczy: dom z cegły suszonej pod strzechą, skrzynie pomarańczy według zapasu, bezmian z koszem pomarańczy w pętli pracy, drabina; historia: ołtarzyk Hery: kamienny ołtarz z brązową misą pomarańczy, wieniec, żar, młode drzewko w donicy"
+ },
+ "orange_tenders_lodge_lod1.glb": {
+  "building": "orange_tenders_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata sadowników pomarańczy: dom z cegły suszonej pod strzechą, skrzynie pomarańczy według zapasu, bezmian z koszem pomarańczy w pętli pracy, drabina"
+ },
+ "orange_tenders_lodge_nursery.glb": {
+  "building": "orange_tenders_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata sadowników pomarańczy: dom z cegły suszonej pod strzechą, skrzynie pomarańczy według zapasu, bezmian z koszem pomarańczy w pętli pracy, drabina; historia: szkółka: ława z sadzonkami w doniczkach, pęk palików, dzban wody, stołek z nożem do szczepienia"
+ },
+ "orange_tenders_lodge_nursery_lod1.glb": {
+  "building": "orange_tenders_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata sadowników pomarańczy: dom z cegły suszonej pod strzechą, skrzynie pomarańczy według zapasu, bezmian z koszem pomarańczy w pętli pracy, drabina; historia: szkółka: ława z sadzonkami w doniczkach, pęk palików, dzban wody, stołek z nożem do szczepienia"
+ },
+ "orange_tenders_lodge_nursery_ruin.glb": {
+  "building": "orange_tenders_lodge",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, chata sadowników pomarańczy: dom z cegły suszonej pod strzechą, skrzynie pomarańczy według zapasu, bezmian z koszem pomarańczy w pętli pracy, drabina; historia: szkółka: ława z sadzonkami w doniczkach, pęk palików, dzban wody, stołek z nożem do szczepienia"
+ },
+ "orange_tenders_lodge_ruin.glb": {
+  "building": "orange_tenders_lodge",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, chata sadowników pomarańczy: dom z cegły suszonej pod strzechą, skrzynie pomarańczy według zapasu, bezmian z koszem pomarańczy w pętli pracy, drabina"
+ },
+ "orange_tree.glb": {
+  "building": "orange_tree",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "drzewo pomarańczowe: krótki pień, gęsta okrągła korona, owoce według dojrzałości (6 faz: bez owoców, kwiat, zielone, zielone i pomarańczowe, pomarańczowe, dojrzałe z opadłymi)"
+ },
+ "orange_tree_lod1.glb": {
+  "building": "orange_tree",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "drzewo pomarańczowe: krótki pień, gęsta okrągła korona, owoce według dojrzałości (6 faz: bez owoców, kwiat, zielone, zielone i pomarańczowe, pomarańczowe, dojrzałe z opadłymi)"
+ },
  "roadblock.glb": {
   "building": "roadblock",
   "footprint": [

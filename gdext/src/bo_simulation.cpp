@@ -1157,6 +1157,10 @@ Array BoSimulation::get_buildings() const {
         if (b.stall) {
             d["stall_units"] = counts(b.stall->units);
         }
+        if (b.orchard) {  // an olive tree, a vine, an orange tree: its ripeness 0-1 (husbandry.cpp; presentation:
+                          // its fruit's stage, docs/STYL-BUDOWLI.md ch. 28)
+            d["ripeness"] = std::min(1.0, static_cast<double>(b.orchard->growth) / (100.0 * 192.0));
+        }
         if (b.producer) {
             d["output_loads"] = static_cast<int64_t>(b.producer->output_loads);
             d["input_loads"] = static_cast<int64_t>(b.producer->input_loads);

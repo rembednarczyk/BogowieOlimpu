@@ -105,6 +105,8 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("black_paint", (0.12, 0.11, 0.10)),  # black paint on wood: an eye's outline on a boat's bow
     ("dark_flesh", (0.10, 0.08, 0.07)),  # an animal's eye, nose and nostrils: dark, wet
     ("horn", (0.30, 0.24, 0.20)),  # horn: hooves, a tusk's root
+    ("orange_unripe", (0.46, 0.60, 0.22)),  # an orange not yet ripe: green
+    ("lath", (0.70, 0.54, 0.36)),  # thin sawn boards, fresh: crates, boxes
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 

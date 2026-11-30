@@ -524,6 +524,20 @@ func _process(_d: float) -> bool:
 		"the fishery's states: the boat in 4 stages with its timber used up, moored with fish, out")
 	check(game.water_turn(0) == 0 and game.water_turn(1) == 3 and game.water_turn(2) == 2 and game.water_turn(3) == 1,
 		"a fishery's model turns its north to the water: N, E, S, W")
+	# The orange tenders' lodge (ch. 28): each story's model, far view, ruin and loop (the steelyard, 4 s); its crates
+	# by the loads waiting; the orange tree's model, far view and its fruit's six stages by ripeness.
+	for story in game.BUILDING_STORIES["orange_tenders_lodge"]:
+		var oname: String = "orange_tenders_lodge_" + story
+		check(game._model(oname) != null and game._model(oname + "_lod1") != null and game._model(oname + "_ruin") != null,
+			"orange tenders' lodge model, far view and ruin: " + oname)
+		check(game._model_material(oname).get_shader_parameter("loop_len") == 96, "the lodge's steelyard rocks in 96 frames: " + oname)
+	var oc: int = (game.STORE_GOODS.find("oranges") + 1) * 5
+	check(game.crate_slots("oranges", 0) == Vector4(0, 0, 0, 0) and game.crate_slots("oranges", 2) == Vector4(oc + 2, 0, 0, 0)
+		and game.crate_slots("oranges", 5) == Vector4(oc + 4 | ((oc + 1) << 8), 0, 0, 0), "the lodge's crates: none, 2, all 5")
+	check(game._model("orange_tree") != null and game._model("orange_tree_lod1") != null, "the orange tree's model and far view")
+	check(game.tree_slots(0.0) == Vector4(6, 0, 0, 0) and game.tree_slots(0.5) == Vector4(21, 0, 0, 0)
+		and game.tree_slots(1.0) == Vector4(31, 0, 0, 0), "an orange tree's fruit: bare (stage 0), half ripe (stage 3), ripe (stage 5)")
+	check("orange_tenders_lodge" in game.DOOR_TO_ROAD, "the lodge's door looks at the road")
 	# The urchin quay (ch. 26): each story's model, far view, ruin and loop (the rinsing basket, 4 s); its baskets
 	# by the loads waiting; its north to the water as the fishery's.
 	for story in game.BUILDING_STORIES["urchin_quay"]:

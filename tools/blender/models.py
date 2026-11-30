@@ -1378,6 +1378,24 @@ def fishery_boat(b, rng):
 for _story, _note in _FI.STORIES.items():
     MODELS["fishery_" + _story] = ((lambda b, rng, story=_story: fishery(b, rng, story)),
                                    "fishery", MODELS["fishery"][2] + "; historia: " + _note)
+import bo_orchard as _OR
+
+
+@model("orange_tenders_lodge", "orange_tenders_lodge", "chata sadowników pomarańczy: dom z cegły suszonej pod strzechą, skrzynie pomarańczy według zapasu, bezmian z koszem pomarańczy w pętli pracy, drabina")
+def orange_tenders_lodge(b, rng, story=None):
+    _OR.build(b, rng, story or "hera", _room)
+
+
+for _story, _note in _OR.STORIES.items():
+    MODELS["orange_tenders_lodge_" + _story] = ((lambda b, rng, story=_story: orange_tenders_lodge(b, rng, story)),
+                                                "orange_tenders_lodge", MODELS["orange_tenders_lodge"][2] + "; historia: " + _note)
+
+
+@model("orange_tree", "orange_tree", "drzewo pomarańczowe: krótki pień, gęsta okrągła korona, owoce według dojrzałości (6 faz: bez owoców, kwiat, zielone, zielone i pomarańczowe, pomarańczowe, dojrzałe z opadłymi)")
+def orange_tree(b, rng):
+    _OR.orange_tree(b, rng)
+
+
 RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_crane",
           "granary", "granary_timber", "granary_stone", "granary_crane",
           "fountain", "fountain_bowls", "fountain_dolphin", "fountain_amphora") + tuple(
@@ -1387,7 +1405,8 @@ RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_cra
     "watchpost_" + st for st in _WP.STORIES) + ("infirmary",) + tuple("infirmary_" + st for st in _IN.STORIES) + (
     "boar_hunters_lodge",) + tuple("boar_hunters_lodge_" + st for st in _HU.STORIES) + ("hunting_lodge",) + tuple(
     "hunting_lodge_" + st for st in _HU.DEER_STORIES) + ("fishery",) + tuple("fishery_" + st for st in _FI.STORIES) + (
-    "urchin_quay",) + tuple("urchin_quay_" + st for st in _FI.URCHIN_STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
+    "urchin_quay",) + tuple("urchin_quay_" + st for st in _FI.URCHIN_STORIES) + ("orange_tenders_lodge",) + tuple(
+    "orange_tenders_lodge_" + st for st in _OR.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
 def main():
@@ -1399,7 +1418,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = A.footprint(building)
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             A.reset()
             level = int(name.split("_")[2]) if name.startswith("common_housing_") else 0

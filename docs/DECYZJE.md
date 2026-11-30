@@ -107,6 +107,11 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
 - Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).
 
+### 2026-11-30: Sad pomarańczy: chata sadowników i drzewo
+- Polecenie właściciela: „Następny budynek to sądy pomarańczy z tego co sugerowałeś”.
+- Decyzja wykonawcza: `tools/blender/bo_orchard.py`: chata z domem pod strzechą, skrzyniami według ładunków (`crate_slots`) i bezmianem w pętli, historie ołtarzyk Hery, szkółka, wózek; drzewo z 6 fazami owoców według dojrzałości z rdzenia (`ripeness`, nowe pole gdext, `tree_slots`). Nowe materiały `orange_unripe` (zielona pomarańcza) i `lath` (listwa skrzyń). Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 28.
+- Nie sprawdzono: sadu w mieście demo Atlantydy (zrzut miasta jest z innego demo); wydajności wielu drzew naraz na telefonie (drzewo 27 tys. trójkątów z bliska).
+
 ### 2026-11-29: Kontrola materiałów tej samej klasy; oko łodzi według zdjęcia
 - Polecenie właściciela: „Popraw oczy na łodzi na takie jak w załączniku; dodaj przypadki z tą samą klasą materiału aby były wykrywane; uruchom kontrolę materiałów na kodzie”.
 - Decyzja wykonawcza: rodzaj (`only`) dla wszystkich materiałów rzeczy (tkaniny, wełna, skóra, słoma, trzcina, ciecze, ziarno, sól, żar, ziemia, gąbka, rośliny, żywność), towary według swoich materiałów, kontrola drobin z drewna, kontrakt funkcji malujących; nowe materiały `red_paint`, `sponge`, `black_paint`, `dark_flesh`, `horn` (paleta 72 z 128). Oko łodzi: migdał w czarnym obrysie z ostrogą, białko, morska tęczówka, czarna źrenica, warstwy na krzywiźnie burty.
