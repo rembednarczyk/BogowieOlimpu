@@ -87,7 +87,7 @@ def baskets(b, rng):
     """One basket for each load waiting (up to 5 of each, data/production.json storage_loads_each): olives west of
     the path (slot 0 loads 1-4, slot 1 the fifth), grapes east of it (slot 2 loads 1-4, slot 3 the fifth)."""
     for fruit, slots, spots in (("olives", (0, 1), ((0.28, 2.78), (0.63, 2.8), (0.3, 3.14), (0.66, 3.17), (0.33, 3.52))),
-                                ("grapes", (2, 3), ((2.2, 2.78), (2.55, 2.76), (2.23, 3.13), (2.58, 3.12), (2.22, 3.5)))):
+                                ("grapes", (2, 3), ((2.6, 2.76), (2.95, 2.72), (2.62, 3.11), (2.6, 3.46), (2.62, 3.8)))):
         code = GD.code(fruit)
         for k, (cx, cy) in enumerate(spots):
             b.store = (slots[0], code, k + 1) if k < 4 else (slots[1], code, 1)

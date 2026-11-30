@@ -107,6 +107,10 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
 - Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).
 
+### 2026-11-30: Okno frontowe chat sadowników i ogrodników na środku
+- Polecenie właściciela: „W chacie sadowników i ogrodników popraw okno z przodu przy drzwiach, aby było na środku ściany”.
+- Decyzja wykonawcza: front 2,4 m z drzwiami na środku zostawiał na zachód od drzwi 0,8 m; okno wyśrodkowane w tym odcinku weszłoby w grubość ściany bocznej (kontrola narożników, B-034). Drzwi przesunięte o 0,4 m na wschód (x 1,5-2,3 m), okno na środku odcinka narożnik-drzwi (po 0,43 m z obu stron, liczone w `house` z `DOOR` i `FRONT_WINDOW`). Za ścieżką przesunięte: bezmian, kosze winogron, doniczka przy drzwiach.
+
 ### 2026-11-30: Okna w bocznych ścianach na środku
 - Polecenie właściciela: „przesuń boczne okno tłoczni na środek ściany, dodaj to jako warunek dla bocznych okien”.
 - Decyzja wykonawcza: kontrola `side_windows_off_centre` w `_room` (eksport przerywa się, audyt `SIDEWIN`), zapis `"mid"` w `Wall.window`, test w `test_checks.py`. Audyt znalazł 14 rodzajów budynków z oknem poza środkiem (domy poziomów 2-4, 6, 7, tłocznia, chaty myśliwych, łowisko, nabrzeże jeżowców, chaty sadowników i ogrodników, biuro utrzymania, strażnica); wszystkie przestawione. W strażnicy stojak z włóczniami i tablica ogłoszeń przesunięte na północ, żeby nie zasłaniały okna.

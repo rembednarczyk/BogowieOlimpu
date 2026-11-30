@@ -25,10 +25,12 @@ from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing ma
 
 LODGE = (0.3, 0.36, 2.4, 1.78)  # x, y, w, d of the house's walls (m)
 WALL_Z, WALL_H = 0.25, 1.9
-DOOR = (0.8, 0.8, 1.6)  # from the front's west end: x 1.1-1.9 m
+DOOR = (1.2, 0.8, 1.6)  # from the front's west end: x 1.5-2.3 m
+FRONT_WINDOW = 0.35  # its width; in the middle of the front between the west corner and the door (owner
+# 2026-11-30: "okno z przodu przy drzwiach na środku ściany"), clear of the west wall's thickness (0.34 m)
 CRATE = (0.5, 0.36, 0.24)  # a crate's length (x), depth (y), height (m)
-POST = (2.62, 2.95)  # the steelyard's post (m)
-PIVOT = (2.25, 2.95, 1.42)  # the steelyard's pivot under the post's arm (m)
+POST = (3.02, 2.95)  # the steelyard's post (m)
+PIVOT = (2.65, 2.95, 1.42)  # the steelyard's pivot under the post's arm (m)
 PERIOD = 4.0  # the steelyard's rocking (s)
 STAGES = 6  # the tree's fruit: 0 bare ... 5 ripe and falling (eZeus: six textures)
 
@@ -323,7 +325,7 @@ def house(b, rng, room):
     x, y, w, d = LODGE
     D.footing(b, x - 0.05, y - 0.05, w + 0.1, d + 0.1, h=WALL_Z, rng=rng)
     room(b, rng, x, y, w, d, WALL_Z, WALL_H, thick=0.34, part="mudbrick", plaster="plaster",
-         doors=[("s", DOOR[0], DOOR[1], DOOR[2])], windows=[("s", 0.4, 0.35, 0.95, 0.4), ("e", "mid", 0.4, 1.0, 0.4)])
+         doors=[("s", DOOR[0], DOOR[1], DOOR[2])], windows=[("s", (DOOR[0] - FRONT_WINDOW) / 2, FRONT_WINDOW, 0.95, 0.4), ("e", "mid", 0.4, 1.0, 0.4)])
     D.thatch_roof(b, x, y, w, d, WALL_Z + WALL_H, 0.9 * D.ROOF_STEEP, rng, hip=0.3, overhang=0.3)
     dx = x + DOOR[0]  # stepping stones from the door to the road (south)
     b.solid("path", t(dx - 0.05), t(y + d + 0.05), 0, t(dx + DOOR[1] + 0.05), t(3.98), t(0.11), block="path")
@@ -342,6 +344,6 @@ def build(b, rng, story_name, room):
     crates(b, rng)
     steelyard(b, rng)
     story(b, rng, story_name)
-    D.potted_plant(b, 2.1, 3.75, scale=0.4, rng=rng, name="door plant")
+    D.potted_plant(b, 2.55, 3.75, scale=0.4, rng=rng, name="door plant")  # east of the path
     D.grass(b, rng, 22)
     b.scaffold(height=t(3.3))
