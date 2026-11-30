@@ -137,12 +137,25 @@ def makes(*domains):
     return mark
 
 
-def paint_only(b, part, fn, carved=False):
+def made_of(b, part, fn, kinds):
+    """A function whose pieces are of one kind of thing (a banner's sign: cut cloth) takes only materials of that
+    kind (bo_materials.py `only`; B-036: the sign's pieces were dark wood, grain, leaves and bronze)."""
+    if _MATERIALS.get(part, {}).get("only") not in kinds:
+        if os.environ.get("BO_AUDIT") and b.misplaced is not None:
+            b.misplaced.add(f"{part} in made_of < {fn}")
+            return
+        raise ValueError(f"{b.name}: {fn} takes a material of {', '.join(kinds)}, not {part} (STYL-BUDOWLI ch. 12 point 8a)")
+
+
+def paint_only(b, part, fn, carved=False, clay=False):
     """A function that paints (a band on a jar, a key on a frieze) takes a coat material (B-036: the amphorae's
     frieze was painted in dark wood, their bands in red cloth); `carved`: or a stone it is cut in (a meander in
     low relief)."""
     m = _MATERIALS.get(part, {})
-    if not m.get("coat") and not (carved and m.get("cls") == "masonry"):
+    if not m.get("coat") and not (carved and m.get("cls") == "masonry") and not (clay and m.get("cls") == "tile"):
+        if os.environ.get("BO_AUDIT") and b.misplaced is not None:
+            b.misplaced.add(f"{part} in paint < {fn}")
+            return
         raise ValueError(f"{b.name}: {fn} paints in {part}, which is not a coat (bo_materials.py `coat`): use "
                          f"black_glaze, red_paint, ochre, blue_paint, plaster, black_paint (STYL-BUDOWLI ch. 12 point 8a)")
 

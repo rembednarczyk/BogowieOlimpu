@@ -6,6 +6,7 @@ boot.gd fills the bays in it). In metres, from the quarter's north-west corner; 
 """
 import math
 
+import bo_asset as A  # noqa: E402
 from bo_detail import t
 
 # The storehouse's goods in data/goods.json's order (wheat only for the horses, Z:68).
@@ -46,6 +47,8 @@ def _amphora(b, cx, cy, z, h, top, band, rng):
         prof = prof[::2] + [prof[-1]]
     b.lathe(t(cx), t(cy), t(z), [(t(r * a), t(h * c)) for a, c in prof], "roof_tile", sides=10 if b.detail else 6,
             stage=0.99, tint=rng.uniform(0.35, 0.65), top=top)
+    if band:
+        A.paint_only(b, band, "_amphora's band", clay=True)  # paint or a slip of clay (B-036)
     if b.detail and band:  # a painted band round the shoulder: the wine's mark
         b.lathe(t(cx), t(cy), t(z + h * 0.66), [(t(r * 0.93), 0), (t(r * 0.9), t(h * 0.05))], band, sides=10, stage=0.99,
                 tint=0.4)

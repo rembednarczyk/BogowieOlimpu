@@ -29,6 +29,7 @@ import bo_detail as D
 import bo_sculpt as K
 from bo_detail import t
 from bo_garden import _slab
+import bo_asset as A  # noqa: E402
 from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
 PAVE = 0.12  # the square's slabs: at least 3/4 of stone's 14 cm (R-019)
@@ -1080,6 +1081,7 @@ def _banner(b, good):
     cu, cv = (u0 + u1) / 2, (v0 + v1) / 2 + 0.03
     for side in (1, -1):
         for part, outline in _sign(good):
+            A.made_of(b, part, "_banner's sign", ("cloth",))  # cut cloth sewn on the banner
             pts = [(cu + side * u * 1.35, y + side * 0.007, cv + v * 1.35) for u, v in outline]
             if side < 0:
                 pts = list(reversed(pts))
