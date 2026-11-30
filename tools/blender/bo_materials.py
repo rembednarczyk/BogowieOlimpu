@@ -130,6 +130,8 @@ MATERIALS = {
     "black_paint": dict(cls="masonry", thickness=0.10, density=1500, coat=True, shape="black paint on wood or plaster: an eye's outline, a line"),
     "dark_flesh": dict(cls="food", thickness=0.0, density=1050, coat=False, shape="an animal's eye, nose and nostrils (a fish's, a boar's, a deer's)"),
     "horn": dict(cls="wood", thickness=0.01, density=1300, coat=False, shape="horn: an animal's hooves"),
+    "copper_ore": dict(cls="loose", thickness=0.0, density=2200, coat=False, shape="copper ore, malachite-green lumps heaped in a basket; spills"),
+    "charcoal": dict(cls="loose", thickness=0.0, density=250, coat=False, shape="charcoal in a heap or a basket, fuel for the furnace; spills"),
     "antler": dict(cls="wood", thickness=0.01, density=1800, coat=False, shape="a deer's antler: bone, a beam and tines, pale, the points ivory"),
     "orange_unripe": dict(cls="food", thickness=0.06, density=950, coat=False, only="food", shape="an orange not yet ripe, green, on the tree"),
     "lath": dict(cls="wood", thickness=0.012, density=550, coat=False, shape="a thin sawn board, a lath: a crate's slats and floor"),

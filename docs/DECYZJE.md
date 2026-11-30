@@ -107,6 +107,10 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
 - Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).
 
+### 2026-11-30: Odlewnia
+- Polecenie właściciela: „Jak skończysz to następny budynek” (kolejny budynek wydobycia: Foundry, Z:53-54).
+- Decyzja: kuźnia z kamienia pod brązową dachówką, kosze rudy miedzi od górników, gliniany piec szybowy z żarem, dwa miechy ze skóry w pętli, sztaby brązu w kształcie skóry wołu na wóz, węgiel drzewny, trzy historie (STYL-BUDOWLI rozdz. 37). Stan jak w tartaku z wzorca oryginału (S-008, eZeus `efoundry.cpp`): ruda poniżej ładunku z `fruit_units`, brąz z `output_loads`; wspólna funkcja `extraction_slots`. Nowe materiały `copper_ore` i `charcoal`. Model w nowym podglądzie (decyzja przy tartaku).
+
 ### 2026-11-30: Tartak
 - Polecenie właściciela: „Ok, następny budynek” (kolejny warsztat wydobycia po kamieniarni: Timber Mill, Z:54).
 - Decyzja: chata pod brązową dachówką, kłody od drwali na legarach, kłoda na kozłach rozpiłowywana piłą ramową w pętli, tarcica na wóz w stosach na krzyż, drewno opałowe z pieńkiem, trzy historie (STYL-BUDOWLI rozdz. 36). Stos kłód pokazuje surowe drewno w budynku jak w oryginale (S-008, eZeus `eresourcecollectbuilding.cpp`): u nas jednostki poniżej ładunku, które rdzeń już trzyma (`fruit_units["wood"]`, 25 na kurs), więc bez założeń i bez zmian w rdzeniu.

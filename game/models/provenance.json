@@ -2166,6 +2166,154 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, stoisko (food); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
  },
+ "foundry.glb": {
+  "building": "foundry",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "odlewnia: kuźnia z kamienia łamanego pod brązową dachówką, kosze rudy miedzi od górników (jeden na kurs, do trzech), gliniany piec szybowy z żarem w gardzieli, dwa miechy ze skóry koziej dmuchające na zmianę w pętli pracy; sztaby brązu w kształcie skóry wołu na wóz według zapasu, kopiec węgla drzewnego i kosz węgla"
+ },
+ "foundry_hephaestus.glb": {
+  "building": "foundry",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "odlewnia: kuźnia z kamienia łamanego pod brązową dachówką, kosze rudy miedzi od górników (jeden na kurs, do trzech), gliniany piec szybowy z żarem w gardzieli, dwa miechy ze skóry koziej dmuchające na zmianę w pętli pracy; sztaby brązu w kształcie skóry wołu na wóz według zapasu, kopiec węgla drzewnego i kosz węgla; historia: ołtarzyk Hefajstosa: ołtarz z brązowym młotem i szczypcami, kowadełko u stóp"
+ },
+ "foundry_hephaestus_lod1.glb": {
+  "building": "foundry",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "odlewnia: kuźnia z kamienia łamanego pod brązową dachówką, kosze rudy miedzi od górników (jeden na kurs, do trzech), gliniany piec szybowy z żarem w gardzieli, dwa miechy ze skóry koziej dmuchające na zmianę w pętli pracy; sztaby brązu w kształcie skóry wołu na wóz według zapasu, kopiec węgla drzewnego i kosz węgla; historia: ołtarzyk Hefajstosa: ołtarz z brązowym młotem i szczypcami, kowadełko u stóp"
+ },
+ "foundry_hephaestus_ruin.glb": {
+  "building": "foundry",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, odlewnia: kuźnia z kamienia łamanego pod brązową dachówką, kosze rudy miedzi od górników (jeden na kurs, do trzech), gliniany piec szybowy z żarem w gardzieli, dwa miechy ze skóry koziej dmuchające na zmianę w pętli pracy; sztaby brązu w kształcie skóry wołu na wóz według zapasu, kopiec węgla drzewnego i kosz węgla; historia: ołtarzyk Hefajstosa: ołtarz z brązowym młotem i szczypcami, kowadełko u stóp"
+ },
+ "foundry_lod1.glb": {
+  "building": "foundry",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "odlewnia: kuźnia z kamienia łamanego pod brązową dachówką, kosze rudy miedzi od górników (jeden na kurs, do trzech), gliniany piec szybowy z żarem w gardzieli, dwa miechy ze skóry koziej dmuchające na zmianę w pętli pracy; sztaby brązu w kształcie skóry wołu na wóz według zapasu, kopiec węgla drzewnego i kosz węgla"
+ },
+ "foundry_moulds.glb": {
+  "building": "foundry",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "odlewnia: kuźnia z kamienia łamanego pod brązową dachówką, kosze rudy miedzi od górników (jeden na kurs, do trzech), gliniany piec szybowy z żarem w gardzieli, dwa miechy ze skóry koziej dmuchające na zmianę w pętli pracy; sztaby brązu w kształcie skóry wołu na wóz według zapasu, kopiec węgla drzewnego i kosz węgla; historia: formy: kamienne formy na sztaby i siekiery na ławie, tygiel i szczypce"
+ },
+ "foundry_moulds_lod1.glb": {
+  "building": "foundry",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "odlewnia: kuźnia z kamienia łamanego pod brązową dachówką, kosze rudy miedzi od górników (jeden na kurs, do trzech), gliniany piec szybowy z żarem w gardzieli, dwa miechy ze skóry koziej dmuchające na zmianę w pętli pracy; sztaby brązu w kształcie skóry wołu na wóz według zapasu, kopiec węgla drzewnego i kosz węgla; historia: formy: kamienne formy na sztaby i siekiery na ławie, tygiel i szczypce"
+ },
+ "foundry_moulds_ruin.glb": {
+  "building": "foundry",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, odlewnia: kuźnia z kamienia łamanego pod brązową dachówką, kosze rudy miedzi od górników (jeden na kurs, do trzech), gliniany piec szybowy z żarem w gardzieli, dwa miechy ze skóry koziej dmuchające na zmianę w pętli pracy; sztaby brązu w kształcie skóry wołu na wóz według zapasu, kopiec węgla drzewnego i kosz węgla; historia: formy: kamienne formy na sztaby i siekiery na ławie, tygiel i szczypce"
+ },
+ "foundry_ruin.glb": {
+  "building": "foundry",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, odlewnia: kuźnia z kamienia łamanego pod brązową dachówką, kosze rudy miedzi od górników (jeden na kurs, do trzech), gliniany piec szybowy z żarem w gardzieli, dwa miechy ze skóry koziej dmuchające na zmianę w pętli pracy; sztaby brązu w kształcie skóry wołu na wóz według zapasu, kopiec węgla drzewnego i kosz węgla"
+ },
+ "foundry_tripod.glb": {
+  "building": "foundry",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "odlewnia: kuźnia z kamienia łamanego pod brązową dachówką, kosze rudy miedzi od górników (jeden na kurs, do trzech), gliniany piec szybowy z żarem w gardzieli, dwa miechy ze skóry koziej dmuchające na zmianę w pętli pracy; sztaby brązu w kształcie skóry wołu na wóz według zapasu, kopiec węgla drzewnego i kosz węgla; historia: trójnóg: brązowy trójnóg z kotłem na kamiennym cokole, wotum na pokaz"
+ },
+ "foundry_tripod_lod1.glb": {
+  "building": "foundry",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "odlewnia: kuźnia z kamienia łamanego pod brązową dachówką, kosze rudy miedzi od górników (jeden na kurs, do trzech), gliniany piec szybowy z żarem w gardzieli, dwa miechy ze skóry koziej dmuchające na zmianę w pętli pracy; sztaby brązu w kształcie skóry wołu na wóz według zapasu, kopiec węgla drzewnego i kosz węgla; historia: trójnóg: brązowy trójnóg z kotłem na kamiennym cokole, wotum na pokaz"
+ },
+ "foundry_tripod_ruin.glb": {
+  "building": "foundry",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, odlewnia: kuźnia z kamienia łamanego pod brązową dachówką, kosze rudy miedzi od górników (jeden na kurs, do trzech), gliniany piec szybowy z żarem w gardzieli, dwa miechy ze skóry koziej dmuchające na zmianę w pętli pracy; sztaby brązu w kształcie skóry wołu na wóz według zapasu, kopiec węgla drzewnego i kosz węgla; historia: trójnóg: brązowy trójnóg z kotłem na kamiennym cokole, wotum na pokaz"
+ },
  "fountain.glb": {
   "building": "fountain",
   "footprint": [

@@ -583,6 +583,16 @@ func _process(_d: float) -> bool:
 	check(game.timber_slots({"wood": 75}, 6) == Vector4((wood_u + 3) | ((wood_u + 4) << 8), 0, 0, 0),
 		"three trips at most, four loads at most")
 	check("timber_mill" in game.DOOR_TO_ROAD, "the timber mill's door looks at the road")
+	# The foundry (ch. 37): stories, far views, ruins, the bellows' loop; the ore brought in, the bronze waiting.
+	for story in game.BUILDING_STORIES["foundry"]:
+		var fname: String = "foundry_" + story
+		check(game._model(fname) != null and game._model(fname + "_lod1") != null and game._model(fname + "_ruin") != null,
+			"foundry model, far view and ruin: " + fname)
+		check(game._model_material(fname).get_shader_parameter("loop_len") == 96, "the bellows blow in 96 frames: " + fname)
+	var bronze_u: int = (game.STORE_GOODS.find("bronze") + 1) * 5
+	check(game.extraction_slots("bronze", {"bronze": 25}, 3) == Vector4((bronze_u + 1) | ((bronze_u + 3) << 8), 0, 0, 0),
+		"a basket of ore, three loads of bronze")
+	check("foundry" in game.DOOR_TO_ROAD, "the foundry's door looks at the road")
 	# The carding shed and its sheep (ch. 32): stories, far views, ruins, loops; bales of fleece, the sheep's fleece.
 	for story in game.BUILDING_STORIES["carding_shed"]:
 		var cname: String = "carding_shed_" + story
