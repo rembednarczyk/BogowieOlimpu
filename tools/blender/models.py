@@ -1542,6 +1542,19 @@ for _story, _note in _FO.STORIES.items():
                                    "foundry", MODELS["foundry"][2] + "; historia: " + _note)
 
 
+import bo_mint as _MI
+
+
+@model("mint", "mint", "mennica: mały dom z niebieskoszarego kamienia pod brązową dachówką z portykiem czterech kolumn od strony kamery; pod portykiem kowadło z matrycą i stemplem, młot bije w pętli pracy, kociołek srebra na żarze, stół z krążkami i monetami, gdy mennica ma srebro na bicie; przed portykiem kosze rudy srebra według zapasu")
+def mint(b, rng, story=None):
+    _MI.build(b, rng, story or "owl", _room)
+
+
+for _story, _note in _MI.STORIES.items():
+    MODELS["mint_" + _story] = ((lambda b, rng, story=_story: mint(b, rng, story)),
+                                "mint", MODELS["mint"][2] + "; historia: " + _note)
+
+
 @model("cattle", "cattle", "krowa na łące, maść ruda: krępy tułów, rogi łukiem w górę, wymię, chwost na ogonie, skubie trawę i macha ogonem w pętli")
 def cattle(b, rng):
     _CO.cattle_model(b, rng, "brown")
@@ -1572,7 +1585,8 @@ RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_cra
     "corral_" + st for st in _CO.STORIES) + ("masonry_shop",) + tuple(
     "masonry_shop_" + st for st in _MA.STORIES) + ("timber_mill",) + tuple(
     "timber_mill_" + st for st in _TM.STORIES) + ("foundry",) + tuple(
-    "foundry_" + st for st in _FO.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
+    "foundry_" + st for st in _FO.STORIES) + ("mint",) + tuple(
+    "mint_" + st for st in _MI.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
 def main():
@@ -1584,7 +1598,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = A.footprint(building)
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             A.reset()
             level = int(name.split("_")[2]) if name.startswith("common_housing_") else 0

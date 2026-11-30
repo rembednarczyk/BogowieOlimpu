@@ -133,6 +133,8 @@ MATERIALS = {
     "copper_ore": dict(cls="loose", thickness=0.0, density=3600, coat=False, shape="green malachite crusting a lump of copper ore (its rock: ore_rock), in patches on its faces"),
     "charcoal": dict(cls="loose", thickness=0.0, density=400, coat=False, shape="a lump of charcoal 4-10 cm long: split wood burned black, square-ish, cracked along the grain; heaped as each lump falls on those under it, about 250 kg/m3 in a heap"),
     "ore_rock": dict(cls="loose", thickness=0.0, density=3000, coat=False, shape="the rock of a lump of copper ore: grey-brown, rusty, broken with sharp edges, crusted with green malachite (copper_ore); heaped in a basket, about 2200 kg/m3"),
+    "silver_ore": dict(cls="loose", thickness=0.0, density=3800, coat=False, shape="a lump of silver ore 4-8 cm: dark lead-grey rock glinting with metal, broken with sharp edges; heaped in a basket, about 2300 kg/m3"),
+    "silver": dict(cls="metal", thickness=0.004, density=10500, coat=False, shape="silver: flans and struck coins, a cast cake"),
     "flame": dict(cls="liquid", thickness=0.0, density=1, coat=False, only="fire", shape="tongues of fire: no weight, gone when the work stops; glowing and flickering (building.gdshader)"),
     "smoke": dict(cls="liquid", thickness=0.0, density=1, coat=False, only="fire", shape="puffs of smoke rising and thinning out: no weight, only at work (building.gdshader)"),
     "molten_bronze": dict(cls="liquid", thickness=0.0, density=8700, coat=False, only="fire", shape="molten bronze poured from the furnace into a mould, glowing; only at work"),

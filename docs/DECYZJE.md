@@ -107,6 +107,10 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
 - Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).
 
+### 2026-11-30: Mennica
+- Polecenie właściciela: „Ok następny budynek” (kolejny budynek wydobycia: Mint, Z:53).
+- Decyzja: mały dom z kamienia z portykiem czterech kolumn pod brązową dachówką, stół z monetami pod portykiem od 200 jednostek srebra, kowadło z matrycą i młotem w pętli i kociołek srebra na podwórzu (pod portykiem okap zasłaniał pracę), kosze rudy srebra po 75 jednostek, trzy historie (STYL-BUDOWLI rozdz. 38). Monety idą prosto do skarbca (rdzeń), więc nie ma towaru na wóz; stan z `fruit_units["silver"]`, gdext bez zmian. Nowe materiały `silver_ore` i `silver`.
+
 ### 2026-11-30: Odlewnia: kopce brył, piec kopulasty z ogniem, dymem i wylewem brązu
 - Polecenie właściciela: „kupę węgla zamień na prawdziwą kupę węgla, dodając materiał, ciężar i kształt; podobnie z surową miedzią; zwiększ piec i daj mu efekt buchającego żaru oraz pulsowanie ognia w animacji … okrągły, kopulasty piec z kamienia lub cegły z kominem u góry, w którym płonie ogień i z którego wydobywa się dym podczas pracy; musi być miejsce na wylewanie stopionego brązu”.
 - Decyzja: kopce z pojedynczych brył układanych na sobie (mapa wysokości), materiały `charcoal` i `copper_ore` z ciężarem bryły i kopca i opisem kształtu; piec z kamiennego cokołu, ceglanej kopuły i komina, palenisko w łuku od kamery, otwór spustowy z rynną i formą; nowe materiały `flame`, `smoke`, `molten_bronze` widoczne tylko przy pracy, świecenie ognia, żaru i metalu w shaderze, dym rzednie z wysokością (STYL-BUDOWLI rozdz. 37 pkt 2a, 3, 3a, 6). Żar świeci teraz we wszystkich budynkach (wędzarnia, ognisko straży, kocioł lecznicy, mleczarnia).

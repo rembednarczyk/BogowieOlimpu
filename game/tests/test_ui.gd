@@ -583,6 +583,19 @@ func _process(_d: float) -> bool:
 	check(game.timber_slots({"wood": 75}, 6) == Vector4((wood_u + 3) | ((wood_u + 4) << 8), 0, 0, 0),
 		"three trips at most, four loads at most")
 	check("timber_mill" in game.DOOR_TO_ROAD, "the timber mill's door looks at the road")
+	# The mint (ch. 38): stories, far views, ruins, the hammer's loop; the silver baskets, the flans at 200 units.
+	for story in game.BUILDING_STORIES["mint"]:
+		var mtname: String = "mint_" + story
+		check(game._model(mtname) != null and game._model(mtname + "_lod1") != null and game._model(mtname + "_ruin") != null,
+			"mint model, far view and ruin: " + mtname)
+		check(game._model_material(mtname).get_shader_parameter("loop_len") == 96, "the hammer strikes in 96 frames: " + mtname)
+	var mint_u: int = (game.STORE_GOODS.find("bronze") + 1) * 5
+	check(game.mint_slots({}) == Vector4(0, 0, 0, 0), "a new mint: no silver, no flans")
+	check(game.mint_slots({"silver": 25}) == Vector4(mint_u + 1, 0, 0, 0), "one trip of silver: a basket")
+	check(game.mint_slots({"silver": 200}) == Vector4((mint_u + 3) | ((mint_u + 1) << 8), 0, 0, 0),
+		"200 units: three baskets and the flans on the table")
+	check(game.mint_slots({"silver": 300}) == Vector4((mint_u + 4) | ((mint_u + 1) << 8), 0, 0, 0), "full: four baskets")
+	check("mint" in game.DOOR_TO_ROAD, "the mint's door looks at the road")
 	# The foundry (ch. 37): stories, far views, ruins, the bellows' loop; the ore brought in, the bronze waiting.
 	for story in game.BUILDING_STORIES["foundry"]:
 		var fname: String = "foundry_" + story

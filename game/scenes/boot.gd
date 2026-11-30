@@ -1075,6 +1075,18 @@ static func extraction_slots(good: String, units: Dictionary, loads: int) -> Vec
 	var n := clampi(loads, 0, 4)
 	return Vector4((u + trips if trips > 0 else 0) | ((u + n if n > 0 else 0) << 8), 0, 0, 0)
 
+# The mint (docs/STYL-BUDOWLI.md ch. 38): the silver the miners brought, a basket for each 75 units it holds (slot
+# 0, 1-4; core/extraction.cpp, up to 300), and the flans and coins on the table while it holds enough for a
+# striking (slot 1, 200 units: data/production.json silver_per_batch). The slots carry bronze's code only to mark
+# them held: silver is no good of the storehouse.
+const MINT_BASKET_UNITS := 75
+const MINT_STRIKE_UNITS := 200
+static func mint_slots(units: Dictionary) -> Vector4:
+	var u := (STORE_GOODS.find("bronze") + 1) * 5
+	var silver := int(units.get("silver", 0))
+	var baskets := clampi(int(ceil(silver / float(MINT_BASKET_UNITS))), 0, 4)
+	return Vector4((u + baskets if baskets > 0 else 0) | ((u + 1 if silver >= MINT_STRIKE_UNITS else 0) << 8), 0, 0, 0)
+
 # The growers' lodge's baskets (docs/STYL-BUDOWLI.md ch. 29): olives and grapes apart (husbandry.cpp, 100 units a
 # load, up to 5 each): olives slot 0 loads 1-4 and slot 1 the fifth, grapes slots 2 and 3.
 static func growers_slots(units: Dictionary) -> Vector4:
@@ -1150,7 +1162,7 @@ static func tree_slots(ripeness: float) -> Vector4:
 # Buildings whose door (the model's south) looks at the nearest road, as a house's: of the turns that do, the id
 # picks one (docs/STYL-BUDOWLI.md ch. 21: the works office's path runs from its door to the road).
 const DOOR_TO_ROAD := ["maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge",
-	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop", "timber_mill", "foundry"]  # and the watch post (ch. 22), the infirmary (ch. 23)
+	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop", "timber_mill", "foundry", "mint"]  # and the watch post (ch. 22), the infirmary (ch. 23)
 
 # The agora and its stalls (docs/STYL-BUDOWLI.md ch. 18). An agora's model has its lanes along x and its road lane
 # at x 4-6 m (the third lane); a turn by k quarters counter-clockwise from above takes the model's +x to east,
@@ -1215,7 +1227,7 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"growers_lodge": ["athena", "dionysus", "pruning"], "olive_press": ["vats", "pithoi", "pomace"],
 	"winery": ["dolia", "raisins", "dionysus"], "carding_shed": ["dyes", "loom", "athena"],
 	"dairy": ["whey", "pan", "kids"], "corral": ["hera", "calf", "yoke"], "masonry_shop": ["capital", "stele", "atlas"],
-	"timber_mill": ["wheel", "rib", "artemis"], "foundry": ["tripod", "moulds", "hephaestus"],
+	"timber_mill": ["wheel", "rib", "artemis"], "foundry": ["tripod", "moulds", "hephaestus"], "mint": ["owl", "scales", "hades"],
 	"cattle": ["brown", "black", "fawn"]}  # cattle: a cow's coat by its id; the bull its own model (_model_name)
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
@@ -1341,6 +1353,8 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 		mi.set_instance_shader_parameter("store", timber_slots(b.get("fruit_units", {}), int(b["output_loads"])))
 	if b.has("output_loads") and b.get("type", "") == "foundry":  # its ore brought in, its bronze waiting
 		mi.set_instance_shader_parameter("store", extraction_slots("bronze", b.get("fruit_units", {}), int(b["output_loads"])))
+	if b.has("fruit_units") and b.get("type", "") == "mint":  # its silver brought in, its flans while it can strike
+		mi.set_instance_shader_parameter("store", mint_slots(b["fruit_units"]))
 	if b.has("output_loads") and b.get("type", "") == "dairy":  # its pairs of cheese wheels (up to 5)
 		mi.set_instance_shader_parameter("store", crate_slots("cheese", int(b["output_loads"])))
 	if b.has("ripeness") and b.get("type", "") in ["orange_tree", "olive_tree", "grapevine"]:  # its fruit
