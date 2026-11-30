@@ -222,8 +222,7 @@ def body(c):
     _muscle(c, j["kneeL"], j["ankleL"], 0.27, (0.0, -0.038, 0.0), 0.06, 0.052, 0.12)  # the calf, tensed on the toes
     _muscle(c, j["kneeL"], j["ankleL"], 0.3, (0.0, 0.022, 0.0), 0.025, 0.02, 0.1)  # the shin's muscle
     c.ball(j["ankleL"], 0.034)
-    c.cap(j["heelL"], j["ballL"], 0.03)
-    c.ell(_lerp(j["ballL"], j["toeL"], 0.5), 0.038, 0.035, 0.014)  # the toes, the foot on its toes
+    c.cap(j["heelL"], j["ballL"], 0.03)  # the foot's mass; its toes in the fine clay (extremities)
     # The right leg bent back in flight.
     _limb(c, j["hipR"], j["kneeR"], 0.088, 0.055)
     _muscle(c, j["hipR"], j["kneeR"], 0.4, (0.0, 0.03, -0.01), 0.07, 0.068, 0.18)
@@ -235,8 +234,7 @@ def body(c):
     shin = _norm(_sub(j["ankleR"], j["kneeR"]))
     ballR = _add(_add(j["ankleR"], shin, 0.13), (0.0, 0.0, -0.035))
     ballR = _add(_add(j["ankleR"], shin, 0.11), (0.0, 0.0, 0.06))  # the foot pointed back, the sole up and back
-    c.cap(_add(j["ankleR"], (0.0, -0.02, 0.0)), ballR, 0.03)
-    c.ell(_add(ballR, _norm(_sub(ballR, j["ankleR"])), 0.03), 0.038, 0.035, 0.014)
+    c.cap(_add(j["ankleR"], (0.0, -0.02, 0.0)), ballR, 0.03)  # its toes in the fine clay
     # The arms (owner 2026-11-30: "popraw prawą rękę"): the deltoid in three heads round the shoulder, the upper
     # arm thick under it, biceps in front and triceps behind with their bellies high, the elbow's bones, the
     # forearm swelling below the elbow and slimming to the wrist.
@@ -256,24 +254,107 @@ def body(c):
         _limb(c, el, wr, 0.043, 0.026)
         _muscle(c, el, wr, 0.22, (sd * 0.013, 0.006, 0.0), 0.042, 0.035, 0.085)  # the forearm's belly
         _muscle(c, el, wr, 0.3, (-sd * 0.012, -0.004, 0.0), 0.032, 0.03, 0.08)  # the inner forearm
-    # The right hand: a fist, the index finger pointing up, the thumb along the middle finger.
-    wr, el = J["wristR"], J["elbowR"]
-    fa = _norm(_sub(wr, el))
-    palm = _add(wr, fa, 0.045)
-    c.ell(palm, 0.036, 0.022, 0.048, ax=(1, 0, 0), ay=(0, 1, 0.2))
-    for k in range(3):  # the knuckles of the curled fingers
-        c.ball(_add(_add(palm, fa, 0.035 - k * 0.006), (0.0, 0.022, 0.0 - k * 0.0)), 0.0125)
-        c.ball(_add(_add(palm, fa, 0.01), (-0.01 + k * 0.012, 0.03, 0.0)), 0.011)
-    c.cap(_add(palm, fa, 0.035), _add(palm, fa, 0.075), 0.0105)  # the index finger in two joints
-    c.cap(_add(palm, fa, 0.075), _add(palm, fa, 0.11), 0.0092)
-    c.cap(_add(palm, (-0.024, 0.014, 0.0)), _add(_add(palm, fa, 0.03), (-0.014, 0.028, 0.0)), 0.011)  # the thumb
-    # The left hand closed round the caduceus.
-    wr, el = J["wristL"], J["elbowL"]
-    fa = _norm(_sub(wr, el))
-    fist = _add(wr, fa, 0.05)
-    c.ell(fist, 0.032, 0.042, 0.045)
+    # The hands in the fine clay (extremities).
+
+
+DIGITS = []  # fingers and toes to draw as smooth tubes (local points, radii): metaballs melt them into mittens
+
+
+def _finger(c, base, dirs, lengths, r0):
+    """A finger or a toe from `base`: phalanges along `dirs` (local directions) of `lengths`, tapering from r0,
+    swelling a little at each knuckle; drawn as one smooth tube after the clay (DIGITS), its root sunk in the
+    hand's or the foot's clay."""
+    pts, rr = [_add(base, _norm(dirs[0]), -r0 * 0.8)], [r0 * 0.95]
+    p, r = base, r0
+    for d, L in zip(dirs, lengths):
+        q = _add(p, _norm(d), L)
+        pts += [p, _lerp(p, q, 0.5)]
+        rr += [r * 1.06, r * 0.93]
+        p, r = q, r * 0.86
+    pts.append(p)
+    rr.append(r * 0.8)
+    DIGITS.append((pts, rr))
+
+
+def _hand_frame(wr, el, palm_n):
+    """A hand's axes at the wrist: a along the forearm, n out of the palm, w across (thumb side by sign)."""
+    a = _norm(_sub(wr, el))
+    n = _norm(_sub(palm_n, tuple(a[i] * sum(a[k] * palm_n[k] for k in range(3)) for i in range(3))))
+    w = _cross(a, n)
+    return a, n, w
+
+
+def extremities(c):
+    """Hands and feet with their fingers and toes (owner 2026-11-30: "popraw dłonie i stopy z palcami"), finer
+    than the body's clay. Local metres at life size."""
+    j = J
+    V = lambda a, n, w, ka, kn, kw: tuple(ka * a[i] + kn * n[i] + kw * w[i] for i in range(3))
+    # The right hand raised: the palm faces forward, the index finger points to the sky, the other three curled
+    # into the palm, the thumb over the middle finger.
+    a, n, w = _hand_frame(j["wristR"], j["elbowR"], (0.0, 1.0, 0.0))
+    wr = j["wristR"]
+    c.ell(_add(wr, a, 0.048), 0.038, 0.015, 0.046, ax=w, ay=n)  # the palm, flat
+    c.ell(_add(_add(wr, a, 0.03), w, -0.026), 0.017, 0.02, 0.026, ax=w, ay=n)  # the ball of the thumb
+    for k, (ow, L) in enumerate(((0.024, 0.025), (0.008, 0.027), (-0.008, 0.026), (-0.024, 0.022))):
+        base = _add(_add(_add(wr, a, 0.088), w, ow), n, 0.004)
+        if k == 0:  # the index finger, straight up
+            _finger(c, base, [a, a, a], [0.045, 0.028, 0.022], 0.0105)
+        else:  # curled: the first joint forward, then down into the palm
+            _finger(c, base, [V(a, n, w, 0.55, 0.83, 0), V(a, n, w, -0.55, 0.83, 0), V(a, n, w, -0.95, -0.15, 0)],
+                    [L * 1.05, L * 0.7, L * 0.55], 0.0105 - 0.0006 * k)  # the knuckles a row on top
+    _finger(c, _add(_add(wr, a, 0.035), w, -0.034), [V(a, n, w, 0.6, 0.35, 0.72), V(a, n, w, 0.55, 0.65, 0.5)],
+            [0.032, 0.026], 0.0105)  # the thumb, over the middle finger
+    # The left hand closed round the caduceus' staff: the back of the hand from the wrist to a row of knuckles
+    # at the staff, the four fingers wrapped round the staff from there, the thumb round it the other way.
+    bot, top = (-0.255, 0.14, 0.93), (-0.335, 0.1, 1.8)
+    ax = _norm(_sub(top, bot))
+    wl, el = j["wristL"], j["elbowL"]
+    fa = _norm(_sub(wl, el))
+    tip = _add(wl, fa, 0.085)
+    tt = sum((tip[i] - bot[i]) * ax[i] for i in range(3))
+    sp = _add(bot, ax, tt)  # the staff's point at the fist
+    R = 0.02  # the fingers' axis round the staff
+    to_wr = _sub(wl, sp)
+    to_wr = _norm(_sub(to_wr, tuple(ax[i] * sum(ax[k] * to_wr[k] for k in range(3)) for i in range(3))))
+    knuck = _add(sp, to_wr, R + 0.008)
+    acr = _norm(_cross(ax, to_wr))
+    hand_n = _norm(_cross(_norm(_sub(knuck, wl)), ax))
+    c.ell(_lerp(wl, knuck, 0.55), 0.04, 0.016, 0.042, ax=ax, ay=hand_n)  # the back of the hand
     for k in range(4):
-        c.ball(_add(fist, (0.02, 0.02, 0.024 - k * 0.016)), 0.013)
+        h = 0.027 - k * 0.018
+        c.ball(_add(knuck, ax, h), 0.012)  # the knuckles
+        arc = [_add(_add(sp, ax, h), tuple(R * (math.cos(an) * to_wr[i] + math.sin(an) * acr[i]) for i in range(3)))
+               for an in (0.0, 1.1, 2.2, 3.2, 4.1)]
+        _finger(c, arc[0], [_sub(q, p_) for p_, q in zip(arc, arc[1:])], [_len(_sub(q, p_)) for p_, q in zip(arc, arc[1:])],
+                0.0108 - 0.0006 * k)
+    th = [_add(_add(sp, ax, 0.045), tuple(R * (math.cos(an) * to_wr[i] - math.sin(an) * acr[i]) for i in range(3)))
+          for an in (0.5, 1.6, 2.7, 3.6)]
+    _finger(c, _lerp(wl, knuck, 0.3), [_sub(th[0], _lerp(wl, knuck, 0.3))] + [_sub(q, p_) for p_, q in zip(th, th[1:])],
+            [_len(_sub(th[0], _lerp(wl, knuck, 0.3)))] + [_len(_sub(q, p_)) for p_, q in zip(th, th[1:])], 0.0115)
+    # The feet: the left on its toes on the breath, the right pointed back, its sole up. Five toes each, the big
+    # toe the thickest, on the inner side (towards the figure's middle), spread a little.
+    for ankle, ball, fwd, down in ((j["ankleL"], j["ballL"], _norm(_sub(j["toeL"], j["heelL"])), (0.0, 0.0, -1.0)),
+                                   (j["ankleR"], None, None, None)):
+        if ball is None:
+            shin = _norm(_sub(j["ankleR"], j["kneeR"]))
+            ball = _add(_add(j["ankleR"], shin, 0.11), (0.0, 0.0, 0.06))
+            fwd = _norm(_sub(ball, j["ankleR"]))
+            down = _norm(_cross(fwd, (1.0, 0.0, 0.0)))
+            if down[2] < 0:
+                down = tuple(-v for v in down)  # the sole faces up and back: "down" for its toes is up
+        inner = 1.0 if ankle[0] < 0 else -1.0  # the figure's middle
+        across = _norm(_cross(fwd, down))
+        if across[0] * inner < 0:
+            across = tuple(-v for v in across)
+        c.ell(ball, 0.042, 0.018, 0.03, ax=across, ay=down)  # the ball of the foot
+        standing = ankle is j["ankleL"]
+        for k, (ow, L, r) in enumerate(((0.03, 0.05, 0.0135), (0.011, 0.045, 0.0098), (-0.005, 0.041, 0.0092),
+                                        (-0.02, 0.036, 0.0086), (-0.033, 0.03, 0.008))):
+            base = _add(_add(ball, across, ow), fwd, 0.02 - 0.006 * k)
+            spread = _norm(_add(fwd, across, 0.06 * (2 - k)))
+            dirs = ([_norm(_add(spread, down, 0.12)), _norm(_add(spread, down, -0.05))] if standing  # pressed flat
+                    else [spread, _norm(_add(spread, down, 0.35))])  # pointed, curling a little
+            _finger(c, base, dirs, [L * 0.55, L * 0.45], r)
 
 
 # The face's features on the head as bumps (+) and dents (-) of its radius, by direction from the head's middle
@@ -348,24 +429,53 @@ class HeadFrame:
         return tuple(self.c[i] + k * (a * self.ra[i] + b * self.fa[i] + cc * self.ua[i]) for i in range(3))
 
 
-def wing(b, fr, root, out, up, length, part="bronze", n=6, tint=0.4):
-    """A small wing as one plate: its leading edge curving from `root` along `out` and up to the tip near `up`,
-    the trailing edge scalloped feather by feather back to the root (local directions, `length` its span)."""
-    up_ = _norm(_sub(up, tuple(out[i] * sum(out[j] * up[j] for j in range(3)) for i in range(3))))
+def feather(b, fr, root, d, side, nrm, length, width, part="bronze", tint=0.4, curve=0.12):
+    """One feather (local frame): a vane, broad near the middle and pointed at its tip, curving a little back, its
+    shaft (rachis) standing out along its middle; `d` along it, `side` across, `nrm` its face's normal."""
     pts = []
-    for k in range(8):  # the leading edge, bowed
-        f = k / 7
+    m = 6
+    for k in range(m + 1):  # the leading side out to the tip, then the trailing side back
+        f = k / m
+        w = width * math.sin(math.pi * min(1.0, 0.15 + f * 0.95)) * (0.55 if f < 0.2 else 1.0) * 0.5
+        pts.append(_add(_add(_add(root, d, length * f), side, w), side, -curve * length * f * f))
+    for k in range(m - 1, 0, -1):
+        f = k / m
+        w = width * math.sin(math.pi * min(1.0, 0.15 + f * 0.95)) * 0.5
+        pts.append(_add(_add(_add(root, d, length * f), side, -w * 0.8), side, -curve * length * f * f))
+    K.plate(b, [fr(p) for p in pts], _norm(fr.vec(nrm)), 0.0045 * fr.s, part, stage=0.92, tint=tint)
+    rach = [fr(_add(_add(root, d, length * f), side, -curve * length * f * f)) for f in (0.0, 0.45, 0.9)]
+    b.tube_path([(t(p[0]), t(p[1]), t(p[2])) for p in rach], t(0.0035 * fr.s), part, sides=4, stage=0.93,
+                tint=tint * 0.8)
+
+
+def wing(b, fr, root, out, up, length, part="bronze", n=6, tint=0.4):
+    """A small wing of feathers (owner 2026-11-30: "skrzydła z piórami"): the wing's leading edge bowing from the
+    root out along `out` and up; the flight feathers hang from it side by side, each overlapping the next, short
+    at the root and longest at the tip, turning from hanging down to pointing out along the wing; over their
+    roots a row of short covert feathers; a thin bar of the wing's bone along the edge (local directions)."""
+    up_ = _norm(_sub(up, tuple(out[i] * sum(out[j] * up[j] for j in range(3)) for i in range(3))))
+    nrm = _norm(_cross(out, up_))
+    down = tuple(-v for v in up_)
+
+    def edge(f):
         a = 1.15 * f
-        pts.append(_add(_add(root, out, length * 0.95 * math.sin(a) / math.sin(1.15)), up_, length * 0.42 * math.sin(math.pi * f * 0.9)))
-    tip = pts[-1]
-    for k in range(n):  # the feathers' tips along the trailing edge, from the tip back to the root
-        f = (k + 1) / (n + 0.5)
-        base = _lerp(tip, root, f)
-        pts.append(_add(base, up_, -length * (0.1 + 0.05 * math.sin(math.pi * f))))
-        pts.append(_add(_lerp(tip, root, f + 0.5 / (n + 0.5)), up_, -length * 0.03))
-    outline = [fr(p) for p in pts]
-    nrm = _norm(fr.vec(_cross(out, up_)))
-    K.plate(b, outline, nrm, 0.012 * fr.s, part, stage=0.92, tint=tint)
+        return _add(_add(root, out, length * 0.7 * math.sin(a) / math.sin(1.15)), up_, length * 0.32 * math.sin(math.pi * f * 0.9))
+    bone = [fr(edge(k / 6)) for k in range(7)]
+    b.tube_path([(t(p[0]), t(p[1]), t(p[2])) for p in bone], t(0.006 * fr.s), part, sides=5, stage=0.92, tint=tint * 0.8)
+    m = n + 2
+    for k in range(m):  # the flight feathers, from the root to the tip, each a hair over the last
+        f = k / (m - 1)
+        d = _norm(_lerp(down, out, 0.15 + 0.75 * f ** 1.3))
+        side = _norm(_cross(nrm, d))
+        L = length * (0.42 + 0.5 * f)
+        feather(b, fr, _add(edge(0.12 + 0.86 * f), nrm, -0.0025 * k), d, side, nrm, L, L * 0.3, part,
+                tint + 0.05 * f, curve=0.08)
+    for k in range(m - 2):  # the coverts, short and broad, over the flight feathers' roots
+        f = (k + 0.5) / (m - 2)
+        d = _norm(_lerp(down, out, 0.1 + 0.6 * f))
+        side = _norm(_cross(nrm, d))
+        feather(b, fr, _add(edge(0.08 + 0.8 * f), nrm, 0.004), d, side, nrm, length * 0.24, length * 0.12,
+                part, tint * 0.85, curve=0.04)
 
 
 def hermes(b, x, y, z, s=0.85, yaw=0.3):
@@ -399,7 +509,7 @@ def hermes(b, x, y, z, s=0.85, yaw=0.3):
     # The wind's head under the left foot: a face lying up, cheeks puffed, its breath rising in a swirl to the toe.
     # (local u -0.2 is the plinth's top): the head lies back, its face up and forward, the breath from its lips
     wz = -0.2
-    wc = (-0.05, 0.02, wz + 0.1)
+    wc = (-0.05, -0.075, wz + 0.1)  # under the heel: the toes reach out over its face
     c.ell(wc, 0.14, 0.12, 0.11)  # the skull
     c.ell(_add(wc, (0.0, 0.1, 0.03)), 0.1, 0.06, 0.08, ay=(0, 1, 0.6))  # the face, turned up
     for sd in (-1, 1):
@@ -416,8 +526,22 @@ def hermes(b, x, y, z, s=0.85, yaw=0.3):
     for k in range(9):  # the breath, a twisted column of cloud from the lips up to the toe
         f = k / 8
         p = _lerp(_add(wc, (0.0, 0.2, 0.04)), (J["ballL"][0], J["ballL"][1] - 0.005, J["ballL"][2] - 0.03), f)
-        c.ball(_add(p, (0.028 * math.sin(6 * f), 0.028 * math.cos(6 * f), 0.0)), 0.042 - 0.014 * f)
+        sw = 0.028 * (1.0 - f) ** 0.7  # the swirl dies out under the ball of the foot: the toes stand free
+        c.ball(_add(p, (sw * math.sin(6 * f), sw * math.cos(6 * f) - 0.012 * f, 0.0)), 0.042 - 0.016 * f)
     c.surface(b, "bronze", 0.42, resolution=0.0085, target_tris=42000)
+    ext = Clay(fr)
+    extremities(ext)
+    ext.surface(b, "bronze", 0.42, resolution=0.003, target_tris=9000)
+    import bo_corral as CO
+    for pts, rr in DIGITS:
+        CO.limb(b, [fr(p) for p in pts], [r * s for r in rr], "bronze", tint=0.42, fine=True)
+        tipr = rr[-1] * s * 1.12  # the rounded pad of its tip, the nail's end
+        first = len(b.bm.faces)
+        K.blob(b, fr(pts[-1]), (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda u, v, w, r=tipr: r, "bronze", rings=5, segs=8,
+               tint=0.42)
+        b.bm.faces.ensure_lookup_table()
+        b.smooth.update(b.bm.faces[i] for i in range(first, len(b.bm.faces)))
+    DIGITS.clear()
     first = len(b.bm.faces)
     head(b, hf, s)
     b.bm.faces.ensure_lookup_table()
