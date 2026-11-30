@@ -71,75 +71,111 @@ def smithy(b, rng, wall):
         yy += 0.45
 
 
-def heap(b, cx, cy, r, h, z0, n, size, lump, seed, core=0.75):
-    """A heap of lumps as it would lie (owner 2026-11-30: "prawdziwa kupa węgla", the ore likewise): a hidden core
-    of the heap, then lumps dropped one by one, each coming to rest on the highest of what lies under its foot
-    (a height map in 2 cm cells), never higher than the heap's slope; `lump(x, y, z, s, g)` lays one lump of size
-    `s` resting at z (its foot)."""
+def heap(b, cx, cy, r, h, z0, n, size, lump, seed, core=0.5):
+    """A heap of lumps as it would lie (owner 2026-11-30: "prawdziwa kupa węgla", the ore likewise): a low hidden
+    core, then lumps dropped one by one all over it, each coming to rest on the highest of what lies under its foot
+    (a height map in 1.5 cm cells) and kept only if it stays within the heap's slope (else it would roll off), so
+    the lumps cover the heap from its crown to its foot; `lump(b, x, y, z, s, g, out)` lays one lump of size `s`
+    resting at z, `out` the direction down the slope (radians)."""
     g = random.Random(b.name.replace("_lod1", "") + " heap " + seed)
-    cell = 0.02
+    cell = 0.015
     hm = {}
 
-    def under(x, y):  # the core's top
-        d = math.hypot(x - cx, y - cy)
-        return z0 + max(0.0, core * h * (1.0 - d / r))
+    def slope(d):
+        return z0 + h * max(0.0, 1.0 - d / r)
 
     def height(i, j):
-        return hm.get((i, j), under(i * cell, j * cell))
+        x, y = i * cell, j * cell
+        return hm.get((i, j), z0 + core * (slope(math.hypot(x - cx, y - cy)) - z0))
     placed = tries = 0
-    while placed < n and tries < n * 8:
+    while placed < n and tries < n * 30:
         tries += 1
-        a, d = g.uniform(0, 2 * math.pi), r * 0.95 * math.sqrt(g.random())
+        a, d = g.uniform(0, 2 * math.pi), r * math.sqrt(g.random())
         x, y = cx + d * math.cos(a), cy + d * math.sin(a)
         s = g.uniform(*size)
-        half = s * 0.4
+        half = s * 0.35
         cells = [(i, j) for i in range(int((x - half) / cell), int((x + half) / cell) + 1)
                  for j in range(int((y - half) / cell), int((y + half) / cell) + 1)]
         foot = max(height(i, j) for i, j in cells)
-        if foot + s * 0.4 > z0 + h * (1.0 - d / r) + s * 0.3:
+        if foot > slope(d) + s * 0.3:
             continue  # it would roll off the slope
-        lump(b, x, y, foot, s, g)
+        lump(b, x, y, foot, s, g, a)
         for c in cells:
-            hm[c] = max(height(*c), foot + s * 0.38)
+            hm[c] = max(height(*c), foot + s * 0.32)
         placed += 1
+    # Then every bare spot of the core gets a lump (none of it shows between them).
+    step = 0.035
+    k = int(r / step)
+    for i in range(-k, k + 1):
+        for j in range(-k, k + 1):
+            x, y = cx + i * step + g.uniform(-0.008, 0.008), cy + j * step + g.uniform(-0.008, 0.008)
+            d = math.hypot(x - cx, y - cy)
+            ci, cj = int(x / cell), int(y / cell)
+            if d > r * 0.97 or (ci, cj) in hm:
+                continue
+            s = g.uniform(size[0], (size[0] + size[1]) / 2)
+            half = s * 0.35
+            cells = [(a_, b_) for a_ in range(int((x - half) / cell), int((x + half) / cell) + 1)
+                     for b_ in range(int((y - half) / cell), int((y + half) / cell) + 1)]
+            foot = max(height(*c) for c in cells)
+            lump(b, x, y, foot, s, g, math.atan2(y - cy, x - cx))
+            for c in cells:
+                hm[c] = max(height(*c), foot + s * 0.32)
 
 
-def charcoal_lump(b, x, y, z, s, g):
-    """A lump of charcoal: split wood burned black, square-ish and longer than wide, lying any way round."""
-    yaw, tilt = g.uniform(0, math.pi), g.uniform(-0.3, 0.3)
-    L, W, H = s * 0.5, s * g.uniform(0.2, 0.28), s * 0.2
+def charcoal_lump(b, x, y, z, s, g, out):
+    """A lump of charcoal: split wood burned black, square-ish and two or three times longer than wide, lying any
+    way round but tipped down the slope it lies on; small broken bits among the lumps."""
+    yaw = g.uniform(0, math.pi)
+    tilt = g.uniform(-0.35, 0.35)
+    long_ = g.uniform(0.38, 0.6) if s > 0.045 else g.uniform(0.25, 0.35)
+    L, W, H = s * long_, s * g.uniform(0.16, 0.24), s * g.uniform(0.14, 0.2)
     ax = (L * math.cos(yaw) * math.cos(tilt), L * math.sin(yaw) * math.cos(tilt), L * math.sin(tilt))
     ay = (-W * math.sin(yaw), W * math.cos(yaw), 0.0)
     az = (-H * math.cos(yaw) * math.sin(tilt), -H * math.sin(yaw) * math.sin(tilt), H * math.cos(tilt))
-    zc = z + abs(ax[2]) + H * math.cos(tilt) * 0.9
+    zc = z + abs(ax[2]) + H * math.cos(tilt)
     b.obox((t(x), t(y), t(zc)), tuple(t(c) for c in ax), tuple(t(c) for c in ay), tuple(t(c) for c in az), "charcoal",
-           stage=0.96, tint=g.uniform(0.25, 0.75))
+           stage=0.96, tint=g.uniform(0.2, 0.9))
 
 
-def ore_lump(b, x, y, z, s, g):
-    """A lump of copper ore: broken rock crusted green, flattish, its faces uneven."""
+def ore_lump(b, x, y, z, s, g, out):
+    """A lump of copper ore: broken grey-brown rock (ore_rock), angular and flattish, its top crusted with one to
+    three patches of green malachite (copper_ore)."""
     k1, k2, k3 = g.uniform(0, 6.3), g.uniform(0, 6.3), g.uniform(0.15, 0.3)
     flat = g.uniform(0.55, 0.75)
+    hz = s * 0.5 * flat
+    cz = z + hz * 0.9
 
     def rfn(u, v, w):
         return s * 0.5 * (1.0 + k3 * math.sin(3 * u + k1) * math.cos(2 * w + k2)) / math.sqrt(u * u + (v / flat) ** 2 + w * w)
-    K.blob(b, (x, y, z + s * 0.5 * flat * 0.85), (1, 0, 0), (0, 0, 1), (0, 1, 0), rfn, "copper_ore", rings=3, segs=5,
-           tint=g.uniform(0.15, 0.85))
+    K.blob(b, (x, y, cz), (1, 0, 0), (0, 0, 1), (0, 1, 0), rfn, "ore_rock", rings=3, segs=5, tint=g.uniform(0.2, 0.85))
+    for k in range(g.choice((1, 2, 2, 3)) if b.detail else 0):  # the green crusts on its upper faces
+        a = g.uniform(0, 2 * math.pi)
+        off = s * g.uniform(0.0, 0.25)
+        px, py = x + off * math.cos(a), y + off * math.sin(a)
+        pr = s * g.uniform(0.25, 0.4)
+        K.blob(b, (px, py, cz + hz * 0.82 - off * 0.3), (math.cos(a), math.sin(a), 0), (0, 0, 1), (-math.sin(a), math.cos(a), 0),
+               lambda u, v, w, pr=pr: pr / math.sqrt(u * u + (v / 0.35) ** 2 + (w / 0.8) ** 2), "copper_ore", rings=3, segs=6,
+               tint=g.uniform(0.3, 0.9))
 
 
 @makes("reed")
 def ore(b, rng):
-    """The ore the miners brought: a reed basket heaped with lumps of green copper ore a trip (slot 0, trips 1-3)."""
+    """The ore the miners brought: a reed basket heaped with lumps of copper ore, rock crusted green, a trip (slot
+    0, trips 1-3)."""
     code = __import__("bo_goods").code("bronze")
     for k, (cx, cy) in enumerate(ORE):
         b.store = (0, code, k + 1)
         b.prop("ore basket %d" % k, t(cx - 0.24), t(cy - 0.24), 0, t(cx + 0.24), t(cy + 0.24), t(0.42))
         b.lathe(t(cx), t(cy), 0, [(t(0.16), 0), (t(0.2), t(0.2)), (t(0.215), t(0.24)), (t(0.19), t(0.24)),
                                   (t(0.16), t(0.05))], "thatch", sides=16 if b.detail else 6, stage=0.95, tint=0.45)
-        b.lathe(t(cx), t(cy), t(0.05), [(t(0.165), 0), (t(0.19), t(0.17)), (t(0.12), t(0.24)), (t(0.0), t(0.27 if not b.detail else 0.2))],
-                "copper_ore", sides=12 if b.detail else 6, stage=0.96, tint=0.4)  # the ore under the top lumps
+        b.lathe(t(cx), t(cy), t(0.05), [(t(0.165), 0), (t(0.19), t(0.15)), (t(0.0), t(0.15 if b.detail else 0.27))],
+                "ore_rock", sides=12 if b.detail else 6, stage=0.96, tint=0.3)  # the ore under the lumps
         if b.detail:
-            heap(b, cx, cy, 0.19, 0.15, 0.2, 18, (0.045, 0.075), ore_lump, "ore %d" % k, core=0.3)
+            heap(b, cx, cy, 0.2, 0.2, 0.17, 36, (0.05, 0.09), ore_lump, "ore %d" % k, core=0.25)
+        else:  # far: the heap's shape in the rock's colour, as the lumps read from afar
+            b.lathe(t(cx), t(cy), t(0.2), [(t(0.19), 0), (t(0.1), t(0.06)), (t(0.0), t(0.08))], "ore_rock", sides=6,
+                    stage=0.96, tint=0.5)
     b.store = None
 
 
@@ -340,8 +376,8 @@ def charcoal(b, rng):
     """East of the path: the charcoal heaped for the furnace, lump on lump, a basket of it by the heap."""
     b.prop("charcoal", t(3.33), t(2.18), 0, t(3.97), t(2.82), t(0.48))
     if b.detail:
-        b.lathe(t(3.65), t(2.5), 0, [(t(0.26), 0), (t(0.0), t(0.32))], "charcoal", sides=12, stage=0.95, tint=0.3)
-        heap(b, 3.65, 2.5, 0.3, 0.45, 0.0, 140, (0.05, 0.1), charcoal_lump, "charcoal", core=0.7)
+        b.lathe(t(3.65), t(2.5), 0, [(t(0.2), 0), (t(0.0), t(0.08))], "charcoal", sides=10, stage=0.95, tint=0.1)
+        heap(b, 3.65, 2.5, 0.31, 0.42, 0.0, 700, (0.035, 0.1), charcoal_lump, "charcoal", core=0.0)  # lumps only
     else:
         b.lathe(t(3.65), t(2.5), 0, [(t(0.3), 0), (t(0.2), t(0.22)), (t(0.08), t(0.4)), (t(0.0), t(0.44))], "charcoal",
                 sides=8, stage=0.95, tint=0.4)
@@ -349,10 +385,10 @@ def charcoal(b, rng):
         b.prop("charcoal basket", t(3.42), t(3.15), 0, t(3.9), t(3.63), t(0.36))
         b.lathe(t(3.66), t(3.39), 0, [(t(0.17), 0), (t(0.21), t(0.24)), (t(0.19), t(0.24)), (t(0.16), t(0.05))],
                 "thatch", sides=16 if b.detail else 6, stage=0.95, tint=0.4)
-        b.lathe(t(3.66), t(3.39), t(0.05), [(t(0.165), 0), (t(0.19), t(0.17)), (t(0.0), t(0.2))], "charcoal",
+        b.lathe(t(3.66), t(3.39), t(0.05), [(t(0.165), 0), (t(0.19), t(0.15)), (t(0.0), t(0.15 if b.detail else 0.2))], "charcoal",
                 sides=12 if b.detail else 6, stage=0.96, tint=0.3)
         if b.detail:
-            heap(b, 3.66, 3.39, 0.19, 0.12, 0.2, 22, (0.05, 0.08), charcoal_lump, "basket", core=0.2)
+            heap(b, 3.66, 3.39, 0.19, 0.11, 0.2, 40, (0.03, 0.08), charcoal_lump, "basket", core=0.0)
 
 
 def story(b, rng, name):
