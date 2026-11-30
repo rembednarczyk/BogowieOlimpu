@@ -60,7 +60,8 @@ def shed(b, rng):
     b.prop("lean-to beam", t(x0 + T), t(y1 - 0.15), t(FRONT_H - 0.12), t(x1 - T), t(y1 - 0.01), t(FRONT_H))
     b.log((t(x0 + T), t(y1 - 0.08), t(FRONT_H - 0.06)), (t(x1 - T), t(y1 - 0.08), t(FRONT_H - 0.06)), t(0.06),
           sides=8 if b.detail else 4, stage=0.55, tint=0.45)
-    D.shed_roof(b, x0, y0 + T, x1 - x0, y1 - y0 - T, FRONT_H, BACK_H, rng, falls="s", overhang=0.25, tiles="roof_brown")
+    D.shed_roof(b, x0, y0 + T, x1 - x0, y1 - y0 - T, FRONT_H, BACK_H, rng, falls="s", overhang=0.25, tiles="roof_brown",
+                gable="mortar")  # the gables over the rubble returns pointed with mortar, not white plaster
 
 
 @makes("marble", "water")
