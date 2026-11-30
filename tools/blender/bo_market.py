@@ -783,12 +783,29 @@ def _cuirass(b, x, y, z, tint):
     two rows of leather strips (pteruges) hanging to the thighs."""
     cz = z + 0.27
 
-    def torso(a, e, f):  # a rounded box: square shoulders, broad at the chest, narrow at the waist
+    def torso(a, e, f):  # a rounded box: broad at the chest, narrow at the waist, cut in to the armholes above
         rx = 0.155 + 0.04 * max(-1.0, min(1.0, (e + 0.1) * 1.4))
+        if e > 0.4:  # over the chest the sides draw in: the armholes, the shoulder straps between them and the neck
+            rx -= 0.075 * ((e - 0.4) / 0.6) ** 1.3
         across = (abs(a / rx) ** 2.4 + abs(f / 0.112) ** 2.4) ** (1 / 2.4)  # the section: a rounded oblong
         return 1.0 / (across ** 5 + abs(e / 0.27) ** 5) ** 0.2  # flat-topped: the shoulders square
     K.blob(b, (x, y, cz), (1, 0, 0), (0, 0, 1), (0, 1, 0), torso, "bronze", rings=10 if b.detail else 4,
            segs=16 if b.detail else 6, tint=tint)
+    za = cz + 0.18  # the armholes' middle
+    for sd in (-1, 1):
+        # the armhole's rolled rim, an upright oval on the side where the cuirass is cut in
+        rim = [(t(x + sd * 0.158), t(y + 0.07 * math.cos(2 * math.pi * k / 14)), t(za + 0.085 * math.sin(2 * math.pi * k / 14)))
+               for k in range(15)]
+        if b.detail:
+            b.tube_path(rim, t(0.01), "bronze", sides=5, stage=0.96, tint=tint - 0.1)
+        # the stand's arm, out of the shoulder bar, down and out inside the sleeve, its end showing
+        ax = (sd * 0.72, 0.0, -0.69)
+        b.log((t(x + sd * 0.1), t(y), t(za + 0.02)), (t(x + sd * (0.1 + 0.34 * 0.72)), t(y), t(za + 0.02 - 0.34 * 0.69)),
+              t(0.022), sides=6, stage=0.95, tint=0.4)
+        with b.making("cloth"):  # the chiton's loose sleeve out of the armhole, hanging to the elbow, its hem rolled
+            K.revolve(b, (x + sd * 0.135, y, za + 0.01), ax, [(0.062, 0.0), (0.072, 0.06), (0.082, 0.14), (0.08, 0.175),
+                                                              (0.062, 0.172)], "linen",
+                      sides=14 if b.detail else 6, tint=0.7)
     if not b.detail:
         return
     fy = lambda zz, xx=0.0: y + 0.112 * max(0.0, 1 - abs(xx / 0.19) ** 2.4) ** (1 / 2.4) * max(0.0, 1 - abs((zz - cz) / 0.27) ** 5) ** 0.2 + 0.002
@@ -878,7 +895,7 @@ def _goods_armor(b, rng, g):
         # The dummy: a post on a cross foot, a bar for its shoulders, the panoply on it.
         dx, dy = 3.2, 3.2
         g.taken.append((dx, dy, 0.45))
-        b.prop("dummy", t(dx - 0.25), t(dy - 0.2), t(Z0), t(dx + 0.25), t(dy + 0.2), t(Z0 + 2.1))
+        b.prop("dummy", t(dx - 0.42), t(dy - 0.2), t(Z0), t(dx + 0.42), t(dy + 0.2), t(Z0 + 2.1))  # its sleeves out
         b.box(t(dx - 0.25), t(dy - 0.04), t(Z0), t(0.5), t(0.08), t(0.06), "dark_wood", stage=0.95)
         b.box(t(dx - 0.04), t(dy - 0.2), t(Z0), t(0.08), t(0.4), t(0.06), "dark_wood", stage=0.95)
         b.box(t(dx - 0.03), t(dy - 0.03), t(Z0), t(0.06), t(0.06), t(1.55), "dark_wood", stage=0.95)
