@@ -524,6 +524,20 @@ func _process(_d: float) -> bool:
 		"the fishery's states: the boat in 4 stages with its timber used up, moored with fish, out")
 	check(game.water_turn(0) == 0 and game.water_turn(1) == 3 and game.water_turn(2) == 2 and game.water_turn(3) == 1,
 		"a fishery's model turns its north to the water: N, E, S, W")
+	# The growers' lodge (ch. 29): stories, far views, ruins, the sieve's loop; olives and grapes apart; both plants.
+	for story in game.BUILDING_STORIES["growers_lodge"]:
+		var gname: String = "growers_lodge_" + story
+		check(game._model(gname) != null and game._model(gname + "_lod1") != null and game._model(gname + "_ruin") != null,
+			"growers' lodge model, far view and ruin: " + gname)
+		check(game._model_material(gname).get_shader_parameter("loop_len") == 96, "the growers' sieve swings in 96 frames: " + gname)
+	var gol: int = (game.STORE_GOODS.find("olives") + 1) * 5
+	var ggr: int = (game.STORE_GOODS.find("grapes") + 1) * 5
+	check(game.growers_slots({}) == Vector4(0, 0, 0, 0)
+		and game.growers_slots({"olives": 300, "grapes": 500}) == Vector4(gol + 3, ggr + 4 | ((ggr + 1) << 8), 0, 0),
+		"the growers' baskets: 3 of olives, all 5 of grapes")
+	check(game._model("olive_tree") != null and game._model("grapevine") != null and game._model("olive_tree_lod1") != null
+		and game._model("grapevine_lod1") != null, "the olive tree's and the vine's models and far views")
+	check("growers_lodge" in game.DOOR_TO_ROAD, "the growers' lodge's door looks at the road")
 	# The orange tenders' lodge (ch. 28): each story's model, far view, ruin and loop (the steelyard, 4 s); its crates
 	# by the loads waiting; the orange tree's model, far view and its fruit's six stages by ripeness.
 	for story in game.BUILDING_STORIES["orange_tenders_lodge"]:

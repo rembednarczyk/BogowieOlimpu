@@ -317,8 +317,9 @@ STORIES = {"hera": "ołtarzyk Hery: kamienny ołtarz z brązową misą pomarańc
            "cart": "wózek: dwukołowy wózek z burtami (ten sam co u myśliwych) ze skrzyniami pomarańczy, stos pustych skrzyń"}
 
 
-def build(b, rng, story_name, room):
-    """`room` lays four walls as every house's (models._room)."""
+def house(b, rng, room):
+    """The house at the back under thatch, its door south, stepping stones to the road, a ladder leaning on it west
+    of the door: the orange tenders' and the growers' lodges (bo_growers.py)."""
     x, y, w, d = LODGE
     D.footing(b, x - 0.05, y - 0.05, w + 0.1, d + 0.1, h=WALL_Z, rng=rng)
     room(b, rng, x, y, w, d, WALL_Z, WALL_H, thick=0.34, part="mudbrick", plaster="plaster",
@@ -333,6 +334,11 @@ def build(b, rng, story_name, room):
                stage=0.1, tint=g.uniform(0.35, 0.65))
         yy += 0.42
     ladder(b, 0.35, 2.5, y + d + 0.08, 1.9)  # leaning on the house west of the door, for the trees
+
+
+def build(b, rng, story_name, room):
+    """`room` lays four walls as every house's (models._room)."""
+    house(b, rng, room)
     crates(b, rng)
     steelyard(b, rng)
     story(b, rng, story_name)

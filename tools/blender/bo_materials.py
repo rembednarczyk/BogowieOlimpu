@@ -119,6 +119,9 @@ MATERIALS = {
     "horn": dict(cls="wood", thickness=0.01, density=1300, coat=False, shape="horn: an animal's hooves"),
     "orange_unripe": dict(cls="food", thickness=0.06, density=950, coat=False, only="food", shape="an orange not yet ripe, green, on the tree"),
     "lath": dict(cls="wood", thickness=0.012, density=550, coat=False, shape="a thin sawn board, a lath: a crate's slats and floor"),
+    "olive_leaves": dict(cls="soft", thickness=0.003, density=600, coat=False, only="plant", shape="olive leaves, a crown of them"),
+    "olive_ripe": dict(cls="food", thickness=0.02, density=1000, coat=False, only="food", shape="a ripe olive, purple-black, on the tree"),
+    "grape_unripe": dict(cls="food", thickness=0.02, density=1050, coat=False, only="food", shape="a bunch of grapes not yet ripe, green, on the vine"),
 }
 
 THICKNESS = {name: m["thickness"] for name, m in MATERIALS.items()}

@@ -1935,6 +1935,178 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, wielka agora: plac z płyt wapienia z barwnym wzorem na 6 stoisk, droga przez środek"
  },
+ "grapevine.glb": {
+  "building": "grapevine",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "winorośl: kratownica z dwóch słupków i dwóch sznurów, sękaty pień, ramiona wzdłuż sznura, kiście według dojrzałości (6 faz: bez kiści, kwiat, małe zielone, zielone, zielone i fioletowe, fioletowe)"
+ },
+ "grapevine_lod1.glb": {
+  "building": "grapevine",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "winorośl: kratownica z dwóch słupków i dwóch sznurów, sękaty pień, ramiona wzdłuż sznura, kiście według dojrzałości (6 faz: bez kiści, kwiat, małe zielone, zielone, zielone i fioletowe, fioletowe)"
+ },
+ "growers_lodge.glb": {
+  "building": "growers_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata ogrodników: dom z cegły suszonej pod strzechą, kosze oliwek i winogron według zapasu, sito z oliwkami na trójnogu w pętli pracy, drabina"
+ },
+ "growers_lodge_athena.glb": {
+  "building": "growers_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata ogrodników: dom z cegły suszonej pod strzechą, kosze oliwek i winogron według zapasu, sito z oliwkami na trójnogu w pętli pracy, drabina; historia: ołtarzyk Ateny: ołtarz z brązową sową i wieńcem z liści oliwnych, amfora oliwy"
+ },
+ "growers_lodge_athena_lod1.glb": {
+  "building": "growers_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata ogrodników: dom z cegły suszonej pod strzechą, kosze oliwek i winogron według zapasu, sito z oliwkami na trójnogu w pętli pracy, drabina; historia: ołtarzyk Ateny: ołtarz z brązową sową i wieńcem z liści oliwnych, amfora oliwy"
+ },
+ "growers_lodge_athena_ruin.glb": {
+  "building": "growers_lodge",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, chata ogrodników: dom z cegły suszonej pod strzechą, kosze oliwek i winogron według zapasu, sito z oliwkami na trójnogu w pętli pracy, drabina; historia: ołtarzyk Ateny: ołtarz z brązową sową i wieńcem z liści oliwnych, amfora oliwy"
+ },
+ "growers_lodge_dionysus.glb": {
+  "building": "growers_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata ogrodników: dom z cegły suszonej pod strzechą, kosze oliwek i winogron według zapasu, sito z oliwkami na trójnogu w pętli pracy, drabina; historia: ołtarzyk Dionizosa: ołtarz z kantarosem i kiściami winogron, bluszcz, tyrs oparty o ołtarz, hydria wina"
+ },
+ "growers_lodge_dionysus_lod1.glb": {
+  "building": "growers_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata ogrodników: dom z cegły suszonej pod strzechą, kosze oliwek i winogron według zapasu, sito z oliwkami na trójnogu w pętli pracy, drabina; historia: ołtarzyk Dionizosa: ołtarz z kantarosem i kiściami winogron, bluszcz, tyrs oparty o ołtarz, hydria wina"
+ },
+ "growers_lodge_dionysus_ruin.glb": {
+  "building": "growers_lodge",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, chata ogrodników: dom z cegły suszonej pod strzechą, kosze oliwek i winogron według zapasu, sito z oliwkami na trójnogu w pętli pracy, drabina; historia: ołtarzyk Dionizosa: ołtarz z kantarosem i kiściami winogron, bluszcz, tyrs oparty o ołtarz, hydria wina"
+ },
+ "growers_lodge_lod1.glb": {
+  "building": "growers_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata ogrodników: dom z cegły suszonej pod strzechą, kosze oliwek i winogron według zapasu, sito z oliwkami na trójnogu w pętli pracy, drabina"
+ },
+ "growers_lodge_pruning.glb": {
+  "building": "growers_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata ogrodników: dom z cegły suszonej pod strzechą, kosze oliwek i winogron według zapasu, sito z oliwkami na trójnogu w pętli pracy, drabina; historia: przycinanie: wieszak z sierpami do przycinania, wiązki pędów winorośli, stos polan oliwnych"
+ },
+ "growers_lodge_pruning_lod1.glb": {
+  "building": "growers_lodge",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "chata ogrodników: dom z cegły suszonej pod strzechą, kosze oliwek i winogron według zapasu, sito z oliwkami na trójnogu w pętli pracy, drabina; historia: przycinanie: wieszak z sierpami do przycinania, wiązki pędów winorośli, stos polan oliwnych"
+ },
+ "growers_lodge_pruning_ruin.glb": {
+  "building": "growers_lodge",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, chata ogrodników: dom z cegły suszonej pod strzechą, kosze oliwek i winogron według zapasu, sito z oliwkami na trójnogu w pętli pracy, drabina; historia: przycinanie: wieszak z sierpami do przycinania, wiązki pędów winorośli, stos polan oliwnych"
+ },
+ "growers_lodge_ruin.glb": {
+  "building": "growers_lodge",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, chata ogrodników: dom z cegły suszonej pod strzechą, kosze oliwek i winogron według zapasu, sito z oliwkami na trójnogu w pętli pracy, drabina"
+ },
  "horse_trainer_stall_family.glb": {
   "building": "horse_trainer_stall",
   "footprint": [
@@ -2612,6 +2784,30 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, stoisko (olive_oil); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
+ },
+ "olive_tree.glb": {
+  "building": "olive_tree",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "drzewo oliwne: skręcony pień, otwarta szarozielona korona, oliwki według dojrzałości (6 faz: bez owoców, kwiat, małe zielone, zielone, zielone i czarne, czarne z opadłymi)"
+ },
+ "olive_tree_lod1.glb": {
+  "building": "olive_tree",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "drzewo oliwne: skręcony pień, otwarta szarozielona korona, oliwki według dojrzałości (6 faz: bez owoców, kwiat, małe zielone, zielone, zielone i czarne, czarne z opadłymi)"
  },
  "onion_farm_old.glb": {
   "building": "onion_farm",

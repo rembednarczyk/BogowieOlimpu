@@ -9,7 +9,7 @@ Grafikę gry referencyjnej wolno oglądać i analizować (zrzuty od właściciel
 | Cecha | Wartość | Gdzie w kodzie |
 |---|---|---|
 | Skala | 1 kafelek = 2 m (`M = 0.5`); dom 2 x 2 kafelki = działka 4 x 4 m | `bo_asset.py` |
-| Paleta | 74 kolory w 128 miejscach (`PALETTE_SIZE` 128 w `bo_asset.py` i shaderze, zgodność pilnuje `check_models.py`), ciepłe i nasycone (popołudnie lata): tynk, kamień, terakota, drewno, trawa, 3 kolory kwiatów, pranie, turkus okiennic | `PALETTE` w `bo_asset.py` = `building.gdshader` (pilnuje `check_models.py`) |
+| Paleta | 77 kolorów w 128 miejscach (`PALETTE_SIZE` 128 w `bo_asset.py` i shaderze, zgodność pilnuje `check_models.py`), ciepłe i nasycone (popołudnie lata): tynk, kamień, terakota, drewno, trawa, 3 kolory kwiatów, pranie, turkus okiennic | `PALETTE` w `bo_asset.py` = `building.gdshader` (pilnuje `check_models.py`) |
 | Światło | miękkie przejście w cień (smoothstep od -0,05 do 0,35), cień chłodny niebieskawy, strona słoneczna ciepła, cienka ciepła poświata krawędzi, plamy koloru jak od pędzla | `light()` w `building.gdshader` |
 | Dachy dwuspadowe | 1,4 raza wyższe od rzutu, połać ugięta o 7,5% swojej długości, kalenica ugięta o 8 cm w środku | `ROOF_STEEP`, `tiled_roof(curve, sag)` |
 | Okap | dachy dwuspadowe co najmniej 34 cm (`EAVE`), przycięty do brzegu działki | `tiled_roof` |
@@ -130,6 +130,7 @@ Zasada: wariant opowiada, kto w budynku mieszka albo pracuje. Zmienia akcenty ko
 | Łowisko (przyjęte 2026-11-29, `fishery_<historia>`, rozdz. 25) | wędzarnia, ołtarzyk Posejdona, solarnia | ruszt z rybami nad żarem; ołtarz z trójzębem; kadzie z solonymi rybami i amfory sosu |
 | Nabrzeże jeżowców (przyjęte 2026-11-29, `urchin_quay_<historia>`, rozdz. 26) | ołtarzyk Posejdona, skorupy, gąbki | ołtarz z trójzębem; kopiec skorup i amfory ikry; gąbki na sznurze |
 | Chata sadowników pomarańczy (przyjęte 2026-11-30, `orange_tenders_lodge_<historia>`, rozdz. 28) | ołtarzyk Hery, szkółka, wózek | ołtarz z misą pomarańczy i drzewko w donicy; ława z sadzonkami; wózek ze skrzyniami |
+| Chata ogrodników (przyjęte 2026-11-30, `growers_lodge_<historia>`, rozdz. 29) | ołtarzyk Ateny, ołtarzyk Dionizosa, przycinanie | ołtarz z brązową sową i wieńcem oliwnym; ołtarz z kantarosem, kiśćmi i tyrsem; wieszak z sierpami, wiązki pędów, polana |
 | Chata łowiecka dodatku (przyjęte 2026-11-29, `hunting_lodge_<historia>`, rozdz. 24 punkt 11) | trofea, psiarnia, skóry | tablica z głowami jeleni z porożem; buda, miska i smycze; skóra w ramie i kadź |
 | Chata myśliwych (przyjęte 2026-11-29, `boar_hunters_lodge_<historia>`, rozdz. 24) | trofea, psiarnia, skóry | tablica z głowami dzików i oszczepami, sieć; buda, miska i smycze; skóra w ramie i kadź garbarska |
 | Lecznica (przyjęte 2026-11-29, `infirmary_<historia>`, rozdz. 23) | zielarski, kąpielowy, wotywny | grządki ziół i stojak z pękami; kamienna wanna ze stopniem i ręczniki na sznurze; półki z wotami, marmurowa stela, stół ofiarny i kadzielnica |
@@ -338,6 +339,9 @@ Zasady kształtu:
 | `horn` (róg: kopyta, 2026-11-29) | drewno | 1 cm | 1300 | nie |
 | `orange_unripe` (pomarańcza niedojrzała, zielona, 2026-11-30) | żywność | 6 cm | 950 | nie |
 | `lath` (listwa, cienka deska: skrzynki, 2026-11-30) | drewno | 1,2 cm | 550 | nie |
+| `olive_leaves` (liście oliwki, szarozielone, 2026-11-30) | miękki | 0,3 cm | 600 | nie |
+| `olive_ripe` (dojrzała oliwka, czarnofioletowa, 2026-11-30) | żywność | 2 cm | 1000 | nie |
+| `grape_unripe` (niedojrzałe winogrona, zielone, 2026-11-30) | żywność | 2 cm | 1050 | nie |
 
 | Klasa | Wiązanie | Wypełnienie | Odbicie | Toczenie | Obrót | Przewracanie | Budowany do grubości |
 |---|---|---|---|---|---|---|---|
@@ -640,6 +644,21 @@ Mechanika bez zmian (P:8, `docs/gameplay/04-zywnosc.md` „Pomarańcze”, `data
 9. Zawalenie i pożar (rozdz. 13): chata ma ruinę każdej historii (`orange_tenders_lodge_<historia>_ruin`); drzewo nie płonie i nie wali się (`data/building_stats.json`), więc nie ma ruiny.
 10. Zrzut: `screenshot.gd ... build_view=27` (trzy historie z 1, 3 i 5 skrzyniami, z daleka, ruiny; rząd sześciu drzew w fazach 0-5). W demo Atlantydy chata i drzewa od dnia 1450; `test_ui.gd` sprawdza modele, pętlę, przegrody skrzyń i faz drzewa, drzwi do drogi.
 
+## 29. Chata ogrodników, drzewo oliwne i winorośl (przyjęte 2026-11-30)
+
+Mechanika bez zmian (Z:41-43, `docs/gameplay/04-zywnosc.md` „Sady”, `data/production.json`, `data/buildings.json`): chata 2×2 przy drodze, 12 pracowników, ryzyko pożaru; ogrodnik chodzi do drzew oliwnych i winorośli na łące (1×1, bez drogi), roślina dojrzewa od jego wizyt (`OrchardState`), zbiór oliwek w miesiącach 1-3, winogron w 10-12, chata mieści po 5 ładunków każdego (100 jednostek na ładunek). Wzorzec z oryginału (S-008, eZeus `buildings/egrowerslodge.cpp`, `eresourcebuilding.cpp`, analiza bez kopiowania): chata jeden obraz, nakładka pracy w pętli, czekające winogrona i oliwki osobno według liczby; drzewo oliwne i winorośl po sześć obrazów dojrzałości.
+
+1. Chata (`tools/blender/bo_growers.py`): ten sam dom co chata sadowników (`bo_orchard.house`: cegła suszona pod tynkiem, strzecha, drzwi do drogi, drabina).
+2. Stany (`boot.gd` `growers_slots(fruit_units)`): kosz z trzciny na każdy czekający ładunek, do 5 każdego: oliwki na zachód od ścieżki (kopiec czarnych oliwek z luźnymi na wierzchu; przegroda 0 ładunki 1-4, przegroda 1 piąty), winogrona na wschód (cztery kiście w koszu; przegrody 2 i 3), bez szyku.
+3. Praca w pętli (R-020, rozdz. 15): w południowo-wschodnim rogu trójnóg z żerdzi, pod jego wierzchołkiem na trzech linkach sito z oliwkami i kilkoma liśćmi; sito zatacza mały krąg, potrząsane przy przesiewaniu (4 s = 96 klatek). `b.loop_allow` = trójnóg.
+4. Historie (rozdz. 5), na północ od sita: **ołtarzyk Ateny** (oliwki, Z:120) kamienny ołtarz z marmurową płytą, brązowa sowa z wykładanymi oczami (biały marmur, czarna źrenica), wieniec z liści oliwnych, amfora oliwy; **ołtarzyk Dionizosa** (winorośl, Z:122) ołtarz z brązowym kantarosem z winem, dwie kiście, bluszcz, tyrs z szyszką oparty o ołtarz, hydria wody do mieszania wina; **przycinanie** wieszak z trzema sierpami do przycinania, trzy wiązki pędów winorośli, stos polan oliwnych.
+5. Drzewo oliwne (`olive_tree`, 1×1): dwa pnie skręcone wokół siebie, cztery konary, otwarta korona z dziesięciu poszarpanych kęp (`olive_leaves`, nowy materiał, szarozielone), misa ziemi. Oliwki według dojrzałości (`tree_slots(ripeness)`, jak drzewo pomarańczowe): 0 bez owoców, 1 kwiat, 2 małe zielone (`olive`), 3 zielone, 4 zielone i czarne, 5 czarne (`olive_ripe`, nowy materiał) i kilka opadłych.
+6. Winorośl (`grapevine`, 1×1): kratownica z dwóch słupków i dwóch sznurów wzdłuż x, sękaty pień, dwa ramiona wzdłuż dolnego sznura, pędy do górnego, liście wzdłuż nich, pas wzruszonej ziemi. Kiście pod ramionami według dojrzałości: 0 bez, 1 kwiat, 2 małe zielone (`grape_unripe`, nowy materiał), 3 zielone, 4 zielone i fioletowe, 5 fioletowe (`grape`).
+7. Materiały (R-019): jak chata sadowników (rozdz. 28 pkt 7), kosze i sito `thatch`, oliwki `olive`/`olive_ripe`, winogrona `grape`/`grape_unripe`, liście oliwki `olive_leaves`, winorośli `leaves`, sowa i kantaros `bronze`, oczy sowy `marble` i `black_marble`, wino `wine`, tyrs `wood` z szyszką `bark`, sierpy `iron`, pędy `bark`, kratownica `wood` i `rope`; pełny spis w rozdz. 27.
+8. Budżet: chata z bliska 28-34 tys. trójkątów, z daleka 3,4-3,7 tys., ruina 43-53 tys.; drzewo oliwne 23 tys. (z daleka 2,9 tys.), winorośl 11 tys. (2,1 tys.).
+9. Zawalenie i pożar: chata ma ruinę każdej historii; drzewo i winorośl nie płoną i nie walą się, bez ruiny.
+10. Zrzut: `screenshot.gd ... build_view=28` (trzy historie z 1, 3 i 5 koszami każdego, z daleka, ruiny; rzędy drzew oliwnych i winorośli w fazach 0-5). W demo chata ogrodników i drzewa oliwne od dnia 48; `test_ui.gd` sprawdza modele, pętlę, przegrody, drzwi do drogi.
+
 ## 27. Spis materiałów budynków (przyjęte 2026-11-29)
 
 Zasada właściciela: każdy budynek ma spisane materiały. Tabela poniżej ma wiersz na budynek z każdym materiałem, którego używają jego modele z bliska (wszystkie historie), odczytanym z palety w plikach `game/models/*.glb`. `check_models.py` porównuje ją z modelami i pada przy różnicy; po zmianie modelu tabelę odświeża `python3 tools/checks/check_models.py . --write-materials`. Rozdziały kategorii opisują, z czego są poszczególne elementy; ta tabela jest pełnym spisem.
@@ -658,12 +677,15 @@ Zasada właściciela: każdy budynek ma spisane materiały. Tabela poniżej ma w
 | `fountain` | `bark`, `black_glaze`, `black_marble`, `blue_paint`, `bronze`, `dark_wood`, `end_grain`, `flower_red`, `flower_white`, `flower_yellow`, `leaves`, `marble`, `mortar`, `ochre`, `roof_tile`, `rose_stone`, `stone`, `stone_cool`, `teal_stone`, `water`, `wood` |
 | `granary` | `bark`, `black_glaze`, `carrot`, `cheese`, `dark_wood`, `end_grain`, `fish`, `flower_red`, `flower_white`, `flower_yellow`, `grain`, `grass`, `hay`, `iron`, `leaves`, `linen`, `meat`, `mortar`, `mudbrick`, `ochre`, `onion`, `orange_fruit`, `painted_wood`, `painted_wood_ochre`, `plaster`, `pork`, `roof_patina`, `roof_tile`, `rope`, `stone`, `urchin`, `water`, `wood` |
 | `grand_agora` | `green_stone`, `porphyry`, `rose_stone`, `stone`, `stone_cool`, `teal_stone` |
+| `grapevine` | `bark`, `end_grain`, `flower_red`, `flower_white`, `flower_yellow`, `grape`, `grape_unripe`, `grass`, `leaves`, `rope`, `soil`, `wood` |
+| `growers_lodge` | `bark`, `black_glaze`, `black_marble`, `bronze`, `dark_wood`, `end_grain`, `flower_red`, `flower_white`, `flower_yellow`, `grape`, `grass`, `iron`, `leaves`, `marble`, `mortar`, `mudbrick`, `ochre`, `oil`, `olive`, `olive_leaves`, `olive_ripe`, `painted_wood`, `painted_wood_ochre`, `plaster`, `red_paint`, `roof_tile`, `rope`, `stone`, `stone_cool`, `thatch`, `water`, `wine`, `wood` |
 | `horse_trainer_stall` | `cloth`, `dark_wood`, `flower_white`, `flower_yellow`, `hay`, `hide`, `leaves`, `linen`, `purple_cloth`, `roof_tile`, `rope`, `saffron_cloth`, `sky_cloth`, `water`, `wood` |
 | `hunting_lodge` | `bark`, `dark_flesh`, `dark_wood`, `end_grain`, `flower_red`, `flower_white`, `flower_yellow`, `grass`, `hay`, `hide`, `horn`, `iron`, `leaves`, `meat`, `mortar`, `mudbrick`, `painted_wood`, `painted_wood_ochre`, `plaster`, `pork`, `roof_tile`, `rope`, `stone`, `thatch`, `water`, `wood`, `wool` |
 | `infirmary` | `bark`, `black_glaze`, `bronze`, `cheese`, `cloth`, `dark_wood`, `embers`, `end_grain`, `flower_red`, `flower_white`, `flower_yellow`, `grape`, `grass`, `hay`, `iron`, `leaves`, `linen`, `marble`, `mortar`, `ochre`, `orange_clay`, `painted_wood`, `painted_wood_ochre`, `roof_slate`, `roof_tile`, `rope`, `sky_cloth`, `stone`, `stone_cool`, `water`, `wood` |
 | `maintenance_office` | `bark`, `black_glaze`, `cloth`, `dark_wood`, `end_grain`, `flower_red`, `flower_white`, `flower_yellow`, `grass`, `hide`, `iron`, `leaves`, `mortar`, `ochre`, `oil`, `painted_wood`, `painted_wood_ochre`, `plaster`, `roof_slate`, `roof_tile`, `rope`, `sandstone`, `stone`, `stone_cool`, `water`, `wood` |
 | `observatory` | `bark`, `bronze`, `dark_wood`, `end_grain`, `marble`, `stone`, `wood` |
 | `oil_vendor_stall` | `black_glaze`, `cloth`, `dark_cloth`, `dark_wood`, `flower_white`, `flower_yellow`, `leaves`, `linen`, `oil`, `olive`, `orange_clay`, `purple_cloth`, `roof_tile`, `saffron_cloth`, `sky_cloth`, `wood` |
+| `olive_tree` | `bark`, `end_grain`, `flower_red`, `flower_white`, `flower_yellow`, `grass`, `leaves`, `olive`, `olive_leaves`, `olive_ripe`, `soil`, `wood` |
 | `onion_farm` | `bark`, `brick`, `cloth`, `dark_wood`, `end_grain`, `flower_red`, `flower_white`, `flower_yellow`, `grass`, `hay`, `iron`, `leaves`, `linen`, `mortar`, `mudbrick`, `ochre`, `onion`, `painted_wood`, `painted_wood_ochre`, `plaster`, `roof_tile`, `rope`, `sky_cloth`, `soil`, `stone`, `thatch`, `water`, `wood` |
 | `orange_tenders_lodge` | `bark`, `black_glaze`, `bronze`, `dark_wood`, `embers`, `end_grain`, `flower_red`, `flower_white`, `flower_yellow`, `grass`, `iron`, `lath`, `leaves`, `marble`, `mortar`, `mudbrick`, `ochre`, `orange_fruit`, `painted_wood`, `painted_wood_ochre`, `plaster`, `roof_tile`, `rope`, `soil`, `stone`, `stone_cool`, `thatch`, `water`, `wood` |
 | `orange_tree` | `bark`, `end_grain`, `flower_red`, `flower_white`, `flower_yellow`, `grass`, `leaves`, `orange_fruit`, `orange_unripe`, `soil`, `wood` |
