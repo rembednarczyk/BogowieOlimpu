@@ -230,6 +230,8 @@ class Builder:
         self.col = self.bm.loops.layers.float_color.new("Mask")
         self.solids = []  # (name, aabb, part of the house) of the building's walls and footings, in tiles
         self.roofs = []   # (part of the house, points on its slopes): a roof must not go into another part's walls
+        self.roof_spans = []  # (first, end) face ranges of the roofs themselves (tiles, thatch, cloth, smoke pots) and
+        # of the scaffold: the faces the through-the-roof check leaves out
         self.props = []   # (name, aabb) of the things around it: jars, wood, carts
         self.two_sided = set()  # faces drawn from both sides on purpose: their normals stay as built
         self.smooth = set()  # faces shaded smooth (sculpted figures, bo_sculpt.py); the rest flat, as built
@@ -259,6 +261,20 @@ class Builder:
         roof's volume, their box 20 cm out, holds its own pieces for the collision audit (uncovered)."""
         self.roofs.append((block, points))
 
+    def roof_span(self, first):
+        """The faces built since `first` (mark()) are a roof's own (or the scaffold's): _through_roof skips them."""
+        self.roof_spans.append((first, self.mark()))
+
+    def roof_surface(self, fn, nu, nv, part, block="main", **kw):
+        """A roof of cloth or hides as a grid surface (surface()): its points registered as the roof's slope (3 cm
+        out, as tiled_roof's) and its faces as the roof's own, so nothing under it may come out through it."""
+        first = self.mark()
+        faces = self.surface(fn, nu, nv, part, **kw)
+        self.roof_points(block, [(q[0], q[1], q[2] + 0.03 * M) for q in
+                                 (fn(i / nu, j / nv) for i in range(nu + 1) for j in range(nv + 1))])
+        self.roof_span(first)
+        return faces
+
     def prop(self, name, x0, y0, z0, x1, y1, z1):
         self.props.append((name, (min(x0, x1), min(y0, y1), min(z0, z1), max(x0, x1), max(y0, y1), max(z0, z1))))
 
@@ -285,6 +301,8 @@ class Builder:
                         bad.append(f"the roof of {block} goes into the {sn} of {sb} at {tuple(round(v, 3) for v in p)}")
                         break
             for pn, pa in self.props:  # a prop does not go through a roof (owner, 2026-11-29: every collision)
+                if pn == block:  # an awning's own box holds its own cloth
+                    continue
                 for p in pts:
                     if all(pa[i] + e < p[i] < pa[i + 3] - e for i in range(3)):
                         bad.append(f"{pn} goes into the roof of {block} at {tuple(round(v, 3) for v in p)}")
@@ -294,40 +312,65 @@ class Builder:
         if bad:
             raise ValueError(self.name + ": " + "; ".join(bad))
 
-    def _through_roof(self, tol=0.02 * M):
-        """Nothing under a roof comes out through it (owner, 2026-11-30: "aby nie przebijał przez niego spód",
-        STYL-BUDOWLI ch. 3 point 4a): a wall, a post or a prop whose box starts under a roof's slope and ends over
-        it, within the roof's plan, is an error; a thing standing on the slope (its foot on or over it) is not.
-        The slope's height at a point from the four nearest points of the roof's sampled slopes (roof_points,
-        3 cm out along their normal), weighted by distance; the box's top sampled at its corners and centre."""
-        bad = []
-        roofs = [(block, pts) for block, pts in self.roofs if len(pts) >= 20]
-        if not roofs:
-            return bad
-        # A wall's solid stands 5 cm over the wall (brick_wall): its real top is what may not pass the slope.
-        things = [(n, a if n != "wall" else a[:5] + (a[5] - 0.05 * M,)) for n, a, _ in self.solids if n != "path"] \
-            + list(self.props)
-        for block, pts in roofs:
+    def _through_roof(self, tol=0.03 * M):
+        """Nothing under a roof comes out through it (owner, 2026-11-30: "aby nie przebijał przez niego spód", and
+        "ta sama zasada przechodzi również na wszystkie inne dachy budynku"; STYL-BUDOWLI ch. 3 point 4a): a face of
+        the model, not of a roof itself (roof_spans: tiles, thatch, cloth, smoke pots, the scaffold), with corners
+        within a roof's plan both more than `tol` under its slope and more than `tol` over it is an error; a thing
+        standing on the slope (all its corners over it) is not. The slope's height at a corner from the four
+        nearest points of the roof's sampled slope (roof_points, 3 cm out along their normal), weighted by
+        distance; a corner is within the plan when the nearest sample is closer than 3/4 of their spacing."""
+        from mathutils import kdtree
+        roofs = []
+        for block, pts in self.roofs:
+            if len(pts) < 20:
+                continue
+            kd = kdtree.KDTree(len(pts))
+            for k, p in enumerate(pts):
+                kd.insert((p[0], p[1], 0.0), k)
+            kd.balance()
+            gaps = sorted(kd.find_n((p[0], p[1], 0.0), 2)[1][2] for p in pts)
+            reach = 0.75 * max(gaps[len(gaps) // 2], 1e-4)
             xs, ys = [p[0] for p in pts], [p[1] for p in pts]
-            lo_x, hi_x, lo_y, hi_y = min(xs), max(xs), min(ys), max(ys)
-
-            def slope_at(x, y):
-                near = sorted(pts, key=lambda p: (p[0] - x) ** 2 + (p[1] - y) ** 2)[:4]
-                w = [1.0 / max(1e-6, math.hypot(p[0] - x, p[1] - y)) for p in near]
-                return sum(wi * p[2] for wi, p in zip(w, near)) / sum(w) - 0.03 * M
-            for name, a in things:
-                x0, y0, z0, x1, y1, z1 = a
-                e = min(0.01 * M, (x1 - x0) / 4, (y1 - y0) / 4)
-                for x, y in ((x0 + e, y0 + e), (x1 - e, y0 + e), (x0 + e, y1 - e), (x1 - e, y1 - e),
-                             ((x0 + x1) / 2, (y0 + y1) / 2)):
-                    if not (lo_x < x < hi_x and lo_y < y < hi_y):
+            roofs.append((block, pts, kd, reach, min(xs) - reach, max(xs) + reach, min(ys) - reach, max(ys) + reach))
+        if not roofs:
+            return []
+        skip = set()
+        for a, b_ in self.roof_spans:
+            skip.update(range(a, b_))
+        name_of = {i: n for i, (n, _) in enumerate(PALETTE)}
+        self.bm.faces.ensure_lookup_table()
+        found = {}
+        for fi, f in enumerate(self.bm.faces):  # in the order built (mark() counts them so)
+            if fi in skip:
+                continue
+            cos = [(v.co.x, -v.co.y, v.co.z) for v in f.verts]
+            fx0, fx1 = min(c[0] for c in cos), max(c[0] for c in cos)
+            fy0, fy1 = min(c[1] for c in cos), max(c[1] for c in cos)
+            for block, pts, kd, reach, x0, x1, y0, y1 in roofs:
+                if fx1 < x0 or fx0 > x1 or fy1 < y0 or fy0 > y1:
+                    continue
+                over = under = None
+                for x, y, z in cos:
+                    near = kd.find_n((x, y, 0.0), 4)
+                    if not near or near[0][2] > reach:
                         continue
-                    zr = slope_at(x, y)
-                    if z0 < zr - tol and z1 > zr + tol:
-                        bad.append(f"{name} comes out through the roof of {block} at "
-                                   f"{(round(x / M, 2), round(y / M, 2), round(z1 / M, 2))} (the slope at {round(zr / M, 2)})")
-                        break
-        return bad
+                    nx_, ny_ = [pts[k][0] for _, k, _ in near], [pts[k][1] for _, k, _ in near]
+                    e = 0.02 * reach
+                    if not (min(nx_) - e <= x <= max(nx_) + e and min(ny_) - e <= y <= max(ny_) + e):
+                        continue  # at the roof's edge (its samples all on one side): past it, not under it
+                    w = [1.0 / max(1e-6, d) for _, _, d in near]
+                    zr = sum(wi * pts[k][2] for wi, (_, k, _) in zip(w, near)) / sum(w) - 0.03 * M
+                    if z > zr + tol:
+                        over = (x, y, z, zr)
+                    elif z < zr - tol:
+                        under = True
+                if over and under:
+                    key = (block, name_of.get(int(f.loops[0][self.uv].uv[0] * PALETTE_SIZE), "?"))
+                    found.setdefault(key, [0, over])[0] += 1
+        return [f"{n} {part} face(s) come out through the roof of {block}, e.g. at "
+                f"{(round(o[0] / M, 2), round(o[1] / M, 2), round(o[2] / M, 2))} (the slope at {round(o[3] / M, 2)})"
+                for (block, part), (n, o) in sorted(found.items())]
 
     def _unsupported(self, tol=0.0125):
         """Nothing floats (the owner's rule, 2026-11-28, R-018 point 7; the flat's wings hung 30 cm over the
@@ -794,6 +837,11 @@ class Builder:
         return faces
 
     def scaffold(self, margin=0.06, height=None):
+        first = self.mark()
+        self._scaffold(margin, height)
+        self.roof_span(first)  # it stands only while the building goes up: it may pass where the roof will be
+
+    def _scaffold(self, margin=0.06, height=None):
         """The scaffold while the building goes up (owner, 2026-11-28: a real one): standards at the corners and
         the middle of each side, ledgers round it every metre, a diagonal brace on each side, boards to stand on
         at each lift and a ladder at the front. Shown only until the building is done (the scaffold mask)."""

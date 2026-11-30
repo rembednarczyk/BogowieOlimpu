@@ -158,14 +158,14 @@ def _ridge_tent(b, rng, x0, y0, x1, y1, eave, ridge, roof_part, wall_part):
     for i in range(posts + 1):  # the side posts along both eaves
         px = x0 + (x1 - x0) * i / posts
         for py in (y0, y1):
-            b.log((t(px), t(py), 0), (t(px), t(py), t(eave + 0.05)), t(0.045), sides=12 if b.detail else 5, stage=0.15,
-                  tint=rng.uniform(0.3, 0.7))
+            b.log((t(px), t(py), 0), (t(px), t(py), t(eave - 0.03)), t(0.045), sides=12 if b.detail else 5, stage=0.15,
+                  tint=rng.uniform(0.3, 0.7))  # under the eave pole: nothing comes out through the cloth (ch. 3 4a)
     for px in (x0 - 0.02, x1 + 0.02):  # the forked posts and the ridge pole
-        b.log((t(px), t(mid), 0), (t(px), t(mid), t(ridge + 0.1)), t(0.06), sides=14 if b.detail else 6, stage=0.2)
-        if b.detail:
+        b.log((t(px), t(mid), 0), (t(px), t(mid), t(ridge - 0.04)), t(0.06), sides=14 if b.detail else 6, stage=0.2)
+        if b.detail:  # the fork holding the ridge pole, its tips under the cloth
             for side in (-1, 1):
-                b.tube_path([(t(px), t(mid), t(ridge - 0.02)), (t(px), t(mid + side * 0.08), t(ridge + 0.15))],
-                            t(0.028), "bark", sides=8, stage=0.2)
+                b.tube_path([(t(px), t(mid), t(ridge - 0.1)), (t(px), t(mid + side * 0.06), t(ridge - 0.04))],
+                            t(0.024), "bark", sides=8, stage=0.2)
     b.log((t(x0 - 0.12), t(mid), t(ridge)), (t(x1 + 0.12), t(mid), t(ridge)), t(0.05), sides=14 if b.detail else 6,
           stage=0.3)
     for py in (y0, y1):
@@ -175,16 +175,17 @@ def _ridge_tent(b, rng, x0, y0, x1, y1, eave, ridge, roof_part, wall_part):
     wave = {-1: rng.uniform(0, 6), 1: rng.uniform(0, 6)}
 
     def roof(side):
-        def fn(u, v):
+        def fn(u, v):  # over the ridge pole and the eave pole (7 and 5 cm over their axes), sagging between
             ey = y0 if side < 0 else y1
+            vp = abs(ey - mid) / (abs(ey - mid) + 0.1)  # where the eave pole is
             x = x0 - 0.1 + (x1 - x0 + 0.2) * u
             y = mid + (ey + side * 0.1 - mid) * v
-            sag = 0.09 * math.sin(math.pi * v) * (0.6 + 0.4 * abs(math.sin(u * math.pi * 3)))
-            z = ridge + 0.04 + (eave - 0.04 - ridge - 0.04) * v - sag + 0.013 * math.sin(u * 36.0 + wave[side]) * v
+            sag = 0.07 * math.sin(math.pi * min(v / vp, 1.0)) * (0.6 + 0.4 * abs(math.sin(u * math.pi * 3)))
+            z = ridge + 0.07 + (eave + 0.05 - ridge - 0.07) * v / vp - sag + 0.013 * math.sin(u * 36.0 + wave[side]) * v
             return (t(x), t(y), t(z))
         return fn
     for side in (-1, 1):
-        b.surface(roof(side), nu, nv, roof_part, stage=0.7, tint=rng.uniform(0.35, 0.65))
+        b.roof_surface(roof(side), nu, nv, roof_part, stage=0.7, tint=rng.uniform(0.35, 0.65))
 
     def wall(xa, ya, xb, yb, top0, top1):
         def fn(u, v):
@@ -229,26 +230,30 @@ def _round_tent(b, rng, cx, cy, r, h, roof_part, wall_part):
         return (cx + rr * math.cos(a), cy + rr * math.sin(a), 0.035 + (h - 0.035) * math.cos(q))
     for k in range(n):  # the bent poles
         a = door + gap + (2 * math.pi - 2 * gap) * (k + 0.5) / n
-        pts = [dome(a, 1.0 - m / 8, -0.01) for m in range(9)]
+        pts = [dome(a, 1.0 - m / 8, -0.01 if b.detail else -0.08) for m in range(9 if b.detail else 7)]  # far:
+        # under the coarse hides, short of the smoke hole (the far view closes it)
         b.tube_path([tuple(t(v) for v in q) for q in pts], t(0.025), "bark", sides=6 if b.detail else 4, stage=0.2)
     for side in (-1, 1):  # the door frame
         a = door + side * gap
-        pts = [dome(a, 1.0 - m / 8, -0.01) for m in range(7)]
+        pts = [dome(a, 1.0 - m / 8, -0.01 if b.detail else -0.08) for m in range(7)]
         b.tube_path([tuple(t(v) for v in q) for q in pts], t(0.03), "dark_wood", sides=6 if b.detail else 4, stage=0.2)
-    nu, nv = (40, 14) if b.detail else (14, 4)
+    nu, nv = (40, 14) if b.detail else (14, 8)  # far: 4 rows a band, so the dome reads round and over its poles
 
     def cover(v0, v1):
         def fn(u, v):
             vv = v0 + (v1 - v0) * v
             a = door + gap + (2 * math.pi - 2 * gap) * u
-            sag = -0.05 * math.sin(math.pi * vv) * abs(math.sin(n * math.pi * u))
-            return tuple(t(c) for c in dome(a, vv, sag + 0.012))
+            sag = -0.05 * math.sin(math.pi * vv) * abs(math.cos(n * math.pi * u)) * min(1.0, u * n, (1.0 - u) * n)
+            # between the poles, none on them nor at the door's frame
+            return tuple(t(c) for c in dome(a, vv, sag + 0.03))
         return fn
-    b.surface(cover(0.12, 0.55), nu, nv // 2, roof_part, stage=0.7, tint=rng.uniform(0.4, 0.7))
-    b.surface(cover(0.55, 1.0), nu, nv // 2, wall_part, stage=0.5, tint=rng.uniform(0.3, 0.6))
+    b.roof_surface(cover(0.12, 0.55), nu, nv // 2, roof_part, stage=0.7, tint=rng.uniform(0.4, 0.7))
+    b.roof_surface(cover(0.55, 1.0), nu, nv // 2, wall_part, stage=0.5, tint=rng.uniform(0.3, 0.6))
     k_ = 16 if b.detail else 6  # the smoke hole's rim (the far view too: no hole open to the sky)
     ring = [tuple(t(c) for c in dome(2 * math.pi * k / k_, 0.12, 0.02)) for k in range(k_ + 1)]
+    first = b.mark()  # the rope round the smoke hole is the hides' own hem
     b.tube_path(ring, t(0.02 if b.detail else 0.05), "rope", sides=6 if b.detail else 4, stage=0.72, caps=False)
+    b.roof_span(first)
     if b.detail:
         for side in (-1, 1):  # the door flap, folded back on each side
             a = door + side * (gap + 0.02)
@@ -273,19 +278,21 @@ def _lean_to(b, rng, x0, y0, x1, y1, hb, hf, roof_part, wall_part):
     for i in range(posts + 1):
         px = x0 + (x1 - x0) * i / posts
         for py, ph in ((y0, hb), (y1, hf)):
-            b.log((t(px), t(py), 0), (t(px), t(py), t(ph + 0.04)), t(0.045), sides=10 if b.detail else 4, stage=0.15,
-                  tint=rng.uniform(0.3, 0.7))
+            b.log((t(px), t(py), 0), (t(px), t(py), t(ph - 0.04)), t(0.045), sides=10 if b.detail else 4, stage=0.15,
+                  tint=rng.uniform(0.3, 0.7))  # under the beam: nothing comes out through the cloth (ch. 3 4a)
     for py, ph in ((y0, hb), (y1, hf)):
         b.log((t(x0 - 0.1), t(py), t(ph)), (t(x1 + 0.1), t(py), t(ph)), t(0.04), sides=10 if b.detail else 4, stage=0.3)
     nu, nv = (36, 10) if b.detail else (12, 3)
     ph_ = rng.uniform(0, 6)
 
-    def roof(u, v):  # from the back (v 0) to past the front
+    def roof(u, v):  # from the back (v 0) to past the front, 6 cm over the beams' axes, sagging between them
         x = x0 - 0.1 + (x1 - x0 + 0.2) * u
         y = y0 - 0.04 + (y1 + 0.16 - y0 + 0.04) * v
-        z = hb + 0.05 + (hf - hb - 0.08) * v - 0.08 * math.sin(math.pi * min(v, 1.0)) * (0.6 + 0.4 * abs(math.sin(u * math.pi * 3)))
+        vb, vf = 0.04 / (y1 + 0.2 - y0), (y1 - y0 + 0.04) / (y1 + 0.2 - y0)  # over the back beam, the front beam
+        f = (v - vb) / (vf - vb)
+        z = hb + 0.06 + (hf - hb) * f - 0.06 * math.sin(math.pi * min(max(f, 0.0), 1.0)) * (0.6 + 0.4 * abs(math.sin(u * math.pi * 3)))
         return (t(x), t(y), t(z + 0.012 * math.sin(u * 30.0 + ph_) * v))
-    b.surface(roof, nu, nv, roof_part, stage=0.7, tint=rng.uniform(0.4, 0.7))
+    b.roof_surface(roof, nu, nv, roof_part, stage=0.7, tint=rng.uniform(0.4, 0.7))
 
     def back(u, v):
         x = x0 + (x1 - x0) * u
@@ -576,7 +583,7 @@ def city_house(b, rng, story=None):
     D.shed_roof(b, 0.3, 2.7, 3.4, 1.0, up(3.21), up(3.62), rng, falls="s", overhang=0.12, gable="stone", stage=(0.62, 0.7),
                 antefix=True, group="porch")
     if story == "gardeners":  # the vine thrown over the porch roof, hanging down its eave
-        S.roof_vine(b, 0.3, 3.7, 2.95, 3.8, rng)
+        S.roof_vine(b, 0.3, 3.7, 2.95, 3.84, rng)  # y1 past the eave (3.82): sprays and stalks hang outside it
     ridge = D.tiled_roof(b, 0.3, 0.3, 3.4, 2.4, top(5.15), 1.0, rng, along_x=True, overhang=0.16, antefix=True)
     D.chimney_pot(b, 2.65, 1.5, ridge(2.65), rng, scale=1.15)
     if b.detail:

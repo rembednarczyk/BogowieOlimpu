@@ -230,15 +230,37 @@ def stored(b):
     b.box(1 * M, 1 * M, 0, 0.05 * M, 0.05 * M, 0.05 * M, "fish")
 if domain(stored):
     failures.append("a fish in a store's slot: expected nothing")
-# Nothing under a roof comes out through it (owner 2026-11-30, the masonry shop's returns through its tiles).
-def roof(b):  # a flat slope 2 m up over the plot, sampled every 0.5 m (roof_points: 3 cm out along its normal)
-    b.roof_points("main", [(i * 0.5 * M, j * 0.5 * M, 2.03 * M) for i in range(5) for j in range(5)])
+# Nothing under a roof comes out through it (owner 2026-11-30: the masonry shop's returns through its tiles; "the
+# same rule for every roof of the building"): checked on the mesh, the roof's own faces left out.
+def roof(b):  # a flat slope 2 m up over the plot, sampled every 0.25 m (roof_points: 3 cm out along its normal)
+    b.roof_points("main", [(i * 0.25 * M, j * 0.25 * M, 2.03 * M) for i in range(9) for j in range(9)])
 
 
-expect("a post through the roof", lambda b: (roof(b), b.prop("post", 1.15 * M, 1.15 * M, 0, 1.3 * M, 1.3 * M, 2.15 * M)),
-       "post comes out through the roof")
-expect("a post under the roof", lambda b: (roof(b), b.prop("post", 1.15 * M, 1.15 * M, 0, 1.3 * M, 1.3 * M, 1.97 * M)), None)
-expect("a wall through the roof", lambda b: (roof(b), b.solid("wall", 0.1 * M, 1.6 * M, 0, 1.9 * M, 1.8 * M, 2.15 * M)),
-       "wall comes out through the roof")
+def through(fn):
+    A.reset()
+    b = A.Builder("roof test", 2, 2)
+    roof(b)
+    fn(b)
+    return b._through_roof()
+
+
+if not any("wood face(s) come out through the roof" in m
+           for m in through(lambda b: b.box(1.1 * M, 1.1 * M, 0, 0.1 * M, 0.1 * M, 2.15 * M, "wood"))):
+    failures.append("a post through the roof: expected 'wood face(s) come out through the roof'")
+if through(lambda b: b.box(1.1 * M, 1.1 * M, 0, 0.1 * M, 0.1 * M, 1.96 * M, "wood")):
+    failures.append("a post under the roof: expected nothing")
+if through(lambda b: b.box(1.1 * M, 1.1 * M, 2.02 * M, 0.1 * M, 0.1 * M, 0.3 * M, "roof_tile")):
+    failures.append("a pot standing on the roof: expected nothing")
+if not any("come out through the roof" in m
+           for m in through(lambda b: b.box(0.1 * M, 1.6 * M, 0, 1.8 * M, 0.2 * M, 2.15 * M, "mudbrick"))):
+    failures.append("a wall through the roof: expected 'come out through the roof'")
+
+
+def own(b):  # the roof's own faces are left out (a tile or a cloth may dip under the sampled slope)
+    first = b.mark()
+    b.box(1.1 * M, 1.1 * M, 1.9 * M, 0.1 * M, 0.1 * M, 0.3 * M, "roof_tile")
+    b.roof_span(first)
+if through(own):
+    failures.append("the roof's own faces: expected nothing")
 print("\n".join(failures) or "test_checks: all passed")
 sys.exit(1 if failures else 0)

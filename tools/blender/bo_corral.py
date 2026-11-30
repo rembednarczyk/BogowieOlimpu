@@ -312,7 +312,7 @@ def pen(b, rng):
     T = 0.3
     low_wall(b, rng, x0, y0, x1 - x0, "x", 2.4, thick=T, name="pen back")  # the back, under the lean-to
     for xx, out in ((x0, 1), (x1, -1)):  # the sides: high under the lean-to, then low
-        low_wall(b, rng, xx, y0 + T, 1.0, "y", 1.95, thick=T, outward=out)
+        low_wall(b, rng, xx, y0 + T, 1.0, "y", 1.85, thick=T, outward=out)  # its coping under the lean-to (ch. 3 4a)
         low_wall(b, rng, xx, y0 + T + 1.0, y1 - y0 - 2 * T - 1.0, "y", 1.3, thick=T, outward=out)
     gx0, gx1 = GATE
     low_wall(b, rng, x0, y1, gx0 - x0, "x", 1.3, thick=T, outward=-1)  # the front, the gate in it

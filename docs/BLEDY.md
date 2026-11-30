@@ -37,9 +37,9 @@ Priorytet = ważność × zasięg / koszt. S1 zawsze pierwsze.
 
 ### B-038 [S3] Mury i słupy wychodzą przez wygiętą połać dachu
 - Status: naprawione (2026-11-30)
-- Miejsce i liczba wystąpień: kamieniarnia (4 modele: występy muru pod wiatą, białe odpryski kamienia na połaci), zagroda bydła (4 modele: przednie słupy wiaty z mięsem, 5 cm nad połacią).
-- Dowód: zrzut przeglądarki z bliska (właściciel 2026-11-30: „aby nie przebijał przez niego spód”); kontrola `Builder._through_roof` na wszystkich 144 modelach: 8 modeli przed poprawką, 0 po.
-- Test "co dziś pada": `test_checks.py` „a post through the roof”, „a wall through the roof”; kontrola przy eksporcie w `check_props`.
+- Miejsce i liczba wystąpień: kamieniarnia (4 modele: występy muru pod wiatą, białe odpryski kamienia na połaci), zagroda bydła (4 modele: przednie słupy wiaty z mięsem, 5 cm nad połacią; zwieńczenia bocznych murów pod daszkiem nad żłobem), namioty poziomu 1 (4 modele: słupy, widły i drągi przez płótno; tyczki szałasu pasterzy przez skóry, także z daleka), dom poziomu 7 ogrodników (winorośl przez daszek portyku).
+- Dowód: zrzut przeglądarki z bliska (właściciel 2026-11-30: „aby nie przebijał przez niego spód”); kontrola `Builder._through_roof` (od 2026-11-30 na siatce, każdy dach budynku: dachówka, strzecha, płótno, markizy) na wszystkich 144 modelach z bliska i z daleka: 25 widoków przed poprawką, 0 po.
+- Test "co dziś pada": `test_checks.py` (słup i ściana przez dach, słup pod dachem, dzban na dachu, własne ściany dachu); kontrola przy eksporcie w `check_props`.
 - Przyczyna: wysokość muru i słupa liczona z prostej krawędzi połaci, a połać jest wygięta łukiem (`curve`) i nad końcem występu leży niżej; dotychczasowa kontrola dachów patrzyła tylko na ściany innej części domu. Naprawa: występy do stopy szczytu (2,0 m), słupy wiaty pod połacią (2,22 m), reguła STYL-BUDOWLI rozdz. 3 pkt 4a z kontrolą przy eksporcie.
 
 ### B-037 [S3] Agory w przeglądarce w złych kolorach; stoiska w innych kolorach niż przed B-036

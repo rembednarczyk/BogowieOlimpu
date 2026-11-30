@@ -445,7 +445,7 @@ def awning(b, x0, x1, y, z, depth, drop, rng, name="awning", poles=False, pots=4
             px = a0 + (a1 - a0) * u
             sag = 0.03 * math.sin(math.pi * v)
             return (t(px), t(y + 0.04 + (depth - 0.04) * v), t(z + 0.02 - (drop) * v - sag))
-        b.surface(fn, 3 if b.detail else 1, 4 if b.detail else 1, part, stage=0.92, tint=0.6)
+        b.roof_surface(fn, 3 if b.detail else 1, 4 if b.detail else 1, part, block=name, stage=0.92, tint=0.6)
         if b.detail:  # the scalloped hem
             def hem(u, v, a0=a0, a1=a1):
                 px = a0 + (a1 - a0) * u

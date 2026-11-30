@@ -121,6 +121,7 @@ def _awning(b, good, rng):
         b.box(t(x0 - 0.05), t(y - 0.05), t(z - 0.06), t(x1 - x0 + 0.1), t(0.1), t(0.08), "wood", stage=0.45, tint=0.5)
     n = 9 if b.detail else 5
     colour = STRIPES[good]
+    first = b.mark()  # the awning is the stall's roof: nothing under it may come out through it (STYL-BUDOWLI 3.4a)
     for k in range(n):
         xa, xb = x0 + (x1 - x0) * k / n, x0 + (x1 - x0) * (k + 1) / n
         pts = [(xa, back_y - 0.1, back_z + 0.03), (xb, back_y - 0.1, back_z + 0.03), (xb, front_y + 0.12, front_z),
@@ -135,6 +136,10 @@ def _awning(b, good, rng):
             y = front_y + 0.125
             K.plate(b, [(xa, y, front_z), (xb, y, front_z), (xm, y, front_z - 0.14)], (0, 1, 0), 0.006,
                     colour if (k // 2) % 2 == 0 else "linen", stage=0.6, tint=0.5)
+    b.roof_span(first)
+    ya, yb = back_y - 0.1, front_y + 0.12
+    b.roof_points("awning", [(t(x0 + (x1 - x0) * i / 12), t(ya + (yb - ya) * j / 6),
+                              t(back_z + 0.03 + (front_z - back_z - 0.03) * j / 6 + 0.03)) for i in range(13) for j in range(7)])
 @makes("cloth")
 
 

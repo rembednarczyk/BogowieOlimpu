@@ -340,10 +340,24 @@ def shed_roof(b, x, y, w, d, z_low, z_high, rng, falls="s", overhang=0.2, stage=
                    antefix=antefix, sides=(-1,), group=group, sag=0.0, tiles=tiles)
 
 
+def _roof_faces(fn):
+    """A roof builder's faces are the roof's own: the through-the-roof check (bo_asset._through_roof) skips them."""
+    import functools
+
+    @functools.wraps(fn)
+    def wrapped(b, *args, **kw):
+        first = b.mark()
+        out = fn(b, *args, **kw)
+        b.roof_span(first)
+        return out
+    return wrapped
+
+
 ROOF_STEEP = 1.4  # the town's style (R-018): gable roofs a good deal steeper than the plans' rise
 EAVE = 0.34  # the gable roofs' eaves (owner, 2026-11-28: deep, with a strong shadow under them)
 
 
+@_roof_faces
 def tiled_roof(b, x, y, w, d, z, rise, rng, along_x=True, overhang=0.35, stage=(0.65, 0.95), gable="plaster",
                antefix=False, sides=(-1, 1), group="main", sag=0.08, curve=None, steep=None,
                tiles="roof_tile"):
@@ -378,9 +392,9 @@ def tiled_roof(b, x, y, w, d, z, rise, rng, along_x=True, overhang=0.35, stage=(
     pts = []
     for side in sides:
         n = _roof_normal(span, rise, along_x, side)
-        for ia in range(11):
-            for jf in range(8):
-                p = rp(side, run_len * ia / 10, jf / 7)
+        for ia in range(21):  # every 5 % of the run and 1/14 up the slope (the through-the-roof check reads them)
+            for jf in range(15):
+                p = rp(side, run_len * ia / 20, jf / 14)
                 pts.append(tuple(t(p[k] + n[k] * 0.03) for k in range(3)))
     b.roof_points(group, pts)
 
@@ -663,6 +677,7 @@ def _thatch_courses(b, x0, y0, x1, y1, z, rise, hip, along_x, rng, s0, s1, cours
 
 
 @makes("reed")
+@_roof_faces
 def thatch_roof(b, x, y, w, d, z, rise, rng, hip=0.3, along_x=True, overhang=0.35, stage=(0.65, 0.95), layers=5):
     """Thatch: layers of bundles, each a little smaller and higher, a ragged edge of straw at the eaves."""
     s0, s1 = stage
@@ -949,6 +964,7 @@ def blossom(b, p, r, colour, stage=0.95, tint=0.5):
 
 
 @finishing
+@_roof_faces
 def chimney_pot(b, x, y, z, rng, scale=1.0, stage=0.8):
     """A terracotta smoke pot on the ridge (metres; z the ridge top): a squat plastered base sunk into the
     tiles, a round-bellied pot drawn up to a narrow neck, a little hat on three legs to keep the rain out.
@@ -1303,6 +1319,7 @@ def woodpile(b, x, y, rng, along_x=True, length=0.9, depth=0.42, height=0.55, st
         b.obox((t(bx), t(by), t(0.34)), (t(0.05), 0, 0), (0, t(0.012), 0), (0, 0, t(0.04)), "iron", stage=stage)
 
 
+@_roof_faces
 def acroteria(b, x, y, w, d, z, rise, overhang, size=0.34):
     """Palmettes on the gable's apex and its corners (a roof along x, its eaves at z, its apex rise over them)."""
     for gx in (x - overhang, x + w + overhang):
