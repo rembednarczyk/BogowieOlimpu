@@ -465,9 +465,9 @@ def story(b, rng, name):
                         tint=0.4, smooth=1 if b.detail else 0)
     elif name == "calf":
         b.prop("corner cow", t(5.65), t(6.05), 0, t(7.95), t(6.83), t(1.4))
-        cattle(b, 6.45, 6.44, coat="cattle_fawn", kind="cow")
+        cattle(b, 6.45, 6.44, s=PEN_SCALE, coat="cattle_fawn", kind="cow")
         b.prop("calf", t(5.75), t(6.93), 0, t(7.05), t(7.47), t(0.85))
-        cattle(b, 6.55, 7.2, ang=math.pi, s=0.55, coat="cattle_fawn", kind="calf")
+        cattle(b, 6.55, 7.2, ang=math.pi, s=0.5, coat="cattle_fawn", kind="calf")
     else:  # yoke
         # The plough: a curved stock and beam of wood, an iron share; laid on its side on the grass.
         b.prop("plough", t(5.6), t(6.6), 0, t(7.6), t(6.95), t(0.35))

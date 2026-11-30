@@ -553,6 +553,10 @@ func _process(_d: float) -> bool:
 		coats_seen[game._model_name("cattle", 0, cid)] = true
 	check(coats_seen.size() == 3, "the cows come in three coats")
 	check("corral" in game.DOOR_TO_ROAD, "the corral's door looks at the road")
+	var meat_u: int = (game.STORE_GOODS.find("meat") + 1) * 5
+	check(game.corral_slots(2, 0) == Vector4(meat_u + 2, 0, 0, 0), "an empty pen: no cow, no hay, the beef as crates")
+	check(int(game.corral_slots(0, 2).y) == meat_u + 2 and int(game.corral_slots(5, 7).y) == meat_u + 3,
+		"the pen holds the cows ready for slaughter, at most 3 (slot 2)")
 	# The carding shed and its sheep (ch. 32): stories, far views, ruins, loops; bales of fleece, the sheep's fleece.
 	for story in game.BUILDING_STORIES["carding_shed"]:
 		var cname: String = "carding_shed_" + story

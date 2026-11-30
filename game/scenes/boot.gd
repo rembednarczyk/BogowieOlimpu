@@ -1039,6 +1039,14 @@ static func crate_slots(good: String, loads: int) -> Vector4:
 	var high := u + 1 if loads >= 5 else 0
 	return Vector4(low | (high << 8), 0, 0, 0)
 
+# The corral (docs/STYL-BUDOWLI.md ch. 34): the haunches of beef as crate_slots (slot 0 loads 1-4, slot 1 the
+# fifth) and the cows held in the pen, 0-3, each with its hay (slot 2; gdext `penned`).
+static func corral_slots(loads: int, penned: int) -> Vector4:
+	var v := crate_slots("meat", loads)
+	var n := clampi(penned, 0, 3)
+	v.y = (STORE_GOODS.find("meat") + 1) * 5 + n if n > 0 else 0
+	return v
+
 # The growers' lodge's baskets (docs/STYL-BUDOWLI.md ch. 29): olives and grapes apart (husbandry.cpp, 100 units a
 # load, up to 5 each): olives slot 0 loads 1-4 and slot 1 the fifth, grapes slots 2 and 3.
 static func growers_slots(units: Dictionary) -> Vector4:
@@ -1295,8 +1303,8 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 		mi.set_instance_shader_parameter("store", crate_slots("fleece", int(b["output_loads"])))
 	if b.has("fleece") and b.get("type", "") == "goat":  # its udder, milked or full
 		mi.set_instance_shader_parameter("store", goat_slots(float(b["fleece"])))
-	if b.has("output_loads") and b.get("type", "") == "corral":  # its haunches of beef in the shade (up to 5)
-		mi.set_instance_shader_parameter("store", crate_slots("meat", int(b["output_loads"])))
+	if b.has("output_loads") and b.get("type", "") == "corral":  # its haunches of beef, its cows in the pen
+		mi.set_instance_shader_parameter("store", corral_slots(int(b["output_loads"]), int(b.get("penned", 0))))
 	if b.has("output_loads") and b.get("type", "") == "dairy":  # its pairs of cheese wheels (up to 5)
 		mi.set_instance_shader_parameter("store", crate_slots("cheese", int(b["output_loads"])))
 	if b.has("ripeness") and b.get("type", "") in ["orange_tree", "olive_tree", "grapevine"]:  # its fruit

@@ -338,7 +338,8 @@ func _build_view() -> void:
 			node.cam.size = 9.0
 			node._place_camera()
 	elif build_view == 33:  # corrals and cattle (tools/blender/bo_corral.py, docs/STYL-BUDOWLI.md ch. 34): the three
-		# stories with 1, 3 and 5 haunches of beef at three moments of the loop, far views, ruins; the cattle in their
+		# stories with 1, 3 and 5 haunches of beef and 1, 2 and 3 cows in the pen at three moments of the loop, far
+		# views, ruins; the cattle in their
 		# three coats and the bull, close and far
 		node.ui.visible = false
 		var ostories := ["hera", "calf", "yoke"]
@@ -353,7 +354,7 @@ func _build_view() -> void:
 				node.add_child(mi)
 				node._set_look(mi, {"age_days": 40, "workers": 25})
 				if row < 2:
-					mi.set_instance_shader_parameter("store", node.crate_slots("meat", [1, 3, 5][i]))
+					mi.set_instance_shader_parameter("store", node.corral_slots([1, 3, 5][i], [1, 2, 3][i]))
 					mi.set_instance_shader_parameter("loop_at", [0.4, 1.2, 2.6][i])
 		var coats := ["cattle_brown", "cattle_black", "cattle_fawn", "cattle_bull"]
 		for k in 8:

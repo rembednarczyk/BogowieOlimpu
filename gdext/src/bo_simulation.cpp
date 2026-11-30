@@ -1184,6 +1184,22 @@ Array BoSimulation::get_buildings() const {
             d["output_loads"] = static_cast<int64_t>(b.producer->output_loads);
             d["input_loads"] = static_cast<int64_t>(b.producer->input_loads);
             d["fruit_units"] = counts(b.producer->units);
+            if (b.type == "corral") {  // the head held in the pen, 0-3 (presentation: a cow at each place of the
+                // manger, its hay with it, docs/STYL-BUDOWLI.md ch. 34). The reference holds up to 3 head in the
+                // corral (S-008 eZeus ecorral.cpp); our core slaughters a head where it grazes (husbandry.cpp,
+                // L-132), so the pen shows the herd's grown heads ready for slaughter, not the bull [ZAŁOŻENIE].
+                int penned = 0;
+                bool first = true;  // the bull: the first head of the corral by id
+                for (const auto& [oid, o] : sim_->state().city.buildings.items) {
+                    if (o.animal && o.animal->shed == id) {
+                        if (!first && o.animal->days_to_ready == 0) {
+                            ++penned;
+                        }
+                        first = false;
+                    }
+                }
+                d["penned"] = std::min(penned, 3);
+            }
             // A fishery's boat (wildlife.cpp, Z:47): 0 being built, 1 moored at the fishery, 2 out fishing
             // (presentation: the boat on its stocks or by the jetty, docs/STYL-BUDOWLI.md ch. 25).
             const auto bp = catalog_->production.find(b.type);
