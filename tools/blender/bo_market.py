@@ -1171,6 +1171,16 @@ def _ear_of_wheat(cx, cy, ang, length=0.2, width=0.085):
     return pts
 
 
+def _leaf(cx, cy, ang, length, width):
+    """A narrow leaf's outline, pointed at both ends, along `ang` (rad from up), centred on (cx, cy)."""
+    pts = []
+    for k in range(16):
+        a = 2 * math.pi * k / 16
+        u, v = math.sin(a) * width / 2 * abs(math.sin(a)) ** 0.3, math.cos(a) * length / 2
+        pts.append((cx + u * math.cos(ang) - v * math.sin(ang), cy + u * math.sin(ang) + v * math.cos(ang)))
+    return pts
+
+
 def _stroke(pts, w):
     """A line of width w along the points (a strap, an edge, a strand), as quads."""
     quads = []
@@ -1233,16 +1243,66 @@ def _sign(good):
             curl = [(cx - 0.02, cy), (cx - 0.01, cy + 0.015), (cx + 0.01, cy + 0.012), (cx + 0.015, cy - 0.005)]
             pieces += [("sky_cloth", q, 2) for q in _stroke(_smooth(curl, 2, closed=False), 0.006)]
         return pieces
-    if good == "olive_oil":  # an amphora
-        prof = [(0.02, -0.24), (0.06, -0.17), (0.11, -0.06), (0.12, 0.03), (0.08, 0.11), (0.035, 0.15), (0.035, 0.21),
-                (0.055, 0.24)]
-        outline = prof + [(-r, v) for r, v in reversed(prof)]
-        return [("dark_cloth", outline)]
-    if good == "wine":  # a bunch of grapes under a leaf
-        pieces = [("leaf_cloth", [(-0.12, 0.2), (0.0, 0.14), (0.12, 0.2), (0.0, 0.27)])]
-        for row, n in enumerate((4, 3, 3, 2, 1)):
+    if good == "olive_oil":  # an amphora of oil and a sprig of olive (owner 2026-11-30: "w tej stylistyce oliwę"):
+        # the jar's smooth body with two handles, black bands and a meander on its shoulder; the sprig's narrow
+        # leaves and black olives at its side; each shape edged dark
+        ox = -0.05
+        prof = [(0.03, -0.25), (0.045, -0.22), (0.08, -0.14), (0.112, -0.04), (0.12, 0.03), (0.1, 0.09), (0.062, 0.125),
+                (0.036, 0.15), (0.032, 0.2), (0.05, 0.214), (0.05, 0.236)]
+        jar = _smooth([(ox + r, v) for r, v in prof[1:-2]], 2, closed=False)
+        jar = [(ox + prof[0][0], prof[0][1])] + jar + [(ox + r, v) for r, v in prof[-2:]]
+        jar = jar + [(2 * ox - x, v) for x, v in reversed(jar)]
+        pieces = [("dark_cloth", _grow(jar, 0.014)), ("bronze_cloth", jar, 1)]
+        for sd in (-1, 1):  # the handles, from the neck out and down to the shoulder
+            h = _smooth([(ox + sd * 0.035, 0.19), (ox + sd * 0.085, 0.2), (ox + sd * 0.1, 0.15), (ox + sd * 0.09, 0.1)], 3,
+                        closed=False)
+            pieces += [("dark_cloth", q) for q in _stroke(h, 0.034)]
+            pieces += [("bronze_cloth", q, 1.5) for q in _stroke(h, 0.014)]
+        for v in (0.065, 0.02):  # the bands round the shoulder
+            w = math.sqrt(max(0.0, 0.118 ** 2 - (v - 0.03) ** 2 * 1.2)) - 0.012
+            pieces += [("dark_cloth", q, 2) for q in _stroke([(ox - w, v), (ox + w, v)], 0.01)]
+        meander = []
+        for k in range(7):  # a running meander between them
+            x0 = ox - 0.08 + k * 0.024
+            meander += [(x0, 0.03), (x0, 0.055), (x0 + 0.014, 0.055), (x0 + 0.014, 0.038), (x0 + 0.024, 0.038)]
+        pieces += [("dark_cloth", q, 2) for q in _stroke(meander, 0.005)]
+        branch = _smooth([(0.2, -0.2), (0.17, -0.08), (0.15, 0.04), (0.13, 0.16), (0.1, 0.24)], 3, closed=False)
+        pieces += [("dark_cloth", q, 1) for q in _stroke(branch, 0.014)]
+        for k, (f, sd) in enumerate(((0.15, 1), (0.3, -1), (0.45, 1), (0.6, -1), (0.75, 1), (0.9, -1))):
+            px, py = branch[int(f * (len(branch) - 1))]
+            ang = sd * 0.9 + 0.15
+            leaf = _leaf(px - math.sin(ang) * 0.05, py + math.cos(ang) * 0.05, ang, 0.1, 0.032)
+            pieces += [("dark_cloth", _grow(leaf, 0.009)), ("leaf_cloth", leaf, 1)]
+        for cx, cy in ((0.19, -0.05), (0.205, -0.085), (0.12, 0.09)):  # the olives
+            olive = _circle(cx, cy, 0.022, 10)
+            pieces += [("dark_cloth", _grow(olive, 0.006), 1.2), ("black_cloth", olive, 1.5)]  # over the leaves
+        return pieces
+    if good == "wine":  # a bunch of grapes under a vine leaf (owner 2026-11-30: "w tej stylistyce winogrona"): the
+        # berries heaped in a hanging bunch on its stalk, the leaf's five lobes with its veins, a curling tendril;
+        # each shape edged dark
+        pieces = []
+        stalk = _smooth([(0.0, 0.2), (0.01, 0.15), (0.0, 0.1)], 3, closed=False)
+        pieces += [("dark_cloth", q) for q in _stroke(stalk, 0.03)]
+        leaf = []
+        for k in range(60):  # five lobes, a notch where the stalk joins
+            a = 2 * math.pi * k / 60
+            r = 0.1 * (0.72 + 0.28 * abs(math.cos(2.5 * a))) * (0.75 if abs(math.sin(a / 2)) < 0.12 else 1.0)
+            leaf.append((-0.09 + r * math.sin(a), 0.16 + r * math.cos(a) * 0.85))
+        pieces += [("dark_cloth", _grow(leaf, 0.012)), ("leaf_cloth", leaf, 1)]
+        for a in (-1.2, -0.6, 0.0, 0.6, 1.2):  # its veins from the stalk's notch
+            pieces += [("dark_cloth", q, 2) for q in _stroke([(-0.09, 0.075), (-0.09 + 0.08 * math.sin(a + 3.14),
+                                                                                0.16 - 0.07 * math.cos(a + 3.14))], 0.006)]
+        tendril = [(0.03 + 0.04 * math.cos(q) * (1 - q / 14), 0.2 + 0.04 * math.sin(q) * (1 - q / 14) + q * 0.004)
+                   for q in [i * 0.5 for i in range(14)]]
+        pieces += [("dark_cloth", q, 2) for q in _stroke(tendril, 0.007)]
+        berries = []
+        for row, n in enumerate((5, 5, 4, 4, 3, 2, 1)):  # the bunch, broad under the stalk, to a point
             for k in range(n):
-                pieces.append(("linen", _circle((k - (n - 1) / 2) * 0.07, 0.1 - row * 0.065, 0.034, 8)))
+                berries.append(((k - (n - 1) / 2) * 0.058 + (0.012 if row % 2 else 0.0), 0.08 - row * 0.05))
+        for cx, cy in berries:
+            pieces.append(("dark_cloth", _circle(cx, cy, 0.036, 12), 1.2))  # the bunch over the leaf
+        for cx, cy in berries:
+            pieces.append(("linen", _circle(cx, cy, 0.026, 12), 1.5))
         return pieces
     if good == "armor":  # a Corinthian helmet side on, facing right (owner 2026-11-30: "popracuj nad hełmem")
         # One sheet of bronze: the crown, the brow, the long nose guard; the mouth's gap behind it, the cheek piece
@@ -1318,7 +1378,7 @@ def _banner(b, good):
             if not b.detail:  # the far view: the figure's outline, every third point, without its details
                 if layer and layer[0] >= 2:  # the fine detail (2) goes; the edge (0) and the fills (1, 1.5) stay
                     continue
-                outline = outline[::3] if len(outline) > 12 else outline
+                outline = outline[::3] if len(outline) > 40 else outline
             off = 0.02 + 0.006 * (layer[0] if layer else 0)  # off the cloth (whose swell, Builder._wonk, differs from
             # the figure's a little); a detail (an eye, a mane) sewn over the figure
             pts = []
