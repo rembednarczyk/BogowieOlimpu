@@ -39,17 +39,27 @@ def berry(b, x, y, z, r, part, tint=0.5, sides=6, rings=3):
 
 
 def bunch(b, x, y, z_top, h, part, rng, tint=None):
-    """A bunch of grapes hanging from z_top (m): a cone of berries, bumpy, and its short stalk."""
+    """A bunch of grapes hanging from z_top (m): its berries in rings, wide at the top, one at the tip, and its short
+    stalk (from afar one bumpy cone)."""
     w = h * 0.45
     tint = tint if tint is not None else rng.uniform(0.3, 0.7)
-    ph = rng.uniform(0, 6.28)
-    b.lathe(t(x), t(y), t(z_top - h), [(t(0.0), 0), (t(w * 0.35), t(h * 0.12)), (t(w * 0.8), t(h * 0.45)),
-                                       (t(w), t(h * 0.75)), (t(w * 0.7), t(h * 0.95)), (t(0.0), t(h))], part,
-            sides=10 if b.detail else 5, stage=0.97, tint=tint,
-            shape=(lambda a, ph=ph: 1.0 + 0.12 * math.sin(5 * a + ph) * math.sin(3 * a)) if b.detail else None)
-    if b.detail:
-        b.tube_path([(t(x), t(y), t(z_top - 0.01)), (t(x), t(y), t(z_top + 0.04))], t(0.004), "bark", sides=3,
-                    stage=0.96)
+    if not b.detail:
+        b.lathe(t(x), t(y), t(z_top - h), [(t(0.0), 0), (t(w * 0.8), t(h * 0.45)), (t(w), t(h * 0.75)), (t(0.0), t(h))],
+                part, sides=5, stage=0.97, tint=tint)
+        return
+    r = max(0.009, h * 0.11)
+    layers = max(2, int(round(h / (1.7 * r))))
+    for i in range(layers):
+        f = i / max(layers - 1, 1)
+        ring = w * (1.0 - 0.85 * f) - r * 0.6
+        n = 1 if ring < r * 0.6 else max(3, int(round(2 * math.pi * ring / (1.9 * r))))
+        a0 = rng.uniform(0, 6.28)
+        for k in range(n):
+            a = a0 + 2 * math.pi * k / n
+            rr = 0.0 if n == 1 else ring
+            berry(b, x + rr * math.cos(a), y + rr * math.sin(a), z_top - r * 1.15 - f * (h - 2.3 * r) - r * 1.15, r,
+                  part, tint=min(1.0, max(0.0, tint + rng.uniform(-0.15, 0.15))), sides=5, rings=2)
+    b.tube_path([(t(x), t(y), t(z_top - 0.01)), (t(x), t(y), t(z_top + 0.04))], t(0.004), "bark", sides=3, stage=0.96)
 
 
 @makes("food", "reed")
@@ -334,7 +344,7 @@ def grapevine(b, rng):
         b.store, b.store_good = (0, stage, 1), False
         if stage == 0:
             continue
-        for k, sx in enumerate(spots if b.detail else spots[::2]):
+        for k, sx in enumerate(spots[::2] if b.detail else spots[::3]):  # 6 bunches along the arms
             side = 0.09 if k % 2 else -0.09
             bx, by = sx + 0.05, y + side
             if stage == 1:  # flowers: small pale clusters
