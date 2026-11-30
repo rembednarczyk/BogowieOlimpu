@@ -35,6 +35,13 @@ Priorytet = ważność × zasięg / koszt. S1 zawsze pierwsze.
 
 ## Naprawione
 
+### B-037 [S3] Agory w przeglądarce w złych kolorach; stoiska w innych kolorach niż przed B-036
+- Status: naprawione (2026-11-30)
+- Miejsce i liczba wystąpień: przeglądarka domów, 6 złożonych modeli agor (plac ze stoiskami, 3 historie, zwykła i wielka) z ruinami; w grze 15 modeli stoisk.
+- Dowód: pliki agor w przeglądarce z 2026-11-29 17:05, paleta 128 od 22:56 (695c3d3): indeksy z palety 64 czytane jako 128 dawały inne kolory. Porównanie ściana po ścianie modeli sprzed 695c3d3 i po (kolor z palety i odcień, najbliższa ściana do 3 cm, 100 % powierzchni dopasowane): znaki na proporcach ciemne drewno → ciemne płótno, brąz → szafranowe płótno, ziarno → szafranowe płótno, liście → zielone płótno; pióropusze czarna glazura → ciemne płótno; wstążki czerwony kwiat → płótno; podściółka ziarno → siano; oliwki liście → oliwka; środek kwiatu ochra → czerwony kwiat.
+- Test "co dziś pada": porównanie kolorów (skrypt porównania w raporcie) daje 0 różnic na wszystkich stoiskach i placach.
+- Przyczyna: złożone agory w przeglądarce nie zostały przebudowane po zmianie palety; w B-036 materiały zmieniono według rzeczy razem z kolorem. Naprawa: materiały tego samego rodzaju w kolorach sprzed zmiany (`black_cloth`, `bronze_cloth`, `wheat_cloth`, `leaf_cloth`, `scarlet_cloth`, `straw`, `green_olive`, `flower_ochre`; `dark_cloth` w kolorze `dark_wood`), agory w przeglądarce złożone od nowa.
+
 ### B-036 [S2] Materiał wybrany dla koloru: zła fizyka elementów i brak płócien w liście miękkich
 - Status: naprawione (2026-11-29, polecenie właściciela: „sprawdźmy wstecz, czy wszystkie budynki mają zdefiniowane materiały gęstości etc”, potem „napraw zgodnie z rekomendacją”)
 - Miejsce i liczba wystąpień: 78 miejsc w `tools/blender/*.py` (71 z wywołań i 7 w listach i zmiennych, pełna lista: audyt w raporcie sesji), w tym drzwi i okiennice wszystkich budynków z otworami (`bo_detail.py` `_openings`: powłoka tynku `blue_paint` lub `ochre` bez muru pod nią, w upadku wiązana jak mur), antefiksy i akroteria (`palmette`: `ochre` zamiast terakoty), żar (farba i kwiat), winogrona (`blue_paint`), cebula i marchew (`ochre`), barwiona wełna (`DYES`: farby i kwiaty), sól (`linen`), solanka i garbnik (`oil`), podściółka (`grain`), kosze plecione (`hay`, 80 kg/m³), gąbki (`ochre`). Osobno: płótno szafranowe i purpurowe nie były w liście `soft` shadera (nie rwały się przy uszkodzeniu i pożarze).

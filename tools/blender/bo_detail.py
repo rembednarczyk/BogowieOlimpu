@@ -824,9 +824,9 @@ def sack(b, x, y, scale=1.0, stage=0.9, rng=None, name="sack", z=0.0, part="line
 
 @makes("food")
 @finishing
-def basket(b, x, y, produce, scale=1.0, stage=0.9, rng=None, name="basket", z=0.0):
+def basket(b, x, y, produce, scale=1.0, stage=0.9, rng=None, name="basket", z=0.0, part=None):
     """A woven basket of produce (onions, figs, carrots' tops): ribs round its side, a rolled rim, the fruit
-    heaped above it."""
+    heaped above it; `part` the fruit's material where it is not the produce's own (the agora's green olives)."""
     h, r = 0.26 * scale, 0.24 * scale
     b.prop(name, t(x - r * 1.1), t(y - r * 1.1), t(z), t(x + r * 1.1), t(y + r * 1.1), t(z + h + 0.12))
     if not b.detail:
@@ -837,6 +837,7 @@ def basket(b, x, y, produce, scale=1.0, stage=0.9, rng=None, name="basket", z=0.
     b.lathe(t(x), t(y), t(z + h - 0.01), [(t(r * 1.03), 0), (t(r * 1.06), t(0.015)), (t(r * 1.03), t(0.03))], "wood", sides=36,
             stage=stage, tint=0.4)
     colour = {"onions": "onion", "figs": "grape", "carrots": "carrot", "olives": "olive"}[produce]  # their own (R-019)
+    colour = part or colour
     n = 9 if produce != "olives" else 16
     for i in range(n):  # the heap: small round bodies
         a = 2 * math.pi * i / n + (rng.uniform(0, 0.4) if rng else 0)
@@ -899,7 +900,7 @@ def blossom(b, p, r, colour, stage=0.95, tint=0.5):
     """A small open flower at p (metres): five round petals in a shallow cup, a yellow heart."""
     x, y, z = p
     b.lathe(t(x), t(y), t(z), [(t(r * 0.15), 0), (t(r), t(r * 0.35)), (t(r * 0.25), t(r * 0.4))], colour, sides=10,
-            stage=stage, tint=tint, top="flower_yellow" if colour != "flower_yellow" else "flower_red",
+            stage=stage, tint=tint, top="flower_yellow" if colour != "flower_yellow" else "flower_ochre",
             shape=lambda a: 0.62 + 0.38 * abs(math.cos(2.5 * a)))
 
 

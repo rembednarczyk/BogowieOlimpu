@@ -429,7 +429,7 @@ def _goods_oil(b, rng, g):
             _oil_spill(b, g, x + 0.02, y - 0.25)
         spot = g.put("west", 0.2)
         if spot:
-            D.basket(b, spot[0], spot[1], "olives", scale=0.7, rng=rng, z=Z0, name="olives")
+            D.basket(b, spot[0], spot[1], "olives", scale=0.7, rng=rng, z=Z0, name="olives", part="green_olive")
 
 
 def _goods_wine(b, rng, g):
@@ -784,7 +784,7 @@ def _goods_armor(b, rng, g):
     swords hung from the awning; sheaves of spears in wooden holders at the counter's ends; a heap of helmets and
     greaves just brought in at the back; an anvil and hammer by the back post."""
     x0, y0, x1, y1 = COUNTER
-    crests = ("cloth", "linen", "saffron_cloth", "cloth", "dark_cloth")
+    crests = ("cloth", "linen", "saffron_cloth", "cloth", "black_cloth")
     with D.goods(b, "armor"):
         for i in range(7):
             cx = x0 + 0.25 + i * 0.42 + g.rng.uniform(-0.04, 0.04)
@@ -1035,9 +1035,9 @@ def _sign(good):
         for k in range(4):
             v = -0.08 + k * 0.07
             for s in (-1, 1):
-                pieces.append(("saffron_cloth", [(s * 0.005, v - 0.03), (s * 0.05, v + 0.0), (s * 0.06, v + 0.05),
+                pieces.append(("wheat_cloth", [(s * 0.005, v - 0.03), (s * 0.05, v + 0.0), (s * 0.06, v + 0.05),
                                          (s * 0.015, v + 0.02)]))
-        pieces.append(("saffron_cloth", [(-0.02, 0.2), (0.0, 0.16), (0.02, 0.2), (0.0, 0.28)]))
+        pieces.append(("wheat_cloth", [(-0.02, 0.2), (0.0, 0.16), (0.02, 0.2), (0.0, 0.28)]))
         return pieces
     if good == "fleece":  # a sheep: its woolly body, a dark head, four legs
         pieces = [("linen", _circle(-0.03, 0.02, 0.14, 12))]
@@ -1053,13 +1053,13 @@ def _sign(good):
         outline = prof + [(-r, v) for r, v in reversed(prof)]
         return [("dark_cloth", outline)]
     if good == "wine":  # a bunch of grapes under a leaf
-        pieces = [("sage_cloth", [(-0.12, 0.2), (0.0, 0.14), (0.12, 0.2), (0.0, 0.27)])]
+        pieces = [("leaf_cloth", [(-0.12, 0.2), (0.0, 0.14), (0.12, 0.2), (0.0, 0.27)])]
         for row, n in enumerate((4, 3, 3, 2, 1)):
             for k in range(n):
                 pieces.append(("linen", _circle((k - (n - 1) / 2) * 0.07, 0.1 - row * 0.065, 0.034, 8)))
         return pieces
     if good == "armor":  # a crested helmet, side on
-        return [("saffron_cloth", [(-0.13, -0.16), (-0.13, 0.03), (-0.08, 0.12), (0.0, 0.15), (0.09, 0.11), (0.13, 0.02),
+        return [("bronze_cloth", [(-0.13, -0.16), (-0.13, 0.03), (-0.08, 0.12), (0.0, 0.15), (0.09, 0.11), (0.13, 0.02),
                             (0.13, -0.05), (0.05, -0.05), (0.05, -0.16)]),
                 ("linen", [(-0.16, 0.16), (-0.05, 0.25), (0.08, 0.24), (0.15, 0.13), (0.0, 0.17)])]
     # a horse's head, side on, facing the road
@@ -1116,7 +1116,7 @@ def _story(b, good, story, rng):
             b.tube_path(pts, t(0.035), "leaves", sides=6, stage=0.95, tint=0.5)
         for k in range(4):
             x = 0.3 + 3.4 * k / 3
-            for s, part in ((-1, "cloth"), (1, "saffron_cloth")):
+            for s, part in ((-1, "scarlet_cloth"), (1, "saffron_cloth")):
                 b.box(t(x + s * 0.03 - 0.01), t(1.67), t(Z0 + 1.55), t(0.02), t(0.01), t(0.4), part, stage=0.95)
 
 

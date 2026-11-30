@@ -30,8 +30,8 @@ def _scatter(rng, w, d, n, margin):
     return pts
 
 
-BED = {"wheat": "grain", "carrots": "carrot", "onions": "onion", "cheese": "hay", "fish": "fish",
-       "urchins": "urchin", "pork": "hay", "meat": "hay", "oranges": "orange_fruit"}  # cheese and meat lie on straw
+BED = {"wheat": "grain", "carrots": "carrot", "onions": "onion", "cheese": "straw", "fish": "fish",
+       "urchins": "urchin", "pork": "straw", "meat": "straw", "oranges": "orange_fruit"}  # cheese and meat lie on straw
 
 
 @makes("food")
@@ -80,7 +80,7 @@ def strip(b, food, x, y, z, w, d, rng):
                    stage=0.99, tint=rng.uniform(0.3, 0.8))
         return
     if food in ("meat", "pork"):  # joints and hams on a bed of straw
-        b.box(t(x + 0.02), t(y + 0.02), t(z), t(w - 0.04), t(d - 0.04), t(0.02), "hay", stage=0.99)
+        b.box(t(x + 0.02), t(y + 0.02), t(z), t(w - 0.04), t(d - 0.04), t(0.02), "straw", stage=0.99)
         n = max(1, int(d / 0.3))
         part = "meat" if food == "meat" else "pork"
         for i in range(n):

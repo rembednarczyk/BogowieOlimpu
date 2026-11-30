@@ -99,7 +99,7 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("painted_wood", (0.22, 0.52, 0.56)),  # teal-painted boards: doors and shutters (the colour of blue_paint)
     ("painted_wood_ochre", (0.88, 0.56, 0.26)),  # ochre-painted boards: shutters (the colour of ochre)
     ("wool", (0.90, 0.85, 0.72)),  # raw wool and fleeces (the colour of linen)
-    ("dark_cloth", (0.20, 0.16, 0.14)),  # dark-dyed wool, horsehair: a helmet's crest, a banner's cut-out
+    ("dark_cloth", (0.36, 0.25, 0.16)),  # dark-dyed cloth: a banner's cut-out (the colour of dark_wood, as before B-036)
     ("red_paint", (0.78, 0.26, 0.20)),  # red paint: a frieze on a wall, bands on a pot (the colour of cloth)
     ("sponge", (0.88, 0.56, 0.26)),  # sea sponges, dried (the colour of ochre)
     ("black_paint", (0.12, 0.11, 0.10)),  # black paint on wood: an eye's outline on a boat's bow
@@ -110,6 +110,16 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("olive_leaves", (0.55, 0.62, 0.46)),  # olive leaves: grey-green, silver below
     ("olive_ripe", (0.24, 0.16, 0.20)),  # a ripe olive: purple-black
     ("grape_unripe", (0.58, 0.68, 0.32)),  # grapes not yet ripe: green
+    # The agoras' colours as before B-036 (owner 2026-11-30: "dokładnie takie jak przed zmianą mappingu"): the same
+    # colours in materials of the right kind
+    ("black_cloth", (0.16, 0.12, 0.10)),  # black-dyed horsehair: a helmet's crest (the colour of black_glaze)
+    ("bronze_cloth", (0.66, 0.48, 0.24)),  # cloth dyed bronze: a helmet cut out on a banner (the colour of bronze)
+    ("wheat_cloth", (0.90, 0.76, 0.40)),  # cloth dyed wheat-yellow: kernels on a banner (the colour of grain)
+    ("leaf_cloth", (0.38, 0.58, 0.26)),  # cloth dyed leaf-green: a vine leaf on a banner (the colour of leaves)
+    ("scarlet_cloth", (0.90, 0.30, 0.34)),  # scarlet ribbons on a garland (the colour of flower_red)
+    ("straw", (0.90, 0.76, 0.40)),  # threshed straw: a bed under cheese and meat (the colour of grain)
+    ("green_olive", (0.38, 0.58, 0.26)),  # green olives fresh from the tree, on a stall (the colour of leaves)
+    ("flower_ochre", (0.88, 0.56, 0.26)),  # a yellow flower's heart (the colour of ochre, as before B-036)
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 
