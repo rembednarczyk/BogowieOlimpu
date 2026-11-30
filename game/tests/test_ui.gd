@@ -535,6 +535,24 @@ func _process(_d: float) -> bool:
 	check(game.sheep_slots(0.0) == Vector4(6, 0, 0, 0) and game.sheep_slots(0.5) == Vector4(11, 0, 0, 0)
 		and game.sheep_slots(1.0) == Vector4(16, 0, 0, 0), "the sheep shorn, half grown, in full fleece")
 	check("carding_shed" in game.DOOR_TO_ROAD, "the carding shed's door looks at the road")
+	# Sheep stroll about their tile, each its own way by its id, always the same way for the same id and time.
+	var p1: Vector3 = game.sheep_pose(41, 12.5)
+	check(p1 == game.sheep_pose(41, 12.5), "a sheep's stroll is the same for the same id and time")
+	var heads := {}
+	var near := true
+	for sid in range(1, 40):
+		for k in 30:
+			var q: Vector3 = game.sheep_pose(sid, k * 1.7)
+			near = near and absf(q.x) <= 0.36 and absf(q.y) <= 0.36
+			if k == 0:
+				heads[snappedf(q.z, 0.01)] = true
+	check(near, "a sheep keeps within 0.35 tile of its tile's middle")
+	check(heads.size() > 20, "the sheep face many ways (%d headings of 39)" % heads.size())
+	var moved := false
+	for k in 60:
+		moved = moved or Vector2(game.sheep_pose(7, k * 0.5).x, game.sheep_pose(7, k * 0.5).y).distance_to(
+			Vector2(game.sheep_pose(7, 0.0).x, game.sheep_pose(7, 0.0).y)) > 0.15
+	check(moved, "a sheep walks from one grazing spot to the other")
 	# The winery (ch. 31): stories, far views, ruins, the loop; grapes in, wine out.
 	for story in game.BUILDING_STORIES["winery"]:
 		var wname: String = "winery_" + story

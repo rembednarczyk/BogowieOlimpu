@@ -107,6 +107,10 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
 - Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).
 
+### 2026-11-30: Spacer i obrót owiec
+- Polecenie właściciela: „Kierunek owiec: losowy obrót oraz spacer owcy po identyfikatorze w grze”.
+- Decyzja wykonawcza: `boot.gd` `sheep_pose(id, sekundy)`: dwa miejsca skubania i cykl z identyfikatora, przejście między nimi, obrót w stronę marszu; model owcy ustawiany co klatkę (`sheep_models`). Tylko prezentacja, symulacja i jej hash bez zmian. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 32 pkt 7.
+
 ### 2026-11-30: Zgrzeblarnia i owca
 - Polecenie właściciela: „następny budynek”; wybór: „Gręplarnia (Recommended)” (w danych: zgrzeblarnia, Carding Shed).
 - Decyzja wykonawcza: `tools/blender/bo_carding.py`: magazyn pod strzechą, zagroda z plecionek z owcą strzyżoną nożycami, ława z zgrzebłami; pętla nożyc i zgrzebła; bele runa według `output_loads` (`crate_slots("fleece")`); historie farbiarnia, krosno, ołtarzyk Ateny. Owca jako model na kafelku łąki: runo w 3 stanach z nowego pola gdext `fleece` (`days_to_ready`), skubanie trawy w pętli. Krosno dostało widok z daleka. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 32.

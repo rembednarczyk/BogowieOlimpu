@@ -62,6 +62,8 @@ var touches := {}  # finger index -> position, for the pinch zoom
 var tick_accumulator := 0.0
 var tiles := MultiMeshInstance3D.new()
 var building_nodes := {}  # id -> Node3D
+var sheep_models := {}  # a sheep's id -> its model (MeshInstance3D): it strolls and grazes about its tile (sheep_pose)
+var stroll_time := 0.0  # seconds of the sheep's strolling (presentation only, not the simulation's time)
 # Building models (docs/ASSETY.md, tools/blender/models.py): one mesh per model, one shared material; a building
 # without a model keeps its box. Houses have a model per level: common_housing_<level>.
 var models_dir := "res://models/"  # a comparison (screenshot.gd models=) may point elsewhere
@@ -252,6 +254,15 @@ func _demo_day() -> void:
 		demo_status += "   trybut dla Sparty %d dr/rok" % cities[1]["tribute_demand"]
 
 func _process(delta: float) -> void:
+	stroll_time += delta
+	for id in sheep_models.keys():
+		var sm: MeshInstance3D = sheep_models[id]
+		if not is_instance_valid(sm):
+			sheep_models.erase(id)
+			continue
+		var pose := sheep_pose(id, stroll_time)
+		var basis := Basis(Vector3.UP, pose.z)
+		sm.transform = Transform3D(basis, sm.get_meta("centre") + Vector3(pose.x, 0, pose.y) - basis * Vector3(0.5, 0, 0.5))
 	tick_accumulator += delta * ticks_per_second
 	var ticks := int(tick_accumulator)
 	if ticks > 0:
@@ -973,6 +984,9 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 		turn = water_turn(int(e.get("rotation", 0)))
 		basis = Basis(Vector3.UP, turn * PI / 2.0)
 	mi.set_meta("turn", turn)
+	if e["building_type"] == "sheep":  # it strolls about its tile (_process, sheep_pose)
+		mi.set_meta("centre", centre)
+		sheep_models[e["id"]] = mi
 	var mw := w if turn % 2 == 0 else h  # the model's own footprint: a quarter turn swaps it
 	var mh := h if turn % 2 == 0 else w
 	mi.transform = Transform3D(basis, centre - basis * Vector3(mw / 2.0, 0, mh / 2.0))
@@ -1051,6 +1065,35 @@ static func press_slots(input_loads: int, output_loads: int, raw := "olives", ma
 
 # An orange tree's fruit by its ripeness (core husbandry.cpp, 0-1; ch. 28): six stages as the reference's six
 # images, bare, blossom, green, green and orange, orange, ripe and falling; slot 0 holds the stage.
+# A sheep strolling and grazing about its tile (owner 2026-11-30: "losowy obrót oraz spacer owcy po identyfikatorze";
+# docs/STYL-BUDOWLI.md ch. 32): two grazing spots up to 0.35 tile from its tile's middle and a cycle of 18-30 s from
+# its id; it grazes at one spot (40 % of the cycle), walks to the other (10 %), grazes there, walks back, its head
+# (the model's +x) the way it last walked. Returns (x, z offset in tiles, the turn about +Y). Presentation only.
+static func sheep_pose(id: int, seconds: float) -> Vector3:
+	var r := RandomNumberGenerator.new()
+	r.seed = hash(id * 7919 + 17)
+	var period := r.randf_range(18.0, 30.0)
+	var a := Vector2(r.randf_range(-0.35, 0.35), r.randf_range(-0.35, 0.35))
+	var b := Vector2(r.randf_range(-0.35, 0.35), r.randf_range(-0.35, 0.35))
+	if a.distance_to(b) < 0.2:  # far enough apart to be seen walking
+		b = -a if a.length() > 0.1 else Vector2(0.3, -0.2)
+	var f := fposmod(seconds / period + r.randf(), 1.0)
+	var at: Vector2
+	var dir: Vector2
+	if f < 0.4:
+		at = a
+		dir = a - b
+	elif f < 0.5:
+		at = a.lerp(b, smoothstep(0.0, 1.0, (f - 0.4) / 0.1))
+		dir = b - a
+	elif f < 0.9:
+		at = b
+		dir = b - a
+	else:
+		at = b.lerp(a, smoothstep(0.0, 1.0, (f - 0.9) / 0.1))
+		dir = a - b
+	return Vector3(at.x, at.y, atan2(-dir.y, dir.x))
+
 # A sheep's fleece (docs/STYL-BUDOWLI.md ch. 32) by how far it has grown since the last shearing (gdext `fleece`,
 # 0-1 of a year): 0 shorn (under a third), 1 grown half (under three quarters), 2 full; slot 0, as a tree's stage.
 static func sheep_slots(fleece: float) -> Vector4:
