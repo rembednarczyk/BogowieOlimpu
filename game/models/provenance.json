@@ -4259,6 +4259,154 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, magazyn: osiem otwartych przegród z towarem widocznym z góry, kantor z dachem z patyny w tylnym narożniku; historia: drewniany: kantor z desek, płoty między przegrodami, waga przy drzwiach"
  },
+ "timber_mill.glb": {
+  "building": "timber_mill",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "tartak: chata z tynkowanej cegły pod brązową dachówką, kłody od drwali na legarach (dwie na kurs, do trzech kursów), kłoda na wysokich kozłach rozpiłowywana na deski piłą ramową w pętli pracy, wióry i trociny pod nią; tarcica na wóz w stosach na krzyż według zapasu, drewno opałowe i pieniek z siekierą"
+ },
+ "timber_mill_artemis.glb": {
+  "building": "timber_mill",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "tartak: chata z tynkowanej cegły pod brązową dachówką, kłody od drwali na legarach (dwie na kurs, do trzech kursów), kłoda na wysokich kozłach rozpiłowywana na deski piłą ramową w pętli pracy, wióry i trociny pod nią; tarcica na wóz w stosach na krzyż według zapasu, drewno opałowe i pieniek z siekierą; historia: ołtarzyk Artemidy: ołtarz ze zrzuconym porożem jelenia, gałązka sosny u stóp"
+ },
+ "timber_mill_artemis_lod1.glb": {
+  "building": "timber_mill",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "tartak: chata z tynkowanej cegły pod brązową dachówką, kłody od drwali na legarach (dwie na kurs, do trzech kursów), kłoda na wysokich kozłach rozpiłowywana na deski piłą ramową w pętli pracy, wióry i trociny pod nią; tarcica na wóz w stosach na krzyż według zapasu, drewno opałowe i pieniek z siekierą; historia: ołtarzyk Artemidy: ołtarz ze zrzuconym porożem jelenia, gałązka sosny u stóp"
+ },
+ "timber_mill_artemis_ruin.glb": {
+  "building": "timber_mill",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, tartak: chata z tynkowanej cegły pod brązową dachówką, kłody od drwali na legarach (dwie na kurs, do trzech kursów), kłoda na wysokich kozłach rozpiłowywana na deski piłą ramową w pętli pracy, wióry i trociny pod nią; tarcica na wóz w stosach na krzyż według zapasu, drewno opałowe i pieniek z siekierą; historia: ołtarzyk Artemidy: ołtarz ze zrzuconym porożem jelenia, gałązka sosny u stóp"
+ },
+ "timber_mill_lod1.glb": {
+  "building": "timber_mill",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "tartak: chata z tynkowanej cegły pod brązową dachówką, kłody od drwali na legarach (dwie na kurs, do trzech kursów), kłoda na wysokich kozłach rozpiłowywana na deski piłą ramową w pętli pracy, wióry i trociny pod nią; tarcica na wóz w stosach na krzyż według zapasu, drewno opałowe i pieniek z siekierą"
+ },
+ "timber_mill_rib.glb": {
+  "building": "timber_mill",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "tartak: chata z tynkowanej cegły pod brązową dachówką, kłody od drwali na legarach (dwie na kurs, do trzech kursów), kłoda na wysokich kozłach rozpiłowywana na deski piłą ramową w pętli pracy, wióry i trociny pod nią; tarcica na wóz w stosach na krzyż według zapasu, drewno opałowe i pieniek z siekierą; historia: wręga: dębowa wręga statku ciosana na niskich kozłach, ciosło obok"
+ },
+ "timber_mill_rib_lod1.glb": {
+  "building": "timber_mill",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "tartak: chata z tynkowanej cegły pod brązową dachówką, kłody od drwali na legarach (dwie na kurs, do trzech kursów), kłoda na wysokich kozłach rozpiłowywana na deski piłą ramową w pętli pracy, wióry i trociny pod nią; tarcica na wóz w stosach na krzyż według zapasu, drewno opałowe i pieniek z siekierą; historia: wręga: dębowa wręga statku ciosana na niskich kozłach, ciosło obok"
+ },
+ "timber_mill_rib_ruin.glb": {
+  "building": "timber_mill",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, tartak: chata z tynkowanej cegły pod brązową dachówką, kłody od drwali na legarach (dwie na kurs, do trzech kursów), kłoda na wysokich kozłach rozpiłowywana na deski piłą ramową w pętli pracy, wióry i trociny pod nią; tarcica na wóz w stosach na krzyż według zapasu, drewno opałowe i pieniek z siekierą; historia: wręga: dębowa wręga statku ciosana na niskich kozłach, ciosło obok"
+ },
+ "timber_mill_ruin.glb": {
+  "building": "timber_mill",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, tartak: chata z tynkowanej cegły pod brązową dachówką, kłody od drwali na legarach (dwie na kurs, do trzech kursów), kłoda na wysokich kozłach rozpiłowywana na deski piłą ramową w pętli pracy, wióry i trociny pod nią; tarcica na wóz w stosach na krzyż według zapasu, drewno opałowe i pieniek z siekierą"
+ },
+ "timber_mill_wheel.glb": {
+  "building": "timber_mill",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "tartak: chata z tynkowanej cegły pod brązową dachówką, kłody od drwali na legarach (dwie na kurs, do trzech kursów), kłoda na wysokich kozłach rozpiłowywana na deski piłą ramową w pętli pracy, wióry i trociny pod nią; tarcica na wóz w stosach na krzyż według zapasu, drewno opałowe i pieniek z siekierą; historia: koło: koło wozu złożone na pniu u kołodzieja, zapasowe szprychy obok"
+ },
+ "timber_mill_wheel_lod1.glb": {
+  "building": "timber_mill",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "tartak: chata z tynkowanej cegły pod brązową dachówką, kłody od drwali na legarach (dwie na kurs, do trzech kursów), kłoda na wysokich kozłach rozpiłowywana na deski piłą ramową w pętli pracy, wióry i trociny pod nią; tarcica na wóz w stosach na krzyż według zapasu, drewno opałowe i pieniek z siekierą; historia: koło: koło wozu złożone na pniu u kołodzieja, zapasowe szprychy obok"
+ },
+ "timber_mill_wheel_ruin.glb": {
+  "building": "timber_mill",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, tartak: chata z tynkowanej cegły pod brązową dachówką, kłody od drwali na legarach (dwie na kurs, do trzech kursów), kłoda na wysokich kozłach rozpiłowywana na deski piłą ramową w pętli pracy, wióry i trociny pod nią; tarcica na wóz w stosach na krzyż według zapasu, drewno opałowe i pieniek z siekierą; historia: koło: koło wozu złożone na pniu u kołodzieja, zapasowe szprychy obok"
+ },
  "urchin_quay.glb": {
   "building": "urchin_quay",
   "footprint": [

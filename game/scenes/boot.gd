@@ -1058,6 +1058,17 @@ static func masonry_slots(loads: int, age_days: float, working: bool) -> Vector4
 	var n := clampi(loads, 0, 4)
 	return Vector4((u + over if over > 0 else 0) | ((u + n if n > 0 else 0) << 8), 0, 0, 0)
 
+# The timber mill (docs/STYL-BUDOWLI.md ch. 36): the logs the lumberjacks brought and not yet made into a load, two a
+# trip of 25 units (slot 0 trips 1-3; core/extraction.cpp, a load at every 100 units; S-008 eZeus
+# eresourcecollectbuilding.cpp counts the raw timber in the mill), the sawn timber waiting for the cart on slot 1
+# (loads 1-4, kExtractionStock).
+const TIMBER_TRIP_UNITS := 25
+static func timber_slots(units: Dictionary, loads: int) -> Vector4:
+	var u := (STORE_GOODS.find("wood") + 1) * 5
+	var trips := clampi(int(units.get("wood", 0)) / TIMBER_TRIP_UNITS, 0, 3)
+	var n := clampi(loads, 0, 4)
+	return Vector4((u + trips if trips > 0 else 0) | ((u + n if n > 0 else 0) << 8), 0, 0, 0)
+
 # The growers' lodge's baskets (docs/STYL-BUDOWLI.md ch. 29): olives and grapes apart (husbandry.cpp, 100 units a
 # load, up to 5 each): olives slot 0 loads 1-4 and slot 1 the fifth, grapes slots 2 and 3.
 static func growers_slots(units: Dictionary) -> Vector4:
@@ -1133,7 +1144,7 @@ static func tree_slots(ripeness: float) -> Vector4:
 # Buildings whose door (the model's south) looks at the nearest road, as a house's: of the turns that do, the id
 # picks one (docs/STYL-BUDOWLI.md ch. 21: the works office's path runs from its door to the road).
 const DOOR_TO_ROAD := ["maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge",
-	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop"]  # and the watch post (ch. 22), the infirmary (ch. 23)
+	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop", "timber_mill"]  # and the watch post (ch. 22), the infirmary (ch. 23)
 
 # The agora and its stalls (docs/STYL-BUDOWLI.md ch. 18). An agora's model has its lanes along x and its road lane
 # at x 4-6 m (the third lane); a turn by k quarters counter-clockwise from above takes the model's +x to east,
@@ -1198,6 +1209,7 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"growers_lodge": ["athena", "dionysus", "pruning"], "olive_press": ["vats", "pithoi", "pomace"],
 	"winery": ["dolia", "raisins", "dionysus"], "carding_shed": ["dyes", "loom", "athena"],
 	"dairy": ["whey", "pan", "kids"], "corral": ["hera", "calf", "yoke"], "masonry_shop": ["capital", "stele", "atlas"],
+	"timber_mill": ["wheel", "rib", "artemis"],
 	"cattle": ["brown", "black", "fawn"]}  # cattle: a cow's coat by its id; the bull its own model (_model_name)
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
@@ -1319,6 +1331,8 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 	if b.has("output_loads") and b.get("type", "") == "masonry_shop":  # its block slab by slab, its marble waiting
 		mi.set_instance_shader_parameter("store", masonry_slots(int(b["output_loads"]), float(b.get("age_days", 0)),
 			int(b.get("workers", 0)) > 0))
+	if b.has("output_loads") and b.get("type", "") == "timber_mill":  # its logs brought in, its sawn timber waiting
+		mi.set_instance_shader_parameter("store", timber_slots(b.get("fruit_units", {}), int(b["output_loads"])))
 	if b.has("output_loads") and b.get("type", "") == "dairy":  # its pairs of cheese wheels (up to 5)
 		mi.set_instance_shader_parameter("store", crate_slots("cheese", int(b["output_loads"])))
 	if b.has("ripeness") and b.get("type", "") in ["orange_tree", "olive_tree", "grapevine"]:  # its fruit

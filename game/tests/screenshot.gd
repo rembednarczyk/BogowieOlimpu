@@ -66,7 +66,7 @@ func _init() -> void:
 # The showcases of models stand on the demo's far shore (tools/make_demo.py: rows 60-99 south of the strait, open
 # meadow), off the city and off the water (owner, 2026-11-29): each view lays them out as before, in rows
 # 28-57, and they are moved this far with the camera; `at=` is given in those same coordinates.
-const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
 const SHOWCASE_SHIFT := Vector3(8, 0, 33)  # 8 tiles off the map's west edge
 
 func _process(_delta: float) -> bool:
@@ -336,6 +336,27 @@ func _build_view() -> void:
 		if zoom == 0.0:
 			node.cam_target = Vector3(4.5, 0, 43.5)
 			node.cam.size = 9.0
+			node._place_camera()
+	elif build_view == 35:  # timber mills (tools/blender/bo_timber.py, docs/STYL-BUDOWLI.md ch. 36): the three stories
+		# with 1, 2 and 3 trips of logs and 1, 3 and 4 loads of sawn timber at three moments of the loop, far views, ruins
+		node.ui.visible = false
+		var tstories := ["wheel", "rib", "artemis"]
+		for i in tstories.size():
+			for row in 3:
+				var name: String = "timber_mill_" + tstories[i] + ["", "_lod1", "_ruin"][row]
+				var mi := MeshInstance3D.new()
+				mi.mesh = node._model(name)
+				mi.material_override = node._ruin_material(name) if row == 2 else node._model_material(
+					"timber_mill_" + tstories[i])
+				mi.position = Vector3(1 + i * 2.8, 0, 41 + row * 3.0)
+				node.add_child(mi)
+				node._set_look(mi, {"age_days": 40, "workers": 12})
+				if row < 2:
+					mi.set_instance_shader_parameter("store", node.timber_slots({"wood": [25, 50, 75][i]}, [1, 3, 4][i]))
+					mi.set_instance_shader_parameter("loop_at", [0.4, 1.2, 2.6][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(4.8, 0, 44.0)
+			node.cam.size = 12.0
 			node._place_camera()
 	elif build_view == 34:  # masonry shops (tools/blender/bo_masonry.py, docs/STYL-BUDOWLI.md ch. 35): the three stories
 		# with the block at 8, 6 and 4 slabs and 1, 3 and 4 loads of marble at three moments of the loop, far views, ruins

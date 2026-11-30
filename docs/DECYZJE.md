@@ -107,6 +107,10 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
 - Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).
 
+### 2026-11-30: Tartak
+- Polecenie właściciela: „Ok, następny budynek” (kolejny warsztat wydobycia po kamieniarni: Timber Mill, Z:54).
+- Decyzja: chata pod brązową dachówką, kłody od drwali na legarach, kłoda na kozłach rozpiłowywana piłą ramową w pętli, tarcica na wóz w stosach na krzyż, drewno opałowe z pieńkiem, trzy historie (STYL-BUDOWLI rozdz. 36). Stos kłód pokazuje surowe drewno w budynku jak w oryginale (S-008, eZeus `eresourcecollectbuilding.cpp`): u nas jednostki poniżej ładunku, które rdzeń już trzyma (`fruit_units["wood"]`, 25 na kurs), więc bez założeń i bez zmian w rdzeniu.
+
 ### 2026-11-30: Kamieniarnia
 - Polecenie właściciela: „ok, następny budynek” (pierwszy budynek przemysłu: Masonry Shop, Z:52).
 - Decyzja: wiata warsztatu z brązowej dachówki na murze z kamienia łamanego, blok marmuru cięty na płyty, ława z młotkiem i dłutem w pętli, bloki marmuru według zapasu, trzy historie (STYL-BUDOWLI rozdz. 35). Blok według płyt, które zostały, jak w oryginale (S-008, eZeus `emasonryshop.cpp`); rdzeń liczy tylko stałe tempo, więc obraz liczy miesiące pracy od postawienia budynku [ZAŁOŻENIE L-102, tylko obraz].

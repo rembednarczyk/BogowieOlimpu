@@ -570,6 +570,19 @@ func _process(_d: float) -> bool:
 	check(game.masonry_slots(0, 80.0, true) == Vector4(marble_u + 4, 0, 0, 0), "at 3 slabs a new block comes in")
 	check(game.masonry_slots(0, 40.0, false) == Vector4(marble_u + 4, 0, 0, 0), "an idle shop shows a whole block")
 	check("masonry_shop" in game.DOOR_TO_ROAD, "the masonry shop faces the road")
+	# The timber mill (ch. 36): stories, far views, ruins, the saw's loop; the logs brought in, the sawn timber.
+	for story in game.BUILDING_STORIES["timber_mill"]:
+		var tname: String = "timber_mill_" + story
+		check(game._model(tname) != null and game._model(tname + "_lod1") != null and game._model(tname + "_ruin") != null,
+			"timber mill model, far view and ruin: " + tname)
+		check(game._model_material(tname).get_shader_parameter("loop_len") == 96, "the saw works in 96 frames: " + tname)
+	var wood_u: int = (game.STORE_GOODS.find("wood") + 1) * 5
+	check(game.timber_slots({}, 0) == Vector4(0, 0, 0, 0), "a new mill: no logs, no timber waiting")
+	check(game.timber_slots({"wood": 50}, 2) == Vector4((wood_u + 2) | ((wood_u + 2) << 8), 0, 0, 0),
+		"two trips of logs in, two loads sawn")
+	check(game.timber_slots({"wood": 75}, 6) == Vector4((wood_u + 3) | ((wood_u + 4) << 8), 0, 0, 0),
+		"three trips at most, four loads at most")
+	check("timber_mill" in game.DOOR_TO_ROAD, "the timber mill's door looks at the road")
 	# The carding shed and its sheep (ch. 32): stories, far views, ruins, loops; bales of fleece, the sheep's fleece.
 	for story in game.BUILDING_STORIES["carding_shed"]:
 		var cname: String = "carding_shed_" + story
