@@ -8,6 +8,7 @@ simple shapes (LOD1). Sizes in real metres (bo_asset.M converts), positions in m
 corner, y growing south.
 """
 import math
+import os
 import random
 
 import bo_asset as A
@@ -346,6 +347,20 @@ def _roof_faces(fn):
 
     @functools.wraps(fn)
     def wrapped(b, *args, **kw):
+        first, before = b.mark(), len(b.roofs)
+        out = fn(b, *args, **kw)
+        b.roof_span(first, before)
+        return out
+    return wrapped
+
+
+def _on_roof(fn):
+    """A thing set into a roof (a smoke pot sunk into the ridge, acroteria on the gables): its faces are skipped by
+    the through-the-roof check against every roof (bo_asset._through_roof)."""
+    import functools
+
+    @functools.wraps(fn)
+    def wrapped(b, *args, **kw):
         first = b.mark()
         out = fn(b, *args, **kw)
         b.roof_span(first)
@@ -471,6 +486,8 @@ def tiled_roof(b, x, y, w, d, z, rise, rng, along_x=True, overhang=0.35, stage=(
     for side in sides:  # the bed under the tiles, row by row along the bow, deep enough not to show
         for r in range(rows):
             f0, f1 = r * exposed / slope, min(1.0, (r + 1) * exposed / slope + 0.02)
+            if shed:  # 14 cm under the slope the bed lies back towards the wall: short of the high edge, so it does
+                f1 = min(f1, 1.0 - 0.2 / slope)  # not show past the tiles over the wall (its flashing closes the top)
             n = _roof_normal(span, rise, along_x, side)
             lo_a, hi_a = rp(side, run_len / 2, f0), rp(side, run_len / 2, f1)
             centre = tuple(t((lo_a[k] + hi_a[k]) / 2 - n[k] * 0.14) for k in range(3))
@@ -481,7 +498,8 @@ def tiled_roof(b, x, y, w, d, z, rise, rng, along_x=True, overhang=0.35, stage=(
     for side in sides:  # the slopes
         for r in range(rows):
             f0 = r * exposed / slope
-            f1 = min(1.0, (r * exposed + tile_len) / slope)
+            f1 = min(1.0, (r * exposed + tile_len) / slope) if r < rows - 1 else 1.0  # the top row to the ridge (or
+            # the wall): its bed showed from above between the last tiles and the edge
             share = s0 + (s1 - s0) * r / rows
             for c in range(cols):
                 lift = thick * 1.2 if r else 0.0
@@ -506,21 +524,28 @@ def tiled_roof(b, x, y, w, d, z, rise, rng, along_x=True, overhang=0.35, stage=(
                 end = tuple(t(p_high[i] + normal[i] * lift) for i in range(3))
                 b.shell(start, end, t(0.075), t(A.THICKNESS["roof_tile"]), tuple(normal), tiles, sides=10, stage=share,
                         tint=rng.uniform(0.2, 0.6))
-            # Mortar beds close the troughs' open ends: at the eaves a little behind the rims, under the ridge
-            # (or the flashing of a lean-to) at the top row, so no hollow and no sky shows through the tiles.
-            beds = ([0.035] if r == 0 else []) + ([0.975] if r == rows - 1 else [])
+            # Mortar beds close the gap under the pans at the eaves (a little behind the rims) and under the ridge
+            # (or the flashing of a lean-to) at the top row, so no sky shows under the tiles; they reach up to the
+            # pans' bottom only, the troughs stay open as a pan tile's are (owner 2026-11-30: the beds filled the
+            # troughs' ends and showed from above as dark holes in the tiles, "przebija spód"; ch. 3 point 4b).
+            beds = ([0.035] if r == 0 else []) + ([0.975] if r == rows - 1 and not shed else [])  # a lean-to's
+            # top row is closed by its flashing board (its bed showed from above between the board and the wall)
             for fb in beds:
                 normal = _roof_normal(span, rise, along_x, side)
+                lift = thick * 1.2 if r else 0.0
+                top = lift + 0.55 * (pan_w / 2 - 0.012) - (pan_w / 2 - 0.012) - 0.008  # just under the pan's bottom
+                low = -0.16
                 for c in range(cols):
-                    along = (c + 0.5) * pan_w
+                    lo_a = max(c * pan_w - 0.012, 0.03)  # overlapping the next one (the joints under the cover
+                    hi_a = min((c + 1) * pan_w + 0.012, run_len - 0.03)  # tiles too), short of the roof's ends
+                    along, rad = (lo_a + hi_a) / 2, (hi_a - lo_a) / 2
                     p = rp(side, along, fb)
-                    rad = pan_w / 2 + 0.012  # overlapping the next one: the joints under the cover tiles too
-                    centre = tuple(t(p[i] + normal[i] * 0.03) for i in range(3))
+                    centre = tuple(t(p[i] + normal[i] * (top + low) / 2) for i in range(3))
                     half_run = (t(rad), 0, 0) if along_x else (0, t(rad), 0)
                     dirv = tuple(p[i] - rp(side, along, fb - 0.035)[i] for i in range(3))
                     ln = math.sqrt(sum(v * v for v in dirv)) or 1.0
                     half_up = tuple(t(dirv[i] / ln * 0.02) for i in range(3))
-                    b.obox(centre, half_run, half_up, tuple(t(normal[i] * 0.13) for i in range(3)), tiles,
+                    b.obox(centre, half_run, half_up, tuple(t(normal[i] * (top - low) / 2) for i in range(3)), tiles,
                            stage=share, tint=A.FILL_TINT)
             if antefix and r == 0:  # an antefix closes each cover tile at the eaves: a palmette of seven leaves
                 for c in range(cols + 1):
@@ -573,7 +598,7 @@ def tiled_roof(b, x, y, w, d, z, rise, rng, along_x=True, overhang=0.35, stage=(
         ridge_n = 0
     for i in range(ridge_n):  # the ridge
         a0 = run_len * i / ridge_n
-        a1 = run_len * (i + 1) / ridge_n + 0.03
+        a1 = run_len * (i + 1) / ridge_n + 0.06  # each ridge tile well over the next: no gap shows the bed
         p0 = rp(1, a0, 1.0)
         p1 = rp(1, min(a1, run_len), 1.0)
         b.shell(tuple(t(v) for v in (p0[0], p0[1], p0[2] - 0.02)), tuple(t(v) for v in (p1[0], p1[1], p1[2] - 0.02)),
@@ -964,7 +989,7 @@ def blossom(b, p, r, colour, stage=0.95, tint=0.5):
 
 
 @finishing
-@_roof_faces
+@_on_roof
 def chimney_pot(b, x, y, z, rng, scale=1.0, stage=0.8):
     """A terracotta smoke pot on the ridge (metres; z the ridge top): a squat plastered base sunk into the
     tiles, a round-bellied pot drawn up to a narrow neck, a little hat on three legs to keep the rain out.
@@ -1319,7 +1344,7 @@ def woodpile(b, x, y, rng, along_x=True, length=0.9, depth=0.42, height=0.55, st
         b.obox((t(bx), t(by), t(0.34)), (t(0.05), 0, 0), (0, t(0.012), 0), (0, 0, t(0.04)), "iron", stage=stage)
 
 
-@_roof_faces
+@_on_roof
 def acroteria(b, x, y, w, d, z, rise, overhang, size=0.34):
     """Palmettes on the gable's apex and its corners (a roof along x, its eaves at z, its apex rise over them)."""
     for gx in (x - overhang, x + w + overhang):

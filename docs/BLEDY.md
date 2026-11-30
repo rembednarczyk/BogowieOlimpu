@@ -35,6 +35,13 @@ Priorytet = ważność × zasięg / koszt. S1 zawsze pierwsze.
 
 ## Naprawione
 
+### B-039 [S2] Spód dachu widoczny z góry przez dachówki (ciemne dziury w korytach)
+- Status: naprawione (2026-11-30)
+- Miejsce i liczba wystąpień: każdy dach z dachówki (`tiled_roof`): w każdej kolumnie przy okapie i pod kalenicą zaprawa wypełniała koniec koryta, w dachach jednospadowych pas podkładu przy murze, w magazynie podkład za końcem połaci; zgłoszone przez właściciela na domach 4-7, strażnicy, lecznicy, zagrodzie bydła i kamieniarni („patrz od góry”).
+- Dowód: promienie pionowo w dół nad kamieniarnią (`topray.py` w scratchpadzie): 1404 trafienia w wypełnienie (`FILL_TINT`) przed poprawką, 0 po; kontrola `_fill_seen` na wszystkich 144 modelach: 0.
+- Test "co dziś pada": `test_checks.py` „a bed open to the sky” (pada bez kontroli), „a bed under its tiles”.
+- Przyczyna: zaprawa zamykająca końce koryt miała 26 cm wzdłuż normalnej, od 10 cm pod połacią do 16 cm nad nią, więc wypełniała dno koryta; w dachu jednospadowym podkład 14 cm pod połacią przesuwał się ku murowi poza krawędź dachówek; skrajna zaprawa wychodziła 1,2 cm za koniec połaci. Kontrola przebicia pomijała ściany samego dachu, więc tego nie widziała. Naprawa: zaprawa do spodu dachówki, przycięta do połaci, bez zaprawy pod obróbką dachu jednospadowego, najwyższy rząd do kalenicy, kontrola z góry (STYL-BUDOWLI rozdz. 3 pkt 4b).
+
 ### B-038 [S3] Mury i słupy wychodzą przez wygiętą połać dachu
 - Status: naprawione (2026-11-30)
 - Miejsce i liczba wystąpień: kamieniarnia (4 modele: występy muru pod wiatą, białe odpryski kamienia na połaci), zagroda bydła (4 modele: przednie słupy wiaty z mięsem, 5 cm nad połacią; zwieńczenia bocznych murów pod daszkiem nad żłobem), namioty poziomu 1 (4 modele: słupy, widły i drągi przez płótno; tyczki szałasu pasterzy przez skóry, także z daleka), dom poziomu 7 ogrodników (winorośl przez daszek portyku).

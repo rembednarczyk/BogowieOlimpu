@@ -259,8 +259,31 @@ if not any("come out through the roof" in m
 def own(b):  # the roof's own faces are left out (a tile or a cloth may dip under the sampled slope)
     first = b.mark()
     b.box(1.1 * M, 1.1 * M, 1.9 * M, 0.1 * M, 0.1 * M, 0.3 * M, "roof_tile")
-    b.roof_span(first)
+    b.roof_span(first, 0)
 if through(own):
     failures.append("the roof's own faces: expected nothing")
+
+
+def other(b):  # a second roof's tiles through the first (owner 2026-11-30: the upper storeys' roofs through the lower)
+    first, before = b.mark(), len(b.roofs)
+    b.roof_points("upper", [(i * 0.25 * M, j * 0.25 * M, 2.4 * M) for i in range(9) for j in range(9)])
+    b.box(1.1 * M, 1.1 * M, 1.9 * M, 0.1 * M, 0.1 * M, 0.3 * M, "roof_tile")
+    b.roof_span(first, before)
+if not any("roof_tile face(s) come out through the roof of main" in m for m in through(other)):
+    failures.append("a roof's tiles through another roof: expected 'roof_tile face(s) come out through the roof of main'")
+# The filling under the tiles is not seen from above (owner 2026-11-30: "patrz od góry", the beds as holes).
+def filled(tiles_over):
+    A.reset()
+    b = A.Builder("fill test", 2, 2)
+    b.box(1 * M, 1 * M, 1.9 * M, 0.3 * M, 0.3 * M, 0.05 * M, "roof_tile", tint=A.FILL_TINT)
+    if tiles_over:
+        b.box(0.9 * M, 0.9 * M, 2.0 * M, 0.5 * M, 0.5 * M, 0.03 * M, "roof_tile")
+    return b._fill_seen()
+
+
+if not any("filling under the tiles shows from above" in m for m in filled(False)):
+    failures.append("a bed open to the sky: expected 'the filling under the tiles shows from above'")
+if filled(True):
+    failures.append("a bed under its tiles: expected nothing")
 print("\n".join(failures) or "test_checks: all passed")
 sys.exit(1 if failures else 0)

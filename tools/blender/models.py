@@ -251,7 +251,7 @@ def _round_tent(b, rng, cx, cy, r, h, roof_part, wall_part):
     b.roof_surface(cover(0.55, 1.0), nu, nv // 2, wall_part, stage=0.5, tint=rng.uniform(0.3, 0.6))
     k_ = 16 if b.detail else 6  # the smoke hole's rim (the far view too: no hole open to the sky)
     ring = [tuple(t(c) for c in dome(2 * math.pi * k / k_, 0.12, 0.02)) for k in range(k_ + 1)]
-    first = b.mark()  # the rope round the smoke hole is the hides' own hem
+    first = b.mark()  # the rope round the smoke hole is the hides' own hem: on the hides, through no roof
     b.tube_path(ring, t(0.02 if b.detail else 0.05), "rope", sides=6 if b.detail else 4, stage=0.72, caps=False)
     b.roof_span(first)
     if b.detail:
