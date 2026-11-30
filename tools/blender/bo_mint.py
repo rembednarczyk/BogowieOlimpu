@@ -34,8 +34,8 @@ DOOR = (1.3, 0.7, 1.65)  # from its front's west end: x 1.65-2.35 m
 COLS_Y = 2.1
 COLS_X = (0.55, 1.45, 2.55, 3.45)  # four columns, the middle bay before the door
 PORTICO = (1.35, 2.3)  # the portico's floor: from the hall's south face to its front
-ANVIL = (2.9, 2.85)  # in the yard east of the path, in the open where the work is seen
-BRAZIER = (3.5, 2.82)
+ANVIL = (2.75, 3.45)  # in the yard east of the path, near the camera, nothing between it and the camera
+BRAZIER = (2.75, 2.85)  # behind it
 TABLE = (3.0, 1.66)
 ORE = ((0.6, 2.95), (1.2, 2.95), (0.6, 3.55), (1.2, 3.55))  # a basket of silver ore each, 75 units
 PATH = (1.7, 2.3)
@@ -173,45 +173,45 @@ def ore(b, rng):
 
 
 def story(b, rng, name):
-    """The south-east corner, south of the anvil (x 2.55-3.95, y 3.3-3.95)."""
+    """The strip along the east edge, east of the anvil (x 3.25-3.95, y 2.55-3.95)."""
     if name == "owl":  # Athena's owl in bronze on a stone pillar: the coin's own sign
-        b.solid("owl pillar", t(3.3), t(3.45), 0, t(3.65), t(3.8), t(1.0))
-        b.cbox(t(3.3), t(3.45), 0, t(0.35), t(0.35), t(1.0), t(0.02), "stone_cool", stage=0.4, tint=0.5)
-        b.prop("owl", t(3.32), t(3.47), t(1.0), t(3.63), t(3.78), t(1.42))
+        b.solid("owl pillar", t(3.45), t(2.75), 0, t(3.8), t(3.1), t(1.0))
+        b.cbox(t(3.45), t(2.75), 0, t(0.35), t(0.35), t(1.0), t(0.02), "stone_cool", stage=0.4, tint=0.5)
+        b.prop("owl", t(3.47), t(2.77), t(1.0), t(3.78), t(3.08), t(1.42))
         if b.detail:
-            GR.owl(b, 3.475, 3.625, 1.0, s=1.7)
+            GR.owl(b, 3.625, 2.925, 1.0, s=1.7)
         else:  # far: the owl's shape, a plinth and an upright egg
-            b.lathe(t(3.475), t(3.625), t(1.0), [(t(0.12), 0), (t(0.12), t(0.04)), (t(0.1), t(0.12)), (t(0.11), t(0.26)),
+            b.lathe(t(3.625), t(2.925), t(1.0), [(t(0.12), 0), (t(0.12), t(0.04)), (t(0.1), t(0.12)), (t(0.11), t(0.26)),
                                                  (t(0.07), t(0.38)), (t(0.0), t(0.4))], "bronze", sides=6, stage=0.95, tint=0.5)
-    elif name == "scales":  # a table with a balance, its weights and a stack of coins to be weighed
-        b.prop("scale table", t(2.75), t(3.4), 0, t(3.65), t(3.9), t(1.15))
-        for lx in (2.8, 3.6):
-            for ly in (3.45, 3.85):
+    elif name == "scales":  # a table with a balance, its weights and a coin on a pan
+        b.prop("scale table", t(3.3), t(2.75), 0, t(3.85), t(3.65), t(1.15))
+        for lx in (3.35, 3.8):
+            for ly in (2.8, 3.6):
                 b.box(t(lx - 0.025), t(ly - 0.025), 0, t(0.05), t(0.05), t(0.62), "wood", stage=0.6, tint=0.45)
-        b.cbox(t(2.75), t(3.4), t(0.62), t(0.9), t(0.5), t(0.05), t(0.008), "wood", stage=0.62, tint=0.5)
-        bx, by, top = 3.2, 3.65, 0.67
+        b.cbox(t(3.3), t(2.75), t(0.62), t(0.55), t(0.9), t(0.05), t(0.008), "wood", stage=0.62, tint=0.5)
+        bx, by, top = 3.575, 3.2, 0.67
         b.box(t(bx - 0.015), t(by - 0.015), t(top), t(0.03), t(0.03), t(0.4), "bronze", stage=0.9, tint=0.45)  # its post
-        b.box(t(bx - 0.25), t(by - 0.01), t(top + 0.38), t(0.5), t(0.02), t(0.02), "bronze", stage=0.9, tint=0.5)  # the beam
-        for k, px in enumerate((bx - 0.23, bx + 0.23)):
+        b.box(t(bx - 0.01), t(by - 0.25), t(top + 0.38), t(0.02), t(0.5), t(0.02), "bronze", stage=0.9, tint=0.5)  # the beam
+        for k, py in enumerate((by - 0.23, by + 0.23)):
             if b.detail:
-                for ox in (-0.04, 0.04):  # the cords
-                    b.tube_path([(t(px), t(by), t(top + 0.38)), (t(px + ox), t(by), t(top + 0.12))], t(0.003), "rope",
+                for oy in (-0.04, 0.04):  # the cords
+                    b.tube_path([(t(bx), t(py), t(top + 0.38)), (t(bx), t(py + oy), t(top + 0.12))], t(0.003), "rope",
                                 sides=3, stage=0.92)
-            b.lathe(t(px), t(by), t(top + 0.1), [(t(0.0), 0), (t(0.07), t(0.015)), (t(0.075), t(0.025))], "bronze",
+            b.lathe(t(bx), t(py), t(top + 0.1), [(t(0.0), 0), (t(0.07), t(0.015)), (t(0.075), t(0.025))], "bronze",
                     sides=12 if b.detail else 5, stage=0.92, tint=0.55)  # the pans
-        b.lathe(t(bx - 0.23), t(by), t(top + 0.125), [(t(0.02), 0), (t(0.02), t(0.02)), (t(0.0), t(0.02))], "silver",
+        b.lathe(t(bx), t(by - 0.23), t(top + 0.125), [(t(0.02), 0), (t(0.02), t(0.02)), (t(0.0), t(0.02))], "silver",
                 sides=8, stage=0.95)
         for k in range(3):  # weights by it
-            b.lathe(t(2.9 + k * 0.07), t(3.8), t(top), [(t(0.02 + 0.006 * k), 0), (t(0.018 + 0.006 * k), t(0.03 + 0.01 * k)),
-                                                       (t(0.0), t(0.03 + 0.01 * k))], "bronze", sides=8, stage=0.95)
+            b.lathe(t(3.42), t(2.85 + k * 0.07), t(top), [(t(0.02 + 0.006 * k), 0), (t(0.018 + 0.006 * k), t(0.03 + 0.01 * k)),
+                                                        (t(0.0), t(0.03 + 0.01 * k))], "bronze", sides=8, stage=0.95)
     else:  # hades: an altar, a bident and a key laid on it, a cypress in a pot by it
-        GR._altar(b, 2.9, 3.45)
-        b.prop("bident and key", t(2.92), t(3.48), t(0.78), t(3.38), t(3.79), t(0.82))
-        b.box(t(2.95), t(3.58), t(0.78), t(0.4), t(0.015), t(0.015), "iron", stage=0.95, tint=0.3)
+        GR._altar(b, 3.35, 2.75)
+        b.prop("bident and key", t(3.37), t(2.78), t(0.78), t(3.83), t(3.09), t(0.82))
+        b.box(t(3.4), t(2.88), t(0.78), t(0.4), t(0.015), t(0.015), "iron", stage=0.95, tint=0.3)
         for oy in (-0.03, 0.03):
-            b.box(t(3.3), t(3.585 + oy), t(0.78), t(0.08), t(0.012), t(0.012), "iron", stage=0.95, tint=0.3)
-        b.box(t(3.0), t(3.7), t(0.78), t(0.16), t(0.02), t(0.012), "bronze", stage=0.95, tint=0.4)  # the key
-        D.potted_plant(b, 3.7, 3.7, scale=0.5, rng=rng, name="cypress pot")
+            b.box(t(3.75), t(2.885 + oy), t(0.78), t(0.08), t(0.012), t(0.012), "iron", stage=0.95, tint=0.3)
+        b.box(t(3.45), t(3.0), t(0.78), t(0.16), t(0.02), t(0.012), "bronze", stage=0.95, tint=0.4)  # the key
+        D.potted_plant(b, 3.65, 3.55, scale=0.5, rng=rng, name="cypress pot")
 
 
 def build(b, rng, story_name, room):
