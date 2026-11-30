@@ -66,7 +66,7 @@ func _init() -> void:
 # The showcases of models stand on the demo's far shore (tools/make_demo.py: rows 60-99 south of the strait, open
 # meadow), off the city and off the water (owner, 2026-11-29): each view lays them out as before, in rows
 # 28-57, and they are moved this far with the camera; `at=` is given in those same coordinates.
-const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
 const SHOWCASE_SHIFT := Vector3(8, 0, 33)  # 8 tiles off the map's west edge
 
 func _process(_delta: float) -> bool:
@@ -336,6 +336,36 @@ func _build_view() -> void:
 		if zoom == 0.0:
 			node.cam_target = Vector3(4.5, 0, 43.5)
 			node.cam.size = 9.0
+			node._place_camera()
+	elif build_view == 32:  # dairies and goats (tools/blender/bo_dairy.py, docs/STYL-BUDOWLI.md ch. 33): the three stories
+		# with 1, 3 and 5 pairs of cheeses at three moments of the loop, far views, ruins; a row of goats milked and full
+		node.ui.visible = false
+		var dstories := ["whey", "pan", "kids"]
+		for i in dstories.size():
+			for row in 3:
+				var name: String = "dairy_" + dstories[i] + ["", "_lod1", "_ruin"][row]
+				var mi := MeshInstance3D.new()
+				mi.mesh = node._model(name)
+				mi.material_override = node._ruin_material(name) if row == 2 else node._model_material(
+					"dairy_" + dstories[i])
+				mi.position = Vector3(1 + i * 2.8, 0, 41 + row * 3.0)
+				node.add_child(mi)
+				node._set_look(mi, {"age_days": 40, "workers": 8})
+				if row < 2:
+					mi.set_instance_shader_parameter("store", node.crate_slots("cheese", [1, 3, 5][i]))
+					mi.set_instance_shader_parameter("loop_at", [0.4, 1.2, 2.6][i])
+		for k in 4:
+			var gt := MeshInstance3D.new()
+			gt.mesh = node._model("goat" if k < 2 else "goat_lod1")
+			gt.material_override = node._model_material("goat")
+			gt.position = Vector3(1 + (k % 2) * 1.4, 0, 50 + (k / 2) * 1.3)
+			node.add_child(gt)
+			node._set_look(gt, {"age_days": 40, "workers": 1})
+			gt.set_instance_shader_parameter("store", node.goat_slots([0.1, 0.9][k % 2]))
+			gt.set_instance_shader_parameter("loop_at", 0.9 * k)
+		if zoom == 0.0:
+			node.cam_target = Vector3(4.8, 0, 46.0)
+			node.cam.size = 12.0
 			node._place_camera()
 	elif build_view == 31:  # carding sheds and sheep (tools/blender/bo_carding.py, docs/STYL-BUDOWLI.md ch. 32): the three
 		# stories with 1, 3 and 5 bales at three moments of the loop, far views, ruins; a row of sheep shorn, half, full

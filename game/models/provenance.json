@@ -1356,6 +1356,154 @@
   "license": "własny (R-017)",
   "note": "dom miejski: portyk na kolumnach doryckich z fryzem tryglifów, gzyms, meander, antefiksy i akroteria, obramienia okien; dobra na portyku; historia: pasterze"
  },
+ "dairy.glb": {
+  "building": "dairy",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mleczarnia: chłodna izba serowni z kamienia polnego pod strzechą, zagroda z plecionek z kozą dojoną do skopka (koza skubie siano w pętli pracy), kocioł mleka nad ogniem z mieszadłem w pętli, stół z serem ociekającym w koszykach, pary krążków sera na regale według zapasu"
+ },
+ "dairy_kids.glb": {
+  "building": "dairy",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mleczarnia: chłodna izba serowni z kamienia polnego pod strzechą, zagroda z plecionek z kozą dojoną do skopka (koza skubie siano w pętli pracy), kocioł mleka nad ogniem z mieszadłem w pętli, stół z serem ociekającym w koszykach, pary krążków sera na regale według zapasu; historia: koźlęta: niska zagroda z plecionek z dwojgiem koźląt przy korycie z sianem"
+ },
+ "dairy_kids_lod1.glb": {
+  "building": "dairy",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mleczarnia: chłodna izba serowni z kamienia polnego pod strzechą, zagroda z plecionek z kozą dojoną do skopka (koza skubie siano w pętli pracy), kocioł mleka nad ogniem z mieszadłem w pętli, stół z serem ociekającym w koszykach, pary krążków sera na regale według zapasu; historia: koźlęta: niska zagroda z plecionek z dwojgiem koźląt przy korycie z sianem"
+ },
+ "dairy_kids_ruin.glb": {
+  "building": "dairy",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, mleczarnia: chłodna izba serowni z kamienia polnego pod strzechą, zagroda z plecionek z kozą dojoną do skopka (koza skubie siano w pętli pracy), kocioł mleka nad ogniem z mieszadłem w pętli, stół z serem ociekającym w koszykach, pary krążków sera na regale według zapasu; historia: koźlęta: niska zagroda z plecionek z dwojgiem koźląt przy korycie z sianem"
+ },
+ "dairy_lod1.glb": {
+  "building": "dairy",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mleczarnia: chłodna izba serowni z kamienia polnego pod strzechą, zagroda z plecionek z kozą dojoną do skopka (koza skubie siano w pętli pracy), kocioł mleka nad ogniem z mieszadłem w pętli, stół z serem ociekającym w koszykach, pary krążków sera na regale według zapasu"
+ },
+ "dairy_pan.glb": {
+  "building": "dairy",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mleczarnia: chłodna izba serowni z kamienia polnego pod strzechą, zagroda z plecionek z kozą dojoną do skopka (koza skubie siano w pętli pracy), kocioł mleka nad ogniem z mieszadłem w pętli, stół z serem ociekającym w koszykach, pary krążków sera na regale według zapasu; historia: ołtarzyk Pana: ołtarz z fletnią i miską mleka, gałąź sosny u stóp"
+ },
+ "dairy_pan_lod1.glb": {
+  "building": "dairy",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mleczarnia: chłodna izba serowni z kamienia polnego pod strzechą, zagroda z plecionek z kozą dojoną do skopka (koza skubie siano w pętli pracy), kocioł mleka nad ogniem z mieszadłem w pętli, stół z serem ociekającym w koszykach, pary krążków sera na regale według zapasu; historia: ołtarzyk Pana: ołtarz z fletnią i miską mleka, gałąź sosny u stóp"
+ },
+ "dairy_pan_ruin.glb": {
+  "building": "dairy",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, mleczarnia: chłodna izba serowni z kamienia polnego pod strzechą, zagroda z plecionek z kozą dojoną do skopka (koza skubie siano w pętli pracy), kocioł mleka nad ogniem z mieszadłem w pętli, stół z serem ociekającym w koszykach, pary krążków sera na regale według zapasu; historia: ołtarzyk Pana: ołtarz z fletnią i miską mleka, gałąź sosny u stóp"
+ },
+ "dairy_ruin.glb": {
+  "building": "dairy",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, mleczarnia: chłodna izba serowni z kamienia polnego pod strzechą, zagroda z plecionek z kozą dojoną do skopka (koza skubie siano w pętli pracy), kocioł mleka nad ogniem z mieszadłem w pętli, stół z serem ociekającym w koszykach, pary krążków sera na regale według zapasu"
+ },
+ "dairy_whey.glb": {
+  "building": "dairy",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mleczarnia: chłodna izba serowni z kamienia polnego pod strzechą, zagroda z plecionek z kozą dojoną do skopka (koza skubie siano w pętli pracy), kocioł mleka nad ogniem z mieszadłem w pętli, stół z serem ociekającym w koszykach, pary krążków sera na regale według zapasu; historia: twaróg: płócienne worki ze świeżym serem ociekające serwatką na drągu nad cebrem"
+ },
+ "dairy_whey_lod1.glb": {
+  "building": "dairy",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mleczarnia: chłodna izba serowni z kamienia polnego pod strzechą, zagroda z plecionek z kozą dojoną do skopka (koza skubie siano w pętli pracy), kocioł mleka nad ogniem z mieszadłem w pętli, stół z serem ociekającym w koszykach, pary krążków sera na regale według zapasu; historia: twaróg: płócienne worki ze świeżym serem ociekające serwatką na drągu nad cebrem"
+ },
+ "dairy_whey_ruin.glb": {
+  "building": "dairy",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, mleczarnia: chłodna izba serowni z kamienia polnego pod strzechą, zagroda z plecionek z kozą dojoną do skopka (koza skubie siano w pętli pracy), kocioł mleka nad ogniem z mieszadłem w pętli, stół z serem ociekającym w koszykach, pary krążków sera na regale według zapasu; historia: twaróg: płócienne worki ze świeżym serem ociekające serwatką na drągu nad cebrem"
+ },
  "fishery.glb": {
   "building": "fishery",
   "footprint": [
@@ -1897,6 +2045,30 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, fontanna: brukowany krąg, basen z kamiennych bloków pod marmurową koroną, słup z czaszą; woda płynie w pętli, gdy pracuje"
+ },
+ "goat.glb": {
+  "building": "goat",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "koza na łące: krótka sierść, rogi odgięte do tyłu, bródka, wymię w dwóch stanach (wydojona, pełna), skubie trawę w pętli"
+ },
+ "goat_lod1.glb": {
+  "building": "goat",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "koza na łące: krótka sierść, rogi odgięte do tyłu, bródka, wymię w dwóch stanach (wydojona, pełna), skubie trawę w pętli"
  },
  "granary.glb": {
   "building": "granary",

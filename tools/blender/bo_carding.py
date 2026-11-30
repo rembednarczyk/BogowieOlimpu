@@ -38,13 +38,15 @@ FLEECE = {0: (0.3, 0.16, 0.17, 0.0), 1: (0.36, 0.21, 0.21, 0.03), 2: (0.42, 0.27
 # half width, half height and the fleece's lumps (m) shorn, grown half, full
 
 
-@makes("wool", "hide")
+@makes("wool", "hide", "dark_flesh", "horn")
 def sheep(b, x, y, z=0.0, ang=0.0, stage=2, s=1.0, group=None, head_group=None, parts="all"):
-    """A sheep standing (m; z its hooves, ang its heading from +x): a body of fleece, lumpy as it grows (FLEECE),
-    four thin legs on dark hooves, a long brown face with drooping ears and dark eyes, a stub of a tail. The body
-    in `group` (the sheep's fleece stage, by b.store, the caller sets it), the head in `head_group` (it grazes).
-    `parts`: "fleece" the body and the tail only (what changes with the fleece), "rest" the legs and the head only
-    (the same in every fleece; a work loop's part may not carry a store slot: both live in UV2.x)."""
+    """A sheep standing (m; z its hooves, ang its heading from +x): a barrel of fleece, flat on the back, deep at the
+    belly, curled in small locks as it grows (FLEECE); thin brown legs, the hind ones bent at the hock, on dark split
+    hooves; a woolly neck to a long brown face with a Roman nose and a dark muzzle, a tuft of wool on the forehead,
+    ears held out to the sides, dark eyes; a long woolly tail hanging down. The body in `group` (the sheep's fleece
+    stage, by b.store, the caller sets it), the head in `head_group` (it grazes). `parts`: "fleece" the body and the
+    tail only (what changes with the fleece), "rest" the legs and the head only (the same in every fleece; a work
+    loop's part may not carry a store slot: both live in UV2.x)."""
     ca, sa = math.cos(ang), math.sin(ang)
 
     def at(u, v):  # along the sheep, across it, to the plot
@@ -52,52 +54,98 @@ def sheep(b, x, y, z=0.0, ang=0.0, stage=2, s=1.0, group=None, head_group=None, 
     L, W, H, lump = FLEECE[stage]
     bz = z + 0.46 * s
     ph = random.Random(b.name + " sheep %.2f %.2f" % (x, y)).uniform(0, 6.28)
-    rings, segs = (10, 16) if b.detail else (4, 6)
+    rings, segs = (20, 30) if b.detail else (5, 7)
+    fwd, up, side = (ca, sa, 0.0), (0.0, 0.0, 1.0), (-sa, ca, 0.0)
 
-    def body(a, e, f):  # a: along, e: up, f: across (unit); the fleece in curly lumps
-        bump = 1.0 + (lump / max(W, 1e-3)) * math.sin(7 * a + ph) * math.sin(6 * f + 1.3) * (1 if b.detail else 0)
-        return bump / math.sqrt((a / (L * s)) ** 2 + (e / (H * s)) ** 2 + (f / (W * s)) ** 2)
+    def body(a, e, f):  # a: along, e: up, f: across (unit directions); flat-backed, the rump wider than the chest
+        wide = W * (1.0 - 0.1 * a)
+        deep = H * (1.0 + 0.12 * max(-e, 0.0))  # the belly hangs
+        n = 2.6  # a superellipse: a barrel, flatter on top and at the flanks than an egg
+        r = 1.0 / ((abs(a) / L) ** n + (abs(e) / deep) ** n + (abs(f) / wide) ** n) ** (1.0 / n)
+        if b.detail and lump:  # locks: small curls over the fleece, fuller as it grows
+            r += 1.6 * lump * (0.5 * math.sin(10 * a + ph) * math.sin(9 * f + 1.3) + 0.35 * math.sin(12 * e + 2 * ph)
+                               * math.sin(8 * a + 0.7) + 0.25) * (0.4 + 0.6 * max(e, 0.0) + 0.4 * abs(f))
+        return r * s
     cx, cy = at(0.0, 0.0)
     if parts in ("all", "fleece"):
-        K.blob(b, (cx, cy, bz), (ca, sa, 0.0), (0.0, 0.0, 1.0), (-sa, ca, 0.0), body, "wool", rings=rings, segs=segs,
-               tint=0.55 + 0.1 * stage)
+        K.blob(b, (cx, cy, bz), fwd, up, side, body, "wool", rings=rings, segs=segs, tint=0.55 + 0.1 * stage)
+        # The tail: a woolly dock hanging from the rump, longer and fuller in fleece.
+        tl = 0.08 + 0.03 * stage
         tx, ty = at(-L - 0.02, 0.0)
-        K.blob(b, (tx, ty, bz + 0.03 * s), (ca, sa, 0.0), (0.0, 0.0, 1.0), (-sa, ca, 0.0),
-               lambda a, e, f: 1.0 / math.sqrt((a / (0.05 * s)) ** 2 + (e / (0.08 * s)) ** 2 + (f / (0.04 * s)) ** 2),
-               "wool", rings=4, segs=6, tint=0.5)  # the tail
+        tz = bz + 0.04 * s - tl * 0.8 * s
+        K.blob(b, (tx - ca * 0.02 * s, ty - sa * 0.02 * s, tz), (-ca * 0.95, -sa * 0.95, 0.3), (ca * 0.3, sa * 0.3, 0.95),
+               side, lambda a, e, f: 1.0 / math.sqrt((a / (0.045 * s)) ** 2 + (e / (tl * s)) ** 2 +
+                                                     (f / (0.04 * s)) ** 2), "wool", rings=5 if b.detail else 3,
+               segs=7 if b.detail else 5, tint=0.5)
         if parts == "fleece":
             return
-    for du, dv in ((0.22, 0.09), (0.22, -0.09), (-0.2, 0.09), (-0.2, -0.09)):  # the legs, the hooves
-        lx, ly = at(du, dv)
-        b.log((t(lx), t(ly), t(z + 0.04 * s)), (t(lx), t(ly), t(bz - 0.08 * s)), t(0.034 * s), sides=6 if b.detail else 4,
-              stage=0.9, tint=0.3)
-        b.lathe(t(lx), t(ly), t(z), [(t(0.03 * s), 0), (t(0.028 * s), t(0.045 * s)), (t(0.0), t(0.05 * s))], "horn",
-                sides=6, stage=0.9, tint=0.4)
+    # The legs: brown, thin below the fleece; the forelegs straight with a knee, the hind ones bent back at the hock.
+    lr = 0.022 * s
+    for du, dv, hind in ((0.21, 0.085, False), (0.21, -0.085, False), (-0.21, 0.09, True), (-0.21, -0.09, True)):
+        if hind:
+            path = [(du + 0.03, bz - 0.04 * s), (du - 0.03, z + 0.27 * s), (du - 0.05, z + 0.22 * s),
+                    (du - 0.01, z + 0.06 * s), (du, z + 0.035 * s)]
+        else:
+            path = [(du, bz - 0.04 * s), (du + 0.01, z + 0.25 * s), (du, z + 0.22 * s), (du + 0.01, z + 0.06 * s),
+                    (du + 0.015, z + 0.035 * s)]
+        pts = []
+        for u, h in path:
+            px, py = at(u, dv)
+            pts.append((t(px), t(py), t(h)))
+        b.tube_path(pts[:2], t(lr * 1.5), "hide", sides=7 if b.detail else 4, stage=0.9, tint=0.3)  # the upper leg
+        b.tube_path(pts[1:], t(lr), "hide", sides=6 if b.detail else 4, stage=0.9, tint=0.25)
+        hx_, hy_ = at(path[-1][0] + 0.005, dv)
+        for k in ((-1, 1) if b.detail else (0,)):  # the hoof, split in two claws
+            cx_, cy_ = hx_ + side[0] * 0.009 * k * s, hy_ + side[1] * 0.009 * k * s
+            b.lathe(t(cx_), t(cy_), t(z), [(t(0.017 * s if k else 0.026 * s), 0), (t(0.015 * s if k else 0.024 * s),
+                                           t(0.03 * s)), (t(0.0), t(0.04 * s))], "horn", sides=6, stage=0.9, tint=0.2)
     b.loop = head_group if b.detail else None
-    # The neck and the head, reaching forward and a little down; the face long, brown.
+    # The neck in wool from the chest to the head, reaching forward and a little up; the head below it, nose down.
     NECK = 0.3  # the neck's root, the same in every fleece (the head turns about it as it grazes)
-    nx, ny = at(NECK, 0.0)
-    hx, hy = at(NECK + 0.22, 0.0)
-    hz = bz + 0.08 * s
-    b.log((t(nx), t(ny), t(bz + 0.04 * s)), (t(hx), t(hy), t(hz)), t(0.07 * s), sides=8 if b.detail else 5, stage=0.9,
-          tint=0.45)  # the neck, in fleece
-    tilt = -0.5  # the face pointing down and forward
+    nx, ny = at(NECK - 0.02, 0.0)
+    hx, hy = at(NECK + 0.2, 0.0)
+    hz = bz + 0.1 * s
+    dx, dy, dz = hx - nx, hy - ny, hz - (bz + 0.03 * s)
+    dn = math.sqrt(dx * dx + dy * dy + dz * dz)
+    ax_ = (dx / dn, dy / dn, dz / dn)
+    upn = (-ax_[0] * ax_[2], -ax_[1] * ax_[2], ax_[0] ** 2 + ax_[1] ** 2)
+    un = math.sqrt(sum(c * c for c in upn))
+    upn = tuple(c / un for c in upn)
+    K.blob(b, ((nx + hx) / 2, (ny + hy) / 2, (bz + 0.03 * s + hz) / 2), ax_, upn, side,
+           lambda a, e, f: 1.0 / math.sqrt((a / (dn * 0.62)) ** 2 + (e / (0.085 * s)) ** 2 + (f / (0.075 * s)) ** 2),
+           "wool", rings=8 if b.detail else 4, segs=10 if b.detail else 5, tint=0.45 + 0.05 * stage)
+    tilt = -0.75  # the face pointing down and forward
     fu, fz = math.cos(tilt), math.sin(tilt)
-    K.blob(b, (hx + ca * 0.06 * s * fu, hy + sa * 0.06 * s * fu, hz + 0.06 * s * fz), (ca * fu, sa * fu, fz),
-           (-ca * fz, -sa * fz, fu), (-sa, ca, 0.0),
-           lambda a, e, f: 1.0 / math.sqrt((a / (0.12 * s)) ** 2 + (e / (0.06 * s)) ** 2 + (f / (0.055 * s)) ** 2), "hide",
-           rings=8 if b.detail else 4, segs=10 if b.detail else 6, tint=0.35)
+    hax = (ca * fu, sa * fu, fz)  # the face's axis
+    hup = (-ca * fz, -sa * fz, fu)  # up across the face (its brow)
+    hc = (hx + hax[0] * 0.07 * s, hy + hax[1] * 0.07 * s, hz + hax[2] * 0.07 * s)
+
+    def face(a, e, f):  # long, narrowing to the muzzle; a Roman nose (the brow side bulges)
+        taper = 1.0 - 0.32 * max(a, 0.0)
+        bulge = 1.0 + 0.12 * max(e, 0.0) * (1.0 - abs(a))
+        return s / math.sqrt((a / 0.125) ** 2 + (e / (0.06 * taper * bulge)) ** 2 + (f / (0.052 * taper)) ** 2)
+    K.blob(b, hc, hax, hup, side, face, "hide", rings=10 if b.detail else 4, segs=12 if b.detail else 6, tint=0.35)
+
+    def on_face(along, upv, across):  # a point on the face's frame (m from its centre)
+        return tuple(hc[k] + (hax[k] * along + hup[k] * upv + side[k] * across) * s for k in range(3))
     if b.detail:
-        for side in (-1, 1):
-            ex, ey = at(NECK + 0.24, side * 0.05)
-            K.blob(b, (ex, ey, hz + 0.045 * s), (1, 0, 0), (0, 0, 1), (0, 1, 0),
-                   lambda a, e, f: 0.013 * s, "dark_flesh", rings=3, segs=6, tint=0.5)  # an eye
-            ax_, ay_ = at(NECK + 0.18, side * 0.08)
-            ox, oy = at(NECK + 0.18, side * 0.16)
-            K.blob(b, ((ax_ + ox) / 2, (ay_ + oy) / 2, hz + 0.02 * s), (ox - ax_, oy - ay_, -0.03), (0, 0, 1),
-                   (-(oy - ay_), ox - ax_, 0.0),
-                   lambda a, e, f: 1.0 / math.sqrt((a / 0.05) ** 2 + (e / 0.012) ** 2 + (f / 0.025) ** 2), "hide",
-                   rings=4, segs=6, tint=0.3)  # a drooping ear
+        K.blob(b, on_face(0.105, -0.004, 0.0), hax, hup, side,
+               lambda a, e, f: s / math.sqrt((a / 0.022) ** 2 + (e / 0.03) ** 2 + (f / 0.034) ** 2), "dark_flesh",
+               rings=4, segs=8, tint=0.4)  # the muzzle, dark
+        K.blob(b, on_face(-0.075, 0.035, 0.0), hax, hup, side,
+               lambda a, e, f: s / math.sqrt((a / 0.045) ** 2 + (e / 0.032) ** 2 + (f / 0.05) ** 2), "wool",
+               rings=5, segs=8, tint=0.55)  # the tuft of wool on the forehead
+        for k in (-1, 1):
+            K.blob(b, on_face(-0.025, 0.022, k * 0.045), hax, hup, side,
+                   lambda a, e, f: 0.012 * s, "dark_flesh", rings=4, segs=6, tint=0.15)  # an eye
+            ex, ey, ez = on_face(-0.06, 0.02, k * 0.05)
+            ed = (side[0] * k * 0.9 - ca * 0.15, side[1] * k * 0.9 - sa * 0.15, -0.35)  # held out sideways, a little down
+            en = math.sqrt(sum(c * c for c in ed))
+            ed = tuple(c / en for c in ed)
+            ec = (ex + ed[0] * 0.068 * s, ey + ed[1] * 0.068 * s, ez + ed[2] * 0.068 * s)
+            K.blob(b, ec, ed, (0.0, 0.0, 1.0), (-ed[1], ed[0], 0.0),
+                   lambda a, e, f: s / math.sqrt((a / 0.075) ** 2 + (e / 0.013) ** 2 + (f / 0.032) ** 2), "hide",
+                   rings=5, segs=8, tint=0.22)  # an ear
     b.loop = None
 
 
@@ -143,25 +191,22 @@ def store(b, rng, room):
         yy += 0.42
 
 
-def pen(b, rng):
-    """East of the store: a pen of wattle hurdles (stakes, rods woven between them), a gap to the yard; inside a sheep
-    tied to a post, half shorn, its fleece heaped by it; the spring shears over it (group 1: the blade closes)."""
-    x0, y0, x1, y1 = PEN
-    g = random.Random(b.name.replace("_lod1", "") + " pen")
-    runs = [((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x0, y1), (x0 + 0.5, y1)), ((x0 + 1.0, y1), (x1, y1))]
+def hurdles(b, runs, g, h=0.8, name="hurdles"):
+    """Runs of wattle hurdles ((x0, y0), (x1, y1)) along x or y, h high: stakes every 0.3 m, rods woven close between
+    them (the far view a thin slab)."""
     for k, ((ax, ay), (bx, by)) in enumerate(runs):  # each run of hurdles: stakes every 0.3 m, three rods woven
         L = math.hypot(bx - ax, by - ay)
         n = max(2, int(L / 0.3) + 1)
         lo_x, hi_x, lo_y, hi_y = min(ax, bx) - 0.03, max(ax, bx) + 0.03, min(ay, by) - 0.03, max(ay, by) + 0.03
         if ax == bx:  # an upright run between two along x: its box meets theirs at the corners
             lo_y, hi_y = lo_y + 0.06, hi_y - 0.06
-        b.prop("hurdles %d" % k, t(lo_x), t(lo_y), 0, t(hi_x), t(hi_y), t(0.8))
+        b.prop("%s %d" % (name, k), t(lo_x), t(lo_y), 0, t(hi_x), t(hi_y), t(h))
         for i in range(n):
             f = i / (n - 1)
             sx, sy = ax + (bx - ax) * f, ay + (by - ay) * f
-            b.log((t(sx), t(sy), 0), (t(sx), t(sy), t(0.78)), t(0.02), sides=5, stage=0.5, tint=g.uniform(0.35, 0.55))
+            b.log((t(sx), t(sy), 0), (t(sx), t(sy), t(h - 0.02)), t(0.02), sides=5, stage=0.5, tint=g.uniform(0.35, 0.55))
         if b.detail:
-            for zz in (0.12, 0.22, 0.32, 0.42, 0.52, 0.62, 0.72):  # rods woven close, a hurdle
+            for zz in [z for z in (0.12, 0.22, 0.32, 0.42, 0.52, 0.62, 0.72) if z < h - 0.05]:  # rods woven close, a hurdle
                 pts = []
                 for i in range(n * 2 - 1):
                     f = i / (n * 2 - 2)
@@ -170,8 +215,17 @@ def pen(b, rng):
                     pts.append((t(ax + (bx - ax) * f + nx_ * off), t(ay + (by - ay) * f + ny_ * off), t(zz)))
                 b.tube_path(pts, t(0.018), "wood", sides=4, stage=0.55, tint=g.uniform(0.4, 0.6))
         else:
-            b.box(t(lo_x + 0.02), t(lo_y + 0.02), t(0.2), t(hi_x - lo_x - 0.04), t(hi_y - lo_y - 0.04), t(0.45), "wood",
+            b.box(t(lo_x + 0.02), t(lo_y + 0.02), t(0.2), t(hi_x - lo_x - 0.04), t(hi_y - lo_y - 0.04), t(h - 0.35), "wood",
                   stage=0.55, tint=0.45)
+
+
+def pen(b, rng):
+    """East of the store: a pen of wattle hurdles (stakes, rods woven between them), a gap to the yard; inside a sheep
+    tied to a post, half shorn, its fleece heaped by it; the spring shears over it (group 1: the blade closes)."""
+    x0, y0, x1, y1 = PEN
+    g = random.Random(b.name.replace("_lod1", "") + " pen")
+    runs = [((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x0, y1), (x0 + 0.5, y1)), ((x0 + 1.0, y1), (x1, y1))]
+    hurdles(b, runs, g)
     # The post the sheep is tied to, the sheep half shorn, the shorn fleece in a heap.
     px, py = TIED[0] + 0.62, TIED[1]
     b.prop("tie post", t(px - 0.04), t(py - 0.04), 0, t(px + 0.04), t(py + 0.04), t(0.9))

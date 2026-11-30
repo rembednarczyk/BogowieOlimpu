@@ -524,6 +524,17 @@ func _process(_d: float) -> bool:
 		"the fishery's states: the boat in 4 stages with its timber used up, moored with fish, out")
 	check(game.water_turn(0) == 0 and game.water_turn(1) == 3 and game.water_turn(2) == 2 and game.water_turn(3) == 1,
 		"a fishery's model turns its north to the water: N, E, S, W")
+	# The dairy and its goats (ch. 33): stories, far views, ruins, loops; cheese wheels, the goat's udder.
+	for story in game.BUILDING_STORIES["dairy"]:
+		var dname: String = "dairy_" + story
+		check(game._model(dname) != null and game._model(dname + "_lod1") != null and game._model(dname + "_ruin") != null,
+			"dairy model, far view and ruin: " + dname)
+		check(game._model_material(dname).get_shader_parameter("loop_len") == 96, "the goat at the rack and the paddle in 96 frames: " + dname)
+	check(game._model("goat") != null and game._model("goat_lod1") != null, "the goat's model and far view")
+	check(game._model_material("goat").get_shader_parameter("loop_len") == 96, "the goat browses in 96 frames")
+	check(game.goat_slots(0.0) == Vector4(6, 0, 0, 0) and game.goat_slots(0.9) == Vector4(11, 0, 0, 0),
+		"the goat milked, its udder full")
+	check("dairy" in game.DOOR_TO_ROAD, "the dairy's door looks at the road")
 	# The carding shed and its sheep (ch. 32): stories, far views, ruins, loops; bales of fleece, the sheep's fleece.
 	for story in game.BUILDING_STORIES["carding_shed"]:
 		var cname: String = "carding_shed_" + story
