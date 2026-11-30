@@ -524,6 +524,17 @@ func _process(_d: float) -> bool:
 		"the fishery's states: the boat in 4 stages with its timber used up, moored with fish, out")
 	check(game.water_turn(0) == 0 and game.water_turn(1) == 3 and game.water_turn(2) == 2 and game.water_turn(3) == 1,
 		"a fishery's model turns its north to the water: N, E, S, W")
+	# The winery (ch. 31): stories, far views, ruins, the loop; grapes in, wine out.
+	for story in game.BUILDING_STORIES["winery"]:
+		var wname: String = "winery_" + story
+		check(game._model(wname) != null and game._model(wname + "_lod1") != null and game._model(wname + "_ruin") != null,
+			"winery model, far view and ruin: " + wname)
+		check(game._model_material(wname).get_shader_parameter("loop_len") == 192, "the winery's paddle goes round in 192 frames: " + wname)
+	var wgr: int = (game.STORE_GOODS.find("grapes") + 1) * 5
+	var wwi: int = (game.STORE_GOODS.find("wine") + 1) * 5
+	check(game.press_slots(2, 5, "grapes", "wine") == Vector4(wgr + 2 | ((wwi + 4) << 8), 0, 0, 0),
+		"the winery's baskets (up to 3) and amphorae (up to 4)")
+	check("winery" in game.DOOR_TO_ROAD, "the winery's door looks at the road")
 	# The olive press (ch. 30): stories, far views, ruins, the mill's loop; olives in, oil out.
 	for story in game.BUILDING_STORIES["olive_press"]:
 		var pname: String = "olive_press_" + story

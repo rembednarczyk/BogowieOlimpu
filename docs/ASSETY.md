@@ -140,7 +140,7 @@ Części ruchome sterowane `working` (kanał A): obserwatorium atlantydzkie obra
 | Granary | zrobione 2026-11-28 (`granary` w `tools/blender/models.py`, żywność `bo_food.py`): hala z dachem z patyny i dziedziniec z 8 przegrodami w 2 rzędach po 4; w przegrodzie jeden rodzaj żywności, 4 pasy po jednym ładunku, widoczne z góry; z daleka bloki w kolorze żywności; trzy historie: drewniany, kamienny, z żurawiem (`granary_<historia>`; żuraw z kołowrotem przenosi worki w pętli 10 s, R-020); ruina i pył każdej (`docs/STYL-BUDOWLI.md` rozdz. 5 i 14) |
 | Storehouse | budynek + **19 towarów × 4 poziomy wypełnienia** na polu + rzeźba |
 | Stosy towarów przy budynkach | 4 poziomy dla 10 towarów |
-| Warsztaty i wydobycie | Timber Mill, Masonry Shop (stos kamienia 8 stanów, kamieniarze), Black Marble Workshop, Mint, Foundry, Refinery, Olive Press (zrobione 2026-11-30: `olive_press_<historia>`, kosze oliwek i amfory oliwy według zapasu, młyn i prasa w pętli, rozdz. 30), Winery, Sculpture Studio, Armory, Artisans' Guild, Chariot Factory, Trireme Wharf (4 orientacje), Horse Ranch: każdy z animacją pracy |
+| Warsztaty i wydobycie | Timber Mill, Masonry Shop (stos kamienia 8 stanów, kamieniarze), Black Marble Workshop, Mint, Foundry, Refinery, Olive Press (zrobione 2026-11-30: `olive_press_<historia>`, kosze oliwek i amfory oliwy według zapasu, młyn i prasa w pętli, rozdz. 30), Winery (zrobione 2026-11-30: `winery_<historia>`, kadź do deptania, kosze winogron i amfory wina według zapasu, mieszadło i deptanie w pętli, rozdz. 31), Sculpture Studio, Armory, Artisans' Guild, Chariot Factory, Trireme Wharf (4 orientacje), Horse Ranch: każdy z animacją pracy |
 
 ### Dystrybucja, administracja, kultura, nauka
 | Asset | Zawartość |

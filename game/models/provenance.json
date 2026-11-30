@@ -4016,5 +4016,153 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, stoisko (wine); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
+ },
+ "winery.glb": {
+  "building": "winery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "winiarnia: warsztat pod brązową dachówką, kamienna kadź do deptania winogron z drążkiem i linami pod przybudówką, moszcz spływający do kadzi w ziemi, otwarty dzban fermentującego moszczu z mieszadłem w pętli pracy, kosze winogron i amfory wina według zapasu"
+ },
+ "winery_dionysus.glb": {
+  "building": "winery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "winiarnia: warsztat pod brązową dachówką, kamienna kadź do deptania winogron z drążkiem i linami pod przybudówką, moszcz spływający do kadzi w ziemi, otwarty dzban fermentującego moszczu z mieszadłem w pętli pracy, kosze winogron i amfory wina według zapasu; historia: ołtarzyk Dionizosa: ołtarz z kantarosem i kiścią, bluszcz, dzban wina"
+ },
+ "winery_dionysus_lod1.glb": {
+  "building": "winery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "winiarnia: warsztat pod brązową dachówką, kamienna kadź do deptania winogron z drążkiem i linami pod przybudówką, moszcz spływający do kadzi w ziemi, otwarty dzban fermentującego moszczu z mieszadłem w pętli pracy, kosze winogron i amfory wina według zapasu; historia: ołtarzyk Dionizosa: ołtarz z kantarosem i kiścią, bluszcz, dzban wina"
+ },
+ "winery_dionysus_ruin.glb": {
+  "building": "winery",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, winiarnia: warsztat pod brązową dachówką, kamienna kadź do deptania winogron z drążkiem i linami pod przybudówką, moszcz spływający do kadzi w ziemi, otwarty dzban fermentującego moszczu z mieszadłem w pętli pracy, kosze winogron i amfory wina według zapasu; historia: ołtarzyk Dionizosa: ołtarz z kantarosem i kiścią, bluszcz, dzban wina"
+ },
+ "winery_dolia.glb": {
+  "building": "winery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "winiarnia: warsztat pod brązową dachówką, kamienna kadź do deptania winogron z drążkiem i linami pod przybudówką, moszcz spływający do kadzi w ziemi, otwarty dzban fermentującego moszczu z mieszadłem w pętli pracy, kosze winogron i amfory wina według zapasu; historia: dolia: cztery dzbany na wino zakopane po bark, zapieczętowane pokrywy, czerpak"
+ },
+ "winery_dolia_lod1.glb": {
+  "building": "winery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "winiarnia: warsztat pod brązową dachówką, kamienna kadź do deptania winogron z drążkiem i linami pod przybudówką, moszcz spływający do kadzi w ziemi, otwarty dzban fermentującego moszczu z mieszadłem w pętli pracy, kosze winogron i amfory wina według zapasu; historia: dolia: cztery dzbany na wino zakopane po bark, zapieczętowane pokrywy, czerpak"
+ },
+ "winery_dolia_ruin.glb": {
+  "building": "winery",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, winiarnia: warsztat pod brązową dachówką, kamienna kadź do deptania winogron z drążkiem i linami pod przybudówką, moszcz spływający do kadzi w ziemi, otwarty dzban fermentującego moszczu z mieszadłem w pętli pracy, kosze winogron i amfory wina według zapasu; historia: dolia: cztery dzbany na wino zakopane po bark, zapieczętowane pokrywy, czerpak"
+ },
+ "winery_lod1.glb": {
+  "building": "winery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "winiarnia: warsztat pod brązową dachówką, kamienna kadź do deptania winogron z drążkiem i linami pod przybudówką, moszcz spływający do kadzi w ziemi, otwarty dzban fermentującego moszczu z mieszadłem w pętli pracy, kosze winogron i amfory wina według zapasu"
+ },
+ "winery_raisins.glb": {
+  "building": "winery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "winiarnia: warsztat pod brązową dachówką, kamienna kadź do deptania winogron z drążkiem i linami pod przybudówką, moszcz spływający do kadzi w ziemi, otwarty dzban fermentującego moszczu z mieszadłem w pętli pracy, kosze winogron i amfory wina według zapasu; historia: rodzynki: kiście suszące się na trzcinowej macie na kozłach"
+ },
+ "winery_raisins_lod1.glb": {
+  "building": "winery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "winiarnia: warsztat pod brązową dachówką, kamienna kadź do deptania winogron z drążkiem i linami pod przybudówką, moszcz spływający do kadzi w ziemi, otwarty dzban fermentującego moszczu z mieszadłem w pętli pracy, kosze winogron i amfory wina według zapasu; historia: rodzynki: kiście suszące się na trzcinowej macie na kozłach"
+ },
+ "winery_raisins_ruin.glb": {
+  "building": "winery",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, winiarnia: warsztat pod brązową dachówką, kamienna kadź do deptania winogron z drążkiem i linami pod przybudówką, moszcz spływający do kadzi w ziemi, otwarty dzban fermentującego moszczu z mieszadłem w pętli pracy, kosze winogron i amfory wina według zapasu; historia: rodzynki: kiście suszące się na trzcinowej macie na kozłach"
+ },
+ "winery_ruin.glb": {
+  "building": "winery",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, winiarnia: warsztat pod brązową dachówką, kamienna kadź do deptania winogron z drążkiem i linami pod przybudówką, moszcz spływający do kadzi w ziemi, otwarty dzban fermentującego moszczu z mieszadłem w pętli pracy, kosze winogron i amfory wina według zapasu"
  }
 }

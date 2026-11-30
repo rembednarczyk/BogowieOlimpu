@@ -66,7 +66,7 @@ func _init() -> void:
 # The showcases of models stand on the demo's far shore (tools/make_demo.py: rows 60-99 south of the strait, open
 # meadow), off the city and off the water (owner, 2026-11-29): each view lays them out as before, in rows
 # 28-57, and they are moved this far with the camera; `at=` is given in those same coordinates.
-const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
 const SHOWCASE_SHIFT := Vector3(8, 0, 33)  # 8 tiles off the map's west edge
 
 func _process(_delta: float) -> bool:
@@ -336,6 +336,27 @@ func _build_view() -> void:
 		if zoom == 0.0:
 			node.cam_target = Vector3(4.5, 0, 43.5)
 			node.cam.size = 9.0
+			node._place_camera()
+	elif build_view == 30:  # wineries (tools/blender/bo_winery.py, docs/STYL-BUDOWLI.md ch. 31): the three stories
+		# with 1/1, 2/3 and 3/4 grapes and wine at three moments of the loop, far views, ruins
+		node.ui.visible = false
+		var wstories := ["dolia", "raisins", "dionysus"]
+		for i in wstories.size():
+			for row in 3:
+				var name: String = "winery_" + wstories[i] + ["", "_lod1", "_ruin"][row]
+				var mi := MeshInstance3D.new()
+				mi.mesh = node._model(name)
+				mi.material_override = node._ruin_material(name) if row == 2 else node._model_material(
+					"winery_" + wstories[i])
+				mi.position = Vector3(1 + i * 2.8, 0, 41 + row * 3.0)
+				node.add_child(mi)
+				node._set_look(mi, {"age_days": 40, "workers": 12})
+				if row < 2:
+					mi.set_instance_shader_parameter("store", node.press_slots([1, 2, 3][i], [1, 3, 4][i], "grapes", "wine"))
+					mi.set_instance_shader_parameter("loop_at", [0.4, 2.6, 5.4][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(4.8, 0, 44.5)
+			node.cam.size = 10.5
 			node._place_camera()
 	elif build_view == 29:  # olive presses (tools/blender/bo_press.py, docs/STYL-BUDOWLI.md ch. 30): the three stories
 		# with 1/1, 2/3 and 3/4 olives and oil, far views, ruins

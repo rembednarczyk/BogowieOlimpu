@@ -132,6 +132,7 @@ Zasada: wariant opowiada, kto w budynku mieszka albo pracuje. Zmienia akcenty ko
 | Chata sadowników pomarańczy (przyjęte 2026-11-30, `orange_tenders_lodge_<historia>`, rozdz. 28) | ołtarzyk Hery, szkółka, wózek | ołtarz z misą pomarańczy i drzewko w donicy; ława z sadzonkami; wózek ze skrzyniami |
 | Chata ogrodników (przyjęte 2026-11-30, `growers_lodge_<historia>`, rozdz. 29) | ołtarzyk Ateny, ołtarzyk Dionizosa, przycinanie | ołtarz z brązową sową i wieńcem oliwnym; ołtarz z kantarosem, kiśćmi i tyrsem; wieszak z sierpami, wiązki pędów, polana |
 | Tłocznia oliwy (przyjęte 2026-11-30, `olive_press_<historia>`, rozdz. 30) | kadzie, pitosy, wytłoki | trzy kamienne kadzie z oliwą i chochlą; dwa pitosy z czerpakiem; kopiec wytłoków, placki, pusty worek prasy |
+| Winiarnia (przyjęte 2026-11-30, `winery_<historia>`, rozdz. 31) | dolia, rodzynki, ołtarzyk Dionizosa | cztery dzbany zakopane po bark z pokrywami i czerpak; kiście suszące się na trzcinowej macie na kozłach; ołtarz z kantarosem, kiścią i bluszczem, dzban wina |
 | Chata łowiecka dodatku (przyjęte 2026-11-29, `hunting_lodge_<historia>`, rozdz. 24 punkt 11) | trofea, psiarnia, skóry | tablica z głowami jeleni z porożem; buda, miska i smycze; skóra w ramie i kadź |
 | Chata myśliwych (przyjęte 2026-11-29, `boar_hunters_lodge_<historia>`, rozdz. 24) | trofea, psiarnia, skóry | tablica z głowami dzików i oszczepami, sieć; buda, miska i smycze; skóra w ramie i kadź garbarska |
 | Lecznica (przyjęte 2026-11-29, `infirmary_<historia>`, rozdz. 23) | zielarski, kąpielowy, wotywny | grządki ziół i stojak z pękami; kamienna wanna ze stopniem i ręczniki na sznurze; półki z wotami, marmurowa stela, stół ofiarny i kadzielnica |
@@ -682,6 +683,21 @@ Mechanika bez zmian (Z:55-56, `docs/gameplay/05-przemysl-praca.md`, `docs/gamepl
 8. Zawalenie i pożar: ruina każdej historii.
 9. Zrzut: `screenshot.gd ... build_view=29` (trzy historie z 1/1, 2/3 i 3/4 oliwek i oliwy w trzech chwilach prasy: spadanie, docisk, nawijanie; z daleka, ruiny). W demo tłocznie od dnia 48; `test_ui.gd` sprawdza modele, pętlę, przegrody, drzwi do drogi.
 
+## 31. Winiarnia (przyjęte 2026-11-30)
+
+Mechanika bez zmian (Z:57, `docs/gameplay/05-przemysl-praca.md`, `docs/gameplay/19-produkcja-i-logistyka-liczby.md`, `data/production.json`): budynek 2×2 przy drodze, 12 pracowników, 1 ładunek winogron na 1 ładunek wina, 6 ładunków rocznie, mieści 3 ładunki winogron; wino do eksportu lub magazynu; uświęca Dionizos. Wzorzec z oryginału (S-008, eZeus `buildings/ewinery.cpp`, `eprocessingbuilding.cpp`, analiza bez kopiowania): budynek jeden obraz, nakładka pracy w pętli, czekający surowiec i wyrób osobno według liczby. Wzorzec rzeczywisty: winogrona deptane w podwyższonym kamiennym basenie (lenos), deptacze trzymają się lin z drążka nad nim, moszcz spływa rynną do kadzi w ziemi, fermentuje w dużych otwartych dzbanach mieszanych wiosłem.
+
+1. Budynek (`tools/blender/bo_winery.py`): ta sama hala i wiata co w tłoczni oliwy (`bo_press.hall`, `lean_to`): cegła suszona pod tynkiem, brązowa dachówka, drzwi do drogi, okno na środku zachodniej ściany, wiata na wschód.
+2. Pod wiatą: kamienny basen do deptania 1,1 × 0,9 m, rant 0,5 m, ściany 14 cm, wypełniony miazgą winogron z kiśćmi; nad nim drążek od ściany hali do słupa, z niego dwie liny z węzłami do trzymania; rynna przez południową ścianę basenu do okrągłej kadzi na moszcz zagłębionej w ziemi, moszcz na rynnie i w kadzi.
+3. Przed halą: duży otwarty dzban fermentującego moszczu (0,72 m, trzy pierścienie na brzuścu) z wiosłem.
+4. Stany (`boot.gd` `press_slots(input, output, "grapes", "wine")`, ta sama funkcja co w tłoczni): kosz winogron na każdy czekający ładunek (do 3, przegroda 0) na zachód od ścieżki; purpurowo malowana amfora wina na każdy ładunek czekający na wozaka (przegroda 1, do 4; rdzeń nie ogranicza wyrobów, powyżej 4 obraz zostaje przy 4 [ZAŁOŻENIE]).
+5. Praca w pętli (R-020, rozdz. 15; 8 s = 192 klatki, pełne obroty, bez przeskoku na złączeniu): wiosło obiega dzban raz na pętlę (grupa 1); dwa ślady stóp z moszczem zapadają się w miazgę na przemian, dwa razy w pętli (grupy 2 i 3); liny kołyszą się na drążku (grupa 4). `b.loop_allow` = dzban, basen, miazga, drążek.
+6. Historie (rozdz. 5), w południowo-wschodnim rogu: **dolia** cztery dzbany zakopane po bark z zapieczętowanymi pokrywami, czerpak; **rodzynki** kiście suszące się na trzcinowej macie na kozłach; **ołtarzyk Dionizosa** ołtarz z kantarosem i kiścią, bluszcz u stóp, dzban wina.
+7. Materiały (R-019): hala jak w tłoczni; basen, rynna, kadź `stone`; miazga, kiście i rodzynki `grape`; moszcz i wino `wine`; dzbany i amfory `roof_tile` (terakota), pas amfor wina `purple_clay`; drążek, słup, wiosło `wood`; liny `rope`; mata `thatch`; pełny spis w rozdz. 27.
+8. Budżet: z bliska 52-61 tys. trójkątów, z daleka 3,5 tys., ruiny ok. 38 tys.
+9. Zawalenie i pożar: ruina każdej historii.
+10. Zrzut: `screenshot.gd ... build_view=30` (trzy historie z 1/1, 2/3 i 3/4 winogron i wina w trzech chwilach pętli, z daleka, ruiny). `test_ui.gd` sprawdza modele, pętlę, przegrody, drzwi do drogi.
+
 ## 27. Spis materiałów budynków (przyjęte 2026-11-29)
 
 Zasada właściciela: każdy budynek ma spisane materiały. Tabela poniżej ma wiersz na budynek z każdym materiałem, którego używają jego modele z bliska (wszystkie historie), odczytanym z palety w plikach `game/models/*.glb`. `check_models.py` porównuje ją z modelami i pada przy różnicy; po zmianie modelu tabelę odświeża `python3 tools/checks/check_models.py . --write-materials`. Rozdziały kategorii opisują, z czego są poszczególne elementy; ta tabela jest pełnym spisem.
@@ -719,4 +735,5 @@ Zasada właściciela: każdy budynek ma spisane materiały. Tabela poniżej ma w
 | `watchpost` | `bark`, `black_glaze`, `bronze`, `cloth`, `dark_wood`, `embers`, `end_grain`, `flower_ochre`, `flower_red`, `flower_white`, `flower_yellow`, `grass`, `iron`, `leaves`, `mortar`, `ochre`, `painted_wood`, `painted_wood_ochre`, `plaster`, `roof_slate`, `roof_tile`, `stone`, `stone_cool`, `water`, `wood` |
 | `wheat_farm` | `bark`, `brick`, `cloth`, `dark_wood`, `end_grain`, `flower_red`, `flower_white`, `flower_yellow`, `grain`, `grass`, `hay`, `iron`, `leaves`, `linen`, `mortar`, `mudbrick`, `ochre`, `painted_wood`, `painted_wood_ochre`, `plaster`, `roof_tile`, `rope`, `sky_cloth`, `soil`, `stone`, `thatch`, `water`, `wood` |
 | `wine_vendor_stall` | `cloth`, `dark_cloth`, `dark_wood`, `flower_red`, `flower_yellow`, `hide`, `leaf_cloth`, `leaves`, `linen`, `purple_clay`, `purple_cloth`, `roof_tile`, `saffron_cloth`, `scarlet_cloth`, `sky_cloth`, `wine`, `wood` |
+| `winery` | `bark`, `black_glaze`, `bronze`, `dark_wood`, `end_grain`, `flower_ochre`, `flower_red`, `flower_white`, `flower_yellow`, `grape`, `grass`, `iron`, `leaves`, `marble`, `mortar`, `mudbrick`, `oil`, `painted_wood`, `painted_wood_ochre`, `plaster`, `purple_clay`, `red_paint`, `roof_brown`, `roof_tile`, `rope`, `stone`, `stone_cool`, `thatch`, `wine`, `wood` |
 <!-- materials:end -->

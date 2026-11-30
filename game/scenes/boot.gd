@@ -1040,12 +1040,13 @@ static func growers_slots(units: Dictionary) -> Vector4:
 
 # The olive press's stock (docs/STYL-BUDOWLI.md ch. 30): a basket of olives a load waiting to be pressed (up to 3,
 # data/production.json input_capacity: slot 0) and an amphora of oil a load waiting for the cart (up to 4: slot 1).
-static func press_slots(input_loads: int, output_loads: int) -> Vector4:
+# The winery (ch. 31) the same way: a basket of grapes a load (up to 3), an amphora of wine a load (up to 4).
+static func press_slots(input_loads: int, output_loads: int, raw := "olives", made := "olive_oil") -> Vector4:
 	var low := 0
 	if input_loads > 0:
-		low |= (STORE_GOODS.find("olives") + 1) * 5 + mini(input_loads, 3)
+		low |= (STORE_GOODS.find(raw) + 1) * 5 + mini(input_loads, 3)
 	if output_loads > 0:
-		low |= ((STORE_GOODS.find("olive_oil") + 1) * 5 + mini(output_loads, 4)) << 8
+		low |= ((STORE_GOODS.find(made) + 1) * 5 + mini(output_loads, 4)) << 8
 	return Vector4(low, 0, 0, 0)
 
 # An orange tree's fruit by its ripeness (core husbandry.cpp, 0-1; ch. 28): six stages as the reference's six
@@ -1057,7 +1058,7 @@ static func tree_slots(ripeness: float) -> Vector4:
 # Buildings whose door (the model's south) looks at the nearest road, as a house's: of the turns that do, the id
 # picks one (docs/STYL-BUDOWLI.md ch. 21: the works office's path runs from its door to the road).
 const DOOR_TO_ROAD := ["maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge",
-	"orange_tenders_lodge", "growers_lodge", "olive_press"]  # and the watch post (ch. 22), the infirmary (ch. 23)
+	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery"]  # and the watch post (ch. 22), the infirmary (ch. 23)
 
 # The agora and its stalls (docs/STYL-BUDOWLI.md ch. 18). An agora's model has its lanes along x and its road lane
 # at x 4-6 m (the third lane); a turn by k quarters counter-clockwise from above takes the model's +x to east,
@@ -1119,7 +1120,8 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"infirmary": ["herbs", "baths", "votives"], "boar_hunters_lodge": ["trophies", "kennel", "hides"],
 	"hunting_lodge": ["trophies", "kennel", "hides"], "fishery": ["smoke", "shrine", "salt"],
 	"urchin_quay": ["shrine", "shells", "sponges"], "orange_tenders_lodge": ["hera", "nursery", "cart"],
-	"growers_lodge": ["athena", "dionysus", "pruning"], "olive_press": ["vats", "pithoi", "pomace"]}
+	"growers_lodge": ["athena", "dionysus", "pruning"], "olive_press": ["vats", "pithoi", "pomace"],
+	"winery": ["dolia", "raisins", "dionysus"]}
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
 
@@ -1222,6 +1224,9 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 		mi.set_instance_shader_parameter("store", crate_slots("oranges", int(b["output_loads"])))
 	if b.has("output_loads") and b.get("type", "") == "olive_press":  # its olives in and its oil out
 		mi.set_instance_shader_parameter("store", press_slots(int(b.get("input_loads", 0)), int(b["output_loads"])))
+	if b.has("output_loads") and b.get("type", "") == "winery":  # its grapes in and its wine out
+		mi.set_instance_shader_parameter("store", press_slots(int(b.get("input_loads", 0)), int(b["output_loads"]),
+			"grapes", "wine"))
 	if b.has("fruit_units") and b.get("type", "") == "growers_lodge":  # its baskets of olives and grapes
 		mi.set_instance_shader_parameter("store", growers_slots(b["fruit_units"]))
 	if b.has("ripeness") and b.get("type", "") in ["orange_tree", "olive_tree", "grapevine"]:  # its fruit
