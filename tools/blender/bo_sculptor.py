@@ -143,7 +143,7 @@ def statue(b, rng):
         b.box(t(lx - 0.1), t(sy - 0.17), t(0.25 + k * 0.3), t(0.04), t(0.34), t(0.03), "wood", stage=0.6, tint=0.45)
 
 
-@makes("plant")
+@makes("plant", "cloth")
 def workshop(b, rng):
     """Under the lean-to: the table with the clay models and a mould's halves; the banker with the cast arm, the
     chisel set to it, the hammer over it (group 1)."""
@@ -152,10 +152,8 @@ def workshop(b, rng):
         for ly in (0.8, 1.15):
             b.box(t(lx - 0.025), t(ly - 0.025), 0, t(0.05), t(0.05), t(0.72), "wood", stage=0.6, tint=0.45)
     b.cbox(t(0.75), t(0.75), t(0.72), t(1.2), t(0.45), t(0.05), t(0.008), "wood", stage=0.62, tint=0.5)
-    for k, mx in enumerate((0.95, 1.2)):  # two small clay models of the figure
-        b.lathe(t(mx), t(0.97), t(0.77), [(t(0.05), 0), (t(0.045), t(0.12)), (t(0.035), t(0.2)), (t(0.04), t(0.24)),
-                                         (t(0.0), t(0.26))], "orange_clay", sides=10 if b.detail else 4, stage=0.92,
-                tint=0.4 + 0.2 * k)
+    for k, mx in enumerate((0.95, 1.2)):  # two small clay models of the figure, kept moist under cloths
+        sheet(b, mx, 0.97, 0.77, 0.26, r=0.045, seed=10 + k, tint=0.5 + 0.1 * k)
     for k in range(2):  # the halves of a clay mould, open
         b.lathe(t(1.55 + k * 0.22), t(0.97), t(0.77), [(t(0.09), 0), (t(0.09), t(0.05)), (t(0.07), t(0.06)), (t(0.07), t(0.02)),
                                                         (t(0.0), t(0.02))], "orange_clay", sides=12 if b.detail else 5,
@@ -189,18 +187,48 @@ def stock(b, rng):
     b.store = None
 
 
+def sheet(b, cx, cy, z, h, r=0.2, raised=False, seed=0, part="linen", tint=0.6):
+    """A sheet thrown over a figure (owner 2026-11-30: "na pozostałe figury narzuć prześcieradła"): the cloth
+    takes the figure's shape where it rests on it (the head, the shoulders, the hips) and falls from them in folds to
+    a hem spreading on the base; a raised arm lifts it in a peak, the spear's head through the cloth at the top.
+    `h` the figure's height over z, `r` its half width at the shoulders."""
+    g = random.Random(b.name.replace("_lod1", "") + " sheet %d" % seed)
+    ph = [g.uniform(0, 6.3) for _ in range(3)]
+    prof = [(1.3, 0.0), (1.22, 0.02), (1.08, 0.08), (0.98, 0.25), (0.95, 0.5), (1.0, 0.68), (1.08, 0.8),
+            (0.95, 0.85), (0.6, 0.88), (0.55, 0.92), (0.5, 0.96), (0.32, 0.995), (0.0, 1.0)]
+    if not b.detail:
+        prof = prof[::3] + [prof[-1]]
+    def folds(a):  # deep folds low down, the cloth lying smoother over the shoulders (applied by angle only)
+        return 1.0 + 0.07 * math.sin(7 * a + ph[0]) + 0.04 * math.sin(12 * a + ph[1]) + 0.03 * math.sin(3 * a + ph[2])
+    b.lathe(t(cx), t(cy), t(z), [(t(r * rr), t(h * hh)) for rr, hh in prof], part, sides=40 if b.detail else 8,
+            stage=0.97, tint=tint, shape=folds, smooth=2 if b.detail else 0)
+    if raised:  # the raised arm under the cloth, a peak drawn up from the shoulder, the spear's head out of it
+        import bo_corral as CO
+        sh = (cx + r * 0.85, cy, z + h * 0.82)
+        top = (cx + r * 1.05, cy, z + h * 1.22)
+        CO.limb(b, [sh, _mid(sh, top), top], [r * 0.32, r * 0.24, r * 0.14], part, tint=tint, fine=b.detail)
+        b.lathe(t(top[0]), t(top[1]), t(top[2] - 0.02), [(t(0.012), 0), (t(0.025), t(0.05)), (t(0.0), t(0.16))], "bronze",
+                sides=8 if b.detail else 4, stage=0.97, tint=0.4)
+
+
+def _mid(a, b_):
+    return tuple((a[i] + b_[i]) / 2 + (0.03 if i == 0 else 0.0) for i in range(3))
+
+
+@makes("cloth")
 def finished(b, rng):
-    """South-east: the finished statues waiting for the cart, roped on their bases (slot 1, 1-2)."""
+    """South-east: the finished statues waiting for the cart, each under a sheet and roped on its base (slot 1,
+    1-2): the youth with his spear raised, the robed figure."""
     code = __import__("bo_goods").code("sculpture")
     for k, (cx, cy) in enumerate(DONE):
         b.store = (1, code, k + 1)
-        b.prop("finished statue %d" % k, t(cx - 0.27), t(cy - 0.27), 0, t(cx + 0.27), t(cy + 0.27), t(1.75))
+        b.prop("finished statue %d" % k, t(cx - 0.27), t(cy - 0.27), 0, t(cx + 0.27), t(cy + 0.27), t(1.95))
         b.cbox(t(cx - 0.25), t(cy - 0.25), 0, t(0.5), t(0.5), t(0.14), t(0.02), "stone", stage=0.96, tint=0.5)
-        figure(b, cx, cy, 0.14, 1.45, raised=(k == 0), robed=(k == 1), tint=0.3 + 0.05 * k)
-        if b.detail:
-            ring = [(t(cx + 0.17 * math.cos(2 * math.pi * i / 12)), t(cy + 0.12 * math.sin(2 * math.pi * i / 12)),
-                     t(0.14 + 0.85 * 1.45 / 1.7)) for i in range(13)]
-            b.tube_path(ring, t(0.012), "rope", sides=4, stage=0.97, caps=False)
+        sheet(b, cx, cy, 0.14, 1.47, r=0.19, raised=(k == 0), seed=k, tint=0.55 + 0.1 * k)
+        if b.detail:  # the rope round the sheet at the waist
+            ring = [(t(cx + 0.195 * math.cos(2 * math.pi * i / 16)), t(cy + 0.195 * math.sin(2 * math.pi * i / 16)),
+                     t(0.14 + 0.55 * 1.47)) for i in range(17)]
+            b.tube_path(ring, t(0.012), "rope", sides=4, stage=0.98, caps=False)
     b.store = None
 
 
@@ -216,6 +244,7 @@ def path(b, rng):
         yy += 0.42
 
 
+@makes("cloth")
 def story(b, rng, name):
     """The strip east of the statue (x 2.3-3.95, y 1.85-2.85)."""
     if name == "hephaestus":  # an altar, a bronze hammer and tongs laid on it
@@ -234,12 +263,7 @@ def story(b, rng, name):
             b.box(t(3.15 + 0.12 * math.cos(ang) - 0.1), t(2.3 + 0.12 * math.sin(ang) - 0.02), 0, t(0.2), t(0.04), t(0.04),
                   "wood", stage=0.6, tint=0.45)
         b.cbox(t(3.0), t(2.15), t(1.0), t(0.3), t(0.3), t(0.04), t(0.006), "wood", stage=0.62, tint=0.5)
-        K.blob(b, (3.15, 2.3, 1.14), (1, 0, 0), (0, 0, 1), (0, 1, 0),
-               lambda u, v, w: 0.13 / math.sqrt(u * u + (v / 0.75) ** 2 + (w / 0.7) ** 2), "orange_clay",
-               rings=6 if b.detail else 3, segs=10 if b.detail else 5, tint=0.5)  # the shoulders
-        K.blob(b, (3.15, 2.31, 1.33), (1, 0, 0), (0, 0, 1), (0, 1, 0),
-               lambda u, v, w: 0.1 / math.sqrt(u * u + (v / 1.2) ** 2 + (w / 1.05) ** 2), "orange_clay",
-               rings=8 if b.detail else 4, segs=10 if b.detail else 5, tint=0.55)  # the head
+        sheet(b, 3.15, 2.3, 1.04, 0.42, r=0.14, seed=20, tint=0.6)  # the clay bust under a damp cloth
     else:  # mould: the two halves of a clay mould for the torso, opened on the ground
         for k, mx in enumerate((2.75, 3.35)):
             b.prop("mould half %d" % k, t(mx - 0.25), t(2.0), 0, t(mx + 0.25), t(2.7), t(0.2))

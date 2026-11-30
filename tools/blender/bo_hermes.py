@@ -359,34 +359,42 @@ def extremities(c):
 
 # The face's features on the head as bumps (+) and dents (-) of its radius, by direction from the head's middle
 # (az: degrees to the right of the face's line, el: degrees up from the eyes' level): (az, el, metres, σaz, σel).
-FEATURES = [
-    (0, 3, 0.006, 5, 7),  # the nose's root between the eyes
-    (0, -5, 0.016, 5, 6), (0, -12, 0.024, 6, 4), (0, -16, 0.007, 5, 3),  # the nose, straight, its tip
-    (-8, -15, 0.005, 3.5, 3), (8, -15, 0.005, 3.5, 3),  # the nostrils' wings
-    (0, -20, -0.004, 5, 2),  # under the nose
-    (0, -24, 0.004, 11, 3), (0, -28, -0.005, 10, 1.3), (0, -32, 0.004, 8, 3),  # the lips, their parting
-    (0, -40, 0.007, 13, 6),  # the chin
-    (-17, 5, -0.011, 7, 4.5), (17, 5, -0.011, 7, 4.5),  # the eye sockets
-    (-17, 4, 0.004, 4.5, 3), (17, 4, 0.004, 4.5, 3),  # the eyeballs in them
-    (-15, 13, 0.007, 13, 3.5), (15, 13, 0.007, 13, 3.5),  # the brow
-    (-34, -6, 0.006, 11, 8), (34, -6, 0.006, 11, 8),  # the cheekbones
-    (-36, -24, -0.004, 12, 7), (36, -24, -0.004, 12, 7),  # the cheeks' hollow
+FEATURES = [  # owner 2026-11-30: "popraw twarz": the face of a classical youth, the straight Greek profile
+    (0, 6, -0.003, 6, 3),  # the nose's root, a little sunk under the brow
+    (0, -3, 0.011, 3.4, 5), (0, -10, 0.02, 3.6, 4), (0, -15, 0.012, 4.2, 2.6),  # the nose's narrow ridge to its tip
+    (-6.5, -15, 0.006, 3, 2.4), (6.5, -15, 0.006, 3, 2.4),  # the nostrils' wings
+    (0, -19.5, -0.006, 6, 1.6),  # under the nose
+    (0, -22, -0.0025, 1.6, 2),  # the groove of the upper lip
+    (-4, -24, 0.0055, 4, 2), (4, -24, 0.0055, 4, 2),  # the upper lip's bow
+    (0, -27, -0.006, 9, 0.9),  # the lips' parting
+    (0, -30, 0.006, 7, 2.2),  # the lower lip, full
+    (-11, -27.5, -0.004, 2.5, 2.5), (11, -27.5, -0.004, 2.5, 2.5),  # the corners of the mouth
+    (0, -34, -0.004, 8, 2),  # the dip under the lower lip
+    (0, -41, 0.008, 8, 4.5),  # the chin, small and round
+    (-17, 3, -0.014, 7.5, 4.2), (17, 3, -0.014, 7.5, 4.2),  # the eye sockets, deep under the brow
+    (-17, 2.5, 0.006, 5, 2.6), (17, 2.5, 0.006, 5, 2.6),  # the eyeballs
+    (-17, 6, 0.0035, 6.5, 1.3), (17, 6, 0.0035, 6.5, 1.3),  # the upper lids
+    (-16, 11, 0.008, 11, 2.8), (16, 11, 0.008, 11, 2.8),  # the brow ridge, sharp
+    (-33, -7, 0.006, 9, 6), (33, -7, 0.006, 9, 6),  # the cheekbones
+    (-34, -24, -0.005, 10, 7), (34, -24, -0.005, 10, 7),  # the cheeks' planes falling in
+    (-44, -36, 0.006, 6, 5), (44, -36, 0.006, 6, 5),  # the angle of the jaw
     (-90, -3, 0.012, 7, 13), (90, -3, 0.012, 7, 13),  # the ears
 ]
 
 
 def head_radius(x, y, z, s):
-    """The head's radius (m) in the frame direction (x right, y up, z the face's), a skull and jaw with the face's
-    features and curls of hair over the back and sides; `s` the statue's scale."""
+    """The head's radius (m) in the frame direction (x right, y up, z the face's): a skull fuller behind, the face
+    a flatter plane in front (a superellipse there: the classical frontal plane), the jaw narrowing to a small chin,
+    the face's features and curls of hair over the back and sides; `s` the statue's scale."""
     az = math.degrees(math.atan2(x, z))
     el = math.degrees(math.asin(max(-1.0, min(1.0, y))))
-    # The skull: rounder and fuller behind, the face flatter in front, the jaw narrowing to the chin below.
     across, fwd = (0.072, 0.094) if z >= 0 else (0.074, 0.1)
-    up = 0.105 if y >= 0 else 0.098
+    up = 0.105 if y >= 0 else 0.096
     if y < -0.2:
-        across *= 1.0 - 0.32 * min(1.0, (-y - 0.2) / 0.7)  # the jaw tapering
+        across *= 1.0 - 0.34 * min(1.0, (-y - 0.2) / 0.7)  # the jaw tapering
         fwd *= 1.0 - 0.1 * min(1.0, (-y - 0.2) / 0.7) * (1.0 if z < 0 else 0.0)  # the neck's hollow behind
-    r = 1.0 / math.sqrt((x / across) ** 2 + (y / up) ** 2 + (z / fwd) ** 2)
+    pw = 2.0 if z < 0 else 2.6  # the face flattened in front
+    r = 1.0 / ((abs(x / across) ** pw + abs(z / fwd) ** pw) ** (2.0 / pw) + (y / up) ** 2) ** 0.5
     for a0, e0, h, sa, se in FEATURES:
         da = (az - a0 + 180.0) % 360.0 - 180.0
         r += h * math.exp(-0.5 * ((da / sa) ** 2 + ((el - e0) / se) ** 2))
@@ -409,8 +417,8 @@ def head_radius(x, y, z, s):
 def head(b, hf, s):
     """The head turned up to the raised hand, in its frame hf (the face's direction hf.fa): the radius function
     above sampled finely (5 degrees round, 3.2 degrees up)."""
-    K.blob(b, hf(0.0, 0.0, 0.0), hf.ra, hf.ua, hf.fa, lambda x, y, z: head_radius(x, y, z, s), "bronze", rings=56,
-           segs=72, tint=0.42)
+    K.blob(b, hf(0.0, 0.0, 0.0), hf.ra, hf.ua, hf.fa, lambda x, y, z: head_radius(x, y, z, s), "bronze", rings=84,
+           segs=112, tint=0.42)
     b.smooth.update(b.bm.faces[-72 * 56:] if False else [])
 
 
@@ -547,13 +555,15 @@ def hermes(b, x, y, z, s=0.85, yaw=0.3):
     b.bm.faces.ensure_lookup_table()
     b.smooth.update(b.bm.faces[i] for i in range(first, len(b.bm.faces)))
     # The winged cap (petasos): a round crown and a narrow brim, tilted with the head.
-    capc = hf(0.0, -0.03, 0.07)  # on the crown, back from the brow: the curls of the fringe show under it
-    tilt = _norm(tuple(hf.ua[i] * 0.94 - hf.fa[i] * 0.34 for i in range(3)))  # tipped back on the head
-    K.revolve(b, capc, tilt, [(0.098 * s, 0.0), (0.103 * s, 0.007 * s), (0.092 * s, 0.011 * s), (0.088 * s, 0.045 * s),
-                              (0.07 * s, 0.08 * s), (0.038 * s, 0.1 * s), (0.0, 0.105 * s)], "bronze", sides=32,
+    # Seated down on the head (owner 2026-11-30: "osadzenie hełmu bardziej na głowie"): its rim round the head
+    # just over the fringe and the ears, tipped back a little, the crown hugging the skull.
+    capc = hf(0.0, 0.006, 0.045)
+    tilt = _norm(tuple(hf.ua[i] * 0.98 - hf.fa[i] * 0.2 for i in range(3)))
+    K.revolve(b, capc, tilt, [(0.112 * s, 0.0), (0.12 * s, 0.006 * s), (0.106 * s, 0.011 * s), (0.103 * s, 0.04 * s),
+                              (0.088 * s, 0.075 * s), (0.055 * s, 0.1 * s), (0.0, 0.11 * s)], "bronze", sides=40,
               stage=0.92, tint=0.35)
     for sd in (-1, 1):  # its wings, swept up and back
-        root_p = hf(sd * 0.09, -0.04, 0.1)
+        root_p = hf(sd * 0.1, -0.03, 0.085)
         out = tuple(sd * hf.ra[i] * 0.6 - hf.fa[i] * 0.5 + hf.ua[i] * 0.3 for i in range(3))
         up = tuple(hf.ua[i] * 0.9 - hf.fa[i] * 0.3 + sd * hf.ra[i] * 0.2 for i in range(3))
         wing(b, _Ident(s), root_p, _norm(out), _norm(up), 0.2 * s, n=7, tint=0.35)
