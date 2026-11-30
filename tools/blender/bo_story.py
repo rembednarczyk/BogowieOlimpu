@@ -616,6 +616,7 @@ def roof_vine(b, x0, x1, y0, y1, rng, density=560):
         hit = tree.ray_cast(mathutils.Vector((t(x), -t(y), 50.0)), mathutils.Vector((0, 0, -1)), 100.0)
         return None if hit[0] is None else hit[0].z / t(1.0)
     eave = []
+    first = b.mark()  # the leaves lie on the tiles: a thing on the roof, not out of it (ch. 3 point 4a)
     for _ in range(density):
         # thicker towards the eave and in two patches over the end columns, as a vine would grow
         x = rng.choice([rng.uniform(x0, x0 + 1.2), rng.uniform(x1 - 1.2, x1), rng.uniform(x0, x1)])
@@ -627,15 +628,24 @@ def roof_vine(b, x0, x1, y0, y1, rng, density=560):
         b.strand(_pt((x, y, z + 0.02)), _pt(tip), t(rng.uniform(0.07, 0.1)), "leaves", stage=0.93, tint=rng.uniform(0.2, 0.9))
         if y > y1 - 0.12:
             eave.append((x, y, z))
-    for x, y, z in eave[::2]:  # sprays over the eave
+    b.roof_span(first)
+    hang = [z for _, _, z in eave[::2]]
+    for k in range(5):
+        zg = top(x0 + 0.3 + (x1 - x0 - 0.6) * k / 4, y1 - 0.02)
+        if zg is not None:
+            hang.append(zg)
+    if hang:  # their collision: a curtain under the eave, from the tiles' underside down to the lowest spray
+        b.prop("vine under the eave", t(x0), t(y1 - 0.1), t(min(hang) - 0.14 - 0.45), t(x1), t(y1 + 0.09),
+               t(min(hang) - 0.13))
+    for x, y, z in eave[::2]:  # sprays hanging from under the eave (not through its tiles: ch. 3 point 4a)
         drop = rng.uniform(0.15, 0.4)
-        b.strand(_pt((x, y1 + 0.01, z)), _pt((x + rng.uniform(-0.04, 0.04), y1 + 0.04, z - drop)), t(0.06), "leaves",
-                 stage=0.93, tint=rng.uniform(0.2, 0.8))
+        b.strand(_pt((x, y1 + 0.01, z - 0.14)), _pt((x + rng.uniform(-0.04, 0.04), y1 + 0.04, z - 0.14 - drop)), t(0.06),
+                 "leaves", stage=0.93, tint=rng.uniform(0.2, 0.8))
     for k in range(5):
         gx = x0 + 0.3 + (x1 - x0 - 0.6) * k / 4
         z = top(gx, y1 - 0.02)
-        if z is not None:  # on a stalk from the eave
-            b.tube_path([_pt((gx, y1 + 0.01, z - 0.02)), _pt((gx, y1 + 0.03, z - 0.1))], t(0.006), "bark", sides=4, stage=0.93)
-            b.lathe(t(gx), t(y1 + 0.03), t(z - 0.2), [(t(0.005), 0), (t(0.035), t(0.03)), (t(0.045), t(0.08)),
+        if z is not None:  # on a stalk from under the eave
+            b.tube_path([_pt((gx, y1 + 0.01, z - 0.14)), _pt((gx, y1 + 0.03, z - 0.2))], t(0.006), "bark", sides=4, stage=0.93)
+            b.lathe(t(gx), t(y1 + 0.03), t(z - 0.32), [(t(0.005), 0), (t(0.035), t(0.03)), (t(0.045), t(0.08)),
                                                      (t(0.01), t(0.12))], "grape", sides=8, stage=0.93, tint=0.3,
                     smooth=2)

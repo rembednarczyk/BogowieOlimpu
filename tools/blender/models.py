@@ -583,7 +583,7 @@ def city_house(b, rng, story=None):
     D.shed_roof(b, 0.3, 2.7, 3.4, 1.0, up(3.21), up(3.62), rng, falls="s", overhang=0.12, gable="stone", stage=(0.62, 0.7),
                 antefix=True, group="porch")
     if story == "gardeners":  # the vine thrown over the porch roof, hanging down its eave
-        S.roof_vine(b, 0.3, 3.7, 2.95, 3.84, rng)  # y1 past the eave (3.82): sprays and stalks hang outside it
+        S.roof_vine(b, 0.3, 3.7, 2.95, 3.8, rng)
     ridge = D.tiled_roof(b, 0.3, 0.3, 3.4, 2.4, top(5.15), 1.0, rng, along_x=True, overhang=0.16, antefix=True)
     D.chimney_pot(b, 2.65, 1.5, ridge(2.65), rng, scale=1.15)
     if b.detail:
