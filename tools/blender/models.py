@@ -350,11 +350,13 @@ def homestead(b, rng, story=None):
           wreath=story in (None, "shepherds"),  # the awning and the vine take the wreath's place
           windows=[("s", 1.8), ("w", "mid"), ("n", 1.6)])
     D.footing(b, 2.25, 2.15, 1.5, 1.6, h=0.4, rng=rng, group="wing")
-    _room(b, rng, 2.3, 2.2, 1.4, 1.5, 0.4, 2.0, plaster="plaster", doors=[("w", 0.04, 0.66, 1.7)],  # in its 0.74 m wall
+    _room(b, rng, 2.3, 2.2, 1.4, 1.5, 0.4, 1.92, plaster="plaster", doors=[("w", 0.04, 0.66, 1.7)],  # in its 0.74 m wall
+          # (1.92 m: their tops under the bowed lean-to's troughs, ch. 3 point 4b)
           windows=[("s", 0.5), ("e", 0.15)], stage=(0.15, 0.55), group="wing")
     ridge = D.tiled_roof(b, 0.3, 0.3, 3.4, 1.9, 2.75, 0.75, rng, along_x=True, overhang=0.16)
     D.chimney_pot(b, 1.1, 1.25, ridge(1.1), rng)
-    D.shed_roof(b, 2.3, 2.2, 1.4, 1.5, 2.4, 2.7, rng, falls="s", overhang=0.18, group="wing")
+    D.shed_roof(b, 2.3, 2.2, 1.4, 1.5, 2.4, 2.58, rng, falls="s", overhang=0.18, group="wing")  # its top under the
+    # main roof's eave (ch. 3 point 4b: the roofs do not cut through each other)
     D.brick_wall(b, D.Wall(0.2, 3.65, 2.0, "x", 0.0, 1.0, 0.28), rng, plaster="plaster", stage=(0.05, 0.4), both=True)
     D.brick_wall(b, D.Wall(0.2, 2.35, 1.3, "y", 0.0, 1.0, 0.28), rng, plaster="plaster", stage=(0.05, 0.4), both=True)
     with D.goods(b, "food"):
