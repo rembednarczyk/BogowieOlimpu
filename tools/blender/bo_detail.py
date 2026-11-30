@@ -368,6 +368,8 @@ def _on_roof(fn):
     return wrapped
 
 
+ROOF_BED = 0.11  # a tiled roof's covering lies this much over the walls' tops (a wall plate and the bed): its pans'
+# troughs reach 11 cm under the slope's line (owner 2026-11-30: the walls' tops and the beams showed in every trough)
 ROOF_STEEP = 1.4  # the town's style (R-018): gable roofs a good deal steeper than the plans' rise
 EAVE = 0.34  # the gable roofs' eaves (owner, 2026-11-28: deep, with a strong shadow under them)
 
@@ -387,6 +389,8 @@ def tiled_roof(b, x, y, w, d, z, rise, rng, along_x=True, overhang=0.35, stage=(
     is (R-018, STYL-BUDOWLI.md: terracotta houses, slate-blue public buildings, gold temples, brown workshops)."""
     s0, s1 = stage
     shed = len(sides) == 1
+    z_wall = z  # the walls' (or the beams') top: the gables stand on it
+    z = z + ROOF_BED  # the covering on a wall plate: the troughs' bottoms over the walls' and beams' tops (ch. 3 4b)
     rise *= (1.0 if shed else ROOF_STEEP) if steep is None else steep
     if not shed:  # deep eaves on every gable roof (owner, 2026-11-28), short of the plot's edge
         room = min(x, y, b.width / M - (x + w), b.height / M - (y + d)) - 0.02
@@ -411,7 +415,7 @@ def tiled_roof(b, x, y, w, d, z, rise, rng, along_x=True, overhang=0.35, stage=(
             for jf in range(15):
                 p = rp(side, run_len * ia / 20, jf / 14)
                 pts.append(tuple(t(p[k] + n[k] * 0.03) for k in range(3)))
-    b.roof_points(group, pts)
+    b.roof_points(group, pts, depth=0.11 * M if b.detail else 0.0)  # the pans' troughs reach 11 cm under the line
 
     def slab(side, part, lift, thickness, share):  # one slope as a board: the far view, or the boards under the tiles
         lo_a = _roof_point(x0, y0, x1, y1, z, rise, along_x, side, run_len / 2, 0.0)
@@ -440,20 +444,20 @@ def tiled_roof(b, x, y, w, d, z, rise, rng, along_x=True, overhang=0.35, stage=(
                 pts = []
                 for f in fs:
                     p = rp(side, along, f)
-                    pts.append((p[0], p[1], max(z, p[2] - under)))
+                    pts.append((p[0], p[1], max(z_wall, p[2] - under)))
                 if side > 0:
                     pts.reverse()
                 outline.append(pts)
             if shed:
                 pts = outline[0]
-                foot_hi = (pts[-1][0], pts[-1][1], z) if sides[0] < 0 else (pts[0][0], pts[0][1], z)
+                foot_hi = (pts[-1][0], pts[-1][1], z_wall) if sides[0] < 0 else (pts[0][0], pts[0][1], z_wall)
                 if sides[0] < 0:
-                    poly = [(pts[0][0], pts[0][1], z)] + pts + [foot_hi]
+                    poly = [(pts[0][0], pts[0][1], z_wall)] + pts + [foot_hi]
                 else:
-                    poly = [foot_hi] + pts + [(pts[-1][0], pts[-1][1], z)]
+                    poly = [foot_hi] + pts + [(pts[-1][0], pts[-1][1], z_wall)]
             else:
                 a, c = outline
-                poly = [(a[0][0], a[0][1], z)] + a + c[1:] + [(c[-1][0], c[-1][1], z)]
+                poly = [(a[0][0], a[0][1], z_wall)] + a + c[1:] + [(c[-1][0], c[-1][1], z_wall)]
             poly = [q for i, q in enumerate(poly) if i == 0 or (abs(q[0] - poly[i - 1][0]) + abs(q[1] - poly[i - 1][1]) + abs(q[2] - poly[i - 1][2])) > 1e-6]
             # A fan of triangles from the middle of the gable's foot: the bowed outline is concave, one n-gon of it
             # would not show (2026-11-28, a hole in the gables); both windings kept as built (seen from both sides).
@@ -528,13 +532,16 @@ def tiled_roof(b, x, y, w, d, z, rise, rng, along_x=True, overhang=0.35, stage=(
             # (or the flashing of a lean-to) at the top row, so no sky shows under the tiles; they reach up to the
             # pans' bottom only, the troughs stay open as a pan tile's are (owner 2026-11-30: the beds filled the
             # troughs' ends and showed from above as dark holes in the tiles, "przebija spód"; ch. 3 point 4b).
-            beds = ([0.035] if r == 0 else []) + ([0.975] if r == rows - 1 and not shed else [])  # a lean-to's
+            beds = ([0.012] if r == 0 else []) + ([0.975] if r == rows - 1 and not shed else [])  # a lean-to's
             # top row is closed by its flashing board (its bed showed from above between the board and the wall)
             for fb in beds:
                 normal = _roof_normal(span, rise, along_x, side)
                 lift = thick * 1.2 if r else 0.0
-                top = lift + 0.55 * (pan_w / 2 - 0.012) - (pan_w / 2 - 0.012) - 0.008  # just under the pan's bottom
-                low = -0.16
+                rad_p = pan_w / 2 - 0.012
+                if fb < 0.5:  # at the eaves: a thin stop at the pans' very ends, up to their rims, in the tiles'
+                    top, low, tint_b = lift + 0.55 * rad_p - 0.01, -0.16, 0.3  # colour (nothing shows past it)
+                else:  # under the ridge: below the pans' bottoms, the ridge tiles cover it
+                    top, low, tint_b = lift + 0.55 * rad_p - rad_p - 0.008, -0.16, A.FILL_TINT
                 for c in range(cols):
                     lo_a = max(c * pan_w - 0.012, 0.03)  # overlapping the next one (the joints under the cover
                     hi_a = min((c + 1) * pan_w + 0.012, run_len - 0.03)  # tiles too), short of the roof's ends
@@ -546,7 +553,7 @@ def tiled_roof(b, x, y, w, d, z, rise, rng, along_x=True, overhang=0.35, stage=(
                     ln = math.sqrt(sum(v * v for v in dirv)) or 1.0
                     half_up = tuple(t(dirv[i] / ln * 0.02) for i in range(3))
                     b.obox(centre, half_run, half_up, tuple(t(normal[i] * (top - low) / 2) for i in range(3)), tiles,
-                           stage=share, tint=A.FILL_TINT)
+                           stage=share, tint=tint_b)
             if antefix and r == 0:  # an antefix closes each cover tile at the eaves: a palmette of seven leaves
                 for c in range(cols + 1):
                     along = min(max(c * pan_w, 0.06), run_len - 0.06)

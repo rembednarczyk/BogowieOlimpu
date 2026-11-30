@@ -271,6 +271,26 @@ def other(b):  # a second roof's tiles through the first (owner 2026-11-30: the 
     b.roof_span(first, before)
 if not any("roof_tile face(s) come out through the roof of main" in m for m in through(other)):
     failures.append("a roof's tiles through another roof: expected 'roof_tile face(s) come out through the roof of main'")
+# Under tiles nothing reaches into the pans' troughs (11 cm under the slope's line): a beam 5 cm under the line
+# shows in every trough (owner 2026-11-30: the masonry shop's front beam, the houses' walls' tops).
+def tiled_roof_pts(b):
+    b.roof_points("main", [(i * 0.25 * M, j * 0.25 * M, 2.03 * M) for i in range(9) for j in range(9)], depth=0.11 * M)
+
+
+def beam(top):
+    A.reset()
+    b = A.Builder("trough test", 2, 2)
+    tiled_roof_pts(b)
+    b.box(0.2 * M, 1.0 * M, 0, 1.6 * M, 0.1 * M, top * M, "wood")
+    return b._through_roof()
+
+
+if not any("wood face(s) come out through the roof" in m for m in beam(1.95)):
+    failures.append("a beam in the troughs: expected 'wood face(s) come out through the roof'")
+if beam(1.88):
+    failures.append("a beam under the troughs: expected nothing")
+
+
 # The filling under the tiles is not seen from above (owner 2026-11-30: "patrz od góry", the beds as holes).
 def filled(tiles_over):
     A.reset()

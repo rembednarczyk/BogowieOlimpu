@@ -230,6 +230,7 @@ class Builder:
         self.col = self.bm.loops.layers.float_color.new("Mask")
         self.solids = []  # (name, aabb, part of the house) of the building's walls and footings, in tiles
         self.roofs = []   # (part of the house, points on its slopes): a roof must not go into another part's walls
+        self.roof_depth = {}  # roof index: how deep its covering reaches under the slope's line (roof_points)
         self.roof_spans = []  # (first, end) face ranges of the roofs themselves (tiles, thatch, cloth, smoke pots) and
         # of the scaffold: the faces the through-the-roof check leaves out
         self.props = []   # (name, aabb) of the things around it: jars, wood, carts
@@ -256,10 +257,14 @@ class Builder:
         self.solid(name, min(v.x for v in vs) - pad, min(-v.y for v in vs) - pad, min(v.z for v in vs),
                    max(v.x for v in vs) + pad, max(-v.y for v in vs) + pad, max(v.z for v in vs), block=block)
 
-    def roof_points(self, block, points):
+    def roof_points(self, block, points, depth=0.0):
         """Points on a roof's slopes (tiles): no other part's walls and no prop may hold one (check_props); the
-        roof's volume, their box 20 cm out, holds its own pieces for the collision audit (uncovered)."""
+        roof's volume, their box 20 cm out, holds its own pieces for the collision audit (uncovered). `depth`
+        (tiles): how far under the slope's line the roof's covering reaches (a pan tile's trough, 11 cm): nothing
+        under the roof may reach higher than that (_through_roof; owner 2026-11-30, the beams and the walls' tops
+        showing in every trough)."""
         self.roofs.append((block, points))
+        self.roof_depth[len(self.roofs) - 1] = depth
 
     def roof_span(self, first, roofs_before=None):
         """The faces built since `first` (mark()) are the roof's own registered since `roofs_before` (len(roofs)):
@@ -394,6 +399,7 @@ class Builder:
             for ri, block, pts, kd, reach, x0, x1, y0, y1 in roofs:
                 if fx1 < x0 or fx0 > x1 or fy1 < y0 or fy0 > y1 or ri in own_of.get(fi, ()):
                     continue
+                deep = self.roof_depth.get(ri, 0.0)  # under tiles: as low as their troughs' bottoms
                 over = under = None
                 for x, y, z in cos:
                     near = kd.find_n((x, y, 0.0), 4)
@@ -405,9 +411,9 @@ class Builder:
                         continue  # at the roof's edge (its samples all on one side): past it, not under it
                     w = [1.0 / max(1e-6, d) for _, _, d in near]
                     zr = sum(wi * pts[k][2] for wi, (_, k, _) in zip(w, near)) / sum(w) - 0.03 * M
-                    if z > zr + tol:
-                        over = (x, y, z, zr)
-                    elif z < zr - tol:
+                    if z > zr - deep + (0.015 * M if deep else tol):  # touching a trough's bottom is not out
+                        over = (x, y, z, zr - deep)
+                    elif z < zr - deep - tol:
                         under = True
                 if over and under:
                     key = (block, name_of.get(int(f.loops[0][self.uv].uv[0] * PALETTE_SIZE), "?"))

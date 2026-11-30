@@ -35,12 +35,12 @@ Priorytet = ważność × zasięg / koszt. S1 zawsze pierwsze.
 
 ## Naprawione
 
-### B-039 [S2] Spód dachu widoczny z góry przez dachówki (ciemne dziury w korytach)
+### B-039 [S2] Spód dachu widoczny z góry w korytach dachówek (owale w każdej kolumnie)
 - Status: naprawione (2026-11-30)
-- Miejsce i liczba wystąpień: każdy dach z dachówki (`tiled_roof`): w każdej kolumnie przy okapie i pod kalenicą zaprawa wypełniała koniec koryta, w dachach jednospadowych pas podkładu przy murze, w magazynie podkład za końcem połaci; zgłoszone przez właściciela na domach 4-7, strażnicy, lecznicy, zagrodzie bydła i kamieniarni („patrz od góry”).
-- Dowód: promienie pionowo w dół nad kamieniarnią (`topray.py` w scratchpadzie): 1404 trafienia w wypełnienie (`FILL_TINT`) przed poprawką, 0 po; kontrola `_fill_seen` na wszystkich 144 modelach: 0.
-- Test "co dziś pada": `test_checks.py` „a bed open to the sky” (pada bez kontroli), „a bed under its tiles”.
-- Przyczyna: zaprawa zamykająca końce koryt miała 26 cm wzdłuż normalnej, od 10 cm pod połacią do 16 cm nad nią, więc wypełniała dno koryta; w dachu jednospadowym podkład 14 cm pod połacią przesuwał się ku murowi poza krawędź dachówek; skrajna zaprawa wychodziła 1,2 cm za koniec połaci. Kontrola przebicia pomijała ściany samego dachu, więc tego nie widziała. Naprawa: zaprawa do spodu dachówki, przycięta do połaci, bez zaprawy pod obróbką dachu jednospadowego, najwyższy rząd do kalenicy, kontrola z góry (STYL-BUDOWLI rozdz. 3 pkt 4b).
+- Miejsce i liczba wystąpień: każdy dach z dachówki (`tiled_roof`), zgłoszone przez właściciela na domach 4-7, strażnicy, lecznicy, zagrodzie bydła i kamieniarni („patrz od góry”); kontrola znalazła także tłocznię, winiarnię i magazyn (44 widoki).
+- Dowód: przekrój promieni pionowo w dół przez kolumnę dachówek kamieniarni (`column.py` w scratchpadzie): w miejscu owalu pierwsze trafienie to przednia belka wiaty (`bark`) 1-3 cm nad dachówką; nad kamieniarnią 1404 trafienia w podkład (`FILL_TINT`) przed poprawką; po poprawce 0 przebić i 0 trafień w podkład na wszystkich 144 modelach z bliska i z daleka.
+- Test "co dziś pada": `test_checks.py` „a beam in the troughs” (pada bez głębokości pokrycia w kontroli), „a bed open to the sky”.
+- Przyczyna: pokrycie liczone od wierzchu murów i belek jako od linii połaci, a koryto dachówki sięga 11 cm pod tę linię, więc wierzchy murów i belki wychodziły w każdym korycie; do tego zaprawa zamykająca końce koryt wypełniała ich dno, a w dachu jednospadowym podkład wychodził przy murze. Kontrola przebicia dawała 3 cm zapasu i pomijała ściany samego dachu. Naprawa: pokrycie 11 cm nad murami (`ROOF_BED`), zatyczki koryt na krawędzi okapu, podkład w obrysie połaci, kontrola z głębokością pokrycia i z góry (STYL-BUDOWLI rozdz. 3 pkt 4b).
 
 ### B-038 [S3] Mury i słupy wychodzą przez wygiętą połać dachu
 - Status: naprawione (2026-11-30)
