@@ -131,6 +131,7 @@ Zasada: wariant opowiada, kto w budynku mieszka albo pracuje. Zmienia akcenty ko
 | Nabrzeże jeżowców (przyjęte 2026-11-29, `urchin_quay_<historia>`, rozdz. 26) | ołtarzyk Posejdona, skorupy, gąbki | ołtarz z trójzębem; kopiec skorup i amfory ikry; gąbki na sznurze |
 | Chata sadowników pomarańczy (przyjęte 2026-11-30, `orange_tenders_lodge_<historia>`, rozdz. 28) | ołtarzyk Hery, szkółka, wózek | ołtarz z misą pomarańczy i drzewko w donicy; ława z sadzonkami; wózek ze skrzyniami |
 | Chata ogrodników (przyjęte 2026-11-30, `growers_lodge_<historia>`, rozdz. 29) | ołtarzyk Ateny, ołtarzyk Dionizosa, przycinanie | ołtarz z brązową sową i wieńcem oliwnym; ołtarz z kantarosem, kiśćmi i tyrsem; wieszak z sierpami, wiązki pędów, polana |
+| Tłocznia oliwy (przyjęte 2026-11-30, `olive_press_<historia>`, rozdz. 30) | kadzie, pitosy, wytłoki | trzy kamienne kadzie z oliwą i chochlą; dwa pitosy z czerpakiem; kopiec wytłoków, placki, pusty worek prasy |
 | Chata łowiecka dodatku (przyjęte 2026-11-29, `hunting_lodge_<historia>`, rozdz. 24 punkt 11) | trofea, psiarnia, skóry | tablica z głowami jeleni z porożem; buda, miska i smycze; skóra w ramie i kadź |
 | Chata myśliwych (przyjęte 2026-11-29, `boar_hunters_lodge_<historia>`, rozdz. 24) | trofea, psiarnia, skóry | tablica z głowami dzików i oszczepami, sieć; buda, miska i smycze; skóra w ramie i kadź garbarska |
 | Lecznica (przyjęte 2026-11-29, `infirmary_<historia>`, rozdz. 23) | zielarski, kąpielowy, wotywny | grządki ziół i stojak z pękami; kamienna wanna ze stopniem i ręczniki na sznurze; półki z wotami, marmurowa stela, stół ofiarny i kadzielnica |
@@ -659,6 +660,20 @@ Mechanika bez zmian (Z:41-43, `docs/gameplay/04-zywnosc.md` „Sady”, `data/pr
 9. Zawalenie i pożar: chata ma ruinę każdej historii; drzewo i winorośl nie płoną i nie walą się, bez ruiny.
 10. Zrzut: `screenshot.gd ... build_view=28` (trzy historie z 1, 3 i 5 koszami każdego, z daleka, ruiny; rzędy drzew oliwnych i winorośli w fazach 0-5). W demo chata ogrodników i drzewa oliwne od dnia 48; `test_ui.gd` sprawdza modele, pętlę, przegrody, drzwi do drogi.
 
+## 30. Tłocznia oliwy (przyjęte 2026-11-30)
+
+Mechanika bez zmian (Z:55-56, `docs/gameplay/05-przemysl-praca.md`, `docs/gameplay/19-produkcja-i-logistyka-liczby.md`, `data/production.json`): budynek 2×2 przy drodze, 1 ładunek oliwek na 1 ładunek oliwy, 6 ładunków rocznie, mieści 3 ładunki oliwek; oliwa do eksportu lub magazynu; uświęca Atena. Wzorzec z oryginału (S-008, eZeus `buildings/eolivepress.cpp`, `eprocessingbuilding.cpp`, analiza bez kopiowania): budynek jeden obraz, nakładka pracy w pętli, czekający surowiec i wyrób osobno według liczby. Wzorzec rzeczywisty: tłocznia z kamiennym kołem (trapetum) i prasą belkową z obciążnikiem, worki z plecionki ułożone w stos.
+
+1. Budynek (`tools/blender/bo_press.py`): hala z cegły suszonej pod tynkiem z dachówką brązową, drzwi do drogi, ścieżka z płyt; od wschodu wiata na słupach z dachem jednospadowym nad prasą.
+2. Prasa pod wiatą: kamienny filar z kotwą belki, łoże prasy z rowkiem i wylewką do kadzi z oliwą, stos worków z plecionki (`thatch`) z miazgą oliwek między nimi, deska i klocek; belka z kłody opiera się na stosie, na końcu lina i kamienny obciążnik.
+3. Stany (`boot.gd` `press_slots(input_loads, output_loads)`): kosz oliwek na każdy czekający ładunek (do 3, `input_capacity`, przegroda 0) na zachód od ścieżki; amfora oliwy na każdy ładunek czekający na wozaka (przegroda 1, do 4). Rdzeń nie ogranicza wyrobów tłoczni (`storage_loads` 0); ponad 4 obraz zostaje przy 4 [ZAŁOŻENIE].
+4. Praca w pętli (R-020, rozdz. 15): w kamiennej misie młyna oś z dwoma kamieniami toczy się po miazdze (pół obrotu na 4 s = 96 klatek); belka prasy z obciążnikiem lekko opada i wraca. `b.loop_allow` = młyn, belka, obciążnik, stos, filar.
+5. Historie (rozdz. 5), w północno-wschodnim rogu: **kadzie** trzy okrągłe kamienne kadzie z oliwą i chochla (oliwa odstaje od wody); **pitosy** dwa pitosy i czerpak; **wytłoki** kopiec wytłoków, placki z wytłoków, pusty worek prasy.
+6. Materiały (R-019): hala `mudbrick`, `plaster`, `roof_brown`; wiata, belka i słupy `wood`; filar, łoże, misa i kamienie młyna, kadzie `stone`; worki `thatch`; miazga i wytłoki `olive_ripe`, oliwki `olive`/`olive_ripe`; oliwa `oil`; lina `rope`; amfory i pitosy jak w spichlerzu; pełny spis w rozdz. 27.
+7. Budżet: z bliska 69-84 tys. trójkątów, z daleka 3,6-4,1 tys., ruiny 38-52 tys.
+8. Zawalenie i pożar: ruina każdej historii.
+9. Zrzut: `screenshot.gd ... build_view=29` (trzy historie z 1/1, 2/3 i 3/4 oliwek i oliwy, z daleka, ruiny). W demo tłocznie od dnia 48; `test_ui.gd` sprawdza modele, pętlę, przegrody, drzwi do drogi.
+
 ## 27. Spis materiałów budynków (przyjęte 2026-11-29)
 
 Zasada właściciela: każdy budynek ma spisane materiały. Tabela poniżej ma wiersz na budynek z każdym materiałem, którego używają jego modele z bliska (wszystkie historie), odczytanym z palety w plikach `game/models/*.glb`. `check_models.py` porównuje ją z modelami i pada przy różnicy; po zmianie modelu tabelę odświeża `python3 tools/checks/check_models.py . --write-materials`. Rozdziały kategorii opisują, z czego są poszczególne elementy; ta tabela jest pełnym spisem.
@@ -685,6 +700,7 @@ Zasada właściciela: każdy budynek ma spisane materiały. Tabela poniżej ma w
 | `maintenance_office` | `bark`, `black_glaze`, `cloth`, `dark_wood`, `end_grain`, `flower_red`, `flower_white`, `flower_yellow`, `grass`, `hide`, `iron`, `leaves`, `mortar`, `ochre`, `oil`, `painted_wood`, `painted_wood_ochre`, `plaster`, `roof_slate`, `roof_tile`, `rope`, `sandstone`, `stone`, `stone_cool`, `water`, `wood` |
 | `observatory` | `bark`, `bronze`, `dark_wood`, `end_grain`, `marble`, `stone`, `wood` |
 | `oil_vendor_stall` | `black_glaze`, `cloth`, `dark_cloth`, `dark_wood`, `flower_white`, `flower_yellow`, `leaves`, `linen`, `oil`, `olive`, `orange_clay`, `purple_cloth`, `roof_tile`, `saffron_cloth`, `sky_cloth`, `wood` |
+| `olive_press` | `bark`, `black_glaze`, `bronze`, `dark_wood`, `end_grain`, `flower_red`, `flower_white`, `flower_yellow`, `grass`, `iron`, `leaves`, `mortar`, `mudbrick`, `oil`, `olive`, `olive_ripe`, `painted_wood`, `painted_wood_ochre`, `plaster`, `red_paint`, `roof_brown`, `roof_tile`, `rope`, `stone`, `thatch`, `wood` |
 | `olive_tree` | `bark`, `end_grain`, `flower_red`, `flower_white`, `flower_yellow`, `grass`, `leaves`, `olive`, `olive_leaves`, `olive_ripe`, `soil`, `wood` |
 | `onion_farm` | `bark`, `brick`, `cloth`, `dark_wood`, `end_grain`, `flower_red`, `flower_white`, `flower_yellow`, `grass`, `hay`, `iron`, `leaves`, `linen`, `mortar`, `mudbrick`, `ochre`, `onion`, `painted_wood`, `painted_wood_ochre`, `plaster`, `roof_tile`, `rope`, `sky_cloth`, `soil`, `stone`, `thatch`, `water`, `wood` |
 | `orange_tenders_lodge` | `bark`, `black_glaze`, `bronze`, `dark_wood`, `embers`, `end_grain`, `flower_red`, `flower_white`, `flower_yellow`, `grass`, `iron`, `lath`, `leaves`, `marble`, `mortar`, `mudbrick`, `ochre`, `orange_fruit`, `painted_wood`, `painted_wood_ochre`, `plaster`, `roof_tile`, `rope`, `soil`, `stone`, `stone_cool`, `thatch`, `water`, `wood` |

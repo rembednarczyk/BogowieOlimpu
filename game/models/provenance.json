@@ -2785,6 +2785,154 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, stoisko (olive_oil); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
  },
+ "olive_press.glb": {
+  "building": "olive_press",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "tłocznia oliwy: warsztat pod brązową dachówką, prasa belkowa pod przybudówką, kruszarka z dwoma kamieniami w pętli pracy, kosze oliwek i amfory oliwy według zapasu"
+ },
+ "olive_press_lod1.glb": {
+  "building": "olive_press",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "tłocznia oliwy: warsztat pod brązową dachówką, prasa belkowa pod przybudówką, kruszarka z dwoma kamieniami w pętli pracy, kosze oliwek i amfory oliwy według zapasu"
+ },
+ "olive_press_pithoi.glb": {
+  "building": "olive_press",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "tłocznia oliwy: warsztat pod brązową dachówką, prasa belkowa pod przybudówką, kruszarka z dwoma kamieniami w pętli pracy, kosze oliwek i amfory oliwy według zapasu; historia: pitosy: dwa duże pitosy na oliwę, jeden przykryty, drewniany czerpak"
+ },
+ "olive_press_pithoi_lod1.glb": {
+  "building": "olive_press",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "tłocznia oliwy: warsztat pod brązową dachówką, prasa belkowa pod przybudówką, kruszarka z dwoma kamieniami w pętli pracy, kosze oliwek i amfory oliwy według zapasu; historia: pitosy: dwa duże pitosy na oliwę, jeden przykryty, drewniany czerpak"
+ },
+ "olive_press_pithoi_ruin.glb": {
+  "building": "olive_press",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, tłocznia oliwy: warsztat pod brązową dachówką, prasa belkowa pod przybudówką, kruszarka z dwoma kamieniami w pętli pracy, kosze oliwek i amfory oliwy według zapasu; historia: pitosy: dwa duże pitosy na oliwę, jeden przykryty, drewniany czerpak"
+ },
+ "olive_press_pomace.glb": {
+  "building": "olive_press",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "tłocznia oliwy: warsztat pod brązową dachówką, prasa belkowa pod przybudówką, kruszarka z dwoma kamieniami w pętli pracy, kosze oliwek i amfory oliwy według zapasu; historia: wytłoki: kopiec wytłoków suszący się na słońcu, placki wytłoków na opał, pusty kosz prasy"
+ },
+ "olive_press_pomace_lod1.glb": {
+  "building": "olive_press",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "tłocznia oliwy: warsztat pod brązową dachówką, prasa belkowa pod przybudówką, kruszarka z dwoma kamieniami w pętli pracy, kosze oliwek i amfory oliwy według zapasu; historia: wytłoki: kopiec wytłoków suszący się na słońcu, placki wytłoków na opał, pusty kosz prasy"
+ },
+ "olive_press_pomace_ruin.glb": {
+  "building": "olive_press",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, tłocznia oliwy: warsztat pod brązową dachówką, prasa belkowa pod przybudówką, kruszarka z dwoma kamieniami w pętli pracy, kosze oliwek i amfory oliwy według zapasu; historia: wytłoki: kopiec wytłoków suszący się na słońcu, placki wytłoków na opał, pusty kosz prasy"
+ },
+ "olive_press_ruin.glb": {
+  "building": "olive_press",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, tłocznia oliwy: warsztat pod brązową dachówką, prasa belkowa pod przybudówką, kruszarka z dwoma kamieniami w pętli pracy, kosze oliwek i amfory oliwy według zapasu"
+ },
+ "olive_press_vats.glb": {
+  "building": "olive_press",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "tłocznia oliwy: warsztat pod brązową dachówką, prasa belkowa pod przybudówką, kruszarka z dwoma kamieniami w pętli pracy, kosze oliwek i amfory oliwy według zapasu; historia: kadzie: trzy kamienne kadzie stopniami, w których oliwa się odstaje, chochla"
+ },
+ "olive_press_vats_lod1.glb": {
+  "building": "olive_press",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "tłocznia oliwy: warsztat pod brązową dachówką, prasa belkowa pod przybudówką, kruszarka z dwoma kamieniami w pętli pracy, kosze oliwek i amfory oliwy według zapasu; historia: kadzie: trzy kamienne kadzie stopniami, w których oliwa się odstaje, chochla"
+ },
+ "olive_press_vats_ruin.glb": {
+  "building": "olive_press",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, tłocznia oliwy: warsztat pod brązową dachówką, prasa belkowa pod przybudówką, kruszarka z dwoma kamieniami w pętli pracy, kosze oliwek i amfory oliwy według zapasu; historia: kadzie: trzy kamienne kadzie stopniami, w których oliwa się odstaje, chochla"
+ },
  "olive_tree.glb": {
   "building": "olive_tree",
   "footprint": [

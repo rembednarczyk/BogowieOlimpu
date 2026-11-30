@@ -107,6 +107,11 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
 - Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).
 
+### 2026-11-30: Tłocznia oliwy
+- Polecenie właściciela: „Ok, zróbmy następny budynek”; wybór: „Tłocznia oliwy (Recommended)”.
+- Decyzja wykonawcza: `tools/blender/bo_press.py`: hala pod dachówką, wiata z prasą belkową i obciążnikiem, młyn z dwoma kamieniami w pętli; kosze oliwek (do 3) i amfory oliwy (do 4) według `input_loads`/`output_loads` (`press_slots`); historie kadzie, pitosy, wytłoki. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 30.
+- Nie sprawdzono: tłoczni w mieście demo na zrzucie z gry (zrzut z pokazu modeli).
+
 ### 2026-11-30: Chata ogrodników, drzewo oliwne i winorośl
 - Polecenie właściciela: „Pięknie, robimy następny budynek”; wybór: „Chata ogrodników (Recommended)”.
 - Decyzja wykonawcza: `tools/blender/bo_growers.py` na domu chaty sadowników (`bo_orchard.house`); kosze oliwek i winogron osobno według `fruit_units` (`growers_slots`), sito na trójnogu w pętli; historie ołtarzyk Ateny, ołtarzyk Dionizosa, przycinanie; drzewo oliwne i winorośl z 6 fazami (`tree_slots`). Nowe materiały `olive_leaves`, `olive_ripe`, `grape_unripe`. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 29.
