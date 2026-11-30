@@ -238,15 +238,15 @@ def _board_half(b, x0, x1, y0, depth, z0, z1, holes, cut_top, tint):
 
 
 def story(b, rng, name):
-    """The story's big thing east of the tower (x 2.75-3.95, y 0.75-2.45), the east window (y 1.46-1.81 m, from
-    1.25 m up) clear."""
+    """The story's big thing east of the tower (x 2.75-3.95, y 0.75-2.45), the east window (in the wall's middle,
+    y 1.28-1.63 m, from 1.25 m up) clear."""
     if name == "arms":  # a rack of spears north of the window, three shields on their rims south of it
-        b.prop("spear rack", t(2.8), t(0.8), 0, t(3.25), t(1.4), t(2.4))
-        for y in (0.86, 1.34):
+        b.prop("spear rack", t(2.8), t(0.76), 0, t(3.25), t(1.24), t(2.4))
+        for y in (0.82, 1.18):
             b.box(t(2.98), t(y - 0.04), 0, t(0.08), t(0.08), t(1.5), "dark_wood", stage=0.9, tint=0.5)
-        b.box(t(2.98), t(0.82), t(1.42), t(0.08), t(0.56), t(0.07), "dark_wood", stage=0.9, tint=0.5)  # its bar
-        for k in range(5):  # spears leaning on the bar, their butts on the ground east of it
-            y = 0.9 + k * 0.1
+        b.box(t(2.98), t(0.78), t(1.42), t(0.08), t(0.44), t(0.07), "dark_wood", stage=0.9, tint=0.5)  # its bar
+        for k in range(4):  # spears leaning on the bar, their butts on the ground east of it
+            y = 0.86 + k * 0.1
             foot, head = (3.18, y, 0.02), (2.86, y + 0.02, 2.28)
             b.log(_T([foot])[0], _T([head])[0], t(0.014), sides=5, stage=0.95, tint=rng.uniform(0.4, 0.65))
             b.lathe(t(head[0]), t(head[1]), t(head[2]), [(t(0.02), 0), (t(0.022), t(0.04)), (t(0.0), t(0.13))],
@@ -276,13 +276,13 @@ def story(b, rng, name):
                        t(rng.uniform(0.04, 0.1)), t(0.012), part, stage=0.95)
         D.woodpile(b, 2.78, 0.82, rng, along_x=True, length=0.55, depth=0.4, height=0.6, name="woodpile")  # its block east
     else:  # stocks for wrongdoers on a low platform south of the window, a whitewashed notice board north of it
-        b.prop("notice board", t(2.78), t(1.26), 0, t(3.5), t(1.46), t(1.95))  # north of the window, facing south
+        b.prop("notice board", t(2.78), t(1.0), 0, t(3.5), t(1.2), t(1.95))  # north of the window, facing south
         for x in (2.82, 3.4):
-            b.box(t(x), t(1.3), 0, t(0.06), t(0.06), t(1.9), "dark_wood", stage=0.9, tint=0.45)
-        b.cbox(t(2.8), t(1.36), t(1.05), t(0.68), t(0.05), t(0.8), t(0.01), "wood", stage=0.9)  # the board
-        b.box(t(2.86), t(1.41), t(1.1), t(0.56), t(0.02), t(0.7), "plaster", stage=0.95, plaster=True)  # its whitewash
+            b.box(t(x), t(1.04), 0, t(0.06), t(0.06), t(1.9), "dark_wood", stage=0.9, tint=0.45)
+        b.cbox(t(2.8), t(1.1), t(1.05), t(0.68), t(0.05), t(0.8), t(0.01), "wood", stage=0.9)  # the board
+        b.box(t(2.86), t(1.15), t(1.1), t(0.56), t(0.02), t(0.7), "plaster", stage=0.95, plaster=True)  # its whitewash
         if b.detail:  # our notice in Greek capitals
-            inscription(b, 2.86, 3.42, 1.43, 1.74, NOTICE, height=0.075)
+            inscription(b, 2.86, 3.42, 1.17, 1.74, NOTICE, height=0.075)
         # The pillory south-east of the tower on a low platform (owner 2026-11-29: holes for the head and the
         # hands): two posts, a board in two halves, the upper one lifted off on its hinge when it opens.
         b.solid("stocks floor", t(2.75), t(2.6), 0, t(3.85), t(3.15), t(0.12), block="stocks")
@@ -309,7 +309,7 @@ def build(b, rng, story_name, room):
     D.footing(b, x - 0.05, y - 0.05, w + 0.1, d + 0.1, h=WALL_Z, rng=rng)
     room(b, rng, x, y, w, d, WALL_Z, WALL_H, thick=THICK, part="stone_cool", block=(0.5, 0.27),
          doors=[("s", DOOR[0], DOOR[1], DOOR[2])],
-         windows=[("s", 0.4, 0.25, 2.0, 0.45), ("e", 0.6, 0.35, 1.0, 0.4), ("w", 0.5, 0.25, 2.0, 0.45)],
+         windows=[("s", 0.4, 0.25, 2.0, 0.45), ("e", "mid", 0.35, 1.0, 0.4), ("w", "mid", 0.25, 2.0, 0.45)],
          wreath=True)
     eave, (gx0, gy0, gx1, gy1) = gallery(b, rng)
     ridge = D.tiled_roof(b, gx0, gy0, gx1 - gx0, gy1 - gy0, eave, 0.45, rng, along_x=True, overhang=0.2,

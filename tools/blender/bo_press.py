@@ -40,7 +40,7 @@ def hall(b, rng, room):
     x, y, w, d = HALL
     D.footing(b, x - 0.05, y - 0.05, w + 0.1, d + 0.1, h=WALL_Z, rng=rng)
     room(b, rng, x, y, w, d, WALL_Z, WALL_H, thick=0.34, part="mudbrick", plaster="plaster",
-         doors=[("s", DOOR[0], DOOR[1], DOOR[2])], windows=[("w", 0.6, 0.4, 1.0, 0.4)])
+         doors=[("s", DOOR[0], DOOR[1], DOOR[2])], windows=[("w", "mid", 0.4, 1.0, 0.4)])
     D.tiled_roof(b, x, y, w, d, WALL_Z + WALL_H, 0.75 * D.ROOF_STEEP, rng, along_x=True, overhang=0.22, tiles="roof_brown")
     dx = x + DOOR[0]  # stepping stones to the road (south)
     b.solid("path", t(dx - 0.05), t(y + d + 0.05), 0, t(dx + DOOR[1] + 0.05), t(3.98), t(0.11), block="path")

@@ -62,9 +62,9 @@ def _room(b, rng, x, y, w, d, z, h, thick=0.38, part="mudbrick", plaster=None, d
     # An opening stays in its own wall: in the front and back walls (their full width) clear of the side walls'
     # thickness at both ends, in the side walls within their length (2026-11-29: the works office's door ran into
     # the east wall and left a slit at the corner).
-    for msg in D.openings_in_corners(walls, thick, w):
+    for msg in D.openings_in_corners(walls, thick, w) + D.side_windows_off_centre(walls):
         if os.environ.get("BO_AUDIT"):  # the audit lists every one
-            print("CORNER", b.name + ": " + msg)
+            print("CORNER" if "corner" in msg else "SIDEWIN", b.name + ": " + msg)
         else:
             raise ValueError(b.name + ": " + msg)
     for wall in walls.values():
@@ -91,7 +91,7 @@ def hut(b, rng, story=None):
     acc = S.STORIES[story]["accent"] if story else {}
     D.footing(b, 0.5, 0.7, 3.0, 2.6, h=0.25, rng=rng)
     _room(b, rng, 0.6, 0.8, 2.8, 2.4, 0.25, 1.9, thick=0.36, doors=[("s", 0.9, 0.8, 1.6)], plaster=acc.get("walls"),
-          windows=[("e", 0.55, 0.40, 0.95, 0.35)])
+          windows=[("e", "mid", 0.40, 0.95, 0.35)])
     D.thatch_roof(b, 0.6, 0.8, 2.8, 2.4, 2.15, 1.35 * D.ROOF_STEEP, rng, hip=0.3, overhang=0.35)
     D.woodpile(b, 3.55, 0.85, rng, along_x=False, length=1.0)
     D.pithos(b, 0.3, 3.62, scale=0.9, rng=rng, lid=True)
@@ -312,7 +312,7 @@ def cabin(b, rng, story=None):
     acc = S.STORIES[story]["accent"] if story else {}
     D.footing(b, 0.35, 0.35, 3.3, 2.6, h=0.3, rng=rng)
     _room(b, rng, 0.4, 0.4, 3.2, 2.5, 0.3, 2.2, plaster="plaster", doors=[("s", 1.2, 0.85, 1.75)],
-          windows=[("s", 2.3), ("e", 0.9), ("w", 0.9)])
+          windows=[("s", 2.3), ("e", "mid"), ("w", "mid")])
     ridge = D.tiled_roof(b, 0.4, 0.4, 3.2, 2.5, 2.5, 0.85, rng, along_x=True, overhang=0.3)
     D.chimney_pot(b, 2.75, 1.65, ridge(2.75), rng, scale=0.9)
     for x, length in ((0.25, 1.1), (2.35, 1.4)):  # the yard's low wall, a gate between
@@ -341,7 +341,7 @@ def homestead(b, rng, story=None):
     D.footing(b, 0.25, 0.25, 3.5, 2.0, h=0.45, rng=rng)
     _room(b, rng, 0.3, 0.3, 3.4, 1.9, 0.45, 2.3, plaster="plaster", doors=[("s", 0.6, 0.85, 1.8)],
           wreath=story in (None, "shepherds"),  # the awning and the vine take the wreath's place
-          windows=[("s", 1.8), ("w", 0.6), ("n", 1.6)])
+          windows=[("s", 1.8), ("w", "mid"), ("n", 1.6)])
     D.footing(b, 2.25, 2.15, 1.5, 1.6, h=0.4, rng=rng, group="wing")
     _room(b, rng, 2.3, 2.2, 1.4, 1.5, 0.4, 2.0, plaster="plaster", doors=[("w", 0.04, 0.66, 1.7)],  # in its 0.74 m wall
           windows=[("s", 0.5), ("e", 0.15)], stage=(0.15, 0.55), group="wing")
@@ -382,9 +382,9 @@ def row_house(b, rng, story=None):
     zu = 0.3 + hg  # the upper floor's foot
     D.footing(b, 0.35, 0.35, 3.3, 3.1, h=0.3, rng=rng)
     _room(b, rng, 0.4, 0.4, 3.2, 3.0, 0.3, hg, thick=0.45, part="stone", block=(0.62, 0.32),
-          doors=[("s", 0.6, 0.9, hd)], windows=[("s", 2.2, 0.4, 1.2, 0.45), ("e", 1.2, 0.4, 1.2, 0.45)])
+          doors=[("s", 0.6, 0.9, hd)], windows=[("s", 2.2, 0.4, 1.2, 0.45), ("e", "mid", 0.4, 1.2, 0.45)])
     _room(b, rng, 0.4, 0.4, 3.2, 3.0, zu, hu, plaster="plaster", doors=[("s", 1.2, 0.8, hd)],
-          windows=[("s", 0.4), ("s", 2.37), ("e", 1.2), ("w", 1.2), ("n", 1.5)], stage=(0.5, 0.68))  # clear of the corners
+          windows=[("s", 0.4), ("s", 2.37), ("e", "mid"), ("w", "mid"), ("n", 1.5)], stage=(0.5, 0.68))  # clear of the corners
     # The balcony in front of the upper floor's door: a floor on beams and carved consoles, closed on its three
     # open sides by a railing of turned balusters between corner posts, all of it on the floor.
     fx0, fx1, fy0, fy1, fz = 0.45, 3.55, 3.40, 3.92, zu + 0.05  # the floor's top
@@ -484,7 +484,7 @@ def flat(b, rng, story=None):
           wreath=d1 == 0,
           windows=[("s", 0.45), ("s", 2.45), ("n", 0.9), ("n", 2.3)])  # clear of the east corner
     _room(b, rng, 0.35, 0.35, 3.3, 1.5, up(2.55), 2.0 + d2, plaster="plaster", windows=[("s", 0.5, 0.45, wz), ("s", 1.5, 0.45, wz), ("s", 2.45, 0.45, wz),
-          ("w", (1.5 - 2 * 0.38 - 0.45) / 2), ("e", (1.5 - 2 * 0.38 - 0.45) / 2)], stage=(0.5, 0.66), ornate=True)  # side windows in the
+          ("w", "mid"), ("e", "mid")], stage=(0.5, 0.66), ornate=True)  # side windows in the
     # middle of their walls (between the corners, 0.74 m): 2026-11-28, they stood at the south corner
     b.box(t(0.32), t(0.32), t(up(2.5)), t(3.36), t(1.56), t(0.12), "ochre", stage=0.5, plaster=True)  # the band
     if b.detail:
@@ -547,9 +547,9 @@ def city_house(b, rng, story=None):
         return z + d1 + d2
     D.footing(b, 0.25, 0.25, 3.5, 2.5, h=0.55, rng=rng)
     _room(b, rng, 0.3, 0.3, 3.4, 2.4, 0.55, up(2.4), thick=0.42, part="stone", block=(0.58, 0.3), wreath=d1 == 0,
-          doors=[("s", 1.25, 0.95, 2.0 if d1 == 0 else 1.85)], windows=[("e", 0.9, 0.4, 1.3, 0.5), ("w", 0.9, 0.4, 1.3, 0.5)])
+          doors=[("s", 1.25, 0.95, 2.0 if d1 == 0 else 1.85)], windows=[("e", "mid", 0.4, 1.3, 0.5), ("w", "mid", 0.4, 1.3, 0.5)])
     _room(b, rng, 0.3, 0.3, 3.4, 2.4, up(2.95), 2.2 + d2, plaster="plaster", windows=[("s", 0.6), ("s", 1.5), ("s", 2.4),
-          ("e", 0.9), ("w", 0.9), ("n", 1.5)], stage=(0.5, 0.68), ornate=True)
+          ("e", "mid"), ("w", "mid"), ("n", 1.5)], stage=(0.5, 0.68), ornate=True)
     b.box(t(0.27), t(0.27), t(up(2.85)), t(3.46), t(2.46), t(0.16), "red_paint", stage=0.5, plaster=True)  # red frieze
     if b.detail:
         D.meander(b, 0.32, 2.745, 3.36, up(2.865), along_x=True, outward=1, unit=0.06, part="ochre", stage=0.52)

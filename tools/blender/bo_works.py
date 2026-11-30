@@ -184,7 +184,7 @@ def build(b, rng, story_name, room):
     x, y, w, d = HOUSE
     D.footing(b, x - 0.05, y - 0.05, w + 0.1, d + 0.1, h=WALL_Z, rng=rng)
     room(b, rng, x, y, w, d, WALL_Z, WALL_H, thick=0.34, part="stone_cool", block=(0.5, 0.27),
-          doors=[("s", DOOR[0], DOOR[1], DOOR[2])], windows=[("s", 0.45, 0.4, 1.0, 0.4), ("e", 0.4, 0.4, 1.0, 0.4)],
+          doors=[("s", DOOR[0], DOOR[1], DOOR[2])], windows=[("s", 0.45, 0.4, 1.0, 0.4), ("e", "mid", 0.4, 1.0, 0.4)],
           wreath=True)
     eave = WALL_Z + WALL_H
     ridge = D.tiled_roof(b, x, y, w, d, eave, 0.6, rng, along_x=True, overhang=0.25, antefix=True,

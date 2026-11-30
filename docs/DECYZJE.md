@@ -107,6 +107,11 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
 - Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).
 
+### 2026-11-30: Okna w bocznych ścianach na środku
+- Polecenie właściciela: „przesuń boczne okno tłoczni na środek ściany, dodaj to jako warunek dla bocznych okien”.
+- Decyzja wykonawcza: kontrola `side_windows_off_centre` w `_room` (eksport przerywa się, audyt `SIDEWIN`), zapis `"mid"` w `Wall.window`, test w `test_checks.py`. Audyt znalazł 14 rodzajów budynków z oknem poza środkiem (domy poziomów 2-4, 6, 7, tłocznia, chaty myśliwych, łowisko, nabrzeże jeżowców, chaty sadowników i ogrodników, biuro utrzymania, strażnica); wszystkie przestawione. W strażnicy stojak z włóczniami i tablica ogłoszeń przesunięte na północ, żeby nie zasłaniały okna.
+- Nie sprawdzono: wszystkich historii każdego budynku z boku; obejrzane tłocznia, domy 3, 6, 7, strażnica (bronie, dyby).
+
 ### 2026-11-30: Tłocznia oliwy: walce młyna, płynna pętla, wiata pod okapem
 - Polecenie właściciela: „Popraw walce prasy i płynność animacji bo narazie ją przerywa (w tym moździerzu); wiata wcina się w dach”.
 - Decyzja wykonawcza: przyczyna przerwy to pół obrotu na pętlę (shader wygładza ostatnią klatkę do pierwszej, walce przeskakiwały o 180°): pętla 8 s z pełnym obrotem, prasa dwa razy po 4 s. Półkuliste kamienie zastąpione walcami toczącymi się bez poślizgu, każdy w swojej grupie, z żelaznym krzyżem. Wiata obniżona (okap 1,66 m, wysoka krawędź 1,88 m) pod okap szczytu hali.

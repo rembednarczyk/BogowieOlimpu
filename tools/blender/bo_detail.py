@@ -92,6 +92,8 @@ class Wall:
         return self
 
     def window(self, at, w=0.45, z=1.05, h=0.50):
+        if at == "mid":  # in the middle of the wall (side windows must be: side_windows_off_centre)
+            at = (self.length - w) / 2
         self.openings.append({"at": at, "w": w, "z": z, "h": h, "kind": "window"})
         return self
 
@@ -133,6 +135,24 @@ def openings_in_corners(walls, thick, width):
             if o["at"] < lo - 1e-6 or o["at"] + o["w"] > hi + 1e-6:
                 found.append("the %s in the %s wall (%.2f-%.2f m) runs into the corner (wall %.2f-%.2f m)" % (
                     o["kind"], side, o["at"], o["at"] + o["w"], lo, hi))
+    return found
+
+
+def side_windows_off_centre(walls, tol=0.02):
+    """The windows of a room's side walls ("w", "e") that are not in the wall's middle, as messages (owner
+    2026-11-30: "przesuń boczne okno tłoczni na środek ściany, dodaj to jako warunek dla bocznych okien"). One window
+    sits in the middle of the wall; several stand symmetrically about it. A side wall with a door is left to its
+    door (the window keeps clear of it)."""
+    found = []
+    for side in ("w", "e"):
+        wall = walls.get(side)
+        if wall is None or any(o["kind"] == "door" for o in wall.openings):
+            continue
+        mids = sorted(o["at"] + o["w"] / 2 for o in wall.openings if o["kind"] == "window")
+        mirrored = sorted(wall.length - m for m in mids)
+        if any(abs(a - c) > tol for a, c in zip(mids, mirrored)):
+            found.append("the windows of the %s wall (middles %s m) are not centred on it (%.2f m long, middle %.2f m)" % (
+                side, ", ".join("%.2f" % m for m in mids), wall.length, wall.length / 2))
     return found
 
 

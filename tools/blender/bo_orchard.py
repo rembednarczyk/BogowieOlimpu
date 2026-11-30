@@ -323,7 +323,7 @@ def house(b, rng, room):
     x, y, w, d = LODGE
     D.footing(b, x - 0.05, y - 0.05, w + 0.1, d + 0.1, h=WALL_Z, rng=rng)
     room(b, rng, x, y, w, d, WALL_Z, WALL_H, thick=0.34, part="mudbrick", plaster="plaster",
-         doors=[("s", DOOR[0], DOOR[1], DOOR[2])], windows=[("s", 0.4, 0.35, 0.95, 0.4), ("e", 0.6, 0.4, 1.0, 0.4)])
+         doors=[("s", DOOR[0], DOOR[1], DOOR[2])], windows=[("s", 0.4, 0.35, 0.95, 0.4), ("e", "mid", 0.4, 1.0, 0.4)])
     D.thatch_roof(b, x, y, w, d, WALL_Z + WALL_H, 0.9 * D.ROOF_STEEP, rng, hip=0.3, overhang=0.3)
     dx = x + DOOR[0]  # stepping stones from the door to the road (south)
     b.solid("path", t(dx - 0.05), t(y + d + 0.05), 0, t(dx + DOOR[1] + 0.05), t(3.98), t(0.11), block="path")

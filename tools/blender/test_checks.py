@@ -92,6 +92,28 @@ if not any("door in the s wall" in m for m in corner(1.7)):
     failures.append("a door into the corner: expected 'door in the s wall ... runs into the corner'")
 if corner(1.2):
     failures.append("a door clear of the corner: expected nothing, got %s" % corner(1.2))
+def side_windows(at, second=None):
+    """Owner 2026-11-30: a side wall's window in its middle. The olive press's west window stood at 0.6 m in a 1.02 m
+    wall (its middle 0.8 m against the wall's 0.51 m)."""
+    import bo_detail as D
+    walls = {"w": D.Wall(0, 0.34, 1.02, "y", 0.25, 2.0, 0.34), "e": D.Wall(2.0, 0.34, 1.02, "y", 0.25, 2.0, 0.34, outward=-1)}
+    walls["w"].window(at, 0.4, 1.0, 0.4)
+    if second is not None:
+        walls["e"].window(second[0], 0.3)
+        walls["e"].window(second[1], 0.3)
+    return D.side_windows_off_centre(walls)
+
+
+if not any("w wall" in m for m in side_windows(0.6)):
+    failures.append("a side window off the wall's middle: expected 'windows of the w wall ... not centred'")
+if side_windows("mid") or side_windows(0.31):
+    failures.append("a side window in the middle: expected nothing, got %s" % (side_windows("mid") or side_windows(0.31)))
+if side_windows("mid", (0.1, 0.62)):
+    failures.append("two side windows symmetric about the middle: expected nothing")
+if not side_windows("mid", (0.1, 0.5)):
+    failures.append("two side windows off symmetry: expected the e wall")
+
+
 def fillers():
     """B-035: the watch post's door (1.6 m) in a wall of 27 cm courses: the course 1.58-1.85 m is cut over the
     door's whole width; its lintel ends at 1.72 m, so the course must be filled over the door up to its top."""

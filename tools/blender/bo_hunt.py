@@ -437,7 +437,7 @@ def build(b, rng, story_name, room, prey="boar"):
     D.footing(b, x - 0.05, y - 0.05, w + 0.1, d + 0.1, h=WALL_Z, rng=rng)
     # Mudbrick under lime plaster, as the farms' houses (boards with mortar joints read as brick from the camera).
     room(b, rng, x, y, w, d, WALL_Z, WALL_H, thick=0.34, part="mudbrick", plaster="plaster",
-         doors=[("s", DOOR[0], DOOR[1], DOOR[2])], windows=[("s", 0.45, 0.4, 0.95, 0.4), ("e", 0.5, 0.4, 1.0, 0.4)])
+         doors=[("s", DOOR[0], DOOR[1], DOOR[2])], windows=[("s", 0.45, 0.4, 0.95, 0.4), ("e", "mid", 0.4, 1.0, 0.4)])
     D.thatch_roof(b, x, y, w, d, WALL_Z + WALL_H, 0.9 * D.ROOF_STEEP, rng, hip=0.3, overhang=0.3)
     # Stepping stones from the door to the road (south), 11 cm (R-019), the door's way free.
     dx = x + DOOR[0]
