@@ -152,12 +152,13 @@ class Clay:
 # The skeleton (local metres, life size): the pose of the flying messenger.
 J = dict(
     pelvis=(0.0, 0.0, 0.95), waist=(0.0, 0.015, 1.1), chest=(0.0, 0.01, 1.3), neck=(0.0, 0.0, 1.47),
-    head=(0.03, 0.03, 1.64),
+    head=(0.025, 0.03, 1.685),  # its middle over a full neck (owner 2026-11-30: "popraw głowę")
     hipL=(-0.09, 0.0, 0.92), kneeL=(-0.075, 0.035, 0.5), ankleL=(-0.065, -0.005, 0.11),
     heelL=(-0.06, -0.055, 0.075), ballL=(-0.06, 0.085, 0.018), toeL=(-0.06, 0.135, 0.012),
     hipR=(0.09, -0.01, 0.94), kneeR=(0.11, 0.17, 0.6), ankleR=(0.14, -0.22, 0.66),
-    shR=(0.175, 0.0, 1.475), elbowR=(0.235, 0.08, 1.74), wristR=(0.255, 0.14, 1.98),
-    shL=(-0.185, 0.0, 1.44), elbowL=(-0.235, -0.06, 1.18), wristL=(-0.255, 0.12, 1.07),
+    shR=(0.2, 0.0, 1.49), elbowR=(0.25, 0.07, 1.77), wristR=(0.215, 0.12, 2.02),  # the elbow a little bent, the
+    # forearm leaning in over the head as in the photograph
+    shL=(-0.2, 0.0, 1.43), elbowL=(-0.235, -0.06, 1.18), wristL=(-0.255, 0.12, 1.07),
 )
 
 
@@ -198,14 +199,18 @@ def body(c):
         c.ell((sd * 0.075, -0.085, 1.37), 0.055, 0.025, 0.07, ax=(1, 0, 0.3 * sd))  # the shoulder blades
         c.ell((sd * 0.04, -0.075, 1.1), 0.035, 0.035, 0.11)  # the muscles either side of the spine, low
     c.cap((0.0, -0.118, 1.02), (0.0, -0.113, 1.4), 0.014, neg=True)  # the groove of the spine
-    c.cap((-0.17, -0.015, 1.455), (0.0, -0.015, 1.47), 0.045)  # the trapezius across the shoulders, the right
-    c.cap((0.0, -0.015, 1.47), (0.15, -0.015, 1.5), 0.045)  # side raised with the arm
-    c.ell((0.15, 0.0, 1.39), 0.05, 0.07, 0.08)  # the armpit's fold under the raised arm
-    c.ell((-0.125, -0.005, 1.34), 0.05, 0.065, 0.11)  # the left side of the chest under the lowered arm
-    c.cap((0.0, -0.01, 1.42), (0.012, 0.005, 1.57), 0.05)  # the neck
-    for sd in (-1, 1):  # the sterno-mastoid down the neck to the collarbone
-        c.cap((sd * 0.04, -0.015, 1.56), (sd * 0.02, 0.045, 1.46), 0.016)
-        c.cap((sd * 0.02, 0.05, 1.455), (sd * 0.16, 0.03, 1.465), 0.014)  # the collarbone
+    # The shoulders (owner 2026-11-30: "popraw barki"): broad, the trapezius sloping from the neck to each
+    # shoulder (the right one raised with the arm), the collarbones standing out over the chest, the deltoids
+    # capping the shoulders (in the arms' loop), the hollow under each collarbone.
+    for sd, top in ((-1, 1.44), (1, 1.5)):
+        c.cap((0.0, -0.025, 1.53), (sd * 0.17, -0.02, top), 0.04)  # the trapezius
+        c.cap((sd * 0.015, 0.055, 1.455), (sd * 0.17, 0.025, top - 0.005), 0.0135)  # the collarbone
+        c.cap((sd * 0.04, -0.005, 1.6), (sd * 0.018, 0.045, 1.47), 0.021)  # the sterno-mastoid
+    c.ell((0.165, 0.01, 1.41), 0.055, 0.07, 0.1, ax=(1, 0, 0.5))  # the armpit under the raised arm: the
+    c.cap((0.07, 0.06, 1.36), (0.2, 0.03, 1.53), 0.03)  # pectoral's fold drawn up to the arm
+    c.cap((0.12, -0.045, 1.25), (0.19, -0.025, 1.5), 0.036)  # and the lat's fold behind it
+    c.ell((-0.135, -0.005, 1.33), 0.05, 0.065, 0.11)  # the left side of the chest under the lowered arm
+    c.cap((0.0, -0.01, 1.44), (0.012, 0.012, 1.63), 0.053)  # the neck, full, rising to the head
     # The standing left leg.
     _limb(c, j["hipL"], j["kneeL"], 0.088, 0.055)
     _muscle(c, j["hipL"], j["kneeL"], 0.4, (0.005, 0.03, 0.0), 0.07, 0.068, 0.18)  # the quadriceps
@@ -232,24 +237,36 @@ def body(c):
     ballR = _add(_add(j["ankleR"], shin, 0.11), (0.0, 0.0, 0.06))  # the foot pointed back, the sole up and back
     c.cap(_add(j["ankleR"], (0.0, -0.02, 0.0)), ballR, 0.03)
     c.ell(_add(ballR, _norm(_sub(ballR, j["ankleR"])), 0.03), 0.038, 0.035, 0.014)
-    # The right arm raised to the sky.
+    # The arms (owner 2026-11-30: "popraw prawą rękę"): the deltoid in three heads round the shoulder, the upper
+    # arm thick under it, biceps in front and triceps behind with their bellies high, the elbow's bones, the
+    # forearm swelling below the elbow and slimming to the wrist.
     for sh, el, wr, raised in ((j["shR"], j["elbowR"], j["wristR"], True), (j["shL"], j["elbowL"], j["wristL"], False)):
-        c.ell(_add(sh, (0.015 if sh[0] > 0 else -0.015, 0.0, 0.0)), 0.06, 0.062, 0.07)  # the deltoid
-        _limb(c, sh, el, 0.05, 0.039)
-        _muscle(c, sh, el, 0.5, (0.0, 0.025, 0.0) if not raised else (0.0, 0.022, 0.012), 0.037, 0.034, 0.085)  # biceps
-        _muscle(c, sh, el, 0.42, (0.0, -0.03, 0.0) if not raised else (0.0, -0.028, -0.012), 0.038, 0.034, 0.1)  # triceps
-        c.ball(el, 0.032)
-        _limb(c, el, wr, 0.044, 0.028)
-        _muscle(c, el, wr, 0.25, (0.014 if sh[0] > 0 else -0.014, 0.004, 0.0), 0.04, 0.034, 0.085)  # the forearm's belly
-    # The right hand: a fist, the index finger pointing up.
+        sd = 1 if sh[0] > 0 else -1
+        up = _norm(_sub(el, sh))
+        for off in ((0.0, 0.035, 0.0), (sd * 0.025, 0.0, 0.01), (0.0, -0.035, 0.0)):  # front, side and back heads
+            c.ell(_add(_add(sh, up, 0.045), off), 0.04, 0.04, 0.07, ax=(1, 0, 0), ay=(0, 1, 0))
+        _limb(c, sh, el, 0.052, 0.038)
+        front = (0.0, 0.026, 0.0) if not raised else (-0.02, 0.022, 0.0)
+        back = (0.0, -0.03, 0.0) if not raised else (0.022, -0.026, 0.0)
+        _muscle(c, sh, el, 0.55, front, 0.034, 0.032, 0.11)  # the biceps, long, melting into the arm
+        _muscle(c, sh, el, 0.4, back, 0.037, 0.033, 0.13)  # the triceps
+        c.ball(el, 0.031)
+        c.ball(_add(el, _norm(_cross(up, (0, 1, 0))), -0.02 * sd), 0.018)  # the elbow's knob
+        fa = _norm(_sub(wr, el))
+        _limb(c, el, wr, 0.043, 0.026)
+        _muscle(c, el, wr, 0.22, (sd * 0.013, 0.006, 0.0), 0.042, 0.035, 0.085)  # the forearm's belly
+        _muscle(c, el, wr, 0.3, (-sd * 0.012, -0.004, 0.0), 0.032, 0.03, 0.08)  # the inner forearm
+    # The right hand: a fist, the index finger pointing up, the thumb along the middle finger.
     wr, el = J["wristR"], J["elbowR"]
     fa = _norm(_sub(wr, el))
     palm = _add(wr, fa, 0.045)
-    c.ell(palm, 0.038, 0.02, 0.045, ax=(1, 0, 0), ay=(0, 1, 0.2))
-    for k in range(3):  # the three fingers curled into the palm
-        c.ball(_add(palm, (0.02 - k * 0.0, 0.025, 0.02 - k * 0.018)), 0.014)
-    c.cap(_add(palm, fa, 0.03), _add(palm, fa, 0.115), 0.0105)  # the index finger
-    c.cap(_add(palm, (-0.025, 0.012, 0.0)), _add(palm, (-0.035, 0.03, 0.03)), 0.011)  # the thumb
+    c.ell(palm, 0.036, 0.022, 0.048, ax=(1, 0, 0), ay=(0, 1, 0.2))
+    for k in range(3):  # the knuckles of the curled fingers
+        c.ball(_add(_add(palm, fa, 0.035 - k * 0.006), (0.0, 0.022, 0.0 - k * 0.0)), 0.0125)
+        c.ball(_add(_add(palm, fa, 0.01), (-0.01 + k * 0.012, 0.03, 0.0)), 0.011)
+    c.cap(_add(palm, fa, 0.035), _add(palm, fa, 0.075), 0.0105)  # the index finger in two joints
+    c.cap(_add(palm, fa, 0.075), _add(palm, fa, 0.11), 0.0092)
+    c.cap(_add(palm, (-0.024, 0.014, 0.0)), _add(_add(palm, fa, 0.03), (-0.014, 0.028, 0.0)), 0.011)  # the thumb
     # The left hand closed round the caduceus.
     wr, el = J["wristL"], J["elbowL"]
     fa = _norm(_sub(wr, el))
@@ -263,14 +280,14 @@ def body(c):
 # (az: degrees to the right of the face's line, el: degrees up from the eyes' level): (az, el, metres, σaz, σel).
 FEATURES = [
     (0, 3, 0.006, 5, 7),  # the nose's root between the eyes
-    (0, -5, 0.014, 5, 6), (0, -12, 0.021, 6, 4), (0, -16, 0.006, 5, 3),  # the nose, straight, its tip
+    (0, -5, 0.016, 5, 6), (0, -12, 0.024, 6, 4), (0, -16, 0.007, 5, 3),  # the nose, straight, its tip
     (-8, -15, 0.005, 3.5, 3), (8, -15, 0.005, 3.5, 3),  # the nostrils' wings
     (0, -20, -0.004, 5, 2),  # under the nose
     (0, -24, 0.004, 11, 3), (0, -28, -0.005, 10, 1.3), (0, -32, 0.004, 8, 3),  # the lips, their parting
-    (0, -42, 0.008, 12, 6),  # the chin
-    (-17, 5, -0.009, 7, 4.5), (17, 5, -0.009, 7, 4.5),  # the eye sockets
+    (0, -40, 0.007, 13, 6),  # the chin
+    (-17, 5, -0.011, 7, 4.5), (17, 5, -0.011, 7, 4.5),  # the eye sockets
     (-17, 4, 0.004, 4.5, 3), (17, 4, 0.004, 4.5, 3),  # the eyeballs in them
-    (-15, 13, 0.005, 13, 3.5), (15, 13, 0.005, 13, 3.5),  # the brow
+    (-15, 13, 0.007, 13, 3.5), (15, 13, 0.007, 13, 3.5),  # the brow
     (-34, -6, 0.006, 11, 8), (34, -6, 0.006, 11, 8),  # the cheekbones
     (-36, -24, -0.004, 12, 7), (36, -24, -0.004, 12, 7),  # the cheeks' hollow
     (-90, -3, 0.012, 7, 13), (90, -3, 0.012, 7, 13),  # the ears
@@ -284,9 +301,9 @@ def head_radius(x, y, z, s):
     el = math.degrees(math.asin(max(-1.0, min(1.0, y))))
     # The skull: rounder and fuller behind, the face flatter in front, the jaw narrowing to the chin below.
     across, fwd = (0.072, 0.094) if z >= 0 else (0.074, 0.1)
-    up = 0.105 if y >= 0 else 0.106
+    up = 0.105 if y >= 0 else 0.098
     if y < -0.2:
-        across *= 1.0 - 0.38 * min(1.0, (-y - 0.2) / 0.7)  # the jaw tapering
+        across *= 1.0 - 0.32 * min(1.0, (-y - 0.2) / 0.7)  # the jaw tapering
         fwd *= 1.0 - 0.1 * min(1.0, (-y - 0.2) / 0.7) * (1.0 if z < 0 else 0.0)  # the neck's hollow behind
     r = 1.0 / math.sqrt((x / across) ** 2 + (y / up) ** 2 + (z / fwd) ** 2)
     for a0, e0, h, sa, se in FEATURES:
@@ -297,15 +314,15 @@ def head_radius(x, y, z, s):
     def ss(v, a, b_):
         u = min(1.0, max(0.0, (v - a) / (b_ - a)))
         return u * u * (3 - 2 * u)
-    front = ss(el, 12.0, 20.0)  # over the forehead
+    front = ss(el, 24.0, 32.0)  # over the forehead, the brow and forehead left bare
     side = ss(abs(az), 36.0, 48.0) * ss(el, -14.0, -6.0)  # the sides above the ears
     back = ss(abs(az), 95.0, 110.0) * ss(el, -36.0, -26.0)  # the back down to the nape
     hair = max(front, side, back)
     if hair > 0.0:
         curl = 0.5 + 0.5 * math.sin(math.radians(az) * 10.0 + 1.1 * math.sin(math.radians(el) * 7.0)) * \
             math.sin(math.radians(el) * 10.0 + 1.3)
-        r += hair * (0.007 + 0.007 * curl * curl * (3 - 2 * curl))
-    return r * s
+        r += hair * (0.008 + 0.01 * curl * curl * (3 - 2 * curl))
+    return r * s * 1.06  # a little fuller than life against the broad shoulders, as the sculptors made it
 
 
 def head(b, hf, s):
