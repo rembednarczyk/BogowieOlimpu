@@ -116,6 +116,10 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-01: Zbrojownia otwarta, mieniący się żar, kucie miecza
+- Polecenie właściciela: „Przerób na budynek po całej szerokości działki, otwarty; kowadło, żar i woda są w środku. Żar w palenisku się mieni. Animację przerób na uderzanie rozgrzanego miecza o kowadło”.
+- Decyzja: otwarta kuźnia na całą szerokość działki, mury od północy i zachodu, otwarty front i wschód (strony kamery); palenisko pod zachodnią ścianą z kopcem żarzących się brył, kowadło z rogiem i miecz w szczypcach, koryto we wschodniej części; nowy materiał `hot_metal` (kolor 99, tylko w czasie pracy), shader żaru z dwoma ziarnami szumu (żar mieni się we wszystkich budynkach); młot spada na miecz osiem razy na pętlę, iskry przy każdym uderzeniu (STYL-BUDOWLI rozdz. 40).
+
 ### 2026-12-01: Zbrojownia
 - Polecenie właściciela: „Ok, następny budynek” (kolejny warsztat: Armory, Z:147).
 - Decyzja: kuźnia z odlewni pod brązową dachówką, przed nią palenisko z żarem i miechem z koziej skóry, kowadło z trzpieniem, na którym młotek wyklepuje skorupę hełmu w pętli, sztaby brązu według zapasu (do 3), gotowe hełmy korynckie z tarczami według zapasu (do 4), koryto z wodą, trzy historie (STYL-BUDOWLI rozdz. 40). Hełm, tarcza i pancerz z modułu straganu z bronią (`bo_market`), bez nowych materiałów; stan z `input_loads` i `output_loads`, gdext bez zmian.

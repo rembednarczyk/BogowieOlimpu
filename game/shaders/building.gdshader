@@ -43,7 +43,7 @@ mat4 baked(sampler2D frames, int c, int f0, int f1, float w) {
 }
 
 const int PALETTE_SIZE = 128;  // the UV slots (tools/blender/bo_asset.py); PALETTE holds the colours in use
-const vec3 PALETTE[99] = vec3[99](
+const vec3 PALETTE[100] = vec3[100](
 	vec3(0.96, 0.91, 0.80),  // plaster
 	vec3(0.82, 0.77, 0.66),  // stone
 	vec3(0.82, 0.40, 0.26),  // roof_tile
@@ -142,7 +142,8 @@ const vec3 PALETTE[99] = vec3[99](
 	vec3(1.00, 0.70, 0.28),  // molten_bronze
 	vec3(0.48, 0.40, 0.33),  // ore_rock
 	vec3(0.40, 0.42, 0.47),  // silver_ore
-	vec3(0.86, 0.88, 0.91)  // silver
+	vec3(0.86, 0.88, 0.91),  // silver
+	vec3(1.00, 0.50, 0.16)  // hot_metal
 );
 const int STONE = 1;
 const int WATER = 6;
@@ -150,6 +151,7 @@ const int EMBERS = 61;
 const int FLAME = 93;
 const int SMOKE = 94;
 const int MOLTEN = 95;
+const int HOT_METAL = 99;
 
 varying vec4 v_mask;
 varying vec3 v_local;
@@ -200,7 +202,7 @@ void vertex() {
 	// Fire at work (the foundry's furnace, docs/STYL-BUDOWLI.md ch. 37): flames, smoke and molten metal only while
 	// the building works.
 	int vpart = int(UV.x * float(PALETTE_SIZE));
-	if ((vpart == FLAME || vpart == SMOKE || vpart == MOLTEN) && working < 0.5) {
+	if ((vpart == FLAME || vpart == SMOKE || vpart == MOLTEN || vpart == HOT_METAL) && working < 0.5) {
 		shown = false;
 	}
 	v_hidden = shown ? 0.0 : 1.0;
@@ -389,9 +391,17 @@ void fragment() {
 		float fl = noise(vec3(v_local.x * 14.0, v_local.y * 9.0 - TIME * 5.0, v_local.z * 14.0));
 		base = mix(pow(vec3(1.0, 0.36, 0.06), vec3(2.2)), pow(vec3(1.0, 0.86, 0.42), vec3(2.2)), fl);
 		glow += base * (2.2 + 1.2 * sin(TIME * 11.0 + fl * 6.0));
-	} else if (part == EMBERS) {
-		float e = noise(v_local * 18.0 + vec3(0.0, TIME * 0.7, 0.0));
-		glow += pow(vec3(1.0, 0.34, 0.08), vec3(2.2)) * (0.6 + 1.1 * e) * (0.8 + 0.2 * sin(TIME * 3.0 + e * 9.0));
+	} else if (part == EMBERS) {  // owner 2026-12-01: "żar w palenisku się mieni": heat crawls over the coals in two
+		// drifting grains, each spot breathing from dull red to yellow and back
+		float e1 = noise(v_local * 24.0 + vec3(TIME * 0.9, TIME * 0.6, -TIME * 0.5));
+		float e2 = noise(v_local * 7.0 - vec3(TIME * 0.3, TIME * 1.1, TIME * 0.2));
+		float heat = clamp(e1 * 0.6 + e2 * 0.5 + 0.12 * sin(TIME * 6.0 + e2 * 14.0), 0.0, 1.0);
+		vec3 hot = mix(vec3(0.62, 0.07, 0.02), vec3(1.0, 0.66, 0.2), smoothstep(0.35, 0.9, heat));
+		base = mix(base * 0.35, base, heat);
+		glow += pow(hot, vec3(2.2)) * (0.25 + 2.2 * heat * heat);
+	} else if (part == HOT_METAL) {  // a blade red-hot from the hearth, a lighter streak shimmering along it
+		float h = noise(v_local * 30.0 + vec3(TIME * 1.5, 0.0, TIME * 0.7));
+		glow += pow(mix(vec3(1.0, 0.3, 0.05), vec3(1.0, 0.72, 0.3), h), vec3(2.2)) * (1.8 + 0.6 * h);
 	} else if (part == MOLTEN) {
 		glow += base * (1.6 + 0.3 * noise(v_local * 12.0 + vec3(TIME * 0.5)));
 	} else if (part == SMOKE) {

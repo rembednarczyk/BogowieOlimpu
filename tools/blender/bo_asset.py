@@ -134,6 +134,7 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("ore_rock", (0.48, 0.40, 0.33)),
     ("silver_ore", (0.40, 0.42, 0.47)),  # silver ore: dark lead-grey lumps with a metallic glint (the mint, 2026-11-30)
     ("silver", (0.86, 0.88, 0.91)),  # silver: flans and coins, cast cakes (the mint, 2026-11-30)  # the rock of copper ore: grey-brown, rusty, the green crusts on it copper_ore  # a deer's antler: pale grey-brown bone, the tines polished to ivory (owner 2026-11-30)
+    ("hot_metal", (1.00, 0.50, 0.16)),  # metal red-hot from the hearth on the anvil, glowing; only at work (the armory, 2026-12-01)
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 

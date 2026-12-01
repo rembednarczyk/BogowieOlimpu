@@ -1571,9 +1571,9 @@ for _story, _note in _SC.STORIES.items():
 import bo_armory as _AR
 
 
-@model("armory", "armory", "zbrojownia: kuźnia z kamienia łamanego pod brązową dachówką, przed nią palenisko z żarem i miechem z koziej skóry, na środku kowadło z trzpieniem, na którym młotek wyklepuje skorupę hełmu w pętli pracy; sztaby brązu według zapasu, gotowe hełmy korynckie z tarczami czekają na wóz; kamienne koryto z wodą do hartowania")
+@model("armory", "armory", "zbrojownia: otwarta kuźnia na całą szerokość działki, mur z kamienia łamanego z tyłu, dach z brązowej dachówki na belce i dwóch słupach; w środku palenisko z kopcem żarzących się węgli i miechem, kowadło, na którym młot kuje rozgrzany miecz trzymany w szczypcach, z iskrami w pętli pracy, i kamienne koryto z wodą; przed nią sztaby brązu według zapasu i gotowe hełmy korynckie z tarczami czekające na wóz")
 def armory(b, rng, story=None):
-    _AR.build(b, rng, story or "panoply", _room)
+    _AR.build(b, rng, story or "panoply")
 
 
 for _story, _note in _AR.STORIES.items():
