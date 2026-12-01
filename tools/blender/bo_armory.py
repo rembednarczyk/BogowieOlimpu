@@ -23,6 +23,7 @@ import random
 
 import bo_detail as D
 import bo_foundry as FO
+import bo_garden as G
 import bo_growers as GR
 import bo_market as M
 import bo_sculpt as K
@@ -35,9 +36,10 @@ WALL_T = 0.36
 RETURN = 0.9  # the side walls' length from the back wall's inner face
 POSTS = (1.2, 2.25, 3.77)  # off the camera's lines to the hearth and the anvil; the last at the open east corner
 HEARTH = (0.51, 1.3, 1.15, 2.2)  # x0, y0, x1, y1: against the west wall, toward the open front
-HEARTH_H = 0.72
+FLOOR = 0.12  # the paving's top (owner 2026-12-01: "brakuje jeszcze posadzki"; a slab 75 % of a stone's 14 cm, R-019)
+HEARTH_H = FLOOR + 0.72
 ANVIL = (2.05, 2.0)  # the anvil's face's middle
-FACE_Z = 0.76  # the anvil's face
+FACE_Z = FLOOR + 0.76  # the anvil's face
 BLADE = (1.7, 2.4)  # the sword's tang end and its point, along x on the anvil's face
 TROUGH = (3.05, 1.2, 3.6, 1.75)
 STOCK = ((1.4, 3.1), (1.85, 3.1), (1.4, 3.55))  # a stack of ingots a load, low before the anvil
@@ -53,19 +55,23 @@ STORIES = {"panoply": "zbroja na stojaku: pancerz z hełmem na manekinie",
 
 def hall(b, rng):
     """The open smithy: the rubble wall at the back and the west, the roof on a beam and three posts, open to the
-    south and the east (the camera's sides) on to the work."""
+    south and the east (the camera's sides) on to the work; a floor of stone flags."""
     x0, y0, x1, y1 = HALL
     T = WALL_T
     back = D.Wall(x0, y0, x1 - x0, "x", 0.0, BACK_H, T)
     D.brick_wall(b, back, rng, part="stone", block=(0.45, 0.28), stage=(0.08, 0.5))
     west = D.Wall(x0, y0 + T, y1 - y0 - T, "y", 0.0, FRONT_H, T, outward=1)
     D.brick_wall(b, west, rng, part="stone", block=(0.45, 0.28), stage=(0.08, 0.5))
+    # The floor: irregular stone flags on a bed of mortar between the walls, out to the front beam and the open east
+    # side; everything in the smithy stands on it.
+    G.irregular_paving(b, x0 + T, y0 + T, x1, y1, FLOOR, random.Random(b.name.replace("_lod1", "") + " floor"),
+                       parts=("stone",))
     ex = x1 - 0.085
     for px in POSTS:
-        b.prop("post %.2f" % px, t(px - 0.08), t(y1 - 0.16), 0, t(px + 0.08), t(y1 - 0.01), t(FRONT_H - 0.12))
-        b.log((t(px), t(y1 - 0.085), 0), (t(px), t(y1 - 0.085), t(FRONT_H - 0.11)), t(0.07), sides=8 if b.detail else 4,
+        b.prop("post %.2f" % px, t(px - 0.08), t(y1 - 0.16), t(FLOOR), t(px + 0.08), t(y1 - 0.01), t(FRONT_H - 0.12))
+        b.log((t(px), t(y1 - 0.085), t(FLOOR)), (t(px), t(y1 - 0.085), t(FRONT_H - 0.11)), t(0.07), sides=8 if b.detail else 4,
               stage=0.5, tint=0.4)
-        b.cbox(t(px - 0.13), t(y1 - 0.215), 0, t(0.26), t(0.26), t(0.08), t(0.015), "stone", stage=0.45, tint=0.5)
+        b.cbox(t(px - 0.13), t(y1 - 0.215), t(FLOOR), t(0.26), t(0.26), t(0.08), t(0.015), "stone", stage=0.45, tint=0.5)
     b.prop("front beam", t(x0 + T), t(y1 - 0.16), t(FRONT_H - 0.12), t(x1), t(y1 - 0.01), t(FRONT_H))
     b.log((t(x0 + T), t(y1 - 0.085), t(FRONT_H - 0.06)), (t(x1), t(y1 - 0.085), t(FRONT_H - 0.06)), t(0.065),
           sides=8 if b.detail else 4, stage=0.55, tint=0.45)
@@ -93,8 +99,8 @@ def hearth(b, rng):
     """The hearth against the back wall: a block of stone at working height with a low kerb round its top, on it a heap
     of lumps of charcoal glowing through (the shader makes them shimmer); the goatskin bellows east of it."""
     x0, y0, x1, y1 = HEARTH
-    b.solid("hearth", t(x0), t(y0), 0, t(x1), t(y1), t(HEARTH_H))
-    b.cbox(t(x0), t(y0), 0, t(x1 - x0), t(y1 - y0), t(HEARTH_H), t(0.02), "stone", stage=0.4, tint=0.45)
+    b.solid("hearth", t(x0), t(y0), t(FLOOR), t(x1), t(y1), t(HEARTH_H))
+    b.cbox(t(x0), t(y0), t(FLOOR), t(x1 - x0), t(y1 - y0), t(HEARTH_H - FLOOR), t(0.02), "stone", stage=0.4, tint=0.45)
     k = 0.05
     for sx, sy, sw, sd in ((x0, y0, x1 - x0, k), (x0, y1 - k, x1 - x0, k), (x0, y0 + k, k, y1 - y0 - 2 * k),
                            (x1 - k, y0 + k, k, y1 - y0 - 2 * k)):  # the kerb that keeps the coals on the hearth
@@ -108,12 +114,12 @@ def hearth(b, rng):
     else:
         b.lathe(t(cx), t(cy), t(HEARTH_H + 0.02), [(t(0.32), 0), (t(0.0), t(0.09))], "embers", sides=6, stage=0.95)
     bx, by = (x0 + x1) / 2, y0 - 0.24  # north of the hearth, its nozzle into the coals
-    b.prop("bellows", t(bx - 0.19), t(by - 0.19), 0, t(bx + 0.19), t(by + 0.19), t(0.3))
-    b.lathe(t(bx), t(by), 0, [(t(0.15), 0), (t(0.17), t(0.08)), (t(0.15), t(0.2)), (t(0.12), t(0.24))], "hide",
+    b.prop("bellows", t(bx - 0.19), t(by - 0.19), t(FLOOR), t(bx + 0.19), t(by + 0.19), t(FLOOR + 0.3))
+    b.lathe(t(bx), t(by), t(FLOOR), [(t(0.15), 0), (t(0.17), t(0.08)), (t(0.15), t(0.2)), (t(0.12), t(0.24))], "hide",
             sides=14 if b.detail else 6, stage=0.9, tint=0.45, shape=lambda a: 1.0 + 0.05 * math.sin(4 * a))
-    b.lathe(t(bx), t(by), t(0.24), [(t(0.1), 0), (t(0.1), t(0.03)), (t(0.0), t(0.03))], "wood",
+    b.lathe(t(bx), t(by), t(FLOOR + 0.24), [(t(0.1), 0), (t(0.1), t(0.03)), (t(0.0), t(0.03))], "wood",
             sides=12 if b.detail else 5, stage=0.92, tint=0.5)
-    b.log((t(bx), t(by + 0.12), t(0.1)), (t(bx), t(y0 + 0.005), t(0.18)), t(0.025), sides=6, stage=0.92, tint=0.4)
+    b.log((t(bx), t(by + 0.12), t(FLOOR + 0.1)), (t(bx), t(y0 + 0.005), t(FLOOR + 0.18)), t(0.025), sides=6, stage=0.92, tint=0.4)
 
 
 @makes("fire")
@@ -123,13 +129,14 @@ def anvil(b, rng):
     sparks (groups 2-7) flying at each blow."""
     ax, ay = ANVIL
     x_lo = 1.38
-    b.prop("anvil", t(x_lo), t(ay - 0.22), 0, t(ax + 0.36), t(ay + 0.22), t(FACE_Z + 0.012))
-    b.log((t(ax), t(ay), 0), (t(ax), t(ay), t(0.48)), t(0.2), sides=16 if b.detail else 6, stage=0.6, tint=0.45)
-    b.cbox(t(ax - 0.15), t(ay - 0.09), t(0.48), t(0.3), t(0.18), t(0.06), t(0.01), "iron", stage=0.9, tint=0.35)  # the foot
-    b.cbox(t(ax - 0.1), t(ay - 0.06), t(0.54), t(0.2), t(0.12), t(0.12), t(0.01), "iron", stage=0.9, tint=0.35)  # the waist
-    b.cbox(t(ax - 0.18), t(ay - 0.075), t(0.66), t(0.36), t(0.15), t(FACE_Z - 0.66), t(0.012), "iron", stage=0.9,
+    f = FLOOR
+    b.prop("anvil", t(x_lo), t(ay - 0.22), t(f), t(ax + 0.36), t(ay + 0.22), t(FACE_Z + 0.012))
+    b.log((t(ax), t(ay), t(f)), (t(ax), t(ay), t(f + 0.48)), t(0.2), sides=16 if b.detail else 6, stage=0.6, tint=0.45)
+    b.cbox(t(ax - 0.15), t(ay - 0.09), t(f + 0.48), t(0.3), t(0.18), t(0.06), t(0.01), "iron", stage=0.9, tint=0.35)  # the foot
+    b.cbox(t(ax - 0.1), t(ay - 0.06), t(f + 0.54), t(0.2), t(0.12), t(0.12), t(0.01), "iron", stage=0.9, tint=0.35)  # the waist
+    b.cbox(t(ax - 0.18), t(ay - 0.075), t(f + 0.66), t(0.36), t(0.15), t(FACE_Z - f - 0.66), t(0.012), "iron", stage=0.9,
            tint=0.45)  # the face
-    K.revolve(b, (ax + 0.18, ay, 0.71), (1.0, 0.0, 0.0), [(0.05, 0.0), (0.035, 0.08), (0.012, 0.16), (0.0, 0.17)], "iron",
+    K.revolve(b, (ax + 0.18, ay, f + 0.71), (1.0, 0.0, 0.0), [(0.05, 0.0), (0.035, 0.08), (0.012, 0.16), (0.0, 0.17)], "iron",
               sides=10 if b.detail else 4, stage=0.9, tint=0.45)  # the horn
     # The sword, a leaf-shaped blade lying flat on the face, its point over the horn.
     t0, t1 = BLADE
@@ -197,13 +204,14 @@ def armour(b, rng):
 def trough(b, rng):
     """In the east of the smithy: a stone trough of water to quench the hot metal in."""
     x0, y0, x1, y1 = TROUGH
-    b.solid("trough", t(x0), t(y0), 0, t(x1), t(y1), t(0.5))
+    f = FLOOR
+    b.solid("trough", t(x0), t(y0), t(f), t(x1), t(y1), t(f + 0.5))
     w = 0.07  # a hollowed block: a floor, four sides, the water a hand under the rim
-    b.cbox(t(x0), t(y0), 0, t(x1 - x0), t(y1 - y0), t(0.14), t(0.015), "stone", stage=0.4, tint=0.5)
+    b.cbox(t(x0), t(y0), t(f), t(x1 - x0), t(y1 - y0), t(0.14), t(0.015), "stone", stage=0.4, tint=0.5)
     for sx, sy, sw, sd in ((x0, y0, x1 - x0, w), (x0, y1 - w, x1 - x0, w), (x0, y0 + w, w, y1 - y0 - 2 * w),
                            (x1 - w, y0 + w, w, y1 - y0 - 2 * w)):
-        b.cbox(t(sx), t(sy), t(0.14), t(sw), t(sd), t(0.36), t(0.012), "stone", stage=0.42, tint=0.5)
-    b.box(t(x0 + w), t(y0 + w), t(0.14), t(x1 - x0 - 2 * w), t(y1 - y0 - 2 * w), t(0.28), "water", stage=0.95)
+        b.cbox(t(sx), t(sy), t(f + 0.14), t(sw), t(sd), t(0.36), t(0.012), "stone", stage=0.42, tint=0.5)
+    b.box(t(x0 + w), t(y0 + w), t(f + 0.14), t(x1 - x0 - 2 * w), t(y1 - y0 - 2 * w), t(0.28), "water", stage=0.95)
 
 
 @makes("cloth", "hide")

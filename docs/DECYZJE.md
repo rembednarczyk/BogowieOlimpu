@@ -118,7 +118,7 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 
 ### 2026-12-01: Zbrojownia otwarta, mieniący się żar, kucie miecza
 - Polecenie właściciela: „Przerób na budynek po całej szerokości działki, otwarty; kowadło, żar i woda są w środku. Żar w palenisku się mieni. Animację przerób na uderzanie rozgrzanego miecza o kowadło”.
-- Decyzja: otwarta kuźnia na całą szerokość działki, mury od północy i zachodu, otwarty front i wschód (strony kamery); palenisko pod zachodnią ścianą z kopcem żarzących się brył, kowadło z rogiem i miecz w szczypcach, koryto we wschodniej części; nowy materiał `hot_metal` (kolor 99, tylko w czasie pracy), shader żaru z dwoma ziarnami szumu (żar mieni się we wszystkich budynkach); młot spada na miecz osiem razy na pętlę, iskry przy każdym uderzeniu (STYL-BUDOWLI rozdz. 40).
+- Decyzja: otwarta kuźnia na całą szerokość działki, mury od północy i zachodu, otwarty front i wschód (strony kamery); palenisko pod zachodnią ścianą z kopcem żarzących się brył, kowadło z rogiem i miecz w szczypcach, koryto we wschodniej części; nowy materiał `hot_metal` (kolor 99, tylko w czasie pracy), shader żaru z dwoma ziarnami szumu (żar mieni się we wszystkich budynkach); młot spada na miecz osiem razy na pętlę, iskry przy każdym uderzeniu (STYL-BUDOWLI rozdz. 40). Posadzka z nieregularnych płyt kamiennych w całej hali, wierzch 12 cm (właściciel: „brakuje jeszcze posadzki”).
 
 ### 2026-12-01: Zbrojownia
 - Polecenie właściciela: „Ok, następny budynek” (kolejny warsztat: Armory, Z:147).
