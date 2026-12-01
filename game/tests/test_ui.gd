@@ -583,6 +583,13 @@ func _process(_d: float) -> bool:
 	check(game.timber_slots({"wood": 75}, 6) == Vector4((wood_u + 3) | ((wood_u + 4) << 8), 0, 0, 0),
 		"three trips at most, four loads at most")
 	check("timber_mill" in game.DOOR_TO_ROAD, "the timber mill's door looks at the road")
+	# The observatory (ch. 41): stories, far views, ruins, the armillary sphere's loop.
+	for story in game.BUILDING_STORIES["observatory"]:
+		var obname: String = "observatory_" + story
+		check(game._model(obname) != null and game._model(obname + "_lod1") != null and game._model(obname + "_ruin") != null,
+			"observatory model, far view and ruin: " + obname)
+		check(game._model_material(obname).get_shader_parameter("loop_len") == 192, "the armillary sphere in 192 frames: " + obname)
+	check("observatory" in game.DOOR_TO_ROAD, "the observatory faces the road")
 	# The armory (ch. 40): stories, far views, ruins, the hammer's loop; the bronze in, the armour out.
 	for story in game.BUILDING_STORIES["armory"]:
 		var arname: String = "armory_" + story

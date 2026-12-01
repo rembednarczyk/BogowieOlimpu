@@ -1183,7 +1183,7 @@ static func tree_slots(ripeness: float) -> Vector4:
 # Buildings whose door (the model's south) looks at the nearest road, as a house's: of the turns that do, the id
 # picks one (docs/STYL-BUDOWLI.md ch. 21: the works office's path runs from its door to the road).
 const DOOR_TO_ROAD := ["maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge",
-	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory"]  # and the watch post (ch. 22), the infirmary (ch. 23)
+	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory"]  # and the watch post (ch. 22), the infirmary (ch. 23)
 
 # The agora and its stalls (docs/STYL-BUDOWLI.md ch. 18). An agora's model has its lanes along x and its road lane
 # at x 4-6 m (the third lane); a turn by k quarters counter-clockwise from above takes the model's +x to east,
@@ -1251,6 +1251,7 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"timber_mill": ["wheel", "rib", "artemis"], "foundry": ["tripod", "moulds", "hephaestus"], "mint": ["owl", "scales", "hades"],
 	"sculpture_studio": ["hephaestus", "bust", "mould"],
 	"armory": ["panoply", "hephaestus", "spears"],
+	"observatory": ["apollo", "sundial", "globe"],
 	"cattle": ["brown", "black", "fawn"]}  # cattle: a cow's coat by its id; the bull its own model (_model_name)
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]

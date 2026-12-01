@@ -1029,20 +1029,17 @@ def _storehouse_crane(b, rng, z0, hw, zw):
     b.loop_allow = ("hoist beam",)  # the rope runs from the pulley at the beam's end
 
 
-@model("observatory", "observatory", "obserwatorium atlantydzkie: kamienny bęben, kopuła i luneta obracają się, gdy pracuje")
-def observatory(b, rng):
-    c = b.width / 2.0
-    b.box(0.3, 0.3, 0, b.width - 0.6, b.height - 0.6, 0.5 * M, "stone", stage=FOUNDATION)
-    b.column(c, c, 0.5 * M, 1.7, 4.0 * M, "marble", sides=16)
-    b.solid("platform", 0.3, 0.3, 0, b.width - 0.3, b.height - 0.3, 0.5 * M, block="platform")
-    b.solid("drum", c - 1.7, c - 1.7, 0.5 * M, c + 1.7, c + 1.7, 4.5 * M, block="drum")
-    b.solid("stairs", c - 0.4, b.height - 1.3, 0, c + 0.4, b.height - 0.3, 0.5 * M, block="platform")
-    b.column(c, c, 4.5 * M, 1.55, 0.8 * M, "bronze", sides=16, stage=ROOF, anim=A.ROTATE, pivot=(c, c))
-    b.column(c, c, 5.3 * M, 1.1, 0.8 * M, "bronze", sides=16, stage=ROOF, anim=A.ROTATE, pivot=(c, c))
-    b.box(c - 0.12, c - 0.2, 5.6 * M, 0.24, 1.9, 0.24, "dark_wood", stage=ROOF, anim=A.ROTATE, pivot=(c, c))
-    for i in range(6):  # stairs to the door
-        b.box(c - 0.4, b.height - 0.7 - i * 0.1, 0, 0.8, 0.1, (0.5 - i * 0.08) * M, "stone", stage=FOUNDATION)
-    b.scaffold(height=5.0 * M)
+import bo_observatory as _OB
+
+
+@model("observatory", "observatory", "obserwatorium (Atlantyda): okrągła budowla na podium z trzech stopni, kolumnada wokół bębna z marmurowych ciosów pod pierścieniowym dachem z turkusowej dachówki, orichalkowe drzwi, na szczycie taras ze sferą armilarną, która obraca się w pętli pracy; ogród z cyprysami i basenem z muszlą")
+def observatory(b, rng, story=None):
+    _OB.build(b, rng, story or "apollo")
+
+
+for _story, _note in _OB.STORIES.items():
+    MODELS["observatory_" + _story] = ((lambda b, rng, story=_story: observatory(b, rng, story)),
+                                       "observatory", MODELS["observatory"][2] + "; historia: " + _note)
 
 
 def flat_bold(b, rng, story=None):
@@ -1614,7 +1611,7 @@ RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_cra
     "foundry_" + st for st in _FO.STORIES) + ("mint",) + tuple(
     "mint_" + st for st in _MI.STORIES) + ("sculpture_studio",) + tuple(
     "sculpture_studio_" + st for st in _SC.STORIES) + ("armory",) + tuple(
-    "armory_" + st for st in _AR.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
+    "armory_" + st for st in _AR.STORIES) + ("observatory",) + tuple("observatory_" + st for st in _OB.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
 def main():
@@ -1626,7 +1623,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = A.footprint(building)
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             try:  # BO_KEEP_GOING=1: a violation is printed (FAIL) and the run goes on (the audit of all models)
                 A.reset()

@@ -49,6 +49,7 @@ MATERIALS = {
     "roof_tile": dict(cls="tile", thickness=0.012, density=1900, coat=False, shape="terracotta pan or cover tile"),
     "roof_brown": dict(cls="tile", thickness=0.012, density=1900, coat=False, shape="brown terracotta tile"),
     "roof_slate": dict(cls="tile", thickness=0.010, density=2800, coat=False, shape="slate-blue glazed tile"),
+    "roof_turquoise": dict(cls="tile", thickness=0.012, density=1900, coat=False, shape="a terracotta tile glazed sea turquoise: Atlantis (STYL-BUDOWLI ch. 6)"),
     "roof_gold": dict(cls="tile", thickness=0.012, density=2000, coat=False, shape="gold glazed tile"),
     "roof_patina": dict(cls="tile", thickness=0.012, density=2000, coat=False, shape="green glazed tile"),
     "thatch": dict(cls="soft", thickness=0.12, density=250, coat=False, only="reed", tears=True, shape="reed thatch, a layer; tears into mats"),

@@ -117,7 +117,7 @@ Spis czynności wyprowadzamy z kodu eZeus i instrukcji (nazwy animacji i liczby 
 
 ## Budynki interaktywne
 
-Części ruchome sterowane `working` (kanał A): obserwatorium atlantydzkie obraca kopułę i lunetę, fontanna ma płynącą wodę, warsztaty mają ruchome narzędzia (prasa oliwy, krosno, miech kuźni), stadion i hipodrom ruch na trybunach (etap postaci). Ruch tylko w obrazie, symulacji nie dotyczy.
+Części ruchome sterowane `working` (kanał A): obserwatorium atlantydzkie obraca sferę armilarną na tarasie, fontanna ma płynącą wodę, warsztaty mają ruchome narzędzia (prasa oliwy, krosno, miech kuźni), stadion i hipodrom ruch na trybunach (etap postaci). Ruch tylko w obrazie, symulacji nie dotyczy.
 
 ## 1. Budynki
 
@@ -149,7 +149,7 @@ Części ruchome sterowane `working` (kanał A): obserwatorium atlantydzkie obra
 | Stoiska (7) | jedzenie, wełna, oliwa, broń, wino, konie, rydwany; każde z animacją |
 | Trading Post, Pier, Palace (2 orientacje), Tax Office, Watchpost, Maintenance Office, Fountain, Infirmary | budynek + animacja; Infirmary zrobione 2026-11-29 (`infirmary_<historia>`, `tools/blender/bo_infirmary.py`, kocioł z mieszadłem w pętli pracy i źródło, 3 historie, ruiny; `docs/STYL-BUDOWLI.md` rozdz. 23); Watchpost zrobione 2026-11-29 (`watchpost_<historia>`, `tools/blender/bo_watch.py`, proporzec w pętli pracy, 3 historie, ruiny; `docs/STYL-BUDOWLI.md` rozdz. 22); Maintenance Office zrobione 2026-11-29 (`maintenance_office_<historia>`, `tools/blender/bo_works.py`, ściernica w pętli pracy, 3 historie, ruiny; `docs/STYL-BUDOWLI.md` rozdz. 21), fontanna zrobiona 2026-11-28 |
 | College, Gymnasium, Drama School, Podium, Theater, Stadium (2 orientacje, wykonawcy i publiczność) | budynek + animacja |
-| Bibliotheke, University, Observatory, Laboratory, Inventors' Workshop, Museum | budynek + animacja |
+| Bibliotheke, University, Observatory (zrobione 2026-12-01: `observatory_<historia>`, okrągła budowla na podium z kolumnadą pod turkusowym dachem pierścieniowym, sfera armilarna na tarasie w pętli, rozdz. 41), Laboratory, Inventors' Workshop, Museum | budynek + animacja |
 | Hipodrom | ok. 14 segmentów toru, trybuny, publiczność, linia mety, sprzedawcy |
 
 ### Wojskowe i ozdoby

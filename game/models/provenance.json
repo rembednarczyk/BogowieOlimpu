@@ -3852,7 +3852,143 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "obserwatorium atlantydzkie: kamienny bęben, kopuła i luneta obracają się, gdy pracuje"
+  "note": "obserwatorium (Atlantyda): okrągła budowla na podium z trzech stopni, kolumnada wokół bębna z marmurowych ciosów pod pierścieniowym dachem z turkusowej dachówki, orichalkowe drzwi, na szczycie taras ze sferą armilarną, która obraca się w pętli pracy; ogród z cyprysami i basenem z muszlą"
+ },
+ "observatory_apollo.glb": {
+  "building": "observatory",
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "obserwatorium (Atlantyda): okrągła budowla na podium z trzech stopni, kolumnada wokół bębna z marmurowych ciosów pod pierścieniowym dachem z turkusowej dachówki, orichalkowe drzwi, na szczycie taras ze sferą armilarną, która obraca się w pętli pracy; ogród z cyprysami i basenem z muszlą; historia: ołtarzyk Apolla: ołtarz z lirą i wieńcem laurowym"
+ },
+ "observatory_apollo_lod1.glb": {
+  "building": "observatory",
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "obserwatorium (Atlantyda): okrągła budowla na podium z trzech stopni, kolumnada wokół bębna z marmurowych ciosów pod pierścieniowym dachem z turkusowej dachówki, orichalkowe drzwi, na szczycie taras ze sferą armilarną, która obraca się w pętli pracy; ogród z cyprysami i basenem z muszlą; historia: ołtarzyk Apolla: ołtarz z lirą i wieńcem laurowym"
+ },
+ "observatory_apollo_ruin.glb": {
+  "building": "observatory",
+  "ruin": true,
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, obserwatorium (Atlantyda): okrągła budowla na podium z trzech stopni, kolumnada wokół bębna z marmurowych ciosów pod pierścieniowym dachem z turkusowej dachówki, orichalkowe drzwi, na szczycie taras ze sferą armilarną, która obraca się w pętli pracy; ogród z cyprysami i basenem z muszlą; historia: ołtarzyk Apolla: ołtarz z lirą i wieńcem laurowym"
+ },
+ "observatory_globe.glb": {
+  "building": "observatory",
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "obserwatorium (Atlantyda): okrągła budowla na podium z trzech stopni, kolumnada wokół bębna z marmurowych ciosów pod pierścieniowym dachem z turkusowej dachówki, orichalkowe drzwi, na szczycie taras ze sferą armilarną, która obraca się w pętli pracy; ogród z cyprysami i basenem z muszlą; historia: globus nieba: brązowa kula z gwiazdami na trójnogu"
+ },
+ "observatory_globe_lod1.glb": {
+  "building": "observatory",
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "obserwatorium (Atlantyda): okrągła budowla na podium z trzech stopni, kolumnada wokół bębna z marmurowych ciosów pod pierścieniowym dachem z turkusowej dachówki, orichalkowe drzwi, na szczycie taras ze sferą armilarną, która obraca się w pętli pracy; ogród z cyprysami i basenem z muszlą; historia: globus nieba: brązowa kula z gwiazdami na trójnogu"
+ },
+ "observatory_globe_ruin.glb": {
+  "building": "observatory",
+  "ruin": true,
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, obserwatorium (Atlantyda): okrągła budowla na podium z trzech stopni, kolumnada wokół bębna z marmurowych ciosów pod pierścieniowym dachem z turkusowej dachówki, orichalkowe drzwi, na szczycie taras ze sferą armilarną, która obraca się w pętli pracy; ogród z cyprysami i basenem z muszlą; historia: globus nieba: brązowa kula z gwiazdami na trójnogu"
+ },
+ "observatory_lod1.glb": {
+  "building": "observatory",
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "obserwatorium (Atlantyda): okrągła budowla na podium z trzech stopni, kolumnada wokół bębna z marmurowych ciosów pod pierścieniowym dachem z turkusowej dachówki, orichalkowe drzwi, na szczycie taras ze sferą armilarną, która obraca się w pętli pracy; ogród z cyprysami i basenem z muszlą"
+ },
+ "observatory_ruin.glb": {
+  "building": "observatory",
+  "ruin": true,
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, obserwatorium (Atlantyda): okrągła budowla na podium z trzech stopni, kolumnada wokół bębna z marmurowych ciosów pod pierścieniowym dachem z turkusowej dachówki, orichalkowe drzwi, na szczycie taras ze sferą armilarną, która obraca się w pętli pracy; ogród z cyprysami i basenem z muszlą"
+ },
+ "observatory_sundial.glb": {
+  "building": "observatory",
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "obserwatorium (Atlantyda): okrągła budowla na podium z trzech stopni, kolumnada wokół bębna z marmurowych ciosów pod pierścieniowym dachem z turkusowej dachówki, orichalkowe drzwi, na szczycie taras ze sferą armilarną, która obraca się w pętli pracy; ogród z cyprysami i basenem z muszlą; historia: zegar słoneczny: kamienna czasza z gnomonem na cokole"
+ },
+ "observatory_sundial_lod1.glb": {
+  "building": "observatory",
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "obserwatorium (Atlantyda): okrągła budowla na podium z trzech stopni, kolumnada wokół bębna z marmurowych ciosów pod pierścieniowym dachem z turkusowej dachówki, orichalkowe drzwi, na szczycie taras ze sferą armilarną, która obraca się w pętli pracy; ogród z cyprysami i basenem z muszlą; historia: zegar słoneczny: kamienna czasza z gnomonem na cokole"
+ },
+ "observatory_sundial_ruin.glb": {
+  "building": "observatory",
+  "ruin": true,
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, obserwatorium (Atlantyda): okrągła budowla na podium z trzech stopni, kolumnada wokół bębna z marmurowych ciosów pod pierścieniowym dachem z turkusowej dachówki, orichalkowe drzwi, na szczycie taras ze sferą armilarną, która obraca się w pętli pracy; ogród z cyprysami i basenem z muszlą; historia: zegar słoneczny: kamienna czasza z gnomonem na cokole"
  },
  "oil_vendor_stall_family.glb": {
   "building": "oil_vendor_stall",

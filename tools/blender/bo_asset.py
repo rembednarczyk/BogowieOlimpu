@@ -135,6 +135,7 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("silver_ore", (0.40, 0.42, 0.47)),  # silver ore: dark lead-grey lumps with a metallic glint (the mint, 2026-11-30)
     ("silver", (0.86, 0.88, 0.91)),  # silver: flans and coins, cast cakes (the mint, 2026-11-30)  # the rock of copper ore: grey-brown, rusty, the green crusts on it copper_ore  # a deer's antler: pale grey-brown bone, the tines polished to ivory (owner 2026-11-30)
     ("hot_metal", (1.00, 0.50, 0.16)),  # metal red-hot from the hearth on the anvil, glowing; only at work (the armory, 2026-12-01)
+    ("roof_turquoise", (0.33, 0.64, 0.66)),  # Atlantean roof tiles, sea turquoise (the observatory, STYL-BUDOWLI ch. 6; 2026-12-01)
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 
@@ -1228,7 +1229,7 @@ class Builder:
         """Bare ground under an open roof (owner 2026-12-01: "dopilnuj, że każdy tego typu budynek ma posadzkę"):
         a roof is open when posts or columns hold it (a prop or a solid whose name begins with one of POSTS, standing in its
         plan from at most 0.6 m over the ground to within 0.8 m of its eave); its floor is the plan of those posts and of the walls
-        holding the roof (meeting its plan, up to its eave), clipped to that plan. A spot of that floor the camera sees (a straight run to the
+        holding the roof (meeting its plan, up to its eave), clipped to that plan, where a sample of the slope lies near. A spot of that floor the camera sees (a straight run to the
         south, the east or the south-east at `eye` tiles up meets no wall before it leaves the floor) must lie under
         a floor or a thing standing on the ground: a solid or a prop from the ground up whose plan holds it.
         Returns [(roof, x, y)] of the first bare spots and (roof, "spots", count), in metres."""
@@ -1257,12 +1258,21 @@ class Builder:
             fx0, fy0 = max(rx0, min(a[0] for a in frame)), max(ry0, min(a[1] for a in frame))
             fx1, fy1 = min(rx1, max(a[3] for a in frame)), min(ry1, max(a[4] for a in frame))
             walls = [a for _, a, _ in self.solids if a[2] <= eye <= a[5]]
+            from mathutils import kdtree  # under the roof: a sample of its slope near in plan (a round roof's corners
+            kd = kdtree.KDTree(len(pts))  # of its box are not under it), as _through_roof decides
+            for i, p in enumerate(pts):
+                kd.insert((p[0], p[1], 0.0), i)
+            kd.balance()
+            gaps = sorted(kd.find_n((p[0], p[1], 0.0), 2)[1][2] for p in pts)
+            reach = max(0.75 * gaps[len(gaps) // 2], step)
             bare = 0
             ny, nx = int((fy1 - fy0) / step), int((fx1 - fx0) / step)
             for j in range(ny):
                 y = fy0 + (j + 0.5) * step
                 for i in range(nx):
                     x = fx0 + (i + 0.5) * step
+                    if kd.find((x, y, 0.0))[2] > reach:
+                        continue
                     if any(a[0] <= x <= a[3] and a[1] <= y <= a[4] for a in ground) or \
                             any(e[0] <= x <= e[2] and e[1] <= y <= e[3] for e in self.earths):
                         continue
