@@ -1,0 +1,490 @@
+# Dziennik decyzji
+
+Pamięć projektu między sesjami. Nowe wpisy na górze sekcji. Nieaktualne oznaczamy dopiskiem **[NIEAKTUALNE: powód, data]**, nigdy nie usuwamy. Wpis: data, decyzja, powód, gdzie wdrożone, cytat właściciela (jeśli jest), odrzucone warianty, czego nie sprawdzono.
+
+## Produkt i zakres
+
+### 2026-11-27: Modele budynków: stylizowany realizm, potem tekstury CC0; animacje z Mixamo; wiek i stan budynku
+- Decyzja: modele budujemy skryptami Blendera w stylizowanym realizmie (proporcje z architektury greckiej, kolor według części), tekstury CC0 jako drugi krok; tylko licencje z R-017; animacje postaci z Mixamo od właściciela w etapie 2, spis czynności z kodu eZeus i instrukcji; każdy budynek ma parametry wieku, budowy, uszkodzenia, pożaru i pracy (`ASSETY.md`), część budynków ruchome elementy (obserwatorium).
+- Powód: odpowiedzi właściciela „1a i później b, 2 tak CC0, 3 tak” i uwagi o animacjach Mixamo, budowlach interaktywnych i parametryzacji wieku i stanu. Assety oryginału nie są w repozytorium i nie powstaną z nich przeróbki (R-002).
+- Wdrożone: R-017, `ASSETY.md` (parametry, maski, animacje), rdzeń: dzień postawienia budynku (zapis v51).
+
+### 2026-11-27: Cienie słońca w grze na stałe
+- Decyzja: cienie słońca włączone w grze (budynki i postacie); LOD tłumu dopiero dla słabszych telefonów.
+- Powód: pomiar właściciela na Xiaomi 15T Pro (APK 0.0.44): 6 000 postaci z animacją i 2 000 budynków, GPU średnio 4,42 ms, najgorzej 6,76 ms; cienie dodają setne części milisekundy, są widoczne na budynkach i postaciach („Myślę, że mogą wejść”).
+- Wdrożone: `game/scenes/boot.gd` `_build_environment` (cień słońca), zakres głębi kamery ortogonalnej według widoku (`_place_camera`), `07-TECHNOLOGIA.md`.
+- Niesprawdzone: wygląd cieni w samej grze na telefonie (w kontenerze Vulkan programowy rysuje je źle); kąt słońca do strojenia przy modelach z Blendera.
+
+### 2026-11-27: Skala interfejsu w dp, 48 dp, panel po prawej, tylko poziomo
+- Decyzja: interfejs w dp (dpi/160 na telefonie i tablecie, skala systemowa na PC), cel dotyku 48 dp, suwak skali 75-150 %, tylko orientacja pozioma (obie strony), panel kategorii po prawej jak w oryginale; najmniejszy ekran 640 x 360 dp, nadmiar przewijany.
+- Powód: odpowiedzi właściciela na pytania 1-5 o skalowanie (podejście 2 z trzech). Dotychczasowe rozciąganie 1280 x 720 dawało 5,3-6,1 mm przycisku na telefonach i 25 mm na PC 24"; na Xiaomi lista Widok i kolumna budynków wychodziły poza ekran.
+- Wdrożone: `game/scenes/ui/ui_scale.gd`, `build_ui.gd`, `army_world_ui.gd`, `boot.gd` (`apply_ui_scale`), `project.godot` (orientacja sensor_landscape), `06-MOBILE-UX.md`. Bramka `game/tests/test_layout.gd` w CI.
+- Odrzucone: większa skala bazowa (podejście 1, przyciski na PC ok. 30 mm), dwa układy z progami (podejście 3, czeka na ikony kategorii).
+
+### 2026-11-27: Położenie miast na mapie świata w scenariuszu
+- Decyzja: miasto scenariusza ma pole `"map": [x, y]` (0-100 od zachodu i od północy); miasto gracza w środku mapy. Razem z nim panel miasta z historią interakcji (Z:171): każda zmiana opinii z powodem, osiem najnowszych. Zapis v50.
+- Powód: odpowiedź właściciela "tak" na pytanie o pole położenia (L-135); położenia są cechą naszych map (R-002).
+- Wdrożone: `core/src/scenario.cpp`, `core/src/world.cpp` (`change_opinion` z powodem), `core/src/serialize_atlas.cpp`, `gdext` `get_cities`, `game/scenes/ui/world_map.gd`, `army_world_ui.gd`; położenia w generatorach siedmiu dem. Testy `core/tests/test_world_map.cpp`, `game/tests/test_ui.gd`.
+
+### 2026-11-29: Biuro utrzymania: kantor, ściernica w pętli pracy, trzy historie
+- Polecenie właściciela: "Wszystko super, robimy następny budynek"; wybór: "Biuro utrzymania (Rekomendacja)".
+- Decyzja wykonawcza: kantor publiczny (kamień niebieskoszary, dachówka łupkowa, rozdz. 2) z drzwiami do drogi jak dom; animowaną nakładkę oryginału (S-008) zastępuje ściernica obracająca się w pętli z kapiącą wodą (R-020); historie strażacka, budowlana, warsztatowa (praca nadzorców: gaszenie i naprawy, Z:89-90). Nowy materiał `sandstone`. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 21.
+- Odrzucone: postać przy ściernicy (budynki nie mają postaci; nadzorcy chodzą ulicami); stojak na narzędzia na ścianie wschodniej (zasłaniał okno).
+
+### 2026-11-29: Zdobienia zamożnego gospodarstwa; cała przeglądarka odświeżona
+- Polecenie właściciela: "aktualizuj całą przeglądarkę domów", "dodaj zdobienia na zamożnych gospodarstwach jak na innych budynkach".
+- Decyzja wykonawcza: zdobienia jak na domach poziomów 3-5 (rozdz. 2 punkt 3): akroteria na szczytach, meander na wschodniej ścianie szczytowej, skrzynka z kwiatami pod oknem, obok już istniejących antefiksów, komina i wieńca. Przeglądarka: wszystkie modele z `game/models` po B-033.
+- Odrzucone: meander i gzyms pod okapem od frontu (zasłania je okap, z kamery niewidoczne); skrzynka pod oknem wschodnim (kolizja z praniem).
+
+### 2026-11-29: Ceglany murek zamożnego gospodarza; materiał cegła wypalana
+- Polecenie właściciela: "Proponuję, żeby zamożny gospodarz też miał drewniany lub ceglany murek. Ceglany chyba bardziej pasuje do zamożności".
+- Decyzja wykonawcza: murek z cegły wypalanej wokół pól (zachód, południe, wschód), 0,6 m, kamienny daszek, wejście przez istniejącą bramę. Nowy materiał `brick` (mur, 6,5 cm, 1900 kg/m³ [ZAŁOŻENIE: rząd wielkości z tablic], ciemniejszy od dachówki), dodany w pięciu miejscach według rozdz. 20 przewodnika; paleta 60 kolorów.
+- Odrzucone: murek z suszonej cegły (`mudbrick`, ściany domu), bo nie odróżniałby zamożnego gospodarza; płot drewniany, bo ma go już młode gospodarstwo.
+
+### 2026-11-29: Mapa demo wydłużona na południe; zrzuty pokazowe na drugim brzegu; jak dodać kolizje i materiały
+- Polecenie właściciela: "Chyba kończy się miejsce na mapie demo z tego co widzę, może zwiększ mapę? To przy okazji pomoże na te przykłady na wodzie", "Dodawanie kolizji oraz dodawanie spisu materiałów dodaj do przewodnika budowli".
+- Decyzja wykonawcza: mapa demo 120×60 → 120×100; rzędy 60-99 to pusta łąka za cieśniną. Zrzuty pokazowe modeli (`build_view` 6-8, 10-15, 17-19) stoją tam, przesunięte o (8, 33) kafle. Demo gra kafel w kafel jak przedtem: dziennik bramki identyczny, 355 testów rdzenia przechodzi. Przewodnik: rozdz. 20 (kolizje i spis materiałów, krok po kroku), odnośniki w rozdz. 3 i w `CLAUDE.md`.
+- Odrzucone: poszerzenie na wschód (160×60). Rdzeń daje każdemu kaflowi losowy bajt po kolei (`generate_random_bytes`), więc każda nowa kolumna przesuwa bajty całego miasta: przy 121 kolumnach rok 1 kończy się 549 mieszkańcami zamiast 524, przy 160 bramka pada (jeden dom elity zamiast dwóch). Nowe rzędy na końcu bajtów nie ruszają. Dzielnicę miasta da się w przyszłości rozbudować na nowy brzeg (most, przystań), ale to już zmiana gry demo i osobna praca.
+
+### 2026-11-29: Zawalenie blokady, agor i stoisk; żuraw przez wschód; kolizje każdego elementu; materiały spisane
+- Polecenie właściciela: "brakuje zawalenia dla blokady i dla agor", "sprawdź, czy dźwig może się obracać w drugą stronę, bo teraz przechodzi przez stóg siana", "przy okazji upewnij się, że wszystkie materiały są spisane", "sprawdź czy budynki mają wszystkie kolizje".
+- Decyzja wykonawcza: ruiny dla obu agor, 18 stoisk i blokad. Blokada spada tylko przy gniewie boga, bo w rdzeniu nie ma ryzyk (dane Z:19-20). Stoiska spadają razem ze swoją agorą. Żuraw obraca się przez wschód z drągiem uniesionym do 64°, bo przy 45° koniec drąga wychodził 0,25 m poza działkę. Kolizje: nowa kontrola każdego elementu (`Builder.uncovered`), rekwizytów wobec dachu i części pętli (`bo_loop.check`), wszystkie w eksporcie. Materiały: 23 brakujące wiersze w rozdz. 12 i klasa „żywność”; `check_models` pilnuje zgodności tabeli z `bo_materials.py`.
+- Odrzucone: upadek blokady przy rozbiórce drogi przez gracza (rozbiórka usuwa ją od razu, jak inne budynki); bryła dachu jako jedno pudełko (zajęłaby powietrze pod okapem, gdzie wisi pranie).
+
+### 2026-11-29: Żuraw studzienny przy pracy, dachówka u zamożnych, ruiny gospodarstw, siano i farba na metalu
+- Polecenie właściciela: "dodaj osobne materiały", "tak, kształt miecza jest ok", "zamożnym gospodarzom daj dachy z płytki w gospodarstwie", "dźwig zrób animowany, zastosuj efekty wody z fontanny: dźwig ma się okręcać i polewać wodą pole przechylając wiadro i chlapiąc wodą. Proponuję wzorować się na dźwigu z magazynu", "dodaj szczegółów do budynków bazując na przewodniku budowania", "dodaj zawalenie do gospodarstw".
+- Decyzja wykonawcza: "dźwig" gospodarstwa to żuraw studzienny starej zagrody; pętla pracy 12 s jak żuraw spichlerza (R-020, `STYL-BUDOWLI.md` rozdz. 15 punkty 7-8): zanurzenie wiadra, obrót o pół obrotu nad pole, przechył i wylanie strugi z rozbryzgiem. Woda w pętli to nowy rodzaj części `LOOP_FLOW` (shader i przeglądarka). Zamożny gospodarz pod `roof_tile` z antefiksami, kominem i wieńcem (wyjątek od strzechy gospodarstw w rozdz. 2). Szczegóły według rozdz. 2 i 19 punkt 5: pranie, plon przy drzwiach, donica. 9 ruin gospodarstw. Nowe materiały `hay` (stóg, siano stoiska z końmi) i `metal_paint` (V i obwódka tarcz hoplitów), paleta 59 kolorów. Miecz zostaje ksyfosem.
+- Odrzucone: obrót drąga przez wschód (koniec drąga wychodzi 0,25 m poza działkę).
+
+### 2026-11-29: Gospodarstwa: 5 poletek w 6 fazach, faza z rdzenia
+- Polecenie właściciela: "Wszystko super, robimy następny budynek"; wybór: "Gospodarstwo (Rekomendacja)".
+- Decyzja wykonawcza: dom pod strzechą, 5 poletek w 6 fazach jak w oryginale (S-008), faza z postępu rdzenia od żniw (nowe pole `growth` w `gdext`, sama prezentacja), obsiane poletka według obsady; historie z rozdz. 5. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 19.
+
+### 2026-11-29: Zbroja hoplity, poprawione siano; materiały agor sprawdzone
+- Polecenie właściciela: "Sprawdź, czy wszystkie agory mają zdefiniowane materiały. Konie: Popraw siano w stoisku z końmi. Zbroje: na tarczach dodaj czarne zdobione V dla hoplitów. Hełmom daj wysoki irokez hoplitów. Dodaj wiszące gladiusy oraz pęki włóczni w drewnianych uchwytach".
+- Decyzja: tarcze z czarnym V i obwódką, hełmy z wysokim grzebieniem, miecze wiszące pod markizą jako ksyfos (grecki odpowiednik gladiusa), włócznie w drewnianych stojakach zamiast beczki; siano z luźnych źdźbeł. Materiały: 42 części 2 agor i 18 stoisk mają wpis w tabeli R-019 (żadnej brakującej). Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 18 punkt 4.
+
+### 2026-11-29: Pozostałe stoiska w nieładzie
+- Polecenie właściciela: "daj jeszcze propozycje urozmaicenia pozostałych stoisk, trochę bardziej chaotycznie", po propozycji: "Rób".
+- Decyzja: żywność, wełna, zbroja i konie według propozycji (wszystkie cztery główne pomysły i część drobnych); konie bez modeli zwierząt (etap postaci). Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 18 punkt 4.
+
+### 2026-11-29: Oliwa i wino jako wystawa; amfory pomarańczowe z meandrem i purpurowe z szyjką
+- Polecenie właściciela: "Wina i oliwę skoncentruj jak na screenach referencyjnych, dużo nastackowanych trochę na ladzie, trochę przed tak wystawowo jakbyś chciał je reklamować i sprzedać. Zmieniamy kolor amfor oliwy na pomarańczowy z greckim szlaczkiem, a wina na fioletowe z wyraźną szyjką".
+- Decyzja: podwyższenie z rzędami amfor na ladzie, piramida leżących amfor i stojak ze stopniami przed ladą; trzy nowe kolory palety (`orange_clay`, `purple_clay`, `black_glaze`, paleta 56). Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 18 punkt 4.
+
+### 2026-11-29: Stoiska: dużo towaru, nieregularnie, chorągwie ze znakiem towaru; obrót do kamery zostaje
+- Polecenie właściciela: "Zostawmy tę zasadę. Proponuję wprowadzić trochę zgiełku i nieregularności towarów - oraz dużej ilości towarów na stoiskach. [...] Dałbym jakieś oflagowanie czym dane stoisko handluje - bardzo fajny klimat w oryginale ma stoisko z oliwą - jest jej dużo, nawet trochę rozlanej" (zrzuty S-013).
+- Decyzja: stoisko staje przodem do kamery, gdy droga jego agory leży za nim (przyjęte); stosy towaru w strefach wokół lady, nieregularne, naczynia przechylone i leżące; chorągiew w kolorze towaru z naszym znakiem; stoisko z oliwą najbogatsze, z kałużą rozlanej oliwy. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 18 punkty 4 i 5a.
+
+### 2026-11-29: Agora i stoiska; barwne płyty posadzek placów
+- Polecenie właściciela: "Teraz kolejny budynek"; wybór: "Agora (Rekomendacja)".
+- Decyzje wykonawcze: plac agory z barwnym wzorem posadzki w kolorach z rozdz. 2 (fiolet, róż, turkus, zieleń; cztery nowe kamienie palety); stoiska 6 rodzajów (żywność, wełna, oliwa, wino, zbroja, konie) w historiach rodzinny, kupiec z daleka, świąteczny; markiza nad zapasem, lada i towar pod gołym niebem; stoisko staje przodem do kamery, gdy droga jego agory leży za nim (inaczej markiza zasłania towar); towar według `stall_units`. Stoisko z rydwanami (Atlantyda) później. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 18.
+
+### 2026-11-29: Blokada drogi bez hermy i oliwek
+- Polecenie właściciela: "Usuwamy hermę i oliwki całkowicie" (po próbie przerobienia hermy na posąg Hermesa według zdjęcia figurki, S-012, przerwanej przez właściciela).
+- Decyzja: blokada ma dwie historie, szlaban i kozły; herma, posąg, cokół i miska oliwek usunięte z modelu, gry, przeglądarki i dokumentów; kolor palety dodany dla posągu wycofany przed commitem.
+
+### 2026-11-29: Blokada drogi: model w poprzek drogi, trzy historie
+- Polecenie właściciela: "Teraz budujemy blokadę drogi".
+- Decyzja wykonawcza: niska przeszkoda między dwoma kamiennymi słupkami w połowie kafla, wysokość pasa, jak obrazek oryginału (S-008, eZeus `eroad.cpp`, 58 × 30 px przy kaflu 30 px); historie szlaban, kozły (herma usunięta tego samego dnia); obrót w poprzek drogi i historia z numeru kafla w `boot.gd`, bo w rdzeniu blokada to cecha kafla. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 17.
+
+### 2026-11-29: Łowisko: chata nad nabrzeżem, pomost, stany łodzi
+Właściciel wybrał łowisko jako następny budynek (rekomendacja: domyka łańcuch żywności). Wzorzec (S-008): cztery ułożenia wobec wody i nakładki budowy łodzi, czekania i rozładunku. Nasz model ma wodę od północy i obraca się do wody (`rotation` z rdzenia), sięga nad wodę (wyjątek `WATER_SIDE`), pokazuje łódź na pochylni, przy pomoście albo jej brak (nowe pole `boat` w GDExtension) i kosze ryb przy czekającym ładunku; sieć kołysze się w pętli; historie: wędzarnia, ołtarzyk Posejdona, solarnia. `docs/STYL-BUDOWLI.md` rozdz. 25.
+
+### 2026-11-29: Chata łowiecka dodatku: wariant z jeleniami
+Właściciel poprosił o wariant z łowcami jeleni (`hunting_lodge`, P:8). Ten sam model chaty myśliwych z łanią na szubienicy, głowami jeleni z porożem i wózkiem w dwóch rzędach (dziczyzna i wieprzowina osobno, jak w rdzeniu). Wcześniej tego dnia: wózek z mięsem czekającym na wywiezienie (właściciel; we wzorcu osobna nakładka), poprawione kły i uszy dzika. `docs/STYL-BUDOWLI.md` rozdz. 24.
+
+### 2026-11-29: Chata myśliwych: chata pod strzechą, rzeźnia, tasak w pętli
+Właściciel wybrał chatę myśliwych jako następny budynek (rekomendacja: łańcuch żywności z gospodarstwami i spichlerzem). Wzorzec (S-008): niski dom, nakładka pracy w pętli i nakładka mięsa; nasza chata pod strzechą, szubienica z dzikiem i pniak z tasakiem (3 s), trzy historie: trofea, psiarnia, skóry. `docs/STYL-BUDOWLI.md` rozdz. 24. Przy okazji w lecznicy wanna z prawdziwym wnętrzem i stół ofiarny z kadzielnicą zamiast donic (właściciel).
+
+### 2026-11-29: Lecznica: hala z portykiem, podwórze, kocioł w pętli
+Właściciel wybrał lecznicę jako następny budynek (rekomendacja: ostatni budynek higieny i bezpieczeństwa). Wzorzec (S-008): niska, rozległa zabudowa wokół podwórza i mała nakładka w pętli; nasza hala chorych z portykiem doryckim, podwórze w murku, kocioł z mieszadłem (4 s), źródło z wylotem z brązu, laska z wężem; trzy historie: zielarski, kąpielowy, wotywny. `docs/STYL-BUDOWLI.md` rozdz. 23. Przy okazji pręgierz strażnicy obniżony (deska na 1,0 m, właściciel).
+
+### 2026-11-29: Strażnica: wieża z galerią i proporzec w pętli
+Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka trójkę bezpieczeństwa z fontanną i biurem utrzymania). Wzorzec (S-008): niska wieża i wysoka nakładka w pętli 54 klatek; nasza wieża z galerią obserwacyjną, proporzec na maszcie (2,25 s = 54 klatki), trzy historie: zbrojny, ognisko straży, dyby. `docs/STYL-BUDOWLI.md` rozdz. 22.
+
+### 2026-11-29: Blokady u stóp dróg na wzgórze w demo
+- Polecenie właściciela: "Blokady postawić" (rekomendacja po sprawdzeniu, czy spacerujący wchodzą na wzgórze: wchodzili od 6. roku).
+- Decyzja: blokady drogowe na kaflach (82, 10) i (90, 10), u stóp obu dróg na puste wzgórze (Z:19-20: blokada zatrzymuje spacerujących bez celu, przepuszcza idących do celu). Bramka demo sprawdza raz dziennie, że żaden spacerujący nie stoi na drogach wzgórza (wiersze 4-9); bez blokad pada (456 dni).
+
+### 2026-11-30: Hermes w locie, posąg w pełnym detalu
+- Polecenie właściciela (ze zdjęciem brązowej kopii Hermesa w locie): „Jeden posąg w detalu, będziesz iterował aż do skutku”.
+- Decyzja: posąg Hermesa w pozie ze zdjęcia jako arcydzieło pracowni rzeźbiarskiej, w rogu najbliżej kamery (STYL-BUDOWLI rozdz. 39 pkt 2, `tools/blender/bo_hermes.py`); ciało z metakul (mięśnie jako osobne bryły), głowa z funkcji promienia z rysami twarzy i lokami, ok. 55 tys. trójkątów. Poza jest naszą rekonstrukcją typu „latający Hermes”; zdjęcie służy tylko do analizy (poza repozytorium).
+- Iteracje (zrzuty z Blendera: przód, bok, tył, trzy czwarte jak na zdjęciu, zbliżenie twarzy): 1 tułów z rur i węże z drutu; 2 cięższe ramiona i głowa wiatru; 3 skrzydła z jednej płyty, czupryna, łopatki i kręgosłup; 4 gładsze kończyny, większe skrzydła kapelusza; 5 twarz z funkcji promienia; 6 kapelusz odsunięty na tył głowy, krótsza broda; 7 mocniejsze nogi, uniesiony bark; 8 zgięta noga jak na zdjęciu, węże z głowami. Dalsze poprawki według uwag właściciela.
+
+### 2026-11-30: Pracownia rzeźbiarska
+- Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
+- Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
+
+### 2026-12-01: Przegląd punktów 13a, 13b i 14 wszystkich budynków
+- Polecenie właściciela: „Tak” (na rekomendację: przegląd budynek po budynku z planszą zrzutów).
+- Wynik: 35 budynków w wariancie podstawowym, 210 renderów (kamera gry, przód, wschód, tył, góra, dół). 13a: zdobienia z rozdz. 2 i rozdziałów kategorii są w kodzie każdego budynku (budynki publiczne pełny zestaw, warsztaty i hodowla prosto według gęstości zamożności, chaty pod strzechą bez antefiksów z zapisu w rozdziałach). 13b: wejścia wolne; tartak i mennica obejrzane z bliska, przechodzą. 14: bez dziur od dołu i w szczytach. Do poprawy nic. Plansza do oceny: artefakt „Przegląd budynków” (rendery i werdykty).
+
+### 2026-12-01: Ciepły marmur
+- Polecenie właściciela: „tak zrób tak” (rekomendacja: marmur w grze wychodził prawie biały w pełnym słońcu, kolumnada obserwatorium traciła rysunek).
+- Decyzja: kolor `marble` w palecie z (0,95; 0,94; 0,90) na ciepły kremowy (0,91; 0,86; 0,77), jaśniejszy od wapienia `stone`; zmiana w `bo_asset.py`, `building.gdshader` i podglądzie naraz. Dotyczy wszystkich elementów z marmuru (obserwatorium, mennica, fontanny, ołtarze, posadzki, rzeźby); modele bez nowego eksportu, bo niosą tylko numer koloru.
+
+### 2026-12-01: Obserwatorium w stylu Atlantydy
+- Polecenie właściciela: „Obserwatorium przerabiasz w stylu załącznika i to będzie nasz następny punkt” (obraz okrągłego obserwatorium, analiza bez kopiowania); zgoda na zostawienie `roof_tile` jako terakoty naczyń; przegląd punktów 13a, 13b i 14 budynek po budynku jako kolejny krok.
+- Decyzja: okrągła budowla na podium z trzech stopni, kolumnada wokół bębna z ciosów marmuru pod pierścieniowym dachem z turkusowej dachówki, orichalkowe drzwi, taras ze sferą armilarną obracającą się w pętli pracy, ogród z cyprysami i basenem (STYL-BUDOWLI rozdz. 41). Pierwszy pełny model atlantydzki: nowy materiał `roof_turquoise` (rozdz. 6 zapowiadał nowe kolory przy pierwszym modelu), dach Atlantydy turkusowy zamiast łupkowego błękitu nauki. Nowa funkcja okrągłego dachu z dachówki (`ring_roof`); kontrola posadzki liczy tylko miejsca w zasięgu próbek dachu.
+
+### 2026-12-01: Posadzka pod każdym otwartym dachem
+- Polecenie właściciela: „dopilnuj, że każdy tego typu budynek ma posadzkę. Wylistuj te, które nie mają”.
+- Decyzja: reguła w STYL-BUDOWLI rozdz. 3 pkt 5a i kontrola przy eksporcie (`Builder.bare_ground`, dowód w `test_checks.py`): pod dachem na słupach lub kolumnach grunt widoczny od strony kamery leży pod posadzką albo pod czymś, co stoi na ziemi. Audyt znalazł gołą ziemię w kamieniarni, pracowni rzeźbiarskiej, tłoczni oliwy, winiarni i zagrodzie bydła (wiata z mięsem, daszek nad żłobem); pierwsze pięć miejsc dostało posadzkę z płyt (`D.workshop_floor`, rzeczy pod dachem w `b.raised`). Daszek nad żłobem zostaje z ubitą ziemią ze ściółką jako jawny wyjątek (`b.earth`); właściciel zatwierdził (2026-12-01: „zgoda”).
+- Podgląd: kamieniarnia, tłocznia oliwy, winiarnia i zagroda bydła z bydłem przeniesione z pełnego starego podglądu (limit 256 MiB) do nowego, z posadzkami (właściciel 2026-12-01: „zgoda”).
+
+### 2026-12-01: Zbrojownia otwarta, mieniący się żar, kucie miecza
+- Polecenie właściciela: „Przerób na budynek po całej szerokości działki, otwarty; kowadło, żar i woda są w środku. Żar w palenisku się mieni. Animację przerób na uderzanie rozgrzanego miecza o kowadło”.
+- Decyzja: otwarta kuźnia na całą szerokość działki, mury od północy i zachodu, otwarty front i wschód (strony kamery); palenisko pod zachodnią ścianą z kopcem żarzących się brył, kowadło z rogiem i miecz w szczypcach, koryto we wschodniej części; nowy materiał `hot_metal` (kolor 99, tylko w czasie pracy), shader żaru z dwoma ziarnami szumu (żar mieni się we wszystkich budynkach); młot spada na miecz osiem razy na pętlę, iskry przy każdym uderzeniu (STYL-BUDOWLI rozdz. 40). Posadzka z nieregularnych płyt kamiennych w całej hali, wierzch 12 cm (właściciel: „brakuje jeszcze posadzki”).
+
+### 2026-12-01: Zbrojownia
+- Polecenie właściciela: „Ok, następny budynek” (kolejny warsztat: Armory, Z:147).
+- Decyzja: kuźnia z odlewni pod brązową dachówką, przed nią palenisko z żarem i miechem z koziej skóry, kowadło z trzpieniem, na którym młotek wyklepuje skorupę hełmu w pętli, sztaby brązu według zapasu (do 3), gotowe hełmy korynckie z tarczami według zapasu (do 4), koryto z wodą, trzy historie (STYL-BUDOWLI rozdz. 40). Hełm, tarcza i pancerz z modułu straganu z bronią (`bo_market`), bez nowych materiałów; stan z `input_loads` i `output_loads`, gdext bez zmian.
+
+### 2026-11-30: Mennica
+- Polecenie właściciela: „Ok następny budynek” (kolejny budynek wydobycia: Mint, Z:53).
+- Decyzja: mały dom z kamienia z portykiem czterech kolumn pod brązową dachówką, stół z monetami pod portykiem od 200 jednostek srebra, kowadło z matrycą i młotem w pętli i kociołek srebra na podwórzu (pod portykiem okap zasłaniał pracę), kosze rudy srebra po 75 jednostek, trzy historie (STYL-BUDOWLI rozdz. 38). Monety idą prosto do skarbca (rdzeń), więc nie ma towaru na wóz; stan z `fruit_units["silver"]`, gdext bez zmian. Nowe materiały `silver_ore` i `silver`.
+
+### 2026-11-30: Odlewnia: kopce brył, piec kopulasty z ogniem, dymem i wylewem brązu
+- Polecenie właściciela: „kupę węgla zamień na prawdziwą kupę węgla, dodając materiał, ciężar i kształt; podobnie z surową miedzią; zwiększ piec i daj mu efekt buchającego żaru oraz pulsowanie ognia w animacji … okrągły, kopulasty piec z kamienia lub cegły z kominem u góry, w którym płonie ogień i z którego wydobywa się dym podczas pracy; musi być miejsce na wylewanie stopionego brązu”.
+- Decyzja: kopce z pojedynczych brył układanych na sobie (mapa wysokości), materiały `charcoal` i `copper_ore` z ciężarem bryły i kopca i opisem kształtu; piec z kamiennego cokołu, ceglanej kopuły i komina, palenisko w łuku od kamery, otwór spustowy z rynną i formą; nowe materiały `flame`, `smoke`, `molten_bronze` widoczne tylko przy pracy, świecenie ognia, żaru i metalu w shaderze, dym rzednie z wysokością (STYL-BUDOWLI rozdz. 37 pkt 2a, 3, 3a, 6). Żar świeci teraz we wszystkich budynkach (wędzarnia, ognisko straży, kocioł lecznicy, mleczarnia).
+
+### 2026-11-30: Odlewnia
+- Polecenie właściciela: „Jak skończysz to następny budynek” (kolejny budynek wydobycia: Foundry, Z:53-54).
+- Decyzja: kuźnia z kamienia pod brązową dachówką, kosze rudy miedzi od górników, gliniany piec szybowy z żarem, dwa miechy ze skóry w pętli, sztaby brązu w kształcie skóry wołu na wóz, węgiel drzewny, trzy historie (STYL-BUDOWLI rozdz. 37). Stan jak w tartaku z wzorca oryginału (S-008, eZeus `efoundry.cpp`): ruda poniżej ładunku z `fruit_units`, brąz z `output_loads`; wspólna funkcja `extraction_slots`. Nowe materiały `copper_ore` i `charcoal`. Model w nowym podglądzie (decyzja przy tartaku).
+
+### 2026-11-30: Tartak
+- Polecenie właściciela: „Ok, następny budynek” (kolejny warsztat wydobycia po kamieniarni: Timber Mill, Z:54).
+- Decyzja: chata pod brązową dachówką, kłody od drwali na legarach, kłoda na kozłach rozpiłowywana piłą ramową w pętli, tarcica na wóz w stosach na krzyż, drewno opałowe z pieńkiem, trzy historie (STYL-BUDOWLI rozdz. 36). Stos kłód pokazuje surowe drewno w budynku jak w oryginale (S-008, eZeus `eresourcecollectbuilding.cpp`): u nas jednostki poniżej ładunku, które rdzeń już trzyma (`fruit_units["wood"]`, 25 na kurs), więc bez założeń i bez zmian w rdzeniu.
+- Podgląd modeli (artefakt) doszedł z tartakiem do ok. 253 z 256 MiB limitu wersji; właściciel: „na dalsze budynki założymy nowy plik”. Kolejne budynki trafiają do nowego podglądu, obecny zostaje z budynkami do tartaku włącznie.
+
+### 2026-11-30: Kamieniarnia
+- Polecenie właściciela: „ok, następny budynek” (pierwszy budynek przemysłu: Masonry Shop, Z:52).
+- Decyzja: wiata warsztatu z brązowej dachówki na murze z kamienia łamanego, blok marmuru cięty na płyty, ława z młotkiem i dłutem w pętli, bloki marmuru według zapasu, trzy historie (STYL-BUDOWLI rozdz. 35). Blok według płyt, które zostały, jak w oryginale (S-008, eZeus `emasonryshop.cpp`); rdzeń liczy tylko stałe tempo, więc obraz liczy miesiące pracy od postawienia budynku [ZAŁOŻENIE L-102, tylko obraz].
+
+### 2026-11-30: Zagroda bydła w układzie z rysunku właściciela, bydło w proporcjach bydła
+- Polecenie właściciela: „krowa i byki wymagają poprawy”; „zagrodę bydła przerób na taką w stylu z załącznika (kolor dachu do potwierdzenia) - w każdym razie krowy/byki są w wydzielonej sekcji budynku, widać też zapas siana dla zwierząt zależny od obłożenia”. Dach: dachówka terakota (odpowiedź właściciela). Siano: „tak jak w definicji oryginalnej gry”.
+- Decyzja: dom pasterza pod dachówką, sekcja bydła w otynkowanych murach z trzema miejscami przy żłobie pod daszkiem, dziedziniec w niskim murze (STYL-BUDOWLI rozdz. 34). Obłożenie 0-3 jak w oryginale (S-008, eZeus `ecorral.cpp`: do 3 sztuk w zagrodzie, obraz według liczby); krowa i jej siano na każdym zajętym miejscu. Nasz rdzeń nie trzyma sztuk w zagrodzie (ubój na łące, L-132), więc pole gdext `penned` liczy dorosłe sztuki gotowe do uboju bez byka, najwyżej 3 [ZAŁOŻENIE, tylko obraz]. Rekomendacja na osobną gałąź: ubój w zagrodzie jak w oryginale (pasterz prowadzi sztukę do zagrody, do 3 naraz), zmiana symulacji.
+- Bydło: dłuższy, skrzyniowy tułów, krótsze nogi grubsze u góry, szyja wyrastająca z piersi, większa głowa, rogi lira u krowy, grubsze do przodu u byka; na łące skala 0,82.
+
+### 2026-11-30: Zagroda bydła i bydło
+- Polecenie właściciela: „robimy następny budynek” (kolejny budynek hodowli po mleczarni: zagroda bydła dodatku, Corral, P:7).
+- Decyzja wykonawcza: `tools/blender/bo_corral.py`: obora z cegły mułowej pod strzechą, wybieg z żerdzi z krową przy żłobie (pętla: szyja, głowa, ogon), koryto z wodą, stóg siana, wiata z udźcami wołowiny według `output_loads` (`crate_slots("meat")`); historie ołtarzyk Hery, cielę, jarzmo. Bydło jako model na kafelku łąki w trzech maściach z identyfikatora i byk; nowe pole gdext `bull` (pierwsza sztuka zagrody według id, ta sama reguła co `husbandry.cpp`; tylko prezentacja). Nowe materiały `cattle_brown`, `cattle_black`, `cattle_fawn`. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 34.
+
+### 2026-11-30: Mleczarnia i koza
+- Polecenie właściciela: „ok, lecimy z następnym budynkiem” (kolejny budynek hodowli po zgrzeblarni: mleczarnia, Dairy, Z:44).
+- Decyzja wykonawcza: `tools/blender/bo_dairy.py`: chłodna izba serowni z kamienia pod strzechą, zagroda z plecionek (wspólne `bo_carding.hurdles`) z kozą dojoną do skopka, kocioł mleka nad ogniem z mieszadłem, stół z koszykami skrzepu; pętla kozy przy drabince i mieszadła; pary serów według `output_loads` (`crate_slots("cheese")`); historie twaróg, ołtarzyk Pana, koźlęta. Koza jako model na kafelku łąki: wymię w 2 stanach z pola gdext `fleece` (to samo `days_to_ready`, bez zmiany gdext), skubanie w pętli, spacer jak owca (`sheep_pose`). Nowy materiał `milk`. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 33.
+
+### 2026-11-30: Spacer i obrót owiec
+- Polecenie właściciela: „Kierunek owiec: losowy obrót oraz spacer owcy po identyfikatorze w grze”.
+- Decyzja wykonawcza: `boot.gd` `sheep_pose(id, sekundy)`: dwa miejsca skubania i cykl z identyfikatora, przejście między nimi, obrót w stronę marszu; model owcy ustawiany co klatkę (`sheep_models`). Tylko prezentacja, symulacja i jej hash bez zmian. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 32 pkt 7.
+
+### 2026-11-30: Zgrzeblarnia i owca
+- Polecenie właściciela: „następny budynek”; wybór: „Gręplarnia (Recommended)” (w danych: zgrzeblarnia, Carding Shed).
+- Decyzja wykonawcza: `tools/blender/bo_carding.py`: magazyn pod strzechą, zagroda z plecionek z owcą strzyżoną nożycami, ława z zgrzebłami; pętla nożyc i zgrzebła; bele runa według `output_loads` (`crate_slots("fleece")`); historie farbiarnia, krosno, ołtarzyk Ateny. Owca jako model na kafelku łąki: runo w 3 stanach z nowego pola gdext `fleece` (`days_to_ready`), skubanie trawy w pętli. Krosno dostało widok z daleka. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 32.
+- Nie sprawdzono: owiec w mieście demo (stan runa z rdzenia na żywo); obrotu owiec (stoją wszystkie w jednym kierunku).
+
+### 2026-11-30: Winiarnia
+- Polecenie właściciela: „wracamy do naszego potoku budynków, następny budynek”; wybór: „Winiarnia (Recommended)”.
+- Decyzja wykonawcza: `tools/blender/bo_winery.py` na hali i wiacie tłoczni; kamienny basen do deptania z drążkiem i linami, rynna do kadzi w ziemi, otwarty dzban fermentacji z wiosłem; pętla 8 s (wiosło, ślady stóp, liny); kosze winogron i amfory wina według `input_loads`/`output_loads` (`press_slots` z rodzajem surowca i wyrobu); historie dolia, rodzynki, ołtarzyk Dionizosa. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 31.
+- Nie sprawdzono: drążka i lin z kamery gry (zasłania je dach wiaty); winiarni w mieście demo.
+
+### 2026-11-30: Strzecha warstwami, sowa Ateny, hełmy korynckie i manekin
+- Polecenie właściciela: „popraw słomowość wszystkich słomianych dachów w budynkach; w chacie ogrodników na ołtarzyku Ateny popraw to zwierzę; na agorze z uzbrojeniem popraw manekina ze zbroją oraz hoplickie hełmy”.
+- Decyzja wykonawcza: `thatch_roof` kryje połacie 5 pasami źdźbeł (co 3 cm, `_thatch_courses`) zamiast niewidocznych zagnieżdżonych brył; w ruinie źdźbła nie są cięte i 4 z 10 odlatuje (budżet ruin 120 tys. trójkątów). Sowa jako pójdźka z monet ateńskich (bez pęczków piór na uszach). Hełm koryncki z osłoną twarzy z blach z otworami na oczy i szczeliną, ciemna wyściółka w otworach. Manekin: pancerz anatomiczny (`_cuirass`), lniane pteryges.
+- Nie sprawdzono: wszystkich budynków ze strzechą z bliska (obejrzane: chata ogrodników).
+
+### 2026-11-30: Agory w kolorach sprzed zmiany materiałów
+- Polecenie właściciela: „Sprawdź agory, mają rozjechane kolory, chcę, żeby miały dokładnie takie jak przed zmianą mappingu kolorów i materiałów”.
+- Decyzja wykonawcza: materiał zostaje według rzeczy (R-019), kolor wraca do sprzed B-036 przez materiały tego samego rodzaju w starym kolorze (wzorzec `painted_wood` w kolorze `blue_paint`); paleta 85 z 128. Agory w przeglądarce złożone od nowa z aktualnych modeli. B-037.
+- Skutek poza agorami: środek żółtego kwiatu wraca do koloru ochry we wszystkich budynkach (tak było przed B-036); podściółka pod serem i mięsem w spichlerzu w kolorze ziarna, jak przed B-036.
+
+### 2026-11-30: Okno frontowe chat sadowników i ogrodników na środku
+- Polecenie właściciela: „W chacie sadowników i ogrodników popraw okno z przodu przy drzwiach, aby było na środku ściany”.
+- Decyzja wykonawcza: front 2,4 m z drzwiami na środku zostawiał na zachód od drzwi 0,8 m; okno wyśrodkowane w tym odcinku weszłoby w grubość ściany bocznej (kontrola narożników, B-034). Drzwi przesunięte o 0,4 m na wschód (x 1,5-2,3 m), okno na środku odcinka narożnik-drzwi (po 0,43 m z obu stron, liczone w `house` z `DOOR` i `FRONT_WINDOW`). Za ścieżką przesunięte: bezmian, kosze winogron, doniczka przy drzwiach.
+
+### 2026-11-30: Okna w bocznych ścianach na środku
+- Polecenie właściciela: „przesuń boczne okno tłoczni na środek ściany, dodaj to jako warunek dla bocznych okien”.
+- Decyzja wykonawcza: kontrola `side_windows_off_centre` w `_room` (eksport przerywa się, audyt `SIDEWIN`), zapis `"mid"` w `Wall.window`, test w `test_checks.py`. Audyt znalazł 14 rodzajów budynków z oknem poza środkiem (domy poziomów 2-4, 6, 7, tłocznia, chaty myśliwych, łowisko, nabrzeże jeżowców, chaty sadowników i ogrodników, biuro utrzymania, strażnica); wszystkie przestawione. W strażnicy stojak z włóczniami i tablica ogłoszeń przesunięte na północ, żeby nie zasłaniały okna.
+- Nie sprawdzono: wszystkich historii każdego budynku z boku; obejrzane tłocznia, domy 3, 6, 7, strażnica (bronie, dyby).
+
+### 2026-11-30: Tłocznia oliwy: walce młyna, płynna pętla, wiata pod okapem
+- Polecenie właściciela: „Popraw walce prasy i płynność animacji bo narazie ją przerywa (w tym moździerzu); wiata wcina się w dach”.
+- Decyzja wykonawcza: przyczyna przerwy to pół obrotu na pętlę (shader wygładza ostatnią klatkę do pierwszej, walce przeskakiwały o 180°): pętla 8 s z pełnym obrotem, prasa dwa razy po 4 s. Półkuliste kamienie zastąpione walcami toczącymi się bez poślizgu, każdy w swojej grupie, z żelaznym krzyżem. Wiata obniżona (okap 1,66 m, wysoka krawędź 1,88 m) pod okap szczytu hali.
+
+### 2026-11-30: Tłocznia oliwy: mocny docisk prasy, więcej oliwy
+- Polecenie właściciela: „Zwiększ [ruch] tłoczni, niech obciążone drewno wyraźnie i mocno go naciska. Dodaj więcej oliwy do basenu”.
+- Decyzja wykonawcza: belka leży na klocku i w pętli ściska stos do 70% wysokości z rozpłaszczeniem worków; lina i obciążnik w osobnej grupie wiszą pionowo. „Basen” odczytany jako misa młyna (widoczna z kamery): oliwa 6 cm nad dnem, z miazgi wystaje grzbiet; kadź przeniesiona na wschód od łoża, w zasięgu kamery, pełna po brzegi; oliwa w rowku łoża i na wylewce.
+
+### 2026-11-30: Tłocznia oliwy
+- Polecenie właściciela: „Ok, zróbmy następny budynek”; wybór: „Tłocznia oliwy (Recommended)”.
+- Decyzja wykonawcza: `tools/blender/bo_press.py`: hala pod dachówką, wiata z prasą belkową i obciążnikiem, młyn z dwoma kamieniami w pętli; kosze oliwek (do 3) i amfory oliwy (do 4) według `input_loads`/`output_loads` (`press_slots`); historie kadzie, pitosy, wytłoki. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 30.
+- Nie sprawdzono: tłoczni w mieście demo na zrzucie z gry (zrzut z pokazu modeli).
+
+### 2026-11-30: Chata ogrodników, drzewo oliwne i winorośl
+- Polecenie właściciela: „Pięknie, robimy następny budynek”; wybór: „Chata ogrodników (Recommended)”.
+- Decyzja wykonawcza: `tools/blender/bo_growers.py` na domu chaty sadowników (`bo_orchard.house`); kosze oliwek i winogron osobno według `fruit_units` (`growers_slots`), sito na trójnogu w pętli; historie ołtarzyk Ateny, ołtarzyk Dionizosa, przycinanie; drzewo oliwne i winorośl z 6 fazami (`tree_slots`). Nowe materiały `olive_leaves`, `olive_ripe`, `grape_unripe`. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 29.
+- Nie sprawdzono: winorośli w mieście (demo stawia drzewa oliwne; winorośl dopiero jeśli scenariusz ją ma).
+
+### 2026-11-30: Sad pomarańczy: chata sadowników i drzewo
+- Polecenie właściciela: „Następny budynek to sądy pomarańczy z tego co sugerowałeś”.
+- Decyzja wykonawcza: `tools/blender/bo_orchard.py`: chata z domem pod strzechą, skrzyniami według ładunków (`crate_slots`) i bezmianem w pętli, historie ołtarzyk Hery, szkółka, wózek; drzewo z 6 fazami owoców według dojrzałości z rdzenia (`ripeness`, nowe pole gdext, `tree_slots`). Nowe materiały `orange_unripe` (zielona pomarańcza) i `lath` (listwa skrzyń). Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 28.
+- Nie sprawdzono: sadu w mieście demo Atlantydy (zrzut miasta jest z innego demo); wydajności wielu drzew naraz na telefonie (drzewo 27 tys. trójkątów z bliska).
+
+### 2026-11-29: Kontrola materiałów tej samej klasy; oko łodzi według zdjęcia
+- Polecenie właściciela: „Popraw oczy na łodzi na takie jak w załączniku; dodaj przypadki z tą samą klasą materiału aby były wykrywane; uruchom kontrolę materiałów na kodzie”.
+- Decyzja wykonawcza: rodzaj (`only`) dla wszystkich materiałów rzeczy (tkaniny, wełna, skóra, słoma, trzcina, ciecze, ziarno, sól, żar, ziemia, gąbka, rośliny, żywność), towary według swoich materiałów, kontrola drobin z drewna, kontrakt funkcji malujących; nowe materiały `red_paint`, `sponge`, `black_paint`, `dark_flesh`, `horn` (paleta 72 z 128). Oko łodzi: migdał w czarnym obrysie z ostrogą, białko, morska tęczówka, czarna źrenica, warstwy na krzywiźnie burty.
+- Nie sprawdzono: drewna i metalu w roli innej rzeczy (wycinki szyldu, ziemia z drewna): te materiały nie mają rodzaju, bo budują większość budynku.
+
+### 2026-11-29: Trzy warstwy, żeby materiał od razu był właściwy
+- Polecenie właściciela: „Pomyślmy co zrobić, żeby w przyszłości od razu definiować już te braki”, po rekomendacji „Tak, zrób wszystkie trzy warstwy”.
+- Decyzja: (1) eksport przerywa się na powłoce bez podparcia (`Builder.unlaid_coats`); (2) materiały kwiatów i żywności mają w tabeli `only`, a eksport przerywa się, gdy pojawią się poza funkcją oznaczoną `@makes`, blokiem `with b.making` albo towarem lub dobrem; (3) zasada w liście z rozdz. 3 (pkt 12a), brief agenta w `CLAUDE.md` wskazuje rozdz. 12 pkt 8a i 27, raport pokazuje zmianę wiersza w spisie materiałów. Rozdzielenia koloru od materiału w kodzie nie robimy (przepisanie wszystkich wywołań).
+- Nie sprawdzono: czy kontrola powłok nie jest za ostra dla przyszłych modeli z bardzo zakrzywionymi powierzchniami (tolerancja 4 cm, połowa wierzchołków).
+
+### 2026-11-29: Materiał według rzeczy, nie koloru; paleta 128
+- Polecenie właściciela: „Sprawdźmy teraz wstecz czy wszystkie budynki mają zdefiniowane materiały gęstości etc”, po raporcie „Tak napraw zgodnie z rekomendacją”.
+- Decyzja: 78 miejsc z materiałem wybranym dla koloru poprawione (B-036); nowe materiały żar, sól, malowana deska. Wykonawczo także: paleta z 64 do 128 miejsc (okiennice malowane ochrą potrzebowały czwartego miejsca, a eksport i tak obejmował wszystkie modele), przy tym wełna i ciemne płótno; flaga `tears` (lista `soft` shadera z tabeli); rozdz. 27 przewodnika ze spisem materiałów każdego budynku, pilnowany przez `check_models.py`.
+- Zmienia wygląd: antefiksy z ochry na terakotę, winogrona z morskiej farby na fiolet, kolory motków i girland pasterzy, mozaika fontanny (kamień turkusowy i różowy), pyszczek dzika i jasne futro jelenia, żar jednolity.
+- Nie sprawdzono: zawalenia budynków po zmianie (ruiny przeliczone, nie oglądane wszystkie).
+
+### 2026-11-29: Nabrzeże jeżowców na module łowiska
+- Polecenie właściciela: "zrób od razu poławiaczy jeżowców jak doradzałeś" (rekomendacja: ten sam kod co łowisko).
+- Decyzja wykonawcza: `urchin_quay` w `tools/blender/bo_fishery.py` (`build_urchin`): chata i nabrzeże łowiska, schody do wody zamiast pomostu, do 5 koszy jeżowców według `output_loads` (`boot.gd` `urchin_slots`), w pętli kosz płukany w morzu; historie ołtarzyk Posejdona, skorupy, gąbki. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 26.
+- Nie sprawdzono: nabrzeża w mieście demo (stawiane od dnia `INDUSTRY`, zrzut miasta jest wcześniej); brodzących zbieraczy (spacerujący to wciąż kapsuły).
+
+### 2026-11-29: Magazyn: 8 przegród z towarem widocznym z góry, trzy historie
+- Polecenie właściciela: "Budujemy następny budynek według naszych zasad budowania"; wybór: "Magazyn (Rekomendacja)".
+- Decyzja wykonawcza: magazyn 3×3 jak w oryginale (S-008, eZeus `ewarehouse.cpp`): kantor na jednym kaflu, 8 przegród po 4 ćwiartki; stała kolejność towarów z `data/goods.json`; historie drewniany, kamienny, z żurawiem. Kodowanie pól wspólne ze spichlerzem (vec4, 8 bitów na pole, 21 kodów towarów), spichlerz wyeksportowany ponownie. Szczegóły: `docs/STYL-BUDOWLI.md` rozdz. 14.
+- Zmiana koloru: runo leży na podkładzie z kamienia (jasny, odróżnia się od lnu worków).
+
+### 2026-11-29: Fontanna: przechylone misy na razie zamiast lwów
+- Decyzja: historia „lew” zastąpiona historią „misy” (`fountain_bowls`): cztery przechylone misy z brązu na filarze, napełniane z rurek, przelewające się do basenu. Rzeźbiona głowa lwa zostaje w kodzie na później.
+- Powód: właściciel: „Na razie zastąp lwy przechylonymi misami z wodą”.
+- Wdrożone: `tools/blender/bo_fountain.py` (`_tilted_bowl`), `bo_sculpt.revolve`, `boot.gd` `BUILDING_STORIES`, przeglądarka modeli.
+
+### 2026-11-28: Fontanny obrośnięte; nieregularny bruk także na drodze o wysokiej atrakcyjności
+- Decyzja: każda fontanna w rabatach z krzewami i kwiatami (układ z nazwy modelu, każda inna), posadzka z nieregularnego bruku; ten sam bruk pokazuje droga, gdy atrakcyjność jej kafla przekracza 3.
+- Powód: właściciel: „Każda fontanna obrośnięta różnymi krzewami i grządkami kwiatów po bokach. Podłoga to wysokiej jakości nieregularny bruk, który będzie używany do wyższej jakości bruku po spełnieniu wymagania większej atrakcyjności obszaru”. Mechanika jest w referencji (Z:156; próg 3 z S-008, eZeus `eRoad::getTexture`), więc 1:1, tylko obraz.
+- Wdrożone: `tools/blender/bo_garden.py`, `bo_fountain.py`, `game/shaders/ground.gdshader`, `boot.gd` `road_look`, `_update_roads`, test w `test_ui.gd`, `docs/gameplay/20-atrakcyjnosc-i-budynki.md`, `STYL-BUDOWLI.md` rozdz. 16.
+- Nie sprawdzono: wydajności shadera bruku na telefonie; łagodnego przejścia między kaflem zwykłym a brukowanym (dziś granica kafla).
+
+### 2026-11-28: Fontanna: pełna i płynąca tylko, gdy działa; trzy historie
+- Decyzja: fontanna pracująca (droga i pracownicy) ma pełny basen i wodę płynącą w pętli, nieczynna stoi sucha. Model jak domy: bruk, basen z giętych bloków, słup z czaszą; historie lew (filar z lwimi głowami), delfin, amfora.
+- Powód: właściciel: „Jak fontanna działa (jest podłączona do drogi) to jest pełna, animacja płynącej wody w pętli”; warianty z planu w `ASSETY.md`.
+- Wdrożone: `tools/blender/bo_fountain.py`, `Builder.water`, `building.gdshader` (woda FLOW), `boot.gd` `BUILDING_STORIES`, `screenshot.gd build_view=14`, test w `test_ui.gd`, `STYL-BUDOWLI.md` rozdz. 16.
+- Nie sprawdzono: strony wiki od właściciela (kod 402, płatny dostęp); napełniania basenu stopniowo przy włączeniu (dziś woda pojawia się od razu); wydajności na telefonie.
+
+### 2026-11-28: Widok z daleka do 5000 trójkątów
+- Decyzja: budżet widoku z daleka (LOD1) 5000 trójkątów na dom 2×2, 1250 na pole większego budynku (było 3000 i 750). Zapas idzie na detal: dobra i rekwizyty (pitosy, amfory, hydrie, worki, kosze, bele, donice, skrzynki z kwiatami, bluszcz, motki, garnki pod markizą) w uproszczonej bryle, gęstsze płyty dachu (do 8 × 4 na połać), szczyty po łuku w 8 punktach, okrąglejsze kolumny i belki.
+- Powód: właściciel: „Zwiększ limit z daleka do 5000 i trochę podciągnij te modele i detale”.
+- Wdrożone: `tools/checks/check_models.py`, `bo_detail.py` (`_far_body`), `bo_story.py`; najwięcej 4216 trójkątów (dom 5, garncarze).
+- Nie sprawdzono: wydajności na telefonie z nowym budżetem.
+
+### 2026-11-28: Animacja pracy w pętli jako reguła (R-020); żuraw spichlerza
+- Decyzja właściciela: żuraw z drewnianym mechanizmem i kołowrotem przenosi worki w animacji w pętli; animacja pracy w pętli to reguła dla budynków, w których ma sens.
+- Wykonanie: pętla wypiekana w Blenderze (`tools/blender/bo_loop.py`), odtwarzana w shaderze, gdy budynek pracuje; `docs/STYL-BUDOWLI.md` rozdz. 15.
+
+### 2026-11-28: Spichlerz: 8 pól widocznych z góry, 2 rzędy po 4, stała kolejność
+- Decyzja właściciela: każda grupa towaru widoczna z góry w spichlerzu, 8 pól na żywność, stan zapełnienia oceniany jednym spojrzeniem (R-018 punkt 11); układ 2 rzędy po 4 (rekomendacja przyjęta), stała kolejność towarów na polach (rekomendacja przyjęta; w oryginale kolejność dostaw).
+- Wykonanie: `docs/STYL-BUDOWLI.md` rozdz. 14; rdzeń bez zmian (ładunki na towar), układ pól liczy oprawa.
+
+### 2026-11-28: Jedna tabela materiałów dla wszystkich budynków (R-019)
+- Decyzja właściciela: zasady fizyki, wymiarów, gęstości, wagi i kształtu dotyczą wszystkich materiałów gry i są globalną zasadą budowy budynków.
+- Wykonanie: `tools/blender/bo_materials.py` (34 materiały palety, 7 klas), czytana przy budowie modeli i przy zawaleniu; kontrola w `check_models.py`. Deski, cegły i płyty kamienne budowane do grubości materiału.
+
+### 2026-11-28: Budowa w realistycznej kolejności; zawalenie wypieczone z fizyki
+- Decyzja właściciela: dom rośnie w kolejności z placu budowy, a zawalony dom spada z fizyką; ruina to ostatnia klatka upadku, z animacją.
+- Wykonanie: wykończenie i dobytek po rusztowaniu; upadek symulowany raz w Blenderze (`tools/blender/bo_collapse.py`), w grze odtwarzany shaderem z tekstury klatek (opis w `docs/ASSETY.md`). Fizyka w czasie gry odrzucona: koszt na telefonie i brak powtarzalności.
+- Nie sprawdzono: wydajności upadku na telefonie (7 tekstur do 2 MB, ruina kamienicy 7,5 MB glb).
+
+### 2026-11-28: Głębokie okapy; śmielsze bryły odłożone
+- Decyzja: (3) każdy dach dwuspadowy ma okap co najmniej 34 cm (`EAVE` w `bo_detail.py`, przycięty do brzegu działki), wdrożone. (2) Rozbijanie niższych poziomów na bryły o różnej wysokości przyjęte jako kierunek, ale na razie zostają obecne bryły domów; próba `flat_bold` (rozdział 11 przewodnika) poza grą.
+- Powód: odpowiedź właściciela z 2026-11-28 („2 i 3 tak, ale póki co zostajemy przy starszych bryłach”).
+
+### 2026-11-28: Proporcje B, mieszkanie i kamienica zamienione
+- Decyzja: proporcje B w grze (dachy poziomów 1-5 w nachyleniu z rzutu, wyższe od poziomu 6; `BO_PROPORTION` domyślnie B). Poziom 5 to mieszkanie (id `tenement`, model dawnego poziomu 6), poziom 6 kamienica czynszowa (id `apartment`, dawny poziom 5, pełne kondygnacje); nazwy PL i EN zamienione w `data/housing.json`, mechanika bez zmian. Oliwa (potrzebna od poziomu 6) przeszła z mieszkania do kamienicy: pitos i amfora przy wschodniej ścianie. Pałac 1,6 raza, posąg boga 2,5 raza wysokości domu miejskiego (przy ich modelach).
+- Wysokości (do komina): 2,7 / 3,7 / 4,0 / 4,2 / 6,0 / 6,8 / 7,3 m.
+- Powód: odpowiedź właściciela z 2026-11-28 („Bierzemy B ... zamieniamy modelami 5 i 6; mieszkania wygląda jak naturalna rewolucja poprzedniego etapu - zmień wraz z nazwą i doskaluj do B”; punkt 2 z rekomendacją).
+
+### 2026-11-28: Cienki kontur
+- Decyzja: cienki kontur (1 px, ciepły ciemny brąz, ze skoków głębi powyżej 36 cm) domyślnie w grze; bez konturu w widokach specjalnych.
+- Powód: odpowiedź właściciela z 2026-11-28 („Cienki kontur, z rekomendacją”).
+
+### 2026-11-28: Wnioski z zrzutów Zeus Heaven
+- Decyzja: dachy magazynów, spichlerzy i handlu w zielonej patynie miedzi (`roof_patina` (0,26; 0,50; 0,46), spichlerz i magazyn przemalowane); ściany domów elity i budynków publicznych z niebiesko-szarego kamienia (`stone_cool`); barwne posadzki placów, alei i sanktuariów z wzorami naszego projektu; gęstość ozdób według zamożności jako punkt R-018.
+- Powód: odpowiedź właściciela z 2026-11-28 („Zgadzam się z rekomendacjami”) na pytania po analizie S-011 (`STYL-BUDOWLI.md` rozdział 8).
+
+### 2026-11-28: Dachy i minimapa według funkcji, paleta 64, proporcje do porównania
+- Decyzja: (2) magazyny, spichlerze i handel morski dostają kolor dachu osobny od warsztatów (kolor do wyboru); (3) gospodarstwa strzecha, handel terakota z markizą w kolorze towaru, wojsko szary kamień, ozdoby bez dachu; (4) minimapa miasta koloruje budynki tymi samymi grupami co dachy; (5) do porównania dwie wersje proporcji: obecna i niższa (dom przysadzisty do poziomu 5, w górę na 6-7), w niższej wyżej posągi bogów i budynki ważne. Paleta powiększona do 64 miejsc (`PALETTE_SIZE`), modele wyeksportowane ponownie.
+- Pliki oryginalnej gry: nie pobieramy ich z sieci (kopia bez licencji); do analizy kolorów tylko zrzuty albo pliki z legalnej kopii właściciela, poza repo.
+- Powód: odpowiedzi właściciela z 2026-11-28 („2. B - dzielimy 3. Tak 4. Tak 5. Ok tak”).
+
+### 2026-11-28: Płótno szałasu ogrodników w zgaszonej zieleni
+- Decyzja: szałas ogrodników z płótna `sage_cloth` (0,64; 0,70; 0,52) zamiast błękitu; błękit zostaje dla dachów budynków publicznych. Paleta ma 32 kolory, wszystkie miejsca zajęte.
+- Powód: odpowiedź właściciela z 2026-11-28 („Zgadzam się z płótnem”).
+
+### 2026-11-28: Referencja z eZeus, poluzowana R-017, kolor dachu według funkcji
+- Decyzja: (1) referencją stylu są dane eZeus (rozmiary i liczby klatek sprite'ów, składanie budynków); wnioski w `docs/STYL-BUDOWLI.md` rozdział 7. (2) R-017 poluzowana: grafikę oryginału wolno oglądać i analizować, wnioski słowami i liczbami, bez kopiowania kształtów i bez plików oryginału w repo. (3) Kolor dachu mówi, czym jest budynek: domy terakota, budynki publiczne łupkowy błękit, świątynie złoto, warsztaty i magazyny brąz (`roof_slate`, `roof_gold`, `roof_brown` w palecie, `tiles` w `tiled_roof`); gospodarstwa, handel, wojsko i ozdoby do decyzji.
+- Powód: odpowiedzi właściciela z 2026-11-28 („1. Z ezeus 2. Poluzować regułę, może oglądać 3. Tak”). Punkty 4 (kontur, próba na jednym domu) i 5 (proporcje, dwie propozycje) oceniamy osobno.
+
+### 2026-11-28: Historie wszystkich kategorii budynków, wygląd Atlantydy
+- Decyzja: (1) tabela historii z `docs/STYL-BUDOWLI.md` (rozdział 5) obowiązuje jako punkt wyjścia; każdą kategorię doprecyzowujemy przy jej pierwszym pełnym modelu i wpisujemy tam. (2) Kultura atlantydzka ma własny wygląd: orichalk, błękit morza, muszle i koralowce, przy tych samych zasadach R-018 (rozdział 6 przewodnika).
+- Powód: polecenie właściciela z 2026-11-28 („Tak zrób tak”), pytania 25-26 w `11-OTWARTE-PYTANIA.md`.
+
+### 2026-11-28: Nazwy poziomów 1-2, historie domów, modele w Git LFS
+- Decyzja: (1) poziom 1 domu zwykłego nazywa się "szałas" (EN "Shelter") i pokazuje namiot, poziom 2 "chata" (EN "Cottage") i pokazuje chatę z gliny; id `hut` i `shack` bez zmian, mechanika bez zmian. (2) Trzy historie domów zwykłych: pasterze, garncarze, ogrodnicy i pszczelarze, według planu w `docs/ASSETY.md` ("Warianty i historie domów"); historie elity osobno. (3) `game/models/*.glb` w Git LFS (`.gitattributes`), CI pobiera je przy checkout (`lfs: true`); historia sprzed zmiany zostaje bez przepisywania.
+- Powód: polecenie właściciela z 2026-11-28 („Robimy z rekomendacją: 1, 2 i 3”), pytania 22-24 w `11-OTWARTE-PYTANIA.md`.
+
+### 2026-11-28: Styl domów z domieszką Ghibli
+- Decyzja: miękkie światło z chłodnym cieniem w shaderze budynku, cieplejsza paleta 28 kolorów, zieleń, kwiaty i pranie jako rekwizyty w modelach (szczegóły w `docs/ASSETY.md`). Etap 1a bez tekstur pozostaje; tekstury CC0 (etap 1b) nałożą się na ten sam shader.
+- Powód: polecenie właściciela z 2026-11-28 („Spróbujmy nadać trochę stylu Ghibli studio”). Styl dotyczy oprawy, mechanika bez zmian.
+
+### 2026-11-28: Siódme demo, herosi
+- Decyzja: Atalanta przeciw Sfinksowi i Bellerofont przeciw Echidnie (P:23-24, Z:130) w demo `scenarios/demo_heroes.json` (`tools/make_demo_heroes.py`, bramka `core/tests/test_demo_heroes.cpp`, siódmy przycisk demo): greckie miasto bez Apolla (zabiłby potwory pierwszy, Z:129), Artemida i Ares, działający stadion, trzy stadniny z farmami, urzędy podatkowe na każdej ulicy, trzy faktorie po grupach towarów, każdy magazyn tylko na swoje.
+- Powód: polecenie właściciela z 2026-11-28. Demo greckie ma limit czterech sanktuariów wyczerpany, miasta Atlantydy nie udźwignęły sanktuarium Artemidy i 8 kompanii obok elity.
+- Niesprawdzone: herosi przeciw Chimerze i Harpiom w demo (ci sami herosi, test wymagań i test wezwania).
+
+### 2026-11-28: Szóste demo, elita Atlantydy
+- Decyzja: włóczników, rydwanników, stoisko z rydwanami i majątek w Atlantydzie (P:15, P:18-19, Z:32-34) pokazuje demo `scenarios/demo_atlantis_elite.json` (`tools/make_demo_atlantis_elite.py`, bramka `core/tests/test_demo_atlantis_elite.cpp`, szósty przycisk demo). Nauka stoi po drugiej stronie ulicy elity, dwie agory z sześcioma stoiskami między działkami, osobna faktoria na pszenicę. Cel: 500 mieszkańców; majątek bramka widzi po drodze (rodziny odchodzą, gdy pokrycie nauką spada, Z:34).
+- Powód: polecenie właściciela z 2026-11-28 („Robimy: włócznicy, rydwannicy i stoisko z rydwanami…”). Próba z dzielnicą elity w demo wojska Atlantydy odrzucona: dzielnica i stare miasto dzielą pulę pracowników i losowe ruchy, każda poprawka psuła fregatę albo wieżę.
+
+### 2026-11-28: Piąte demo, bogowie Atlantydy
+- Decyzja: Hera, Atlas i cytadela Posejdona (P:20-26) z gajami pomarańczy, sadem, dwoma rzemieślnikami Atlasa, jego modlitwą, ofiarami z bydła i Sfinksem pokazuje demo `scenarios/demo_atlantis_gods.json` (`tools/make_demo_atlantis_gods.py`, bramka `core/tests/test_demo_atlantis_gods.cpp`, w grze piąty przycisk demo), ułożone jak kolonia demo bogów.
+- Powód: trzy sanktuaria potrzebują ok. 200 pracowników, więcej niż ma którekolwiek z dotychczasowych miast demo; zasada właściciela (demo pokazuje każdą mechanikę).
+- Niesprawdzone: heros przeciw Sfinksowi (Atalanta wymaga stadionu lub muzeum i 8 kompanii; jest test jednostkowy).
+
+### 2026-11-28: Czwarte demo, wojsko Atlantydy; dzielnica gospodarki dodatku w demo Atlantydy
+- Decyzja: wojsko dodatku (łucznicy, fregata z Atlantean Fire, wieża z orichalkiem, desant z morza, Oceanidy; P:15-19) pokazuje osobne demo `scenarios/demo_atlantis_army.json` (`tools/make_demo_atlantis_army.py`, bramka `core/tests/test_demo_atlantis_army.cpp`, w grze czwarty przycisk demo). Gospodarka dodatku (zagroda z bydłem, sad pomarańczy; P:7-8) dołączyła do demo Atlantydy jako dzielnica południowa po wygranej; mapa urosła w dół, żeby stare miasto zachowało swoje losowe bajty kafli.
+- Powód: zasada właściciela (demo pokazuje każdą mechanikę) i polecenie „lecimy z dodatkiem” z rekomendacją. Małe miasto demo Atlantydy po wygranej traciło siłę roboczą (z 277 do 142), a stocznia fregat potrzebuje 100 ludzi; własne miasto nad morzem z handlem utrzymuje ok. 800 mieszkańców.
+- Odrzucone: wojsko jako kolejny etap demo Atlantydy (próba: miasto nie wyżywiło nowych miejsc pracy); poszerzenie mapy demo Atlantydy na wschód (zmieniło losowe bajty wszystkich kafli i przebieg starego miasta).
+- Niesprawdzone: włócznicy i rydwannicy w demo (potrzebują domów elity w Atlantydzie; jest test jednostkowy), stoisko z rydwanami w demo.
+
+### 2026-11-27: Trzecie demo, przygoda bogów
+- Decyzja: ośmiu bogów, na których demo greckie nie ma miejsca (limit 4 sanktuariów na miasto, `data/gods_rules.json`), pokazuje przygoda `scenarios/demo_gods.json` z dwoma epizodami: miasto macierzyste (Zeus, Hades, Posejdon, Demeter; morze, triera, najazdy lądowy i morski, atak wrogiego boga) i kolonia (Artemida, Hefajstos, Afrodyta, Dionizos; wilki, Amazonki). Generator `tools/make_demo_gods.py`, autopilot dla każdego epizodu, bramka "demo gate: gods" (`core/tests/test_demo_gods.cpp`), wybór w menu gry (Grecja, Atlantyda, bogowie). Niepełną załogę triery (Z:141) pokazuje miasto macierzyste: samoczynna obrona wyprowadza motłoch z chat, motłoch zabiera robotników, załodze brakuje rąk.
+- Powód: zasada właściciela (demo pokazuje każdą mechanikę podstawy) i jego zgoda z 2026-11-27 („zgadzam się, robimy te dwa punkty do decyzji”). Przygoda pokazuje przy okazji kolonię i przejście między epizodami (doc 23, L-119).
+- Odrzucone: kolonia z Posejdonem i Hadesem (za mało rąk na cztery duże sanktuaria; podział odwrócony).
+- Niesprawdzone: przejście do kolonii w samej grze (autopilot wybiera pierwszą kolonię, zapis i przeładowanie sceny); rdzeń sprawdza je w bramce.
+
+### 2026-11-27: Drugie demo dla Atlantydy
+- Decyzja: mechaniki atlantydzkie (nauka zamiast kultury, hipodrom, później piramidy i budynki nauki) pokazuje osobne małe demo `scenarios/demo_atlantis.json` z własnym autopilotem (`tools/make_demo_atlantis.py`) i bramką "demo gate: Atlantis" (`core/tests/test_demo_atlantis.cpp`).
+- Powód: budynki atlantydzkie wolno stawiać tylko w mieście atlantydzkim (P:16-17), a zasada właściciela wymaga, żeby demo pokazywało każdą mechanikę. Demo greckie zostaje bez zmian.
+- Odrzucone: drugi epizod przygody z kolonią atlantydzką (większa praca, przygody wieloepizodowe zostają na później).
+- Niesprawdzone: wybór drugiego demo w menu gry (gra startuje demo greckie).
+
+### 2026-11-26: Domyślny poziom trudności Hero, R-012 przyjęta
+- Decyzja: 5 poziomów trudności 1:1, domyślny Hero (R-013). Hierarchia źródeł R-012 potwierdzona.
+- Cytat właściciela: "Przyjmuję R-012, domyślnie Hero".
+- Gdzie: `docs/10-REGULY.md`, `data/difficulty.json` (`default_level`).
+
+### 2026-11-26: Mechanika 1:1 z grą referencyjną i dodatkiem
+- Decyzja: domyślna specyfikacja rozgrywki to instrukcje gry podstawowej i dodatku, odwzorowane 1:1. Rozbudowa później, przez nowe reguły.
+- Cytat właściciela: "Domyślnie mechanika ma być 1:1 w całej grze. Później będziemy rozbudowywać".
+- Gdzie: `docs/gameplay/`, `data/`, reguła R-001 (obowiązuje).
+- Konsekwencja: wcześniejszy katalog mechanik z `docs/04-MECHANIKI.md` (pisany przed lekturą instrukcji) zastąpiony odsyłaczem do specyfikacji. Moje wcześniejsze założenie, że dodatek wprowadza "przygotowanie terenu pod zabudowę", było błędne i zostało usunięte.
+
+### 2026-11-26: Własna tożsamość przy mechanice 1:1
+- Decyzja: mechanika 1:1, natomiast nazwy wymyślone przez twórców referencji, grafika, audio, teksty, mapy i kampanie są nasze (R-002).
+- Powód: bezpieczeństwo prawne i własna marka. Nazwy w `data/` (`ref_name`) to identyfikatory robocze.
+- Odrzucony wariant: rekonstrukcja z oryginalnymi nazwami i wyglądem.
+
+### 2026-11-26: Instrukcje nie trafiają do repozytorium
+- Decyzja: PDF-y instrukcji (S-001, S-002) zostają poza repo; dokumenty cytują strony.
+- Powód: materiał chroniony prawem autorskim.
+
+### 2026-11-26: Układ interfejsu budowy na telefonie (po pierwszym teście właściciela)
+
+- Decyzja właściciela: przyciski przypięte do prawej krawędzi ekranu; budynki kategorii w wysuwanej kolumnie obok panelu; burzenie odznacza inne wybory; przyciski Zatwierdź, Obróć, Anuluj w stałym miejscu; bez pasków przewijania.
+- Budowanie przeciągnięciem: domy i burzenie prostokątem, droga i mur linią w kształcie L; po puszczeniu palca domyślnie podgląd i Zatwierdź, w ustawieniach przełącznik "Buduj od razu".
+- W trybach przeciągania jeden palec rysuje, mapę przesuwa się dwoma palcami (szczypnięcie zmienia przybliżenie).
+- Wdrożenie: `game/scenes/ui/build_ui.gd`, test `game/tests/test_ui.gd`.
+
+### 2026-11-26: Odpowiedzi po raporcie agenta weryfikującego
+
+- Demo ma być zawsze rozbudowane tak, żeby dało się w nim przetestować wszystkie mechaniki i funkcje, jakie mamy, i ma dać się wygrać.
+- Walka z potworem w mieście działa na morale jak bitwa (B-004).
+- L-108: elita przychodzi ze wspólnej puli imigracji, tempo zależy od popularności, grupy do 8 osób (model eZeus).
+- L-109: liczba rabble i koszt śmierci bez zmian (20 % mieszkańców, 6 osób).
+- L-114: prośba spełniona po terminie daje −5 opinii.
+- L-113, L-118: towar z prośby gracza przychodzi po 90 dniach; wyprawa herosa trwa 150 dni.
+- L-117, L-107: wytrzymałości, zasięgi, czas triery i odradzanie wilków bez zmian.
+- Pomnik kolonii dodany (B-005).
+- Czy cel "sanktuarium" przepada po zniszczeniu sanktuarium: do sprawdzenia w instrukcji (przegląd referencji).
+
+### 2026-11-26: Odpowiedzi po przeglądzie referencji
+- Cytat właściciela: "Leć z rekomendacjami" (na pytania 1-5 raportu z przeglądu instrukcji).
+- Cel "sanktuarium" przepada po zniszczeniu sanktuarium, nie po utracie łaski (B-011; instrukcja milczy, eZeus liczy cel z postępu budowy).
+- Własne angielskie nazwy budynków i domów w polu `name_en`, z wyjątkiem słów zwykłych i historycznych (Granary, Agora, Palace); polska kolumna bez angielskich imion bogów (pytanie 17).
+- K-023: zostaje wzór podatku S-004; atrakcyjność działa przez poziom domu, wpis O-007.
+- L-053: modlitwa ma szansę wysłuchania pokazywaną w panelu (Z:132), liczba jako [ZAŁOŻENIE].
+- Kolejność prac: najpierw kultura i limity budynków (B-008 do B-010), potem przebieg od pustej mapy do domów elity, potem demo, potem mechaniki P1 z przeglądu.
+
+### 2026-11-26: Test APK na Xiaomi 15T Pro
+- Cytat właściciela: "Sprawdziłem aplikację na telefonie, działa bardzo dobrze" (APK 0.0.29).
+- Wniosek: renderer Mobile, sterowanie dotykiem i demo działają na telefonie odniesienia. Prototyp tłumu E4 (3000 postaci) zostaje w backlogu jako pomiar przed dużymi miastami, bez pilności.
+
+### 2026-11-26: Zapas dóbr w domu (L-100)
+- Cytat właściciela: "Tak, wdrażaj zgodnie z rekomendacją".
+- Dom trzyma do 2 jednostek żywności na mieszkańca (8 miesięcy) i do 8 jednostek wełny, oliwy i wina (4 miesiące), jak w eZeus; Zeus Heaven podaje tylko zużycie. Powód: z zapasem na 2 miesiące domy w demo co miesiąc spadały o poziom i wypychały mieszkańców na ulicę.
+
+## Proces
+
+### 2026-11-27: Testy Godota na SceneTree, testy rdzenia po jednym w ctest
+- Decyzja: testy Godota zostają skryptami na `SceneTree` (wspólne `check()` i `finish()` w `game/tests/check.gd`), bez gdUnit4; testy rdzenia rejestrowane w ctest po jednym przypadku przez `doctest_discover_tests` (`third_party/doctest/cmake/`, skrypt doctest 2.4.11 z poprawką na `;` w nazwie testu), CI uruchamia `ctest -j 4`.
+- Powód: polecenie właściciela "Robimy z rekomendacją: 6 i 7" (przegląd niespójności testów). Obecne testy Godota działają w CI bez zależności; gdUnit4 wymagałby przepisania. Jeden wpis ctest na 347 przypadków ukrywał, który pada.
+- Wdrożone: `game/tests/check.gd`, `test_simulation.gd`, `test_ui.gd`, `bench_check.gd`; `core/CMakeLists.txt`; `.github/workflows/ci.yml`; `PRAKTYKI.md`, `07-TECHNOLOGIA.md`, `SILNIK.md`.
+- Sprawdzone: 347 wpisów ctest, każdy filtr trafia dokładnie jeden przypadek, zestaw `-j 4` 70 s (wcześniej 103 s jednym procesem).
+
+### 2026-11-27: Sonda staje się kontrolą (R-016), plan odporności
+- Decyzja: każdy problem znaleziony sondą zamienia się w kontrolę automatyczną; plan wdrożenia warstw (niezmienniki, ciche porażki, progi zdrowia, kontrole statyczne, test losowy, wiele ziaren, narzędzie sond, zapadki, determinizm między platformami) w `docs/PLAN-ODPORNOSCI.md`, etapy E1-E7.
+- Powód: przebiegi demo z 2026-11-27 kosztowały kilkadziesiąt sond; inwentarz 30 przypadków w planie, rozdz. 3.
+- Cytat właściciela: „wszystko, co kosztuje sondowanie powinno stawać się kandydatami do determinizmu”.
+- Niesprawdzone: koszt czasu bramek po dodaniu niezmienników (szacunek 10-20 %).
+- Uzupełnienie 2026-11-27: wdrożenie etapów odłożone („Zapisz plan i na razie lecimy po staremu”); R-016 stosowana doraźnie przy każdej nowej sondzie.
+
+### 2026-11-26: Termin "spacerujący" zamiast "chodzik"
+- Decyzja: postacie wykonujące zadania budynków (ang. walkers) nazywamy w dokumentacji "spacerujący" (losowy, celowy, dwufazowy). W kodzie zostaje angielskie `walker`.
+- Cytat właściciela: "termin chodzicy zamień na spacerujący".
+- Wdrożone: wszystkie dokumenty i komentarze; plik `docs/gameplay/02-chodziki.md` przemianowany na `02-spacerujacy.md`.
+
+### 2026-11-26: Zeus Heaven jako źródło liczb (S-004, S-005)
+- Decyzja: dane liczbowe i algorytmy uzupełniamy z portalu Zeus Heaven i wskazanych przez niego wątków forum; konflikty rozstrzyga hierarchia R-012.
+- Cytat właściciela: "Tutaj masz kilka linków z wiedzą o grze, na ich podstawie uzupełnij wiedzę. Przeskanuj też cały portal w poszukiwaniu brakującej wiedzy."
+- Zakres skanu: 200 stron treści portalu (bez forum w całości, galerii i katalogu plików do pobrania) oraz 9 wątków forum wskazanych przez portal jako najważniejsze. Archiwa newsów i opisy przejść kampanii przejrzane pod kątem mechanik.
+- Wynik: zamknięte 31 luk, częściowo 13, otwarte 18; otwarte P0: L-001, L-008, L-012b, L-017.
+- Nie sprawdzono: strony autora ZeusMapper (formaty plików), bo archiwum internetowe jest zablokowane w tym środowisku; całego forum (tysiące wątków).
+- Dane w `data/building_stats.json` i `data/housing.json` są generowane skryptem z pobranych tabel; skrypty i surowe strony zostały w katalogu roboczym sesji, poza repo.
+
+### 2026-11-26: Wytyczne z poprzednich projektów jako praktyki projektu
+- Decyzja: `docs/PRAKTYKI.md` przenosi wytyczne właściciela (S-003) na citybuilder. `CLAUDE.md` streszcza zasady obowiązujące każdą sesję.
+- Cytat właściciela: "Tutaj masz Guidelines, dostosuj praktyki pod ten projekt".
+
+## Technologia
+
+### 2026-11-26: Build na Androida
+- Polecenie właściciela: "Zaczynaj moduły B i przygotuj build na Androida".
+- Decyzje wykonawcze (koordynator): tylko arm64-v8a (telefon odniesienia i współczesne urządzenia); minimalne API 24 (domyślne szablonu Godota 4.7); biblioteka z wyrównaniem stron 16 KB (wymóg Google Play dla Androida 15+); eksport z gotowego szablonu APK, bez Gradle; identyfikator pakietu `pl.bogowieolimpu.game` (zatwierdzony przez właściciela: "Zgoda na identyfikator"); klucze wydania wyłącznie w zmiennych środowiskowych, nigdy w repo.
+- Sprawdzone: kompilacja NDK 28.2, APK 29,8 MB podpisany i zweryfikowany przez apksigner, zawiera `libbo_gdext.android.so` i dane JSON.
+- Nie sprawdzono: uruchomienie na urządzeniu (kontener nie ma emulatora ARM ani telefonu).
+
+### 2026-11-26: Własna warstwa silnika, rdzeń w C++, natywny Vulkan, telefon odniesienia Xiaomi 15T Pro
+- Decyzje właściciela: zakres rozbudowy silnika zgodnie z rekomendacją (pyt. 22: własna warstwa na Godocie, bez forka); rdzeń symulacji w C++17 jako samodzielna biblioteka + GDExtension, prezentacja w GDScript (pyt. 23); telefon odniesienia **Xiaomi 15T Pro**; praca od początku na natywnych bibliotekach, bez ograniczeń poziomu WebGL.
+- Cytat właściciela: "1. zgoda 2. zgoda 3. co do telefonu to referencyjny to xiaomi 15t pro - chciałbym, żebyśmy od początku pracowali na natywnych bibliotekach, nie na ograniczeniach webgl przeglądarki".
+- Wniosek (koordynator): renderer gry = **Mobile (Vulkan)**; renderer Compatibility (OpenGL ES 3, poziom WebGL 2) nie jest celem ani bazą testów (R-015). Forward+ (Vulkan) jako opcja dla PC.
+- Sprawdzone w kontenerze: programowy Vulkan 1.4 (Mesa lavapipe) instaluje się z apt; Godot renderuje i robi zrzuty w Mobile i Forward+. Skrypt startowy środowiska zaktualizowany (sterownik Vulkan, Xvfb).
+- Nie sprawdzono: parametrów Xiaomi 15T Pro (przyjęte z wiedzy ogólnej, do potwierdzenia na urządzeniu); wydajności na urządzeniu; eksportu na Androida.
+
+### 2026-11-26: Silnik Godot 4, assety w Blenderze w kontenerze, najpierw rozbudowa silnika
+- Decyzja: Godot 4 (4.7.2-stable). Assety tworzymy i przerabiamy w Blenderze uruchamianym w kontenerze. Przed treścią gry rozbudowujemy silnik pod założenia.
+- Cytat właściciela: "Bierzemy Godot 4. assety będziemy robić/przerabiać w blenderze tutaj na kontenerze. Zanim zaczniemy grę, rozbudujemy silnik pod założenia".
+- Interpretacja (do potwierdzenia): warstwa silnika gry na Godocie (rdzeń symulacji w C++ przez GDExtension, moduły mapy, ruchu, systemów miasta, prezentacji, narzędzi i potoku Blendera) bez forka Godota, dopóki pomiar nie wymusi zmian w samym Godocie. Plan: `docs/SILNIK.md`.
+- Sprawdzone w kontenerze: Godot bez okna (import, skrypty), zrzuty przez Xvfb i llvmpipe w rendererze Compatibility, Blender 4.5.9 LTS bez okna, eksport glTF i import w Godocie.
+- Nie sprawdzono: renderery Vulkan (Forward+, Mobile) nie działają w kontenerze; eksport na Androida (szablony eksportu, SDK) jeszcze nie instalowany; wydajność na telefonie.
+- Odrzucone: TypeScript z Babylon.js / Three.js / PixiJS (wcześniejsza rekomendacja), Unity, Unreal, własny silnik.
+
+### 2026-11-26: Rekomendacja stosu TypeScript [NIEAKTUALNE: zastąpiona decyzją o Godocie, 2026-11-26]
+
+- Rekomendacja: TypeScript, domena symulacji jako czysty pakiet testowany w Node; renderer webowy (Babylon.js albo Three.js) wybrany pomiarem prototypu; Android przez Capacitor, iOS i PC w kolejnych etapach.
+- Powód: wytyczne właściciela pochodzą z trzech gier w tym stosie (gotowe narzędzia, nawyki, potok testów i zrzutów bez GPU); sesje agentów w chmurze nie uruchamiają edytora Unity, więc testy, zrzuty i buildy w stosie webowym są w pełni dostępne dla agentów.
+- Odrzucone: Unity 6 (wcześniejsza rekomendacja robocza z `07-TECHNOLOGIA.md`; brak edytora w kontenerze), Unreal (ciężki na telefonie), własny silnik natywny (koszt).
+- Nie sprawdzono: wydajności 3 000 animowanych postaci w WebView na telefonie odniesienia. To jest kryterium prototypu pomiarowego.
+- Status: czeka na decyzję właściciela (`11-OTWARTE-PYTANIA.md`, pytanie 11).
