@@ -51,7 +51,7 @@ const vec3 PALETTE[101] = vec3[101](
 	vec3(0.80, 0.64, 0.46),  // mudbrick
 	vec3(0.80, 0.68, 0.40),  // thatch
 	vec3(0.32, 0.62, 0.78),  // water
-	vec3(0.95, 0.94, 0.90),  // marble
+	vec3(0.91, 0.86, 0.77),  // marble
 	vec3(0.66, 0.48, 0.24),  // bronze
 	vec3(0.78, 0.26, 0.20),  // cloth
 	vec3(0.36, 0.25, 0.16),  // dark_wood

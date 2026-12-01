@@ -35,7 +35,7 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("mudbrick", (0.80, 0.64, 0.46)),
     ("thatch", (0.80, 0.68, 0.40)),
     ("water", (0.32, 0.62, 0.78)),
-    ("marble", (0.95, 0.94, 0.90)),
+    ("marble", (0.91, 0.86, 0.77)),  # warm cream (owner 2026-12-01: the white marble burnt out in the sun)
     ("bronze", (0.66, 0.48, 0.24)),
     ("cloth", (0.78, 0.26, 0.20)),  # red ochre awnings
     ("dark_wood", (0.36, 0.25, 0.16)),

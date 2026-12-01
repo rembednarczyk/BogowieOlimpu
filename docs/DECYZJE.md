@@ -116,6 +116,10 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-01: Ciepły marmur
+- Polecenie właściciela: „tak zrób tak” (rekomendacja: marmur w grze wychodził prawie biały w pełnym słońcu, kolumnada obserwatorium traciła rysunek).
+- Decyzja: kolor `marble` w palecie z (0,95; 0,94; 0,90) na ciepły kremowy (0,91; 0,86; 0,77), jaśniejszy od wapienia `stone`; zmiana w `bo_asset.py`, `building.gdshader` i podglądzie naraz. Dotyczy wszystkich elementów z marmuru (obserwatorium, mennica, fontanny, ołtarze, posadzki, rzeźby); modele bez nowego eksportu, bo niosą tylko numer koloru.
+
 ### 2026-12-01: Obserwatorium w stylu Atlantydy
 - Polecenie właściciela: „Obserwatorium przerabiasz w stylu załącznika i to będzie nasz następny punkt” (obraz okrągłego obserwatorium, analiza bez kopiowania); zgoda na zostawienie `roof_tile` jako terakoty naczyń; przegląd punktów 13a, 13b i 14 budynek po budynku jako kolejny krok.
 - Decyzja: okrągła budowla na podium z trzech stopni, kolumnada wokół bębna z ciosów marmuru pod pierścieniowym dachem z turkusowej dachówki, orichalkowe drzwi, taras ze sferą armilarną obracającą się w pętli pracy, ogród z cyprysami i basenem (STYL-BUDOWLI rozdz. 41). Pierwszy pełny model atlantydzki: nowy materiał `roof_turquoise` (rozdz. 6 zapowiadał nowe kolory przy pierwszym modelu), dach Atlantydy turkusowy zamiast łupkowego błękitu nauki. Nowa funkcja okrągłego dachu z dachówki (`ring_roof`); kontrola posadzki liczy tylko miejsca w zasięgu próbek dachu.
