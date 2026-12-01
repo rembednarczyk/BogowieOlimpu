@@ -305,5 +305,32 @@ if not any("filling under the tiles shows from above" in m for m in filled(False
     failures.append("a bed open to the sky: expected 'the filling under the tiles shows from above'")
 if filled(True):
     failures.append("a bed under its tiles: expected nothing")
+
+
+# An open roof has a floor (owner 2026-12-01: "dopilnuj, że każdy tego typu budynek ma posadzkę"; ch. 3 point 5a):
+# a lean-to on a back wall and two posts, its ground seen from the south bare, flagged, or left bare on purpose.
+def lean_to(floor, earth=False, tower=False):
+    A.reset()
+    b = A.Builder("lean-to test", 2, 2)
+    base = 3.0 if tower else 0.0  # posts on a lookout over a tower: not on the ground
+    b.solid("wall", 0.3 * M, 0.3 * M, 0, 3.7 * M, 0.66 * M, (2.5 + base) * M)
+    for px in (1.3, 2.7):
+        b.prop("lean-to post %.1f" % px, (px - 0.07) * M, 1.8 * M, base * M, (px + 0.07) * M, 1.95 * M, (1.9 + base) * M)
+    b.roof_points("main", [((0.1 + 0.2 * i) * M, (0.5 + 0.2 * j) * M, (2.0 + base) * M) for i in range(20) for j in range(9)])
+    if floor:
+        b.solid("paving", 0.3 * M, 0.66 * M, 0, 3.7 * M, 1.95 * M, 0.12 * M, block="paving")
+    if earth:
+        b.earth(0.3, 0.66, 3.7, 1.95, "test: a pen")
+    return b.bare_ground()
+
+
+if not lean_to(False):
+    failures.append("a lean-to on bare ground: expected bare spots")
+if lean_to(True):
+    failures.append("a lean-to on its floor: expected nothing")
+if lean_to(False, earth=True):
+    failures.append("a lean-to over a pen left bare on purpose: expected nothing")
+if lean_to(False, tower=True):
+    failures.append("a lookout's posts on a tower: expected nothing")
 print("\n".join(failures) or "test_checks: all passed")
 sys.exit(1 if failures else 0)

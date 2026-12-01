@@ -59,9 +59,13 @@ def lean_to(b, rng):
     """The lean-to east of the workshop over the press: three posts on its east side, its roof falling east from the
     workshop's gable."""
     x0 = HALL[0] + HALL[2]
+    # The floor under the lean-to (owner 2026-12-01: every open workshop has one), from the workshop's wall out to
+    # the posts; the posts and what works under the lean-to stand on it (build: b.raised).
+    D.workshop_floor(b, x0, 0.3, 3.92, 2.36, rng)
+    F = D.FLOOR
     for py in (0.4, 1.35, 2.25):
-        b.prop("post %.2f" % py, t(3.74), t(py - 0.06), 0, t(3.86), t(py + 0.06), t(LEAN_LOW - 0.1))
-        b.log((t(3.8), t(py), 0), (t(3.8), t(py), t(LEAN_LOW - 0.08)), t(0.05), sides=8, stage=0.5, tint=0.45)
+        b.prop("post %.2f" % py, t(3.74), t(py - 0.06), t(F), t(3.86), t(py + 0.06), t(LEAN_LOW - 0.1))
+        b.log((t(3.8), t(py), t(F)), (t(3.8), t(py), t(LEAN_LOW - 0.08)), t(0.05), sides=8, stage=0.5, tint=0.45)
     b.prop("eave beam", t(3.74), t(0.34), t(LEAN_LOW - 0.1), t(3.86), t(2.31), t(LEAN_LOW))
     b.log((t(3.8), t(0.34), t(LEAN_LOW - 0.05)), (t(3.8), t(2.31), t(LEAN_LOW - 0.05)), t(0.045), sides=8, stage=0.55,
           tint=0.5)
@@ -129,8 +133,9 @@ def press(b, rng):
     them, a stone weight hung at its south end (group 2 of the work loop: the beam dips and rises)."""
     from mathutils import Matrix
     ax, ay, az = ANCHOR
-    b.solid("pier", t(ax - 0.2), t(0.34), 0, t(ax + 0.2), t(0.72), t(1.55))
-    b.cbox(t(ax - 0.2), t(0.34), 0, t(0.4), t(0.38), t(1.55), t(0.02), "stone", stage=0.3, tint=0.45)
+    ph = 1.55 - D.FLOOR  # the pier on the lean-to's floor, its top under the low roof as before
+    b.solid("pier", t(ax - 0.2), t(0.34), 0, t(ax + 0.2), t(0.72), t(ph))
+    b.cbox(t(ax - 0.2), t(0.34), 0, t(0.4), t(0.38), t(ph), t(0.02), "stone", stage=0.3, tint=0.45)
     b.box(t(ax - 0.1), t(0.68), t(az - 0.12), t(0.2), t(0.06), t(0.22), "dark_wood", stage=0.35)  # the niche's lintel
     b.solid("press bed", t(ax - 0.3), t(1.0), 0, t(ax + 0.3), t(1.56), t(0.32))
     b.cbox(t(ax - 0.3), t(1.0), 0, t(0.6), t(0.56), t(0.32), t(0.02), "stone", stage=0.3, tint=0.55)
@@ -160,11 +165,12 @@ def press(b, rng):
     b.prop("press beam end", t(ax - 0.1), t(1.5), t(end_z - 0.09), t(ax + 0.1), t(end_y + 0.08), t(STACK_TOP + 0.04))
     b.log((t(ax), t(ay), t(az)), (t(ax), t(end_y), t(end_z)), t(0.08), sides=10 if b.detail else 6, stage=0.6,
           tint=0.35)  # lying on the block
-    b.loop = 4 if b.detail else None  # the rope and weight hang straight from the beam's end
-    b.tube_path([(t(ax), t(end_y - 0.05), t(end_z)), (t(ax), t(end_y - 0.05), t(0.66))], t(0.012), "rope", sides=5,
+    b.loop = 4 if b.detail else None  # the rope and weight hang straight from the beam's end, the weight 6 cm
+    # shorter on its rope since the floor (2026-12-01): at the beam's lowest it stops 4 cm over the flags
+    b.tube_path([(t(ax), t(end_y - 0.05), t(end_z)), (t(ax), t(end_y - 0.05), t(0.72))], t(0.012), "rope", sides=5,
                 stage=0.6)
-    b.prop("weight", t(ax - 0.18), t(end_y - 0.23), t(0.3), t(ax + 0.18), t(end_y + 0.13), t(end_z - 0.09))  # with its rope, hung from the beam
-    b.lathe(t(ax), t(end_y - 0.05), t(0.32), [(t(0.0), 0), (t(0.15), t(0.03)), (t(0.17), t(0.18)), (t(0.13), t(0.32)),
+    b.prop("weight", t(ax - 0.18), t(end_y - 0.23), t(0.36), t(ax + 0.18), t(end_y + 0.13), t(end_z - 0.09))  # with its rope, hung from the beam
+    b.lathe(t(ax), t(end_y - 0.05), t(0.38), [(t(0.0), 0), (t(0.15), t(0.03)), (t(0.17), t(0.18)), (t(0.13), t(0.32)),
                                               (t(0.0), t(0.34))], "stone", sides=14 if b.detail else 6, stage=0.6, tint=0.45)
     b.loop = None
 
@@ -218,7 +224,8 @@ def mill(b, rng):
         tt = (time % PERIOD) / PERIOD
         a = 2 * math.pi * tt
         turn = Matrix.Translation(mid) @ Matrix.Rotation(a, 4, "Z") @ Matrix.Translation((-mid[0], -mid[1], 0.0))
-        out = {1: turn, **press_matrices((PRESS_CYCLES * tt) % 1.0)}
+        lift = Matrix.Translation((0.0, 0.0, t(D.FLOOR)))  # the press stands on the lean-to's floor
+        out = {1: turn, **{g: lift @ m @ lift.inverted() for g, m in press_matrices((PRESS_CYCLES * tt) % 1.0).items()}}
         for side, group in ((-1, 5), (1, 6)):  # rolling: the roller on +x moving +y turns backwards round x
             out[group] = turn @ Matrix.Translation(hub) @ Matrix.Rotation(-side * a * ROLLER_D / ROLLER_R, 4, "X") \
                 @ Matrix.Translation(-hub)
@@ -285,7 +292,8 @@ STORIES = {"vats": "kadzie: trzy kamienne kadzie stopniami, w ktÃ³rych oliwa siÄ
 def build(b, rng, story_name, room):
     hall(b, rng, room)
     lean_to(b, rng)
-    press(b, rng)
+    with b.raised(t(D.FLOOR)):  # the press on the lean-to's floor
+        press(b, rng)
     mill(b, rng)
     stock(b, rng)
     story(b, rng, story_name)

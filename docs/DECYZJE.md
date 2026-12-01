@@ -116,6 +116,10 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-01: Posadzka pod każdym otwartym dachem
+- Polecenie właściciela: „dopilnuj, że każdy tego typu budynek ma posadzkę. Wylistuj te, które nie mają”.
+- Decyzja: reguła w STYL-BUDOWLI rozdz. 3 pkt 5a i kontrola przy eksporcie (`Builder.bare_ground`, dowód w `test_checks.py`): pod dachem na słupach lub kolumnach grunt widoczny od strony kamery leży pod posadzką albo pod czymś, co stoi na ziemi. Audyt znalazł gołą ziemię w kamieniarni, pracowni rzeźbiarskiej, tłoczni oliwy, winiarni i zagrodzie bydła (wiata z mięsem, daszek nad żłobem); pierwsze pięć miejsc dostało posadzkę z płyt (`D.workshop_floor`, rzeczy pod dachem w `b.raised`). Daszek nad żłobem zostaje z ubitą ziemią ze ściółką jako jawny wyjątek (`b.earth`), do decyzji właściciela.
+
 ### 2026-12-01: Zbrojownia otwarta, mieniący się żar, kucie miecza
 - Polecenie właściciela: „Przerób na budynek po całej szerokości działki, otwarty; kowadło, żar i woda są w środku. Żar w palenisku się mieni. Animację przerób na uderzanie rozgrzanego miecza o kowadło”.
 - Decyzja: otwarta kuźnia na całą szerokość działki, mury od północy i zachodu, otwarty front i wschód (strony kamery); palenisko pod zachodnią ścianą z kopcem żarzących się brył, kowadło z rogiem i miecz w szczypcach, koryto we wschodniej części; nowy materiał `hot_metal` (kolor 99, tylko w czasie pracy), shader żaru z dwoma ziarnami szumu (żar mieni się we wszystkich budynkach); młot spada na miecz osiem razy na pętlę, iskry przy każdym uderzeniu (STYL-BUDOWLI rozdz. 40). Posadzka z nieregularnych płyt kamiennych w całej hali, wierzch 12 cm (właściciel: „brakuje jeszcze posadzki”).

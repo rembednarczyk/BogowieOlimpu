@@ -244,6 +244,7 @@ class Builder:
         self.roof_spans = []  # (first, end) face ranges of the roofs themselves (tiles, thatch, cloth, smoke pots) and
         # of the scaffold: the faces the through-the-roof check leaves out
         self.props = []   # (name, aabb) of the things around it: jars, wood, carts
+        self.earths = []  # (x0, y0, x1, y1, why) in tiles: bare ground under an open roof on purpose (earth())
         self.two_sided = set()  # faces drawn from both sides on purpose: their normals stay as built
         self.smooth = set()  # faces shaded smooth (sculpted figures, bo_sculpt.py); the rest flat, as built
 
@@ -1106,6 +1107,26 @@ class Builder:
                 b.domains = old
         return ctx()
 
+    def raised(self, h):
+        """Everything built inside the block stands `h` tiles higher (owner 2026-12-01: a floor under an open roof):
+        its faces, its props, its solids and its roof points move up together, so a workshop's things are built
+        from the ground up as before and set on the floor laid after (bare_ground). The work loop's pivots are the
+        caller's to lift."""
+        import contextlib
+        b = self
+
+        @contextlib.contextmanager
+        def ctx():
+            f0, p0, s0, r0 = len(b.bm.faces), len(b.props), len(b.solids), len(b.roofs)
+            yield
+            b.bm.faces.ensure_lookup_table()
+            for v in {v for k in range(f0, len(b.bm.faces)) for v in b.bm.faces[k].verts}:
+                v.co.z += h
+            b.props[p0:] = [(n, (a[0], a[1], a[2] + h, a[3], a[4], a[5] + h)) for n, a in b.props[p0:]]
+            b.solids[s0:] = [(n, (a[0], a[1], a[2] + h, a[3], a[4], a[5] + h), bl) for n, a, bl in b.solids[s0:]]
+            b.roofs[r0:] = [(bl, [(p[0], p[1], p[2] + h) for p in pts]) for bl, pts in b.roofs[r0:]]
+        return ctx()
+
     def unlaid_coats(self, tol=0.02, share=0.5, where=None):
         """Coats laid on nothing (owner, 2026-11-29, B-036): a piece of a coat material (plaster, paint, mortar,
         glaze: bo_materials.py `coat`) is a thin layer on another piece, so at least `share` of its vertices lie
@@ -1193,6 +1214,70 @@ class Builder:
                 if where is not None:
                     c = sum((v.co for v in vs), vs[0].co * 0) / len(vs)
                     where.setdefault(part, []).append((round(c.x / M, 2), round(-c.y / M, 2), round(c.z / M, 2)))
+        return out
+
+    def earth(self, x0, y0, x1, y1, why):
+        """Ground left bare under an open roof on purpose (metres; `why` says so): a cattle pen's packed earth and
+        straw. bare_ground leaves it out; the models' list of these is STYL-BUDOWLI ch. 3 point 5a."""
+        self.earths.append((x0 * M, y0 * M, x1 * M, y1 * M, why))
+
+    POSTS = ("post", "column")  # words in the names of props or solids that may hold up an open roof
+
+    def bare_ground(self, step=0.05, eye=0.15):
+        """Bare ground under an open roof (owner 2026-12-01: "dopilnuj, że każdy tego typu budynek ma posadzkę"):
+        a roof is open when posts or columns hold it (a prop or a solid named with one of POSTS, standing in its
+        plan from at most 0.6 m over the ground to within 0.8 m of its eave); its floor is the plan of those posts and of the walls
+        holding the roof (meeting its plan, up to its eave), clipped to that plan. A spot of that floor the camera sees (a straight run to the
+        south, the east or the south-east at `eye` tiles up meets no wall before it leaves the floor) must lie under
+        a floor or a thing standing on the ground: a solid or a prop from the ground up whose plan holds it.
+        Returns [(roof, x, y)] of the first bare spots and (roof, "spots", count), in metres."""
+        ground = [a for _, a, _ in self.solids if a[2] <= 0.01] + [a for _, a in self.props if a[2] <= 0.01]
+        out = []
+        for k, (block, pts) in enumerate(self.roofs):
+            if len(pts) < 20:
+                continue
+            rx0, rx1 = min(p[0] for p in pts), max(p[0] for p in pts)
+            ry0, ry1 = min(p[1] for p in pts), max(p[1] for p in pts)
+            eave = min(p[2] for p in pts)
+
+            def within(a):
+                return rx0 <= (a[0] + a[3]) / 2 <= rx1 and ry0 <= (a[1] + a[4]) / 2 <= ry1
+
+            def meets(a, e=0.1):  # within 20 cm: a lean-to's high edge stops short of the wall it leans on
+                return a[0] < rx1 + e and a[3] > rx0 - e and a[1] < ry1 + e and a[4] > ry0 - e
+            named = [(n, a) for n, a in self.props] + [(n, a) for n, a, _ in self.solids]
+            posts = [a for n, a in named if any(w in n.split() for w in self.POSTS) and within(a) and a[5] >= eave - 0.4
+                     and a[2] <= 0.3]  # standing near the ground: not a lookout's posts on a tower
+            if not posts:
+                continue
+            frame = posts + [a for n, a, _ in self.solids if n == "wall" and meets(a) and a[2] <= 0.3 and
+                             a[5] >= eave - 0.4]  # the walls holding the roof up, not a yard's low wall
+            fx0, fy0 = max(rx0, min(a[0] for a in frame)), max(ry0, min(a[1] for a in frame))
+            fx1, fy1 = min(rx1, max(a[3] for a in frame)), min(ry1, max(a[4] for a in frame))
+            walls = [a for _, a, _ in self.solids if a[2] <= eye <= a[5]]
+            bare = 0
+            ny, nx = int((fy1 - fy0) / step), int((fx1 - fx0) / step)
+            for j in range(ny):
+                y = fy0 + (j + 0.5) * step
+                for i in range(nx):
+                    x = fx0 + (i + 0.5) * step
+                    if any(a[0] <= x <= a[3] and a[1] <= y <= a[4] for a in ground) or \
+                            any(e[0] <= x <= e[2] and e[1] <= y <= e[3] for e in self.earths):
+                        continue
+
+                    def seen(dx, dy):
+                        u, v = x, y
+                        while fx0 <= u <= fx1 and fy0 <= v <= fy1:
+                            if any(a[0] < u < a[3] and a[1] < v < a[4] for a in walls):
+                                return False
+                            u, v = u + dx * step, v + dy * step
+                        return True
+                    if seen(0, 1) or seen(1, 0) or seen(0.7, 0.7):
+                        bare += 1
+                        if bare <= 3:
+                            out.append((block, round(x / M, 2), round(y / M, 2)))
+            if bare:
+                out.append((block, "spots", bare))
         return out
 
     def finish(self):

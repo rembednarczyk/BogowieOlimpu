@@ -53,11 +53,14 @@ def shed(b, rng):
     for xx, out in ((x0, 1), (x1, -1)):
         w = D.Wall(xx, y0 + T, 0.85, "y", 0.0, FRONT_H, T, outward=out)
         D.brick_wall(b, w, rng, part="stone", block=(0.45, 0.28), stage=(0.08, 0.5))
+    # The floor under the lean-to (owner 2026-12-01: every open workshop has one), out to the posts' line.
+    D.workshop_floor(b, x0, y0 + T, x1, y1, rng, skip=lambda x, y: y < y0 + T + 0.85 and (x < x0 + T or x > x1 - T))
+    F = D.FLOOR
     for px in POSTS:
-        b.prop("lean-to post %.2f" % px, t(px - 0.07), t(y1 - 0.15), 0, t(px + 0.07), t(y1 - 0.01), t(FRONT_H - 0.12))
-        b.log((t(px), t(y1 - 0.08), 0), (t(px), t(y1 - 0.08), t(FRONT_H - 0.11)), t(0.065), sides=8 if b.detail else 4,
+        b.prop("lean-to post %.2f" % px, t(px - 0.07), t(y1 - 0.15), t(F), t(px + 0.07), t(y1 - 0.01), t(FRONT_H - 0.12))
+        b.log((t(px), t(y1 - 0.08), t(F)), (t(px), t(y1 - 0.08), t(FRONT_H - 0.11)), t(0.065), sides=8 if b.detail else 4,
               stage=0.5, tint=0.4)
-        b.cbox(t(px - 0.12), t(y1 - 0.2), 0, t(0.24), t(0.24), t(0.08), t(0.015), "stone", stage=0.45, tint=0.5)
+        b.cbox(t(px - 0.12), t(y1 - 0.2), t(F), t(0.24), t(0.24), t(0.08), t(0.015), "stone", stage=0.45, tint=0.5)
     b.prop("lean-to beam", t(x0 + T), t(y1 - 0.15), t(FRONT_H - 0.12), t(x1 - T), t(y1 - 0.01), t(FRONT_H))
     b.log((t(x0 + T), t(y1 - 0.08), t(FRONT_H - 0.06)), (t(x1 - T), t(y1 - 0.08), t(FRONT_H - 0.06)), t(0.06),
           sides=8 if b.detail else 4, stage=0.55, tint=0.45)
@@ -310,7 +313,8 @@ def story(b, rng, name):
 
 def build(b, rng, story_name):
     shed(b, rng)
-    workshop(b, rng)
+    with b.raised(t(D.FLOOR)):  # the table and the banker on the lean-to's floor
+        workshop(b, rng)
     statue(b, rng)
     stock(b, rng)
     finished(b, rng)
@@ -322,7 +326,7 @@ def build(b, rng, story_name):
         return
     from mathutils import Matrix, Vector
     kx, ky = BANKER
-    pivot = Vector((t(kx + 0.32), -t(ky), t(0.86)))
+    pivot = Vector((t(kx + 0.32), -t(ky), t(0.86 + D.FLOOR)))
 
     def pose(time):
         tt = time % 0.5  # eight light blows a loop: chasing, not hewing

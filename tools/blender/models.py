@@ -1649,6 +1649,7 @@ def main():
                     fspots = {}
                     print("FILMS", name, json.dumps(b.solid_paint(where=fspots), sort_keys=True),
                           json.dumps({k: v[:4] for k, v in fspots.items()}) if os.environ.get("BO_AUDIT") == "2" else "")
+                    print("FLOOR", name, json.dumps(b.bare_ground()))
                     spots = {}
                     print("COATS", name, json.dumps(b.unlaid_coats(where=spots), sort_keys=True),
                           json.dumps({k: v[:4] for k, v in spots.items()}) if os.environ.get("BO_AUDIT") == "2" else "")
@@ -1660,6 +1661,9 @@ def main():
             bare = b.unlaid_coats(where=(spots := {})) if detail else {}
             if bare:
                 raise ValueError("%s: coats laid on nothing (STYL-BUDOWLI ch. 12 point 8a): %s at %s" % (name, bare, spots))
+            ground = b.bare_ground() if detail else []
+            if ground:  # bare earth under an open roof (owner 2026-12-01; STYL-BUDOWLI ch. 3 point 5a)
+                raise ValueError("%s: bare ground under an open roof, lay a floor (STYL-BUDOWLI ch. 3 point 5a): %s" % (name, ground))
             films = b.solid_paint(where=(fspots := {})) if detail else {}
             if films:  # paint made of wood or metal: a thin skin lying on another piece (B-036)
                 raise ValueError("%s: paint made of a solid material (STYL-BUDOWLI ch. 12 point 8a): %s at %s" % (name, films, fspots))

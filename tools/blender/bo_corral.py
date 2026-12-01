@@ -329,7 +329,9 @@ def pen(b, rng):
     for xx in (gx0 - 0.1, gx0 - gl * 0.5, gx0 - gl + 0.02):
         b.log((t(xx), t(y1 - T - 0.16), t(0.18)), (t(xx), t(y1 - T - 0.16), t(1.18)), t(0.028), sides=5, stage=0.55,
               tint=0.45)
-    # The lean-to over the manger, from the back wall down to two posts.
+    # The lean-to over the manger, from the back wall down to two posts; under it the pen's packed earth and straw,
+    # where the cattle stand (no flags: STYL-BUDOWLI ch. 3 point 5a, the exception).
+    b.earth(x0 + T, y0 + T, x1 - T, y1, "zagroda bydła: ubita ziemia ze ściółką pod daszkiem nad żłobem")
     ly = y0 + T + 1.0
     for px in POSTS:
         b.prop("lean-to post %.2f" % px, t(px - 0.06), t(ly - 0.08), 0, t(px + 0.06), t(ly + 0.04), t(1.83))
@@ -407,10 +409,13 @@ def shade(b, rng):
     from it in the shade, one a load waiting for the cart (up to 5: slot 0 loads 1-4, slot 1 the fifth;
     data/production.json storage_loads)."""
     x0, x1, y0, y1 = SHADE
+    # The floor under the lean-to (owner 2026-12-01: every open roof over work has one): flags the meat hangs over.
+    D.workshop_floor(b, x0, y0, x1, y1, rng)
+    F = D.FLOOR
     for xx in (x0 + 0.08, x1 - 0.08):
         for yy, hh in ((y0 + 0.08, 1.9), (y1 - 0.08, 2.22)):  # under the slope (2.3 at its edge, bowed lower)
-            b.prop("shade post %.1f %.1f" % (xx, yy), t(xx - 0.06), t(yy - 0.06), 0, t(xx + 0.06), t(yy + 0.06), t(hh))
-            b.log((t(xx), t(yy), 0), (t(xx), t(yy), t(hh)), t(0.05), sides=7 if b.detail else 4, stage=0.5, tint=0.4)
+            b.prop("shade post %.1f %.1f" % (xx, yy), t(xx - 0.06), t(yy - 0.06), t(F), t(xx + 0.06), t(yy + 0.06), t(hh))
+            b.log((t(xx), t(yy), t(F)), (t(xx), t(yy), t(hh)), t(0.05), sides=7 if b.detail else 4, stage=0.5, tint=0.4)
     D.shed_roof(b, x0, y0, x1 - x0, y1 - y0, 1.9, 2.3, rng, falls="n", overhang=0.12, gable="wood", tiles="roof_tile")
     bm = y1 - 0.08  # the beam between the two front posts, pegged into them
     b.prop("meat beam", t(x0 + 0.14), t(bm - 0.05), t(1.55), t(x1 - 0.14), t(bm + 0.05), t(1.65))

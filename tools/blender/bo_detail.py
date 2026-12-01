@@ -370,6 +370,18 @@ def _on_roof(fn):
 
 ROOF_BED = 0.11  # a tiled roof's covering lies this much over the walls' tops (a wall plate and the bed): its pans'
 # troughs reach 11 cm under the slope's line (owner 2026-11-30: the walls' tops and the beams showed in every trough)
+FLOOR = 0.12  # a workshop's floor under an open roof: flags 75 % of a stone's 14 cm (R-019; STYL-BUDOWLI ch. 3 point 5a)
+
+
+def workshop_floor(b, x0, y0, x1, y1, rng, skip=None):
+    """The floor under an open roof (owner 2026-12-01: "dopilnuj, że każdy tego typu budynek ma posadzkę"):
+    irregular stone flags on a bed of mortar, top at FLOOR, the same as the armory's (bo_garden.irregular_paving).
+    What stands under the roof is built inside `b.raised(t(FLOOR))`."""
+    import bo_garden
+    bo_garden.irregular_paving(b, x0, y0, x1, y1, FLOOR, random.Random(b.name.replace("_lod1", "") + " floor"),
+                               skip=skip, parts=("stone",))
+
+
 ROOF_STEEP = 1.4  # the town's style (R-018): gable roofs a good deal steeper than the plans' rise
 EAVE = 0.34  # the gable roofs' eaves (owner, 2026-11-28: deep, with a strong shadow under them)
 

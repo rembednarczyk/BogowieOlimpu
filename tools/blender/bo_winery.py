@@ -171,7 +171,8 @@ STORIES = {"dolia": "dolia: cztery dzbany na wino zakopane po bark, zapieczętow
 def build(b, rng, story_name, room):
     PR.hall(b, rng, room)
     PR.lean_to(b, rng)
-    treading(b, rng)
+    with b.raised(t(D.FLOOR)):  # the basin, the must vat and the bar on the lean-to's floor
+        treading(b, rng)
     ferment(b, rng)
     stock(b, rng)
     story(b, rng, story_name)
@@ -193,7 +194,7 @@ def build(b, rng, story_name, room):
             sink = 0.03 * max(0.0, math.sin(2 * math.pi * ph))
             out[2 + k] = Matrix.Translation((0.0, 0.0, -t(sink)))
         sway = 0.06 * math.sin(4 * math.pi * tt)  # the ropes swing from the bar as the treaders lean on them
-        pivot = Vector((0.0, -t(by), t(bz)))
+        pivot = Vector((0.0, -t(by), t(bz + D.FLOOR)))
         out[4] = Matrix.Translation(pivot) @ Matrix.Rotation(sway, 4, "X") @ Matrix.Translation(-pivot)
         return out
     b.loop_anim = (PERIOD, pose)
