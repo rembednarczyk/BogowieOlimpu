@@ -1662,6 +1662,10 @@ def main():
                         print("FILMS", name, json.dumps(b.solid_paint(where=fspots), sort_keys=True),
                               json.dumps({k: v[:4] for k, v in fspots.items()}) if os.environ.get("BO_AUDIT") == "2" else "")
                         print("FLOOR", name, json.dumps(b.bare_ground()))
+                    if os.environ.get("BO_AUDIT") == "3":  # the plan of what stands where (metres): to place new props
+                        for pn, pa in b.props + [(n_, a_) for n_, a_, _ in b.solids]:
+                            print("  BOX %-28s x %.2f-%.2f y %.2f-%.2f z %.2f-%.2f" % (pn[:28], pa[0] / A.M, pa[3] / A.M, pa[1] / A.M,
+                                                                                     pa[4] / A.M, pa[2] / A.M, pa[5] / A.M))
                         spots = {}
                         print("COATS", name, json.dumps(b.unlaid_coats(where=spots), sort_keys=True),
                               json.dumps({k: v[:4] for k, v in spots.items()}) if os.environ.get("BO_AUDIT") == "2" else "")

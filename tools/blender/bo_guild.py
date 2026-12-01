@@ -17,9 +17,13 @@ rack by the door, west of it; the story south-east of the path.
 import math
 import random
 
+import bmesh
+
+import bo_asset as A
 import bo_detail as D
 import bo_growers as GR
 import bo_sculpt as K
+import bo_tools as TL
 from bo_detail import t
 from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
@@ -144,24 +148,84 @@ def stock(b, rng):
 
 @D.finishing  # what is brought in comes last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def tools(b, rng):
-    """The tool rack against the hall's south wall, west of the door: mallets, chisels, a plumb line, a set square."""
-    y0 = HALL[1] + HALL[3] + 0.08  # clear of the footing
-    b.prop("tool rack", t(0.4), t(y0), 0, t(0.95), t(y0 + 0.18), t(1.3))
-    for xx in (0.45, 0.9):
-        b.box(t(xx - 0.025), t(y0 + 0.02), 0, t(0.05), t(0.05), t(1.25), "dark_wood", stage=0.9)
-    for zz in (0.55, 1.1):
-        b.box(t(0.42), t(y0 + 0.02), t(zz), t(0.51), t(0.05), t(0.04), "dark_wood", stage=0.9)
-    if b.detail:
-        for k in range(4):  # mallets and chisels hung on the rails
-            x = 0.52 + k * 0.11
-            if k % 2 == 0:
-                b.log((t(x), t(y0 + 0.08), t(1.1)), (t(x), t(y0 + 0.08), t(0.82)), t(0.012), sides=6, stage=0.92)
-                b.lathe(t(x), t(y0 + 0.08), t(0.72), [(t(0.0), 0), (t(0.04), t(0.01)), (t(0.045), t(0.05)), (t(0.04), t(0.1)),
-                                                     (t(0.0), t(0.11))], "wood", sides=8, stage=0.92, tint=0.4)
-            else:
-                b.box(t(x - 0.008), t(y0 + 0.07), t(0.78), t(0.016), t(0.016), t(0.32), "iron", stage=0.92)
-        b.tube_path([(t(0.88), t(y0 + 0.08), t(0.55)), (t(0.88), t(y0 + 0.08), t(0.3))], t(0.004), "rope", sides=4, stage=0.93)
-        b.lathe(t(0.88), t(y0 + 0.08), t(0.22), [(t(0.0), 0), (t(0.03), t(0.04)), (t(0.0), t(0.08))], "bronze", sides=8, stage=0.93)
+    """The tool rack against the hall's south wall, west of the door: a saw, an adze, a plumb line, a chisel, a set
+    square (ch. 43)."""
+    TL.tool_rack(b, 0.675, HALL[1] + HALL[3] + 0.08, 0.0, "x", 1, "builder", width=0.55)
+
+def _gable(b, x, y, hw, z0, rise, depth, part, stage, tint):
+    """A triangular block across the roof's end (a pediment or its blue field): `x` its face, `depth` back from it (plot
+    metres; negative depth runs west), `hw` half its base along y, `rise` its peak over `z0`."""
+    tri = [(-hw, z0), (hw, z0), (0.0, z0 + rise)]
+    a = [b.bm.verts.new((t(x), -t(y + yy), t(zz))) for yy, zz in tri]
+    c = [b.bm.verts.new((t(x + depth), -t(y + yy), t(zz))) for yy, zz in tri]
+    faces = [b.bm.faces.new(a), b.bm.faces.new(list(reversed(c)))]
+    for k in range(3):
+        faces.append(b.bm.faces.new((a[(k + 1) % 3], a[k], c[k], c[(k + 1) % 3])))
+    bmesh.ops.recalc_face_normals(b.bm, faces=faces)
+    b._tag(faces, part, stage, False, False, A.STILL, (0, 0), tint)
+
+
+def temple_model(b, mx, my, z):
+    """A Doric temple at 1:40 on the table: three steps, a peristyle of six by nine columns round the cella, the
+    architrave, a frieze of blue triglyphs, the cornice, the pediments with blue fields, a terracotta roof with its ridge
+    and acroteria. Wood whitened with gesso (plaster, a coat: thin mouldings keep their size, B-036/R-019), the triglyphs and
+    the pediments' fields painted blue."""
+    b.prop("temple model", t(mx - 0.4), t(my - 0.26), t(z), t(mx + 0.4), t(my + 0.26), t(z + 0.42))
+    zz = z
+    for k, (hl, hw) in enumerate(((0.39, 0.25), (0.37, 0.23), (0.35, 0.21))):  # the steps
+        b.box(t(mx - hl), t(my - hw), t(zz), t(2 * hl), t(2 * hw), t(0.02), "plaster", stage=0.92, tint=0.5 + 0.05 * k)
+        zz += 0.02
+    col_h, cx, cy = 0.17, 0.31, 0.18
+    xs = [-cx + 2 * cx * i / 8 for i in range(9)]
+    ys = [-cy + 2 * cy * i / 5 for i in range(6)]
+    ring = [(x, -cy) for x in xs] + [(x, cy) for x in xs] + [(xs[0], y) for y in ys[1:-1]] + [(xs[-1], y) for y in ys[1:-1]]
+    if not b.detail:
+        ring = [(x, y) for x, y in ring if (x in (xs[0], xs[4], xs[-1])) or (y in (ys[0], ys[-1]) and x in (xs[0], xs[-1]))]
+    for x, y in ring:  # the shafts, the capitals' abaci
+        b.column(t(mx + x), t(my + y), t(zz), t(0.016), t(col_h - 0.01), "plaster", sides=10 if b.detail else 4, stage=0.92,
+                 tint=0.6)
+        if b.detail:
+            b.box(t(mx + x - 0.022), t(my + y - 0.022), t(zz + col_h - 0.01), t(0.044), t(0.044), t(0.01), "plaster",
+                  stage=0.93, tint=0.55)
+    b.box(t(mx - 0.22), t(my - 0.11), t(zz), t(0.44), t(0.22), t(col_h), "plaster", stage=0.92, tint=0.45)  # the cella
+    zz += col_h
+    b.box(t(mx - 0.33), t(my - 0.2), t(zz), t(0.66), t(0.4), t(0.024), "plaster", stage=0.93, tint=0.55)  # the architrave
+    zz += 0.024
+    b.box(t(mx - 0.325), t(my - 0.195), t(zz), t(0.65), t(0.39), t(0.026), "plaster", stage=0.93, tint=0.6)  # the frieze
+    if b.detail:  # the triglyphs: one over each column, one between
+        for i in range(17):
+            x = -cx + cx * i / 8
+            for s in (-1, 1):
+                b.box(t(mx + x - 0.006), t(my + s * 0.195 - 0.002), t(zz + 0.002), t(0.012), t(0.004), t(0.022), "blue_paint",
+                      stage=0.94)
+        for i in range(11):
+            y = -cy + cy * i / 5
+            for s in (-1, 1):
+                b.box(t(mx + s * 0.325 - 0.002), t(my + y - 0.006), t(zz + 0.002), t(0.004), t(0.012), t(0.022), "blue_paint",
+                      stage=0.94)
+    zz += 0.026
+    b.box(t(mx - 0.345), t(my - 0.215), t(zz), t(0.69), t(0.43), t(0.012), "plaster", stage=0.93, tint=0.65)  # the cornice
+    zz += 0.012
+    rise, hw = 0.055, 0.215
+    for s in (-1, 1):  # the pediments: the white raking frame and the blue field set back in it
+        _gable(b, mx + s * 0.335, my, hw - 0.005, zz, rise, -s * 0.012, "plaster", 0.94, 0.6)
+        if b.detail:
+            _gable(b, mx + s * 0.337, my, hw - 0.03, zz + 0.006, rise - 0.025, -s * 0.004, "blue_paint", 0.95, 0.5)
+    slope = math.hypot(hw + 0.01, rise)
+    for s in (-1, 1):  # the roof's two slopes of terracotta, a little over the pediments' ends
+        b.obox((t(mx), t(my + s * (hw + 0.01) / 2), t(zz + rise / 2 + 0.006)), (t(0.355), 0, 0),
+               (0, t(-s * (hw + 0.01) / 2), t(rise / 2)), (0, t(s * 0.006 * rise / slope), t(0.006 * (hw + 0.01) / slope)),
+               "roof_tile", stage=0.95, tint=0.5)
+    b.box(t(mx - 0.355), t(my - 0.008), t(zz + rise - 0.002), t(0.71), t(0.016), t(0.012), "roof_tile", stage=0.95,
+          tint=0.35)  # the ridge
+    if b.detail:  # the acroteria: a palmette at the peaks, a block at the corners
+        for s in (-1, 1):
+            b.box(t(mx + s * 0.34 - 0.006), t(my - 0.014), t(zz + rise + 0.008), t(0.012), t(0.028), t(0.03), "plaster",
+                  stage=0.95, tint=0.7)
+            for e in (-1, 1):
+                b.box(t(mx + s * 0.34 - 0.008), t(my + e * 0.205 - 0.008), t(zz), t(0.016), t(0.016), t(0.018), "plaster",
+                      stage=0.95, tint=0.7)
+
 
 
 @makes("reed")
@@ -192,18 +256,8 @@ def story(b, rng, name):
                   stage=0.94)
         b.box(t(sx + 0.25), t(sy - 0.22), t(z), t(0.18), t(0.02), t(0.012), "wood", stage=0.94)  # the set square
         b.box(t(sx + 0.25), t(sy - 0.22), t(z), t(0.02), t(0.12), t(0.012), "wood", stage=0.94)
-    elif name == "model":  # a wooden model of a temple: its steps, six columns a front, the roof and pediments
-        mx, my = sx, sy
-        b.prop("temple model", t(mx - 0.4), t(my - 0.26), t(z), t(mx + 0.4), t(my + 0.26), t(z + 0.42))
-        b.box(t(mx - 0.38), t(my - 0.24), t(z), t(0.76), t(0.48), t(0.05), "wood", stage=0.92, tint=0.6)
-        for i in range(6):
-            for yy in (-0.18, 0.18):
-                b.column(t(mx - 0.3 + i * 0.12), t(my + yy), t(z + 0.05), t(0.018), t(0.22), "wood", sides=8 if b.detail else 4,
-                         stage=0.92)
-        b.box(t(mx - 0.35), t(my - 0.22), t(z + 0.27), t(0.7), t(0.44), t(0.04), "wood", stage=0.93, tint=0.6)
-        for s in (-1, 1):  # the two slopes of the roof, painted terracotta
-            b.obox((t(mx), t(my + s * 0.11), t(z + 0.355)), (t(0.37), 0, 0), (0, t(s * 0.12), t(0.045)),
-                   (0, t(-s * 0.0035), t(0.008)), "roof_tile", stage=0.94, tint=0.5)
+    elif name == "model":  # a painted model of a Doric temple (owner 2026-12-01: "popraw model świątyni w 41")
+        temple_model(b, sx, sy, z)
     else:  # tools: a block of stone with a lewis in its top, a basket of wedges, a mallet laid on the block
         b.prop("block", t(sx - 0.35), t(sy - 0.3), 0, t(sx + 0.35), t(sy + 0.3), t(0.62))
         b.cbox(t(sx - 0.33), t(sy - 0.28), 0, t(0.66), t(0.56), t(0.5), t(0.02), "marble", stage=0.9, tint=0.6)

@@ -27,6 +27,7 @@ import random
 
 import bo_detail as D
 import bo_sculpt as K
+import bo_tools as TL
 from bo_detail import t
 from bo_garden import _slab
 import bo_asset as A  # noqa: E402
@@ -950,11 +951,11 @@ def _goods_armor(b, rng, g):
         spot = g.put((0.42, 0.42, 1.2, 1.44), 0.25)
         if spot:  # an anvil on a stump, a hammer leant on it
             x, y = spot
-            b.prop("anvil", t(x - 0.17), t(y - 0.17), t(Z0), t(x + 0.17), t(y + 0.17), t(Z0 + 0.7))
+            b.prop("anvil", t(x - 0.17), t(y - 0.17), t(Z0), t(x + 0.17), t(y + 0.27), t(Z0 + 0.7))
             b.log((t(x), t(y), t(Z0)), (t(x), t(y), t(Z0 + 0.45)), t(0.17), sides=10 if b.detail else 6, stage=0.95)
             b.box(t(x - 0.14), t(y - 0.07), t(Z0 + 0.45), t(0.28), t(0.14), t(0.14), "iron", stage=0.95, tint=0.4)
-            b.box(t(x - 0.02), t(y + 0.1), t(Z0), t(0.04), t(0.04), t(0.5), "wood", stage=0.95)
-            b.box(t(x - 0.05), t(y + 0.08), t(Z0 + 0.48), t(0.1), t(0.08), t(0.06), "iron", stage=0.95)
+            TL.smith_hammer(b, (x + 0.068, y + 0.24, Z0 + 0.026), (1, 0, 0), (0, -0.07, 0.4), scale=0.85,
+                            haft_len=0.4)  # its head on the ground, its haft leant on the stump
 
 
 # Hay (owner, 2026-11-29: "fix the hay at the horse stall"): loose and stalky, as hay is.
