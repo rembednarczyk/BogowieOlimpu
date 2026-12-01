@@ -70,6 +70,7 @@ def hut(b, rng, wall):
         yy += 0.45
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def log_pile(b, rng):
     """The logs the lumberjacks brought, with their bark, along x on two bearers: four below, three on them; two a
     trip of 25 units (slot 0 trips 1-2 the lower ones), the third trip the three above."""
@@ -131,6 +132,7 @@ def saw_bench(b, rng):
             b.cbox(t(cx), t(cy), 0, t(s), t(s * 0.6), t(0.012), t(0.003), "lath", stage=0.96, tint=g.uniform(0.4, 0.8))
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 @makes("wood")
 def stock(b, rng):
     """The sawn timber waiting for the cart south of the trestles: a load a stack of three beams on three across,
@@ -150,11 +152,13 @@ def stock(b, rng):
     b.store = None
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def firewood(b, rng):
     """East of the path, along the east edge: firewood split from the offcuts, the chopping block and its axe."""
     D.woodpile(b, 3.4, 2.05, rng, along_x=False, length=0.95, depth=0.42, height=0.5, name="firewood")
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 @makes("plant")
 def story(b, rng, name):
     """The south-west corner (x 0.1-1.45, y 2.95-3.95)."""

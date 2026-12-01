@@ -168,6 +168,7 @@ def ore_lump(b, x, y, z, s, g, out):
                tint=g.uniform(0.3, 0.9))
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 @makes("reed")
 def ore(b, rng):
     """The ore the miners brought: a reed basket heaped with lumps of copper ore, rock crusted green, a trip (slot
@@ -477,6 +478,7 @@ def ingot(b, cx, cy, z, along_x, tint, part="bronze", th=0.05):
     b._tag(faces, part, 0.97, False, False, STILL, (0, 0), tint)
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def stock(b, rng):
     """The bronze waiting for the cart: a load three ingots stacked crosswise, two by two (slot 1, loads 1-4)."""
     x0, y0 = STOCK
@@ -491,6 +493,7 @@ def stock(b, rng):
     b.store = None
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def charcoal(b, rng):
     """East of the path: the charcoal heaped for the furnace, lump on lump, a basket of it by the heap."""
     b.prop("charcoal", t(3.33), t(2.18), 0, t(3.97), t(2.82), t(0.48))
@@ -510,6 +513,7 @@ def charcoal(b, rng):
             heap(b, 3.66, 3.39, 0.19, 0.11, 0.2, 40, (0.03, 0.08), charcoal_lump, "basket", core=0.0)
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def story(b, rng, name):
     """South of the furnace, between the bronze and the path (x 1.45-2.45, y 2.95-3.95)."""
     if name == "tripod":  # a bronze tripod with its cauldron on a low stone plinth, a votive on show

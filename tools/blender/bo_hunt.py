@@ -329,6 +329,7 @@ def handcart(b, u0, u1, v0, v1, zb=0.34, along="x", shaft_end=2.55, bed="hay", n
         b.prop("wheel %d" % int(vv * 100), t(px0), t(py0), t(0.03), t(px1), t(py1), t(0.66))  # on its axle under the bed
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 @makes("food", "straw")
 def meat_cart(b, rng, prey="boar"):
     """The meat waiting to be carried off (owner 2026-11-29; the reference's overlay of waiting meat): a two-wheeled
@@ -357,6 +358,7 @@ def meat_cart(b, rng, prey="boar"):
 @makes("hide", "water")
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def story(b, rng, name, prey="boar"):
     """The story's big thing east of the lodge (x 2.95-3.95, y 0.35-2.3), the east window (y 1.1-1.5 m, from 1.25 m
     up) clear."""

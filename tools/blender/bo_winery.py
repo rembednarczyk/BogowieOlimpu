@@ -108,6 +108,7 @@ def ferment(b, rng):
     b.loop = None
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def stock(b, rng):
     """West of the path: a basket of grapes for each load waiting to be trodden (up to 3, data/production.json
     input_capacity: slot 0) and a purple-slipped amphora of wine for each load waiting for the cart (up to 4: slot 1)."""
@@ -122,6 +123,7 @@ def stock(b, rng):
     b.store = None
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def story(b, rng, name):
     """The south-east corner (x 2.95-3.85, y 2.5-3.9): "dolia" the wine laid down in jars sunk to their shoulders in
     the ground, their lids sealed; "raisins" bunches drying on reed mats on a trestle; "dionysus" a small altar of the

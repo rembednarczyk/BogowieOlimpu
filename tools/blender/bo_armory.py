@@ -172,6 +172,7 @@ def anvil(b, rng):
         b.box(t(ax - 0.03), t(ay - 0.03), t(FACE_Z + 0.012), t(0.06), t(0.06), t(0.1), "iron", stage=0.95)
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def stock(b, rng):
     """The bronze brought for the work: three ox-hide ingots stacked crosswise a load (slot 0, 1-3)."""
     code = __import__("bo_goods").code("bronze")
@@ -184,6 +185,7 @@ def stock(b, rng):
     b.store = None
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 @makes("cloth", "hide")
 def armour(b, rng):
     """The finished armour waiting for the cart: a load a Corinthian helmet with its crest on a low post and a
@@ -214,6 +216,7 @@ def trough(b, rng):
     b.box(t(x0 + w), t(y0 + w), t(f + 0.14), t(x1 - x0 - 2 * w), t(y1 - y0 - 2 * w), t(0.28), "water", stage=0.95)
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 @makes("cloth", "hide")
 def story(b, rng, name):
     """In the west of the yard (x 0.3-1.2, y 2.95-3.95), out of the way of the anvil seen from the road."""

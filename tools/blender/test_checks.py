@@ -332,5 +332,41 @@ if lean_to(False, earth=True):
     failures.append("a lean-to over a pen left bare on purpose: expected nothing")
 if lean_to(False, tower=True):
     failures.append("a lookout's posts on a tower: expected nothing")
+
+
+# Goods and the story come last when a building is built (ch. 3 point 13; the audit of 2026-12-01 found none of
+# the 18 building modules marking them): every function that lays goods (`b.store`) or a story is under finishing.
+def unfinished_goods():
+    import importlib
+    import inspect
+    import re
+    import bo_detail
+    mark = bo_detail.finishing(lambda b: None).__code__
+    parts = {"bo_corral": {"shade"}, "bo_fishery": {"boats"}, "bo_masonry": {"block"}, "bo_mint": {"striking"}}  # the
+    # building's own or its work's: the meat's lean-to, the boats, the block being sawn, the striking bench
+    out = []
+    for name in ("bo_armory", "bo_carding", "bo_corral", "bo_dairy", "bo_fishery", "bo_foundry", "bo_growers", "bo_hunt",
+                 "bo_infirmary", "bo_masonry", "bo_mint", "bo_orchard", "bo_press", "bo_sculptor", "bo_timber",
+                 "bo_watch", "bo_winery", "bo_works"):
+        mod = importlib.import_module(name)
+        for fname, fn in vars(mod).items():
+            if not inspect.isfunction(fn) or fn.__module__ != name or fname in parts.get(name, ()):
+                continue
+            inner = inspect.unwrap(fn)
+            if not (fname == "story" or "b.store = (" in inspect.getsource(inner)):
+                continue
+            chain, f = [], fn
+            while True:
+                chain.append(f.__code__)
+                if not hasattr(f, "__wrapped__"):
+                    break
+                f = f.__wrapped__
+            if mark not in chain:
+                out.append(name + "." + fname)
+    return out
+
+
+if unfinished_goods():
+    failures.append("goods or a story not under finishing: %s" % unfinished_goods())
 print("\n".join(failures) or "test_checks: all passed")
 sys.exit(1 if failures else 0)

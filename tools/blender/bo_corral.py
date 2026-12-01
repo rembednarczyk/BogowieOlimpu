@@ -450,6 +450,7 @@ def block(b, rng):
     b.loop = None
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 @makes("hide", "food", "plant")
 def story(b, rng, name):
     """The south-east corner (x 5.5-7.9, y 5.6-7.9): "hera" an altar of the goddess of the herds' corral with a clay

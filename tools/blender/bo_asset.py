@@ -1221,11 +1221,12 @@ class Builder:
         straw. bare_ground leaves it out; the models' list of these is STYL-BUDOWLI ch. 3 point 5a."""
         self.earths.append((x0 * M, y0 * M, x1 * M, y1 * M, why))
 
-    POSTS = ("post", "column")  # words in the names of props or solids that may hold up an open roof
+    POSTS = ("post", "column", "lean-to post", "shade post")  # how the names of what holds up an open roof begin:
+    # not a well sweep's, a crane's, a gate's, a rail's or a rack's post
 
     def bare_ground(self, step=0.05, eye=0.15):
         """Bare ground under an open roof (owner 2026-12-01: "dopilnuj, że każdy tego typu budynek ma posadzkę"):
-        a roof is open when posts or columns hold it (a prop or a solid named with one of POSTS, standing in its
+        a roof is open when posts or columns hold it (a prop or a solid whose name begins with one of POSTS, standing in its
         plan from at most 0.6 m over the ground to within 0.8 m of its eave); its floor is the plan of those posts and of the walls
         holding the roof (meeting its plan, up to its eave), clipped to that plan. A spot of that floor the camera sees (a straight run to the
         south, the east or the south-east at `eye` tiles up meets no wall before it leaves the floor) must lie under
@@ -1246,7 +1247,8 @@ class Builder:
             def meets(a, e=0.1):  # within 20 cm: a lean-to's high edge stops short of the wall it leans on
                 return a[0] < rx1 + e and a[3] > rx0 - e and a[1] < ry1 + e and a[4] > ry0 - e
             named = [(n, a) for n, a in self.props] + [(n, a) for n, a, _ in self.solids]
-            posts = [a for n, a in named if any(w in n.split() for w in self.POSTS) and within(a) and a[5] >= eave - 0.4
+            posts = [a for n, a in named if any(n == w or n.startswith(w + " ") for w in self.POSTS) and within(a)
+                     and a[5] >= eave - 0.4
                      and a[2] <= 0.3]  # standing near the ground: not a lookout's posts on a tower
             if not posts:
                 continue

@@ -311,6 +311,7 @@ def table(b, rng):
                     tint=0.9)
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def stock(b, rng):
     """West of the path: a rack of two shelves, a pair of cheese wheels on straw for each load waiting for the cart
     (up to 5: slot 0 loads 1-4 on the lower shelf, slot 1 the fifth on the upper; data/production.json
@@ -336,6 +337,7 @@ def stock(b, rng):
     b.store = None
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 @makes("milk", "food", "reed", "cloth", "plant", "straw")
 def story(b, rng, name):
     """The south-east corner (x 3.0-3.9, y 3.05-3.9): "whey" curd hung in cloth bags from a pole over a tub, dripping;

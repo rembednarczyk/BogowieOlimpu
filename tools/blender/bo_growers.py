@@ -83,6 +83,7 @@ def basket(b, cx, cy, rng, name, fruit):
             bunch(b, bx, by, 0.24 + (0.04 if r == 0 else 0.0), 0.12, "grape", g)
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def baskets(b, rng):
     """One basket for each load waiting (up to 5 of each, data/production.json storage_loads_each): olives west of
     the path (slot 0 loads 1-4, slot 1 the fifth), grapes east of it (slot 2 loads 1-4, slot 3 the fifth)."""
@@ -219,6 +220,7 @@ def kantharos(b, x, y, z, s=1.0):
                      (t(x + side * 0.06 * s), t(y), t(z + 0.07 * s))], t(0.006 * s), "bronze", sides=5, stage=0.95)
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def story(b, rng, name):
     """North of the sieve (x 2.8-3.85, y 0.4-2.4): "athena" her altar with her owl and a wreath of olive leaves, a jar
     of oil; "dionysus" his altar with his cup, grapes, ivy, his staff leant on it, a water jar; "pruning" a rack of pruning hooks,

@@ -83,6 +83,7 @@ def crate(b, x0, y0, z0, rng, name, full=True, prop=True):
                 orange(b, ox, oy, z0 + H - 0.1 + layer * 0.055 + g.uniform(-0.005, 0.01), r, rng=g)
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def crates(b, rng):
     """One crate of oranges for each load waiting (up to 5, data/production.json), west of the path: two on the
     ground, two set on them a little askew, the fifth further on (slot 0 loads 1-4, slot 1 the fifth)."""
@@ -266,6 +267,7 @@ def orange_tree(b, rng):
     b.scaffold(height=t(2.4))
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def story(b, rng, name):
     """East of the house (x 2.8-3.85 m): "hera" her altar and a young tree in a pot; "nursery" saplings in pots on a
     bench, stakes, a water jar; "cart" a handcart with crates and a stack of empty ones."""

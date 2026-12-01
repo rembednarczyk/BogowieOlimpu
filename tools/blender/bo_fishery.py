@@ -404,6 +404,7 @@ def boats(b, rng):
     b.store = None
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 @makes("food")
 def catch(b, rng):
     """Baskets of fish on the jetty while a load waits (slot 2): each full and heaped, fish lying every way."""
@@ -459,6 +460,7 @@ def drying_net(b, rng):
     b.loop_allow = ("net poles",)
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def story(b, rng, name):
     """The story's big thing east of the hut (x 2.75-3.6, y 1.15-3.85), the hut's east window (y 2.69-3.04 m)
     clear."""
@@ -690,6 +692,7 @@ def _place_since(b, mark, matrix):
         v.co = matrix @ v.co
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def urchin_catch(b, rng):
     """Baskets of urchins on the quay for the loads waiting (up to 5, data/production.json): slot 0 loads 1-4,
     slot 1 the fifth (boot.gd urchin_slots)."""

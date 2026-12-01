@@ -234,6 +234,7 @@ def mill(b, rng):
     b.loop_allow = ("mill", "press beam", "press beam end", "weight", "press stack", "pier")
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def stock(b, rng):
     """West of the path: a basket of olives for each load waiting to be pressed (up to 3, data/production.json
     input_capacity: slot 0) and an amphora of oil for each load waiting for the cart (up to 4: slot 1)."""
@@ -247,6 +248,7 @@ def stock(b, rng):
     b.store = None
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def story(b, rng, name):
     """The south-east corner (x 2.95-3.85, y 2.5-3.9): "vats" three stepped stone basins where the oil settles, a
     ladle; "pithoi" two big storage jars, one lidded, a scoop; "pomace" the pressed paste heaped to dry, cakes of it

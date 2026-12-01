@@ -1628,63 +1628,70 @@ def main():
         w, h = A.footprint(building)
         views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
-            A.reset()
-            level = int(name.split("_")[2]) if name.startswith("common_housing_") else 0
-            D.ROOF_STEEP = 1.0 if PROFILE in ("B", "C") and 1 <= level <= 5 else 1.4  # B, C: low roofs up to level 5
-            b = A.Builder(name + suffix, w, h, detail=detail)
-            b.misplaced = set()
-            fn(b, random.Random(name))  # the same bricks every run
-            # Every piece has its collision (owner, 2026-11-29): a prop, a solid or a roof holds it (Builder.uncovered).
-            # BO_AUDIT=1 lists the pieces without one instead of exporting, BO_AUDIT=2 with where they are.
-            where = {} if os.environ.get("BO_AUDIT") == "2" else None
-            loose = b.uncovered(where=where) if detail else {}
-            if os.environ.get("BO_AUDIT"):
-                if not detail:  # the far view: its materials too
-                    print("DOMAIN", name + suffix, json.dumps(sorted(b.misplaced)))
-                if detail:
-                    print("AUDIT", name, json.dumps(loose, sort_keys=True))
-                    for part, at in sorted((where or {}).items()):
-                        print("  ", part, at[:6])
-                    print("DOMAIN", name, json.dumps(sorted(b.misplaced)))
-                    fspots = {}
-                    print("FILMS", name, json.dumps(b.solid_paint(where=fspots), sort_keys=True),
-                          json.dumps({k: v[:4] for k, v in fspots.items()}) if os.environ.get("BO_AUDIT") == "2" else "")
-                    print("FLOOR", name, json.dumps(b.bare_ground()))
-                    spots = {}
-                    print("COATS", name, json.dumps(b.unlaid_coats(where=spots), sort_keys=True),
-                          json.dumps({k: v[:4] for k, v in spots.items()}) if os.environ.get("BO_AUDIT") == "2" else "")
-                continue
-            if loose:
-                raise ValueError("%s: pieces with no collision box (prop, solid or roof): %s" % (name, loose))
-            # A coat lies on something (B-036): paint, plaster, mortar or glaze with no solid piece under it is a
-            # thing given a colour, not its material (STYL-BUDOWLI ch. 12 point 8a). BO_AUDIT=1 lists them (COATS).
-            bare = b.unlaid_coats(where=(spots := {})) if detail else {}
-            if bare:
-                raise ValueError("%s: coats laid on nothing (STYL-BUDOWLI ch. 12 point 8a): %s at %s" % (name, bare, spots))
-            ground = b.bare_ground() if detail else []
-            if ground:  # bare earth under an open roof (owner 2026-12-01; STYL-BUDOWLI ch. 3 point 5a)
-                raise ValueError("%s: bare ground under an open roof, lay a floor (STYL-BUDOWLI ch. 3 point 5a): %s" % (name, ground))
-            films = b.solid_paint(where=(fspots := {})) if detail else {}
-            if films:  # paint made of wood or metal: a thin skin lying on another piece (B-036)
-                raise ValueError("%s: paint made of a solid material (STYL-BUDOWLI ch. 12 point 8a): %s at %s" % (name, films, fspots))
-            loop = b.loop_anim if detail else None
-            if loop:  # its moving parts pass through nothing that stands (bo_loop.check)
-                import bo_loop
-                clash = bo_loop.check(b)
-                if clash:
-                    raise ValueError("; ".join(clash))
-            A.export(b.finish(), out_dir / (name + suffix + ".glb"))
-            if loop:  # its work loop (R-020)
-                import bo_loop
-                b.loop_anim = loop
-                bo_loop.write(b, out_dir, name)
-            provenance[name + suffix + ".glb"] = {"building": building, "footprint": [w, h], "lod": 0 if detail else 1,
-                                                  "source": "tools/blender/models.py",
-                                                  "author": "Bogowie Olimpu (model ze skryptu)",
-                                                  "license": "własny (R-017)", "note": note}
+            try:  # BO_KEEP_GOING=1: a violation is printed (FAIL) and the run goes on (the audit of all models)
+                A.reset()
+                level = int(name.split("_")[2]) if name.startswith("common_housing_") else 0
+                D.ROOF_STEEP = 1.0 if PROFILE in ("B", "C") and 1 <= level <= 5 else 1.4  # B, C: low roofs up to level 5
+                b = A.Builder(name + suffix, w, h, detail=detail)
+                b.misplaced = set()
+                fn(b, random.Random(name))  # the same bricks every run
+                # Every piece has its collision (owner, 2026-11-29): a prop, a solid or a roof holds it (Builder.uncovered).
+                # BO_AUDIT=1 lists the pieces without one instead of exporting, BO_AUDIT=2 with where they are.
+                where = {} if os.environ.get("BO_AUDIT") == "2" else None
+                loose = b.uncovered(where=where) if detail else {}
+                if os.environ.get("BO_AUDIT"):
+                    if not detail:  # the far view: its materials too
+                        print("DOMAIN", name + suffix, json.dumps(sorted(b.misplaced)))
+                    if detail:
+                        print("AUDIT", name, json.dumps(loose, sort_keys=True))
+                        for part, at in sorted((where or {}).items()):
+                            print("  ", part, at[:6])
+                        print("DOMAIN", name, json.dumps(sorted(b.misplaced)))
+                        fspots = {}
+                        print("FILMS", name, json.dumps(b.solid_paint(where=fspots), sort_keys=True),
+                              json.dumps({k: v[:4] for k, v in fspots.items()}) if os.environ.get("BO_AUDIT") == "2" else "")
+                        print("FLOOR", name, json.dumps(b.bare_ground()))
+                        spots = {}
+                        print("COATS", name, json.dumps(b.unlaid_coats(where=spots), sort_keys=True),
+                              json.dumps({k: v[:4] for k, v in spots.items()}) if os.environ.get("BO_AUDIT") == "2" else "")
+                    continue
+                if loose:
+                    raise ValueError("%s: pieces with no collision box (prop, solid or roof): %s" % (name, loose))
+                # A coat lies on something (B-036): paint, plaster, mortar or glaze with no solid piece under it is a
+                # thing given a colour, not its material (STYL-BUDOWLI ch. 12 point 8a). BO_AUDIT=1 lists them (COATS).
+                bare = b.unlaid_coats(where=(spots := {})) if detail else {}
+                if bare:
+                    raise ValueError("%s: coats laid on nothing (STYL-BUDOWLI ch. 12 point 8a): %s at %s" % (name, bare, spots))
+                ground = b.bare_ground() if detail else []
+                if ground:  # bare earth under an open roof (owner 2026-12-01; STYL-BUDOWLI ch. 3 point 5a)
+                    raise ValueError("%s: bare ground under an open roof, lay a floor (STYL-BUDOWLI ch. 3 point 5a): %s" % (name, ground))
+                films = b.solid_paint(where=(fspots := {})) if detail else {}
+                if films:  # paint made of wood or metal: a thin skin lying on another piece (B-036)
+                    raise ValueError("%s: paint made of a solid material (STYL-BUDOWLI ch. 12 point 8a): %s at %s" % (name, films, fspots))
+                loop = b.loop_anim if detail else None
+                if loop:  # its moving parts pass through nothing that stands (bo_loop.check)
+                    import bo_loop
+                    clash = bo_loop.check(b)
+                    if clash:
+                        raise ValueError("; ".join(clash))
+                A.export(b.finish(), out_dir / (name + suffix + ".glb"))
+                if loop:  # its work loop (R-020)
+                    import bo_loop
+                    b.loop_anim = loop
+                    bo_loop.write(b, out_dir, name)
+                provenance[name + suffix + ".glb"] = {"building": building, "footprint": [w, h], "lod": 0 if detail else 1,
+                                                      "source": "tools/blender/models.py",
+                                                      "author": "Bogowie Olimpu (model ze skryptu)",
+                                                      "license": "własny (R-017)", "note": note}
+            except ValueError as e:
+                if not os.environ.get("BO_KEEP_GOING"):
+                    raise
+                print("FAIL", name + suffix, str(e).replace("\n", " ")[:600], flush=True)
         if os.environ.get("BO_AUDIT"):
             continue
         # The house of each level fallen (bo_collapse.py); a shelter by its own look (its tents differ).
+        if os.environ.get("BO_SKIP_RUINS"):  # the audit of all: ruins are not repeatable (B-031)
+            continue
         if re.fullmatch(r"common_housing_\d+", name) or re.fullmatch(r"common_housing_1_[a-z]+", name) \
                 or name in RUINED:
             A.reset()

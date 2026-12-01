@@ -35,6 +35,13 @@ Priorytet = ważność × zasięg / koszt. S1 zawsze pierwsze.
 
 ## Naprawione
 
+### B-040 [S3] Towar i historie budynków pojawiały się w czasie budowy, przed dachem
+- Status: naprawione (2026-12-01, audyt na polecenie właściciela: „sprawdź czy każdy budynek spełnia nasz przewodnik budowania”)
+- Miejsce i liczba wystąpień: 18 modułów budynków (`tools/blender/bo_armory.py`, `bo_carding.py`, `bo_corral.py`, `bo_dairy.py`, `bo_fishery.py`, `bo_foundry.py`, `bo_growers.py`, `bo_hunt.py`, `bo_infirmary.py`, `bo_masonry.py`, `bo_mint.py`, `bo_orchard.py`, `bo_press.py`, `bo_sculptor.py`, `bo_timber.py`, `bo_watch.py`, `bo_winery.py`, `bo_works.py`), 39 funkcji towaru i historii bez dekoratora `finishing` (STYL-BUDOWLI rozdz. 3 pkt 13); dekorator miały tylko domy, stragany, fontanna i blokada.
+- Dowód: towar i rekwizyty historii dostawały fazę budowy ze swojego `stage` (0,9-0,96), więc stały gotowe w czasie, gdy kładziono jeszcze dachówki (0,65-0,95); z `finishing` wchodzą w ostatnich 2,5 % budowy.
+- Test "co dziś pada": `test_checks.py` („goods or a story not under finishing”): na kodzie sprzed poprawki zgłasza wszystkie funkcje z towarem (`b.store`) i historie (37; dwie pozostałe, opał odlewni i tartaku, nie mają przegrody), po poprawce 0. Wyjątki jawne w teście: wiata z mięsem w zagrodzie, łodzie łowiska, blok cięty w kamieniarni, stanowisko bicia monet w mennicy (budowla albo praca, nie rekwizyt).
+- Przyczyna: moduły budynków spoza domów budowane od kamieniarni wzorem poprzednich, a reguła 13 sprawdzana tylko przy domach; lista z rozdz. 3 w raportach odbioru podawała „fazy przez `stage`”. Poprawka: `@D.finishing` nad każdą z tych funkcji, eksport wszystkich historii, widoków z daleka i ruin tych budynków.
+
 ### B-039 [S2] Spód dachu widoczny z góry w korytach dachówek (owale w każdej kolumnie)
 - Status: naprawione (2026-11-30)
 - Miejsce i liczba wystąpień: każdy dach z dachówki (`tiled_roof`), zgłoszone przez właściciela na domach 4-7, strażnicy, lecznicy, zagrodzie bydła i kamieniarni („patrz od góry”); kontrola znalazła także tłocznię, winiarnię i magazyn (44 widoki).

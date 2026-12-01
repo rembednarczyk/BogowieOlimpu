@@ -188,6 +188,7 @@ def bench(b, rng):
     b.cbox(t(0.45), t(4.6), t(0.37), t(0.4), t(1.9), t(0.08), t(0.015), "stone", stage=0.4, tint=0.55)
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def story(b, rng, name):
     """The story's big thing in the yard's south-east corner (x 5.2-7.4, y 5.5-7.4)."""
     import bo_story as S

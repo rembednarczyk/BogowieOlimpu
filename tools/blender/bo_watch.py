@@ -237,6 +237,7 @@ def _board_half(b, x0, x1, y0, depth, z0, z1, holes, cut_top, tint):
             _slab(b, xa, xb, y0, depth, z0 + ca, z0 + cb, z1, z1, "wood", tint)
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def story(b, rng, name):
     """The story's big thing east of the tower (x 2.75-3.95, y 0.75-2.45), the east window (in the wall's middle,
     y 1.28-1.63 m, from 1.25 m up) clear."""

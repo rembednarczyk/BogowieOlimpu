@@ -131,6 +131,7 @@ def mallet_pivot():
     return kx + 0.4, ky, 0.9
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 @makes("marble")
 def stock(b, rng):
     """West of the path: dressed blocks on two skids waiting for the cart, two below one above a load (up to 4:
@@ -164,6 +165,7 @@ def path(b, rng):
         yy += 0.45
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 @makes("marble", "plant")
 def story(b, rng, name):
     """The south-east corner (x 2.7-3.95, y 2.7-3.95)."""

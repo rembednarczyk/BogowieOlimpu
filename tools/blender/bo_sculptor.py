@@ -177,6 +177,7 @@ def workshop(b, rng):
     b.loop = None
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def stock(b, rng):
     """South-west: the bronze brought for the work, three ox-hide ingots stacked crosswise a load (slot 0, 1-4)."""
     x0, y0 = STOCK
@@ -250,6 +251,7 @@ def _mid(a, b_):
     return tuple((a[i] + b_[i]) / 2 + (0.03 if i == 0 else 0.0) for i in range(3))
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 @makes("cloth")
 def finished(b, rng):
     """South-east: the finished statues waiting for the cart, each under a sheet and roped on its base (slot 1,
@@ -282,6 +284,7 @@ def path(b, rng):
         yy += 0.42
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 @makes("cloth")
 def story(b, rng, name):
     """The strip east of the statue (x 2.3-3.95, y 1.85-2.85)."""

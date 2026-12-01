@@ -284,6 +284,7 @@ def bench(b, rng):
                segs=6, tint=0.9)
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def stock(b, rng):
     """West of the path: a bale of fleece for each load waiting for the cart (up to 5: slot 0 loads 1-4, slot 1 the
     fifth; data/production.json storage_loads)."""
@@ -296,6 +297,7 @@ def stock(b, rng):
     b.store = None
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def story(b, rng, name):
     """The south-east corner (x 3.0-3.9, y 3.05-3.9): "dyes" two vats of dye and skeins drying on a pole; "loom" a
     warp-weighted loom with cloth begun; "athena" a small altar of the goddess with her owl."""

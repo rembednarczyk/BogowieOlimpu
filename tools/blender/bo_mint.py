@@ -152,6 +152,7 @@ def silver_lump(b, x, y, z, s, g, out):
                tint=0.8)
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 @makes("reed")
 def ore(b, rng):
     """West of the path: the silver ore the miners brought, a reed basket of it heaped at its slope for each 75
@@ -172,6 +173,7 @@ def ore(b, rng):
     b.store = None
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def story(b, rng, name):
     """The strip along the east edge, east of the anvil (x 3.25-3.95, y 2.55-3.95)."""
     if name == "owl":  # Athena's owl in bronze on a stone pillar: the coin's own sign

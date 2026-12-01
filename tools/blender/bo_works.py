@@ -112,6 +112,7 @@ def _bucket(b, x, y, z, rng):
                     sides=4, stage=0.95)
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def story(b, rng, name):
     """The story's big thing beside the office's east wall (x 2.85-3.9, y 0.25-1.95)."""
     if name == "fire":  # a rack of leather buckets, a great jar of water, a fire hook leaning on the rack; all of
