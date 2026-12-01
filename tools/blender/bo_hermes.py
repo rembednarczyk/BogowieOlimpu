@@ -87,9 +87,10 @@ class Clay:
         s = self.fr.s
         self.items.append(("ELLIPSOID", self.fr(c), (sx * s, sy * s, sz * s), ax, ay, neg))
 
-    def surface(self, b, part, tint, resolution, target_tris):
+    def surface(self, b, part, tint, resolution, target_tris, cuts=()):
         """The masses as one mesh: metaballs evaluated, decimated to `target_tris`, laid into the Builder (tiles,
-        y flipped) shaded smooth."""
+        y flipped) shaded smooth. `cuts`: (point, normal) planes in plot metres; everything on the normal's side is
+        cut away and the cut closed flat (a socket where a part will be joined), its faces flat-shaded."""
         import bpy
         import bmesh
         from mathutils import Matrix, Quaternion, Vector
@@ -136,15 +137,28 @@ class Clay:
         src = bmesh.new()
         src.from_mesh(me2)
         bpy.data.objects.remove(tmp)
+        caps = set()
+        for pnt, nrm in cuts:
+            co = Vector((t(pnt[0]), -t(pnt[1]), t(pnt[2])))
+            no = Vector((nrm[0], -nrm[1], nrm[2])).normalized()
+            geom = src.verts[:] + src.edges[:] + src.faces[:]
+            res = bmesh.ops.bisect_plane(src, geom=geom, plane_co=co, plane_no=no, clear_outer=True)
+            cut_edges = [e for e in res["geom_cut"] if isinstance(e, bmesh.types.BMEdge)]
+            if cut_edges:
+                filled = bmesh.ops.holes_fill(src, edges=cut_edges, sides=0)
+                for f in filled["faces"]:
+                    caps.add(f)
+                bmesh.ops.triangulate(src, faces=list(filled["faces"]))
         vmap = {v: b.bm.verts.new(v.co) for v in src.verts}
-        faces = []
+        faces, flat = [], []
         for f in src.faces:
             try:
-                faces.append(b.bm.faces.new([vmap[v] for v in f.verts]))
+                nf = b.bm.faces.new([vmap[v] for v in f.verts])
             except ValueError:
-                pass
+                continue
+            (flat if f in caps else faces).append(nf)
         src.free()
-        b._tag(faces, part, 0.9, False, False, A.STILL, (0, 0), tint)
+        b._tag(faces + flat, part, 0.9, False, False, A.STILL, (0, 0), tint)
         b.smooth.update(faces)
         return faces
 
@@ -180,7 +194,8 @@ def _muscle(c, a, b, at, off, sx, sy, sz, side=(1, 0, 0)):
     c.ell(cen, sx, sy, sz, ax=ax, ay=ay)
 
 
-UNFINISHED = {"on": False}  # the statue still being made: no head, no right arm (they are cast apart)
+UNFINISHED = {"on": False}
+SOCKETS = []  # (centre, axis, radius) of the unfinished statue's cut sockets, plot metres  # the statue still being made: no head, no right arm (they are cast apart)
 
 
 def body(c):
@@ -214,7 +229,7 @@ def body(c):
     c.cap((0.07, 0.06, 1.36), (0.2, 0.03, 1.53), 0.03)  # pectoral's fold drawn up to the arm
     c.cap((0.12, -0.045, 1.25), (0.19, -0.025, 1.5), 0.036)  # and the lat's fold behind it
     c.ell((-0.135, -0.005, 1.33), 0.05, 0.065, 0.11)  # the left side of the chest under the lowered arm
-    c.cap((0.0, -0.01, 1.44), (0.008, 0.006, 1.55 if unf else 1.63), 0.053)  # the neck, full, rising to the head
+    c.cap((0.0, -0.01, 1.44), (0.008, 0.006, 1.63), 0.053)  # the neck, full, rising to the head
     # The standing left leg.
     _limb(c, j["hipL"], j["kneeL"], 0.088, 0.055)
     _muscle(c, j["hipL"], j["kneeL"], 0.4, (0.005, 0.03, 0.0), 0.07, 0.068, 0.18)  # the quadriceps
@@ -247,7 +262,7 @@ def body(c):
         up = _norm(_sub(el, sh))
         if unf and raised:  # the right arm not yet joined: the shoulder's round, the stump of the arm
             c.ell(_add(sh, (0.012, 0.0, -0.01)), 0.055, 0.06, 0.065)
-            _limb(c, sh, _add(sh, up, 0.07), 0.055, 0.05)
+            _limb(c, sh, _add(sh, up, 0.14), 0.055, 0.05)  # cut flat at 7 cm (hermes: cuts)
             continue
         for off in ((0.0, 0.035, 0.0), (sd * 0.025, 0.0, 0.01), (0.0, -0.035, 0.0)):  # front, side and back heads
             c.ell(_add(_add(sh, up, 0.045), off), 0.04, 0.04, 0.07, ax=(1, 0, 0), ay=(0, 1, 0))
@@ -552,7 +567,13 @@ def hermes(b, x, y, z, s=0.85, yaw=0.3, unfinished=False):
         p = _lerp(_add(wc, (0.0, 0.2, 0.04)), (J["ballL"][0], J["ballL"][1] - 0.005, J["ballL"][2] - 0.03), f)
         sw = 0.028 * (1.0 - f) ** 0.7  # the swirl dies out under the ball of the foot: the toes stand free
         c.ball(_add(p, (sw * math.sin(6 * f), sw * math.cos(6 * f) - 0.012 * f, 0.0)), 0.042 - 0.016 * f)
-    c.surface(b, "bronze", 0.42, resolution=0.0085, target_tris=42000)
+    cuts = []
+    if unfinished:  # the neck cut level a little under the jaw, the arm square across 7 cm from the shoulder
+        up_arm = _norm(_sub(J["elbowR"], J["shR"]))
+        SOCKETS[:] = [(fr((0.007, 0.004, 1.59)), _norm(fr.vec((0.04, 0.03, 1.0))), 0.05),
+                      (fr(_add(J["shR"], up_arm, 0.07)), _norm(fr.vec(up_arm)), 0.047)]
+        cuts = [(p_, n_) for p_, n_, _ in SOCKETS]
+    c.surface(b, "bronze", 0.42, resolution=0.0085, target_tris=42000, cuts=cuts)
     ext = Clay(fr)
     extremities(ext)
     ext.surface(b, "bronze", 0.42, resolution=0.003, target_tris=9000)
@@ -567,11 +588,14 @@ def hermes(b, x, y, z, s=0.85, yaw=0.3, unfinished=False):
         b.smooth.update(b.bm.faces[i] for i in range(first, len(b.bm.faces)))
     DIGITS.clear()
     if unfinished:  # the sockets cut flat where the head and the right arm will be joined, a raised rim round each
-        for cen, axis, r in ((fr((0.008, 0.006, 1.55)), _norm(fr.vec((0.05, 0.04, 1.0))), 0.05),
-                             (fr(_add(J["shR"], _norm(_sub(J["elbowR"], J["shR"])), 0.07)),
-                              _norm(fr.vec(_sub(J["elbowR"], J["shR"]))), 0.047)):
-            K.revolve(b, cen, axis, [(r * s, -0.01 * s), (r * 1.06 * s, 0.0), (r * 1.06 * s, 0.006 * s), (r * 0.9 * s, 0.006 * s),
-                                     (r * 0.88 * s, 0.002 * s), (0.0, 0.002 * s)], "bronze", sides=28, stage=0.92, tint=0.55)
+        for cen, axis, r in SOCKETS:  # a raised rim round each flat cut, a little proud of it, slightly brighter
+            # (fresh-filed metal), and a dowel's hole in the middle where the part will be pinned
+            K.revolve(b, cen, axis, [(r * 0.8 * s, -0.01 * s), (r * 0.93 * s, -0.01 * s), (r * 0.93 * s, 0.004 * s),
+                                     (r * 0.8 * s, 0.004 * s)], "bronze", sides=32, stage=0.92, tint=0.6)
+            K.revolve(b, _add(cen, axis, 0.0005), axis, [(r * 0.8 * s, 0.0), (r * 0.8 * s, 0.001 * s), (0.0, 0.001 * s)],
+                      "bronze", sides=32, stage=0.92, tint=0.62)  # the filed face of the cut
+            K.revolve(b, _add(cen, axis, 0.0012), axis, [(0.009 * s, 0.0), (0.009 * s, 0.0008), (0.0, 0.0008)], "iron",
+                      sides=10, stage=0.93, tint=0.2)  # the iron dowel's end
     else:
         first = len(b.bm.faces)
         head(b, hf, s)
