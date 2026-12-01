@@ -590,6 +590,18 @@ func _process(_d: float) -> bool:
 			"artisans' guild model, far view and ruin: " + guname)
 		check(game._model_material(guname).get_shader_parameter("loop_len") == 192, "the crane in 192 frames: " + guname)
 	check("artisans_guild" in game.DOOR_TO_ROAD, "the artisans' guild faces the road")
+	# The black marble workshop (ch. 44): stories, far views, ruins, the polishing loop; its block and polished blocks.
+	for story in game.BUILDING_STORIES["black_marble_workshop"]:
+		var bmname: String = "black_marble_workshop_" + story
+		check(game._model(bmname) != null and game._model(bmname + "_lod1") != null and game._model(bmname + "_ruin") != null,
+			"black marble workshop model, far view and ruin: " + bmname)
+		check(game._model_material(bmname).get_shader_parameter("loop_len") == 144, "the polishing in 144 frames: " + bmname)
+	var black_u: int = (game.STORE_GOODS.find("black_marble") + 1) * 5
+	check(game.masonry_slots(0, 0.0, true, "black_marble") == Vector4(black_u + 4, 0, 0, 0),
+		"a new black block: 8 slabs, nothing waiting")
+	check(game.masonry_slots(3, 32.0, true, "black_marble") == Vector4((black_u + 2) | ((black_u + 3) << 8), 0, 0, 0),
+		"two months in: 6 slabs left, three loads waiting")
+	check("black_marble_workshop" in game.DOOR_TO_ROAD, "the black marble workshop faces the road")
 	# The observatory (ch. 41): stories, far views, ruins, the armillary sphere's loop.
 	for story in game.BUILDING_STORIES["observatory"]:
 		var obname: String = "observatory_" + story

@@ -406,6 +406,154 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, gildia rzemieślników: dom cechu z kamienia łamanego pod brązową dachówką z wieńcem nad drzwiami, żuraw z dwóch nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy bęben kolumny w pętli pracy; dachówki na palecie, belki, leżące bębny, stojak z narzędziami; historia: narzędzia: stojak z młotami i dłutami, kosz klinów, blok z wilkiem do podnoszenia"
  },
+ "black_marble_workshop.glb": {
+  "building": "black_marble_workshop",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat czarnego marmuru: dom z kamienia łamanego pod brązową dachówką, ościeża drzwi i narożniki z czarnego marmuru; blok czarnego marmuru na saniach z wałkami cięty na płyty (płyt ubywa z każdym miesiącem pracy), przed nim ława, na której kamień szlifierski poleruje płytę w pętli pracy, dzban wody; wypolerowane bloki na płozach według zapasu, stojak z narzędziami"
+ },
+ "black_marble_workshop_inlay.glb": {
+  "building": "black_marble_workshop",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat czarnego marmuru: dom z kamienia łamanego pod brązową dachówką, ościeża drzwi i narożniki z czarnego marmuru; blok czarnego marmuru na saniach z wałkami cięty na płyty (płyt ubywa z każdym miesiącem pracy), przed nim ława, na której kamień szlifierski poleruje płytę w pętli pracy, dzban wody; wypolerowane bloki na płozach według zapasu, stojak z narzędziami; historia: posadzka: próbka posadzki z płytek czarnego i białego marmuru w szachownicę z czarną obwódką"
+ },
+ "black_marble_workshop_inlay_lod1.glb": {
+  "building": "black_marble_workshop",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat czarnego marmuru: dom z kamienia łamanego pod brązową dachówką, ościeża drzwi i narożniki z czarnego marmuru; blok czarnego marmuru na saniach z wałkami cięty na płyty (płyt ubywa z każdym miesiącem pracy), przed nim ława, na której kamień szlifierski poleruje płytę w pętli pracy, dzban wody; wypolerowane bloki na płozach według zapasu, stojak z narzędziami; historia: posadzka: próbka posadzki z płytek czarnego i białego marmuru w szachownicę z czarną obwódką"
+ },
+ "black_marble_workshop_inlay_ruin.glb": {
+  "building": "black_marble_workshop",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, warsztat czarnego marmuru: dom z kamienia łamanego pod brązową dachówką, ościeża drzwi i narożniki z czarnego marmuru; blok czarnego marmuru na saniach z wałkami cięty na płyty (płyt ubywa z każdym miesiącem pracy), przed nim ława, na której kamień szlifierski poleruje płytę w pętli pracy, dzban wody; wypolerowane bloki na płozach według zapasu, stojak z narzędziami; historia: posadzka: próbka posadzki z płytek czarnego i białego marmuru w szachownicę z czarną obwódką"
+ },
+ "black_marble_workshop_lod1.glb": {
+  "building": "black_marble_workshop",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat czarnego marmuru: dom z kamienia łamanego pod brązową dachówką, ościeża drzwi i narożniki z czarnego marmuru; blok czarnego marmuru na saniach z wałkami cięty na płyty (płyt ubywa z każdym miesiącem pracy), przed nim ława, na której kamień szlifierski poleruje płytę w pętli pracy, dzban wody; wypolerowane bloki na płozach według zapasu, stojak z narzędziami"
+ },
+ "black_marble_workshop_obelisk.glb": {
+  "building": "black_marble_workshop",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat czarnego marmuru: dom z kamienia łamanego pod brązową dachówką, ościeża drzwi i narożniki z czarnego marmuru; blok czarnego marmuru na saniach z wałkami cięty na płyty (płyt ubywa z każdym miesiącem pracy), przed nim ława, na której kamień szlifierski poleruje płytę w pętli pracy, dzban wody; wypolerowane bloki na płozach według zapasu, stojak z narzędziami; historia: obelisk: niski obelisk z czarnego marmuru na cokole, z brązowym szczytem, świeżo wypolerowany"
+ },
+ "black_marble_workshop_obelisk_lod1.glb": {
+  "building": "black_marble_workshop",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat czarnego marmuru: dom z kamienia łamanego pod brązową dachówką, ościeża drzwi i narożniki z czarnego marmuru; blok czarnego marmuru na saniach z wałkami cięty na płyty (płyt ubywa z każdym miesiącem pracy), przed nim ława, na której kamień szlifierski poleruje płytę w pętli pracy, dzban wody; wypolerowane bloki na płozach według zapasu, stojak z narzędziami; historia: obelisk: niski obelisk z czarnego marmuru na cokole, z brązowym szczytem, świeżo wypolerowany"
+ },
+ "black_marble_workshop_obelisk_ruin.glb": {
+  "building": "black_marble_workshop",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, warsztat czarnego marmuru: dom z kamienia łamanego pod brązową dachówką, ościeża drzwi i narożniki z czarnego marmuru; blok czarnego marmuru na saniach z wałkami cięty na płyty (płyt ubywa z każdym miesiącem pracy), przed nim ława, na której kamień szlifierski poleruje płytę w pętli pracy, dzban wody; wypolerowane bloki na płozach według zapasu, stojak z narzędziami; historia: obelisk: niski obelisk z czarnego marmuru na cokole, z brązowym szczytem, świeżo wypolerowany"
+ },
+ "black_marble_workshop_ruin.glb": {
+  "building": "black_marble_workshop",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, warsztat czarnego marmuru: dom z kamienia łamanego pod brązową dachówką, ościeża drzwi i narożniki z czarnego marmuru; blok czarnego marmuru na saniach z wałkami cięty na płyty (płyt ubywa z każdym miesiącem pracy), przed nim ława, na której kamień szlifierski poleruje płytę w pętli pracy, dzban wody; wypolerowane bloki na płozach według zapasu, stojak z narzędziami"
+ },
+ "black_marble_workshop_vessels.glb": {
+  "building": "black_marble_workshop",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat czarnego marmuru: dom z kamienia łamanego pod brązową dachówką, ościeża drzwi i narożniki z czarnego marmuru; blok czarnego marmuru na saniach z wałkami cięty na płyty (płyt ubywa z każdym miesiącem pracy), przed nim ława, na której kamień szlifierski poleruje płytę w pętli pracy, dzban wody; wypolerowane bloki na płozach według zapasu, stojak z narzędziami; historia: naczynia: krater, misy i lampa z czarnego marmuru na ławie, worek piasku do polerowania"
+ },
+ "black_marble_workshop_vessels_lod1.glb": {
+  "building": "black_marble_workshop",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat czarnego marmuru: dom z kamienia łamanego pod brązową dachówką, ościeża drzwi i narożniki z czarnego marmuru; blok czarnego marmuru na saniach z wałkami cięty na płyty (płyt ubywa z każdym miesiącem pracy), przed nim ława, na której kamień szlifierski poleruje płytę w pętli pracy, dzban wody; wypolerowane bloki na płozach według zapasu, stojak z narzędziami; historia: naczynia: krater, misy i lampa z czarnego marmuru na ławie, worek piasku do polerowania"
+ },
+ "black_marble_workshop_vessels_ruin.glb": {
+  "building": "black_marble_workshop",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, warsztat czarnego marmuru: dom z kamienia łamanego pod brązową dachówką, ościeża drzwi i narożniki z czarnego marmuru; blok czarnego marmuru na saniach z wałkami cięty na płyty (płyt ubywa z każdym miesiącem pracy), przed nim ława, na której kamień szlifierski poleruje płytę w pętli pracy, dzban wody; wypolerowane bloki na płozach według zapasu, stojak z narzędziami; historia: naczynia: krater, misy i lampa z czarnego marmuru na ławie, worek piasku do polerowania"
+ },
  "boar_hunters_lodge.glb": {
   "building": "boar_hunters_lodge",
   "footprint": [
