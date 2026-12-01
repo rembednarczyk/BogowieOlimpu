@@ -20,6 +20,7 @@ roped on their bases (slot 1, 1-2); the story in the strip east of the statue.
 import math
 import random
 
+import bo_asset as A
 import bo_corral as CO
 import bo_detail as D
 import bo_foundry as FO
@@ -132,7 +133,7 @@ def statue(b, rng):
     b.solid("statue base", t(sx - 0.3), t(sy - 0.3), 0, t(sx + 0.3), t(sy + 0.3), t(BASE_H))
     b.cbox(t(sx - 0.3), t(sy - 0.3), 0, t(0.6), t(0.6), t(BASE_H), t(0.02), "stone", stage=0.4, tint=0.55)
     first = b.mark()
-    h = HE.hermes(b, sx, sy, BASE_H, s=0.85, yaw=0.3)
+    h = HE.hermes(b, sx, sy, BASE_H, s=0.85, yaw=0.3, unfinished=True)
     b.solid_since("statue", first)
     # A ladder leant against the base's west side, its rails, its rungs.
     lx = sx - 0.52
@@ -188,27 +189,58 @@ def stock(b, rng):
 
 
 def sheet(b, cx, cy, z, h, r=0.2, raised=False, seed=0, part="linen", tint=0.6):
-    """A sheet thrown over a figure (owner 2026-11-30: "na pozostałe figury narzuć prześcieradła"): the cloth
-    takes the figure's shape where it rests on it (the head, the shoulders, the hips) and falls from them in folds to
-    a hem spreading on the base; a raised arm lifts it in a peak, the spear's head through the cloth at the top.
-    `h` the figure's height over z, `r` its half width at the shoulders."""
+    """A sheet thrown over a figure (owner 2026-11-30: "na pozostałe figury narzuć prześcieradła"; 2026-12-01: "trochę
+    więcej trójkątów i lejącego materiału"): the cloth rests on the head, the shoulders and the hips and falls from
+    them in folds that deepen and drift as they run down, its hem rising and dipping in waves and spreading out on
+    the base. `h` the figure's height over z, `r` its half width at the shoulders. One closed body of 48 x 72 quads
+    (far 6 x 10), shaded smooth."""
     g = random.Random(b.name.replace("_lod1", "") + " sheet %d" % seed)
-    ph = [g.uniform(0, 6.3) for _ in range(3)]
-    prof = [(1.3, 0.0), (1.22, 0.02), (1.08, 0.08), (0.98, 0.25), (0.95, 0.5), (1.0, 0.68), (1.08, 0.8),
-            (0.95, 0.85), (0.6, 0.88), (0.55, 0.92), (0.5, 0.96), (0.32, 0.995), (0.0, 1.0)]
-    if not b.detail:
-        prof = prof[::3] + [prof[-1]]
-    def folds(a):  # deep folds low down, the cloth lying smoother over the shoulders (applied by angle only)
-        return 1.0 + 0.07 * math.sin(7 * a + ph[0]) + 0.04 * math.sin(12 * a + ph[1]) + 0.03 * math.sin(3 * a + ph[2])
-    b.lathe(t(cx), t(cy), t(z), [(t(r * rr), t(h * hh)) for rr, hh in prof], part, sides=40 if b.detail else 8,
-            stage=0.97, tint=tint, shape=folds, smooth=2 if b.detail else 0)
-    if raised:  # the raised arm under the cloth, a peak drawn up from the shoulder, the spear's head out of it
-        import bo_corral as CO
-        sh = (cx + r * 0.85, cy, z + h * 0.82)
-        top = (cx + r * 1.05, cy, z + h * 1.22)
-        CO.limb(b, [sh, _mid(sh, top), top], [r * 0.32, r * 0.24, r * 0.14], part, tint=tint, fine=b.detail)
-        b.lathe(t(top[0]), t(top[1]), t(top[2] - 0.02), [(t(0.012), 0), (t(0.025), t(0.05)), (t(0.0), t(0.16))], "bronze",
-                sides=8 if b.detail else 4, stage=0.97, tint=0.4)
+    ph = [g.uniform(0, 6.3) for _ in range(5)]
+    prof = [(0.0, 1.32), (0.03, 1.2), (0.1, 1.07), (0.25, 0.98), (0.5, 0.95), (0.66, 0.99), (0.78, 1.08), (0.84, 1.02),
+            (0.87, 0.66), (0.9, 0.56), (0.95, 0.5), (0.985, 0.33), (1.0, 0.0)]
+
+    def radius(f):
+        for (f0, v0), (f1, v1) in zip(prof, prof[1:]):
+            if f <= f1:
+                u = (f - f0) / (f1 - f0)
+                u = u * u * (3 - 2 * u)
+                return v0 + (v1 - v0) * u
+        return 0.0
+    rows, segs = (48, 72) if b.detail else (6, 10)
+
+    def at(f, a):  # the cloth's radius at height share f and angle a
+        amp = 0.03 + 0.13 * (1.0 - f) ** 1.6 if f < 0.84 else 0.02  # deep folds low down, smooth over the shoulders
+        drift = 0.6 * (1.0 - f)  # the folds wander as they fall
+        fold = (math.sin(7 * a + ph[0] + drift) + 0.55 * math.sin(11 * a + ph[1] - 1.3 * drift) +
+                0.35 * math.sin(4 * a + ph[2]))
+        return r * radius(f) * (1.0 + amp * fold)
+    rings = []
+    for k in range(rows):
+        f = k / rows
+        ring = []
+        for m in range(segs):
+            a = 2 * math.pi * m / segs
+            rr = at(f, a)
+            zz = h * f
+            if k == 0:  # the hem: rising and dipping in waves, spread on the base
+                zz += h * (0.012 + 0.01 * math.sin(5 * a + ph[3]) + 0.006 * math.sin(9 * a + ph[4]))
+                rr *= 1.0 + 0.06 * math.sin(3 * a + ph[4])
+            ring.append(b.bm.verts.new((t(cx + rr * math.cos(a)), -t(cy + rr * math.sin(a)), t(z + zz))))
+        rings.append(ring)
+    top = b.bm.verts.new((t(cx), -t(cy), t(z + h)))
+    bot = b.bm.verts.new((t(cx), -t(cy), t(z + 0.002)))
+    faces = []
+    for r0, r1 in zip(rings, rings[1:]):
+        for m in range(segs):
+            n_ = (m + 1) % segs
+            faces.append(b.bm.faces.new((r0[m], r0[n_], r1[n_], r1[m])))
+    for m in range(segs):
+        n_ = (m + 1) % segs
+        faces.append(b.bm.faces.new((rings[-1][m], rings[-1][n_], top)))
+        faces.append(b.bm.faces.new((rings[0][n_], rings[0][m], bot)))
+    b._tag(faces, part, 0.97, False, False, A.STILL, (0, 0), tint)
+    b.smooth.update(faces)
+    return at
 
 
 def _mid(a, b_):
@@ -218,17 +250,20 @@ def _mid(a, b_):
 @makes("cloth")
 def finished(b, rng):
     """South-east: the finished statues waiting for the cart, each under a sheet and roped on its base (slot 1,
-    1-2): the youth with his spear raised, the robed figure."""
+    1-2), their arms down."""
     code = __import__("bo_goods").code("sculpture")
     for k, (cx, cy) in enumerate(DONE):
         b.store = (1, code, k + 1)
-        b.prop("finished statue %d" % k, t(cx - 0.27), t(cy - 0.27), 0, t(cx + 0.27), t(cy + 0.27), t(1.95))
+        b.prop("finished statue %d" % k, t(cx - 0.29), t(cy - 0.29), 0, t(cx + 0.29), t(cy + 0.29), t(1.63))
         b.cbox(t(cx - 0.25), t(cy - 0.25), 0, t(0.5), t(0.5), t(0.14), t(0.02), "stone", stage=0.96, tint=0.5)
-        sheet(b, cx, cy, 0.14, 1.47, r=0.19, raised=(k == 0), seed=k, tint=0.55 + 0.1 * k)
-        if b.detail:  # the rope round the sheet at the waist
-            ring = [(t(cx + 0.195 * math.cos(2 * math.pi * i / 16)), t(cy + 0.195 * math.sin(2 * math.pi * i / 16)),
-                     t(0.14 + 0.55 * 1.47)) for i in range(17)]
-            b.tube_path(ring, t(0.012), "rope", sides=4, stage=0.98, caps=False)
+        at = sheet(b, cx, cy, 0.14, 1.47, r=0.19, seed=k, tint=0.55 + 0.1 * k)
+        if b.detail:  # the rope round the sheet at the waist, lying on its folds
+            ring = []
+            for i in range(49):
+                a = 2 * math.pi * i / 48
+                rr = at(0.55, a) + 0.008
+                ring.append((t(cx + rr * math.cos(a)), t(cy + rr * math.sin(a)), t(0.14 + 0.55 * 1.47)))
+            b.tube_path(ring, t(0.011), "rope", sides=6, stage=0.98, caps=False)
     b.store = None
 
 

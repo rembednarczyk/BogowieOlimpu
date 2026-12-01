@@ -180,8 +180,12 @@ def _muscle(c, a, b, at, off, sx, sy, sz, side=(1, 0, 0)):
     c.ell(cen, sx, sy, sz, ax=ax, ay=ay)
 
 
+UNFINISHED = {"on": False}  # the statue still being made: no head, no right arm (they are cast apart)
+
+
 def body(c):
     j = J
+    unf = UNFINISHED["on"]
     # The trunk: pelvis, belly, ribcage, the muscles over them.
     c.ell((0.0, -0.005, 0.97), 0.14, 0.095, 0.1)
     for sd in (-1, 1):
@@ -210,7 +214,7 @@ def body(c):
     c.cap((0.07, 0.06, 1.36), (0.2, 0.03, 1.53), 0.03)  # pectoral's fold drawn up to the arm
     c.cap((0.12, -0.045, 1.25), (0.19, -0.025, 1.5), 0.036)  # and the lat's fold behind it
     c.ell((-0.135, -0.005, 1.33), 0.05, 0.065, 0.11)  # the left side of the chest under the lowered arm
-    c.cap((0.0, -0.01, 1.44), (0.012, 0.012, 1.63), 0.053)  # the neck, full, rising to the head
+    c.cap((0.0, -0.01, 1.44), (0.008, 0.006, 1.55 if unf else 1.63), 0.053)  # the neck, full, rising to the head
     # The standing left leg.
     _limb(c, j["hipL"], j["kneeL"], 0.088, 0.055)
     _muscle(c, j["hipL"], j["kneeL"], 0.4, (0.005, 0.03, 0.0), 0.07, 0.068, 0.18)  # the quadriceps
@@ -241,6 +245,10 @@ def body(c):
     for sh, el, wr, raised in ((j["shR"], j["elbowR"], j["wristR"], True), (j["shL"], j["elbowL"], j["wristL"], False)):
         sd = 1 if sh[0] > 0 else -1
         up = _norm(_sub(el, sh))
+        if unf and raised:  # the right arm not yet joined: the shoulder's round, the stump of the arm
+            c.ell(_add(sh, (0.012, 0.0, -0.01)), 0.055, 0.06, 0.065)
+            _limb(c, sh, _add(sh, up, 0.07), 0.055, 0.05)
+            continue
         for off in ((0.0, 0.035, 0.0), (sd * 0.025, 0.0, 0.01), (0.0, -0.035, 0.0)):  # front, side and back heads
             c.ell(_add(_add(sh, up, 0.045), off), 0.04, 0.04, 0.07, ax=(1, 0, 0), ay=(0, 1, 0))
         _limb(c, sh, el, 0.052, 0.038)
@@ -293,17 +301,18 @@ def extremities(c):
     # into the palm, the thumb over the middle finger.
     a, n, w = _hand_frame(j["wristR"], j["elbowR"], (0.0, 1.0, 0.0))
     wr = j["wristR"]
-    c.ell(_add(wr, a, 0.048), 0.038, 0.015, 0.046, ax=w, ay=n)  # the palm, flat
-    c.ell(_add(_add(wr, a, 0.03), w, -0.026), 0.017, 0.02, 0.026, ax=w, ay=n)  # the ball of the thumb
-    for k, (ow, L) in enumerate(((0.024, 0.025), (0.008, 0.027), (-0.008, 0.026), (-0.024, 0.022))):
-        base = _add(_add(_add(wr, a, 0.088), w, ow), n, 0.004)
-        if k == 0:  # the index finger, straight up
-            _finger(c, base, [a, a, a], [0.045, 0.028, 0.022], 0.0105)
-        else:  # curled: the first joint forward, then down into the palm
-            _finger(c, base, [V(a, n, w, 0.55, 0.83, 0), V(a, n, w, -0.55, 0.83, 0), V(a, n, w, -0.95, -0.15, 0)],
-                    [L * 1.05, L * 0.7, L * 0.55], 0.0105 - 0.0006 * k)  # the knuckles a row on top
-    _finger(c, _add(_add(wr, a, 0.035), w, -0.034), [V(a, n, w, 0.6, 0.35, 0.72), V(a, n, w, 0.55, 0.65, 0.5)],
-            [0.032, 0.026], 0.0105)  # the thumb, over the middle finger
+    if not UNFINISHED["on"]:  # the right hand (not cast yet on the unfinished statue)
+        c.ell(_add(wr, a, 0.048), 0.038, 0.015, 0.046, ax=w, ay=n)  # the palm, flat
+        c.ell(_add(_add(wr, a, 0.03), w, -0.026), 0.017, 0.02, 0.026, ax=w, ay=n)  # the ball of the thumb
+        for k, (ow, L) in enumerate(((0.024, 0.025), (0.008, 0.027), (-0.008, 0.026), (-0.024, 0.022))):
+            base = _add(_add(_add(wr, a, 0.088), w, ow), n, 0.004)
+            if k == 0:  # the index finger, straight up
+                _finger(c, base, [a, a, a], [0.045, 0.028, 0.022], 0.0105)
+            else:  # curled: the first joint forward, then down into the palm
+                _finger(c, base, [V(a, n, w, 0.55, 0.83, 0), V(a, n, w, -0.55, 0.83, 0), V(a, n, w, -0.95, -0.15, 0)],
+                        [L * 1.05, L * 0.7, L * 0.55], 0.0105 - 0.0006 * k)  # the knuckles a row on top
+        _finger(c, _add(_add(wr, a, 0.035), w, -0.034), [V(a, n, w, 0.6, 0.35, 0.72), V(a, n, w, 0.55, 0.65, 0.5)],
+                [0.032, 0.026], 0.0105)  # the thumb, over the middle finger
     # The left hand closed round the caduceus' staff: the back of the hand from the wrist to a row of knuckles
     # at the staff, the four fingers wrapped round the staff from there, the thumb round it the other way.
     bot, top = (-0.255, 0.14, 0.93), (-0.335, 0.1, 1.8)
@@ -486,9 +495,12 @@ def wing(b, fr, root, out, up, length, part="bronze", n=6, tint=0.4):
                 part, tint * 0.85, curve=0.04)
 
 
-def hermes(b, x, y, z, s=0.85, yaw=0.3):
+def hermes(b, x, y, z, s=0.85, yaw=0.3, unfinished=False):
     """The statue: the round plinth, the wind's head, the figure, its cap, its wings, the caduceus. (x, y, z) the
-    plinth's foot (plot metres); returns the statue's height over z."""
+    plinth's foot (plot metres); returns the statue's height over z. `unfinished` (owner 2026-12-01: "bez głowy i
+    prawej ręki, dopiero w trakcie powstawania"): the head and the right arm not yet joined, their sockets cut flat
+    with a rim where they will be fitted."""
+    UNFINISHED["on"] = unfinished
     PL = 0.09  # the plinth's height (m, not scaled)
     b.lathe(t(x), t(y), t(z), [(t(0.34 * s), 0), (t(0.345 * s), t(0.015)), (t(0.33 * s), t(0.03)), (t(0.325 * s), t(0.065)),
                                (t(0.31 * s), t(0.075)), (t(0.3 * s), t(PL)), (t(0.0), t(PL))], "bronze",
@@ -503,8 +515,12 @@ def hermes(b, x, y, z, s=0.85, yaw=0.3):
                           ((j["pelvis"], j["chest"], j["neck"]), (0.12, 0.13, 0.06)),
                           ((j["shR"], j["elbowR"], j["wristR"]), (0.05, 0.04, 0.03)),
                           ((j["shL"], j["elbowL"], j["wristL"]), (0.05, 0.04, 0.03))):
+            if unfinished and chain[0] is j["shR"]:
+                continue
             CO.limb(b, [T(p) for p in chain], [r * s for r in rr], "bronze", tint=0.35, fine=False)
-        CO.limb(b, [fr(j["head"]), fr(_add(j["head"], (0.0, 0.0, 0.08)))], [0.1 * s, 0.09 * s], "bronze", tint=0.35, fine=False)
+        if not unfinished:
+            CO.limb(b, [fr(j["head"]), fr(_add(j["head"], (0.0, 0.0, 0.08)))], [0.1 * s, 0.09 * s], "bronze", tint=0.35,
+                    fine=False)
         CO.limb(b, [fr((-0.27, 0.13, 0.94)), fr((-0.33, 0.1, 1.78))], [0.015 * s, 0.015 * s], "bronze", tint=0.3, fine=False)
         CO.limb(b, [(x, y, z + PL), fr(j["toeL"])], [0.1 * s, 0.05 * s], "bronze", tint=0.3, fine=False)
         return PL + (0.2 + 2.13) * s
@@ -550,23 +566,30 @@ def hermes(b, x, y, z, s=0.85, yaw=0.3):
         b.bm.faces.ensure_lookup_table()
         b.smooth.update(b.bm.faces[i] for i in range(first, len(b.bm.faces)))
     DIGITS.clear()
-    first = len(b.bm.faces)
-    head(b, hf, s)
-    b.bm.faces.ensure_lookup_table()
-    b.smooth.update(b.bm.faces[i] for i in range(first, len(b.bm.faces)))
-    # The winged cap (petasos): a round crown and a narrow brim, tilted with the head.
-    # Seated down on the head (owner 2026-11-30: "osadzenie hełmu bardziej na głowie"): its rim round the head
-    # just over the fringe and the ears, tipped back a little, the crown hugging the skull.
-    capc = hf(0.0, 0.006, 0.045)
-    tilt = _norm(tuple(hf.ua[i] * 0.98 - hf.fa[i] * 0.2 for i in range(3)))
-    K.revolve(b, capc, tilt, [(0.112 * s, 0.0), (0.12 * s, 0.006 * s), (0.106 * s, 0.011 * s), (0.103 * s, 0.04 * s),
-                              (0.088 * s, 0.075 * s), (0.055 * s, 0.1 * s), (0.0, 0.11 * s)], "bronze", sides=40,
-              stage=0.92, tint=0.35)
-    for sd in (-1, 1):  # its wings, swept up and back
-        root_p = hf(sd * 0.1, -0.03, 0.085)
-        out = tuple(sd * hf.ra[i] * 0.6 - hf.fa[i] * 0.5 + hf.ua[i] * 0.3 for i in range(3))
-        up = tuple(hf.ua[i] * 0.9 - hf.fa[i] * 0.3 + sd * hf.ra[i] * 0.2 for i in range(3))
-        wing(b, _Ident(s), root_p, _norm(out), _norm(up), 0.2 * s, n=7, tint=0.35)
+    if unfinished:  # the sockets cut flat where the head and the right arm will be joined, a raised rim round each
+        for cen, axis, r in ((fr((0.008, 0.006, 1.55)), _norm(fr.vec((0.05, 0.04, 1.0))), 0.05),
+                             (fr(_add(J["shR"], _norm(_sub(J["elbowR"], J["shR"])), 0.07)),
+                              _norm(fr.vec(_sub(J["elbowR"], J["shR"]))), 0.047)):
+            K.revolve(b, cen, axis, [(r * s, -0.01 * s), (r * 1.06 * s, 0.0), (r * 1.06 * s, 0.006 * s), (r * 0.9 * s, 0.006 * s),
+                                     (r * 0.88 * s, 0.002 * s), (0.0, 0.002 * s)], "bronze", sides=28, stage=0.92, tint=0.55)
+    else:
+        first = len(b.bm.faces)
+        head(b, hf, s)
+        b.bm.faces.ensure_lookup_table()
+        b.smooth.update(b.bm.faces[i] for i in range(first, len(b.bm.faces)))
+        # The winged cap (petasos): a round crown and a narrow brim, tilted with the head.
+        # Seated down on the head (owner 2026-11-30: "osadzenie hełmu bardziej na głowie"): its rim round the head
+        # just over the fringe and the ears, tipped back a little, the crown hugging the skull.
+        capc = hf(0.0, 0.006, 0.045)
+        tilt = _norm(tuple(hf.ua[i] * 0.98 - hf.fa[i] * 0.2 for i in range(3)))
+        K.revolve(b, capc, tilt, [(0.112 * s, 0.0), (0.12 * s, 0.006 * s), (0.106 * s, 0.011 * s), (0.103 * s, 0.04 * s),
+                                  (0.088 * s, 0.075 * s), (0.055 * s, 0.1 * s), (0.0, 0.11 * s)], "bronze", sides=40,
+                  stage=0.92, tint=0.35)
+        for sd in (-1, 1):  # its wings, swept up and back
+            root_p = hf(sd * 0.1, -0.03, 0.085)
+            out = tuple(sd * hf.ra[i] * 0.6 - hf.fa[i] * 0.5 + hf.ua[i] * 0.3 for i in range(3))
+            up = tuple(hf.ua[i] * 0.9 - hf.fa[i] * 0.3 + sd * hf.ra[i] * 0.2 for i in range(3))
+            wing(b, _Ident(s), root_p, _norm(out), _norm(up), 0.2 * s, n=7, tint=0.35)
     # Wings at the ankles (talaria).
     for ank, sdv in ((J["ankleL"], -1), (J["ankleR"], 1)):
         for sd in (-1, 1):
