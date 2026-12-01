@@ -118,7 +118,8 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 
 ### 2026-12-01: Posadzka pod każdym otwartym dachem
 - Polecenie właściciela: „dopilnuj, że każdy tego typu budynek ma posadzkę. Wylistuj te, które nie mają”.
-- Decyzja: reguła w STYL-BUDOWLI rozdz. 3 pkt 5a i kontrola przy eksporcie (`Builder.bare_ground`, dowód w `test_checks.py`): pod dachem na słupach lub kolumnach grunt widoczny od strony kamery leży pod posadzką albo pod czymś, co stoi na ziemi. Audyt znalazł gołą ziemię w kamieniarni, pracowni rzeźbiarskiej, tłoczni oliwy, winiarni i zagrodzie bydła (wiata z mięsem, daszek nad żłobem); pierwsze pięć miejsc dostało posadzkę z płyt (`D.workshop_floor`, rzeczy pod dachem w `b.raised`). Daszek nad żłobem zostaje z ubitą ziemią ze ściółką jako jawny wyjątek (`b.earth`), do decyzji właściciela.
+- Decyzja: reguła w STYL-BUDOWLI rozdz. 3 pkt 5a i kontrola przy eksporcie (`Builder.bare_ground`, dowód w `test_checks.py`): pod dachem na słupach lub kolumnach grunt widoczny od strony kamery leży pod posadzką albo pod czymś, co stoi na ziemi. Audyt znalazł gołą ziemię w kamieniarni, pracowni rzeźbiarskiej, tłoczni oliwy, winiarni i zagrodzie bydła (wiata z mięsem, daszek nad żłobem); pierwsze pięć miejsc dostało posadzkę z płyt (`D.workshop_floor`, rzeczy pod dachem w `b.raised`). Daszek nad żłobem zostaje z ubitą ziemią ze ściółką jako jawny wyjątek (`b.earth`); właściciel zatwierdził (2026-12-01: „zgoda”).
+- Podgląd: kamieniarnia, tłocznia oliwy, winiarnia i zagroda bydła z bydłem przeniesione z pełnego starego podglądu (limit 256 MiB) do nowego, z posadzkami (właściciel 2026-12-01: „zgoda”).
 
 ### 2026-12-01: Zbrojownia otwarta, mieniący się żar, kucie miecza
 - Polecenie właściciela: „Przerób na budynek po całej szerokości działki, otwarty; kowadło, żar i woda są w środku. Żar w palenisku się mieni. Animację przerób na uderzanie rozgrzanego miecza o kowadło”.
