@@ -1,4 +1,152 @@
 {
+ "armory.glb": {
+  "building": "armory",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zbrojownia: kuźnia z kamienia łamanego pod brązową dachówką, przed nią palenisko z żarem i miechem z koziej skóry, na środku kowadło z trzpieniem, na którym młotek wyklepuje skorupę hełmu w pętli pracy; sztaby brązu według zapasu, gotowe hełmy korynckie z tarczami czekają na wóz; kamienne koryto z wodą do hartowania"
+ },
+ "armory_hephaestus.glb": {
+  "building": "armory",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zbrojownia: kuźnia z kamienia łamanego pod brązową dachówką, przed nią palenisko z żarem i miechem z koziej skóry, na środku kowadło z trzpieniem, na którym młotek wyklepuje skorupę hełmu w pętli pracy; sztaby brązu według zapasu, gotowe hełmy korynckie z tarczami czekają na wóz; kamienne koryto z wodą do hartowania; historia: ołtarzyk Hefajstosa: ołtarz z brązowym młotem i szczypcami"
+ },
+ "armory_hephaestus_lod1.glb": {
+  "building": "armory",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zbrojownia: kuźnia z kamienia łamanego pod brązową dachówką, przed nią palenisko z żarem i miechem z koziej skóry, na środku kowadło z trzpieniem, na którym młotek wyklepuje skorupę hełmu w pętli pracy; sztaby brązu według zapasu, gotowe hełmy korynckie z tarczami czekają na wóz; kamienne koryto z wodą do hartowania; historia: ołtarzyk Hefajstosa: ołtarz z brązowym młotem i szczypcami"
+ },
+ "armory_hephaestus_ruin.glb": {
+  "building": "armory",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, zbrojownia: kuźnia z kamienia łamanego pod brązową dachówką, przed nią palenisko z żarem i miechem z koziej skóry, na środku kowadło z trzpieniem, na którym młotek wyklepuje skorupę hełmu w pętli pracy; sztaby brązu według zapasu, gotowe hełmy korynckie z tarczami czekają na wóz; kamienne koryto z wodą do hartowania; historia: ołtarzyk Hefajstosa: ołtarz z brązowym młotem i szczypcami"
+ },
+ "armory_lod1.glb": {
+  "building": "armory",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zbrojownia: kuźnia z kamienia łamanego pod brązową dachówką, przed nią palenisko z żarem i miechem z koziej skóry, na środku kowadło z trzpieniem, na którym młotek wyklepuje skorupę hełmu w pętli pracy; sztaby brązu według zapasu, gotowe hełmy korynckie z tarczami czekają na wóz; kamienne koryto z wodą do hartowania"
+ },
+ "armory_panoply.glb": {
+  "building": "armory",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zbrojownia: kuźnia z kamienia łamanego pod brązową dachówką, przed nią palenisko z żarem i miechem z koziej skóry, na środku kowadło z trzpieniem, na którym młotek wyklepuje skorupę hełmu w pętli pracy; sztaby brązu według zapasu, gotowe hełmy korynckie z tarczami czekają na wóz; kamienne koryto z wodą do hartowania; historia: zbroja na stojaku: pancerz z hełmem na manekinie, tarcza oparta o nogę stojaka"
+ },
+ "armory_panoply_lod1.glb": {
+  "building": "armory",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zbrojownia: kuźnia z kamienia łamanego pod brązową dachówką, przed nią palenisko z żarem i miechem z koziej skóry, na środku kowadło z trzpieniem, na którym młotek wyklepuje skorupę hełmu w pętli pracy; sztaby brązu według zapasu, gotowe hełmy korynckie z tarczami czekają na wóz; kamienne koryto z wodą do hartowania; historia: zbroja na stojaku: pancerz z hełmem na manekinie, tarcza oparta o nogę stojaka"
+ },
+ "armory_panoply_ruin.glb": {
+  "building": "armory",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, zbrojownia: kuźnia z kamienia łamanego pod brązową dachówką, przed nią palenisko z żarem i miechem z koziej skóry, na środku kowadło z trzpieniem, na którym młotek wyklepuje skorupę hełmu w pętli pracy; sztaby brązu według zapasu, gotowe hełmy korynckie z tarczami czekają na wóz; kamienne koryto z wodą do hartowania; historia: zbroja na stojaku: pancerz z hełmem na manekinie, tarcza oparta o nogę stojaka"
+ },
+ "armory_ruin.glb": {
+  "building": "armory",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, zbrojownia: kuźnia z kamienia łamanego pod brązową dachówką, przed nią palenisko z żarem i miechem z koziej skóry, na środku kowadło z trzpieniem, na którym młotek wyklepuje skorupę hełmu w pętli pracy; sztaby brązu według zapasu, gotowe hełmy korynckie z tarczami czekają na wóz; kamienne koryto z wodą do hartowania"
+ },
+ "armory_spears.glb": {
+  "building": "armory",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zbrojownia: kuźnia z kamienia łamanego pod brązową dachówką, przed nią palenisko z żarem i miechem z koziej skóry, na środku kowadło z trzpieniem, na którym młotek wyklepuje skorupę hełmu w pętli pracy; sztaby brązu według zapasu, gotowe hełmy korynckie z tarczami czekają na wóz; kamienne koryto z wodą do hartowania; historia: włócznie: stojak z włóczniami o brązowych grotach i kosz grotów"
+ },
+ "armory_spears_lod1.glb": {
+  "building": "armory",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zbrojownia: kuźnia z kamienia łamanego pod brązową dachówką, przed nią palenisko z żarem i miechem z koziej skóry, na środku kowadło z trzpieniem, na którym młotek wyklepuje skorupę hełmu w pętli pracy; sztaby brązu według zapasu, gotowe hełmy korynckie z tarczami czekają na wóz; kamienne koryto z wodą do hartowania; historia: włócznie: stojak z włóczniami o brązowych grotach i kosz grotów"
+ },
+ "armory_spears_ruin.glb": {
+  "building": "armory",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, zbrojownia: kuźnia z kamienia łamanego pod brązową dachówką, przed nią palenisko z żarem i miechem z koziej skóry, na środku kowadło z trzpieniem, na którym młotek wyklepuje skorupę hełmu w pętli pracy; sztaby brązu według zapasu, gotowe hełmy korynckie z tarczami czekają na wóz; kamienne koryto z wodą do hartowania; historia: włócznie: stojak z włóczniami o brązowych grotach i kosz grotów"
+ },
  "arms_vendor_stall_family.glb": {
   "building": "arms_vendor_stall",
   "footprint": [

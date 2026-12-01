@@ -116,6 +116,10 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-01: Zbrojownia
+- Polecenie właściciela: „Ok, następny budynek” (kolejny warsztat: Armory, Z:147).
+- Decyzja: kuźnia z odlewni pod brązową dachówką, przed nią palenisko z żarem i miechem z koziej skóry, kowadło z trzpieniem, na którym młotek wyklepuje skorupę hełmu w pętli, sztaby brązu według zapasu (do 3), gotowe hełmy korynckie z tarczami według zapasu (do 4), koryto z wodą, trzy historie (STYL-BUDOWLI rozdz. 40). Hełm, tarcza i pancerz z modułu straganu z bronią (`bo_market`), bez nowych materiałów; stan z `input_loads` i `output_loads`, gdext bez zmian.
+
 ### 2026-11-30: Mennica
 - Polecenie właściciela: „Ok następny budynek” (kolejny budynek wydobycia: Mint, Z:53).
 - Decyzja: mały dom z kamienia z portykiem czterech kolumn pod brązową dachówką, stół z monetami pod portykiem od 200 jednostek srebra, kowadło z matrycą i młotem w pętli i kociołek srebra na podwórzu (pod portykiem okap zasłaniał pracę), kosze rudy srebra po 75 jednostek, trzy historie (STYL-BUDOWLI rozdz. 38). Monety idą prosto do skarbca (rdzeń), więc nie ma towaru na wóz; stan z `fruit_units["silver"]`, gdext bez zmian. Nowe materiały `silver_ore` i `silver`.

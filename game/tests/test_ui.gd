@@ -583,6 +583,17 @@ func _process(_d: float) -> bool:
 	check(game.timber_slots({"wood": 75}, 6) == Vector4((wood_u + 3) | ((wood_u + 4) << 8), 0, 0, 0),
 		"three trips at most, four loads at most")
 	check("timber_mill" in game.DOOR_TO_ROAD, "the timber mill's door looks at the road")
+	# The armory (ch. 40): stories, far views, ruins, the hammer's loop; the bronze in, the armour out.
+	for story in game.BUILDING_STORIES["armory"]:
+		var arname: String = "armory_" + story
+		check(game._model(arname) != null and game._model(arname + "_lod1") != null and game._model(arname + "_ruin") != null,
+			"armory model, far view and ruin: " + arname)
+		check(game._model_material(arname).get_shader_parameter("loop_len") == 96, "the armourer's hammer in 96 frames: " + arname)
+	var ar_bz: int = (game.STORE_GOODS.find("bronze") + 1) * 5
+	var ar_u: int = (game.STORE_GOODS.find("armor") + 1) * 5
+	check(game.armory_slots(3, 0) == Vector4(ar_bz + 3, 0, 0, 0), "three loads of bronze, no armour waiting")
+	check(game.armory_slots(5, 6) == Vector4((ar_bz + 3) | ((ar_u + 4) << 8), 0, 0, 0), "three ingots and four sets at most")
+	check("armory" in game.DOOR_TO_ROAD, "the armory faces the road")
 	# The sculpture studio (ch. 39): stories, far views, ruins, the hammer's loop; the bronze in, the statues out.
 	for story in game.BUILDING_STORIES["sculpture_studio"]:
 		var scname: String = "sculpture_studio_" + story
