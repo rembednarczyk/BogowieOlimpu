@@ -199,7 +199,7 @@ def story(b, rng, name):
                            part, stage=0.93, tint=0.75 if part == "marble" else (0.5 if edge else 0.8))
         else:
             b.box(t(ox), t(oy), 0, t(n * q), t(m * q), t(0.11), "black_marble", stage=0.93, tint=0.6)
-    else:  # vessels: a crater, bowls and a lamp of black marble on a bench, a sack of polishing sand by it
+    else:  # vessels: a crater and bowls of black marble, hollowed, on a bench, a sack of polishing sand by it
         b.prop("vessel bench", t(sx - 0.55), t(sy - 0.22), 0, t(sx + 0.55), t(sy + 0.22), t(0.4))
         for xx in (sx - 0.42, sx + 0.42):
             b.cbox(t(xx - 0.1), t(sy - 0.2), 0, t(0.2), t(0.4), t(0.34), t(0.015), "stone", stage=0.5, tint=0.45)
@@ -207,11 +207,15 @@ def story(b, rng, name):
         sides = 18 if b.detail else 6
         b.prop("crater", t(sx - 0.38), t(sy - 0.17), t(0.4), t(sx - 0.04), t(sy + 0.17), t(0.82))
         b.lathe(t(sx - 0.21), t(sy), t(0.4), [(t(0.08), 0), (t(0.08), t(0.03)), (t(0.04), t(0.06)), (t(0.05), t(0.12)),
-                                             (t(0.14), t(0.26)), (t(0.16), t(0.36)), (t(0.17), t(0.42)), (t(0.0), t(0.42))],
+                                             (t(0.14), t(0.26)), (t(0.16), t(0.36)), (t(0.17), t(0.42)), (t(0.17), t(0.435)),
+                                             (t(0.15), t(0.435)), (t(0.14), t(0.37)), (t(0.12), t(0.27)), (t(0.07), t(0.19)),
+                                             (t(0.0), t(0.17))],  # hollowed (owner 2026-12-01): a 2 cm wall, the
+                # bowl 26 cm deep down to the stem
                 "black_marble", sides=sides, stage=0.95, tint=0.8)
         for k, (bx, br) in enumerate(((sx + 0.1, 0.1), (sx + 0.32, 0.08))):  # the bowls
             b.prop("bowl %d" % k, t(bx - br), t(sy - br), t(0.4), t(bx + br), t(sy + br), t(0.47))
-            b.lathe(t(bx), t(sy), t(0.4), [(t(br * 0.4), 0), (t(br * 0.85), t(0.035)), (t(br), t(0.07)), (t(0.0), t(0.07))],
+            b.lathe(t(bx), t(sy), t(0.4), [(t(br * 0.4), 0), (t(br * 0.85), t(0.035)), (t(br), t(0.07)), (t(br - 0.012), t(0.07)),
+                                                  (t(br * 0.78), t(0.036)), (t(br * 0.35), t(0.02)), (t(0.0), t(0.018))],
                     "black_marble", sides=sides, stage=0.95, tint=0.75)
         with b.making("cloth"):  # a linen sack of sand for the polishing, by the bench
             b.prop("sand sack", t(sx - 0.2), t(sy + 0.24), 0, t(sx + 0.1), t(sy + 0.52), t(0.3))
