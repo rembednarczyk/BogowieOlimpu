@@ -26,6 +26,7 @@ import random
 import bo_detail as D
 import bo_growers as GR
 import bo_sculpt as K
+import bo_tools as TL
 from bo_detail import t
 from bo_asset import LOOP, STILL, makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
@@ -557,14 +558,20 @@ def story(b, rng, name):
     else:  # hephaestus: an altar, a bronze hammer and tongs laid on it, a small anvil at its foot
         GR._altar(b, 1.7, 3.2)
         b.prop("hammer and tongs", t(1.72), t(3.22), t(0.78), t(2.18), t(3.54), t(0.84))
-        b.lathe(t(1.82), t(3.3), t(0.78), [(t(0.0), 0), (t(0.035), t(0.0)), (t(0.035), t(0.05)), (t(0.0), t(0.05))],
-                "bronze", sides=10 if b.detail else 5, stage=0.94, tint=0.55)
-        b.box(t(1.85), t(3.29), t(0.79), t(0.3), t(0.02), t(0.02), "wood", stage=0.94, tint=0.5)  # its haft
+        TL.smith_hammer(b, (1.82, 3.25, 0.78 + 0.026 * 0.7), (0, -1, 0), (1, 0, 0), scale=0.7, haft_len=0.3,
+                        part="bronze", stage=0.94, tint=0.55)
         for oy in (3.44, 3.47):
             b.box(t(1.78), t(oy), t(0.78), t(0.36), t(0.012), t(0.014), "bronze", stage=0.95, tint=0.45)
         b.prop("anvil", t(2.27), t(3.6), 0, t(2.45), t(3.9), t(0.32))
         b.cbox(t(2.29), t(3.63), 0, t(0.14), t(0.24), t(0.22), t(0.01), "stone", stage=0.6, tint=0.4)
         b.cbox(t(2.28), t(3.62), t(0.22), t(0.16), t(0.26), t(0.08), t(0.008), "bronze", stage=0.93, tint=0.5)
+
+
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
+def rack(b, rng):
+    """The smith's tongs and irons on a narrow rack on the smithy's south wall, west of the door (ch. 43)."""
+    TL.tool_rack(b, 2.27, 1.94, 0.0, "x", 1, "smith", width=0.38, kinds=("tongs", "cutter", "punch", "file"))
+
 
 
 def build(b, rng, story_name, wall):
@@ -573,6 +580,7 @@ def build(b, rng, story_name, wall):
     furnace(b, rng)
     tapping(b, rng)
     stock(b, rng)
+    rack(b, rng)
     charcoal(b, rng)
     story(b, rng, story_name)
     D.grass(b, rng, 10)

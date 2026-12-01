@@ -27,6 +27,7 @@ import bo_garden as G
 import bo_growers as GR
 import bo_market as M
 import bo_sculpt as K
+import bo_tools as TL
 from bo_detail import t
 from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
@@ -159,9 +160,7 @@ def anvil(b, rng):
         b.prop("hammer", t(ax - 0.05), t(ay - 0.04), t(FACE_Z + 0.012), t(ax + 0.05), t(ay + 0.44), t(FACE_Z + 0.16))
         b.loop = 1
         hz = FACE_Z + 0.012
-        b.lathe(t(ax), t(ay), t(hz), [(t(0.0), 0), (t(0.03), t(0.0)), (t(0.034), t(0.04)), (t(0.03), t(0.1)),
-                                      (t(0.024), t(0.12)), (t(0.0), t(0.125))], "iron", sides=10, stage=0.95, tint=0.4)
-        b.log((t(ax), t(ay + 0.03), t(hz + 0.07)), (t(ax), t(ay + 0.42), t(hz + 0.1)), t(0.014), sides=6, stage=0.95)
+        TL.smith_hammer(b, (ax, ay, hz), (0, 0, -1), (0, 1, 0), haft_len=0.42)  # the haft's end at the loop's axis
         g = random.Random(b.name.replace("_lod1", "") + " sparks")
         for k in range(SPARKS):  # bits of hot scale knocked off the blade
             b.loop = 2 + k
@@ -232,9 +231,8 @@ def story(b, rng, name):
     elif name == "hephaestus":  # an altar, a bronze hammer and tongs laid on it
         x, y = sx - 0.25, sy - 0.18
         GR._altar(b, x, y)
-        b.lathe(t(x + 0.12), t(y + 0.1), t(0.78), [(t(0.0), 0), (t(0.035), t(0.0)), (t(0.035), t(0.05)), (t(0.0), t(0.05))],
-                "bronze", sides=10 if b.detail else 5, stage=0.94, tint=0.55)
-        b.box(t(x + 0.15), t(y + 0.09), t(0.79), t(0.3), t(0.02), t(0.02), "wood", stage=0.94, tint=0.5)
+        TL.smith_hammer(b, (x + 0.12, y + 0.05, 0.78 + 0.026 * 0.7), (0, -1, 0), (1, 0, 0), scale=0.7, haft_len=0.3,
+                        part="bronze", stage=0.94, tint=0.55)  # laid on its side, the peen up the altar
         for oy in (0.24, 0.27):
             b.box(t(x + 0.08), t(y + oy), t(0.78), t(0.36), t(0.012), t(0.014), "bronze", stage=0.95, tint=0.45)
     else:  # spears: a rack of spears with bronze heads, a basket of spearheads by it
@@ -257,12 +255,20 @@ def story(b, rng, name):
                     sides=12 if b.detail else 5, stage=0.96, tint=0.4)
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
+def rack(b, rng):
+    """The smith's tools on a rack against the back wall, between the hearth and the anvil (ch. 43)."""
+    TL.tool_rack(b, 1.75, 0.6, FLOOR, "x", 1, "smith")
+
+
+
 def build(b, rng, story_name):
     hall(b, rng)
     hearth(b, rng)
     anvil(b, rng)
     trough(b, rng)
     stock(b, rng)
+    rack(b, rng)
     armour(b, rng)
     story(b, rng, story_name)
     D.grass(b, rng, 10)

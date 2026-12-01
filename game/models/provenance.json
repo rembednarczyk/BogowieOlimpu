@@ -258,6 +258,154 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, stoisko (armor); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
  },
+ "artisans_guild.glb": {
+  "building": "artisans_guild",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "gildia rzemieślników: dom cechu z kamienia łamanego pod brązową dachówką z wieńcem nad drzwiami, żuraw z dwóch nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy bęben kolumny w pętli pracy; dachówki na palecie, belki, leżące bębny, stojak z narzędziami"
+ },
+ "artisans_guild_lod1.glb": {
+  "building": "artisans_guild",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "gildia rzemieślników: dom cechu z kamienia łamanego pod brązową dachówką z wieńcem nad drzwiami, żuraw z dwóch nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy bęben kolumny w pętli pracy; dachówki na palecie, belki, leżące bębny, stojak z narzędziami"
+ },
+ "artisans_guild_model.glb": {
+  "building": "artisans_guild",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "gildia rzemieślników: dom cechu z kamienia łamanego pod brązową dachówką z wieńcem nad drzwiami, żuraw z dwóch nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy bęben kolumny w pętli pracy; dachówki na palecie, belki, leżące bębny, stojak z narzędziami; historia: model świątyni: drewniana makieta z kolumnami i szczytem na kozłach"
+ },
+ "artisans_guild_model_lod1.glb": {
+  "building": "artisans_guild",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "gildia rzemieślników: dom cechu z kamienia łamanego pod brązową dachówką z wieńcem nad drzwiami, żuraw z dwóch nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy bęben kolumny w pętli pracy; dachówki na palecie, belki, leżące bębny, stojak z narzędziami; historia: model świątyni: drewniana makieta z kolumnami i szczytem na kozłach"
+ },
+ "artisans_guild_model_ruin.glb": {
+  "building": "artisans_guild",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, gildia rzemieślników: dom cechu z kamienia łamanego pod brązową dachówką z wieńcem nad drzwiami, żuraw z dwóch nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy bęben kolumny w pętli pracy; dachówki na palecie, belki, leżące bębny, stojak z narzędziami; historia: model świątyni: drewniana makieta z kolumnami i szczytem na kozłach"
+ },
+ "artisans_guild_plans.glb": {
+  "building": "artisans_guild",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "gildia rzemieślników: dom cechu z kamienia łamanego pod brązową dachówką z wieńcem nad drzwiami, żuraw z dwóch nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy bęben kolumny w pętli pracy; dachówki na palecie, belki, leżące bębny, stojak z narzędziami; historia: plany: stół na kozłach z planem świątyni, cyrkiel, węgielnica i pion"
+ },
+ "artisans_guild_plans_lod1.glb": {
+  "building": "artisans_guild",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "gildia rzemieślników: dom cechu z kamienia łamanego pod brązową dachówką z wieńcem nad drzwiami, żuraw z dwóch nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy bęben kolumny w pętli pracy; dachówki na palecie, belki, leżące bębny, stojak z narzędziami; historia: plany: stół na kozłach z planem świątyni, cyrkiel, węgielnica i pion"
+ },
+ "artisans_guild_plans_ruin.glb": {
+  "building": "artisans_guild",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, gildia rzemieślników: dom cechu z kamienia łamanego pod brązową dachówką z wieńcem nad drzwiami, żuraw z dwóch nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy bęben kolumny w pętli pracy; dachówki na palecie, belki, leżące bębny, stojak z narzędziami; historia: plany: stół na kozłach z planem świątyni, cyrkiel, węgielnica i pion"
+ },
+ "artisans_guild_ruin.glb": {
+  "building": "artisans_guild",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, gildia rzemieślników: dom cechu z kamienia łamanego pod brązową dachówką z wieńcem nad drzwiami, żuraw z dwóch nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy bęben kolumny w pętli pracy; dachówki na palecie, belki, leżące bębny, stojak z narzędziami"
+ },
+ "artisans_guild_tools.glb": {
+  "building": "artisans_guild",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "gildia rzemieślników: dom cechu z kamienia łamanego pod brązową dachówką z wieńcem nad drzwiami, żuraw z dwóch nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy bęben kolumny w pętli pracy; dachówki na palecie, belki, leżące bębny, stojak z narzędziami; historia: narzędzia: stojak z młotami i dłutami, kosz klinów, blok z wilkiem do podnoszenia"
+ },
+ "artisans_guild_tools_lod1.glb": {
+  "building": "artisans_guild",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "gildia rzemieślników: dom cechu z kamienia łamanego pod brązową dachówką z wieńcem nad drzwiami, żuraw z dwóch nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy bęben kolumny w pętli pracy; dachówki na palecie, belki, leżące bębny, stojak z narzędziami; historia: narzędzia: stojak z młotami i dłutami, kosz klinów, blok z wilkiem do podnoszenia"
+ },
+ "artisans_guild_tools_ruin.glb": {
+  "building": "artisans_guild",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, gildia rzemieślników: dom cechu z kamienia łamanego pod brązową dachówką z wieńcem nad drzwiami, żuraw z dwóch nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy bęben kolumny w pętli pracy; dachówki na palecie, belki, leżące bębny, stojak z narzędziami; historia: narzędzia: stojak z młotami i dłutami, kosz klinów, blok z wilkiem do podnoszenia"
+ },
  "boar_hunters_lodge.glb": {
   "building": "boar_hunters_lodge",
   "footprint": [

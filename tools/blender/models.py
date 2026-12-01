@@ -1029,6 +1029,19 @@ def _storehouse_crane(b, rng, z0, hw, zw):
     b.loop_allow = ("hoist beam",)  # the rope runs from the pulley at the beam's end
 
 
+import bo_guild as _GU
+
+
+@model("artisans_guild", "artisans_guild", "gildia rzemieślników: dom cechu z kamienia łamanego pod brązową dachówką z wieńcem nad drzwiami, żuraw z dwóch nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy bęben kolumny w pętli pracy; dachówki na palecie, belki, leżące bębny, stojak z narzędziami")
+def artisans_guild(b, rng, story=None):
+    _GU.build(b, rng, story or "plans", _room)
+
+
+for _story, _note in _GU.STORIES.items():
+    MODELS["artisans_guild_" + _story] = ((lambda b, rng, story=_story: artisans_guild(b, rng, story)),
+                                          "artisans_guild", MODELS["artisans_guild"][2] + "; historia: " + _note)
+
+
 import bo_observatory as _OB
 
 
@@ -1611,7 +1624,8 @@ RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_cra
     "foundry_" + st for st in _FO.STORIES) + ("mint",) + tuple(
     "mint_" + st for st in _MI.STORIES) + ("sculpture_studio",) + tuple(
     "sculpture_studio_" + st for st in _SC.STORIES) + ("armory",) + tuple(
-    "armory_" + st for st in _AR.STORIES) + ("observatory",) + tuple("observatory_" + st for st in _OB.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
+    "armory_" + st for st in _AR.STORIES) + ("observatory",) + tuple("observatory_" + st for st in _OB.STORIES) + (
+    "artisans_guild",) + tuple("artisans_guild_" + st for st in _GU.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
 def main():
@@ -1623,7 +1637,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = A.footprint(building)
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             try:  # BO_KEEP_GOING=1: a violation is printed (FAIL) and the run goes on (the audit of all models)
                 A.reset()
@@ -1648,6 +1662,10 @@ def main():
                         print("FILMS", name, json.dumps(b.solid_paint(where=fspots), sort_keys=True),
                               json.dumps({k: v[:4] for k, v in fspots.items()}) if os.environ.get("BO_AUDIT") == "2" else "")
                         print("FLOOR", name, json.dumps(b.bare_ground()))
+                    if os.environ.get("BO_AUDIT") == "3":  # the plan of what stands where (metres): to place new props
+                        for pn, pa in b.props + [(n_, a_) for n_, a_, _ in b.solids]:
+                            print("  BOX %-28s x %.2f-%.2f y %.2f-%.2f z %.2f-%.2f" % (pn[:28], pa[0] / A.M, pa[3] / A.M, pa[1] / A.M,
+                                                                                     pa[4] / A.M, pa[2] / A.M, pa[5] / A.M))
                         spots = {}
                         print("COATS", name, json.dumps(b.unlaid_coats(where=spots), sort_keys=True),
                               json.dumps({k: v[:4] for k, v in spots.items()}) if os.environ.get("BO_AUDIT") == "2" else "")

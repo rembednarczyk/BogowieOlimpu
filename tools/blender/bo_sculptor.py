@@ -26,6 +26,7 @@ import bo_detail as D
 import bo_foundry as FO
 import bo_growers as GR
 import bo_sculpt as K
+import bo_tools as TL
 from bo_detail import t
 from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
@@ -171,9 +172,7 @@ def workshop(b, rng):
     b.box(t(kx - 0.01), t(ky - 0.008), t(0.6), t(0.016), t(0.016), t(0.13), "iron", stage=0.95)  # the chisel, on the arm
     b.loop = 1 if b.detail else None
     hz = 0.82
-    b.lathe(t(kx), t(ky), t(hz - 0.05), [(t(0.0), 0), (t(0.035), t(0.01)), (t(0.04), t(0.04)), (t(0.035), t(0.08)),
-                                        (t(0.0), t(0.09))], "wood", sides=10 if b.detail else 5, stage=0.95, tint=0.4)
-    b.log((t(kx + 0.04), t(ky), t(hz)), (t(kx + 0.3), t(ky), t(hz + 0.04)), t(0.012), sides=6, stage=0.95)
+    TL.smith_hammer(b, (kx, ky, hz - 0.02), (0, 0, -1), (1, 0, 0), scale=0.7, haft_len=0.32)  # iron on the chisel's head
     b.loop = None
 
 
@@ -291,9 +290,8 @@ def story(b, rng, name):
     if name == "hephaestus":  # an altar, a bronze hammer and tongs laid on it
         GR._altar(b, 2.9, 2.2)
         b.prop("hammer and tongs", t(2.92), t(2.22), t(0.78), t(3.38), t(2.54), t(0.84))
-        b.lathe(t(3.02), t(2.3), t(0.78), [(t(0.0), 0), (t(0.035), t(0.0)), (t(0.035), t(0.05)), (t(0.0), t(0.05))],
-                "bronze", sides=10 if b.detail else 5, stage=0.94, tint=0.55)
-        b.box(t(3.05), t(2.29), t(0.79), t(0.3), t(0.02), t(0.02), "wood", stage=0.94, tint=0.5)
+        TL.smith_hammer(b, (3.02, 2.25, 0.78 + 0.026 * 0.7), (0, -1, 0), (1, 0, 0), scale=0.7, haft_len=0.3,
+                        part="bronze", stage=0.94, tint=0.55)
         for oy in (2.44, 2.47):
             b.box(t(2.98), t(oy), t(0.78), t(0.36), t(0.012), t(0.014), "bronze", stage=0.95, tint=0.45)
     elif name == "bust":  # a clay bust on a stand: the model of the statue's head
@@ -314,12 +312,20 @@ def story(b, rng, name):
                    rings=4 if b.detail else 3, segs=8 if b.detail else 4, tint=0.3)  # the burnt-out hollow
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
+def rack(b, rng):
+    """The sculptor's tools on a rack on the shed's east face: a hammer, chisels, a rasp, calipers (ch. 43)."""
+    TL.tool_rack(b, 3.74, 1.0, 0.0, "y", 1, "sculptor")
+
+
+
 def build(b, rng, story_name):
     shed(b, rng)
     with b.raised(t(D.FLOOR)):  # the table and the banker on the lean-to's floor
         workshop(b, rng)
     statue(b, rng)
     stock(b, rng)
+    rack(b, rng)
     finished(b, rng)
     path(b, rng)
     story(b, rng, story_name)

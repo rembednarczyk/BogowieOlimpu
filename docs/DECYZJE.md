@@ -116,6 +116,16 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-01: Młot Hefajstosa, stojaki narzędzi, makieta świątyni
+- Polecenie właściciela: „popraw model świątyni w 41”, „popraw akcesorium młotek we wszystkich budynkach - zrób go takiego bardziej hefajstosowego”, „dodaj więcej narzędzi jako akcesoria do aplikowalnych budynków (np. tam gdzie jest młotek)”.
+- Decyzja: wspólny moduł `bo_tools.py` (STYL-BUDOWLI rozdz. 43): młot kowalski z kutą głową (lico, przewężenie, oko, klinowy rąb) w pętlach zbrojowni, mennicy i pracowni rzeźbiarskiej, na trzech ołtarzykach Hefajstosa (brąz) i na straganie z bronią; stojaki z narzędziami według rzemiosła w zbrojowni, mennicy, pracowni rzeźbiarskiej, odlewni, kamieniarni i gildii. Makieta świątyni w gildii: dorycka, trzy stopnie, perystaza 6 × 9, tryglify, tympanony, akroteria (rozdz. 42).
+- Odrzucone: żelazny młot zamiast drewnianych pobijaków kamieniarzy (inne narzędzie); makieta z `marble` (materiał z grubością płyty: gzyms 1,2 cm rósł do grubości kamienia i przykrywał dach), wybrano `plaster` jako drewno bielone gipsem.
+- Nie sprawdzono: wyglądu narzędzi na telefonie odniesienia.
+
+### 2026-12-01: Gildia rzemieślników
+- Polecenie właściciela: „Ok zostawiamy gałąź i dajemy następny budynek” (po scaleniu PR #1; następny w ASSETY po zbrojowni: Artisans' Guild, Z:117).
+- Decyzja: dom cechu z kamienia pod brązową dachówką z wieńcem nad drzwiami, żuraw z dwóch nóg z kołowrotem, który w pętli pracy podnosi i opuszcza marmurowy bęben kolumny, zapas budowniczych (dachówki, belki, bębny), stojak z narzędziami, trzy historie: plany, model świątyni, narzędzia (STYL-BUDOWLI rozdz. 42). Bez towaru: gildia wysyła rzemieślników, stan modelu to tylko praca.
+
 ### 2026-12-01: Przegląd punktów 13a, 13b i 14 wszystkich budynków
 - Polecenie właściciela: „Tak” (na rekomendację: przegląd budynek po budynku z planszą zrzutów).
 - Wynik: 35 budynków w wariancie podstawowym, 210 renderów (kamera gry, przód, wschód, tył, góra, dół). 13a: zdobienia z rozdz. 2 i rozdziałów kategorii są w kodzie każdego budynku (budynki publiczne pełny zestaw, warsztaty i hodowla prosto według gęstości zamożności, chaty pod strzechą bez antefiksów z zapisu w rozdziałach). 13b: wejścia wolne; tartak i mennica obejrzane z bliska, przechodzą. 14: bez dziur od dołu i w szczytach. Do poprawy nic. Plansza do oceny: artefakt „Przegląd budynków” (rendery i werdykty).

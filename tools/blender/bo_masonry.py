@@ -24,6 +24,7 @@ import random
 import bo_detail as D
 import bo_growers as GR
 import bo_sculpt as K
+import bo_tools as TL
 from bo_detail import t
 from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
@@ -223,12 +224,20 @@ def story(b, rng, name):
                        stage=0.95, tint=0.4)
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
+def rack(b, rng):
+    """The mason's irons and his square on a rack against the back wall (ch. 43); the mallet is at work on the block."""
+    TL.tool_rack(b, 0.9, 0.7, D.FLOOR, "x", 1, "mason", width=0.4, kinds=("point", "claw", "chisel", "square"))
+
+
+
 def build(b, rng, story_name):
     shed(b, rng)
     with b.raised(t(D.FLOOR)):  # the block, the saw and the jar on the lean-to's floor
         block(b, rng)
     banker(b, rng)
     stock(b, rng)
+    rack(b, rng)
     path(b, rng)
     story(b, rng, story_name)
     D.grass(b, rng, 14)

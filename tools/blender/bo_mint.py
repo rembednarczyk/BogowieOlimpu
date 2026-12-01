@@ -24,6 +24,7 @@ import bo_detail as D
 import bo_foundry as FO
 import bo_growers as GR
 import bo_sculpt as K
+import bo_tools as TL
 from bo_detail import t
 from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
@@ -100,10 +101,7 @@ def striking(b, rng):
             "iron", sides=8 if b.detail else 4, stage=0.95, tint=0.5)  # the punch, the upper die
     b.loop = 1 if b.detail else None  # the hammer: a heavy head on a haft, raised over the punch
     hz = z0 + 0.7
-    b.lathe(t(ax + 0.02), t(ay), t(hz - 0.05), [(t(0.0), 0), (t(0.045), t(0.01)), (t(0.05), t(0.05)), (t(0.045), t(0.09)),
-                                                  (t(0.0), t(0.1))], "iron", sides=10 if b.detail else 5, stage=0.95,
-            tint=0.4)
-    b.log((t(ax + 0.07), t(ay), t(hz)), (t(ax + 0.36), t(ay), t(hz + 0.05)), t(0.014), sides=6, stage=0.95)
+    TL.smith_hammer(b, (ax + 0.02, ay, hz - 0.05), (0, 0, -1), (1, 0, 0), haft_len=0.34)  # its end at the loop's axis
     b.loop = None
     # The brazier: a clay bowl on three stones, embers in it, the crucible of silver on them.
     bx, by = BRAZIER
@@ -216,10 +214,18 @@ def story(b, rng, name):
         D.potted_plant(b, 3.65, 3.55, scale=0.5, rng=rng, name="cypress pot")
 
 
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
+def rack(b, rng):
+    """The moneyer's tools on a rack under the portico, west of the door: spare dies, tongs, a punch, a file (ch. 43)."""
+    TL.tool_rack(b, 1.05, 1.39, BASE, "x", 1, "mint")
+
+
+
 def build(b, rng, story_name, room):
     hall(b, rng, room)
     striking(b, rng)
     ore(b, rng)
+    rack(b, rng)
     story(b, rng, story_name)
     D.grass(b, rng, 12)
     b.scaffold(height=t(3.0))
