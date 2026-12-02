@@ -1006,7 +1006,7 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 # Coast buildings whose model has the water on its north (tools/blender/bo_fishery.py, docs/STYL-BUDOWLI.md ch. 25):
 # the core keeps the water side as the building's rotation (placement.cpp place_on_coast: 0 N, 1 E, 2 S, 3 W);
 # a turn by k quarters takes the model's north to north, west, south, east for k = 0..3.
-const COAST_MODELS := ["fishery", "urchin_quay"]
+const COAST_MODELS := ["fishery", "urchin_quay", "trireme_wharf"]
 
 # A boat's turn about +Y for its heading (the walker's dir 0 N, 1 E, 2 S, 3 W): the model's bow is its +x.
 static func boat_heading(dir: int) -> float:
@@ -1094,6 +1094,23 @@ static func chariot_slots(units: Dictionary, loads: int) -> Vector4:
 	var c := clampi(loads, 0, 4)
 	var h := clampi(int(units.get("horses", 0)), 0, 3)
 	return Vector4((u + w if w > 0 else 0) | ((u + c if c > 0 else 0) << 8), u + h if h > 0 else 0, 0, 0)
+
+# The trireme wharf (docs/STYL-BUDOWLI.md ch. 48; S-008 eZeus etriremewharf.cpp shows the trireme being built while
+# it works): its timber (slot 0, a stack a load, 1-4) used up as her hull grows, the armour for her marines (slot 1,
+# 1-4, used when she is launched), her stages on the slip (slot 2: 1 keel, 2 ribs, 3 planking, from how far she is
+# built), slot 3 the finished trireme (the last quarter of the work); none once she is launched (output_loads 1,
+# the core builds the next only when she is lost, naval.cpp). The core keeps wood and armour in pieces.
+static func wharf_slots(units: Dictionary, loads: int, progress: float) -> Vector4:
+	var w := (STORE_GOODS.find("wood") + 1) * 5
+	var a := (STORE_GOODS.find("armor") + 1) * 5
+	var stage := 0  # 0 none, 1-3 on the slip, 4 finished
+	if loads == 0 and progress > 0.0:
+		stage = clampi(1 + int(floor(progress * 4.0)), 1, 4)
+	var wood := clampi(int(units.get("wood", 0)) - stage, 0, 4)
+	var armour := clampi(int(units.get("armor", 0)), 0, 4)
+	var low := (w + wood if wood > 0 else 0) | ((a + armour if armour > 0 else 0) << 8)
+	var high := (w + stage if stage in [1, 2, 3] else 0) | ((w + 1 if stage == 4 else 0) << 8)
+	return Vector4(low, high, 0, 0)
 
 static func corral_slots(loads: int, penned: int) -> Vector4:
 	var v := crate_slots("meat", loads)
@@ -1311,7 +1328,7 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"observatory": ["apollo", "sundial", "globe"],
 	"artisans_guild": ["plans", "model", "tools"], "black_marble_workshop": ["obelisk", "inlay", "vessels"],
 	"refinery": ["trident", "scales", "shell"], "horse_ranch": ["poseidon", "chariot", "harness"],
-	"chariot_factory": ["prize", "wheels", "yokes"],
+	"chariot_factory": ["prize", "wheels", "yokes"], "trireme_wharf": ["anchors", "altar", "sail"],
 	"cattle": ["brown", "black", "fawn"]}  # cattle: a cow's coat by its id; the bull its own model (_model_name)
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
@@ -1443,6 +1460,9 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 		mi.set_instance_shader_parameter("store", timber_slots(b.get("fruit_units", {}), int(b["output_loads"])))
 	if b.has("output_loads") and b.get("type", "") == "chariot_factory":  # its wood, horses and chariots
 		mi.set_instance_shader_parameter("store", chariot_slots(b.get("fruit_units", {}), int(b["output_loads"])))
+	if b.has("output_loads") and b.get("type", "") == "trireme_wharf":  # her timber, armour and stages on the slip
+		mi.set_instance_shader_parameter("store", wharf_slots(b.get("fruit_units", {}), int(b["output_loads"]),
+			float(b.get("make_progress", 0.0))))
 	if b.has("output_loads") and b.get("type", "") == "horse_ranch":  # its wheat in sacks (the horses: the enclosure)
 		mi.set_instance_shader_parameter("store", ranch_slots(b.get("fruit_units", {}), int(b.get("staffing", 0))))
 	if b.has("output_loads") and b.get("type", "") == "refinery":  # its ore brought in, its orichalc waiting

@@ -66,7 +66,7 @@ func _init() -> void:
 # The showcases of models stand on the demo's far shore (tools/make_demo.py: rows 60-99 south of the strait, open
 # meadow), off the city and off the water (owner, 2026-11-29): each view lays them out as before, in rows
 # 28-57, and they are moved this far with the camera; `at=` is given in those same coordinates.
-const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46]
 const SHOWCASE_SHIFT := Vector3(8, 0, 33)  # 8 tiles off the map's west edge
 
 func _process(_delta: float) -> bool:
@@ -336,6 +336,37 @@ func _build_view() -> void:
 		if zoom == 0.0:
 			node.cam_target = Vector3(4.5, 0, 43.5)
 			node.cam.size = 9.0
+			node._place_camera()
+	elif build_view == 46:  # trireme wharves (tools/blender/bo_wharf.py, docs/STYL-BUDOWLI.md ch. 48): the three
+		# stories with her keel, her ribs and her planking, then finished, then launched (timber and armour coming in);
+		# a far view, a ruin (on the showcase's meadow: the water side over grass)
+		node.ui.visible = false
+		var wstories := ["anchors", "altar", "sail"]
+		var states := [[{"wood": 4, "armor": 4}, 0, 0.1], [{"wood": 4, "armor": 4}, 0, 0.3], [{"wood": 4, "armor": 3}, 0, 0.6]]
+		for i in wstories.size():
+			var name: String = "trireme_wharf_" + wstories[i]
+			var mi := MeshInstance3D.new()
+			mi.mesh = node._model(name)
+			mi.material_override = node._model_material(name)
+			mi.position = Vector3(1 + i * 4.0, 0, 41)
+			node.add_child(mi)
+			node._set_look(mi, {"age_days": 40, "workers": 100})
+			mi.set_instance_shader_parameter("loop_at", [0.5, 2.0, 3.5][i])
+			mi.set_instance_shader_parameter("store", node.wharf_slots(states[i][0], states[i][1], states[i][2]))
+		for k in 4:  # finished, launched, the far view finished, the ruin
+			var name2: String = "trireme_wharf_anchors" + ["", "", "_lod1", "_ruin"][k]
+			var m2 := MeshInstance3D.new()
+			m2.mesh = node._model(name2)
+			m2.material_override = node._ruin_material(name2) if k == 3 else node._model_material("trireme_wharf_anchors")
+			m2.position = Vector3(1 + k * 4.0, 0, 45.5)
+			node.add_child(m2)
+			node._set_look(m2, {"age_days": 40, "workers": 100})
+			if k < 3:
+				m2.set_instance_shader_parameter("store", node.wharf_slots({"wood": 4 if k == 1 else 4, "armor": 4 if k != 1 else 1},
+					1 if k == 1 else 0, 0.0 if k == 1 else 0.9))
+		if zoom == 0.0:
+			node.cam_target = Vector3(8.0, 0, 45.0)
+			node.cam.size = 18.0
 			node._place_camera()
 	elif build_view == 45:  # chariot works (tools/blender/bo_chariots.py, docs/STYL-BUDOWLI.md ch. 47): the three
 		# stories with 1, 2 and 3 pieces of wood and horses and 1, 3 and 4 chariots, a far view, a ruin

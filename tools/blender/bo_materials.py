@@ -122,8 +122,10 @@ MATERIALS = {
     # The R-019 audit (owner, 2026-11-29): pieces that had a material only for its colour get their own.
     "embers": dict(cls="loose", thickness=0.0, density=250, coat=False, only="fire", shape="embers and charcoal heaped on a hearth; settle, do not tumble"),
     "salt": dict(cls="loose", thickness=0.0, density=1200, coat=False, only="salt", shape="coarse salt in a heap or a crust; spills"),
+    "pitched_wood": dict(cls="wood", thickness=0.03, density=700, coat=False, shape="a plank payed with pitch: a trireme's hull"),
     "painted_wood": dict(cls="wood", thickness=0.03, density=650, coat=False, shape="a painted board (teal): a door, a shutter"),
     "painted_wood_ochre": dict(cls="wood", thickness=0.03, density=650, coat=False, shape="a painted board (ochre): a shutter"),
+    "painted_wood_green": dict(cls="wood", thickness=0.03, density=650, coat=False, shape="a painted board (green): a trireme's wale and bow"),
     "wool": dict(cls="soft", thickness=0.03, density=250, coat=False, only="wool", tears=True, shape="raw wool and pale fur: a fleece, a bale, wool on a distaff, a deer's rump [ZAŁOŻENIE density]"),
     "dark_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, only="cloth", tears=True, shape="dark-dyed cloth: a banner's cut-out"),
     "black_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, only="cloth", tears=True, shape="black horsehair: a helmet's crest"),

@@ -648,6 +648,23 @@ func _process(_d: float) -> bool:
 		"two pieces of wood, four chariots at most, three horses")
 	check(game.chariot_slots({}, 0) == Vector4(0, 0, 0, 0), "an empty works")
 	check("chariot_factory" in game.DOOR_TO_ROAD, "the chariot works faces the road")
+	# The trireme wharf (ch. 48): stories, far views, ruins, the gantry's loop; on the coast as the fishery; its
+	# timber used as she grows, the armour, her stages on the slip, nothing once she is launched.
+	for story in game.BUILDING_STORIES["trireme_wharf"]:
+		var twname: String = "trireme_wharf_" + story
+		check(game._model(twname) != null and game._model(twname + "_lod1") != null and game._model(twname + "_ruin") != null,
+			"trireme wharf model, far view and ruin: " + twname)
+		check(game._model_material(twname).get_shader_parameter("loop_len") == 144, "the plank is hoisted in 144 frames: " + twname)
+	check("trireme_wharf" in game.COAST_MODELS and not ("trireme_wharf" in game.DOOR_TO_ROAD), "the wharf turns to the water")
+	var arm_cu: int = (game.STORE_GOODS.find("armor") + 1) * 5
+	check(game.wharf_slots({"wood": 4, "armor": 4}, 0, 0.0) == Vector4((wood_cu + 4) | ((arm_cu + 4) << 8), 0, 0, 0),
+		"all in, not begun: four stacks of timber, four loads of armour, an empty slip")
+	check(game.wharf_slots({"wood": 4, "armor": 4}, 0, 0.3) == Vector4((wood_cu + 2) | ((arm_cu + 4) << 8), wood_cu + 2, 0, 0),
+		"her ribs up, two stacks of timber used")
+	check(game.wharf_slots({"wood": 4, "armor": 4}, 0, 0.8) == Vector4((arm_cu + 4) << 8, (wood_cu + 1) << 8, 0, 0),
+		"the last quarter: she stands finished, the timber used")
+	check(game.wharf_slots({"wood": 1, "armor": 0}, 1, 0.0) == Vector4(wood_cu + 1, 0, 0, 0),
+		"launched: an empty slip, the timber for the next coming in")
 	# The observatory (ch. 41): stories, far views, ruins, the armillary sphere's loop.
 	for story in game.BUILDING_STORIES["observatory"]:
 		var obname: String = "observatory_" + story

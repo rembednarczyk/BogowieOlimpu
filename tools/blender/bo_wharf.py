@@ -1,0 +1,594 @@
+"""The trireme wharf (Z:141; data/buildings.json, data/production.json, data/building_stats.json;
+docs/STYL-BUDOWLI.md ch. 48).
+
+Mechanics unchanged: the wharf 3 x 3 on a straight coast, one whole side to the water (as the fishery), by a road,
+Greek, 100 workers, only with a palace, cursed by Poseidon; it takes 4 wood and 4 armour (L-117), builds a trireme
+in 96 days at full staff (2 a year) while both are in, and launches it to its mooring; it builds the next only when
+that one is lost (core/src/husbandry.cpp, naval.cpp launch). Pattern (S-008, eZeus buildings/etriremewharf.cpp,
+analysis only): a sprite for each way the water lies, an overlay of the trireme being built while it works, the
+finished trireme by the wharf. The ancient ship shed and slipway (common knowledge: the ship sheds of the Piraeus
+and of Oiniadai, a paved slip running down into the water, the hull built shell first on keel blocks, then payed
+with pitch; the trireme's bronze ram, the eyes at the bow, the curled stern ornament, the outrigger for the upper
+oars).
+
+Ours (6 x 6 m on land, the water to the north: boot.gd turns the model as the fishery's): a stone quay along the
+shore, a paved slipway down the middle running down into the water; on it, on keel blocks between two greased
+ways, the trireme being built (slot 2: 1 her keel with its stem and stern post, 2 her ribs held by shores, 3 her
+bottom and sides planked in fresh wood), slot 3 the finished trireme payed with pitch (black) before she is
+launched: ram, eyes, outrigger, deck, steering oars, stern ornament. Across the slip a gantry hoists a plank up
+and down (the work loop, R-020). West of the slip the timber in four stacks (slot 0, 1-4, used as she grows), the
+shipwrights' shed in the north-west by the quay; east of it the armour for her marines (slot 1, 1-4: a helmet and a shield on
+a post), a rack of oars, and the story in the south-east corner. In metres.
+"""
+import math
+import random
+
+import bo_detail as D
+import bo_fishery as FI
+import bo_goods as GD
+import bo_market as M
+from bo_detail import t
+from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
+
+WATER = FI.WATER  # the water's face under the ground
+QUAY = 0.3  # the quay's stones along the shore, y 0-0.3
+SLIP = (1.95, 4.05)  # the slipway's x
+FLOOR = 0.06  # its paving's top
+RAMP = -1.25  # how far the slip runs out under the water (y)
+WAYS = (2.72, 3.28)  # the two greased ways along it (x)
+SHIP_X, STERN_Y, BOW_Y = 3.0, 5.35, 0.6  # her middle line (x), her stern and bow (y): the bow to the sea
+LEN = STERN_Y - BOW_Y
+ZK, WID, DEP = 0.32, 0.76, 0.56  # her keel's height amidships, her beam and depth (hull())
+SHEER = (0.36, 0.16)  # her gunwale's rise to the stern and to the bow
+GANTRY_Y = 4.45  # the hoisting gantry across the slip, over her stern (her main mast stands amidships)
+PLANK_Z = (1.65, 2.05)  # the hoisted plank's height, lowest and highest (over her deck and awning)
+PULLEY_Z = 2.75
+PLANK = 1.2  # its length, along the slip
+PERIOD = 6.0  # a hoist up and down (s)
+STACKS = ((0.2, 2.62), (1.05, 2.62), (0.2, 4.3), (1.05, 4.3))  # the timber's stacks: their north-west corners
+STACK = (0.72, 1.4)
+SHED = (0.12, 0.5, 1.68, 1.7)  # the shipwrights' shed: x, y, w, d of its walls
+ARMOUR = ((4.6, 1.0), (5.4, 1.0), (4.6, 1.78), (5.4, 1.78))  # a helmet and a shield a load
+OARS = (4.35, 5.85, 2.75)  # the oar rack: x from, to, its rail's y
+STORY = (5.1, 5.0)
+STORIES = {"anchors": "kotwice: kamienne kotwice z otworami, drewniana kotwica z ołowianą poprzeczką, zwój liny",
+           "altar": "ołtarz Posejdona: brązowy delfin na ołtarzu i amfory wina na wodowanie",
+           "sail": "żagiel: złożony żagiel na kozłach, maszt i reja na klockach"}
+
+
+def _T(pts):
+    return [tuple(t(c) for c in p) for p in pts]
+
+
+# ---- her shape (hull(), bo_fishery.py), in her own frame: x along her from the stern (0) to the bow (LEN), y
+# across, z up; built there and turned onto the slip (_place).
+
+def _half(f):  # her half beam at the gunwale, f 0 stern - 1 bow
+    return 0.5 * WID * math.sin(math.pi * min(max(f, 0.0), 1.0)) ** 0.7
+
+
+def _top(f):  # her gunwale's height
+    return ZK + DEP + SHEER[1 if f > 0.5 else 0] * (2 * f - 1) ** 2
+
+
+def _bottom(f):  # her keel's underside
+    return _top(f) - DEP * (0.55 + 0.45 * math.sin(math.pi * f))
+
+
+def _place(b, before):
+    """Turns what was built since `before` (a set of vertices) from her frame onto the slip: her bow north."""
+    from mathutils import Matrix, Vector
+    m = Matrix.Translation(Vector((t(SHIP_X), -t(STERN_Y), 0.0))) @ Matrix.Rotation(math.pi / 2, 4, "Z")
+    for v in [v for v in b.bm.verts if v not in before]:
+        v.co = m @ v.co
+
+
+def _f(y):  # plot y on the slip to f along her
+    return (STERN_Y - y) / LEN
+
+
+def ship_frame(b, rng, stage):
+    """Her keel with stem and stern post (stage 1) or her ribs (stage 2), in fresh wood; the far view shows no
+    ribs (too thin to see)."""
+    if stage == 2 and not b.detail:
+        return
+    before = set(b.bm.verts)
+    FI.hull(b, 0.0, LEN, 0.0, ZK, WID, DEP, "wood", frame="keel" if stage == 1 else "ribs", sections=28, sheer=SHEER)
+    _place(b, before)
+
+
+def ship_planking(b, rng):
+    """Her bottom and most of her sides planked, fresh wood (stage 3): 2 cm inside the finished hull's shape (the
+    planks are payed and her sheer strakes go on over them), so no skin lies on another (ch. 12 point 8a)."""
+    before = set(b.bm.verts)
+    q = 14
+    FI.hull(b, 0.0, LEN, 0.0, ZK + 0.01, WID - 0.04, DEP - 0.03, "wood", tint=0.6, sections=28 if b.detail else 8, around=q,
+            bands=[(2, q - 2)], sheer=SHEER)
+    _place(b, before)
+
+
+MAST_F, MAST_TOP, YARD_Z, SAIL_FOOT, YARD_HALF = 0.5, 2.95, 2.78, 1.42, 0.88  # the main mast (f), its sail (m)
+FORE_F, FORE_TOP = 0.86, (0.42, 1.92)  # the foremast's foot (f) and its top: forward of the foot, height (m)
+OAR_F = (0.34, 0.82)  # the oars' run along her (f)
+OAR_TIP = 1.0  # how far out from her middle line the blades reach (m: they stay over the slip)
+DRESS = ("painted_wood_ochre", "painted_wood_green")  # her topsides' paint: ochre strakes, the green wale and bow
+
+
+def _loft(b, sections, part, stage=0.95, tint=0.5):
+    """A closed solid through `sections` (each a closed loop of points in her frame, the same count), its ends
+    capped: the outrigger, the deck's planks."""
+    from bo_asset import STILL
+    rings = [[b.bm.verts.new((t(x), -t(y), t(z))) for x, y, z in s] for s in sections]
+    n = len(rings[0])
+    faces = []
+    for a, c in zip(rings, rings[1:]):
+        for k in range(n):
+            faces.append(b.bm.faces.new([a[k], a[(k + 1) % n], c[(k + 1) % n], c[k]]))
+    faces.append(b.bm.faces.new(list(reversed(rings[0]))))
+    faces.append(b.bm.faces.new(rings[-1]))
+    b._tag(faces, part, stage, False, False, STILL, (0, 0), tint)
+    return faces
+
+
+def _sheet(b, grid, parts, stage=0.96, tint=0.5):
+    """A sheet of cloth through `grid` (rows of points, her frame), column k of faces in parts[k]: both windings,
+    kept as built (seen from both sides)."""
+    from bo_asset import STILL
+    vs, ws = ([[b.bm.verts.new((t(x), -t(y), t(z))) for x, y, z in row] for row in grid] for _ in range(2))
+    for k in range(len(grid[0]) - 1):
+        faces = []
+        for r in range(len(grid) - 1):
+            faces.append(b.bm.faces.new([vs[r][k], vs[r][k + 1], vs[r + 1][k + 1], vs[r + 1][k]]))
+            faces.append(b.bm.faces.new([ws[r + 1][k], ws[r + 1][k + 1], ws[r][k + 1], ws[r][k]]))
+        b._tag(faces, parts[k], stage, False, False, STILL, (0, 0), tint)
+        b.two_sided.update(faces)
+
+
+def _sail(b, x, z_top, z_foot, half, stripes, belly):
+    """A square sail hung from its yard, in red and white stripes, bellied forward (+x)."""
+    cols = stripes * (2 if b.detail else 1)
+    rows = 6 if b.detail else 2
+    grid = []
+    for r in range(rows + 1):
+        v = r / rows
+        z = z_top + (z_foot - z_top) * v
+        grid.append([(x + belly * math.sin(math.pi * k / cols) * math.sin(math.pi * min(v * 1.15, 1.0)),
+                      -half + 2 * half * k / cols, z) for k in range(cols + 1)])
+    per = cols // stripes
+    _sheet(b, grid, [("cloth", "linen")[(k // per) % 2] for k in range(cols)])
+
+
+@makes("cloth")
+def ship(b, rng):
+    """The finished trireme on the slip (slot 3), after the owner's photograph of a model trireme (2026-12-02): her
+    bottom payed with pitch (black), her topsides in ochre strakes with a green wale, the bow green with a great
+    eye; the bronze ram of three fins with a small ram over it; the outrigger box along each side with its oars out
+    in two rows; a planked deck with an ochre railing; the main mast amidships and the raked foremast at the bow,
+    each with a square sail in red and white stripes, and their rigging; two steering oars, a striped awning over
+    the helmsman and the stern ornament curling up and forward with a red pennant."""
+    before = set(b.bm.verts)
+    hull_part = "pitched_wood"
+    ochre, green = DRESS
+
+    def paint(f, s):  # from the gunwale down: ochre behind the outrigger, the green wale under it, an ochre
+        # strake, then the pitch
+        if s > 0.5:
+            return None
+        if f > 0.84:
+            return green if s < 0.38 else ochre  # the bow's panel round the eye
+        if f < 0.08 or s < 0.26 or s > 0.38:
+            return ochre
+        return green
+    if b.detail:
+        FI.hull(b, 0.0, LEN, 0.0, ZK, WID, DEP, hull_part, tint=0.5, sections=40, around=24, sheer=SHEER, paint=paint)
+    else:
+        FI.hull(b, 0.0, LEN, 0.0, ZK, WID, DEP, hull_part, tint=0.5, sections=10, around=6, sheer=SHEER,
+                paint=lambda f, s: (green if f > 0.84 else ochre) if s < 0.4 else None)
+    FI.hull(b, 0.0, LEN, 0.0, ZK, WID, DEP, hull_part, frame="keel", sheer=SHEER)
+    limb = __import__("bo_corral").limb
+    # The forefoot: the keel carried forward low to the ram, and the ram on it.
+    fz = _bottom(0.86) + 0.04
+    limb(b, [(LEN * 0.86, 0.0, fz), (LEN + 0.04, 0.0, ZK + 0.13)], [0.05, 0.075], hull_part, fine=b.detail)
+    rz = ZK + 0.13
+    def flat(pts, radii, squash, axis=2):  # a tapering bronze limb pressed flat (a fin, the cutting edge)
+        before_ = set(b.bm.verts)
+        limb(b, pts, radii, "bronze", fine=b.detail)
+        c = t(pts[0][axis])
+        for v in [v for v in b.bm.verts if v not in before_]:
+            v.co[axis] = c + (v.co[axis] - c) * squash
+    limb(b, [(LEN - 0.02, 0.0, rz), (LEN + 0.2, 0.0, rz - 0.01), (LEN + 0.34, 0.0, rz - 0.02)], [0.1, 0.075, 0.04],
+         "bronze", fine=b.detail)
+    for dz in (-0.07, 0.0, 0.07):  # its three fins, tapering to the cutting edge
+        flat([(LEN - 0.02, 0.0, rz + dz), (LEN + 0.38, 0.0, rz + dz * 0.4)], [0.13, 0.035], 0.22)
+    flat([(LEN + 0.38, 0.0, rz - 0.1), (LEN + 0.38, 0.0, rz + 0.06)], [0.04, 0.04], 0.35, axis=1)  # the edge
+    # the cutwater: her bow closed down to the forefoot, a deep thin timber
+    before_ = set(b.bm.verts)
+    limb(b, [(LEN * 0.88, 0.0, (_bottom(0.88) + fz) / 2), (LEN * 0.94, 0.0, (_bottom(0.94) + rz + 0.05) / 2 + 0.02),
+             (LEN - 0.01, 0.0, (_bottom(1.0) + rz) / 2)], [0.03, 0.08, (_bottom(1.0) - rz) / 2 + 0.03], hull_part,
+         fine=b.detail)
+    for v in [v for v in b.bm.verts if v not in before_]:
+        v.co.y *= 0.35
+    pz = _top(1.0) - 0.16  # the small ram over it, at the stem
+    limb(b, [(LEN - 0.04, 0.0, pz), (LEN + 0.14, 0.0, pz - 0.01)], [0.045, 0.025], "bronze", fine=b.detail)
+    if b.detail:
+        for side in (-1, 1):
+            FI.boat_eye(b, 0.0, LEN, 0.0, _top(1.0) - SHEER[1], side, half=WID / 2, depth=DEP, sheer=SHEER[1],
+                        back=0.5, scale=1.7, iris="red_paint")
+    # The stem head curling back over the bow, ochre.
+    limb(b, [(LEN - 0.08, 0.0, _top(1.0) - 0.1), (LEN + 0.03, 0.0, _top(1.0) + 0.08), (LEN, 0.0, _top(1.0) + 0.2),
+             (LEN - 0.08, 0.0, _top(1.0) + 0.24)], [0.035, 0.03, 0.024, 0.02], ochre, fine=b.detail)
+    # The catheads: a beam's ends out of her bow on each side, over the eye.
+    fc = 0.93
+    b.box(t(LEN * fc - 0.035), t(-_half(fc) - 0.07), t(_top(fc) - 0.07), t(0.07), t(2 * _half(fc) + 0.14), t(0.06),
+          ochre, stage=0.95, tint=0.45)
+    # The outrigger: a box along each side out from her gunwale, ochre, the upper oars' tholes under its lid.
+    fs = [0.2 + (0.84 - 0.2) * i / (16 if b.detail else 4) for i in range((16 if b.detail else 4) + 1)]
+    for side in (-1, 1):
+        secs = []
+        for i, f in enumerate(fs):
+            out = 0.1 * min(1.0, 0.35 + 0.65 * min(i, len(fs) - 1 - i) / 2)
+            h, z = _half(f), _top(f)
+            loop = [(LEN * f, side * h, z + 0.005), (LEN * f, side * (h + out), z + 0.005),
+                    (LEN * f, side * (h + out), z - 0.13), (LEN * f, side * h, z - 0.1)]
+            secs.append(loop if side > 0 else list(reversed(loop)))
+        _loft(b, secs, ochre, tint=0.55)
+    # The deck from stern to bow over her gunwales, in planks; an ochre railing along its sides on the outrigger.
+    df = [0.04 + 0.9 * i / (24 if b.detail else 6) for i in range((24 if b.detail else 6) + 1)]
+    n = 5 if b.detail else 1
+    for k in range(n):
+        u0, u1 = -1 + 2 * k / n + (0.006 if b.detail else 0), -1 + 2 * (k + 1) / n - (0.006 if b.detail else 0)
+        secs = []
+        for f in df:
+            h, z = _half(f) * 0.98, _top(f)
+            secs.append([(LEN * f, u0 * h, z + 0.03), (LEN * f, u1 * h, z + 0.03), (LEN * f, u1 * h, z),
+                         (LEN * f, u0 * h, z)])
+        _loft(b, secs, "lath", tint=0.45 + 0.15 * ((k * 7) % 3) / 2)  # fresh pale boards
+    rf = [0.17 + (0.86 - 0.17) * i / (22 if b.detail else 5) for i in range((22 if b.detail else 5) + 1)]
+    for side in (-1, 1):
+        rail = [(LEN * f, side * (_half(f) + 0.05), _top(f) + 0.13) for f in rf]
+        b.tube_path(_T(rail), t(0.012 if b.detail else 0.02), ochre, sides=6 if b.detail else 3, stage=0.95,
+                    tint=0.6)
+        for f in rf[::1 if b.detail else 5]:
+            b.log((t(LEN * f), t(side * (_half(f) + 0.05)), t(_top(f) + 0.005)),
+                  (t(LEN * f), t(side * (_half(f) + 0.05)), t(_top(f) + 0.13)), t(0.009 if b.detail else 0.016),
+                  sides=4 if b.detail else 3, stage=0.95, tint=0.6)
+    # Her oars out of the outrigger (the upper row) and of the ports below it (the lower row), blades down.
+    for side in (-1, 1):
+        for row, (n_, root_out, root_dz, tip_z) in enumerate(((14, 0.1, -0.12, 0.44), (13, 0.0, -0.24, 0.34))
+                                                              if b.detail else ((5, 0.1, -0.12, 0.4),)):
+            for k in range(n_):
+                f = OAR_F[0] + (OAR_F[1] - OAR_F[0]) * (k + 0.5 * row) / (n_ - 1 + 0.5 * row)
+                root = (LEN * f, side * (_half(f) + root_out - 0.02), _top(f) + root_dz)
+                tip = (LEN * f - 0.3, side * (OAR_TIP - 0.05 * row), tip_z)
+                b.log(_T([root])[0], _T([tip])[0], t(0.011 if b.detail else 0.02), sides=4 if b.detail else 3,
+                      stage=0.96, tint=0.55)
+                if b.detail:  # its blade, along the shaft's last span
+                    a = 0.82
+                    p = tuple(root[c] + (tip[c] - root[c]) * a for c in range(3))
+                    b.log(_T([p])[0], _T([tip])[0], t(0.022), sides=4, stage=0.96, tint=0.5)
+    # Two steering oars at her stern quarters, slanting down and aft.
+    for side in (-1, 1):
+        f = 0.12
+        top = (LEN * f, side * (_half(f) + 0.05), _top(f) + 0.04)
+        foot = (LEN * 0.0 - 0.08, side * (_half(f) + 0.12), _bottom(0.12) + 0.04)
+        b.log(_T([top])[0], _T([foot])[0], t(0.018), sides=5, stage=0.96, tint=0.45)
+        if b.detail:
+            b.box(t(foot[0] - 0.02), t(foot[1] - 0.012), t(foot[2] - 0.02), t(0.2), t(0.024), t(0.1), "wood",
+                  stage=0.96, tint=0.5)
+    # The helmsman's awning over the stern deck: a half barrel of cloth in red and white stripes across her.
+    if b.detail:
+        x0a, x1a, za, ra = LEN * 0.05, LEN * 0.13, _top(0.09) + 0.03, 0.15
+        grid = [[(x0a + (x1a - x0a) * k / 6, ra * math.cos(math.pi * r / 8), za + ra * math.sin(math.pi * r / 8))
+                 for k in range(7)] for r in range(9)]
+        _sheet(b, grid, ["cloth", "linen"] * 3)
+        for x in (x0a, x1a):
+            for e in (-1, 1):
+                b.log((t(x), t(e * ra), t(za - 0.005)), (t(x), t(e * ra), t(za + 0.02)), t(0.01), sides=4,
+                      stage=0.95)
+    # The stern ornament: her planks carried up and forward in a curl of five tapering timbers, fanned, ochre.
+    z0 = _top(0.0)
+    for k in range(5 if b.detail else 2):
+        y = (k - 2) * 0.04 if b.detail else (k - 0.5) * 0.08
+        h = 1.0 - 0.06 * abs(k - 2)
+        pts = [(0.04, y * 0.4, z0 - 0.1), (-0.12, y * 0.7, z0 + 0.16 * h), (-0.2, y, z0 + 0.45 * h),
+               (-0.13, y * 1.1, z0 + 0.7 * h), (0.04, y * 1.15, z0 + 0.8 * h), (0.18, y * 1.1, z0 + 0.72 * h)]
+        limb(b, pts, [0.04, 0.036, 0.03, 0.024, 0.018, 0.013], ochre, fine=b.detail)
+    # A staff at her stern with a red pennant streaming aft.
+    sx_, sz0, sz1 = 0.16, _top(0.034) + 0.02, _top(0.034) + 0.6
+    b.log((t(sx_), 0, t(sz0)), (t(sx_), 0, t(sz1)), t(0.01 if b.detail else 0.016), sides=4, stage=0.95)
+    if b.detail:
+        _sheet(b, [[(sx_ - 0.01, 0.0, sz1 - 0.02), (sx_ - 0.14, 0.0, sz1 - 0.05), (sx_ - 0.24, 0.0, sz1 - 0.02)],
+                   [(sx_ - 0.01, 0.0, sz1 - 0.16), (sx_ - 0.13, 0.0, sz1 - 0.14), (sx_ - 0.24, 0.0, sz1 - 0.03)]],
+               ["cloth", "cloth"])
+    # The main mast amidships with its yard and sail; the foremast raked forward at the bow with its small sail.
+    xm = LEN * MAST_F
+    b.log((t(xm), 0, t(_top(MAST_F) - 0.2)), (t(xm), 0, t(MAST_TOP)), t(0.032 if b.detail else 0.04),
+          sides=8 if b.detail else 4, stage=0.95, tint=0.5)
+    b.log((t(xm + 0.04), t(-YARD_HALF - 0.04), t(YARD_Z)), (t(xm + 0.04), t(YARD_HALF + 0.04), t(YARD_Z)),
+          t(0.02 if b.detail else 0.03), sides=6 if b.detail else 3, stage=0.95, tint=0.45)
+    _sail(b, xm + 0.065, YARD_Z - 0.02, SAIL_FOOT, YARD_HALF - 0.02, 5, 0.18)
+    xf, zf = LEN * FORE_F, _top(FORE_F) + 0.03
+    top_f = (xf + FORE_TOP[0], 0.0, FORE_TOP[1])
+    b.log((t(xf), 0, t(zf - 0.15)), _T([top_f])[0], t(0.022 if b.detail else 0.03), sides=6 if b.detail else 3,
+          stage=0.95, tint=0.5)
+    fy = (xf + FORE_TOP[0] * 0.9 + 0.03, FORE_TOP[1] - 0.12 * 0.9 / 0.9 - 0.06)
+    b.log((t(fy[0]), t(-0.39), t(fy[1])), (t(fy[0]), t(0.39), t(fy[1])), t(0.014 if b.detail else 0.025),
+          sides=5 if b.detail else 3, stage=0.95, tint=0.45)
+    _sail(b, fy[0] + 0.02, fy[1] - 0.02, fy[1] - 0.56, 0.36, 5, 0.09)
+    if b.detail:  # the rigging, rope: stays fore and aft, shrouds aft of the sail, the sail's sheets
+        rope = [((xm, 0.0, MAST_TOP - 0.02), top_f), (top_f, (LEN + 0.0, 0.0, _top(1.0) + 0.2)),
+                ((xm, 0.0, MAST_TOP - 0.02), (LEN * 0.3, 0.0, _top(0.3) + 0.03))]
+        for side in (-1, 1):
+            for fsh in (MAST_F - 0.05, MAST_F - 0.1):
+                rope.append(((xm, 0.0, MAST_TOP - 0.05), (LEN * fsh, side * (_half(fsh) + 0.05), _top(fsh) + 0.13)))
+            fsh = MAST_F - 0.16
+            rope.append(((xm + 0.065, side * (YARD_HALF - 0.03), SAIL_FOOT + 0.01),
+                         (LEN * fsh, side * (_half(fsh) + 0.05), _top(fsh) + 0.13)))
+        for a, c in rope:
+            b.tube_path(_T([a, c]), t(0.005), "rope", sides=4, stage=0.97)
+    _place(b, before)
+
+
+def shores(b, rng):
+    """Shores from the slip's floor holding her upright, either side (stages 2-3 and the finished ship)."""
+    for y in (1.7, 2.9, 4.1):
+        f = _f(y)
+        for side in (-1, 1):
+            b.log((t(SHIP_X + side * 0.62), t(y), t(FLOOR)), (t(SHIP_X + side * (_half(f) * 0.92)), t(y),
+                                                             t(_top(f) - 0.2)), t(0.018), sides=5 if b.detail else 3, stage=0.92, tint=0.45)
+
+
+def slip(b, rng):
+    """The quay either side, the paved slip and its ramp down under the water, the ways and the keel blocks."""
+    import bmesh  # noqa: F401
+    x0, x1 = SLIP
+    for qx0, qx1 in ((0.0, x0), (x1, 6.0)):
+        b.solid("quay %d" % int(qx0), t(qx0), 0, t(WATER - 0.15), t(qx1), t(QUAY), t(0.04), block="quay")
+        n = max(1, int(round((qx1 - qx0) / 0.5))) if b.detail else 1
+        w = (qx1 - qx0) / n
+        for k in range(n):
+            b.cbox(t(qx0 + k * w + 0.005), 0, t(WATER - 0.15), t(w - 0.01), t(QUAY), t(0.19 - WATER), t(0.02), "stone",
+                   stage=0.05, tint=rng.uniform(0.35, 0.6))
+    # The slip's paving on land, in slabs.
+    b.solid("slip", t(x0), 0, 0, t(x1), t(6.0), t(FLOOR), block="slip")
+    rows = 12 if b.detail else 1
+    for k in range(rows):
+        yy, dy = k * 6.0 / rows, 6.0 / rows
+        for j, (sx0, sx1) in enumerate(((x0, 3.0), (3.0, x1)) if b.detail else ((x0, x1),)):
+            off = 0.25 if (k + j) % 2 else 0.0
+            b.cbox(t(sx0 + 0.005), t(yy + 0.005), 0, t(sx1 - sx0 - 0.01), t(dy - 0.01), t(FLOOR), t(0.01), "stone_cool",
+                   stage=0.06, tint=rng.uniform(0.4, 0.65) + 0 * off)
+    # The ramp: a sloping slab from the quay's edge down under the water.
+    b.solid("ramp", t(x0), t(RAMP), t(WATER - 0.15), t(x1), 0, t(FLOOR), block="slip")
+    zt0, zt1 = FLOOR, WATER - 0.12
+    pts = [(x0, 0.0, zt0), (x1, 0.0, zt0), (x1, RAMP, zt1), (x0, RAMP, zt1)]
+    bot = WATER - 0.15
+    top = [b.bm.verts.new((t(x), -t(y), t(z))) for x, y, z in pts]
+    low = [b.bm.verts.new((t(x), -t(y), t(bot))) for x, y, _ in pts]
+    faces = [b.bm.faces.new(top), b.bm.faces.new(list(reversed(low)))]
+    for i in range(4):
+        faces.append(b.bm.faces.new([top[i], low[i], low[(i + 1) % 4], top[(i + 1) % 4]]))
+    from bo_asset import STILL
+    b._tag(faces, "stone_cool", 0.06, False, False, STILL, (0, 0), 0.45)
+    # The ways: two greased timbers along the slip and down the ramp.
+    for wx in WAYS:
+        b.box(t(wx - 0.05), t(0.0), t(FLOOR), t(0.1), t(5.85), t(0.05), "dark_wood", stage=0.1, tint=0.3)
+        b.log((t(wx), t(0.0), t(FLOOR + 0.025)), (t(wx), t(RAMP + 0.05), t(zt1 + 0.025)), t(0.04), sides=6,
+              stage=0.1, tint=0.3)
+    # The keel blocks under her keel, up to it.
+    for y in (0.95, 1.6, 2.25, 2.9, 3.55, 4.2, 4.85):
+        f = _f(y)
+        zt = _bottom(f) - 0.035
+        hb = zt - FLOOR
+        for k in range(max(1, int(hb / 0.07)) if b.detail else 1):  # stacked timbers, crosswise
+            h = hb / max(1, int(hb / 0.07)) if b.detail else hb
+            b.box(t(SHIP_X - 0.16), t(y - 0.06), t(FLOOR + k * h), t(0.32), t(0.12), t(h - 0.004), "wood", stage=0.12,
+                  tint=0.35 + 0.1 * (k % 2))
+    b.prop("bollard", t(4.5), t(0.04), t(0.04), t(4.64), t(0.18), t(0.34))
+    b.log((t(4.57), t(0.11), t(0.04)), (t(4.57), t(0.11), t(0.32)), t(0.05), sides=8, stage=0.4)
+
+
+def shed(b, rng, room):
+    """The shipwrights' shed by the quay (north-west: the camera, from the south, sees the timber in front of it):
+    whitewashed mudbrick under tiles, its door east to the slip, a window south."""
+    x, y, w, d = SHED
+    D.footing(b, x - 0.05, y - 0.05, w + 0.1, d + 0.1, h=0.25, rng=rng)
+    room(b, rng, x, y, w, d, 0.25, 1.75, thick=0.3, part="mudbrick", plaster="plaster",
+         doors=[("e", 0.25, 0.6, 1.4)], windows=[("s", "mid", 0.4, 0.9, 0.4)])
+    D.tiled_roof(b, x, y, w, d, 0.25 + 1.75, 0.7 * D.ROOF_STEEP, rng, along_x=True, overhang=0.22)
+
+
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
+def timber(b, rng):
+    """The timber for her: planks on two bearers, a stack a load (slot 0, 1-4)."""
+    code = GD.code("wood")
+    g = random.Random(b.name.replace("_lod1", "") + " timber")
+    sw, sd = STACK
+    for k, (x0, y0) in enumerate(STACKS):
+        b.store = (0, code, k + 1)
+        b.prop("timber %d" % k, t(x0), t(y0), 0, t(x0 + sw), t(y0 + sd), t(0.36))
+        for e in (0.15, sd - 0.15):
+            b.box(t(x0), t(y0 + e - 0.04), 0, t(sw), t(0.08), t(0.07), "dark_wood", stage=0.9, tint=0.35)
+        for layer in range(4 if b.detail else 1):
+            n = 4 if b.detail else 1
+            for i in range(n):
+                pw = sw / n
+                h = 0.06 if b.detail else 0.26
+                cut = g.uniform(0.0, 0.08) if b.detail else 0.0
+                b.box(t(x0 + i * pw + 0.012), t(y0 + 0.01 + cut), t(0.07 + layer * 0.065), t(pw - 0.024),
+                      t(sd - 0.02 - cut - g.uniform(0.0, 0.08) * b.detail), t(h), "wood", stage=0.95,
+                      tint=g.uniform(0.4, 0.7))
+    b.store = None
+
+
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
+def armour(b, rng):
+    """The armour for her marines: a Corinthian helmet with its crest on a low post, a shield leaning on its foot
+    (slot 1, 1-4; as the armory's, ch. 42)."""
+    code = GD.code("armor")
+    g = random.Random(b.name.replace("_lod1", "") + " armour")
+    crests = ("cloth", "sky_cloth", "saffron_cloth", "purple_cloth")
+    for k, (cx, cy) in enumerate(ARMOUR):
+        b.store = (1, code, k + 1)
+        b.prop("armour load %d" % k, t(cx - 0.3), t(cy - 0.24), 0, t(cx + 0.3), t(cy + 0.24), t(1.05))
+        b.box(t(cx - 0.03), t(cy - 0.12), 0, t(0.06), t(0.06), t(0.55), "dark_wood", stage=0.95, tint=0.45)
+        M._helmet(b, cx, cy - 0.09, 0.55, g.uniform(0.35, 0.6), crest=crests[k % 4])
+        M._shield(b, (cx + 0.02, cy + 0.04, 0.33), (0.0, 1.0, 0.3), g.uniform(0.4, 0.6), deco=b.detail)
+    b.store = None
+
+
+def ship_stages(b, rng):
+    """Her stages on the slip (slot 2: 1 keel, 2 ribs, 3 planking; slot 3 finished)."""
+    code = GD.code("wood")
+    # Her props: the hull up to her awning, her rig over it (forward of the gantry's plank), the stern ornament
+    # with its pennant (aft of it), her oars either side (forward of the gantry's posts).
+    b.prop("trireme", t(SHIP_X - 0.72), t(BOW_Y - 0.5), t(FLOOR), t(SHIP_X + 0.72), t(STERN_Y + 0.3), t(1.5))
+    b.prop("trireme rig", t(SHIP_X - 0.95), t(BOW_Y - 0.5), t(1.5), t(SHIP_X + 0.95), t(3.8), t(3.0))
+    b.prop("trireme stern", t(SHIP_X - 0.25), t(5.1), t(1.5), t(SHIP_X + 0.25), t(STERN_Y + 0.3), t(2.15))
+    y0 = STERN_Y - LEN * OAR_F[1] - 0.05
+    y1 = STERN_Y - LEN * OAR_F[0] + 0.27
+    for side in (-1, 1):
+        b.prop("trireme oars %d" % side, t(SHIP_X + side * 0.72), t(y0), t(FLOOR), t(SHIP_X + side * (OAR_TIP + 0.04)),
+               t(y1), t(1.0))
+    b.store = (2, code, 1)
+    ship_frame(b, rng, 1)
+    b.store = (2, code, 2)
+    ship_frame(b, rng, 2)
+    shores(b, rng)
+    b.store = (2, code, 3)
+    ship_planking(b, rng)
+    b.store = (3, code, 1)
+    ship(b, rng)  # on her keel blocks: her oars out where the shores stood
+    b.store = None
+
+
+def gantry(b, rng):
+    """The gantry across the slip: two posts braced, a beam with a pulley; a plank hoisted on its slings
+    (the work loop: group 1 the plank, group 2 the rope from the pulley, stretched)."""
+    x0, x1 = SLIP[0] + 0.02, SLIP[1] - 0.02
+    y = GANTRY_Y
+    for px in (x0, x1 - 0.12):
+        b.prop("gantry post %d" % int(px), t(px), t(y - 0.35), t(FLOOR), t(px + 0.12), t(y + 0.35), t(PULLEY_Z + 0.2))
+        b.box(t(px), t(y - 0.06), t(FLOOR), t(0.12), t(0.12), t(PULLEY_Z + 0.1 - FLOOR), "wood", stage=0.7, tint=0.4)
+        for e in (-1, 1):  # braces fore and aft
+            b.log((t(px + 0.06), t(y + e * 0.32), t(FLOOR)), (t(px + 0.06), t(y + e * 0.05), t(1.0)), t(0.025),
+                  sides=5, stage=0.72, tint=0.45)
+    b.box(t(x0 - 0.04), t(y - 0.07), t(PULLEY_Z + 0.1), t(x1 - x0 + 0.08), t(0.14), t(0.12), "wood", stage=0.74,
+          tint=0.35)
+    b.prop("gantry beam", t(x0 + 0.13), t(y - 0.08), t(PULLEY_Z - 0.12), t(x1 - 0.13), t(y + 0.08), t(PULLEY_Z + 0.22))
+    b.lathe(t(SHIP_X), t(y), t(PULLEY_Z - 0.1), [(t(0.04), 0), (t(0.07), t(0.02)), (t(0.07), t(0.1)),
+                                                 (t(0.04), t(0.12))], "wood", sides=10 if b.detail else 4, stage=0.76)
+    b.tube_path(_T([(SHIP_X - 0.07, y, PULLEY_Z - 0.04), (x0 + 0.1, y, PULLEY_Z - 0.1), (x0 + 0.12, y + 0.1, 0.9)]),
+                t(0.01), "rope", sides=4, stage=0.8)  # the hauling end down to a cleat on the post
+    if not b.detail:
+        return
+    zp = PLANK_Z[0]
+    b.loop = 1  # the plank and its slings
+    b.box(t(SHIP_X - 0.06), t(y - PLANK / 2), t(zp), t(0.12), t(PLANK), t(0.05), "wood", stage=0.8, tint=0.65)
+    for e in (-1, 1):
+        b.tube_path(_T([(SHIP_X, y + e * (PLANK / 2 - 0.1), zp + 0.05), (SHIP_X, y, zp + 0.3)]), t(0.008), "rope", sides=4,
+                    stage=0.82)
+    b.loop = 2  # the rope from the pulley down to the slings' knot
+    b.log((t(SHIP_X + 0.07), t(y), t(zp + 0.3)), (t(SHIP_X + 0.07), t(y), t(PULLEY_Z - 0.05)), t(0.01), sides=4,
+          stage=0.82)
+    b.loop = None
+
+
+@makes("plant")
+def oars(b, rng):
+    """A rack of oars for her rowers: a rail on two posts, the oars leant on it, blades down."""
+    x0, x1, ry = OARS
+    b.prop("oar rack", t(x0), t(ry - 0.35), 0, t(x1), t(ry + 0.25), t(1.35))
+    for px in (x0 + 0.05, x1 - 0.05):
+        b.log((t(px), t(ry), 0), (t(px), t(ry), t(1.2)), t(0.04), sides=6 if b.detail else 3, stage=0.5)
+    b.log((t(x0), t(ry), t(1.15)), (t(x1), t(ry), t(1.15)), t(0.03), sides=6 if b.detail else 3, stage=0.52)
+    n = 11 if b.detail else 6
+    for k in range(n):
+        ox = x0 + 0.18 + k * (x1 - x0 - 0.36) / (n - 1)
+        b.log((t(ox), t(ry - 0.3), t(0.04)), (t(ox + 0.03), t(ry + 0.02), t(1.3)), t(0.016 if b.detail else 0.024),
+              sides=5 if b.detail else 3, stage=0.9,
+              tint=rng.uniform(0.4, 0.65))
+        b.box(t(ox - 0.035), t(ry - 0.33), t(0.0), t(0.07), t(0.02), t(0.3), "wood", stage=0.9, tint=0.5)  # its blade
+    D.potted_plant(b, x1 - 0.2, ry + 0.75, scale=0.35, rng=rng, name="oar rack plant")
+
+
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
+@makes("cloth")
+def story(b, rng, name):
+    """In the south-east corner (x 4.35-5.9, y 4.25-5.9)."""
+    sx, sy = STORY
+    if name == "anchors":  # pierced stone anchors, a wooden anchor with its lead stock, a coil of rope
+        b.prop("anchors", t(sx - 0.7), t(sy - 0.6), 0, t(sx + 0.7), t(sy + 0.75), t(1.2))
+        for k, (ax, ay, s) in enumerate(((sx - 0.5, sy + 0.42, 1.0), (sx - 0.12, sy + 0.5, 0.85), (sx + 0.22, sy + 0.42, 0.9))):
+            # a slab of stone tapering to its top, pierced near the top for the rope (a ring of rope through it)
+            w0, w1, hh, th = 0.3 * s, 0.2 * s, 0.48 * s, 0.11 * s
+            for z0, z1, wa, wb in ((0.0, hh * 0.55, w0, (w0 + w1) / 2), (hh * 0.55, hh, (w0 + w1) / 2, w1)):
+                b.cbox(t(ax - wa / 2), t(ay - th / 2), t(z0), t(wa), t(th), t(z1 - z0), t(0.015), "stone", stage=0.95,
+                       tint=0.15 + 0.08 * k)
+            ring = [(ax + 0.05 * s * math.sin(2 * math.pi * i / 10), ay - th / 2 - 0.012,
+                     hh * 0.72 - 0.05 * s + 0.05 * s * math.cos(2 * math.pi * i / 10)) for i in range(11)]
+            b.tube_path(_T(ring), t(0.01), "rope", sides=4, stage=0.96, caps=False)  # the rope through its hole
+        # the wooden anchor leant on a post: shank, two arms, the stock across its top
+        b.box(t(sx + 0.42), t(sy - 0.45), 0, t(0.08), t(0.08), t(1.15), "dark_wood", stage=0.9, tint=0.4)
+        top, foot = (sx + 0.4, sy - 0.38, 1.08), (sx + 0.4, sy + 0.05, 0.08)
+        b.log(_T([foot])[0], _T([top])[0], t(0.03), sides=6, stage=0.94, tint=0.45)
+        for e in (-1, 1):
+            b.tube_path(_T([foot, (sx + 0.4 + e * 0.16, sy + 0.02, 0.18), (sx + 0.4 + e * 0.24, sy - 0.05, 0.32)]),
+                        t(0.022), "wood", sides=5, stage=0.94, tint=0.45)
+        b.box(t(sx + 0.15), t(sy - 0.41), t(0.98), t(0.5), t(0.06), t(0.06), "iron", stage=0.95, tint=0.3)  # lead
+        b.lathe(t(sx - 0.35), t(sy - 0.25), 0, [(t(0.22), 0), (t(0.22), t(0.09)), (t(0.08), t(0.09))], "rope",
+                sides=16 if b.detail else 6, stage=0.95)
+    elif name == "altar":  # Poseidon's altar with a bronze dolphin, amphorae of wine for her launching
+        __import__("bo_growers")._altar(b, sx - 0.25, sy - 0.1)
+        b.prop("dolphin", t(sx - 0.2), t(sy - 0.05), t(0.79), t(sx + 0.25), t(sy + 0.2), t(1.2))
+        if b.detail:
+            g = [(sx - 0.15, sy + 0.08, 0.84), (sx, sy + 0.08, 1.06), (sx + 0.12, sy + 0.08, 1.12),
+                 (sx + 0.2, sy + 0.08, 1.02), (sx + 0.15, sy + 0.08, 0.9)]
+            __import__("bo_corral").limb(b, g, [0.02, 0.05, 0.045, 0.03, 0.012], "bronze")
+            b.box(t(sx + 0.11), t(sy - 0.02), t(0.9), t(0.1), t(0.2), t(0.012), "bronze", stage=0.96)  # tail flukes
+        for k, dx in enumerate((-0.5, 0.5)):
+            D.amphora(b, sx + dx, sy + 0.6, scale=0.75, stage=0.95, rng=rng, name="wine amphora %d" % k)
+    else:  # sail: a sail folded on trestles, the mast and yard laid on blocks
+        b.prop("sail", t(sx - 0.75), t(sy - 0.6), 0, t(sx + 0.75), t(sy + 0.75), t(0.75))
+        for tx in (sx - 0.5, sx + 0.5):
+            for e in (-1, 1):
+                b.log((t(tx), t(sy - 0.4 + e * 0.08), t(0.0)), (t(tx), t(sy - 0.4), t(0.45)), t(0.02), sides=5,
+                      stage=0.9)
+        b.cbox(t(sx - 0.65), t(sy - 0.6), t(0.45), t(1.3), t(0.4), t(0.14), t(0.05), "linen", stage=0.95, tint=0.6)
+        b.box(t(sx - 0.65), t(sy - 0.42), t(0.59), t(1.3), t(0.04), t(0.005), "red_paint", stage=0.96)  # its stripe
+        for y in (sy + 0.3, sy + 0.55):
+            b.box(t(sx - 0.6), t(y - 0.06), 0, t(0.12), t(0.12), t(0.1), "wood", stage=0.9)
+            b.box(t(sx + 0.48), t(y - 0.06), 0, t(0.12), t(0.12), t(0.1), "wood", stage=0.9)
+        b.log((t(sx - 0.7), t(sy + 0.3), t(0.15)), (t(sx + 0.7), t(sy + 0.3), t(0.15)), t(0.05), sides=8, stage=0.92)
+        b.log((t(sx - 0.7), t(sy + 0.55), t(0.14)), (t(sx + 0.7), t(sy + 0.55), t(0.14)), t(0.035), sides=8,
+              stage=0.92)
+
+
+def build(b, rng, story_name, room):
+    b.water_north = t(-RAMP)  # the ramp down under the water (check_models.py WATER_SIDE)
+    slip(b, rng)
+    shed(b, rng, room)
+    ship_stages(b, rng)
+    gantry(b, rng)
+    oars(b, rng)
+    timber(b, rng)
+    armour(b, rng)
+    story(b, rng, story_name)
+    D.grass(b, rng, 14)
+    b.scaffold(height=t(3.0))
+    if not b.detail:
+        return
+    from mathutils import Matrix, Vector
+    y = GANTRY_Y
+    knot = PLANK_Z[0] + 0.3
+    top = Vector((t(SHIP_X), -t(y), t(PULLEY_Z - 0.05)))
+
+    def pose(time):  # hoisted up, held, lowered, held
+        ph = (time % PERIOD) / PERIOD
+        lift = 0.5 - 0.5 * math.cos(2 * math.pi * ph)
+        dz = (PLANK_Z[1] - PLANK_Z[0]) * lift
+        k = (PULLEY_Z - 0.05 - knot - dz) / (PULLEY_Z - 0.05 - knot)
+        return {1: Matrix.Translation(Vector((0.0, 0.0, t(dz)))),
+                2: Matrix.Translation(top) @ Matrix.Scale(k, 4, Vector((0.0, 0.0, 1.0))) @ Matrix.Translation(-top)}
+    b.loop_anim = (PERIOD, pose)
+    b.loop_allow = ("trireme", "gantry beam")

@@ -41,12 +41,15 @@ def _T(pts):
     return [tuple(t(c) for c in p) for p in pts]
 
 
-def hull(b, x0, x1, yc, zk, width, depth, part, tint=0.5, sections=28, around=14, bands=None, frame=False):
+def hull(b, x0, x1, yc, zk, width, depth, part, tint=0.5, sections=28, around=14, bands=None, frame=False,
+         sheer=0.12, paint=None):
     """A small boat's hull along x: pointed at both ends, its sheer rising to them, a U section deepest amidships;
     a planked shell of two faces (out and in) joined along the gunwale. zk the keel's height amidships. `bands`:
     the strakes to plank, as (from, to) in the section's steps (0 and `around` the two gunwales, around / 2 the
     keel), all of them when None (the gunwale only then); `frame` the keel, its stem and stern posts and the ribs
-    alone (a hull on its stocks, ch. 25 point 3)."""
+    alone (a hull on its stocks, ch. 25 point 3). `sheer`: how far the gunwale rises to the ends, or (stern, bow)
+    (the trireme, ch. 48: her stern rises higher). `paint(f, s)`: the outer planks' part by f along (0-1) and s down
+    the side (0 the gunwale, 1 the keel), None for `part` (the trireme's painted strakes)."""
     from bo_asset import STILL
     import bmesh
     L = x1 - x0
@@ -55,7 +58,8 @@ def hull(b, x0, x1, yc, zk, width, depth, part, tint=0.5, sections=28, around=14
         f = i / sections
         w = 0.5 * width * math.sin(math.pi * f) ** 0.7
         d = depth * (0.55 + 0.45 * math.sin(math.pi * f))
-        top = zk + depth + 0.12 * (2 * f - 1) ** 2  # the sheer
+        rise = sheer if not isinstance(sheer, tuple) else sheer[1 if f > 0.5 else 0]
+        top = zk + depth + rise * (2 * f - 1) ** 2  # the sheer
         ring = [(x0 + L * f, yc - w * math.cos(math.pi * j / around), top - d * math.sin(math.pi * j / around))
                 for j in range(around + 1)]
         rows.append((ring, top))
@@ -81,6 +85,7 @@ def hull(b, x0, x1, yc, zk, width, depth, part, tint=0.5, sections=28, around=14
     verts_i = [[b.bm.verts.new((t(p[0]), -t(yc + (p[1] - yc) * shrink), t(p[2] + 0.03))) for p in ring]
                for ring, _ in rows]
     faces = []
+    painted = {}
     for i in range(sections):
         for j0, j1 in bands:
             for j in range(j0, j1):
@@ -91,7 +96,12 @@ def hull(b, x0, x1, yc, zk, width, depth, part, tint=0.5, sections=28, around=14
                     try:
                         faces.append(b.bm.faces.new(q))
                     except ValueError:
-                        pass
+                        continue
+                    if paint and not flip:
+                        s = 0.5 * (math.sin(math.pi * j / around) + math.sin(math.pi * (j + 1) / around))
+                        p = paint((i + 0.5) / sections, s)
+                        if p:
+                            painted.setdefault(p, []).append(faces[-1])
         for j in ((0, around) if full else ()):  # the gunwale: out to in
             q = [verts_o[i][j], verts_i[i][j], verts_i[i + 1][j], verts_o[i + 1][j]]
             if j == around:
@@ -120,24 +130,29 @@ def hull(b, x0, x1, yc, zk, width, depth, part, tint=0.5, sections=28, around=14
         back = [g for g in dup["geom"] if isinstance(g, bmesh.types.BMFace)]
         bmesh.ops.reverse_faces(b.bm, faces=back)
         faces = faces + back
+        b.two_sided.update(faces)  # the two windings kept as built (recalc_face_normals turned one of them back)
     b._tag(faces, part, 0.9, False, False, STILL, (0, 0), tint)
+    for p, fs in painted.items():
+        b._tag(fs, p, 0.9, False, False, STILL, (0, 0), tint)
     return faces
 
 
-def boat_eye(b, x0, x1, yc, zt, side):
+def boat_eye(b, x0, x1, yc, zt, side, half=0.4, depth=0.4, sheer=0.12, back=0.32, scale=1.0, iris="blue_paint"):
     """The eye painted on each side of the bow (owner, 2026-11-29, after a photograph of a Greek boat's eye): an
     almond outlined in black, pointed at its back, its front end rounded, a black spur down from under its front;
     white inside, a teal iris ringed in black towards the bow, the dark pupil filling the iris's upper half. Each
     layer is laid on the hull (`hull`: width 0.8, depth 0.4, the sheer zt + 0.12 (2f - 1)^2) a little further
-    out, so the paint follows the planks' curve (B-036: a coat lies on what it is painted on)."""
+    out, so the paint follows the planks' curve (B-036: a coat lies on what it is painted on). Another hull (the
+    trireme, ch. 48): its half width, depth and bow sheer, the eye `back` from the bow, `scale` its size."""
     L = x1 - x0
     def at(u, v, out):  # u along her towards the bow, v up, from the eye's middle; metres
-        x = x1 - 0.32 + u
+        u, v = u * scale, v * scale
+        x = x1 - back + u
         f = min(max((x - x0) / L, 0.02), 0.98)
-        w = 0.4 * math.sin(math.pi * f) ** 0.7
-        d = 0.4 * (0.55 + 0.45 * math.sin(math.pi * f))
-        top = zt + 0.12 * (2 * f - 1) ** 2
-        z = top - 0.12 + v
+        w = half * math.sin(math.pi * f) ** 0.7
+        d = depth * (0.55 + 0.45 * math.sin(math.pi * f))
+        top = zt + sheer * (2 * f - 1) ** 2
+        z = top - 0.12 * scale + v
         sn = min(max((top - z) / d, 0.0), 1.0)
         return (t(x), t(yc + side * (w * math.sqrt(1 - sn * sn) + out)), t(z))
     def paint(pts, part, out, tint=0.5):
@@ -164,7 +179,7 @@ def boat_eye(b, x0, x1, yc, zt, side):
     paint([(0.095, -0.036), (0.135, -0.085), (0.118, -0.03)], "black_paint", 0.004)  # the spur
     paint([(mid[0] + (u - mid[0]) * 0.84, mid[1] + (v - mid[1]) * 0.8) for u, v in almond], "plaster", 0.007, 0.9)
     paint(ring(0.055, 0.0, 0.04), "black_paint", 0.010)
-    paint(ring(0.055, 0.0, 0.032), "blue_paint", 0.013, 0.9)  # the iris, a light teal
+    paint(ring(0.055, 0.0, 0.032), iris, 0.013, 0.9)  # the iris, a light teal (the trireme's red)
     paint(ring(0.05, 0.009, 0.023, 14), "black_paint", 0.016, 0.3)  # the pupil over its upper half
 
 
