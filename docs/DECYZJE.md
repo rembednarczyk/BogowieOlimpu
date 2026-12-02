@@ -116,6 +116,18 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-02: Rafineria orichalku
+- Polecenie właściciela: „kontynuuj zgodnie z rekomendacją” (rekomendacja: rafineria orichalku, ostatni brakujący warsztat, potem jeden PR z warsztatem czarnego marmuru); potem „trójząb oprzyj o ołtarzyk. Upewnij się, że workflow wytwarzania orychalku jest spójny - innymi słowy, daj ten sam piec co do brązu, a sztaby zrób skrząco czerwone pamiętając o zasadzie materiałów”.
+- Decyzja: rafineria to odlewnia (rozdz. 37) z orichalkiem: te same funkcje `bo_foundry.py` z parametrem metalu (eksport odlewni po zmianie bajt w bajt taki sam), własny dom w wyglądzie Atlantydy (bielona cegła, błękitny cokół, orichalk na drzwiach, muszla na szczycie) i historie (ołtarzyk Posejdona z opartym trójzębem, waga, muszla). Orichalk zmienia kolor materiału na skrzący czerwony (0,86; 0,26; 0,18) z błyskami w shaderze; płynny orichalk to nowy materiał `molten_orichalc` (paleta 102 kolory). STYL-BUDOWLI rozdz. 45.
+- Odrzucone: stępa z tłuczkami i piec tyglowy (pierwsza wersja; niespójna z odlewnią); osobny czerwony kolor tylko dla sztab (zasada materiałów: sztaba jest z orichalku, więc zmienia się materiał); turkusowa dachówka (kolor dachu według funkcji).
+- Nie sprawdzono: wyglądu na telefonie odniesienia; skrzenia w ruchu na telefonie.
+
+### 2026-12-01: Warsztat czarnego marmuru
+- Polecenie właściciela: „ok, następny budynek”. Wybór: warsztat czarnego marmuru, ostatni brakujący warsztat dostępny dla obu kultur, najbliższy kamieniarni (ten sam mechanizm w S-008).
+- Decyzja: dom z kamienia łamanego z ościeżami i narożnikami z czarnego marmuru, blok na saniach z wałkami cięty na płyty (stan jak w kamieniarni, `masonry_slots` z parametrem towaru), polerowanie płyty kamieniem szlifierskim w pętli 6 s, wypolerowane bloki według zapasu, historie: obelisk, posadzka, naczynia (STYL-BUDOWLI rozdz. 44).
+- Odrzucone: wiata jak w kamieniarni (dwa budynki z tym samym blokiem wyglądałyby jak jeden w innym kolorze); stół z szachownicą (cienkie płyty kamienia potok pogrubia, płytki znikały pod blatem).
+- Nie sprawdzono: wyglądu na telefonie odniesienia.
+
 ### 2026-12-01: Młot Hefajstosa, stojaki narzędzi, makieta świątyni
 - Polecenie właściciela: „popraw model świątyni w 41”, „popraw akcesorium młotek we wszystkich budynkach - zrób go takiego bardziej hefajstosowego”, „dodaj więcej narzędzi jako akcesoria do aplikowalnych budynków (np. tam gdzie jest młotek)”.
 - Decyzja: wspólny moduł `bo_tools.py` (STYL-BUDOWLI rozdz. 43): młot kowalski z kutą głową (lico, przewężenie, oko, klinowy rąb) w pętlach zbrojowni, mennicy i pracowni rzeźbiarskiej, na trzech ołtarzykach Hefajstosa (brąz) i na straganie z bronią; stojaki z narzędziami według rzemiosła w zbrojowni, mennicy, pracowni rzeźbiarskiej, odlewni, kamieniarni i gildii. Makieta świątyni w gildii: dorycka, trzy stopnie, perystaza 6 × 9, tryglify, tympanony, akroteria (rozdz. 42).

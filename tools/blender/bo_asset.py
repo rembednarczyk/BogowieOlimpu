@@ -75,7 +75,7 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("olive", (0.42, 0.46, 0.20)),
     ("grape", (0.50, 0.24, 0.54)),
     ("wine", (0.52, 0.14, 0.22)),
-    ("orichalc", (0.88, 0.52, 0.30)),
+    ("orichalc", (0.86, 0.26, 0.18)),  # sparkling red (owner 2026-12-02: "sztaby zrób skrząco czerwone"), glints in the shader
     ("black_marble", (0.22, 0.22, 0.27)),
     # The squares' coloured slabs (docs/STYL-BUDOWLI.md ch. 2 "Posadzki": violet, rose, turquoise, green, set with the
     # first square, the agora, 2026-11-29) and two more awning colours for the stalls (ch. 18).
@@ -136,6 +136,7 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("silver", (0.86, 0.88, 0.91)),  # silver: flans and coins, cast cakes (the mint, 2026-11-30)  # the rock of copper ore: grey-brown, rusty, the green crusts on it copper_ore  # a deer's antler: pale grey-brown bone, the tines polished to ivory (owner 2026-11-30)
     ("hot_metal", (1.00, 0.50, 0.16)),  # metal red-hot from the hearth on the anvil, glowing; only at work (the armory, 2026-12-01)
     ("roof_turquoise", (0.33, 0.64, 0.66)),  # Atlantean roof tiles, sea turquoise (the observatory, STYL-BUDOWLI ch. 6; 2026-12-01)
+    ("molten_orichalc", (1.00, 0.40, 0.22)),  # molten orichalc poured into a mould, glowing red; only at work (the refinery, 2026-12-02)
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 

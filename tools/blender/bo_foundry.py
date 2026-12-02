@@ -171,10 +171,11 @@ def ore_lump(b, x, y, z, s, g, out):
 
 @D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 @makes("reed")
-def ore(b, rng):
+def ore(b, rng, good="bronze", lump=None):
     """The ore the miners brought: a reed basket heaped with lumps of copper ore, rock crusted green, a trip (slot
-    0, trips 1-3)."""
-    code = __import__("bo_goods").code("bronze")
+    0, trips 1-3). The refinery (ch. 45) the same with its orichalc ore (`good`, `lump`)."""
+    lump = lump or ore_lump
+    code = __import__("bo_goods").code(good)
     for k, (cx, cy) in enumerate(ORE):
         b.store = (0, code, k + 1)
         b.prop("ore basket %d" % k, t(cx - 0.24), t(cy - 0.24), 0, t(cx + 0.24), t(cy + 0.24), t(0.42))
@@ -184,12 +185,12 @@ def ore(b, rng):
                 "ore_rock", sides=12 if b.detail else 6, stage=0.96, tint=0.3)  # the ore under the lumps
         if b.detail:
             # heaped over the rim at about the angle such broken rock rests at (some 35 degrees), none over the edge
-            heap(b, cx, cy, 0.19, 0.13, 0.19, 34, (0.045, 0.085), ore_lump, "ore %d" % k, core=0.3, walled=True)
+            heap(b, cx, cy, 0.19, 0.13, 0.19, 34, (0.045, 0.085), lump, "ore %d" % k, core=0.3, walled=True)
             g = random.Random(b.name + " spilled %d" % k)
             for i in range(3):  # a few lumps spilled on the ground by it, as they were tipped in
                 a = g.uniform(-0.4, 1.9)
                 dd = g.uniform(0.27, 0.34)
-                ore_lump(b, cx + dd * math.cos(a), cy + dd * math.sin(a), 0.0, g.uniform(0.045, 0.07), g, a)
+                lump(b, cx + dd * math.cos(a), cy + dd * math.sin(a), 0.0, g.uniform(0.045, 0.07), g, a)
         else:  # far: the heap's shape in the rock's colour, as the lumps read from afar
             b.lathe(t(cx), t(cy), t(0.2), [(t(0.19), 0), (t(0.1), t(0.06)), (t(0.0), t(0.08))], "ore_rock", sides=6,
                     stage=0.96, tint=0.5)
@@ -412,7 +413,7 @@ def spout_point():
 
 
 @makes("fire")
-def tapping(b, rng):
+def tapping(b, rng, metal="bronze", molten="molten_bronze"):
     """The tap hole: a clay spout out of the plinth's foot to the east, a stone channel down from it to two stone
     ingot moulds on the ground, each with an ox-hide hollow (owner 2026-11-30: "formy, do których spływa, takie jak
     już gotowy brąz"): in the second the ingot cast before, set and dull, as the bronze waiting for the cart; in the
@@ -428,7 +429,7 @@ def tapping(b, rng):
     b.tube_path([(t(x0), t(y0), t(0.36)), (t(x1), t(y1), t(z1))], t(0.04), "roof_tile", sides=8 if b.detail else 4,
                 stage=0.6, tint=0.35)  # the clay spout, its plug pulled
     b.obox((t(x1 + 0.03 * ca), t(y1 + 0.03 * sa), t(z1 - 0.035)), (t(0.025), 0, 0), (0, t(0.02), 0), (0, 0, t(0.012)),
-           "bronze", stage=0.96, tint=0.35)  # set metal on its lip
+           metal, stage=0.96, tint=0.35)  # set metal on its lip
     # The channel: a sloping stone gutter from under the spout to the first mould's north edge.
     ex, ey, ez = ax_, ay_ - 0.17, 0.17  # over the mould's edge (its top at 14 cm)
     dx, dy, dz = ex - x1, ey - y1, ez - (z1 - 0.06)
@@ -439,16 +440,16 @@ def tapping(b, rng):
     b.obox((t(cx), t(cy), t(cz - 0.075)), (t(ux * L / 2), t(uy * L / 2), t(uz * L / 2)), (t(sxv * 0.08), t(syv * 0.08), 0),
            (0, 0, t(0.07)), "stone", stage=0.6, tint=0.45)  # a stone as thick as the table's (14 cm)
     b.obox((t(cx), t(cy), t(cz + 0.0)), (t(ux * L / 2), t(uy * L / 2), t(uz * L / 2)), (t(sxv * 0.045), t(syv * 0.045), 0),
-           (0, 0, t(0.004)), "bronze", stage=0.96, tint=0.3)  # the crust of set bronze along it
+           (0, 0, t(0.004)), metal, stage=0.96, tint=0.3)  # the crust of set metal along it
     b.cbox(t(x1 - 0.06), t(y1 - 0.06), 0, t(0.12), t(0.12), t(z1 - 0.1), t(0.01), "stone", stage=0.55, tint=0.4)  # its leg
     # The moulds: stone blocks with an ox-hide hollow, the ingot in each to the block's face.
     for k, (mx, my) in enumerate(MOULDS):
         b.cbox(t(mx - 0.145), t(my - 0.24), 0, t(0.29), t(0.48), t(0.14), t(0.01), "stone", stage=0.6, tint=0.5 + 0.1 * k)
-        ingot(b, mx, my, 0.095, False, 0.45 if k else 0.6)  # set: the first still warm, brighter
-    ingot(b, MOULDS[0][0], MOULDS[0][1], 0.1455, False, 0.5, part="molten_bronze", th=0.004)  # fresh, glowing at work
+        ingot(b, mx, my, 0.095, False, 0.45 if k else 0.6, part=metal)  # set: the first still warm, brighter
+    ingot(b, MOULDS[0][0], MOULDS[0][1], 0.1455, False, 0.5, part=molten, th=0.004)  # fresh, glowing at work
     b.loop = 5 if b.detail else None  # the stream down the channel
     b.obox((t(cx), t(cy), t(cz + 0.012)), (t(ux * L / 2), t(uy * L / 2), t(uz * L / 2)), (t(sxv * 0.035), t(syv * 0.035), 0),
-           (0, 0, t(0.012)), "molten_bronze", stage=0.97, tint=0.5)
+           (0, 0, t(0.012)), molten, stage=0.97, tint=0.5)
     b.loop = None
 
 
@@ -480,17 +481,18 @@ def ingot(b, cx, cy, z, along_x, tint, part="bronze", th=0.05):
 
 
 @D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
-def stock(b, rng):
-    """The bronze waiting for the cart: a load three ingots stacked crosswise, two by two (slot 1, loads 1-4)."""
+def stock(b, rng, good="bronze"):
+    """The bronze waiting for the cart: a load three ingots stacked crosswise, two by two (slot 1, loads 1-4); the
+    refinery's orichalc the same (`good`, its own material)."""
     x0, y0 = STOCK
-    code = __import__("bo_goods").code("bronze")
+    code = __import__("bo_goods").code(good)
     g = random.Random(b.name.replace("_lod1", "") + " stock")
     for k in range(4):
         cx, cy = x0 + 0.27 + (k % 2) * 0.55, y0 + 0.25 + (k // 2) * 0.5
         b.store = (1, code, k + 1)
-        b.prop("bronze load %d" % k, t(cx - 0.21), t(cy - 0.21), 0, t(cx + 0.21), t(cy + 0.21), t(0.15))
+        b.prop("%s load %d" % (good, k), t(cx - 0.21), t(cy - 0.21), 0, t(cx + 0.21), t(cy + 0.21), t(0.15))
         for layer in range(3):  # three ingots stacked crosswise
-            ingot(b, cx, cy, layer * 0.05, layer % 2 == 0, g.uniform(0.25, 0.5))
+            ingot(b, cx, cy, layer * 0.05, layer % 2 == 0, g.uniform(0.25, 0.5), part=good)
     b.store = None
 
 
@@ -585,6 +587,12 @@ def build(b, rng, story_name, wall):
     story(b, rng, story_name)
     D.grass(b, rng, 10)
     b.scaffold(height=t(3.0))
+    work_loop(b)
+
+
+def work_loop(b):
+    """The furnace at work (point 6 of ch. 37): the bellows, the flames, the pour, the sparks and the smoke; the
+    refinery's furnace (ch. 45) the same."""
     if not b.detail:
         return
     from mathutils import Matrix, Vector
