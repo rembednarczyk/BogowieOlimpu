@@ -623,6 +623,9 @@ func _process(_d: float) -> bool:
 		"the horse ranch's enclosure, near and far")
 	var wheat_u: int = (game.STORE_GOODS.find("wheat") + 1) * 5
 	check(game.ranch_slots({"wheat": 250}) == Vector4(wheat_u + 2, 0, 0, 0), "250 units of wheat: two sacks")
+	check(game.ranch_slots({"wheat": 250}, 100) == Vector4((wheat_u + 2) | ((wheat_u + 3) << 8), 0, 0, 0),
+		"a full staff: three horses raised in the yard")
+	check(game.ranch_slots({}, 40) == Vector4((wheat_u + 2) << 8, 0, 0, 0), "40 % of the staff: two horses in the yard")
 	check(game.ranch_slots({"wheat": 400}) == Vector4(wheat_u + 4, 0, 0, 0), "400 units, the most: four sacks")
 	check(game.enclosure_slots(6) == Vector4((wheat_u + 4) | ((wheat_u + 2) << 8), 0, 0, 0), "six horses in the enclosure")
 	check(game.enclosure_slots(3) == Vector4(wheat_u + 3, 0, 0, 0), "three horses in the enclosure")

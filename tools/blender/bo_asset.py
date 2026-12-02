@@ -256,6 +256,7 @@ class Builder:
         self.earths = []  # (x0, y0, x1, y1, why) in tiles: bare ground under an open roof on purpose (earth())
         self.two_sided = set()  # faces drawn from both sides on purpose: their normals stay as built
         self.smooth = set()  # faces shaded smooth (sculpted figures, bo_sculpt.py); the rest flat, as built
+        self.bodies = []  # an animal's faces each (`with b.animal():`): it falls whole and dead in a ruin (bo_collapse)
 
     # Props must not go into the building or into each other (the owner's rule, 2026-11-27); finish() checks.
     def solid(self, name, x0, y0, z0, x1, y1, z1, block="main"):
@@ -1099,6 +1100,21 @@ class Builder:
 
     misplaced = None  # BO_AUDIT: the uses of a thing's material outside its domain, instead of stopping
     domains = frozenset()  # what the pieces being built are, set by `making` (bo_materials.py `only`)
+
+    def animal(self):
+        """`with b.animal():` the faces built inside are one animal: in a collapse it falls whole and lies dead
+        (bo_collapse.ruin; owner 2026-12-02: "zwierzęta mają po prostu padać martwe", the horse broke like china)."""
+        import contextlib
+        b = self
+
+        @contextlib.contextmanager
+        def ctx():
+            before = set(b.bm.faces)
+            try:
+                yield
+            finally:
+                b.bodies.append({f for f in b.bm.faces if f not in before})
+        return ctx()
 
     def making(self, *domains):
         """`with b.making("food"):` the pieces built inside are of a food (a cake, guts in a basket): the inline

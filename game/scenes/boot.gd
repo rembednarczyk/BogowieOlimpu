@@ -1056,10 +1056,13 @@ static func crate_slots(good: String, loads: int) -> Vector4:
 # ehorseranch.cpp shows the wheat waiting by the 100 units); the horses waiting in its enclosure, up to 6 (the
 # enclosure's own model: slot 0 horses 1-4, slot 1 horses 5-6). The slots carry wheat's code only to mark them held.
 const RANCH_SACK_UNITS := 100
-static func ranch_slots(units: Dictionary) -> Vector4:
+# The mares and the foal raised in its yard (owner 2026-12-02: "dodaj więcej koni zależnie od obłożenia"): one for
+# any staff, two from a third of it, three from two thirds (slot 1, gdext `staffing` 0-100).
+static func ranch_slots(units: Dictionary, staffing: int = 0) -> Vector4:
 	var u := (STORE_GOODS.find("wheat") + 1) * 5
 	var n := clampi(int(units.get("wheat", 0)) / RANCH_SACK_UNITS, 0, 4)
-	return Vector4(u + n if n > 0 else 0, 0, 0, 0)
+	var h := 0 if staffing <= 0 else clampi(1 + staffing * 3 / 100, 1, 3)
+	return Vector4((u + n if n > 0 else 0) | ((u + h if h > 0 else 0) << 8), 0, 0, 0)
 
 static func enclosure_slots(horses: int) -> Vector4:
 	var u := (STORE_GOODS.find("wheat") + 1) * 5
@@ -1427,7 +1430,7 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 	if b.has("output_loads") and b.get("type", "") == "timber_mill":  # its logs brought in, its sawn timber waiting
 		mi.set_instance_shader_parameter("store", timber_slots(b.get("fruit_units", {}), int(b["output_loads"])))
 	if b.has("output_loads") and b.get("type", "") == "horse_ranch":  # its wheat in sacks (the horses: the enclosure)
-		mi.set_instance_shader_parameter("store", ranch_slots(b.get("fruit_units", {})))
+		mi.set_instance_shader_parameter("store", ranch_slots(b.get("fruit_units", {}), int(b.get("staffing", 0))))
 	if b.has("output_loads") and b.get("type", "") == "refinery":  # its ore brought in, its orichalc waiting
 		mi.set_instance_shader_parameter("store", extraction_slots("orichalc", b.get("fruit_units", {}), int(b["output_loads"])))
 	if b.has("output_loads") and b.get("type", "") == "foundry":  # its ore brought in, its bronze waiting

@@ -33,6 +33,9 @@ CLASSES = {
     "loose": dict(bond=0.10, fill=0.6, bounce=0.0, keep=0.05, spin=0.1, topple=0.0, board=False),
     "liquid": dict(bond=0.0, fill=1.0, bounce=0.0, keep=0.0, spin=0.0, topple=0.0, board=False),
     "food": dict(bond=0.0, fill=0.5, bounce=0.05, keep=0.2, spin=0.5, topple=0.0, board=False),
+    # An animal's body (owner 2026-12-02: "zwierzęta mają po prostu padać martwe"): it does not break; with its
+    # hooves, eyes and mane it falls whole (Builder.animal), tips over from its feet and lies where it fell.
+    "body": dict(bond=0.0, fill=0.7, bounce=0.0, keep=0.05, spin=0.25, topple=1.0, board=False),
 }
 
 MATERIALS = {
@@ -107,14 +110,14 @@ MATERIALS = {
     "water": dict(cls="liquid", thickness=0.0, density=1000, coat=False, only="water", shape="water; drains away when it falls"),
     "wine": dict(cls="liquid", thickness=0.0, density=990, coat=False, only="wine", shape="wine; drains away when it falls"),
     "milk": dict(cls="liquid", thickness=0.0, density=1030, coat=False, only="milk", shape="goat's milk in a pail or a cauldron; drains away when it falls"),
-    "goat_hair": dict(cls="soft", thickness=0.01, density=900, coat=False, only="hide", tears=True, shape="a goat's short hair: its body, neck, head and legs"),
-    "horse_bay": dict(cls="soft", thickness=0.01, density=900, coat=False, only="hide", tears=True, shape="a bay horse's short hair: its body, neck, head and legs"),
-    "horse_grey": dict(cls="soft", thickness=0.01, density=900, coat=False, only="hide", tears=True, shape="a grey horse's short hair (and its pale mane and tail)"),
-    "horse_chestnut": dict(cls="soft", thickness=0.01, density=900, coat=False, only="hide", tears=True, shape="a chestnut horse's short hair (and its mane and tail a shade lighter)"),
-    "horsehair": dict(cls="soft", thickness=0.01, density=900, coat=False, only="hide", tears=True, shape="a horse's mane, forelock and tail: long coarse black hair"),
-    "cattle_brown": dict(cls="soft", thickness=0.01, density=900, coat=False, only="hide", tears=True, shape="red-brown cattle: the coat of a cow, a bull or a calf"),
-    "cattle_black": dict(cls="soft", thickness=0.01, density=900, coat=False, only="hide", tears=True, shape="black cattle (the bull): the coat of a cow, a bull or a calf"),
-    "cattle_fawn": dict(cls="soft", thickness=0.01, density=900, coat=False, only="hide", tears=True, shape="fawn cattle: the coat of a cow, a bull or a calf"),
+    "goat_hair": dict(cls="body", thickness=0.01, density=900, coat=False, only="hide", shape="a goat's short hair: its body, neck, head and legs"),
+    "horse_bay": dict(cls="body", thickness=0.01, density=900, coat=False, only="hide", shape="a bay horse's short hair: its body, neck, head and legs"),
+    "horse_grey": dict(cls="body", thickness=0.01, density=900, coat=False, only="hide", shape="a grey horse's short hair (and its pale mane and tail)"),
+    "horse_chestnut": dict(cls="body", thickness=0.01, density=900, coat=False, only="hide", shape="a chestnut horse's short hair (and its mane and tail a shade lighter)"),
+    "horsehair": dict(cls="body", thickness=0.01, density=900, coat=False, only="hide", shape="a horse's mane, forelock and tail: long coarse black hair"),
+    "cattle_brown": dict(cls="body", thickness=0.01, density=900, coat=False, only="hide", shape="red-brown cattle: the coat of a cow, a bull or a calf"),
+    "cattle_black": dict(cls="body", thickness=0.01, density=900, coat=False, only="hide", shape="black cattle (the bull): the coat of a cow, a bull or a calf"),
+    "cattle_fawn": dict(cls="body", thickness=0.01, density=900, coat=False, only="hide", shape="fawn cattle: the coat of a cow, a bull or a calf"),
     "oil": dict(cls="liquid", thickness=0.0, density=920, coat=False, only="oil", shape="olive oil; drains away when it falls"),
     # The R-019 audit (owner, 2026-11-29): pieces that had a material only for its colour get their own.
     "embers": dict(cls="loose", thickness=0.0, density=250, coat=False, only="fire", shape="embers and charcoal heaped on a hearth; settle, do not tumble"),

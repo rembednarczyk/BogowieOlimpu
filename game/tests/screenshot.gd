@@ -338,7 +338,7 @@ func _build_view() -> void:
 			node.cam.size = 9.0
 			node._place_camera()
 	elif build_view == 44:  # horse ranches (tools/blender/bo_ranch.py, docs/STYL-BUDOWLI.md ch. 46): the three stories
-		# with 1, 3 and 4 sacks of wheat, their enclosures with 1, 4 and 6 horses on the east, south and west, a far
+		# with 1, 3 and 4 sacks of wheat and 1, 2 and 3 horses in the yard, their enclosures with 1, 4 and 6 horses on the east, south and west, a far
 		# view, a ruin
 		node.ui.visible = false
 		var hstories := ["poseidon", "chariot", "harness"]
@@ -352,7 +352,7 @@ func _build_view() -> void:
 			node.add_child(mi)
 			node._set_look(mi, {"age_days": 40, "workers": 15})
 			mi.set_instance_shader_parameter("loop_at", [0.5, 2.5, 4.5][i])
-			mi.set_instance_shader_parameter("store", node.ranch_slots({"wheat": [100, 300, 400][i]}))
+			mi.set_instance_shader_parameter("store", node.ranch_slots({"wheat": [100, 300, 400][i]}, [20, 50, 100][i]))
 			var r: Rect2i = node.enclosure_rect(0, 0, i)
 			var enc := MeshInstance3D.new()
 			enc.mesh = node._model("horse_ranch_enclosure")

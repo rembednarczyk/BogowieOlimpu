@@ -116,6 +116,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-02: Konie, rydwan grecki, siano, zwierzęta padają martwe
+- Polecenie właściciela: „popraw konie; dodaj więcej koni zależnie od obłożenia; popraw rydwan na faktyczny rydwan grecki - szczegółowy; popraw siano w koźle; zadbaj o materiały i spis - podczas zawalania koń rozpada się jakby był z porcelany - zwierzęta mają po prostu padać martwe”.
+- Decyzja: koń z jednej bryły tułowia o zmiennym przekroju, szyja rurą po łuku, głowa z czaszki i twarzy, nogi ze stawami; konie w hodowli na podwórzu według obsady (1-3, `staffing`), wybieg bez zmian (konie gotowe do odbioru, według zapasu); rydwan (po „popraw rydwan” ze zdjęciem wzoru) z kołami o dziesięciu szprychach i okutą obręczą, zamkniętym malowanym pudłem w kształcie D ze złotą winoroślą, pałąkami z tyłu i długim dyszlem z pierścieniami i głową barana; siano luźne i źdźbliste; nowa klasa materiału „ciało” dla sierści zwierząt i `Builder.animal`: zwierzę w ruinie jest jednym kawałkiem, przewraca się i leży (konie i krowy; zagroda bydła przeeksportowana). STYL-BUDOWLI rozdz. 12 pkt 6a, rozdz. 46.
+- Odrzucone: więcej koni na wybiegu niż 6 (wybieg pokazuje zapas rdzenia, do 6); „obłożenie” jako zapas pszenicy (pszenica ma swoje worki).
+- Nie sprawdzono: wyglądu na telefonie; owiec i kóz w ruinach (są osobnymi obiektami bez ruin).
+
 ### 2026-12-02: Stadnina i wybieg
 - Polecenie właściciela: „Scalić i następny”. Wybór: stadnina, bo daje konie wytwórni rydwanów, stoisku trenera koni i hipodromowi (powinna powstać przed nimi), dla obu kultur.
 - Decyzja: stajnia pod strzechą (hodowla) z korytem i koniem pijącym w pętli, worki pszenicy według zapasu; wybieg osobnym modelem 3 × 3 stawianym przez grę obok stadniny według obrotu jak w rdzeniu, brama do stadniny, do sześciu koni według zapasu; nowy model konia w trzech maściach i cztery materiały (STYL-BUDOWLI rozdz. 46). Poprawka `footprint`: rozmiar „4×4+ 3×3” czytany był jako 4 × 43.

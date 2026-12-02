@@ -274,7 +274,7 @@ void fragment() {
 	float plaster = v_mask.g;
 	// What the part is (the palette's order, tools/blender/bo_asset.py).
 	bool tile = part == 2 || part == 28 || part == 29 || part == 30 || part == 32;  // roof tiles of any colour
-	bool soft = part == 5 || part == 9 || part == 18 || part == 19 || part == 27 || part == 31 || part == 51 || part == 52 || part == 57 || part == 65 || part == 66 || part == 77 || part == 78 || part == 79 || part == 80 || part == 81 || part == 82 || part == 86 || part == 87 || part == 88 || part == 89 || part == 102 || part == 103 || part == 104 || part == 105;  // the materials that tear (bo_materials.py `tears`: thatch, cloth, hides, hay, wool)
+	bool soft = part == 5 || part == 9 || part == 18 || part == 19 || part == 27 || part == 31 || part == 51 || part == 52 || part == 57 || part == 65 || part == 66 || part == 77 || part == 78 || part == 79 || part == 80 || part == 81 || part == 82;  // the materials that tear (bo_materials.py `tears`: thatch, cloth, hides, hay, wool)
 	bool masonry = plaster > 0.5 || part == 1 || part == 4 || part == 7 || part == 12 || part == 33;
 	float piece = fract(UV.y * 97.13);  // each brick, tile or board its own number (its tint)
 	// Age: the colours dull, grime rises from the ground, rain streaks down the walls, moss on what faces the sky.
