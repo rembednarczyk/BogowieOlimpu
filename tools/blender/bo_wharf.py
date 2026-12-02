@@ -158,6 +158,10 @@ def _sail(b, x, z_top, z_foot, half, stripes, belly):
     return at
 
 
+def _rail_y(f):  # the railing's line: on the outrigger, then in to the gunwale towards the bow
+    return _half(f) + 0.05 - 0.08 * min(max((f - 0.84) / 0.04, 0.0), 1.0)
+
+
 def _bow_edge(f):  # the depth (s, 0 gunwale - 1 keel) of the ochre strake over the pitch: 0.5, sweeping down at the bow
     return 0.5 + 0.42 * min(max((f - 0.78) / 0.12, 0.0), 1.0)
 
@@ -190,7 +194,8 @@ def ship(b, rng, furled=True):
     else:
         FI.hull(b, 0.0, LEN, 0.0, ZK, WID, DEP, hull_part, tint=0.5, sections=10, around=6, sheer=SHEER,
                 paint=lambda f, s: green if f > 0.82 and s < 0.8 else (ochre if s < 0.4 else None))
-    FI.hull(b, 0.0, LEN, 0.0, ZK, WID, DEP, hull_part, frame="keel", sheer=SHEER)
+    b.tube_path(_T([(LEN * f, 0.0, _bottom(f)) for f in [0.03 + 0.83 * i / 16 for i in range(17)]]), t(0.035),
+                hull_part, sides=8 if b.detail else 4, stage=0.9)  # her keel (the stem and stern built over it)
     limb = __import__("bo_corral").limb
     # The forefoot: the keel carried forward low to the ram, and the ram on it.
     fz = _bottom(0.86) + 0.04
@@ -214,19 +219,40 @@ def ship(b, rng, furled=True):
          fine=b.detail)
     for v in [v for v in b.bm.verts if v not in before_]:
         v.co.y *= 0.35
-    pz = _top(1.0) - 0.16  # the small ram over it, at the stem
-    limb(b, [(LEN - 0.04, 0.0, pz), (LEN + 0.14, 0.0, pz - 0.01)], [0.045, 0.025], "bronze", fine=b.detail)
+    # The stem (the owner's photograph): a broad ochre timber up her bow from the cutwater, leaning forward over
+    # the small ram, its head curling back over the foredeck in a scroll with a bronze boss.
+    zt1 = _top(1.0)
+    before_ = set(b.bm.verts)
+    limb(b, [(LEN - 0.03, 0.0, rz + 0.08), (LEN + 0.01, 0.0, zt1 - 0.25), (LEN + 0.04, 0.0, zt1 - 0.02),
+             (LEN + 0.03, 0.0, zt1 + 0.1), (LEN - 0.03, 0.0, zt1 + 0.17), (LEN - 0.09, 0.0, zt1 + 0.15),
+             (LEN - 0.09, 0.0, zt1 + 0.09)], [0.06, 0.055, 0.05, 0.042, 0.034, 0.028, 0.024], ochre, fine=b.detail)
+    for v in [v for v in b.bm.verts if v not in before_]:
+        v.co.y *= 0.5
+    if b.detail:
+        for side in (-1, 1):  # the scroll's bosses
+            limb(b, [(LEN - 0.04, side * 0.012, zt1 + 0.13), (LEN - 0.04, side * 0.026, zt1 + 0.13)], [0.03, 0.022],
+                 "bronze")
+    pz = zt1 - 0.16  # the small ram over the cutwater, on the stem: a bronze beast's head with a snout
+    limb(b, [(LEN + 0.0, 0.0, pz + 0.01), (LEN + 0.09, 0.0, pz), (LEN + 0.17, 0.0, pz - 0.015)],
+         [0.05, 0.035, 0.018], "bronze", fine=b.detail)
+    if b.detail:
+        for side in (-1, 1):  # its flanges against the planking
+            b.tube_path(_T([(LEN - 0.04, side * 0.03, pz + 0.05), (LEN + 0.06, side * 0.03, pz + 0.035),
+                            (LEN + 0.06, side * 0.03, pz - 0.035), (LEN - 0.04, side * 0.03, pz - 0.05)]), t(0.008),
+                        "bronze", sides=4, stage=0.96)
     if b.detail:
         for side in (-1, 1):
             FI.boat_eye(b, 0.0, LEN, 0.0, _top(1.0) - SHEER[1], side, half=WID / 2, depth=DEP, sheer=SHEER[1],
                         back=0.5, scale=1.7, iris="red_paint")
-    # The stem head curling back over the bow, ochre.
-    limb(b, [(LEN - 0.08, 0.0, _top(1.0) - 0.1), (LEN + 0.03, 0.0, _top(1.0) + 0.08), (LEN, 0.0, _top(1.0) + 0.2),
-             (LEN - 0.08, 0.0, _top(1.0) + 0.24)], [0.035, 0.03, 0.024, 0.02], ochre, fine=b.detail)
-    # The catheads: a beam's ends out of her bow on each side, over the eye.
-    fc = 0.93
-    b.box(t(LEN * fc - 0.035), t(-_half(fc) - 0.07), t(_top(fc) - 0.07), t(0.07), t(2 * _half(fc) + 0.14), t(0.06),
-          ochre, stage=0.95, tint=0.45)
+    # The catheads: a round beam across her bow, its ends out over the eyes, each capped with a bronze boss.
+    fc = 0.91
+    hc = _half(fc) + 0.09
+    b.log((t(LEN * fc), t(-hc), t(_top(fc) - 0.05)), (t(LEN * fc), t(hc), t(_top(fc) - 0.05)),
+          t(0.032 if b.detail else 0.04), sides=8 if b.detail else 4, stage=0.95, tint=0.45)
+    if b.detail:
+        for side in (-1, 1):
+            limb(b, [(LEN * fc, side * (hc - 0.004), _top(fc) - 0.05), (LEN * fc, side * (hc + 0.014), _top(fc) - 0.05)],
+                 [0.04, 0.03], "bronze")
     # The outrigger: a box along each side out from her gunwale, ochre, the upper oars' tholes under its lid.
     fs = [0.2 + (0.84 - 0.2) * i / (16 if b.detail else 4) for i in range((16 if b.detail else 4) + 1)]
     for side in (-1, 1):
@@ -249,14 +275,14 @@ def ship(b, rng, furled=True):
             secs.append([(LEN * f, u0 * h, z + 0.03), (LEN * f, u1 * h, z + 0.03), (LEN * f, u1 * h, z),
                          (LEN * f, u0 * h, z)])
         _loft(b, secs, "lath", tint=0.45 + 0.15 * ((k * 7) % 3) / 2)  # fresh pale boards
-    rf = [0.17 + (0.86 - 0.17) * i / (22 if b.detail else 5) for i in range((22 if b.detail else 5) + 1)]
+    rf = [0.17 + (0.95 - 0.17) * i / (26 if b.detail else 6) for i in range((26 if b.detail else 6) + 1)]
     for side in (-1, 1):
-        rail = [(LEN * f, side * (_half(f) + 0.05), _top(f) + 0.13) for f in rf]
+        rail = [(LEN * f, side * _rail_y(f), _top(f) + 0.13) for f in rf]
         b.tube_path(_T(rail), t(0.012 if b.detail else 0.02), ochre, sides=6 if b.detail else 3, stage=0.95,
                     tint=0.6)
         for f in rf[::1 if b.detail else 5]:
-            b.log((t(LEN * f), t(side * (_half(f) + 0.05)), t(_top(f) + 0.005)),
-                  (t(LEN * f), t(side * (_half(f) + 0.05)), t(_top(f) + 0.13)), t(0.009 if b.detail else 0.016),
+            b.log((t(LEN * f), t(side * _rail_y(f)), t(_top(f) + 0.005)),
+                  (t(LEN * f), t(side * _rail_y(f)), t(_top(f) + 0.13)), t(0.009 if b.detail else 0.016),
                   sides=4 if b.detail else 3, stage=0.95, tint=0.6)
     # Her oars out of the outrigger (the upper row) and of the ports below it (the lower row), blades down.
     for side in (-1, 1):
@@ -346,50 +372,37 @@ def ship(b, rng, furled=True):
     top_f = (xf + FORE_TOP[0], 0.0, FORE_TOP[1])
     b.log((t(xf), 0, t(zf - 0.15)), _T([top_f])[0], t(0.022 if b.detail else 0.03), sides=6 if b.detail else 3,
           stage=0.95, tint=0.5)
-    if furled:  # on the slip (as the fishing boat moored, ch. 25): each yard lowered fore and aft along her middle,
-        # its sail furled on it, the stripes in turns round the roll, tied with gaskets; the main yard's after end
-        # on a crutch, both yards hung from their mastheads by lifts
-        YO = 0.095  # beside the masts, to starboard
-        main_yard = (xm - 0.85, xm + 0.85, _top(MAST_F) + 0.5)
-        mfx = xf + FORE_TOP[0] * (main_yard[2] + 0.05 - zf + 0.15) / (FORE_TOP[1] - zf + 0.15)  # the foremast there
-        fore_yard = (mfx - 0.36, mfx + 0.32, main_yard[2] + 0.05)
-        for (y0_, y1_, yz_) in (main_yard, fore_yard):
-            b.log((t(y0_), t(YO), t(yz_)), (t(y1_), t(YO), t(yz_)), t(0.022 if b.detail else 0.03), sides=6 if b.detail else 3,
-                  stage=0.95, tint=0.45)
+    fy = (xf + FORE_TOP[0] * 0.9 + 0.03, FORE_TOP[1] - 0.18)
+    for (yx, yz, yh) in ((xm + 0.04, YARD_Z, YARD_HALF), (fy[0], fy[1], 0.39)):  # the yards across, aloft
+        b.log((t(yx), t(-yh - 0.04), t(yz)), (t(yx), t(yh + 0.04), t(yz)), t(0.02 if b.detail else 0.03),
+              sides=6 if b.detail else 3, stage=0.95, tint=0.45)
+    if furled:  # on the slip (owner 2026-12-02): each sail brailed up under its yard and furled there, the stripes
+        # in turns along the roll, tied with gaskets (as the fishing boat's furled sail, ch. 25, but aloft)
+        for (yx, yz, yh, rr) in ((xm + 0.04, YARD_Z, YARD_HALF - 0.04, 0.055), (fy[0], fy[1], 0.35, 0.038)):
             n_ = 5
-            span = (y1_ - y0_ - 0.1) / n_
-            for k in range(n_):  # the roll: five turns of red and white, thickest in the middle
-                xa, xb = y0_ + 0.05 + k * span, y0_ + 0.05 + (k + 1) * span
-                ra = 0.035 + 0.02 * math.sin(math.pi * k / n_)
-                rb = 0.035 + 0.02 * math.sin(math.pi * (k + 1) / n_)
-                b.tube_path(_T([(xa, YO, yz_ - 0.055), (xb, YO, yz_ - 0.055)]), lambda u, ra=ra, rb=rb: t(ra + (rb - ra) * u),
-                            ("cloth", "linen")[k % 2], sides=10 if b.detail else 4, stage=0.95,
-                            caps=k in (0, n_ - 1), tint=0.55)
+            span = 2 * yh / n_
+            for k in range(n_):
+                ya, yb = -yh + k * span, -yh + (k + 1) * span
+                ra = rr * (0.65 + 0.35 * math.sin(math.pi * (k + 0.0) / n_))
+                rb = rr * (0.65 + 0.35 * math.sin(math.pi * (k + 1.0) / n_))
+                b.tube_path(_T([(yx + 0.01, ya, yz - rr), (yx + 0.01, yb, yz - rr)]),
+                            lambda u, ra=ra, rb=rb: t(ra + (rb - ra) * u), ("cloth", "linen")[k % 2],
+                            sides=10 if b.detail else 4, stage=0.95, caps=k in (0, n_ - 1), tint=0.55)
             if b.detail:
                 for k in range(1, 2 * n_):  # the gaskets round yard and roll
-                    gx = y0_ + 0.05 + k * span / 2
-                    rr = 0.035 + 0.02 * math.sin(math.pi * k / (2 * n_)) + 0.006
-                    ring = [(gx, YO + rr * math.cos(a_), yz_ - 0.03 + (rr + 0.01) * math.sin(a_))
+                    gy = -yh + k * span / 2
+                    g = rr * (0.65 + 0.35 * math.sin(math.pi * k / (2 * n_))) + 0.006
+                    ring = [(yx + 0.01 + g * math.cos(a_), gy, yz - g * 0.95 + g * math.sin(a_))
                             for a_ in [2 * math.pi * i / 10 for i in range(11)]]
                     b.tube_path(_T(ring), t(0.005), "rope", sides=4, stage=0.96, caps=False)
-        # the crutch under the main yard's after end: two legs crossed on the deck
-        cx = main_yard[0] + 0.12
-        for e in (-1, 1):
-            b.log((t(cx), t(YO + e * 0.12), t(_top(cx / LEN) + 0.03)), (t(cx), t(YO - e * 0.03), t(main_yard[2] - 0.01)),
-                  t(0.012 if b.detail else 0.02), sides=4 if b.detail else 3, stage=0.95, tint=0.4)
         main = fore = None
-    else:  # under sail (the trireme at sea): yards across, the striped sails set
-        b.log((t(xm + 0.04), t(-YARD_HALF - 0.04), t(YARD_Z)), (t(xm + 0.04), t(YARD_HALF + 0.04), t(YARD_Z)),
-              t(0.02 if b.detail else 0.03), sides=6 if b.detail else 3, stage=0.95, tint=0.45)
+    else:  # under sail (the trireme at sea): the striped sails set
         main = _sail(b, xm + 0.065, YARD_Z - 0.02, SAIL_FOOT, YARD_HALF - 0.02, 5, 0.18)
-        fy = (xf + FORE_TOP[0] * 0.9 + 0.03, FORE_TOP[1] - 0.18)
-        b.log((t(fy[0]), t(-0.39), t(fy[1])), (t(fy[0]), t(0.39), t(fy[1])), t(0.014 if b.detail else 0.025),
-              sides=5 if b.detail else 3, stage=0.95, tint=0.45)
         fore = _sail(b, fy[0] + 0.02, fy[1] - 0.02, fy[1] - 0.56, 0.36, 5, 0.09)
     if b.detail:
         # The railing's middle rail.
         for side in (-1, 1):
-            b.tube_path(_T([(LEN * f, side * (_half(f) + 0.05), _top(f) + 0.07) for f in rf]), t(0.008), ochre,
+            b.tube_path(_T([(LEN * f, side * _rail_y(f), _top(f) + 0.07) for f in rf]), t(0.008), ochre,
                         sides=4, stage=0.95, tint=0.5)
         # The outrigger's lower rim, dark, and the uprights framing its side.
         for side in (-1, 1):
@@ -430,16 +443,11 @@ def ship(b, rng, furled=True):
         b.box(t(xm - 0.04), t(-0.04), t(MAST_TOP - 0.1), t(0.08), t(0.08), t(0.08), "dark_wood", stage=0.96, tint=0.4)
         limb(b, [(xm, 0.0, MAST_TOP), (xm, 0.0, MAST_TOP + 0.04), (xm, 0.0, MAST_TOP + 0.07)], [0.02, 0.025, 0.008],
              "bronze")
-        if furled:  # the lifts from each masthead to its yard's ends, the halyards
-            for y0_, y1_, yz_ in (main_yard, fore_yard):
-                head = (xm, 0.0, MAST_TOP - 0.06) if y0_ < xf - 0.5 else (top_f[0] - 0.02, 0.0, top_f[2] - 0.04)
-                for ex in (y0_ + 0.03, y1_ - 0.03):
-                    b.tube_path(_T([head, (ex, YO, yz_ + 0.02)]), t(0.004), "rope", sides=4, stage=0.97)
-        else:  # the yards' lifts, the brails up the main sail's face, the foot ropes
-            for side in (-1, 1):
-                b.tube_path(_T([(xm, 0.0, MAST_TOP - 0.06), (xm + 0.04, side * (YARD_HALF - 0.02), YARD_Z + 0.01)]),
-                            t(0.004), "rope", sides=4, stage=0.97)
-                b.tube_path(_T([top_f, (fy[0], side * 0.36, fy[1] + 0.01)]), t(0.004), "rope", sides=4, stage=0.97)
+        for side in (-1, 1):  # the yards' lifts from the mastheads
+            b.tube_path(_T([(xm, 0.0, MAST_TOP - 0.06), (xm + 0.04, side * (YARD_HALF - 0.02), YARD_Z + 0.01)]),
+                        t(0.004), "rope", sides=4, stage=0.97)
+            b.tube_path(_T([top_f, (fy[0], side * 0.36, fy[1] + 0.01)]), t(0.004), "rope", sides=4, stage=0.97)
+        if not furled:  # the brails up the main sail's face, the foot ropes
             for k in range(1, 7):
                 b.tube_path(_T([main(k / 7, v / 6, 0.012) for v in range(7)]), t(0.004), "rope", sides=3, stage=0.97)
             b.tube_path(_T([main(k / 10, 1.0, 0.004) for k in range(11)]), t(0.006), "rope", sides=4, stage=0.97)

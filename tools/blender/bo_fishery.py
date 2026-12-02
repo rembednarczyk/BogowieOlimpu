@@ -299,6 +299,7 @@ def rig(b, x0, x1, yc, zt, rng, furled=True):
         back = [g for g in dup["geom"] if isinstance(g, bmesh.types.BMFace)]
         bmesh.ops.reverse_faces(b.bm, faces=back)
         b._tag(faces + back, part, 0.91 + 0.02 * k, False, False, STILL, (0, 0), 0.6 if part == "linen" else 0.45)
+        b.two_sided.update(faces + back)  # both windings kept as built (recalc_face_normals turned one back)
     b.loop = None
     if b.detail:  # the sheets from the sail's foot corners aft (shown once it is set)
         for u in (0.0, 1.0):
