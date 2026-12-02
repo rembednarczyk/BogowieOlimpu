@@ -1058,7 +1058,7 @@ for _story, _note in _BM.STORIES.items():
 import bo_refinery as _RF
 
 
-@model("refinery", "refinery", "rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu")
+@model("refinery", "refinery", "rafineria orichalku (Atlantyda): ten sam warsztat co odlewnia w wyglądzie Atlantydy: dom z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; kosze rudy z czerwonymi samorodkami według kursów, ten sam kopulasty piec z miechem w pętli pracy, spust płynnego orichalku do form, skrzące czerwone sztaby orichalku według zapasu, węgiel drzewny")
 def refinery(b, rng, story=None):
     _RF.build(b, rng, story or "trident", _room)
 

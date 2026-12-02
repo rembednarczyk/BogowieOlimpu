@@ -117,10 +117,10 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
 ### 2026-12-02: Rafineria orichalku
-- Polecenie właściciela: „kontynuuj zgodnie z rekomendacją” (rekomendacja: rafineria orichalku, ostatni brakujący warsztat, potem jeden PR z warsztatem czarnego marmuru).
-- Decyzja: pierwszy warsztat Atlantydy w wyglądzie z rozdz. 6 przy dachu w kolorze funkcji (brąz warsztatu): bielona cegła, błękitny cokół, orichalk na drzwiach i muszla na szczycie, woda w basenie; praca w pętli: stępa z wałem krzywkowym i dwoma tłuczkami; stany jak w odlewni (`extraction_slots`); historie: trójząb, waga, muszla (STYL-BUDOWLI rozdz. 45).
-- Odrzucone: turkusowa dachówka (kolor dachu według funkcji pozwala rozpoznać warsztat z daleka, rozdz. 2); miechy jak w odlewni (dwa budynki z tą samą pracą); pas pod okapem i muszla nad drzwiami (okap chował je przed kamerą).
-- Nie sprawdzono: wyglądu na telefonie odniesienia.
+- Polecenie właściciela: „kontynuuj zgodnie z rekomendacją” (rekomendacja: rafineria orichalku, ostatni brakujący warsztat, potem jeden PR z warsztatem czarnego marmuru); potem „trójząb oprzyj o ołtarzyk. Upewnij się, że workflow wytwarzania orychalku jest spójny - innymi słowy, daj ten sam piec co do brązu, a sztaby zrób skrząco czerwone pamiętając o zasadzie materiałów”.
+- Decyzja: rafineria to odlewnia (rozdz. 37) z orichalkiem: te same funkcje `bo_foundry.py` z parametrem metalu (eksport odlewni po zmianie bajt w bajt taki sam), własny dom w wyglądzie Atlantydy (bielona cegła, błękitny cokół, orichalk na drzwiach, muszla na szczycie) i historie (ołtarzyk Posejdona z opartym trójzębem, waga, muszla). Orichalk zmienia kolor materiału na skrzący czerwony (0,86; 0,26; 0,18) z błyskami w shaderze; płynny orichalk to nowy materiał `molten_orichalc` (paleta 102 kolory). STYL-BUDOWLI rozdz. 45.
+- Odrzucone: stępa z tłuczkami i piec tyglowy (pierwsza wersja; niespójna z odlewnią); osobny czerwony kolor tylko dla sztab (zasada materiałów: sztaba jest z orichalku, więc zmienia się materiał); turkusowa dachówka (kolor dachu według funkcji).
+- Nie sprawdzono: wyglądu na telefonie odniesienia; skrzenia w ruchu na telefonie.
 
 ### 2026-12-01: Warsztat czarnego marmuru
 - Polecenie właściciela: „ok, następny budynek”. Wybór: warsztat czarnego marmuru, ostatni brakujący warsztat dostępny dla obu kultur, najbliższy kamieniarni (ten sam mechanizm w S-008).

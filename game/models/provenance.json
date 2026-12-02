@@ -4862,7 +4862,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu"
+  "note": "rafineria orichalku (Atlantyda): ten sam warsztat co odlewnia w wyglądzie Atlantydy: dom z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; kosze rudy z czerwonymi samorodkami według kursów, ten sam kopulasty piec z miechem w pętli pracy, spust płynnego orichalku do form, skrzące czerwone sztaby orichalku według zapasu, węgiel drzewny"
  },
  "refinery_lod1.glb": {
   "building": "refinery",
@@ -4874,7 +4874,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu"
+  "note": "rafineria orichalku (Atlantyda): ten sam warsztat co odlewnia w wyglądzie Atlantydy: dom z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; kosze rudy z czerwonymi samorodkami według kursów, ten sam kopulasty piec z miechem w pętli pracy, spust płynnego orichalku do form, skrzące czerwone sztaby orichalku według zapasu, węgiel drzewny"
  },
  "refinery_ruin.glb": {
   "building": "refinery",
@@ -4887,7 +4887,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu"
+  "note": "ruina po zawaleniu, rafineria orichalku (Atlantyda): ten sam warsztat co odlewnia w wyglądzie Atlantydy: dom z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; kosze rudy z czerwonymi samorodkami według kursów, ten sam kopulasty piec z miechem w pętli pracy, spust płynnego orichalku do form, skrzące czerwone sztaby orichalku według zapasu, węgiel drzewny"
  },
  "refinery_scales.glb": {
   "building": "refinery",
@@ -4899,7 +4899,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu; historia: waga: stół z wagą szalkową, samorodki orichalku na szalce i w misce"
+  "note": "rafineria orichalku (Atlantyda): ten sam warsztat co odlewnia w wyglądzie Atlantydy: dom z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; kosze rudy z czerwonymi samorodkami według kursów, ten sam kopulasty piec z miechem w pętli pracy, spust płynnego orichalku do form, skrzące czerwone sztaby orichalku według zapasu, węgiel drzewny; historia: waga: stół z wagą szalkową, samorodki orichalku w misce"
  },
  "refinery_scales_lod1.glb": {
   "building": "refinery",
@@ -4911,7 +4911,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu; historia: waga: stół z wagą szalkową, samorodki orichalku na szalce i w misce"
+  "note": "rafineria orichalku (Atlantyda): ten sam warsztat co odlewnia w wyglądzie Atlantydy: dom z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; kosze rudy z czerwonymi samorodkami według kursów, ten sam kopulasty piec z miechem w pętli pracy, spust płynnego orichalku do form, skrzące czerwone sztaby orichalku według zapasu, węgiel drzewny; historia: waga: stół z wagą szalkową, samorodki orichalku w misce"
  },
  "refinery_scales_ruin.glb": {
   "building": "refinery",
@@ -4924,7 +4924,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu; historia: waga: stół z wagą szalkową, samorodki orichalku na szalce i w misce"
+  "note": "ruina po zawaleniu, rafineria orichalku (Atlantyda): ten sam warsztat co odlewnia w wyglądzie Atlantydy: dom z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; kosze rudy z czerwonymi samorodkami według kursów, ten sam kopulasty piec z miechem w pętli pracy, spust płynnego orichalku do form, skrzące czerwone sztaby orichalku według zapasu, węgiel drzewny; historia: waga: stół z wagą szalkową, samorodki orichalku w misce"
  },
  "refinery_shell.glb": {
   "building": "refinery",
@@ -4936,7 +4936,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu; historia: muszla: wielka muszla z orichalku na słupie, znak warsztatu"
+  "note": "rafineria orichalku (Atlantyda): ten sam warsztat co odlewnia w wyglądzie Atlantydy: dom z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; kosze rudy z czerwonymi samorodkami według kursów, ten sam kopulasty piec z miechem w pętli pracy, spust płynnego orichalku do form, skrzące czerwone sztaby orichalku według zapasu, węgiel drzewny; historia: muszla: wielka muszla z orichalku na słupie, znak warsztatu"
  },
  "refinery_shell_lod1.glb": {
   "building": "refinery",
@@ -4948,7 +4948,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu; historia: muszla: wielka muszla z orichalku na słupie, znak warsztatu"
+  "note": "rafineria orichalku (Atlantyda): ten sam warsztat co odlewnia w wyglądzie Atlantydy: dom z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; kosze rudy z czerwonymi samorodkami według kursów, ten sam kopulasty piec z miechem w pętli pracy, spust płynnego orichalku do form, skrzące czerwone sztaby orichalku według zapasu, węgiel drzewny; historia: muszla: wielka muszla z orichalku na słupie, znak warsztatu"
  },
  "refinery_shell_ruin.glb": {
   "building": "refinery",
@@ -4961,7 +4961,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu; historia: muszla: wielka muszla z orichalku na słupie, znak warsztatu"
+  "note": "ruina po zawaleniu, rafineria orichalku (Atlantyda): ten sam warsztat co odlewnia w wyglądzie Atlantydy: dom z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; kosze rudy z czerwonymi samorodkami według kursów, ten sam kopulasty piec z miechem w pętli pracy, spust płynnego orichalku do form, skrzące czerwone sztaby orichalku według zapasu, węgiel drzewny; historia: muszla: wielka muszla z orichalku na słupie, znak warsztatu"
  },
  "refinery_trident.glb": {
   "building": "refinery",
@@ -4973,7 +4973,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu; historia: trójząb: trójząb z orichalku na marmurowym słupku, wotum dla Posejdona"
+  "note": "rafineria orichalku (Atlantyda): ten sam warsztat co odlewnia w wyglądzie Atlantydy: dom z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; kosze rudy z czerwonymi samorodkami według kursów, ten sam kopulasty piec z miechem w pętli pracy, spust płynnego orichalku do form, skrzące czerwone sztaby orichalku według zapasu, węgiel drzewny; historia: ołtarzyk Posejdona: ołtarz z trójzębem z orichalku opartym o niego"
  },
  "refinery_trident_lod1.glb": {
   "building": "refinery",
@@ -4985,7 +4985,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu; historia: trójząb: trójząb z orichalku na marmurowym słupku, wotum dla Posejdona"
+  "note": "rafineria orichalku (Atlantyda): ten sam warsztat co odlewnia w wyglądzie Atlantydy: dom z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; kosze rudy z czerwonymi samorodkami według kursów, ten sam kopulasty piec z miechem w pętli pracy, spust płynnego orichalku do form, skrzące czerwone sztaby orichalku według zapasu, węgiel drzewny; historia: ołtarzyk Posejdona: ołtarz z trójzębem z orichalku opartym o niego"
  },
  "refinery_trident_ruin.glb": {
   "building": "refinery",
@@ -4998,7 +4998,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu; historia: trójząb: trójząb z orichalku na marmurowym słupku, wotum dla Posejdona"
+  "note": "ruina po zawaleniu, rafineria orichalku (Atlantyda): ten sam warsztat co odlewnia w wyglądzie Atlantydy: dom z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; kosze rudy z czerwonymi samorodkami według kursów, ten sam kopulasty piec z miechem w pętli pracy, spust płynnego orichalku do form, skrzące czerwone sztaby orichalku według zapasu, węgiel drzewny; historia: ołtarzyk Posejdona: ołtarz z trójzębem z orichalku opartym o niego"
  },
  "roadblock.glb": {
   "building": "roadblock",

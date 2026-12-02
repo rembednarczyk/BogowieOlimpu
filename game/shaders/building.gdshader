@@ -43,7 +43,7 @@ mat4 baked(sampler2D frames, int c, int f0, int f1, float w) {
 }
 
 const int PALETTE_SIZE = 128;  // the UV slots (tools/blender/bo_asset.py); PALETTE holds the colours in use
-const vec3 PALETTE[101] = vec3[101](
+const vec3 PALETTE[102] = vec3[102](
 	vec3(0.96, 0.91, 0.80),  // plaster
 	vec3(0.82, 0.77, 0.66),  // stone
 	vec3(0.82, 0.40, 0.26),  // roof_tile
@@ -89,7 +89,7 @@ const vec3 PALETTE[101] = vec3[101](
 	vec3(0.42, 0.46, 0.20),  // olive
 	vec3(0.50, 0.24, 0.54),  // grape
 	vec3(0.52, 0.14, 0.22),  // wine
-	vec3(0.88, 0.52, 0.30),  // orichalc
+	vec3(0.86, 0.26, 0.18),  // orichalc
 	vec3(0.22, 0.22, 0.27),  // black_marble
 	vec3(0.52, 0.30, 0.38),  // porphyry
 	vec3(0.88, 0.64, 0.58),  // rose_stone
@@ -144,7 +144,8 @@ const vec3 PALETTE[101] = vec3[101](
 	vec3(0.40, 0.42, 0.47),  // silver_ore
 	vec3(0.86, 0.88, 0.91),  // silver
 	vec3(1.00, 0.50, 0.16),  // hot_metal
-	vec3(0.33, 0.64, 0.66)  // roof_turquoise
+	vec3(0.33, 0.64, 0.66),  // roof_turquoise
+	vec3(1.00, 0.40, 0.22)  // molten_orichalc
 );
 const int STONE = 1;
 const int WATER = 6;
@@ -153,6 +154,8 @@ const int FLAME = 93;
 const int SMOKE = 94;
 const int MOLTEN = 95;
 const int HOT_METAL = 99;
+const int ORICHALC = 45;
+const int MOLTEN_ORICHALC = 101;
 
 varying vec4 v_mask;
 varying vec3 v_local;
@@ -203,7 +206,8 @@ void vertex() {
 	// Fire at work (the foundry's furnace, docs/STYL-BUDOWLI.md ch. 37): flames, smoke and molten metal only while
 	// the building works.
 	int vpart = int(UV.x * float(PALETTE_SIZE));
-	if ((vpart == FLAME || vpart == SMOKE || vpart == MOLTEN || vpart == HOT_METAL) && working < 0.5) {
+	if ((vpart == FLAME || vpart == SMOKE || vpart == MOLTEN || vpart == MOLTEN_ORICHALC || vpart == HOT_METAL) &&
+			working < 0.5) {
 		shown = false;
 	}
 	v_hidden = shown ? 0.0 : 1.0;
@@ -403,8 +407,13 @@ void fragment() {
 	} else if (part == HOT_METAL) {  // a blade red-hot from the hearth, a lighter streak shimmering along it
 		float h = noise(v_local * 30.0 + vec3(TIME * 1.5, 0.0, TIME * 0.7));
 		glow += pow(mix(vec3(1.0, 0.3, 0.05), vec3(1.0, 0.72, 0.3), h), vec3(2.2)) * (1.8 + 0.6 * h);
-	} else if (part == MOLTEN) {
+	} else if (part == MOLTEN || part == MOLTEN_ORICHALC) {
 		glow += base * (1.6 + 0.3 * noise(v_local * 12.0 + vec3(TIME * 0.5)));
+	} else if (part == ORICHALC) {  // owner 2026-12-02: "sztaby zrób skrząco czerwone": a red metal that sparkles,
+		// fine glints that come and go across it as the light catches its grain
+		float gl = noise(v_local * 90.0 + vec3(0.0, TIME * 0.35, 0.0));
+		float spark = smoothstep(0.78, 0.9, gl) * (0.5 + 0.5 * sin(TIME * 3.0 + gl * 40.0));
+		glow += pow(vec3(1.0, 0.62, 0.45), vec3(2.2)) * spark * 1.4 + base * 0.12;
 	} else if (part == SMOKE) {
 		float thin = smoothstep(0.1, 0.8, v_local.y - v_rest.y);
 		if (noise(v_rest * 16.0 + vec3(0.0, TIME * 0.3, 0.0)) < 0.1 + thin * 0.85) {
