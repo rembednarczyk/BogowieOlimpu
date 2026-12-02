@@ -376,6 +376,10 @@ def wheel(b, cx, wy, cz, r, out):
     if b.detail:
         for e in (-1, 1):  # the bronze band on each face of the felloe
             ring(r - 0.035, wy + e * 0.032, "bronze", 0.012, 5, 0.55)
+        wave = [(cx + (r - 0.035 + 0.012 * math.sin(2 * math.pi * 16 * k / 160)) * math.cos(2 * math.pi * k / 160),
+                 wy + out * 0.041, cz + (r - 0.035 + 0.012 * math.sin(2 * math.pi * 16 * k / 160)) * math.sin(2 * math.pi * k / 160))
+                for k in range(161)]  # a running wave of gilt round the felloe's face
+        b.tube_path([tuple(t(c) for c in p) for p in wave], t(0.005), "bronze", sides=4, stage=0.96, tint=0.6)
         for k in range(20):  # studs round it
             a = 2 * math.pi * (k + 0.5) / 20
             px, pz = cx + (r - 0.035) * math.cos(a), cz + (r - 0.035) * math.sin(a)
@@ -392,11 +396,11 @@ def wheel(b, cx, wy, cz, r, out):
     K.revolve(b, (cx, wy + out * 0.15, cz), (0.0, float(out), 0.0), [(0.045, 0.0), (0.05, 0.03), (0.0, 0.07)],
               "bronze", sides=12 if b.detail else 4, stage=0.96, tint=0.55)  # its bronze cap
     if b.detail:
-        for k in range(8):  # the petals round the cap, on the nave's face
-            a = 2 * math.pi * k / 8
-            c0 = (cx + 0.075 * math.cos(a), wy + out * 0.1, cz + 0.075 * math.sin(a))
+        for k in range(12):  # a rosette of petals round the cap, on the nave's face, out over the spokes' roots
+            a = 2 * math.pi * k / 12
+            c0 = (cx + 0.1 * math.cos(a), wy + out * 0.09, cz + 0.1 * math.sin(a))
             K.blob(b, c0, (math.cos(a), 0, math.sin(a)), (0, float(out), 0), (-math.sin(a), 0, math.cos(a)),
-                   lambda u, v, w: 1.0 / math.sqrt((u / 0.04) ** 2 + (v / 0.012) ** 2 + (w / 0.02) ** 2), "bronze",
+                   lambda u, v, w: 1.0 / math.sqrt((u / 0.06) ** 2 + (v / 0.012) ** 2 + (w / 0.022) ** 2), "bronze",
                    rings=3, segs=6, tint=0.5)
         b.tube_path([(t(cx), t(wy + out * 0.2), t(cz + 0.06)), (t(cx), t(wy + out * 0.2), t(cz - 0.06))], t(0.008),
                     "bronze", sides=4, stage=0.96)  # the linchpin
@@ -453,23 +457,51 @@ def chariot(b, ax, ay, r=0.45):
                 stage=0.66, tint=0.55)
     if b.detail:
         b.tube_path([(t(px), t(py), t(fz + 0.04)) for px, py in rim], t(0.016), "bronze", sides=5, stage=0.66, tint=0.5)
-        # The vine: a gilt scroll along the body's middle, outside, curling into spirals.
-        for i in range(2, n - 1):
-            f = i / n
-            (xa, ya) = rim[i]
-            (xb, yb) = rim[i + 1]
-            ln = math.hypot(xb - xa, yb - ya) or 1e-6
-            nx, ny = (yb - ya) / ln, -(xb - xa) / ln
-            zc = fz + 0.06 + (top(f) - fz - 0.1) * 0.5
-            wave = 0.06 * math.sin(i * 1.3)
-            p0 = (xa + nx * 0.016, ya + ny * 0.016, zc + wave)
-            p1 = (xb + nx * 0.016, yb + ny * 0.016, zc + 0.06 * math.sin((i + 1) * 1.3))
-            b.tube_path([tuple(t(c) for c in p0), tuple(t(c) for c in p1)], t(0.007), "bronze", sides=4, stage=0.67)
-            if i % 3 == 0:  # a tendril curling off it
-                sp = [(xa + nx * 0.017 + (xb - xa) * 0.5 * (1 - u) * math.cos(6 * u),
-                       ya + ny * 0.017 + (yb - ya) * 0.5 * (1 - u) * math.cos(6 * u),
-                       zc + wave + 0.05 * (1 - u) * math.sin(6 * u) + 0.03) for u in [k / 8 for k in range(9)]]
-                b.tube_path([tuple(t(c) for c in p) for p in sp], t(0.005), "bronze", sides=4, stage=0.67)
+        # The ornament (owner 2026-12-02: "więcej zdobień jak na zdjęciu"): gilt bronze laid on the blue body, two
+        # running vines with tendrils curling into spirals and leaves, rosettes on the front, volutes at the top.
+        def on(f, hfrac, out=0.017):  # a point on the body's outside: along the D (f 0-1), up it (0 floor, 1 top)
+            a = -math.pi / 2 + math.pi * f
+            px, py = x0 + depth * math.cos(a), ay + half * math.sin(a)
+            nx, ny = math.cos(a) * half, math.sin(a) * depth  # the outward normal of the ellipse
+            nn = math.hypot(nx, ny) or 1.0
+            return (px + nx / nn * out, py + ny / nn * out, fz + 0.03 + (top(f) - fz - 0.06) * hfrac)
+
+        def scroll(f0, h0, size, turn, way):  # a spiral curling from (f0, h0) on the body
+            pts = []
+            for k in range(13):
+                u = k / 12
+                rr = size * (1 - 0.85 * u)
+                a = way * 2 * math.pi * turn * u
+                pts.append(on(f0 + rr * math.cos(a) / 2.2, h0 + rr * math.sin(a) * 2.2))
+            b.tube_path([tuple(t(c) for c in p) for p in pts], t(0.0055), "bronze", sides=4, stage=0.67, tint=0.6)
+        for row, (h0, amp, ph) in enumerate(((0.33, 0.1, 0.0), (0.7, 0.08, math.pi))):
+            m = 72
+            vine = [on(0.04 + 0.92 * k / m, h0 + amp * math.sin(2 * math.pi * 7 * k / m + ph)) for k in range(m + 1)]
+            b.tube_path([tuple(t(c) for c in p) for p in vine], t(0.0075), "bronze", sides=4, stage=0.67, tint=0.55)
+            for k in range(14):  # a tendril at every crest and trough, curling away from the stem
+                f0 = 0.04 + 0.92 * (k + 0.5) / 14
+                up_ = 1 if k % 2 == 0 else -1
+                scroll(f0, h0 + up_ * (amp + 0.05), 0.045, 1.25, up_)
+                lf = on(f0 + 0.02, h0 - up_ * 0.02, 0.02)  # a leaf against the stem
+                a = -math.pi / 2 + math.pi * f0
+                K.blob(b, lf, (math.cos(a + math.pi / 2), math.sin(a + math.pi / 2), 0.4 * up_), (0, 0, 1),
+                       (math.cos(a), math.sin(a), 0), lambda u, v, w: 1.0 / math.sqrt((u / 0.03) ** 2 + (v / 0.014) ** 2 +
+                                                                                   (w / 0.006) ** 2), "bronze",
+                       rings=3, segs=6, tint=0.6)
+        for f0, size in ((0.5, 0.075), (0.3, 0.05), (0.7, 0.05)):  # rosettes on the front
+            c = on(f0, 0.52, 0.02)
+            a = -math.pi / 2 + math.pi * f0
+            nrm, tng = (math.cos(a), math.sin(a), 0.0), (-math.sin(a), math.cos(a), 0.0)
+            K.blob(b, c, tng, (0, 0, 1), nrm, lambda u, v, w: size * 0.3, "bronze", rings=4, segs=8, tint=0.65)
+            for k in range(8):
+                q = 2 * math.pi * k / 8
+                pc = tuple(c[j] + (tng[j] * math.cos(q) + (0, 0, 1)[j] * math.sin(q)) * size * 0.62 for j in range(3))
+                K.blob(b, pc, tuple(tng[j] * math.cos(q) + (0, 0, 1)[j] * math.sin(q) for j in range(3)), nrm,
+                       tuple(tng[j] * -math.sin(q) + (0, 0, 1)[j] * math.cos(q) for j in range(3)),
+                       lambda u, v, w: 1.0 / math.sqrt((u / (size * 0.38)) ** 2 + (v / 0.008) ** 2 + (w / (size * 0.17)) ** 2),
+                       "bronze", rings=3, segs=6, tint=0.55)
+        for f0, way in ((0.03, 1), (0.97, -1), (0.5, 1)):  # volutes curling over the top edge
+            scroll(f0, 0.96, 0.06, 1.5, way)
     for e in (0, n):  # the hand hoops rising at the back corners
         px, py = rim[e]
         side = -1 if e == 0 else 1
@@ -488,6 +520,15 @@ def chariot(b, ax, ay, r=0.45):
         c = tuple(p0[k] + (p1[k] - p0[k]) * f for k in range(3))
         K.revolve(b, (c[0] - 0.02, c[1], c[2]), (1.0, 0.0, (p1[2] - p0[2]) / (p1[0] - p0[0])),
                   [(0.042, 0.0), (0.042, 0.04)], "bronze", sides=10, stage=0.67, tint=0.55)
+    if b.detail:  # a gilt band wound round the pole between its rings
+        hel = []
+        for k in range(121):
+            f = 0.08 + 0.8 * k / 120
+            c = [p0[j] + (p1[j] - p0[j]) * f for j in range(3)]
+            a_ = 2 * math.pi * 9 * k / 120
+            rr = 0.036 - 0.008 * f
+            hel.append((c[0], c[1] + rr * math.cos(a_), c[2] + rr * math.sin(a_)))
+        b.tube_path([tuple(t(q) for q in p) for p in hel], t(0.005), "bronze", sides=4, stage=0.67, tint=0.6)
     yx = p1[0] - 0.12
     yz = p0[2] + (p1[2] - p0[2]) * (yx - p0[0]) / (p1[0] - p0[0])
     b.tube_path([(t(yx), t(ay - 0.26), t(yz + 0.03)), (t(yx), t(ay), t(yz + 0.04)), (t(yx), t(ay + 0.26), t(yz + 0.03))],
