@@ -116,6 +116,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-02: Stadnina i wybieg
+- Polecenie właściciela: „Scalić i następny”. Wybór: stadnina, bo daje konie wytwórni rydwanów, stoisku trenera koni i hipodromowi (powinna powstać przed nimi), dla obu kultur.
+- Decyzja: stajnia pod strzechą (hodowla) z korytem i koniem pijącym w pętli, worki pszenicy według zapasu; wybieg osobnym modelem 3 × 3 stawianym przez grę obok stadniny według obrotu jak w rdzeniu, brama do stadniny, do sześciu koni według zapasu; nowy model konia w trzech maściach i cztery materiały (STYL-BUDOWLI rozdz. 46). Poprawka `footprint`: rozmiar „4×4+ 3×3” czytany był jako 4 × 43.
+- Odrzucone: jedna bryła stadniny z wybiegiem (rdzeń kładzie wybieg przy pierwszym rzędzie lub kolumnie, przy dwóch obrotach bryła musiałaby być lustrzana); konie na wybiegu jako chodzące zwierzęta (dziś wybieg pokazuje zapas, jak zagroda bydła).
+- Nie sprawdzono: wyglądu na telefonie odniesienia; stadniny w mieście demo (nie ma jej w scenariuszu).
+
 ### 2026-12-02: Rafineria orichalku
 - Polecenie właściciela: „kontynuuj zgodnie z rekomendacją” (rekomendacja: rafineria orichalku, ostatni brakujący warsztat, potem jeden PR z warsztatem czarnego marmuru); potem „trójząb oprzyj o ołtarzyk. Upewnij się, że workflow wytwarzania orychalku jest spójny - innymi słowy, daj ten sam piec co do brązu, a sztaby zrób skrząco czerwone pamiętając o zasadzie materiałów”.
 - Decyzja: rafineria to odlewnia (rozdz. 37) z orichalkiem: te same funkcje `bo_foundry.py` z parametrem metalu (eksport odlewni po zmianie bajt w bajt taki sam), własny dom w wyglądzie Atlantydy (bielona cegła, błękitny cokół, orichalk na drzwiach, muszla na szczycie) i historie (ołtarzyk Posejdona z opartym trójzębem, waga, muszla). Orichalk zmienia kolor materiału na skrzący czerwony (0,86; 0,26; 0,18) z błyskami w shaderze; płynny orichalk to nowy materiał `molten_orichalc` (paleta 102 kolory). STYL-BUDOWLI rozdz. 45.

@@ -137,6 +137,10 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("hot_metal", (1.00, 0.50, 0.16)),  # metal red-hot from the hearth on the anvil, glowing; only at work (the armory, 2026-12-01)
     ("roof_turquoise", (0.33, 0.64, 0.66)),  # Atlantean roof tiles, sea turquoise (the observatory, STYL-BUDOWLI ch. 6; 2026-12-01)
     ("molten_orichalc", (1.00, 0.40, 0.22)),  # molten orichalc poured into a mould, glowing red; only at work (the refinery, 2026-12-02)
+    ("horse_bay", (0.46, 0.25, 0.13)),  # a bay horse's short hair: its body, neck, head and legs (the horse ranch, 2026-12-02)
+    ("horse_grey", (0.80, 0.79, 0.75)),  # a grey horse's short hair (and its pale mane and tail) (the horse ranch, 2026-12-02)
+    ("horse_chestnut", (0.66, 0.36, 0.17)),  # a chestnut horse's short hair (and its mane and tail a shade lighter) (the horse ranch, 2026-12-02)
+    ("horsehair", (0.13, 0.11, 0.10)),  # a horse's mane, forelock and tail: long coarse black hair (the horse ranch, 2026-12-02)
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 
@@ -216,11 +220,14 @@ def footprint(building_id):
     """(width, height) in tiles from data/building_stats.json; common housing is a 2x2 plot (S-004)."""
     if building_id == "common_housing":
         return 2, 2
+    if building_id == "horse_ranch_enclosure":  # the ranch's 3x3 enclosure, its own model (bo_ranch.py)
+        return 3, 3
     stats = {o["id"]: o for o in json.loads((REPO / "data" / "building_stats.json").read_text())}
     if stats[building_id]["size"] == "m":  # sheep, goats: on one meadow tile (city.h AnimalState: no tiles of their own)
         return 1, 1
-    w, h = stats[building_id]["size"].replace("×", "x").split("x")[:2]
-    return int(w), int("".join(c for c in h if c.isdigit()))
+    import re
+    w, h = re.match(r"\s*(\d+)\s*x\s*(\d+)", stats[building_id]["size"].replace("×", "x")).groups()
+    return int(w), int(h)  # the first "WxH": "3x3w" a coast yard, "4×4+ 3×3" the horse ranch (its enclosure apart)
 
 
 def reset():
