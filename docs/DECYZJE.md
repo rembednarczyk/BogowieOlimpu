@@ -116,6 +116,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-02: Wytwórnia rydwanów
+- Polecenie właściciela: „kontynuuj zgodnie z rekomendacją” (rekomendacja: wytwórnia rydwanów, bierze konie ze stadniny, potem jeden PR ze stadniną).
+- Decyzja: hala w wyglądzie Atlantydy jak rafineria; drewno, konie przy żerdzi i gotowe rydwany przechylone na tył dyszlami w górę według zapasu (`chariot_slots`); praca w pętli: koło obracane na stojaku kołodzieja przy pudle rydwanu na kozłach; ten sam rydwan i koń co w stadninie; historie: nagroda, koła, jarzma (STYL-BUDOWLI rozdz. 47).
+- Odrzucone: rydwany stojące na kołach z dyszlami na ziemi (cztery zajęłyby całe podwórze; przechowywane na sztorc, jak w źródłach wazowych).
+- Nie sprawdzono: wyglądu na telefonie.
+
 ### 2026-12-02: Konie, rydwan grecki, siano, zwierzęta padają martwe
 - Polecenie właściciela: „popraw konie; dodaj więcej koni zależnie od obłożenia; popraw rydwan na faktyczny rydwan grecki - szczegółowy; popraw siano w koźle; zadbaj o materiały i spis - podczas zawalania koń rozpada się jakby był z porcelany - zwierzęta mają po prostu padać martwe”.
 - Decyzja: koń z jednej bryły tułowia o zmiennym przekroju, szyja rurą po łuku, głowa z czaszki i twarzy, nogi ze stawami; konie w hodowli na podwórzu według obsady (1-3, `staffing`), wybieg bez zmian (konie gotowe do odbioru, według zapasu); rydwan (po „popraw rydwan” ze zdjęciem wzoru) z kołami o dziesięciu szprychach i okutą obręczą, zamkniętym malowanym pudłem w kształcie D ze złotą winoroślą, pałąkami z tyłu i długim dyszlem z pierścieniami i głową barana; siano luźne i źdźbliste; nowa klasa materiału „ciało” dla sierści zwierząt i `Builder.animal`: zwierzę w ruinie jest jednym kawałkiem, przewraca się i leży (konie i krowy; zagroda bydła przeeksportowana). STYL-BUDOWLI rozdz. 12 pkt 6a, rozdz. 46.

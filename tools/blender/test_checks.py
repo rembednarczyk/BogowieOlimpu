@@ -346,7 +346,7 @@ def unfinished_goods():
              "bo_blackmarble": {"block"}}  # the
     # building's own or its work's: the meat's lean-to, the boats, the block being sawn, the striking bench
     out = []
-    for name in ("bo_armory", "bo_blackmarble", "bo_carding", "bo_refinery", "bo_ranch", "bo_corral", "bo_dairy", "bo_fishery", "bo_foundry", "bo_growers", "bo_hunt",
+    for name in ("bo_armory", "bo_blackmarble", "bo_carding", "bo_refinery", "bo_ranch", "bo_chariots", "bo_corral", "bo_dairy", "bo_fishery", "bo_foundry", "bo_growers", "bo_hunt",
                  "bo_infirmary", "bo_masonry", "bo_mint", "bo_orchard", "bo_press", "bo_sculptor", "bo_timber",
                  "bo_watch", "bo_winery", "bo_works"):
         mod = importlib.import_module(name)

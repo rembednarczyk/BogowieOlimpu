@@ -1084,6 +1084,17 @@ static func enclosure_rect(x: int, y: int, rotation: int) -> Rect2i:
 static func enclosure_turn(rotation: int) -> int:
 	return [0, 3, 2, 1][clampi(rotation, 0, 3)]
 
+# The chariot works (docs/STYL-BUDOWLI.md ch. 47; S-008 eZeus echariotfactory.cpp shows its wood, its horses 1-4 and
+# its chariots 1-4 by how many): the wood (slot 0, a stack a piece, 1-3), the finished chariots waiting for the
+# stall (slot 1, 1-4), the horses led in (slot 2, 1-3); the core keeps wood and horses in pieces (fruit_units). The
+# slots carry wood's code only to mark them held.
+static func chariot_slots(units: Dictionary, loads: int) -> Vector4:
+	var u := (STORE_GOODS.find("wood") + 1) * 5
+	var w := clampi(int(units.get("wood", 0)), 0, 3)
+	var c := clampi(loads, 0, 4)
+	var h := clampi(int(units.get("horses", 0)), 0, 3)
+	return Vector4((u + w if w > 0 else 0) | ((u + c if c > 0 else 0) << 8), u + h if h > 0 else 0, 0, 0)
+
 static func corral_slots(loads: int, penned: int) -> Vector4:
 	var v := crate_slots("meat", loads)
 	var n := clampi(penned, 0, 3)
@@ -1229,7 +1240,7 @@ static func tree_slots(ripeness: float) -> Vector4:
 # Buildings whose door (the model's south) looks at the nearest road, as a house's: of the turns that do, the id
 # picks one (docs/STYL-BUDOWLI.md ch. 21: the works office's path runs from its door to the road).
 const DOOR_TO_ROAD := ["maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge",
-	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch"]  # and the watch post (ch. 22), the infirmary (ch. 23)
+	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "chariot_factory"]  # and the watch post (ch. 22), the infirmary (ch. 23)
 
 # The agora and its stalls (docs/STYL-BUDOWLI.md ch. 18). An agora's model has its lanes along x and its road lane
 # at x 4-6 m (the third lane); a turn by k quarters counter-clockwise from above takes the model's +x to east,
@@ -1300,6 +1311,7 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"observatory": ["apollo", "sundial", "globe"],
 	"artisans_guild": ["plans", "model", "tools"], "black_marble_workshop": ["obelisk", "inlay", "vessels"],
 	"refinery": ["trident", "scales", "shell"], "horse_ranch": ["poseidon", "chariot", "harness"],
+	"chariot_factory": ["prize", "wheels", "yokes"],
 	"cattle": ["brown", "black", "fawn"]}  # cattle: a cow's coat by its id; the bull its own model (_model_name)
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
@@ -1429,6 +1441,8 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 			int(b.get("workers", 0)) > 0, "black_marble"))
 	if b.has("output_loads") and b.get("type", "") == "timber_mill":  # its logs brought in, its sawn timber waiting
 		mi.set_instance_shader_parameter("store", timber_slots(b.get("fruit_units", {}), int(b["output_loads"])))
+	if b.has("output_loads") and b.get("type", "") == "chariot_factory":  # its wood, horses and chariots
+		mi.set_instance_shader_parameter("store", chariot_slots(b.get("fruit_units", {}), int(b["output_loads"])))
 	if b.has("output_loads") and b.get("type", "") == "horse_ranch":  # its wheat in sacks (the horses: the enclosure)
 		mi.set_instance_shader_parameter("store", ranch_slots(b.get("fruit_units", {}), int(b.get("staffing", 0))))
 	if b.has("output_loads") and b.get("type", "") == "refinery":  # its ore brought in, its orichalc waiting

@@ -407,22 +407,25 @@ def wheel(b, cx, wy, cz, r, out):
 
 
 @makes("hide")
-def chariot(b, ax, ay, r=0.45):
+def chariot(b, ax, ay, r=0.45, wheels=True, pole=True, trestle=True, props=True, cz=None):
     """A chariot (owner 2026-12-02: "popraw rydwan na faktyczny rydwan grecki - szczegółowy", then a picture): two
     wheels of ten spokes on an axle under the car; the car a D in plan, its body closed, painted sea blue with a vine
     of gilt bronze along it, high and rounded in front and falling along the sides to the open back, its edge bound
     in bronze, a hand hoop rising at each back corner; a floor of woven thongs; a long straight pole from under the
     car's front, ringed with bronze, to the yoke with its two rings for the reins and a ram's head finial, resting on
-    a trestle. (ax, ay) the axle's middle (m), heading +x."""
-    cz = r + 0.04  # the axle's height: the felloe clear of the ground
+    a trestle. (ax, ay) the axle's middle (m), heading +x. A car being built (the chariot works, ch. 47): no
+    `wheels`, no `pole`, its axle at `cz`; `props` False: the caller boxes it (a chariot tipped up)."""
+    cz = r + 0.04 if cz is None else cz  # the axle's height: the felloe clear of the ground
     track = 0.66
     depth, half = 0.62, 0.48
     fz = cz + 0.08  # the floor's top
-    b.prop("chariot", t(ax - r - 0.06), t(ay - track - 0.25), 0, t(ax + 0.66), t(ay + track + 0.25), t(1.22))
-    b.log((t(ax), t(ay - track - 0.22), t(cz)), (t(ax), t(ay + track + 0.22), t(cz)), t(0.035), sides=8 if b.detail else 4,
-          stage=0.6, tint=0.4)  # the axle
-    for e in (-1, 1):
-        wheel(b, ax, ay + e * track, cz, r, e)
+    if props:
+        b.prop("chariot", t(ax - r - 0.06), t(ay - track - 0.25), 0, t(ax + 0.66), t(ay + track + 0.25), t(1.22))
+    if wheels:
+        b.log((t(ax), t(ay - track - 0.22), t(cz)), (t(ax), t(ay + track + 0.22), t(cz)), t(0.035),
+              sides=8 if b.detail else 4, stage=0.6, tint=0.4)  # the axle
+        for e in (-1, 1):
+            wheel(b, ax, ay + e * track, cz, r, e)
     x0 = ax - 0.18  # the car's open back
 
     def edge(f):  # the D's outline from the back left (f 0) round the front to the back right (f 1)
@@ -509,10 +512,13 @@ def chariot(b, ax, ay, r=0.45):
               (px + 0.12, py + side * 0.03, top(e / n) + 0.3), (px + 0.28, py + side * 0.01, top(0.25) - 0.02)]
         b.tube_path([tuple(t(c) for c in p) for p in hp], t(0.018), "bronze", sides=6 if b.detail else 3, stage=0.66,
                     tint=0.5)
+    if not pole:
+        return
     # The pole: straight from under the car's front to the yoke, a little up, bronze rings along it.
     p0 = (x0 + depth - 0.05, ay, fz - 0.04)
     p1 = (ax + 2.1, ay, fz + 0.16)
-    b.prop("chariot pole", t(ax + 0.66), t(ay - 0.3), 0, t(ax + 2.25), t(ay + 0.3), t(fz + 0.4))  # with the yoke and
+    if props:
+        b.prop("chariot pole", t(ax + 0.66), t(ay - 0.3), 0, t(ax + 2.25), t(ay + 0.3), t(fz + 0.4))  # with the yoke and
     # the trestle it rests on
     b.tube_path([tuple(t(c) for c in p0), tuple(t(c) for c in p1)], lambda f: t(0.035 - 0.008 * f), "wood",
                 sides=8 if b.detail else 4, stage=0.66, tint=0.45)
@@ -547,6 +553,8 @@ def chariot(b, ax, ay, r=0.45):
             hp = [(p1[0] + 0.03 + 0.04 * math.cos(a), ay + e * (0.035 + 0.01 * a), p1[2] + 0.05 + 0.035 * math.sin(a))
                   for a in [k * 0.7 for k in range(9)]]
             b.tube_path([tuple(t(q) for q in p) for p in hp], t(0.009), "bronze", sides=4, stage=0.68)
+    if not trestle:
+        return
     tx = ax + 1.65  # the trestle under the pole
     tz = p0[2] + (p1[2] - p0[2]) * (tx - p0[0]) / (p1[0] - p0[0]) - 0.035
     for k in (-1, 1):

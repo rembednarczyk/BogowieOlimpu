@@ -637,6 +637,17 @@ func _process(_d: float) -> bool:
 		var toward: Vector3 = [Vector3(-1, 0, 0), Vector3(0, 0, -1), Vector3(1, 0, 0), Vector3(0, 0, 1)][rot]
 		check(gate.distance_to(toward) < 0.01, "the enclosure's gate faces the ranch, rotation %d" % rot)
 	check("horse_ranch" in game.DOOR_TO_ROAD, "the horse ranch faces the road")
+	# The chariot works (ch. 47): stories, far views, ruins, the wheel's loop; its wood, chariots and horses.
+	for story in game.BUILDING_STORIES["chariot_factory"]:
+		var cfname: String = "chariot_factory_" + story
+		check(game._model(cfname) != null and game._model(cfname + "_lod1") != null and game._model(cfname + "_ruin") != null,
+			"chariot works model, far view and ruin: " + cfname)
+		check(game._model_material(cfname).get_shader_parameter("loop_len") == 96, "the wheel turns in 96 frames: " + cfname)
+	var wood_cu: int = (game.STORE_GOODS.find("wood") + 1) * 5
+	check(game.chariot_slots({"wood": 2, "horses": 3}, 5) == Vector4((wood_cu + 2) | ((wood_cu + 4) << 8), wood_cu + 3, 0, 0),
+		"two pieces of wood, four chariots at most, three horses")
+	check(game.chariot_slots({}, 0) == Vector4(0, 0, 0, 0), "an empty works")
+	check("chariot_factory" in game.DOOR_TO_ROAD, "the chariot works faces the road")
 	# The observatory (ch. 41): stories, far views, ruins, the armillary sphere's loop.
 	for story in game.BUILDING_STORIES["observatory"]:
 		var obname: String = "observatory_" + story
