@@ -42,14 +42,16 @@ def _T(pts):
 
 
 def hull(b, x0, x1, yc, zk, width, depth, part, tint=0.5, sections=28, around=14, bands=None, frame=False,
-         sheer=0.12, paint=None):
+         sheer=0.12, paint=None, levels=None):
     """A small boat's hull along x: pointed at both ends, its sheer rising to them, a U section deepest amidships;
     a planked shell of two faces (out and in) joined along the gunwale. zk the keel's height amidships. `bands`:
     the strakes to plank, as (from, to) in the section's steps (0 and `around` the two gunwales, around / 2 the
     keel), all of them when None (the gunwale only then); `frame` the keel, its stem and stern posts and the ribs
     alone (a hull on its stocks, ch. 25 point 3). `sheer`: how far the gunwale rises to the ends, or (stern, bow)
     (the trireme, ch. 48: her stern rises higher). `paint(f, s)`: the outer planks' part by f along (0-1) and s down
-    the side (0 the gunwale, 1 the keel), None for `part` (the trireme's painted strakes)."""
+    the side (0 the gunwale, 1 the keel), None for `part` (the trireme's painted strakes). `levels(f)`: the depths (s,
+    rising) where the paint changes, each pinned to its own step of the half section ([(s, step), ...], steps up to
+    around / 2), so the edges run along the planks instead of stepping from face to face (owner 2026-12-02)."""
     from bo_asset import STILL
     import bmesh
     L = x1 - x0
@@ -60,12 +62,21 @@ def hull(b, x0, x1, yc, zk, width, depth, part, tint=0.5, sections=28, around=14
         d = depth * (0.55 + 0.45 * math.sin(math.pi * f))
         rise = sheer if not isinstance(sheer, tuple) else sheer[1 if f > 0.5 else 0]
         top = zk + depth + rise * (2 * f - 1) ** 2  # the sheer
-        ring = [(x0 + L * f, yc - w * math.cos(math.pi * j / around), top - d * math.sin(math.pi * j / around))
-                for j in range(around + 1)]
-        rows.append((ring, top))
+        half = around // 2
+        anchors = [(0, 0.0)] + [(k, math.asin(min(1.0, lv))) for lv, k in (levels(f) if levels else [])] + \
+            [(half, math.pi / 2)]
+        th = []
+        for j in range(half + 1):
+            for (k0, a0), (k1, a1) in zip(anchors, anchors[1:]):
+                if k0 <= j <= k1:
+                    th.append(a0 + (a1 - a0) * (j - k0) / max(1, k1 - k0))
+                    break
+        th = th + [math.pi - a for a in reversed(th[:-1])]
+        ring = [(x0 + L * f, yc - w * math.cos(a), top - d * math.sin(a)) for a in th]
+        rows.append((ring, top, th))
     sd, step = (8, 1) if b.detail else (4, 7)  # the far view: fewer sides and points
     if frame == "keel":  # the keel along the bottom, the stem and the stern post rising at its ends
-        b.tube_path(_T([ring[around // 2] for ring, _ in rows[::step]] + ([rows[-1][0][around // 2]] if step > 1 else [])),
+        b.tube_path(_T([ring[around // 2] for ring, _, _ in rows[::step]] + ([rows[-1][0][around // 2]] if step > 1 else [])),
                     t(0.035), "dark_wood", sides=sd, stage=0.9)
         for k in (0, sections):
             top = rows[k][1]
@@ -81,9 +92,9 @@ def hull(b, x0, x1, yc, zk, width, depth, part, tint=0.5, sections=28, around=14
     full = bands is None
     bands = bands or [(0, around)]
     shrink = 0.86
-    verts_o = [[b.bm.verts.new((t(p[0]), -t(p[1]), t(p[2]))) for p in ring] for ring, _ in rows]
+    verts_o = [[b.bm.verts.new((t(p[0]), -t(p[1]), t(p[2]))) for p in ring] for ring, _, _ in rows]
     verts_i = [[b.bm.verts.new((t(p[0]), -t(yc + (p[1] - yc) * shrink), t(p[2] + 0.03))) for p in ring]
-               for ring, _ in rows]
+               for ring, _, _ in rows]
     faces = []
     painted = {}
     for i in range(sections):
@@ -98,7 +109,8 @@ def hull(b, x0, x1, yc, zk, width, depth, part, tint=0.5, sections=28, around=14
                     except ValueError:
                         continue
                     if paint and not flip:
-                        s = 0.5 * (math.sin(math.pi * j / around) + math.sin(math.pi * (j + 1) / around))
+                        th0, th1 = rows[i][2], rows[i + 1][2]
+                        s = 0.25 * (math.sin(th0[j]) + math.sin(th0[j + 1]) + math.sin(th1[j]) + math.sin(th1[j + 1]))
                         p = paint((i + 0.5) / sections, s)
                         if p:
                             painted.setdefault(p, []).append(faces[-1])

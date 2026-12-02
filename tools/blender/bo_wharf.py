@@ -190,7 +190,8 @@ def ship(b, rng, furled=True):
             return ochre if s < 0.05 else green
         return green if s > 0.26 else ochre
     if b.detail:
-        FI.hull(b, 0.0, LEN, 0.0, ZK, WID, DEP, hull_part, tint=0.5, sections=40, around=32, sheer=SHEER, paint=paint)
+        FI.hull(b, 0.0, LEN, 0.0, ZK, WID, DEP, hull_part, tint=0.5, sections=40, around=40, sheer=SHEER, paint=paint,
+                levels=lambda f: [(0.05, 1), (0.26, 4), (_bow_edge(f) - 0.05, 9), (_bow_edge(f) + 0.05, 11)])
     else:
         FI.hull(b, 0.0, LEN, 0.0, ZK, WID, DEP, hull_part, tint=0.5, sections=10, around=6, sheer=SHEER,
                 paint=lambda f, s: green if f > 0.82 and s < 0.8 else (ochre if s < 0.4 else None))
@@ -207,11 +208,11 @@ def ship(b, rng, furled=True):
         c = t(pts[0][axis])
         for v in [v for v in b.bm.verts if v not in before_]:
             v.co[axis] = c + (v.co[axis] - c) * squash
-    limb(b, [(LEN - 0.02, 0.0, rz), (LEN + 0.2, 0.0, rz - 0.01), (LEN + 0.34, 0.0, rz - 0.02)], [0.1, 0.075, 0.04],
+    # the ram (owner 2026-12-02: simpler and smaller): a tapering bronze head with one blade along it, flat at the tip
+    limb(b, [(LEN - 0.02, 0.0, rz), (LEN + 0.12, 0.0, rz - 0.005), (LEN + 0.22, 0.0, rz - 0.01)], [0.075, 0.055, 0.03],
          "bronze", fine=b.detail)
-    for dz in (-0.07, 0.0, 0.07):  # its three fins, tapering to the cutting edge
-        flat([(LEN - 0.02, 0.0, rz + dz), (LEN + 0.38, 0.0, rz + dz * 0.4)], [0.13, 0.035], 0.22)
-    flat([(LEN + 0.38, 0.0, rz - 0.1), (LEN + 0.38, 0.0, rz + 0.06)], [0.04, 0.04], 0.35, axis=1)  # the edge
+    flat([(LEN - 0.02, 0.0, rz), (LEN + 0.25, 0.0, rz - 0.01)], [0.1, 0.03], 0.22)
+    flat([(LEN + 0.25, 0.0, rz - 0.06), (LEN + 0.25, 0.0, rz + 0.04)], [0.03, 0.03], 0.35, axis=1)  # the edge
     # the cutwater: her bow closed down to the forefoot, a deep thin timber
     before_ = set(b.bm.verts)
     limb(b, [(LEN * 0.88, 0.0, (_bottom(0.88) + fz) / 2), (LEN * 0.94, 0.0, (_bottom(0.94) + rz + 0.05) / 2 + 0.02),
