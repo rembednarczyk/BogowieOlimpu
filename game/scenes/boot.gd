@@ -1247,7 +1247,7 @@ const DOOR_TO_ROAD := ["maintenance_office", "watchpost", "infirmary", "boar_hun
 # north, west, south for k = 0, 1, 2, 3 and its +y (a stall's front) to south, east, north, west.
 const AGORAS := ["common_agora", "grand_agora"]
 const STALL_STORIES := {"food_vendor_stall": true, "fleece_vendor_stall": true, "oil_vendor_stall": true,
-	"wine_vendor_stall": true, "arms_vendor_stall": true, "horse_trainer_stall": true}
+	"wine_vendor_stall": true, "arms_vendor_stall": true, "horse_trainer_stall": true, "chariot_vendor_stall": true}
 
 # Lying 3 (or 5) wide and 6 long: the road lane on the third column from the west (k 0) or the east (k 2); lying 6
 # long and 3 wide: on the third row from the north (k 3) or the south (k 1).
@@ -1279,15 +1279,15 @@ func stall_road_side(x: int, y: int, agora: int = 0) -> int:
 
 # The goods a stall shows (tools/blender/bo_asset.py Builder.GOODS): each it holds, each food on its own.
 const STALL_GOODS := {"fleece": 1, "olive_oil": 2, "wine": 3, "armor": 4, "horses": 5, "wheat": 6, "carrots": 7,
-	"onions": 8, "cheese": 9, "fish": 10, "urchins": 11, "pork": 12, "meat": 13, "oranges": 14}
+	"onions": 8, "cheese": 9, "fish": 10, "urchins": 11, "pork": 12, "meat": 13, "oranges": 14, "chariot": 15}
 
 static func stall_goods(units: Dictionary) -> int:
 	var bits := 0
 	for g in units:
 		if units[g] > 0 and STALL_GOODS.has(g):
 			bits |= 1 << STALL_GOODS[g]
-			if STALL_GOODS[g] >= 6:
-				bits |= 1  # a food
+			if STALL_GOODS[g] >= 6 and STALL_GOODS[g] <= 14:
+				bits |= 1  # a food (wheat to oranges; the chariot, 15, is none)
 	return bits
 
 # A house takes the model of its level and story, else of its level, else of the highest level below it that has

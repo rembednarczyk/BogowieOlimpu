@@ -145,7 +145,7 @@ Części ruchome sterowane `working` (kanał A): obserwatorium atlantydzkie obra
 ### Dystrybucja, administracja, kultura, nauka
 | Asset | Zawartość |
 |---|---|
-| Agora zwykła i wielka | zrobione 2026-11-29: plac z barwnym wzorem posadzki, pas drogi z krawężnikiem, obrót na drogę; stoiska 6 rodzajów w 3 historiach (`docs/STYL-BUDOWLI.md` rozdz. 18); stoisko z rydwanami (Atlantyda) jeszcze bez modelu |
+| Agora zwykła i wielka | zrobione 2026-11-29: plac z barwnym wzorem posadzki, pas drogi z krawężnikiem, obrót na drogę; stoiska 6 rodzajów w 3 historiach (`docs/STYL-BUDOWLI.md` rozdz. 18); stoisko z rydwanami (Atlantyda) zrobione 2026-12-02: rydwan na placu, zapasowe koło, markiza w kolorze brązu, koło na chorągwi (rozdz. 18 pkt 12) |
 | Stoiska (7) | jedzenie, wełna, oliwa, broń, wino, konie, rydwany; każde z animacją |
 | Trading Post, Pier, Palace (2 orientacje), Tax Office, Watchpost, Maintenance Office, Fountain, Infirmary | budynek + animacja; Infirmary zrobione 2026-11-29 (`infirmary_<historia>`, `tools/blender/bo_infirmary.py`, kocioł z mieszadłem w pętli pracy i źródło, 3 historie, ruiny; `docs/STYL-BUDOWLI.md` rozdz. 23); Watchpost zrobione 2026-11-29 (`watchpost_<historia>`, `tools/blender/bo_watch.py`, proporzec w pętli pracy, 3 historie, ruiny; `docs/STYL-BUDOWLI.md` rozdz. 22); Maintenance Office zrobione 2026-11-29 (`maintenance_office_<historia>`, `tools/blender/bo_works.py`, ściernica w pętli pracy, 3 historie, ruiny; `docs/STYL-BUDOWLI.md` rozdz. 21), fontanna zrobiona 2026-11-28 |
 | College, Gymnasium, Drama School, Podium, Theater, Stadium (2 orientacje, wykonawcy i publiczność) | budynek + animacja |

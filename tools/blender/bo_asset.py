@@ -512,7 +512,7 @@ class Builder:
     GOODS = {"food": 0, "fleece": 1, "olive_oil": 2, "wine": 3,
              # a stall's goods (boot.gd stall_goods, from its stall_units): armour, horses, each food on its own
              "armor": 4, "horses": 5, "wheat": 6, "carrots": 7, "onions": 8, "cheese": 9, "fish": 10, "urchins": 11,
-             "pork": 12, "meat": 13, "oranges": 14}
+             "pork": 12, "meat": 13, "oranges": 14, "chariot": 15}
     good = None
     # A storage building's slot (granary: 8 bins): (slot, food, load) tags a prop that shows while that slot
     # holds that food with at least that many loads: UV2.x = -(1000 + slot*100 + food*10 + load), read by

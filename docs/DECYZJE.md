@@ -116,6 +116,11 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-02: Stoisko z rydwanami
+- Polecenie właściciela: „Scalić i następny”. Wybór: stoisko z rydwanami, zamyka łańcuch stadnina, wytwórnia, stoisko; w ASSETY stało jako jeszcze bez modelu.
+- Decyzja: stoisko bez lady z tym samym rydwanem co w stadninie i wytwórni, zapasowe koło na stojaku, markiza `bronze_cloth`, koło na chorągwi; nowy towar stoiska „rydwan” (bit 15); poprawka `stall_goods`: żywność tylko bity 6-14 (STYL-BUDOWLI rozdz. 18 pkt 12).
+- Nie sprawdzono: wyglądu na telefonie; stoiska w mieście demo Atlantydy.
+
 ### 2026-12-02: Wytwórnia rydwanów
 - Polecenie właściciela: „kontynuuj zgodnie z rekomendacją” (rekomendacja: wytwórnia rydwanów, bierze konie ze stadniny, potem jeden PR ze stadniną).
 - Decyzja: hala w wyglądzie Atlantydy jak rafineria; drewno, konie przy żerdzi i gotowe rydwany przechylone na tył dyszlami w górę według zapasu (`chariot_slots`); praca w pętli: koło obracane na stojaku kołodzieja przy pudle rydwanu na kozłach; ten sam rydwan i koń co w stadninie; historie: nagroda, koła, jarzma (STYL-BUDOWLI rozdz. 47).

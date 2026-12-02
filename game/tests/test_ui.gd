@@ -808,7 +808,8 @@ func _process(_d: float) -> bool:
 			check(game._model(kind + "_" + story) != null and game._model(kind + "_" + story + "_lod1") != null,
 				"stall model and far view: %s_%s" % [kind, story])
 	check(game.stall_goods({"wheat": 5, "olive_oil": 0, "fleece": 3}) == (1 | 1 << 6 | 1 << 1)
-		and game.stall_goods({}) == 0 and game.stall_goods({"armor": 1, "horses": 2}) == (1 << 4 | 1 << 5),
+		and game.stall_goods({}) == 0 and game.stall_goods({"armor": 1, "horses": 2}) == (1 << 4 | 1 << 5)
+		and game.stall_goods({"chariot": 1}) == 1 << 15,
 		"a stall's goods from its units")
 	var agoras := 0
 	var lanes_ok := true

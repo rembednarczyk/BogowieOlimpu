@@ -1229,6 +1229,117 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, wytwórnia rydwanów (Atlantyda): hala z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; pudło rydwanu na kozłach i koło obracające się na stojaku kołodzieja w pętli pracy; drewno, konie przywiązane do żerdzi i gotowe rydwany postawione na sztorc według zapasu; historia: jarzma: jarzma i dyszle oparte o kozioł"
  },
+ "chariot_vendor_stall_family.glb": {
+  "building": "chariot_vendor_stall",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stoisko (chariot); historia: rodzinny: donica z ziołami i stołek przy ladzie"
+ },
+ "chariot_vendor_stall_family_lod1.glb": {
+  "building": "chariot_vendor_stall",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stoisko (chariot); historia: rodzinny: donica z ziołami i stołek przy ladzie"
+ },
+ "chariot_vendor_stall_family_ruin.glb": {
+  "building": "chariot_vendor_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (chariot); historia: rodzinny: donica z ziołami i stołek przy ladzie"
+ },
+ "chariot_vendor_stall_festive.glb": {
+  "building": "chariot_vendor_stall",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stoisko (chariot); historia: świąteczny: girlandy i wstęgi wzdłuż markizy"
+ },
+ "chariot_vendor_stall_festive_lod1.glb": {
+  "building": "chariot_vendor_stall",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stoisko (chariot); historia: świąteczny: girlandy i wstęgi wzdłuż markizy"
+ },
+ "chariot_vendor_stall_festive_ruin.glb": {
+  "building": "chariot_vendor_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (chariot); historia: świąteczny: girlandy i wstęgi wzdłuż markizy"
+ },
+ "chariot_vendor_stall_foreign.glb": {
+  "building": "chariot_vendor_stall",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stoisko (chariot); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
+ },
+ "chariot_vendor_stall_foreign_lod1.glb": {
+  "building": "chariot_vendor_stall",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stoisko (chariot); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
+ },
+ "chariot_vendor_stall_foreign_ruin.glb": {
+  "building": "chariot_vendor_stall",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stoisko (chariot); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
+ },
  "common_agora.glb": {
   "building": "common_agora",
   "footprint": [

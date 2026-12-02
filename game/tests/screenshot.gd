@@ -256,14 +256,14 @@ func _build_view() -> void:
 			node.cam.size = 16.0
 			node._place_camera()
 	elif build_view == 17:  # agoras and stalls (tools/blender/bo_market.py, docs/STYL-BUDOWLI.md ch. 18): a grand
-		# agora with the six kinds of stall, a common one with the three stories of the oil stall, an empty one;
+		# agora with the six kinds of stall, a common one with the three stories of the oil stall, one with the chariot stall;
 		# every good shown
 		node.ui.visible = false
 		var sets := [["grand_agora", Vector2(2, 28), [["food_vendor_stall_family", 0, 0], ["fleece_vendor_stall_foreign", 0, 2],
 			["oil_vendor_stall_festive", 0, 4], ["wine_vendor_stall_family", 3, 0], ["arms_vendor_stall_foreign", 3, 2],
 			["horse_trainer_stall_festive", 3, 4]]],
 			["common_agora", Vector2(9, 28), [["oil_vendor_stall_family", 0, 0], ["oil_vendor_stall_foreign", 0, 2],
-			["oil_vendor_stall_festive", 0, 4]]], ["common_agora", Vector2(14, 28), []]]
+			["oil_vendor_stall_festive", 0, 4]]], ["common_agora", Vector2(14, 28), [["chariot_vendor_stall_family", 0, 0]]]]
 		var sfx := "_ruin" if ruins else ""
 		for set in sets:
 			var base := MeshInstance3D.new()
@@ -280,7 +280,7 @@ func _build_view() -> void:
 				mi.transform = Transform3D(basis, Vector3(set[1].x + st[1] + 1, 0, set[1].y + st[2] + 1) - basis * Vector3(1, 0, 1))
 				node.add_child(mi)
 				node._set_look(mi, {"age_days": 40, "workers": 4})
-				mi.set_instance_shader_parameter("goods", 32767.0)
+				mi.set_instance_shader_parameter("goods", 65535.0)
 		for i in (2 if ruins else 0):  # the roadblocks' ruins (an earthquake took them, boot.gd _fall_roadblock)
 			var rb := MeshInstance3D.new()
 			var rname: String = ["roadblock_beam_ruin", "roadblock_trestle_ruin"][i]

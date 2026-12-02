@@ -39,9 +39,10 @@ LENGTH = 12.0
 
 # The awning's colours by the good (ch. 2: "markiza w paski w kolorze towaru"), each with undyed linen.
 STRIPES = {"food": "sage_cloth", "fleece": "sky_cloth", "olive_oil": "saffron_cloth", "wine": "purple_cloth",
-           "armor": "cloth", "horses": "hide"}
+           "armor": "cloth", "horses": "hide", "chariot": "bronze_cloth"}
 STALLS = {"food_vendor_stall": "food", "fleece_vendor_stall": "fleece", "oil_vendor_stall": "olive_oil",
-          "wine_vendor_stall": "wine", "arms_vendor_stall": "armor", "horse_trainer_stall": "horses"}
+          "wine_vendor_stall": "wine", "arms_vendor_stall": "armor", "horse_trainer_stall": "horses",
+          "chariot_vendor_stall": "chariot"}
 STORIES = {"family": "rodzinny: donica z ziołami i stołek przy ladzie",
            "foreign": "kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce",
            "festive": "świąteczny: girlandy i wstęgi wzdłuż markizy"}
@@ -1118,8 +1119,23 @@ def _goods_horses(b, rng, g):
             _wheel(b, x, y - 0.1, Z0 + 0.46, (0.15, 1.0, -0.25))
 
 
+def _goods_chariot(b, rng, g):
+    """A chariot vendor's stall (Atlantis, P:19): no counter; a chariot for sale on the square before the awning (the
+    chariot works' and the ranch's, bo_ranch.chariot), its pole on a trestle; a spare wheel on a stand under the
+    awning."""
+    import bo_ranch as RA
+    with D.goods(b, "chariot"), b.raised(t(Z0)):
+        RA.chariot(b, 0.98, 2.62)
+        b.prop("spare wheel", t(2.3), t(0.55), 0, t(3.25), t(1.25), t(1.05))
+        for e in (-1, 1):
+            b.box(t(2.75 + e * 0.38 - 0.04), t(0.86), 0, t(0.08), t(0.08), t(0.55), "wood", stage=0.6, tint=0.4)
+        b.log((t(2.32), t(0.9), t(0.52)), (t(3.23), t(0.9), t(0.52)), t(0.03), sides=6, stage=0.62)
+        RA.wheel(b, 2.75, 1.0, 0.52, 0.42, 1)
+    g.taken += [(1.4, 2.62, 1.0), (2.4, 2.62, 0.5), (2.9, 2.62, 0.4), (2.75, 0.9, 0.5)]
+
+
 GOODS_FN = {"food": _goods_food, "fleece": _goods_fleece, "olive_oil": _goods_oil, "wine": _goods_wine,
-            "armor": _goods_armor, "horses": _goods_horses}
+            "armor": _goods_armor, "horses": _goods_horses, "chariot": _goods_chariot}
 
 
 # The banner over each stall (owner, 2026-11-29: "some flagging of what a stall trades"; the reference marks its
@@ -1338,6 +1354,19 @@ def _sign(good, far=False):
                       (-0.165 - 0.04 * f, 0.03 + 0.06 * f), (-0.19 - 0.03 * f, -0.04 + 0.04 * f)]
             pieces += [("dark_cloth", q, 2) for q in _stroke(_smooth(strand, 3, closed=False), 0.005)]
         return pieces
+    if good == "chariot":  # a chariot's wheel: a gold felloe edged dark, eight spokes, the nave
+        pieces = []
+        ring = [(0.2 * math.cos(2 * math.pi * k / 40), 0.2 * math.sin(2 * math.pi * k / 40)) for k in range(41)]
+        pieces += [("dark_cloth", q) for q in _stroke(ring, 0.07)]
+        pieces += [("saffron_cloth", q, 1) for q in _stroke(ring, 0.04)]
+        for k in range(8):
+            a = 2 * math.pi * k / 8
+            spoke = [(0.05 * math.cos(a), 0.05 * math.sin(a)), (0.18 * math.cos(a), 0.18 * math.sin(a))]
+            pieces += [("dark_cloth", q) for q in _stroke(spoke, 0.035)]
+            pieces += [("saffron_cloth", q, 1) for q in _stroke(spoke, 0.018)]
+        nave = [(0.06 * math.cos(2 * math.pi * k / 16), 0.06 * math.sin(2 * math.pi * k / 16)) for k in range(16)]
+        pieces += [("dark_cloth", nave), ("saffron_cloth", [(x * 0.6, y * 0.6) for x, y in nave], 1)]
+        return pieces
     # A horse's head and neck side on, facing the road (owner 2026-11-30: "popraw jeszcze konia"): an arched neck,
     # the poll between the ears, the forehead and the long straight face, the muzzle rounded at the nose, the lips,
     # the chin, the round jaw and the throat; the mane down the neck's crest, a forelock; an eye, a nostril; a bridle.
@@ -1453,7 +1482,7 @@ def stall(b, rng, stall_type, story):
     good = STALLS[stall_type]
     b.solid("square", 0, 0, 0, t(4.0), t(4.0), t(Z0), block="square")  # the agora's slabs it stands on
     _awning(b, good, rng)
-    if good != "horses":
+    if good not in ("horses", "chariot"):
         _counter(b, good, rng)
     # The piles keep clear of the posts, the banner's pole (and its cloth's line above the front), the story's things.
     blocked = POSTS + [(BANNER[0] + d, BANNER[1], 0.12) for d in (0.0, 0.3, 0.6, 0.9)]
