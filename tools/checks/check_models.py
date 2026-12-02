@@ -62,11 +62,13 @@ def parts_used(path, names, size):
 def footprint(root, building):
     if building == "common_housing":
         return 2, 2
+    if building == "horse_ranch_enclosure":  # the ranch's 3x3 enclosure, its own model (tools/blender/bo_ranch.py)
+        return 3, 3
     stats = {o["id"]: o for o in json.loads((root / "data" / "building_stats.json").read_text())}
     if stats[building]["size"] == "m":  # sheep, goats: one meadow tile (tools/blender/bo_asset.footprint)
         return 1, 1
-    w, h = stats[building]["size"].replace("×", "x").split("x")[:2]
-    return int(w), int("".join(c for c in h if c.isdigit()))
+    w, h = re.match(r"\s*(\d+)\s*x\s*(\d+)", stats[building]["size"].replace("×", "x")).groups()
+    return int(w), int(h)  # the first "WxH" (tools/blender/bo_asset.footprint): "4×4+ 3×3" the horse ranch
 
 
 def palette_blender(root):

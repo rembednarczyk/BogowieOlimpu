@@ -1081,6 +1081,154 @@
   "license": "własny (R-017)",
   "note": "krowa na łące, maść ruda: krępy tułów, rogi łukiem w górę, wymię, chwost na ogonie, skubie trawę i macha ogonem w pętli"
  },
+ "chariot_factory.glb": {
+  "building": "chariot_factory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wytwórnia rydwanów (Atlantyda): hala z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; pudło rydwanu na kozłach i koło obracające się na stojaku kołodzieja w pętli pracy; drewno, konie przywiązane do żerdzi i gotowe rydwany postawione na sztorc według zapasu"
+ },
+ "chariot_factory_lod1.glb": {
+  "building": "chariot_factory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wytwórnia rydwanów (Atlantyda): hala z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; pudło rydwanu na kozłach i koło obracające się na stojaku kołodzieja w pętli pracy; drewno, konie przywiązane do żerdzi i gotowe rydwany postawione na sztorc według zapasu"
+ },
+ "chariot_factory_prize.glb": {
+  "building": "chariot_factory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wytwórnia rydwanów (Atlantyda): hala z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; pudło rydwanu na kozłach i koło obracające się na stojaku kołodzieja w pętli pracy; drewno, konie przywiązane do żerdzi i gotowe rydwany postawione na sztorc według zapasu; historia: nagroda: amfora z oliwą i wieniec dla zwycięzcy wyścigu na stojaku"
+ },
+ "chariot_factory_prize_lod1.glb": {
+  "building": "chariot_factory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wytwórnia rydwanów (Atlantyda): hala z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; pudło rydwanu na kozłach i koło obracające się na stojaku kołodzieja w pętli pracy; drewno, konie przywiązane do żerdzi i gotowe rydwany postawione na sztorc według zapasu; historia: nagroda: amfora z oliwą i wieniec dla zwycięzcy wyścigu na stojaku"
+ },
+ "chariot_factory_prize_ruin.glb": {
+  "building": "chariot_factory",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, wytwórnia rydwanów (Atlantyda): hala z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; pudło rydwanu na kozłach i koło obracające się na stojaku kołodzieja w pętli pracy; drewno, konie przywiązane do żerdzi i gotowe rydwany postawione na sztorc według zapasu; historia: nagroda: amfora z oliwą i wieniec dla zwycięzcy wyścigu na stojaku"
+ },
+ "chariot_factory_ruin.glb": {
+  "building": "chariot_factory",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, wytwórnia rydwanów (Atlantyda): hala z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; pudło rydwanu na kozłach i koło obracające się na stojaku kołodzieja w pętli pracy; drewno, konie przywiązane do żerdzi i gotowe rydwany postawione na sztorc według zapasu"
+ },
+ "chariot_factory_wheels.glb": {
+  "building": "chariot_factory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wytwórnia rydwanów (Atlantyda): hala z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; pudło rydwanu na kozłach i koło obracające się na stojaku kołodzieja w pętli pracy; drewno, konie przywiązane do żerdzi i gotowe rydwany postawione na sztorc według zapasu; historia: koła: stojak z zapasowymi kołami i wiązka szprych"
+ },
+ "chariot_factory_wheels_lod1.glb": {
+  "building": "chariot_factory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wytwórnia rydwanów (Atlantyda): hala z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; pudło rydwanu na kozłach i koło obracające się na stojaku kołodzieja w pętli pracy; drewno, konie przywiązane do żerdzi i gotowe rydwany postawione na sztorc według zapasu; historia: koła: stojak z zapasowymi kołami i wiązka szprych"
+ },
+ "chariot_factory_wheels_ruin.glb": {
+  "building": "chariot_factory",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, wytwórnia rydwanów (Atlantyda): hala z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; pudło rydwanu na kozłach i koło obracające się na stojaku kołodzieja w pętli pracy; drewno, konie przywiązane do żerdzi i gotowe rydwany postawione na sztorc według zapasu; historia: koła: stojak z zapasowymi kołami i wiązka szprych"
+ },
+ "chariot_factory_yokes.glb": {
+  "building": "chariot_factory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wytwórnia rydwanów (Atlantyda): hala z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; pudło rydwanu na kozłach i koło obracające się na stojaku kołodzieja w pętli pracy; drewno, konie przywiązane do żerdzi i gotowe rydwany postawione na sztorc według zapasu; historia: jarzma: jarzma i dyszle oparte o kozioł"
+ },
+ "chariot_factory_yokes_lod1.glb": {
+  "building": "chariot_factory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wytwórnia rydwanów (Atlantyda): hala z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; pudło rydwanu na kozłach i koło obracające się na stojaku kołodzieja w pętli pracy; drewno, konie przywiązane do żerdzi i gotowe rydwany postawione na sztorc według zapasu; historia: jarzma: jarzma i dyszle oparte o kozioł"
+ },
+ "chariot_factory_yokes_ruin.glb": {
+  "building": "chariot_factory",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, wytwórnia rydwanów (Atlantyda): hala z bielonej cegły pod brązową dachówką z błękitnym cokołem, drzwiami w ramie z orichalku i muszlą na szczycie; pudło rydwanu na kozłach i koło obracające się na stojaku kołodzieja w pętli pracy; drewno, konie przywiązane do żerdzi i gotowe rydwany postawione na sztorc według zapasu; historia: jarzma: jarzma i dyszle oparte o kozioł"
+ },
  "common_agora.glb": {
   "building": "common_agora",
   "footprint": [
@@ -3286,6 +3434,178 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, chata ogrodników: dom z cegły suszonej pod strzechą, kosze oliwek i winogron według zapasu, sito z oliwkami na trójnogu w pętli pracy, drabina"
+ },
+ "horse_ranch.glb": {
+  "building": "horse_ranch",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stadnina: długa stajnia z bielonej cegły mułowej pod strzechą z trojgiem drzwi, kamienne koryto, przy którym gniady koń pije w pętli pracy, worki pszenicy według zapasu, drabina z sianem; wybieg osobnym modelem"
+ },
+ "horse_ranch_chariot.glb": {
+  "building": "horse_ranch",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stadnina: długa stajnia z bielonej cegły mułowej pod strzechą z trojgiem drzwi, kamienne koryto, przy którym gniady koń pije w pętli pracy, worki pszenicy według zapasu, drabina z sianem; wybieg osobnym modelem; historia: rydwan: lekki rydwan z dyszlem uniesionym na koźle, koło zdjęte do naprawy"
+ },
+ "horse_ranch_chariot_lod1.glb": {
+  "building": "horse_ranch",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stadnina: długa stajnia z bielonej cegły mułowej pod strzechą z trojgiem drzwi, kamienne koryto, przy którym gniady koń pije w pętli pracy, worki pszenicy według zapasu, drabina z sianem; wybieg osobnym modelem; historia: rydwan: lekki rydwan z dyszlem uniesionym na koźle, koło zdjęte do naprawy"
+ },
+ "horse_ranch_chariot_ruin.glb": {
+  "building": "horse_ranch",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stadnina: długa stajnia z bielonej cegły mułowej pod strzechą z trojgiem drzwi, kamienne koryto, przy którym gniady koń pije w pętli pracy, worki pszenicy według zapasu, drabina z sianem; wybieg osobnym modelem; historia: rydwan: lekki rydwan z dyszlem uniesionym na koźle, koło zdjęte do naprawy"
+ },
+ "horse_ranch_enclosure.glb": {
+  "building": "horse_ranch_enclosure",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wybieg stadniny (3 x 3 pola obok stadniny, bramą do niej): ogrodzenie ze słupów i dwóch żerdzi, drabina z sianem, koryto, do sześciu koni czekających według zapasu"
+ },
+ "horse_ranch_enclosure_lod1.glb": {
+  "building": "horse_ranch_enclosure",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wybieg stadniny (3 x 3 pola obok stadniny, bramą do niej): ogrodzenie ze słupów i dwóch żerdzi, drabina z sianem, koryto, do sześciu koni czekających według zapasu"
+ },
+ "horse_ranch_harness.glb": {
+  "building": "horse_ranch",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stadnina: długa stajnia z bielonej cegły mułowej pod strzechą z trojgiem drzwi, kamienne koryto, przy którym gniady koń pije w pętli pracy, worki pszenicy według zapasu, drabina z sianem; wybieg osobnym modelem; historia: uprząż: stojak z uzdami, jarzmem i derkami"
+ },
+ "horse_ranch_harness_lod1.glb": {
+  "building": "horse_ranch",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stadnina: długa stajnia z bielonej cegły mułowej pod strzechą z trojgiem drzwi, kamienne koryto, przy którym gniady koń pije w pętli pracy, worki pszenicy według zapasu, drabina z sianem; wybieg osobnym modelem; historia: uprząż: stojak z uzdami, jarzmem i derkami"
+ },
+ "horse_ranch_harness_ruin.glb": {
+  "building": "horse_ranch",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stadnina: długa stajnia z bielonej cegły mułowej pod strzechą z trojgiem drzwi, kamienne koryto, przy którym gniady koń pije w pętli pracy, worki pszenicy według zapasu, drabina z sianem; wybieg osobnym modelem; historia: uprząż: stojak z uzdami, jarzmem i derkami"
+ },
+ "horse_ranch_lod1.glb": {
+  "building": "horse_ranch",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stadnina: długa stajnia z bielonej cegły mułowej pod strzechą z trojgiem drzwi, kamienne koryto, przy którym gniady koń pije w pętli pracy, worki pszenicy według zapasu, drabina z sianem; wybieg osobnym modelem"
+ },
+ "horse_ranch_poseidon.glb": {
+  "building": "horse_ranch",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stadnina: długa stajnia z bielonej cegły mułowej pod strzechą z trojgiem drzwi, kamienne koryto, przy którym gniady koń pije w pętli pracy, worki pszenicy według zapasu, drabina z sianem; wybieg osobnym modelem; historia: ołtarzyk Posejdona: ołtarz z brązowym konikiem i wieńcem, Posejdon uświęca stadninę"
+ },
+ "horse_ranch_poseidon_lod1.glb": {
+  "building": "horse_ranch",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stadnina: długa stajnia z bielonej cegły mułowej pod strzechą z trojgiem drzwi, kamienne koryto, przy którym gniady koń pije w pętli pracy, worki pszenicy według zapasu, drabina z sianem; wybieg osobnym modelem; historia: ołtarzyk Posejdona: ołtarz z brązowym konikiem i wieńcem, Posejdon uświęca stadninę"
+ },
+ "horse_ranch_poseidon_ruin.glb": {
+  "building": "horse_ranch",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stadnina: długa stajnia z bielonej cegły mułowej pod strzechą z trojgiem drzwi, kamienne koryto, przy którym gniady koń pije w pętli pracy, worki pszenicy według zapasu, drabina z sianem; wybieg osobnym modelem; historia: ołtarzyk Posejdona: ołtarz z brązowym konikiem i wieńcem, Posejdon uświęca stadninę"
+ },
+ "horse_ranch_ruin.glb": {
+  "building": "horse_ranch",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stadnina: długa stajnia z bielonej cegły mułowej pod strzechą z trojgiem drzwi, kamienne koryto, przy którym gniady koń pije w pętli pracy, worki pszenicy według zapasu, drabina z sianem; wybieg osobnym modelem"
  },
  "horse_trainer_stall_family.glb": {
   "building": "horse_trainer_stall",

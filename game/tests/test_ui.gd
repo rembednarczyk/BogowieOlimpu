@@ -612,6 +612,42 @@ func _process(_d: float) -> bool:
 	check(game.extraction_slots("orichalc", {"orichalc": 50}, 3) == Vector4((ori_u + 2) | ((ori_u + 3) << 8), 0, 0, 0),
 		"two trips of ore in, three loads of orichalc waiting")
 	check("refinery" in game.DOOR_TO_ROAD, "the refinery faces the road")
+	# The horse ranch (ch. 46): stories, far views, ruins, the drinking horse's loop; its wheat; its enclosure's place,
+	# turn and horses.
+	for story in game.BUILDING_STORIES["horse_ranch"]:
+		var raname: String = "horse_ranch_" + story
+		check(game._model(raname) != null and game._model(raname + "_lod1") != null and game._model(raname + "_ruin") != null,
+			"horse ranch model, far view and ruin: " + raname)
+		check(game._model_material(raname).get_shader_parameter("loop_len") == 144, "the horse drinks in 144 frames: " + raname)
+	check(game._model("horse_ranch_enclosure") != null and game._model("horse_ranch_enclosure_lod1") != null,
+		"the horse ranch's enclosure, near and far")
+	var wheat_u: int = (game.STORE_GOODS.find("wheat") + 1) * 5
+	check(game.ranch_slots({"wheat": 250}) == Vector4(wheat_u + 2, 0, 0, 0), "250 units of wheat: two sacks")
+	check(game.ranch_slots({"wheat": 250}, 100) == Vector4((wheat_u + 2) | ((wheat_u + 3) << 8), 0, 0, 0),
+		"a full staff: three horses raised in the yard")
+	check(game.ranch_slots({}, 40) == Vector4((wheat_u + 2) << 8, 0, 0, 0), "40 % of the staff: two horses in the yard")
+	check(game.ranch_slots({"wheat": 400}) == Vector4(wheat_u + 4, 0, 0, 0), "400 units, the most: four sacks")
+	check(game.enclosure_slots(6) == Vector4((wheat_u + 4) | ((wheat_u + 2) << 8), 0, 0, 0), "six horses in the enclosure")
+	check(game.enclosure_slots(3) == Vector4(wheat_u + 3, 0, 0, 0), "three horses in the enclosure")
+	check(game.enclosure_rect(10, 10, 0) == Rect2i(14, 10, 3, 3) and game.enclosure_rect(10, 10, 1) == Rect2i(10, 14, 3, 3)
+		and game.enclosure_rect(10, 10, 2) == Rect2i(7, 10, 3, 3) and game.enclosure_rect(10, 10, 3) == Rect2i(10, 7, 3, 3),
+		"the enclosure beside the ranch on its rotation's side, as the core places it")
+	for rot in 4:  # the gate (the model's west, -x) faces the ranch
+		var gate := Basis(Vector3.UP, game.enclosure_turn(rot) * PI / 2.0) * Vector3(-1, 0, 0)
+		var toward: Vector3 = [Vector3(-1, 0, 0), Vector3(0, 0, -1), Vector3(1, 0, 0), Vector3(0, 0, 1)][rot]
+		check(gate.distance_to(toward) < 0.01, "the enclosure's gate faces the ranch, rotation %d" % rot)
+	check("horse_ranch" in game.DOOR_TO_ROAD, "the horse ranch faces the road")
+	# The chariot works (ch. 47): stories, far views, ruins, the wheel's loop; its wood, chariots and horses.
+	for story in game.BUILDING_STORIES["chariot_factory"]:
+		var cfname: String = "chariot_factory_" + story
+		check(game._model(cfname) != null and game._model(cfname + "_lod1") != null and game._model(cfname + "_ruin") != null,
+			"chariot works model, far view and ruin: " + cfname)
+		check(game._model_material(cfname).get_shader_parameter("loop_len") == 96, "the wheel turns in 96 frames: " + cfname)
+	var wood_cu: int = (game.STORE_GOODS.find("wood") + 1) * 5
+	check(game.chariot_slots({"wood": 2, "horses": 3}, 5) == Vector4((wood_cu + 2) | ((wood_cu + 4) << 8), wood_cu + 3, 0, 0),
+		"two pieces of wood, four chariots at most, three horses")
+	check(game.chariot_slots({}, 0) == Vector4(0, 0, 0, 0), "an empty works")
+	check("chariot_factory" in game.DOOR_TO_ROAD, "the chariot works faces the road")
 	# The observatory (ch. 41): stories, far views, ruins, the armillary sphere's loop.
 	for story in game.BUILDING_STORIES["observatory"]:
 		var obname: String = "observatory_" + story

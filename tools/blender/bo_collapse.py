@@ -133,10 +133,20 @@ def ruin(b, out_dir, name):
     # (a thin sheet laid over the others: plaster, a mortar bed, a thatch's underlay, a canvas) has no shape of
     # its own: it goes with what it lies on, or tears into shards where nothing holds it.
     statics, pieces, coats = [], [], []
+    # An animal (Builder.animal: its body, legs, hooves, eyes, mane) falls whole and dead, as one piece: it does not
+    # break like china (owner 2026-12-02) nor stand on its hooves.
+    animal_of = {}
+    for i, faces in enumerate(getattr(b, "bodies", [])):
+        for f in faces:
+            if f.is_valid:
+                animal_of[f] = i
     for faces in _islands(bm):
         vs = list({v for f in faces for v in f.verts})
         c = sum((v.co for v in vs), Vector()) / len(vs)
         k = kind(faces[0])
+        if faces[0] in animal_of:
+            pieces.append((faces, vs, c, ("body", "animal", animal_of[faces[0]])))
+            continue
         # What stays: the footing and what lies on the ground; of the walls, their stumps (a tent has none).
         if max(v.co.z for v in vs) < (max(GROUND, stump(c.x, c.y)) if k == "masonry" else GROUND):
             statics.append(faces)
@@ -156,6 +166,10 @@ def ruin(b, out_dir, name):
             owner.extend((v.co.copy(), None) for v in f.verts)
     soft_bits = []
     for faces, vs, c, k in pieces:
+        if isinstance(k, tuple):  # an animal: one chunk of all its islands
+            chunks.setdefault(k, []).extend(faces)
+            owner.extend((v.co.copy(), k) for v in vs)
+            continue
         if k == "soft":  # thatch's straws, a rope, leaves: with the sheet they belong to (below)
             soft_bits.append((faces, c))
             continue

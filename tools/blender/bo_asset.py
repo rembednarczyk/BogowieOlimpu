@@ -137,6 +137,10 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("hot_metal", (1.00, 0.50, 0.16)),  # metal red-hot from the hearth on the anvil, glowing; only at work (the armory, 2026-12-01)
     ("roof_turquoise", (0.33, 0.64, 0.66)),  # Atlantean roof tiles, sea turquoise (the observatory, STYL-BUDOWLI ch. 6; 2026-12-01)
     ("molten_orichalc", (1.00, 0.40, 0.22)),  # molten orichalc poured into a mould, glowing red; only at work (the refinery, 2026-12-02)
+    ("horse_bay", (0.46, 0.25, 0.13)),  # a bay horse's short hair: its body, neck, head and legs (the horse ranch, 2026-12-02)
+    ("horse_grey", (0.80, 0.79, 0.75)),  # a grey horse's short hair (and its pale mane and tail) (the horse ranch, 2026-12-02)
+    ("horse_chestnut", (0.66, 0.36, 0.17)),  # a chestnut horse's short hair (and its mane and tail a shade lighter) (the horse ranch, 2026-12-02)
+    ("horsehair", (0.13, 0.11, 0.10)),  # a horse's mane, forelock and tail: long coarse black hair (the horse ranch, 2026-12-02)
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 
@@ -216,11 +220,14 @@ def footprint(building_id):
     """(width, height) in tiles from data/building_stats.json; common housing is a 2x2 plot (S-004)."""
     if building_id == "common_housing":
         return 2, 2
+    if building_id == "horse_ranch_enclosure":  # the ranch's 3x3 enclosure, its own model (bo_ranch.py)
+        return 3, 3
     stats = {o["id"]: o for o in json.loads((REPO / "data" / "building_stats.json").read_text())}
     if stats[building_id]["size"] == "m":  # sheep, goats: on one meadow tile (city.h AnimalState: no tiles of their own)
         return 1, 1
-    w, h = stats[building_id]["size"].replace("×", "x").split("x")[:2]
-    return int(w), int("".join(c for c in h if c.isdigit()))
+    import re
+    w, h = re.match(r"\s*(\d+)\s*x\s*(\d+)", stats[building_id]["size"].replace("×", "x")).groups()
+    return int(w), int(h)  # the first "WxH": "3x3w" a coast yard, "4×4+ 3×3" the horse ranch (its enclosure apart)
 
 
 def reset():
@@ -249,6 +256,7 @@ class Builder:
         self.earths = []  # (x0, y0, x1, y1, why) in tiles: bare ground under an open roof on purpose (earth())
         self.two_sided = set()  # faces drawn from both sides on purpose: their normals stay as built
         self.smooth = set()  # faces shaded smooth (sculpted figures, bo_sculpt.py); the rest flat, as built
+        self.bodies = []  # an animal's faces each (`with b.animal():`): it falls whole and dead in a ruin (bo_collapse)
 
     # Props must not go into the building or into each other (the owner's rule, 2026-11-27); finish() checks.
     def solid(self, name, x0, y0, z0, x1, y1, z1, block="main"):
@@ -1092,6 +1100,21 @@ class Builder:
 
     misplaced = None  # BO_AUDIT: the uses of a thing's material outside its domain, instead of stopping
     domains = frozenset()  # what the pieces being built are, set by `making` (bo_materials.py `only`)
+
+    def animal(self):
+        """`with b.animal():` the faces built inside are one animal: in a collapse it falls whole and lies dead
+        (bo_collapse.ruin; owner 2026-12-02: "zwierzęta mają po prostu padać martwe", the horse broke like china)."""
+        import contextlib
+        b = self
+
+        @contextlib.contextmanager
+        def ctx():
+            before = set(b.bm.faces)
+            try:
+                yield
+            finally:
+                b.bodies.append({f for f in b.bm.faces if f not in before})
+        return ctx()
 
     def making(self, *domains):
         """`with b.making("food"):` the pieces built inside are of a food (a cake, guts in a basket): the inline

@@ -104,6 +104,11 @@ def cattle(b, x, y, z=0.0, ang=0.0, s=1.0, coat="cattle_brown", kind="cow", neck
     the same hair, the hind ones bent at the hock, on split dark hooves; a dewlap under the neck; a long head with a
     broad dark muzzle, ears out to the sides below the horns, dark eyes; a long tail to the hock ending in a switch.
     The neck in `neck_group`, the head (with its ears and horns) in `head_group`, the tail in `tail_group`."""
+    with b.animal():  # one animal: it falls whole and dead in a ruin (owner 2026-12-02)
+        _cattle(b, x, y, z, ang, s, coat, kind, neck_group, head_group, tail_group)
+
+
+def _cattle(b, x, y, z, ang, s, coat, kind, neck_group, head_group, tail_group):
     sh = shape_of(kind)
     ca, sa = math.cos(ang), math.sin(ang)
     fwd, up, side = (ca, sa, 0.0), (0.0, 0.0, 1.0), (-sa, ca, 0.0)

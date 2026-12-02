@@ -66,7 +66,7 @@ func _init() -> void:
 # The showcases of models stand on the demo's far shore (tools/make_demo.py: rows 60-99 south of the strait, open
 # meadow), off the city and off the water (owner, 2026-11-29): each view lays them out as before, in rows
 # 28-57, and they are moved this far with the camera; `at=` is given in those same coordinates.
-const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43]
+const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
 const SHOWCASE_SHIFT := Vector3(8, 0, 33)  # 8 tiles off the map's west edge
 
 func _process(_delta: float) -> bool:
@@ -336,6 +336,70 @@ func _build_view() -> void:
 		if zoom == 0.0:
 			node.cam_target = Vector3(4.5, 0, 43.5)
 			node.cam.size = 9.0
+			node._place_camera()
+	elif build_view == 45:  # chariot works (tools/blender/bo_chariots.py, docs/STYL-BUDOWLI.md ch. 47): the three
+		# stories with 1, 2 and 3 pieces of wood and horses and 1, 3 and 4 chariots, a far view, a ruin
+		node.ui.visible = false
+		var cstories := ["prize", "wheels", "yokes"]
+		for i in cstories.size():
+			var name: String = "chariot_factory_" + cstories[i]
+			var mi := MeshInstance3D.new()
+			mi.mesh = node._model(name)
+			mi.material_override = node._model_material(name)
+			mi.position = Vector3(1 + i * 5.0, 0, 41)
+			node.add_child(mi)
+			node._set_look(mi, {"age_days": 40, "workers": 30})
+			mi.set_instance_shader_parameter("loop_at", [0.5, 1.5, 2.5][i])
+			mi.set_instance_shader_parameter("store", node.chariot_slots({"wood": i + 1, "horses": i + 1}, [1, 3, 4][i]))
+		for k in 2:
+			var name2: String = "chariot_factory_prize" + ["_lod1", "_ruin"][k]
+			var m2 := MeshInstance3D.new()
+			m2.mesh = node._model(name2)
+			m2.material_override = node._ruin_material(name2) if k == 1 else node._model_material("chariot_factory_prize")
+			m2.position = Vector3(1 + k * 5.0, 0, 46)
+			node.add_child(m2)
+			node._set_look(m2, {"age_days": 40, "workers": 30})
+		if zoom == 0.0:
+			node.cam_target = Vector3(8.0, 0, 45.0)
+			node.cam.size = 18.0
+			node._place_camera()
+	elif build_view == 44:  # horse ranches (tools/blender/bo_ranch.py, docs/STYL-BUDOWLI.md ch. 46): the three stories
+		# with 1, 3 and 4 sacks of wheat and 1, 2 and 3 horses in the yard, their enclosures with 1, 4 and 6 horses on the east, south and west, a far
+		# view, a ruin
+		node.ui.visible = false
+		var hstories := ["poseidon", "chariot", "harness"]
+		for i in hstories.size():
+			var name: String = "horse_ranch_" + hstories[i]
+			var mi := MeshInstance3D.new()
+			mi.mesh = node._model(name)
+			mi.material_override = node._model_material(name)
+			var at := Vector3(1 + i * 9.0, 0, 41)
+			mi.position = at
+			node.add_child(mi)
+			node._set_look(mi, {"age_days": 40, "workers": 15})
+			mi.set_instance_shader_parameter("loop_at", [0.5, 2.5, 4.5][i])
+			mi.set_instance_shader_parameter("store", node.ranch_slots({"wheat": [100, 300, 400][i]}, [20, 50, 100][i]))
+			var r: Rect2i = node.enclosure_rect(0, 0, i)
+			var enc := MeshInstance3D.new()
+			enc.mesh = node._model("horse_ranch_enclosure")
+			enc.material_override = node._model_material("horse_ranch_enclosure")
+			var basis := Basis(Vector3.UP, node.enclosure_turn(i) * PI / 2.0)
+			var centre := at + Vector3(r.position.x + 1.5, 0, r.position.y + 1.5)
+			enc.transform = Transform3D(basis, centre - basis * Vector3(1.5, 0, 1.5))
+			node.add_child(enc)
+			node._set_look(enc, {"age_days": 40, "workers": 15})
+			enc.set_instance_shader_parameter("store", node.enclosure_slots([1, 4, 6][i]))
+		for k in 2:
+			var name2: String = "horse_ranch_poseidon" + ["_lod1", "_ruin"][k]
+			var m2 := MeshInstance3D.new()
+			m2.mesh = node._model(name2)
+			m2.material_override = node._ruin_material(name2) if k == 1 else node._model_material("horse_ranch_poseidon")
+			m2.position = Vector3(1 + k * 9.0, 0, 50)
+			node.add_child(m2)
+			node._set_look(m2, {"age_days": 40, "workers": 15})
+		if zoom == 0.0:
+			node.cam_target = Vector3(14.0, 0, 46.0)
+			node.cam.size = 26.0
 			node._place_camera()
 	elif build_view == 43:  # orichalc refineries (tools/blender/bo_refinery.py, docs/STYL-BUDOWLI.md ch. 45): the three
 		# stories with 1, 2 and 3 trips of ore and 1, 3 and 4 loads of orichalc, far views, ruins

@@ -700,6 +700,17 @@ func _add_building(e: Dictionary) -> void:
 		node.set_meta("model", _model_name(e["building_type"], e.get("house_level", 0), e["id"], e.get("bull", false)))
 		var placed: float = e.get("placed_day", sim.get_tick() / float(TICKS_PER_DAY))
 		_set_look(mi, {"age_days": e.get("age_days", 0)})
+		if e["building_type"] == "horse_ranch" and _model("horse_ranch_enclosure") != null:  # its own model beside it
+			var enc := MeshInstance3D.new()
+			enc.name = "Enclosure"
+			enc.mesh = _view_mesh("horse_ranch_enclosure")
+			enc.material_override = _model_material("horse_ranch_enclosure")
+			var r := enclosure_rect(e["x"], e["y"], int(e.get("rotation", 0)))
+			var basis := Basis(Vector3.UP, enclosure_turn(int(e.get("rotation", 0))) * PI / 2.0)
+			var centre := Vector3(r.position.x + 1.5, 0, r.position.y + 1.5)
+			enc.transform = Transform3D(basis, centre - basis * Vector3(1.5, 0, 1.5))
+			node.add_child(enc)
+			_set_look(enc, {"age_days": e.get("age_days", 0)})
 		if e.get("age_days", 0) < BUILD_VISUAL_DAYS:
 			young[e["id"]] = placed
 			_grow(mi, placed)
@@ -1041,6 +1052,49 @@ static func crate_slots(good: String, loads: int) -> Vector4:
 
 # The corral (docs/STYL-BUDOWLI.md ch. 34): the haunches of beef as crate_slots (slot 0 loads 1-4, slot 1 the
 # fifth) and the cows held in the pen, 0-3, each with its hay (slot 2; gdext `penned`).
+# The horse ranch (docs/STYL-BUDOWLI.md ch. 46): its wheat in sacks, a sack each 100 units (slot 0, 1-4; S-008 eZeus
+# ehorseranch.cpp shows the wheat waiting by the 100 units); the horses waiting in its enclosure, up to 6 (the
+# enclosure's own model: slot 0 horses 1-4, slot 1 horses 5-6). The slots carry wheat's code only to mark them held.
+const RANCH_SACK_UNITS := 100
+# The mares and the foal raised in its yard (owner 2026-12-02: "dodaj więcej koni zależnie od obłożenia"): one for
+# any staff, two from a third of it, three from two thirds (slot 1, gdext `staffing` 0-100).
+static func ranch_slots(units: Dictionary, staffing: int = 0) -> Vector4:
+	var u := (STORE_GOODS.find("wheat") + 1) * 5
+	var n := clampi(int(units.get("wheat", 0)) / RANCH_SACK_UNITS, 0, 4)
+	var h := 0 if staffing <= 0 else clampi(1 + staffing * 3 / 100, 1, 3)
+	return Vector4((u + n if n > 0 else 0) | ((u + h if h > 0 else 0) << 8), 0, 0, 0)
+
+static func enclosure_slots(horses: int) -> Vector4:
+	var u := (STORE_GOODS.find("wheat") + 1) * 5
+	var a := clampi(horses, 0, 4)
+	var b := clampi(horses - 4, 0, 2)
+	return Vector4((u + a if a > 0 else 0) | ((u + b if b > 0 else 0) << 8), 0, 0, 0)
+
+# The enclosure's tiles beside the 4x4 ranch on the side its rotation points to (core placement.cpp
+# place_with_enclosure: 0 east, 1 south, 2 west, 3 north, by the ranch's first row or column, L-106) and its model's
+# turn so that its gate (the model's west) faces the ranch: k quarters counter-clockwise from above take the
+# model's -x to west, south, east, north.
+static func enclosure_rect(x: int, y: int, rotation: int) -> Rect2i:
+	match rotation:
+		0: return Rect2i(x + 4, y, 3, 3)
+		1: return Rect2i(x, y + 4, 3, 3)
+		2: return Rect2i(x - 3, y, 3, 3)
+	return Rect2i(x, y - 3, 3, 3)
+
+static func enclosure_turn(rotation: int) -> int:
+	return [0, 3, 2, 1][clampi(rotation, 0, 3)]
+
+# The chariot works (docs/STYL-BUDOWLI.md ch. 47; S-008 eZeus echariotfactory.cpp shows its wood, its horses 1-4 and
+# its chariots 1-4 by how many): the wood (slot 0, a stack a piece, 1-3), the finished chariots waiting for the
+# stall (slot 1, 1-4), the horses led in (slot 2, 1-3); the core keeps wood and horses in pieces (fruit_units). The
+# slots carry wood's code only to mark them held.
+static func chariot_slots(units: Dictionary, loads: int) -> Vector4:
+	var u := (STORE_GOODS.find("wood") + 1) * 5
+	var w := clampi(int(units.get("wood", 0)), 0, 3)
+	var c := clampi(loads, 0, 4)
+	var h := clampi(int(units.get("horses", 0)), 0, 3)
+	return Vector4((u + w if w > 0 else 0) | ((u + c if c > 0 else 0) << 8), u + h if h > 0 else 0, 0, 0)
+
 static func corral_slots(loads: int, penned: int) -> Vector4:
 	var v := crate_slots("meat", loads)
 	var n := clampi(penned, 0, 3)
@@ -1186,7 +1240,7 @@ static func tree_slots(ripeness: float) -> Vector4:
 # Buildings whose door (the model's south) looks at the nearest road, as a house's: of the turns that do, the id
 # picks one (docs/STYL-BUDOWLI.md ch. 21: the works office's path runs from its door to the road).
 const DOOR_TO_ROAD := ["maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge",
-	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery"]  # and the watch post (ch. 22), the infirmary (ch. 23)
+	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "chariot_factory"]  # and the watch post (ch. 22), the infirmary (ch. 23)
 
 # The agora and its stalls (docs/STYL-BUDOWLI.md ch. 18). An agora's model has its lanes along x and its road lane
 # at x 4-6 m (the third lane); a turn by k quarters counter-clockwise from above takes the model's +x to east,
@@ -1256,7 +1310,8 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"armory": ["panoply", "hephaestus", "spears"],
 	"observatory": ["apollo", "sundial", "globe"],
 	"artisans_guild": ["plans", "model", "tools"], "black_marble_workshop": ["obelisk", "inlay", "vessels"],
-	"refinery": ["trident", "scales", "shell"],
+	"refinery": ["trident", "scales", "shell"], "horse_ranch": ["poseidon", "chariot", "harness"],
+	"chariot_factory": ["prize", "wheels", "yokes"],
 	"cattle": ["brown", "black", "fawn"]}  # cattle: a cow's coat by its id; the bull its own model (_model_name)
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
@@ -1316,6 +1371,9 @@ func _apply_lod() -> void:
 func _grow(mi: MeshInstance3D, placed_day: float) -> float:
 	var done := clampf((sim.get_tick() / float(TICKS_PER_DAY) - placed_day) / BUILD_VISUAL_DAYS, 0.02, 1.0)
 	mi.set_instance_shader_parameter("build", done)
+	var enc := mi.get_parent().get_node_or_null("Enclosure") if mi.get_parent() != null else null
+	if enc != null:  # the horse ranch's enclosure goes up with it
+		enc.set_instance_shader_parameter("build", done)
 	return done
 
 func _grow_young() -> void:
@@ -1383,6 +1441,10 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 			int(b.get("workers", 0)) > 0, "black_marble"))
 	if b.has("output_loads") and b.get("type", "") == "timber_mill":  # its logs brought in, its sawn timber waiting
 		mi.set_instance_shader_parameter("store", timber_slots(b.get("fruit_units", {}), int(b["output_loads"])))
+	if b.has("output_loads") and b.get("type", "") == "chariot_factory":  # its wood, horses and chariots
+		mi.set_instance_shader_parameter("store", chariot_slots(b.get("fruit_units", {}), int(b["output_loads"])))
+	if b.has("output_loads") and b.get("type", "") == "horse_ranch":  # its wheat in sacks (the horses: the enclosure)
+		mi.set_instance_shader_parameter("store", ranch_slots(b.get("fruit_units", {}), int(b.get("staffing", 0))))
 	if b.has("output_loads") and b.get("type", "") == "refinery":  # its ore brought in, its orichalc waiting
 		mi.set_instance_shader_parameter("store", extraction_slots("orichalc", b.get("fruit_units", {}), int(b["output_loads"])))
 	if b.has("output_loads") and b.get("type", "") == "foundry":  # its ore brought in, its bronze waiting
@@ -1472,6 +1534,10 @@ func _update_looks() -> void:
 			mi.material_override = _model_material(name)
 			node.set_meta("model", name)
 		_set_look(mi, b)
+		var enc: MeshInstance3D = node.get_node_or_null("Enclosure")
+		if enc != null:  # the horse ranch's enclosure: its state as the ranch's, the horses waiting in it
+			_set_look(enc, b)
+			enc.set_instance_shader_parameter("store", enclosure_slots(int(b.get("output_loads", 0))))
 		if young.has(b["id"]):
 			_grow(mi, young[b["id"]])  # the day's coarse phase gives way to the exact one
 

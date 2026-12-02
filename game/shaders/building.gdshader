@@ -43,7 +43,7 @@ mat4 baked(sampler2D frames, int c, int f0, int f1, float w) {
 }
 
 const int PALETTE_SIZE = 128;  // the UV slots (tools/blender/bo_asset.py); PALETTE holds the colours in use
-const vec3 PALETTE[102] = vec3[102](
+const vec3 PALETTE[106] = vec3[106](
 	vec3(0.96, 0.91, 0.80),  // plaster
 	vec3(0.82, 0.77, 0.66),  // stone
 	vec3(0.82, 0.40, 0.26),  // roof_tile
@@ -145,7 +145,11 @@ const vec3 PALETTE[102] = vec3[102](
 	vec3(0.86, 0.88, 0.91),  // silver
 	vec3(1.00, 0.50, 0.16),  // hot_metal
 	vec3(0.33, 0.64, 0.66),  // roof_turquoise
-	vec3(1.00, 0.40, 0.22)  // molten_orichalc
+	vec3(1.00, 0.40, 0.22),  // molten_orichalc
+	vec3(0.46, 0.25, 0.13),  // horse_bay
+	vec3(0.80, 0.79, 0.75),  // horse_grey
+	vec3(0.66, 0.36, 0.17),  // horse_chestnut
+	vec3(0.13, 0.11, 0.10)  // horsehair
 );
 const int STONE = 1;
 const int WATER = 6;
@@ -270,7 +274,7 @@ void fragment() {
 	float plaster = v_mask.g;
 	// What the part is (the palette's order, tools/blender/bo_asset.py).
 	bool tile = part == 2 || part == 28 || part == 29 || part == 30 || part == 32;  // roof tiles of any colour
-	bool soft = part == 5 || part == 9 || part == 18 || part == 19 || part == 27 || part == 31 || part == 51 || part == 52 || part == 57 || part == 65 || part == 66 || part == 77 || part == 78 || part == 79 || part == 80 || part == 81 || part == 82 || part == 86 || part == 87 || part == 88 || part == 89;  // the materials that tear (bo_materials.py `tears`: thatch, cloth, hides, hay, wool)
+	bool soft = part == 5 || part == 9 || part == 18 || part == 19 || part == 27 || part == 31 || part == 51 || part == 52 || part == 57 || part == 65 || part == 66 || part == 77 || part == 78 || part == 79 || part == 80 || part == 81 || part == 82;  // the materials that tear (bo_materials.py `tears`: thatch, cloth, hides, hay, wool)
 	bool masonry = plaster > 0.5 || part == 1 || part == 4 || part == 7 || part == 12 || part == 33;
 	float piece = fract(UV.y * 97.13);  // each brick, tile or board its own number (its tint)
 	// Age: the colours dull, grime rises from the ground, rain streaks down the walls, moss on what faces the sky.
