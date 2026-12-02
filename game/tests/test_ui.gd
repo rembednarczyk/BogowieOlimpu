@@ -602,6 +602,16 @@ func _process(_d: float) -> bool:
 	check(game.masonry_slots(3, 32.0, true, "black_marble") == Vector4((black_u + 2) | ((black_u + 3) << 8), 0, 0, 0),
 		"two months in: 6 slabs left, three loads waiting")
 	check("black_marble_workshop" in game.DOOR_TO_ROAD, "the black marble workshop faces the road")
+	# The orichalc refinery (ch. 45): stories, far views, ruins, the stamp mill's loop; its ore and its orichalc.
+	for story in game.BUILDING_STORIES["refinery"]:
+		var rfname: String = "refinery_" + story
+		check(game._model(rfname) != null and game._model(rfname + "_lod1") != null and game._model(rfname + "_ruin") != null,
+			"refinery model, far view and ruin: " + rfname)
+		check(game._model_material(rfname).get_shader_parameter("loop_len") == 96, "the stamp mill in 96 frames: " + rfname)
+	var ori_u: int = (game.STORE_GOODS.find("orichalc") + 1) * 5
+	check(game.extraction_slots("orichalc", {"orichalc": 50}, 3) == Vector4((ori_u + 2) | ((ori_u + 3) << 8), 0, 0, 0),
+		"two trips of ore in, three loads of orichalc waiting")
+	check("refinery" in game.DOOR_TO_ROAD, "the refinery faces the road")
 	# The observatory (ch. 41): stories, far views, ruins, the armillary sphere's loop.
 	for story in game.BUILDING_STORIES["observatory"]:
 		var obname: String = "observatory_" + story

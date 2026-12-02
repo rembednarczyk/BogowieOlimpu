@@ -4852,6 +4852,154 @@
   "license": "własny (R-017)",
   "note": "drzewo pomarańczowe: krótki pień, gęsta okrągła korona, owoce według dojrzałości (6 faz: bez owoców, kwiat, zielone, zielone i pomarańczowe, pomarańczowe, dojrzałe z opadłymi)"
  },
+ "refinery.glb": {
+  "building": "refinery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu"
+ },
+ "refinery_lod1.glb": {
+  "building": "refinery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu"
+ },
+ "refinery_ruin.glb": {
+  "building": "refinery",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu"
+ },
+ "refinery_scales.glb": {
+  "building": "refinery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu; historia: waga: stół z wagą szalkową, samorodki orichalku na szalce i w misce"
+ },
+ "refinery_scales_lod1.glb": {
+  "building": "refinery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu; historia: waga: stół z wagą szalkową, samorodki orichalku na szalce i w misce"
+ },
+ "refinery_scales_ruin.glb": {
+  "building": "refinery",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu; historia: waga: stół z wagą szalkową, samorodki orichalku na szalce i w misce"
+ },
+ "refinery_shell.glb": {
+  "building": "refinery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu; historia: muszla: wielka muszla z orichalku na słupie, znak warsztatu"
+ },
+ "refinery_shell_lod1.glb": {
+  "building": "refinery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu; historia: muszla: wielka muszla z orichalku na słupie, znak warsztatu"
+ },
+ "refinery_shell_ruin.glb": {
+  "building": "refinery",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu; historia: muszla: wielka muszla z orichalku na słupie, znak warsztatu"
+ },
+ "refinery_trident.glb": {
+  "building": "refinery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu; historia: trójząb: trójząb z orichalku na marmurowym słupku, wotum dla Posejdona"
+ },
+ "refinery_trident_lod1.glb": {
+  "building": "refinery",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu; historia: trójząb: trójząb z orichalku na marmurowym słupku, wotum dla Posejdona"
+ },
+ "refinery_trident_ruin.glb": {
+  "building": "refinery",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu; historia: trójząb: trójząb z orichalku na marmurowym słupku, wotum dla Posejdona"
+ },
  "roadblock.glb": {
   "building": "roadblock",
   "footprint": [

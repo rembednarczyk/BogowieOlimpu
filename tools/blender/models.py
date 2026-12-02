@@ -1055,6 +1055,19 @@ for _story, _note in _BM.STORIES.items():
                                                  "black_marble_workshop", MODELS["black_marble_workshop"][2] + "; historia: " + _note)
 
 
+import bo_refinery as _RF
+
+
+@model("refinery", "refinery", "rafineria orichalku (Atlantyda): dom z bielonej cegły pod brązową dachówką z błękitnym pasem pod okapem, drzwi w ramie z orichalku z muszlą nad nimi; stępa z wałem korbowym, który podnosi dwa tłuczki opadające do kamiennej stępy z rudą w pętli pracy, piec tyglowy z żarem, basen z wodą do płukania rudy; kosze rudy z samorodkami według kursów, sztaby orichalku według zapasu")
+def refinery(b, rng, story=None):
+    _RF.build(b, rng, story or "trident", _room)
+
+
+for _story, _note in _RF.STORIES.items():
+    MODELS["refinery_" + _story] = ((lambda b, rng, story=_story: refinery(b, rng, story)),
+                                    "refinery", MODELS["refinery"][2] + "; historia: " + _note)
+
+
 import bo_observatory as _OB
 
 
@@ -1639,7 +1652,7 @@ RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_cra
     "sculpture_studio_" + st for st in _SC.STORIES) + ("armory",) + tuple(
     "armory_" + st for st in _AR.STORIES) + ("observatory",) + tuple("observatory_" + st for st in _OB.STORIES) + (
     "artisans_guild",) + tuple("artisans_guild_" + st for st in _GU.STORIES) + ("black_marble_workshop",) + tuple(
-    "black_marble_workshop_" + st for st in _BM.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
+    "black_marble_workshop_" + st for st in _BM.STORIES) + ("refinery",) + tuple("refinery_" + st for st in _RF.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
 def main():
@@ -1651,7 +1664,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = A.footprint(building)
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             try:  # BO_KEEP_GOING=1: a violation is printed (FAIL) and the run goes on (the audit of all models)
                 A.reset()

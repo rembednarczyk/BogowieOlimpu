@@ -1070,7 +1070,8 @@ static func timber_slots(units: Dictionary, loads: int) -> Vector4:
 
 # The same for any building whose field workers bring 25 units a trip (core/extraction.cpp): the raw good under a
 # load on slot 0 (trips 1-3, the units kept under the good's own name, raw_good), the loads waiting on slot 1 (1-4).
-# The foundry (ch. 37): a basket of copper ore a trip, the ox-hide ingots of bronze a load.
+# The foundry (ch. 37): a basket of copper ore a trip, the ox-hide ingots of bronze a load; the refinery (ch. 45) the
+# same with orichalc ore and ingots.
 static func extraction_slots(good: String, units: Dictionary, loads: int) -> Vector4:
 	var u := (STORE_GOODS.find(good) + 1) * 5
 	var trips := clampi(int(units.get(good, 0)) / TIMBER_TRIP_UNITS, 0, 3)
@@ -1185,7 +1186,7 @@ static func tree_slots(ripeness: float) -> Vector4:
 # Buildings whose door (the model's south) looks at the nearest road, as a house's: of the turns that do, the id
 # picks one (docs/STYL-BUDOWLI.md ch. 21: the works office's path runs from its door to the road).
 const DOOR_TO_ROAD := ["maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge",
-	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop"]  # and the watch post (ch. 22), the infirmary (ch. 23)
+	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery"]  # and the watch post (ch. 22), the infirmary (ch. 23)
 
 # The agora and its stalls (docs/STYL-BUDOWLI.md ch. 18). An agora's model has its lanes along x and its road lane
 # at x 4-6 m (the third lane); a turn by k quarters counter-clockwise from above takes the model's +x to east,
@@ -1255,6 +1256,7 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"armory": ["panoply", "hephaestus", "spears"],
 	"observatory": ["apollo", "sundial", "globe"],
 	"artisans_guild": ["plans", "model", "tools"], "black_marble_workshop": ["obelisk", "inlay", "vessels"],
+	"refinery": ["trident", "scales", "shell"],
 	"cattle": ["brown", "black", "fawn"]}  # cattle: a cow's coat by its id; the bull its own model (_model_name)
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
@@ -1381,6 +1383,8 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 			int(b.get("workers", 0)) > 0, "black_marble"))
 	if b.has("output_loads") and b.get("type", "") == "timber_mill":  # its logs brought in, its sawn timber waiting
 		mi.set_instance_shader_parameter("store", timber_slots(b.get("fruit_units", {}), int(b["output_loads"])))
+	if b.has("output_loads") and b.get("type", "") == "refinery":  # its ore brought in, its orichalc waiting
+		mi.set_instance_shader_parameter("store", extraction_slots("orichalc", b.get("fruit_units", {}), int(b["output_loads"])))
 	if b.has("output_loads") and b.get("type", "") == "foundry":  # its ore brought in, its bronze waiting
 		mi.set_instance_shader_parameter("store", extraction_slots("bronze", b.get("fruit_units", {}), int(b["output_loads"])))
 	if b.has("fruit_units") and b.get("type", "") == "mint":  # its silver brought in, its flans while it can strike
