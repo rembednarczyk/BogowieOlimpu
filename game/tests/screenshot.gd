@@ -471,6 +471,28 @@ func _build_view() -> void:
 			node.cam_target = Vector3(10.0, 0, 48.0)
 			node.cam.size = 24.0
 			node._place_camera()
+	elif build_view == 53:  # trading posts (tools/blender/bo_trading.py, docs/STYL-BUDOWLI.md ch. 54): the three
+		# stories at work (the steelyard weighing) with goods in their bays, then their far views and ruins
+		node.ui.visible = false
+		var tpstories := ["horse", "rugs", "kerykeion"]
+		var tfills := [{"wheat": 4, "fleece": 4, "olive_oil": 4, "wine": 4, "marble": 6, "sculpture": 1},
+			{"onions": 4, "cheese": 2, "grapes": 4, "bronze": 4, "armor": 3}, {"carrots": 4, "olives": 4, "wood": 8, "orichalc": 2}]
+		for row in 3:
+			for i in tpstories.size():
+				var tpname: String = "trading_post_" + tpstories[i] + ["", "_lod1", "_ruin"][row]
+				var tpm := MeshInstance3D.new()
+				tpm.mesh = node._model(tpname)
+				tpm.material_override = node._ruin_material(tpname) if row == 2 else node._model_material("trading_post_" + tpstories[i])
+				tpm.position = Vector3(1 + i * 5.0, 0, 40 + row * 5.0)
+				node.add_child(tpm)
+				node._set_look(tpm, {"age_days": 40, "type": "trading_post", "workers": 24})
+				tpm.set_instance_shader_parameter("loop_at", [2.0, 4.5, 7.0][i])
+				if row < 2:
+					tpm.set_instance_shader_parameter("store", node.store_slots(tfills[i], node.PIER_ORDER))
+		if zoom == 0.0:
+			node.cam_target = Vector3(8.0, 0, 47.0)
+			node.cam.size = 19.0
+			node._place_camera()
 	elif build_view == 49:  # tax offices (tools/blender/bo_tax.py, docs/STYL-BUDOWLI.md ch. 50): the three stories at
 		# work (the balance swinging), their far views and ruins
 		node.ui.visible = false

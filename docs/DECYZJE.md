@@ -116,6 +116,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-03: Faktoria lądowa
+- Polecenie właściciela: „zostawiamy, kolejny budynek” (po statku handlowym); wybór Claude: faktoria lądowa (Trading Post, Z:76-79), lądowa para molo handlowego, w grze był tylko kolorowy klocek.
+- Decyzja: brukowany plac z długim składem jak w molo, osiem przegród molo z każdą żywnością i towarem, na placu wózek ze skrzynią i wielki bezmian na ramie ważący ją w pętli (10 s: przesuwnik wysuwa się, belka przechyla się i unosi skrzynię, kołysze się, wraca); bez obrotu, jak magazyn; trzy historie od strony kamery: koń przy poidle, kobierce, ołtarz Hermesa z kerykejonem (STYL-BUDOWLI rozdz. 54).
+- Odrzucone: żuraw jak w molo (powtórzenie i bez sensu bez statku); waga szalkowa (mało czytelna z kamery, jest już w urzędzie podatkowym i mennicy); juczny osioł zamiast wózka (nie ma jeszcze modelu osła; koń z ranczo jest w historii); posąg Hermesa jak w molo (ta sama historia w dwóch budynkach handlowych).
+- Nie sprawdzono: faktorii postawionej przez gracza w mieście demo; karawany przy faktorii (spacerujący karawany nie ma jeszcze modelu); wyglądu na telefonie.
+
 ### 2026-12-03: Statek handlowy
 - Polecenie właściciela: „tak zrobić” (na rekomendację modelu statku handlowego przypływającego do molo).
 - Decyzja: krągły statek handlowy 4,4 × 1,6 m bez taranu, smołowany pod linią wody, z czerwoną listwą i oczami na dziobie, tylnicą wygiętą do przodu, dwoma wiosłami sterowymi, ładownią z amforami i skrzyniami i jednym szerokim żaglem z czerwonym pasem; przypływa cały z postawionym żaglem, który pracuje w podmuchach (STYL-BUDOWLI rozdz. 53a). `bo_fishery.rig` dostał parametr skali (łódź rybacka bez zmian, plik identyczny bajt w bajt).

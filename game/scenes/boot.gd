@@ -1391,6 +1391,7 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"refinery": ["trident", "scales", "shell"], "horse_ranch": ["poseidon", "chariot", "harness"],
 	"chariot_factory": ["prize", "wheels", "yokes"], "trireme_wharf": ["anchors", "altar", "sail"], "frigate_wharf": ["beacon", "shrine", "figurehead"], "palace": ["founder", "city", "patron"],
 	"tax_office": ["abacus", "boards", "plouton"], "pier": ["hermes", "amphorae", "measures"],
+	"trading_post": ["horse", "rugs", "kerykeion"],
 	"cattle": ["brown", "black", "fawn"]}  # cattle: a cow's coat by its id; the bull its own model (_model_name)
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
@@ -1554,8 +1555,8 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 		mi.set_instance_shader_parameter("store", urchin_slots(int(b["output_loads"])))
 	if b.has("fruit_units") and b.get("type", "") == "hunting_lodge":  # its cart: venison and pork apart
 		mi.set_instance_shader_parameter("store", lodge_slots(b["fruit_units"]))
-	if b.has("stock_loads") and b.get("type", "") in ["granary", "storehouse", "pier"]:
-		var order: Array = FOOD_ORDER if b["type"] == "granary" else (PIER_ORDER if b["type"] == "pier" else STOREHOUSE_ORDER)
+	if b.has("stock_loads") and b.get("type", "") in ["granary", "storehouse", "pier", "trading_post"]:
+		var order: Array = FOOD_ORDER if b["type"] == "granary" else (PIER_ORDER if b["type"] in ["pier", "trading_post"] else STOREHOUSE_ORDER)
 		mi.set_instance_shader_parameter("store", store_slots(b["stock_loads"], order))
 
 # A granary's 8 bins (doc 19: 8 slots x 4 loads; owner, 2026-11-28: every food visible from above, a fixed order):
@@ -1572,7 +1573,7 @@ const STOREHOUSE_ORDER := ["wheat", "olives", "grapes", "fleece", "olive_oil", "
 const STORE_GOODS := ["wheat", "carrots", "onions", "cheese", "fish", "urchins", "pork", "meat", "oranges", "olives",
 	"grapes", "fleece", "olive_oil", "wine", "marble", "wood", "bronze", "sculpture", "armor", "orichalc", "black_marble"]
 # The trade pier's 8 bays (tools/blender/bo_pier.py, docs/STYL-BUDOWLI.md ch. 53; data/trade.json: 32 loads, 8 slots
-# of 4, L-105): whatever its ship brought or waits for the next, food and goods alike; the foods first, then the goods.
+# of 4, L-105): whatever its ship brought or waits for the next, food and goods alike; the foods first, then the goods. The trading post (bo_trading.py, ch. 54) keeps its 8 bays the same way.
 const PIER_ORDER := STORE_GOODS
 
 # A farm's five plots (tools/blender/bo_farm.py; S-008, eZeus eFarmBase::getOverlays): 1 + 4 x the staff's share of

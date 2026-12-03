@@ -752,6 +752,15 @@ func _process(_d: float) -> bool:
 		and game._model_material("trade_ship").get_shader_parameter("loop_len") == 72, "the merchant ship, her far view, her sail in 72 frames")
 	check(game.BOAT_WALKERS.get("trade_ship", "") == "trade_ship" and game.BOAT_MIDDLE["trade_ship"] == 2.0
 		and "trade_ship" in game.WHOLE_BOATS, "the trade ship walker sails whole as her model, her middle on the 4 x 4 plot's")
+	# The trading post (ch. 54): three stories, each with its far view and ruin; the steelyard weighs in 240 frames; it
+	# does not turn (its yard and bays to the camera, as the storehouse); its bays as the pier's.
+	check(game.BUILDING_STORIES["trading_post"] == ["horse", "rugs", "kerykeion"], "the trading post's three stories")
+	for story in game.BUILDING_STORIES["trading_post"]:
+		var tpname: String = "trading_post_" + story
+		check(game._model(tpname) != null and game._model(tpname + "_lod1") != null and game._model(tpname + "_ruin") != null,
+			"trading post model, far view and ruin: " + tpname)
+		check(game._model_material(tpname).get_shader_parameter("loop_len") == 240, "the steelyard weighs in 240 frames: " + tpname)
+	check(not ("trading_post" in game.COAST_MODELS) and not ("trading_post" in game.DOOR_TO_ROAD), "the trading post does not turn")
 	# The water crossing (ch. 51): a model and a far view per length 1-8, no ruin (no risks); its name by its length,
 	# turned a quarter when it runs east-west; the large one's deck (bo_crossing.py deck_z) lifts the walkers on it.
 	for span in range(1, 9):

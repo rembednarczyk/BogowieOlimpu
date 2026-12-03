@@ -6842,6 +6842,117 @@
   "license": "własny (R-017)",
   "note": "statek handlowy na wodzie (spacerujący `trade_ship`): krągły kadłub smołowany pod linią wody, czerwona listwa, oczy na dziobie, rufa zawinięta do przodu, dwa wiosła sterowe, ładownia z amforami wina i oliwy oraz skrzyniami, maszt z szerokim żaglem wypełnianym wiatrem w pętli"
  },
+ "trading_post_horse.glb": {
+  "building": "trading_post",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "faktoria lądowa: brukowany plac, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, wózek ze skrzynią i wielki bezmian na ramie ważący ją w pętli pracy (przesuwnik wysuwa się po ramieniu, belka przechyla się i unosi skrzynię), osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu; historia: koń karawany: koń gniady pijący z kamiennego poidła"
+ },
+ "trading_post_horse_lod1.glb": {
+  "building": "trading_post",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "faktoria lądowa: brukowany plac, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, wózek ze skrzynią i wielki bezmian na ramie ważący ją w pętli pracy (przesuwnik wysuwa się po ramieniu, belka przechyla się i unosi skrzynię), osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu; historia: koń karawany: koń gniady pijący z kamiennego poidła"
+ },
+ "trading_post_horse_ruin.glb": {
+  "building": "trading_post",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, faktoria lądowa: brukowany plac, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, wózek ze skrzynią i wielki bezmian na ramie ważący ją w pętli pracy (przesuwnik wysuwa się po ramieniu, belka przechyla się i unosi skrzynię), osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu; historia: koń karawany: koń gniady pijący z kamiennego poidła"
+ },
+ "trading_post_kerykeion.glb": {
+  "building": "trading_post",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "faktoria lądowa: brukowany plac, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, wózek ze skrzynią i wielki bezmian na ramie ważący ją w pętli pracy (przesuwnik wysuwa się po ramieniu, belka przechyla się i unosi skrzynię), osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu; historia: ołtarzyk Hermesa: kamienny ołtarz z brązową czarą i brązowy kerykejon w kamiennej podstawie"
+ },
+ "trading_post_kerykeion_lod1.glb": {
+  "building": "trading_post",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "faktoria lądowa: brukowany plac, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, wózek ze skrzynią i wielki bezmian na ramie ważący ją w pętli pracy (przesuwnik wysuwa się po ramieniu, belka przechyla się i unosi skrzynię), osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu; historia: ołtarzyk Hermesa: kamienny ołtarz z brązową czarą i brązowy kerykejon w kamiennej podstawie"
+ },
+ "trading_post_kerykeion_ruin.glb": {
+  "building": "trading_post",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, faktoria lądowa: brukowany plac, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, wózek ze skrzynią i wielki bezmian na ramie ważący ją w pętli pracy (przesuwnik wysuwa się po ramieniu, belka przechyla się i unosi skrzynię), osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu; historia: ołtarzyk Hermesa: kamienny ołtarz z brązową czarą i brązowy kerykejon w kamiennej podstawie"
+ },
+ "trading_post_rugs.glb": {
+  "building": "trading_post",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "faktoria lądowa: brukowany plac, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, wózek ze skrzynią i wielki bezmian na ramie ważący ją w pętli pracy (przesuwnik wysuwa się po ramieniu, belka przechyla się i unosi skrzynię), osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu; historia: kobierce: trzy kobierce ze wschodu na drążku na słupkach, czwarty zwinięty u stóp"
+ },
+ "trading_post_rugs_lod1.glb": {
+  "building": "trading_post",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "faktoria lądowa: brukowany plac, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, wózek ze skrzynią i wielki bezmian na ramie ważący ją w pętli pracy (przesuwnik wysuwa się po ramieniu, belka przechyla się i unosi skrzynię), osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu; historia: kobierce: trzy kobierce ze wschodu na drążku na słupkach, czwarty zwinięty u stóp"
+ },
+ "trading_post_rugs_ruin.glb": {
+  "building": "trading_post",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, faktoria lądowa: brukowany plac, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, wózek ze skrzynią i wielki bezmian na ramie ważący ją w pętli pracy (przesuwnik wysuwa się po ramieniu, belka przechyla się i unosi skrzynię), osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu; historia: kobierce: trzy kobierce ze wschodu na drążku na słupkach, czwarty zwinięty u stóp"
+ },
  "trireme.glb": {
   "building": "trireme_wharf",
   "footprint": [
