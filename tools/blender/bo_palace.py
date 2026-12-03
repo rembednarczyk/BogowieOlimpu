@@ -614,6 +614,20 @@ def garden(b, rng):
 
 # --- the stories -----------------------------------------------------------------------------------------------
 
+def _grip():
+    """The founder's right fist and the wreath's frame (statue's local metres): the fist's middle, the wreath's
+    face (towards the city, a little to its right), its up and its side."""
+    import bo_hermes as HE
+    H = (0.35, 0.29, 1.865)
+    nL = HE._norm((0.3, 1.0, 0.12))
+    uL = HE._norm(HE._sub((0.0, 0.0, 1.0), tuple(nL[i] * nL[2] for i in range(3))))
+    sL = HE._cross(uL, nL)
+    return H, nL, uL, sL
+
+
+WREATH_GRIP = _grip()
+
+
 def bearded_head(x, y, z, s):
     """The founder's head (bo_hermes.head_radius, the classical face and curls) with a full beard grown on it: curls
     over the cheeks below the cheekbones, along the jaw and round the chin, fuller and longer under it, the lips
@@ -673,26 +687,57 @@ def statue(b, x, y, z, height=1.95, yaw=0.35):
     for side, fwd in ((-1, 0.15), (1, 0.07)):  # the feet under the hem, in sandals, the toes rounded
         c.ell((side * 0.09, fwd, 0.035), 0.045, 0.11, 0.033, ax=(1, 0, 0), ay=(0, 1, 0))
         c.ell((side * 0.09, fwd + 0.07, 0.03), 0.04, 0.04, 0.025)
-    # The body: the hips under the mantle, the waist, the chest broad and deep under the chiton, the pectorals,
-    # the shoulders square with the deltoids round them.
+    # The body: the hips under the mantle, the waist, the chest broad and deep, the shoulders square with the
+    # deltoids round them; all covered (owner 2026-12-03: "idź w togę z szarfą"): no muscle shows through the cloth.
     c.ell((0.0, 0.0, 1.0), 0.205, 0.16, 0.14)
     c.ell((0.0, 0.01, 1.14), 0.175, 0.14, 0.1)
-    c.ell((0.0, 0.01, 1.29), 0.19, 0.14, 0.17)
+    c.ell((0.0, 0.02, 1.29), 0.195, 0.15, 0.17)
     for sd in (-1, 1):
-        c.ell((sd * 0.08, 0.085, 1.34), 0.085, 0.05, 0.065)
         c.cap((0.0, -0.02, 1.48), (sd * 0.2, -0.01, 1.43), 0.07)
         c.ball((sd * 0.205, 0.0, 1.405), 0.075)
-    # The himation: its thick roll across the body from the right hip over the left shoulder, the cloth heaped on
-    # that shoulder and falling down the back, its edge round the hips; folds over the belly fanning from the
-    # shoulder.
-    roll = [(0.2, 0.06, 0.84), (0.13, 0.16, 0.98), (0.0, 0.18, 1.13), (-0.11, 0.15, 1.3), (-0.19, 0.06, 1.46)]
-    for a_, b_ in zip(roll, roll[1:]):
-        c.cap(a_, b_, 0.052)
-    c.ell((-0.17, 0.0, 1.43), 0.09, 0.11, 0.08)
-    c.cap((-0.17, -0.1, 1.42), (-0.12, -0.15, 0.95), 0.05)  # down the back
-    c.cap((-0.21, -0.03, 0.98), (0.21, -0.03, 0.86), 0.055)  # its edge round the hips at the back
-    for k in range(4):
-        c.cap((-0.15, 0.1 + 0.01 * k, 1.38 - 0.02 * k), (0.05 + 0.04 * k, 0.17, 0.96 - 0.05 * k), 0.019)
+    # The toga's sash (balteus): a broad flat band of folded cloth across the body from the right hip over the left
+    # shoulder and down the back, its two edges standing out as rolled hems; the cloth over it pulled out in
+    # a pouch at the chest (the umbo).
+    sash = [(0.205, 0.07, 0.85), (0.14, 0.17, 0.98), (0.03, 0.2, 1.12), (-0.08, 0.185, 1.26), (-0.16, 0.12, 1.39),
+            (-0.2, 0.0, 1.49), (-0.17, -0.12, 1.45), (-0.12, -0.17, 1.2)]
+
+    def outward(p_):
+        d = HE._norm((p_[0], p_[1] + 0.02, 0.25 if p_[2] > 1.4 else 0.0))
+        return d
+    fine = []  # the band's line through its points, smooth (Catmull-Rom), 5 steps a span: no scallops at its edges
+    for i_ in range(len(sash) - 1):
+        p0_, p1_, p2_, p3_ = sash[max(0, i_ - 1)], sash[i_], sash[i_ + 1], sash[min(len(sash) - 1, i_ + 2)]
+        for k in range(5):
+            q = k / 5
+            fine.append(tuple(0.5 * (2 * p1_[j] + (-p0_[j] + p2_[j]) * q + (2 * p0_[j] - 5 * p1_[j] + 4 * p2_[j] - p3_[j]) * q * q
+                                     + (-p0_[j] + 3 * p1_[j] - 3 * p2_[j] + p3_[j]) * q ** 3) for j in range(3)))
+    fine.append(sash[-1])
+    for a_, b_ in zip(fine, fine[1:]):
+        along = HE._norm(HE._sub(b_, a_))
+        out = outward(HE._lerp(a_, b_, 0.5))
+        cross = HE._norm(HE._cross(along, out))
+        half = HE._len(HE._sub(b_, a_)) / 2 + 0.012
+        c.ell(HE._lerp(a_, b_, 0.5), half, 0.026, 0.055, ax=along, ay=out)
+        for e in (-1, 1):  # its edges: a rolled hem (a groove beside it punched holes where it met the folds)
+            c.cap(HE._add(a_, cross, e * 0.052), HE._add(b_, cross, e * 0.052), 0.012)
+    c.ell((0.06, 0.2, 1.05), 0.07, 0.04, 0.06)  # the umbo pulled out over the sash
+    c.cap((-0.21, -0.03, 0.98), (0.21, -0.03, 0.86), 0.055)  # the mantle's edge round the hips at the back
+    # The tunic over the chest: its rounded neckline, folds sagging from the right shoulder down to the sash, and
+    # below the sash folds fanning over the belly to the right hip.
+    neck = []  # the neckline: one rolled hem dipping in a curve from shoulder to shoulder over the breastbone
+    for k in range(17):
+        a = math.radians(-80 + 160 * k / 16)
+        neck.append((0.085 * math.sin(a), 0.02 + 0.075 * math.cos(a), 1.475 - 0.04 * math.cos(a) ** 2))
+    for a_, b_ in zip(neck, neck[1:]):
+        c.cap(a_, b_, 0.011)
+    for k in range(3):  # from the right shoulder and the neck, sagging, to the sash
+        top = (0.06 + 0.04 * k, 0.11 - 0.01 * k, 1.4 - 0.01 * k)
+        low = (-0.07 + 0.05 * k, 0.185, 1.27 - 0.045 * k)
+        mid = HE._add(HE._lerp(top, low, 0.5), (0.0, -0.012, -0.015))  # sagging, set into the cloth
+        c.cap(HE._add(top, (0.0, -0.01, 0.0)), mid, 0.009)
+        c.cap(mid, HE._add(low, (0.0, -0.012, 0.0)), 0.009)
+    for k in range(4):  # below the sash, over the belly
+        c.cap((-0.12 + 0.03 * k, 0.158, 1.2 - 0.04 * k), (0.12 + 0.02 * k, 0.158, 0.92 - 0.02 * k), 0.011)
     # The left arm bent in the mantle, the hand at the waist round the scroll; the cloth from the forearm hanging
     # in a heavy fall to the knee with its folds.
     shL, elL, wrL = (-0.21, 0.0, 1.42), (-0.26, 0.03, 1.13), (-0.12, 0.2, 1.07)
@@ -712,8 +757,17 @@ def statue(b, x, y, z, height=1.95, yaw=0.35):
     c.ell(HE._lerp(shR, elR, 0.5), 0.07, 0.068, 0.1, ax=(1, 0, 0), ay=(0, 1, 0))
     HE._limb(c, elR, wrR, 0.045, 0.031)
     c.ball(elR, 0.045)
-    c.ell((0.345, 0.285, 1.855), 0.03, 0.036, 0.05, ax=(1, 0, 0), ay=(0, 0.4, 1))  # the hand
-    c.cap((0.32, 0.29, 1.84), (0.325, 0.305, 1.88), 0.012)  # its thumb
+    # The hand closed round the wreath's lower edge (owner 2026-12-03: "niech chwyta ten dysk bo na razie
+    # lewituje"): the fist, four fingers wrapped over the ring from behind, the thumb round it from the front.
+    H, nL, uL, sL = WREATH_GRIP
+    c.ell(HE._add(H, nL, -0.012), 0.04, 0.034, 0.046, ax=sL, ay=nL)
+    for o in (-0.024, -0.008, 0.008, 0.024):
+        k1 = HE._add(HE._add(HE._add(H, nL, -0.022), uL, 0.016), sL, o)
+        k2 = HE._add(HE._add(HE._add(H, nL, 0.018), uL, 0.018), sL, o)
+        k3 = HE._add(HE._add(HE._add(H, nL, 0.024), uL, -0.012), sL, o)
+        c.cap(k1, k2, 0.0115)
+        c.cap(k2, k3, 0.0105)
+    c.cap(HE._add(HE._add(H, sL, -0.035), nL, 0.0), HE._add(HE._add(HE._add(H, sL, -0.02), nL, 0.022), uL, 0.008), 0.012)
     # The neck (the beard is the head's: bearded_head).
     c.cap((0.0, -0.01, 1.46), (0.0, 0.015, 1.61), 0.063)
     c.surface(b, "bronze", 0.42, resolution=0.012, target_tris=16000)
@@ -731,15 +785,18 @@ def statue(b, x, y, z, height=1.95, yaw=0.35):
     K.revolve(b, p0, HE._norm(tuple(p1[i_] - p0[i_] for i_ in range(3))),
               [(0.034 * s, 0.0), (0.036 * s, 0.006), (0.03 * s, 0.012), (0.03 * s, L - 0.012), (0.036 * s, L - 0.006),
                (0.034 * s, L), (0.0, L)], "bronze", sides=16, stage=0.93, tint=0.55)
-    wc = fr((0.335, 0.31, 1.95))
-    ax = HE._norm(fr.vec((0.0, 0.35, 1.0)))
-    sideax = fr.vec((1.0, 0.0, 0.0))
-    upax = HE._cross(ax, sideax)
-    ring = [tuple(wc[i] + 0.1 * s * (math.cos(a) * sideax[i] + math.sin(a) * upax[i]) for i in range(3)) for a in
-            [2 * math.pi * k / 20 for k in range(21)]]
+    H, nL, uL, sL = WREATH_GRIP  # the wreath upright, facing the city, its lower edge through the fist
+    R = 0.1
+    cL = HE._add(H, uL, R)
+    ax = HE._norm(fr.vec(nL))
+    ring_l = [HE._add(HE._add(cL, sL, R * math.cos(a)), uL, R * math.sin(a)) for a in [2 * math.pi * k / 24 for k in range(25)]]
+    ring = [fr(p_) for p_ in ring_l]
     b.tube_path(_T(ring), t(0.008 * s), "gilt_bronze", sides=5, stage=0.94, caps=False)
-    for k in range(20):
-        a = 2 * math.pi * k / 20
+    sideax, upax = HE._norm(fr.vec(sL)), HE._norm(fr.vec(uL))
+    for k in range(24):
+        a = 2 * math.pi * k / 24
+        if abs(((a + math.pi / 2 + math.pi) % (2 * math.pi)) - math.pi) < 0.55:
+            continue  # the fist holds it there: no leaves
         p0 = ring[k]
         rad = tuple(math.cos(a) * sideax[i] + math.sin(a) * upax[i] for i in range(3))
         tan = tuple(-math.sin(a) * sideax[i] + math.cos(a) * upax[i] for i in range(3))
@@ -788,7 +845,7 @@ def story(b, rng, name, field):
     """The south-east of the forecourt (x 13.6-15.6, y 10.4-11.6), and for two stories the hall's pediment."""
     sx, sy = STORY
     if name == "founder":  # a bronze statue of the founder on a marble pedestal, a stele with his name beside it
-        b.prop("founder", t(sx - 0.55), t(sy - 0.55), t(0.11), t(sx + 0.55), t(sy + 0.55), t(3.55))
+        b.prop("founder", t(sx - 0.62), t(sy - 0.62), t(0.11), t(sx + 0.62), t(sy + 0.62), t(3.8))
         b.cbox(t(sx - 0.5), t(sy - 0.5), t(0.11), t(1.0), t(1.0), t(0.2), t(0.02), "marble", stage=0.9, tint=0.55)
         b.cbox(t(sx - 0.4), t(sy - 0.4), t(0.31), t(0.8), t(0.8), t(0.85), t(0.02), "marble", stage=0.9, tint=0.65)
         b.cbox(t(sx - 0.47), t(sy - 0.47), t(1.16), t(0.94), t(0.94), t(0.1), t(0.02), "marble", stage=0.9, tint=0.6)
