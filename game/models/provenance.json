@@ -6182,6 +6182,154 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, magazyn: osiem otwartych przegród z towarem widocznym z góry, kantor z dachem z patyny w tylnym narożniku; historia: drewniany: kantor z desek, płoty między przegrodami, waga przy drzwiach"
  },
+ "tax_office.glb": {
+  "building": "tax_office",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "urząd podatkowy: mały dom z niebieskoszarych ciosów pod dachówką łupkową, frontem jak świątynka: przedsionek między przedłużonymi ścianami, dwie jońskie kolumny, belka z meandrem, brązowa moneta we frontonie, złocone akroteria; pod przedsionkiem stół z tabliczkami woskowymi; na podwórzu waga belkowa ważąca monety w pętli pracy i otwarta skrzynia z monetami"
+ },
+ "tax_office_abacus.glb": {
+  "building": "tax_office",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "urząd podatkowy: mały dom z niebieskoszarych ciosów pod dachówką łupkową, frontem jak świątynka: przedsionek między przedłużonymi ścianami, dwie jońskie kolumny, belka z meandrem, brązowa moneta we frontonie, złocone akroteria; pod przedsionkiem stół z tabliczkami woskowymi; na podwórzu waga belkowa ważąca monety w pętli pracy i otwarta skrzynia z monetami; historia: liczydło: kamienny stół rachunkowy z liniami i kamykami, miska żetonów"
+ },
+ "tax_office_abacus_lod1.glb": {
+  "building": "tax_office",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "urząd podatkowy: mały dom z niebieskoszarych ciosów pod dachówką łupkową, frontem jak świątynka: przedsionek między przedłużonymi ścianami, dwie jońskie kolumny, belka z meandrem, brązowa moneta we frontonie, złocone akroteria; pod przedsionkiem stół z tabliczkami woskowymi; na podwórzu waga belkowa ważąca monety w pętli pracy i otwarta skrzynia z monetami; historia: liczydło: kamienny stół rachunkowy z liniami i kamykami, miska żetonów"
+ },
+ "tax_office_abacus_ruin.glb": {
+  "building": "tax_office",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, urząd podatkowy: mały dom z niebieskoszarych ciosów pod dachówką łupkową, frontem jak świątynka: przedsionek między przedłużonymi ścianami, dwie jońskie kolumny, belka z meandrem, brązowa moneta we frontonie, złocone akroteria; pod przedsionkiem stół z tabliczkami woskowymi; na podwórzu waga belkowa ważąca monety w pętli pracy i otwarta skrzynia z monetami; historia: liczydło: kamienny stół rachunkowy z liniami i kamykami, miska żetonów"
+ },
+ "tax_office_boards.glb": {
+  "building": "tax_office",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "urząd podatkowy: mały dom z niebieskoszarych ciosów pod dachówką łupkową, frontem jak świątynka: przedsionek między przedłużonymi ścianami, dwie jońskie kolumny, belka z meandrem, brązowa moneta we frontonie, złocone akroteria; pod przedsionkiem stół z tabliczkami woskowymi; na podwórzu waga belkowa ważąca monety w pętli pracy i otwarta skrzynia z monetami; historia: tablice: bielone deski z rejestrem domów pod daszkiem z deski"
+ },
+ "tax_office_boards_lod1.glb": {
+  "building": "tax_office",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "urząd podatkowy: mały dom z niebieskoszarych ciosów pod dachówką łupkową, frontem jak świątynka: przedsionek między przedłużonymi ścianami, dwie jońskie kolumny, belka z meandrem, brązowa moneta we frontonie, złocone akroteria; pod przedsionkiem stół z tabliczkami woskowymi; na podwórzu waga belkowa ważąca monety w pętli pracy i otwarta skrzynia z monetami; historia: tablice: bielone deski z rejestrem domów pod daszkiem z deski"
+ },
+ "tax_office_boards_ruin.glb": {
+  "building": "tax_office",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, urząd podatkowy: mały dom z niebieskoszarych ciosów pod dachówką łupkową, frontem jak świątynka: przedsionek między przedłużonymi ścianami, dwie jońskie kolumny, belka z meandrem, brązowa moneta we frontonie, złocone akroteria; pod przedsionkiem stół z tabliczkami woskowymi; na podwórzu waga belkowa ważąca monety w pętli pracy i otwarta skrzynia z monetami; historia: tablice: bielone deski z rejestrem domów pod daszkiem z deski"
+ },
+ "tax_office_lod1.glb": {
+  "building": "tax_office",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "urząd podatkowy: mały dom z niebieskoszarych ciosów pod dachówką łupkową, frontem jak świątynka: przedsionek między przedłużonymi ścianami, dwie jońskie kolumny, belka z meandrem, brązowa moneta we frontonie, złocone akroteria; pod przedsionkiem stół z tabliczkami woskowymi; na podwórzu waga belkowa ważąca monety w pętli pracy i otwarta skrzynia z monetami"
+ },
+ "tax_office_plouton.glb": {
+  "building": "tax_office",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "urząd podatkowy: mały dom z niebieskoszarych ciosów pod dachówką łupkową, frontem jak świątynka: przedsionek między przedłużonymi ścianami, dwie jońskie kolumny, belka z meandrem, brązowa moneta we frontonie, złocone akroteria; pod przedsionkiem stół z tabliczkami woskowymi; na podwórzu waga belkowa ważąca monety w pętli pracy i otwarta skrzynia z monetami; historia: ołtarzyk Hadesa-Plutona: ołtarz z brązowym rogiem obfitości, z którego sypią się monety, cyprys"
+ },
+ "tax_office_plouton_lod1.glb": {
+  "building": "tax_office",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "urząd podatkowy: mały dom z niebieskoszarych ciosów pod dachówką łupkową, frontem jak świątynka: przedsionek między przedłużonymi ścianami, dwie jońskie kolumny, belka z meandrem, brązowa moneta we frontonie, złocone akroteria; pod przedsionkiem stół z tabliczkami woskowymi; na podwórzu waga belkowa ważąca monety w pętli pracy i otwarta skrzynia z monetami; historia: ołtarzyk Hadesa-Plutona: ołtarz z brązowym rogiem obfitości, z którego sypią się monety, cyprys"
+ },
+ "tax_office_plouton_ruin.glb": {
+  "building": "tax_office",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, urząd podatkowy: mały dom z niebieskoszarych ciosów pod dachówką łupkową, frontem jak świątynka: przedsionek między przedłużonymi ścianami, dwie jońskie kolumny, belka z meandrem, brązowa moneta we frontonie, złocone akroteria; pod przedsionkiem stół z tabliczkami woskowymi; na podwórzu waga belkowa ważąca monety w pętli pracy i otwarta skrzynia z monetami; historia: ołtarzyk Hadesa-Plutona: ołtarz z brązowym rogiem obfitości, z którego sypią się monety, cyprys"
+ },
+ "tax_office_ruin.glb": {
+  "building": "tax_office",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, urząd podatkowy: mały dom z niebieskoszarych ciosów pod dachówką łupkową, frontem jak świątynka: przedsionek między przedłużonymi ścianami, dwie jońskie kolumny, belka z meandrem, brązowa moneta we frontonie, złocone akroteria; pod przedsionkiem stół z tabliczkami woskowymi; na podwórzu waga belkowa ważąca monety w pętli pracy i otwarta skrzynia z monetami"
+ },
  "timber_mill.glb": {
   "building": "timber_mill",
   "footprint": [

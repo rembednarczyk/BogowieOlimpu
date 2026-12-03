@@ -194,44 +194,46 @@ def forecourt(b, rng):
 
 def ionic(b, x, y, z, h, r, rng, group="porch"):
     """An Ionic column of marble: a base of two tori, a fluted shaft with a little swelling, a gilt ring at its neck,
-    the capital with its two volutes front and back joined by their bolsters, the abacus."""
+    the capital with its two volutes front and back joined by their bolsters, the abacus. Its mouldings scale with
+    the radius (the palace's 0.28 m: k = 1; the tax office's porch, ch. 50, smaller)."""
+    k = r / 0.28
     b.solid("column", t(x - r * 1.5), t(y - r * 1.5), t(z), t(x + r * 1.5), t(y + r * 1.5), t(z + h), block=group)
-    cap = 0.42  # the capital's height
+    cap = 0.42 * k  # the capital's height
     if not b.detail:
-        b.lathe(t(x), t(y), t(z), [(t(r * 1.4), 0), (t(r * 1.4), t(0.2)), (t(r), t(0.22)), (t(r * 0.86), t(h - cap)),
-                                   (t(r * 1.0), t(h - 0.12)), (t(0.0), t(h - 0.12))], "marble", sides=12, stage=0.4, tint=0.6)
-        b.box(t(x - r * 1.5), t(y - r * 1.1), t(z + h - 0.3), t(r * 3.0), t(r * 2.2), t(0.18), "marble", stage=0.42)
-        b.box(t(x - r * 1.3), t(y - r * 1.3), t(z + h - 0.12), t(r * 2.6), t(r * 2.6), t(0.12), "marble", stage=0.44)
+        b.lathe(t(x), t(y), t(z), [(t(r * 1.4), 0), (t(r * 1.4), t(0.2 * k)), (t(r), t(0.22 * k)), (t(r * 0.86), t(h - cap)),
+                                   (t(r * 1.0), t(h - 0.12 * k)), (t(0.0), t(h - 0.12 * k))], "marble", sides=12, stage=0.4, tint=0.6)
+        b.box(t(x - r * 1.5), t(y - r * 1.1), t(z + h - 0.3 * k), t(r * 3.0), t(r * 2.2), t(0.18 * k), "marble", stage=0.42)
+        b.box(t(x - r * 1.3), t(y - r * 1.3), t(z + h - 0.12 * k), t(r * 2.6), t(r * 2.6), t(0.12 * k), "marble", stage=0.44)
         return
-    b.lathe(t(x), t(y), t(z), [(t(r * 1.45), 0), (t(r * 1.45), t(0.06)), (t(r * 1.32), t(0.12)), (t(r * 1.2), t(0.14)),
-                               (t(r * 1.3), t(0.19)), (t(r * 1.08), t(0.24)), (t(r), t(0.26))], "marble", sides=32,
+    b.lathe(t(x), t(y), t(z), [(t(r * 1.45), 0), (t(r * 1.45), t(0.06 * k)), (t(r * 1.32), t(0.12 * k)), (t(r * 1.2), t(0.14 * k)),
+                               (t(r * 1.3), t(0.19 * k)), (t(r * 1.08), t(0.24 * k)), (t(r), t(0.26 * k))], "marble", sides=32,
             stage=0.38, tint=0.6)
-    z0, z1 = z + 0.26, z + h - cap
+    z0, z1 = z + 0.26 * k, z + h - cap
     shaft = [(t(r * (1.0 - 0.14 * f + 0.04 * math.sin(math.pi * f))), t(z1 - z0) * f) for f in [i / 10 for i in range(11)]]
     b.lathe(t(x), t(y), t(z0), shaft, "marble", sides=48, stage=0.4, tint=rng.uniform(0.55, 0.7),
             shape=lambda a: 1.0 - 0.05 * abs(math.sin(12 * a)))  # 24 flutes
     rn = r * 0.86
-    b.lathe(t(x), t(y), t(z1), [(t(rn), 0), (t(rn + 0.02), t(0.02)), (t(rn + 0.02), t(0.06)), (t(rn), t(0.08))], "gilt_bronze",
-            sides=24, stage=0.42, tint=0.55)  # the necking ring
-    b.lathe(t(x), t(y), t(z1 + 0.08), [(t(rn), 0), (t(r * 1.12), t(0.06)), (t(r * 1.2), t(0.12)), (t(r * 1.05), t(0.16))],
+    b.lathe(t(x), t(y), t(z1), [(t(rn), 0), (t(rn + 0.02 * k), t(0.02 * k)), (t(rn + 0.02 * k), t(0.06 * k)), (t(rn), t(0.08 * k))],
+            "gilt_bronze", sides=24, stage=0.42, tint=0.55)  # the necking ring
+    b.lathe(t(x), t(y), t(z1 + 0.08 * k), [(t(rn), 0), (t(r * 1.12), t(0.06 * k)), (t(r * 1.2), t(0.12 * k)), (t(r * 1.05), t(0.16 * k))],
             "marble", sides=32, stage=0.42, tint=0.6)  # the echinus (egg moulding)
-    vz = z + h - 0.24  # the volutes' eyes
+    vz = z + h - 0.24 * k  # the volutes' eyes
     for side in (-1, 1):  # the bolsters along y, each ending in a volute on the front and the back
         cxv = x + side * r * 1.08
-        b.log((t(cxv), t(y - r * 0.95), t(vz + 0.04)), (t(cxv), t(y + r * 0.95), t(vz + 0.04)), t(0.11), sides=14,
-              stage=0.43, tint=0.6)
+        b.tube_path(_T([(cxv, y - r * 0.95, vz + 0.04 * k), (cxv, y + r * 0.95, vz + 0.04 * k)]), t(0.11 * k), "marble",
+                    sides=14, stage=0.43, tint=0.6)  # the bolster of marble (b.log gave it bark till 2026-12-03)
         for face in (-1, 1):
             yy = y + face * r * 0.97
             pts = []
             for i in range(29):  # 2.2 turns curling in, from the abacus out and down round the eye
                 u = i / 28
                 a = math.pi / 2 + side * 2 * math.pi * 2.2 * u
-                rr = 0.15 * (1 - u) + 0.03
-                pts.append((cxv + side * 0.02 + rr * math.cos(a) * -side, yy + face * 0.012, vz + rr * math.sin(a)))
-            b.tube_path(_T(pts), t(0.018), "marble", sides=6, stage=0.43, caps=False)
-            b.lathe(t(cxv), t(yy), t(vz - 0.025), [(t(0.0), 0), (t(0.03), t(0.01)), (t(0.03), t(0.04)), (t(0.0), t(0.05))],
-                    "gilt_bronze", sides=8, stage=0.44)  # the volute's eye, gilt (lying on its own face)
-    b.cbox(t(x - r * 1.3), t(y - r * 1.3), t(z + h - 0.1), t(r * 2.6), t(r * 2.6), t(0.1), t(0.015), "marble", stage=0.44,
+                rr = (0.15 * (1 - u) + 0.03) * k
+                pts.append((cxv + side * 0.02 * k + rr * math.cos(a) * -side, yy + face * 0.012 * k, vz + rr * math.sin(a)))
+            b.tube_path(_T(pts), t(0.018 * k), "marble", sides=6, stage=0.43, caps=False)
+            b.lathe(t(cxv), t(yy), t(vz - 0.025 * k), [(t(0.0), 0), (t(0.03 * k), t(0.01 * k)), (t(0.03 * k), t(0.04 * k)),
+                                                       (t(0.0), t(0.05 * k))], "gilt_bronze", sides=8, stage=0.44)  # the volute's eye, gilt
+    b.cbox(t(x - r * 1.3), t(y - r * 1.3), t(z + h - 0.1 * k), t(r * 2.6), t(r * 2.6), t(0.1 * k), t(0.015 * k), "marble", stage=0.44,
            tint=0.65)  # the abacus
 
 

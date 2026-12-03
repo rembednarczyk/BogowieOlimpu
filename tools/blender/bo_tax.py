@@ -184,7 +184,8 @@ def balance(b, rng):
     for k, px in enumerate(POSTS):
         b.prop("balance post %d" % k, t(px - 0.04), t(by - 0.05), 0, t(px + 0.04), t(by + 0.05), t(top))
         b.box(t(px - 0.04), t(by - 0.04), 0, t(0.08), t(0.08), t(top), "wood", stage=0.6, tint=0.45)
-        b.box(t(px - 0.09), t(by - 0.12), 0, t(0.18), t(0.24), t(0.06), "wood", stage=0.58, tint=0.35)  # its foot
+        b.box(t(px - 0.09), t(by - 0.12), 0, t(0.18), t(0.24), t(0.08), "wood", stage=0.58, tint=0.35)  # its foot (a
+        # board at least as thick as wood, 7 cm: thinner, Builder thickens it into the ground)
     b.prop("balance bar", t(POSTS[0] + 0.04), t(by - 0.05), t(top - 0.1), t(POSTS[1] - 0.04), t(by + 0.05), t(top))
     b.box(t(POSTS[0] - 0.06), t(by - 0.04), t(top - 0.09), t(POSTS[1] - POSTS[0] + 0.12), t(0.08), t(0.09), "wood",
           stage=0.62, tint=0.5)

@@ -934,7 +934,7 @@ func _process(_d: float) -> bool:
 			want |= (1 << g) if b["house_goods"][g] > 0 else 0
 		goods_ok = goods_ok and int((node.get_node("Model") as MeshInstance3D).get_instance_shader_parameter("goods")) == want
 	check(goods_ok, "every house shows the goods it holds")
-	check(game._model("granary") != null and game._model("tax_office") == null, "a granary has a model, the tax office keeps its box")
+	check(game._model("granary") != null and game._model("gymnasium") == null, "a granary has a model, the gymnasium keeps its box")
 	# Two views of a house: the far one at the start, brick by brick once the camera comes close.
 	var house_node: Node3D = null
 	for id in game.building_nodes:
