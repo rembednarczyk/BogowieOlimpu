@@ -6010,6 +6010,30 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, tartak: chata z tynkowanej cegły pod brązową dachówką, kłody od drwali na legarach (dwie na kurs, do trzech kursów), kłoda na wysokich kozłach rozpiłowywana na deski piłą ramową w pętli pracy, wióry i trociny pod nią; tarcica na wóz w stosach na krzyż według zapasu, drewno opałowe i pieniek z siekierą; historia: koło: koło wozu złożone na pniu u kołodzieja, zapasowe szprychy obok"
  },
+ "trireme.glb": {
+  "building": "trireme_wharf",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "triera na wodzie (spacerujący `trireme`): gotowa triera z postawionymi żaglami, wiosła w wodzie, wiosłowanie w pętli"
+ },
+ "trireme_lod1.glb": {
+  "building": "trireme_wharf",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "triera na wodzie (spacerujący `trireme`): gotowa triera z postawionymi żaglami, wiosła w wodzie, wiosłowanie w pętli"
+ },
  "trireme_wharf.glb": {
   "building": "trireme_wharf",
   "footprint": [

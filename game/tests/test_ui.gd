@@ -656,6 +656,10 @@ func _process(_d: float) -> bool:
 			"trireme wharf model, far view and ruin: " + twname)
 		check(game._model_material(twname).get_shader_parameter("loop_len") == 144, "the plank is hoisted in 144 frames: " + twname)
 	check("trireme_wharf" in game.COAST_MODELS and not ("trireme_wharf" in game.DOOR_TO_ROAD), "the wharf turns to the water")
+	check(game._model("trireme") != null and game._model("trireme_lod1") != null, "the trireme on the water and her far view")
+	check(game._model_material("trireme").get_shader_parameter("loop_len") == 48, "her oars pull in 48 frames")
+	check(game.BOAT_WALKERS.get("trireme", "") == "trireme" and game.BOAT_MIDDLE["trireme"] == 1.5,
+		"the trireme walker sails as her model, her middle on the 3 x 3 plot's")
 	var arm_cu: int = (game.STORE_GOODS.find("armor") + 1) * 5
 	check(game.wharf_slots({"wood": 4, "armor": 4}, 0, 0.0) == Vector4((wood_cu + 4) | ((arm_cu + 4) << 8), 0, 0, 0),
 		"all in, not begun: four stacks of timber, four loads of armour, an empty slip")

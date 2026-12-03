@@ -83,6 +83,22 @@ def _place(b, before):
         v.co = m @ v.co
 
 
+SEA_LINE = ZK + 0.15  # her waterline at sea, in her frame: the ram's top awash (a trireme rowed low in the water)
+SEA_OAR_TIP = 1.2  # how far out her oars reach at sea (m from her middle line)
+SEA_C = 3.0  # at sea her middle on the 3 x 3 plot (as the wharf's; boot.gd BOAT_WALKERS)
+SEA_X0 = SEA_C - LEN / 2 - 0.15  # her stern post's x (the ram reaches as far past her bow)
+SEA_DZ = WATER - SEA_LINE
+ROW_PERIOD = 2.0  # a stroke of her oars (s)
+
+
+def _place_sea(b, before):
+    """Moves what was built since `before` from her frame onto the water: her bow east (the walker's +x)."""
+    from mathutils import Matrix, Vector
+    m = Matrix.Translation(Vector((t(SEA_X0), -t(SEA_C), t(SEA_DZ))))
+    for v in [v for v in b.bm.verts if v not in before]:
+        v.co = m @ v.co
+
+
 def _f(y):  # plot y on the slip to f along her
     return (STERN_Y - y) / LEN
 
@@ -167,7 +183,7 @@ def _bow_edge(f):  # the depth (s, 0 gunwale - 1 keel) of the ochre strake over 
 
 
 @makes("cloth")
-def ship(b, rng, furled=True):
+def ship(b, rng, furled=True, sea=False):
     """The finished trireme on the slip (slot 3), after the owner's photograph of a model trireme (2026-12-02): her
     bottom payed with pitch (black), her topsides in ochre strakes with a green wale, the bow green with a great
     eye; the bronze ram of three fins with a small ram over it; the outrigger box along each side with its oars out
@@ -288,13 +304,15 @@ def ship(b, rng, furled=True):
     # Her oars out of the outrigger (the upper row) and of the ports below it (the lower row), blades down.
     for side in (-1, 1):
         for row, (n_, root_out, root_dz, tip_z) in enumerate(((14, 0.1, -0.12, 0.44), (13, 0.0, -0.24, 0.34))
-                                                              if b.detail else ((5, 0.1, -0.12, 0.4),)):
+                                                              if b.detail else ((14 if sea else 5, 0.1, -0.12, 0.4),)):
+            b.loop = (1 if side < 0 else 2) if sea and b.detail else None  # at sea: each side's oars pull together
             for k in range(n_):
                 f = OAR_F[0] + (OAR_F[1] - OAR_F[0]) * (k + 0.5 * row) / (n_ - 1 + 0.5 * row)
                 root = (LEN * f, side * (_half(f) + root_out - 0.02), _top(f) + root_dz)
-                tip = (LEN * f - 0.3, side * (OAR_TIP - 0.05 * row), tip_z)
-                b.log(_T([root])[0], _T([tip])[0], t(0.011 if b.detail else 0.02), sides=4 if b.detail else 3,
-                      stage=0.96, tint=0.55)
+                tip = ((LEN * f - 0.05, side * (SEA_OAR_TIP - 0.06 * row), SEA_LINE - 0.07) if sea else
+                       (LEN * f - 0.3, side * (OAR_TIP - 0.05 * row), tip_z))
+                b.log(_T([root])[0], _T([tip])[0], t(0.011 if b.detail else 0.016 if sea else 0.02),
+                      sides=4 if b.detail else 3, stage=0.96, tint=0.55)
                 if b.detail:  # its blade, along the shaft's last span: widening, then rounded, pressed flat
                     p = tuple(root[c] + (tip[c] - root[c]) * 0.74 for c in range(3))
                     q = tuple(root[c] + (tip[c] - root[c]) * 0.96 for c in range(3))
@@ -306,6 +324,13 @@ def ship(b, rng, furled=True):
                     if row == 1:  # the lower oars' leather sleeves at the ports, dark with tallow
                         e = tuple(root[c_] + (tip[c_] - root[c_]) * 0.07 for c_ in range(3))
                         limb(b, [root, e], [0.024, 0.014], "dark_wood", fine=False)
+        if sea and not b.detail:  # far off, her blades in a row seen end on: one board across her side
+            f = (OAR_F[0] + OAR_F[1]) / 2
+            r_ = (LEN * f, side * (_half(f) + 0.08), _top(f) - 0.12)
+            tp = (LEN * f - 0.05, side * SEA_OAR_TIP, SEA_LINE - 0.07)
+            at = [tuple(r_[c] + (tp[c] - r_[c]) * u for c in range(3)) for u in (0.74, 1.0)]
+            _sheet(b, [[(p[0], -p[1], p[2] + dz) for p in at] for dz in (0.035, -0.035)], ["wood"], tint=0.6)
+    b.loop = None
     # Two steering oars at her stern quarters, slanting down and aft.
     for side in (-1, 1):
         f = 0.12
@@ -466,7 +491,40 @@ def ship(b, rng, furled=True):
                              (LEN * fsh, side * (_half(fsh) + 0.05), _top(fsh) + 0.13)))
         for a, c in rope:
             b.tube_path(_T([a, c]), t(0.005), "rope", sides=4, stage=0.97)
-    _place(b, before)
+    (_place_sea if sea else _place)(b, before)
+
+
+def trireme_at_sea(b, rng):
+    """The trireme on the water (the `trireme` walker, boot.gd BOAT_WALKERS): the finished ship with her sails set
+    and her oars out in the water, her bow east, her middle on the plot's middle. Her work loop is her rowing:
+    each side's oars (groups 1 and 2) dip at the bow end, pull aft through the water, rise and swing forward."""
+    from mathutils import Matrix, Vector
+    b.water_north = 0.0  # she lies within the plot
+    x0, x1 = SEA_X0 - 0.4, SEA_X0 + LEN + 0.35
+    zb, zd = WATER - 0.25, SEA_DZ + 1.5
+    b.prop("trireme", t(x0), t(SEA_C - 0.72), t(zb), t(x1), t(SEA_C + 0.72), t(zd))
+    b.prop("trireme rig", t(x0), t(SEA_C - 0.95), t(zd), t(x1 + 0.2), t(SEA_C + 0.95), t(SEA_DZ + 3.0))
+    o0, o1 = SEA_X0 + LEN * OAR_F[0] - 0.25, SEA_X0 + LEN * OAR_F[1] + 0.2
+    for side in (-1, 1):
+        y0, y1 = sorted((SEA_C + side * 0.72, SEA_C + side * (SEA_OAR_TIP + 0.06)))
+        b.prop("trireme oars %d" % side, t(o0), t(y0), t(zb), t(o1), t(y1), t(zd))
+    ship(b, rng, furled=False, sea=True)
+    if not b.detail:
+        return
+
+    def pose(time):
+        a = 2 * math.pi * time / ROW_PERIOD
+        out = {}
+        for g, side in ((1, -1), (2, 1)):
+            # the tholes' line along her side (Blender y is the plot's -y: her side -1 lies at plot y SEA_C + 0.43)
+            pivot = Vector((0.0, -t(SEA_C - side * 0.43), t(SEA_DZ + _top(0.5) - 0.15)))
+            lift = math.radians(9) * max(0.0, -math.sin(a)) ** 0.8  # out of the water on the way forward
+            sweep = 0.11 * math.cos(a)  # forward at the catch, aft at the finish
+            out[g] = (Matrix.Translation(Vector((t(sweep), 0.0, 0.0))) @ Matrix.Translation(pivot) @
+                      Matrix.Rotation(side * lift, 4, "X") @ Matrix.Translation(-pivot))
+        return out
+    b.loop_anim = (ROW_PERIOD, pose)
+    b.loop_allow = ("trireme", "trireme oars -1", "trireme oars 1")
 
 
 def shores(b, rng):

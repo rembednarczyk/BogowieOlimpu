@@ -364,6 +364,25 @@ func _build_view() -> void:
 			if k < 3:
 				m2.set_instance_shader_parameter("store", node.wharf_slots({"wood": 4 if k == 1 else 4, "armor": 4 if k != 1 else 1},
 					1 if k == 1 else 0, 0.0 if k == 1 else 0.9))
+		# a patch of sea for her, over the showcase's meadow (the water tiles' colour); she and it raised by the
+		# water's depth under the ground (0.15), so her waterline lies on it as on a water tile
+		var pool := MeshInstance3D.new()
+		var pool_box := BoxMesh.new()
+		pool_box.size = Vector3(13.0, 0.1, 3.6)
+		var pool_mat := StandardMaterial3D.new()
+		pool_mat.albedo_color = node.TERRAIN_COLORS["water"]
+		pool_box.material = pool_mat
+		pool.mesh = pool_box
+		pool.position = Vector3(1 + 6.5, -0.04, 51.5)
+		node.add_child(pool)
+		for k in 2:  # the trireme on the water (the `trireme` walker), rowing; her far view
+			var sea := MeshInstance3D.new()
+			sea.mesh = node._model("trireme" + ["", "_lod1"][k])
+			sea.material_override = node._model_material("trireme")
+			sea.position = Vector3(1 + k * 6.0, 0.15, 50)
+			node.add_child(sea)
+			sea.set_instance_shader_parameter("build", 1.0)
+			sea.set_instance_shader_parameter("working", 1.0)
 		if zoom == 0.0:
 			node.cam_target = Vector3(8.0, 0, 45.0)
 			node.cam.size = 18.0

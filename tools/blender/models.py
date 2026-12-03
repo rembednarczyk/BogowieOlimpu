@@ -1457,6 +1457,11 @@ for _story, _note in _FI.URCHIN_STORIES.items():
                                        "urchin_quay", MODELS["urchin_quay"][2] + "; historia: " + _note)
 
 
+@model("trireme", "trireme_wharf", "triera na wodzie (spacerujący `trireme`): gotowa triera z postawionymi żaglami, wiosła w wodzie, wiosłowanie w pętli")
+def trireme(b, rng):
+    _WH.trireme_at_sea(b, rng)
+
+
 @model("fishery_boat", "fishery", "łódź rybacka na połowie (spacerujący rybak): kadłub, maszt z reją, żagiel rozwijany pasami i wypełniany wiatrem w pętli")
 def fishery_boat(b, rng):
     _FI.fishing_boat(b, rng)

@@ -1666,7 +1666,10 @@ func _redraw_track_at(x: int, y: int) -> void:
 # The fisherman sails his boat (tools/blender/bo_fishery.py fishing_boat, docs/STYL-BUDOWLI.md ch. 25): her model
 # instead of a walker's capsule, her bow along her heading; her sail unfurls strip by strip as her build rises from
 # 0.9 to 1 over SAIL_UNFURL_S after she sets out, then fills and slackens in the wind (her work loop).
-const BOAT_WALKERS := {"fisherman": "fishery_boat"}
+# The trireme (tools/blender/bo_wharf.py trireme_at_sea, docs/STYL-BUDOWLI.md ch. 48) comes whole, her sails set,
+# rowing (her work loop); her middle lies at 1.5 tiles (the 3 x 3 wharf's plot), the fishing boat's at 1.
+const BOAT_WALKERS := {"fisherman": "fishery_boat", "trireme": "trireme"}
+const BOAT_MIDDLE := {"fishery_boat": 1.0, "trireme": 1.5}
 const SAIL_UNFURL_S := 2.5
 
 func _add_walker(id: int, type: String) -> void:
@@ -1674,9 +1677,11 @@ func _add_walker(id: int, type: String) -> void:
 		var boat := MeshInstance3D.new()
 		boat.mesh = _model(BOAT_WALKERS[type])
 		boat.material_override = _model_material(BOAT_WALKERS[type])
-		boat.set_instance_shader_parameter("build", 0.9)
+		var whole: bool = BOAT_WALKERS[type] == "trireme"
+		boat.set_instance_shader_parameter("build", 1.0 if whole else 0.9)
 		boat.set_instance_shader_parameter("working", 1.0)
-		boat.set_meta("boat", Time.get_ticks_msec())
+		boat.set_meta("boat", -1 if whole else Time.get_ticks_msec())
+		boat.set_meta("middle", BOAT_MIDDLE[BOAT_WALKERS[type]])
 		add_child(boat)
 		walker_nodes[id] = boat
 		return
@@ -1703,9 +1708,11 @@ func _sync_walkers() -> void:
 		var p: Vector2 = Vector2(w["x"] + 0.5, w["y"] + 0.5) + STEP[w["dir"]] * clampf(w["progress"], 0.0, 1.0) * 0.5
 		if node.has_meta("boat"):  # her bow (the model's +x) to her heading: N, E, S, W; her middle at the point
 			var basis := Basis(Vector3.UP, boat_heading(int(w["dir"])))
-			node.transform = Transform3D(basis, Vector3(p.x, 0, p.y) - basis * Vector3(1, 0, 1))
-			var since := (Time.get_ticks_msec() - int(node.get_meta("boat"))) / 1000.0
-			node.set_instance_shader_parameter("build", sail_build(since))
+			var mid: float = node.get_meta("middle")
+			node.transform = Transform3D(basis, Vector3(p.x, 0, p.y) - basis * Vector3(mid, 0, mid))
+			if int(node.get_meta("boat")) >= 0:
+				var since := (Time.get_ticks_msec() - int(node.get_meta("boat"))) / 1000.0
+				node.set_instance_shader_parameter("build", sail_build(since))
 			continue
 		node.position = Vector3(p.x, 0.35, p.y)
 
