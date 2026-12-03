@@ -239,6 +239,92 @@ def large(b, rng, n):
         for px in (x0 - 0.03, x1 - PARAPET - 0.03):
             b.cbox(t(px), t(y), t(-PAVE), t(PARAPET + 0.06), t(0.32), t(PARAPET_H + 0.3 + PAVE), t(0.02), "stone",
                    stage=0.9, tint=0.7)
+    paint(b, n, rings, solid_spans)
+
+
+# --- the painted sides (owner 2026-12-03: "dodać zdobienia do przeprawy kamiennej zgodne z naszym przewodnikiem
+# budowli, pomalować boki"; STYL-BUDOWLI ch. 2 point 3, ch. 51 point 6) ----------------------------------------
+
+BAND = (0.14, 0.42)  # the frieze on the parapets' outer faces, over the deck (m)
+KEY = 0.1  # the meander's unit
+KEY_AT = 0.2  # its foot over the deck
+ARCHIVOLT = 0.07  # the red band along each arch's outer edge
+LAYER = 0.006  # a coat's thickness
+LIFT = 0.008  # off the stone, over its hand-made swell
+# the meander's strokes in its unit (along, up), as bo_detail.meander
+STROKES = [(0, 0, 1, 0), (1, 0, 1, 1), (1, 1, 0.33, 1), (0.33, 1, 0.33, 0.33), (0.33, 0.33, 0.66, 0.33),
+           (0.66, 0.33, 0.66, 0.66), (1, 0, 2, 0)]
+
+
+def _on_face(b, n, side, out0, out1, y0, y1, v00, v01, v10, v11, part, stage):
+    """A coat on a side face of the bridge, `out0`-`out1` m out from it, following the deck: its bottom and top
+    `v` m over the deck at y0 and y1."""
+    x0, x1 = BODY
+    xs = sorted((x0 - out0, x0 - out1)) if side < 0 else sorted((x1 + out0, x1 + out1))
+    za, zb = deck_z(n, y0), deck_z(n, y1)
+    _hexa(b, xs[0], xs[1], y0, y1, za + v00, za + v01, zb + v10, zb + v11, part, stage, 0.5)
+
+
+def paint(b, n, rings, solid_spans):
+    import bo_asset as A
+    for part in ("blue_paint", "ochre", "red_paint"):
+        A.paint_only(b, part, "crossing frieze")
+    length = 2.0 * n
+    y0, y1 = 0.36, length - 0.36  # between the end posts
+    for side in (-1, 1):
+        # the blue frieze under the coping, segment by segment along the hump
+        cuts = _cuts(y0, y1, 0.3 if b.detail else 1.0)
+        for ya, yb in zip(cuts, cuts[1:]):
+            _on_face(b, n, side, 0, LIFT, ya, yb, BAND[0], BAND[1], BAND[0], BAND[1], "blue_paint", 0.92)
+        if b.detail:  # the ochre meander on it: each stroke's corners on the hump, so it bends with the deck
+            k = int((y1 - y0) / (2 * KEY))
+            start = (y0 + y1) / 2 - k * KEY
+            for i in range(k):
+                o = start + 2 * i * KEY
+                for a0, v0, a1, v1 in STROKES:
+                    la, lb = sorted((a0, a1))
+                    va, vb = sorted((v0, v1))
+                    ya = o + la * KEY
+                    yb = ya + max((lb - la) * KEY, 0.018)
+                    lo = KEY_AT + va * KEY
+                    hi = lo + max((vb - va) * KEY, 0.018)
+                    _on_face(b, n, side, LIFT, LIFT + LAYER, ya, yb, lo, hi, lo, hi, "ochre", 0.94)
+            for v in (BAND[0] + 0.025, BAND[1] - 0.04):  # two ochre lines along its edges
+                for ya, yb in zip(cuts, cuts[1:]):
+                    _on_face(b, n, side, LIFT, LIFT + LAYER, ya, yb, v, v + 0.015, v, v + 0.015, "ochre", 0.94)
+        # the archivolt: a red band along the arch stones' outer edge (their face 2 cm out of the side)
+        x0, x1 = BODY
+        xf = (x0 - 0.02 - LIFT - LAYER, x0 - 0.02 - LIFT) if side < 0 else (x1 + 0.02 + LIFT, x1 + 0.02 + LIFT + LAYER)
+        for ins, outs in rings:
+            for j in range(len(outs) - 1):
+                inner = []
+                for (yi, zi), (yo, zo) in ((ins[j], outs[j]), (ins[j + 1], outs[j + 1])):
+                    f = ARCHIVOLT / RING
+                    inner.append((yo + (yi - yo) * f, zo + (zi - zo) * f))
+                corners = [(t(x), t(y), t(z)) for row in ((inner[0], inner[1]), (outs[j], outs[j + 1]))
+                           for y, z in row for x in xf]
+                b.hexa(corners, "red_paint", stage=0.93)
+        if not b.detail:
+            continue
+        # a painted roundel over each pier between two arches: a blue disc, an ochre rosette, a red boss
+        for ya, yb in solid_spans[1:-1]:
+            yp = (ya + yb) / 2
+            top = deck_z(n, yp) - PAVE - 0.06
+            for r in (0.22, 0.2, 0.18, 0.16, 0.14, 0.12):
+                zc = top - r
+                if all(zc - r >= _bottom(rings, yp + d * r) + 0.04 for d in (-1, -0.5, 0, 0.5, 1)):
+                    break
+            else:
+                continue
+            xc = (x0 - LIFT) if side < 0 else (x1 + LIFT)
+            for rad, part, out, turns in ((r, "blue_paint", 0, (0, 15, 30, 45, 60, 75)), (0.55 * r, "ochre", 1, (15, 45, 75)),
+                                          (0.18 * r, "red_paint", 2, (0, 45))):
+                for deg in turns:  # rotated squares: a round disc, a twelve-pointed rosette, a boss
+                    a = math.radians(deg)
+                    c = (t(xc + side * (out + 0.5) * LAYER), t(yp), t(zc))
+                    h = rad * 0.86
+                    b.obox(c, (t(LAYER / 2), 0, 0), (0, t(h * math.cos(a)), t(h * math.sin(a))),
+                           (0, t(-h * math.sin(a)), t(h * math.cos(a))), part, stage=0.95)
 
 
 def build(b, rng, n):
