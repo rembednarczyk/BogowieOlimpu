@@ -1704,6 +1704,17 @@ def trading_post(b, rng, story=None):
 for _story, _note in _TP.STORIES.items():
     MODELS["trading_post_" + _story] = ((lambda b, rng, story=_story: trading_post(b, rng, story)),
                                         "trading_post", MODELS["trading_post"][2] + "; historia: " + _note)
+import bo_college as _CO
+
+
+@model("college", "college", "kolegium: sala z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami jońskimi między antami, belka z meandrem; na dziedzińcu kamienna eksedra z marmurowym siedziskiem i taca z piaskiem na kozłach, w której brązowy cyrkiel kreśli okrąg w pętli pracy; cyprys i laury w donicach")
+def college(b, rng, story=None):
+    _CO.build(b, rng, story or "athena", _room)
+
+
+for _story, _note in _CO.STORIES.items():
+    MODELS["college_" + _story] = ((lambda b, rng, story=_story: college(b, rng, story)),
+                                   "college", MODELS["college"][2] + "; historia: " + _note)
 import bo_crossing as _XC
 
 
@@ -1795,7 +1806,7 @@ RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_cra
     "horse_ranch_" + st for st in _RA.STORIES) + ("chariot_factory",) + tuple("chariot_factory_" + st for st in _CH.STORIES) + (
     "trireme_wharf",) + tuple("trireme_wharf_" + st for st in _WH.STORIES) + ("frigate_wharf",) + tuple(
     "frigate_wharf_" + st for st in _WH.FRIGATE_STORIES) + ("palace",) + tuple("palace_" + st for st in _PA.STORIES) + (
-    "tax_office",) + tuple("tax_office_" + st for st in _TX.STORIES) + ("pier",) + tuple("pier_" + st for st in _PI.STORIES) + ("trading_post",) + tuple("trading_post_" + st for st in _TP.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
+    "tax_office",) + tuple("tax_office_" + st for st in _TX.STORIES) + ("pier",) + tuple("pier_" + st for st in _PI.STORIES) + ("trading_post",) + tuple("trading_post_" + st for st in _TP.STORIES) + ("college",) + tuple("college_" + st for st in _CO.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
 def main():
@@ -1807,7 +1818,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = (1, int(name.rsplit("_", 1)[1])) if building in ("water_crossing", "bridge") else A.footprint(building)  # 1 x its length
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             try:  # BO_KEEP_GOING=1: a violation is printed (FAIL) and the run goes on (the audit of all models)
                 A.reset()

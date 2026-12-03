@@ -1532,6 +1532,154 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, stoisko (chariot); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
  },
+ "college.glb": {
+  "building": "college",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kolegium: sala z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami jońskimi między antami, belka z meandrem; na dziedzińcu kamienna eksedra z marmurowym siedziskiem i taca z piaskiem na kozłach, w której brązowy cyrkiel kreśli okrąg w pętli pracy; cyprys i laury w donicach"
+ },
+ "college_athena.glb": {
+  "building": "college",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kolegium: sala z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami jońskimi między antami, belka z meandrem; na dziedzińcu kamienna eksedra z marmurowym siedziskiem i taca z piaskiem na kozłach, w której brązowy cyrkiel kreśli okrąg w pętli pracy; cyprys i laury w donicach; historia: ołtarzyk Ateny: ołtarz z brązową sową i wieńcem oliwnym"
+ },
+ "college_athena_lod1.glb": {
+  "building": "college",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kolegium: sala z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami jońskimi między antami, belka z meandrem; na dziedzińcu kamienna eksedra z marmurowym siedziskiem i taca z piaskiem na kozłach, w której brązowy cyrkiel kreśli okrąg w pętli pracy; cyprys i laury w donicach; historia: ołtarzyk Ateny: ołtarz z brązową sową i wieńcem oliwnym"
+ },
+ "college_athena_ruin.glb": {
+  "building": "college",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, kolegium: sala z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami jońskimi między antami, belka z meandrem; na dziedzińcu kamienna eksedra z marmurowym siedziskiem i taca z piaskiem na kozłach, w której brązowy cyrkiel kreśli okrąg w pętli pracy; cyprys i laury w donicach; historia: ołtarzyk Ateny: ołtarz z brązową sową i wieńcem oliwnym"
+ },
+ "college_klepsydra.glb": {
+  "building": "college",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kolegium: sala z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami jońskimi między antami, belka z meandrem; na dziedzińcu kamienna eksedra z marmurowym siedziskiem i taca z piaskiem na kozłach, w której brązowy cyrkiel kreśli okrąg w pętli pracy; cyprys i laury w donicach; historia: klepsydra: zegar wodny z dwóch glinianych naczyń na kamiennych stopniach, woda ściekająca brązową rurką"
+ },
+ "college_klepsydra_lod1.glb": {
+  "building": "college",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kolegium: sala z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami jońskimi między antami, belka z meandrem; na dziedzińcu kamienna eksedra z marmurowym siedziskiem i taca z piaskiem na kozłach, w której brązowy cyrkiel kreśli okrąg w pętli pracy; cyprys i laury w donicach; historia: klepsydra: zegar wodny z dwóch glinianych naczyń na kamiennych stopniach, woda ściekająca brązową rurką"
+ },
+ "college_klepsydra_ruin.glb": {
+  "building": "college",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, kolegium: sala z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami jońskimi między antami, belka z meandrem; na dziedzińcu kamienna eksedra z marmurowym siedziskiem i taca z piaskiem na kozłach, w której brązowy cyrkiel kreśli okrąg w pętli pracy; cyprys i laury w donicach; historia: klepsydra: zegar wodny z dwóch glinianych naczyń na kamiennych stopniach, woda ściekająca brązową rurką"
+ },
+ "college_lod1.glb": {
+  "building": "college",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kolegium: sala z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami jońskimi między antami, belka z meandrem; na dziedzińcu kamienna eksedra z marmurowym siedziskiem i taca z piaskiem na kozłach, w której brązowy cyrkiel kreśli okrąg w pętli pracy; cyprys i laury w donicach"
+ },
+ "college_ruin.glb": {
+  "building": "college",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, kolegium: sala z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami jońskimi między antami, belka z meandrem; na dziedzińcu kamienna eksedra z marmurowym siedziskiem i taca z piaskiem na kozłach, w której brązowy cyrkiel kreśli okrąg w pętli pracy; cyprys i laury w donicach"
+ },
+ "college_scrolls.glb": {
+  "building": "college",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kolegium: sala z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami jońskimi między antami, belka z meandrem; na dziedzińcu kamienna eksedra z marmurowym siedziskiem i taca z piaskiem na kozłach, w której brązowy cyrkiel kreśli okrąg w pętli pracy; cyprys i laury w donicach; historia: zwoje: marmurowa ława z trzema okrągłymi skrzynkami zwojów papirusu i rozwiniętym zwojem"
+ },
+ "college_scrolls_lod1.glb": {
+  "building": "college",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kolegium: sala z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami jońskimi między antami, belka z meandrem; na dziedzińcu kamienna eksedra z marmurowym siedziskiem i taca z piaskiem na kozłach, w której brązowy cyrkiel kreśli okrąg w pętli pracy; cyprys i laury w donicach; historia: zwoje: marmurowa ława z trzema okrągłymi skrzynkami zwojów papirusu i rozwiniętym zwojem"
+ },
+ "college_scrolls_ruin.glb": {
+  "building": "college",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, kolegium: sala z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami jońskimi między antami, belka z meandrem; na dziedzińcu kamienna eksedra z marmurowym siedziskiem i taca z piaskiem na kozłach, w której brązowy cyrkiel kreśli okrąg w pętli pracy; cyprys i laury w donicach; historia: zwoje: marmurowa ława z trzema okrągłymi skrzynkami zwojów papirusu i rozwiniętym zwojem"
+ },
  "common_agora.glb": {
   "building": "common_agora",
   "footprint": [

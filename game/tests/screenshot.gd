@@ -493,6 +493,24 @@ func _build_view() -> void:
 			node.cam_target = Vector3(8.0, 0, 47.0)
 			node.cam.size = 19.0
 			node._place_camera()
+	elif build_view == 54:  # colleges (tools/blender/bo_college.py, docs/STYL-BUDOWLI.md ch. 55): the three stories at
+		# work (the compass turning), their far views and ruins
+		node.ui.visible = false
+		var cstories := ["athena", "scrolls", "klepsydra"]
+		for i in cstories.size():
+			for row in 3:
+				var cname: String = "college_" + cstories[i] + ["", "_lod1", "_ruin"][row]
+				var cm := MeshInstance3D.new()
+				cm.mesh = node._model(cname)
+				cm.material_override = node._ruin_material(cname) if row == 2 else node._model_material("college_" + cstories[i])
+				cm.position = Vector3(1 + i * 4.0, 0, 40 + row * 4.0)
+				node.add_child(cm)
+				node._set_look(cm, {"age_days": 40, "type": "college", "workers": 12})
+				cm.set_instance_shader_parameter("loop_at", [0.5, 2.5, 5.0][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(7.0, 0, 46.0)
+			node.cam.size = 14.0
+			node._place_camera()
 	elif build_view == 49:  # tax offices (tools/blender/bo_tax.py, docs/STYL-BUDOWLI.md ch. 50): the three stories at
 		# work (the balance swinging), their far views and ruins
 		node.ui.visible = false

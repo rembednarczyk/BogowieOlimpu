@@ -147,6 +147,8 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("painted_wood_blue", (0.20, 0.55, 0.66)),  # sea-blue painted boards: the frigate's wale and bow (ch. 6, 48a)
     ("gilt_bronze", (0.96, 0.76, 0.30)),  # gilded bronze: the palace's acroteria, lantern balls, finials, emblem (ch. 49)
     ("skin_paint", (0.80, 0.52, 0.38)),  # flesh-coloured paint: the painted figures' skin (the palace's pediment, ch. 49)
+    ("papyrus", (0.90, 0.82, 0.62)),  # papyrus sheets rolled into scrolls: the college's books (ch. 55)
+    ("sand", (0.91, 0.84, 0.66)),  # fine pale sand: the college's geometry tray (ch. 55)
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 

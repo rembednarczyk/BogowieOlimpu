@@ -116,6 +116,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-03: Kolegium
+- Polecenie właściciela: „zostawiamy, kolejny budynek” (po faktorii lądowej); wybór Claude: kolegium (College, Z:85-86), pierwszy budynek kultury z kolejnego wiersza inwentarza (`docs/ASSETY.md`), w grze był tylko kolorowy klocek.
+- Decyzja: sala z niebieskoszarego ciosu pod dachówką łupkową, portyk z czterema kolumnami jońskimi między antami; na dziedzińcu eksedra i taca z piaskiem, w której brązowy cyrkiel kreśli okrąg w pętli (8 s); drzwi do drogi; trzy historie w narożniku od kamery: ołtarzyk Ateny, zwoje, klepsydra (STYL-BUDOWLI rozdz. 55). Dwa nowe materiały: `papyrus` i `sand` (materiał według rzeczy, rozdz. 3 pkt 12a).
+- Odrzucone: zegar słoneczny i globus (są w obserwatorium); herma filozofa (głowa wymaga osobnej rzeźby jak fundator pałacu, za dużo na jeden krok); figury nauczyciela i uczniów (budynki nie mają postaci; filozofowie to spacerujący).
+- Nie sprawdzono: kolegium postawionego przez gracza w mieście demo; podium (para kolegium) jeszcze bez modelu; wyglądu na telefonie.
+
 ### 2026-12-03: Faktoria lądowa
 - Polecenie właściciela: „zostawiamy, kolejny budynek” (po statku handlowym); wybór Claude: faktoria lądowa (Trading Post, Z:76-79), lądowa para molo handlowego, w grze był tylko kolorowy klocek.
 - Decyzja: brukowany plac z długim składem jak w molo, osiem przegród molo z każdą żywnością i towarem, na placu wózek ze skrzynią i wielki bezmian na ramie ważący ją w pętli (10 s: przesuwnik wysuwa się, belka przechyla się i unosi skrzynię, kołysze się, wraca); bez obrotu, jak magazyn; trzy historie od strony kamery: koń przy poidle, kobierce, ołtarz Hermesa z kerykejonem (STYL-BUDOWLI rozdz. 54).
