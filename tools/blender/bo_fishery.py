@@ -254,19 +254,20 @@ SAIL_PERIOD = 3.0  # a gust (s)
 @makes("cloth")
 
 
-def rig(b, x0, x1, yc, zt, rng, furled=True):
+def rig(b, x0, x1, yc, zt, rng, furled=True, scale=1.0, band="cloth"):
     """A fishing boat's rig (owner 2026-11-29: a wide sail on one yard): a mast stepped a little forward of
     amidships, its yard across the boat near the top on a halyard, the sail furled along the yard and tied
     (furled), or set (not furled): strips of linen from the yard down, bellied forward by the wind, a red band
     across them, sheets from its foot to the stern; each strip its own build stage (it unfurls as the walker's
     build rises, boot.gd) and its own loop group (it fills and slackens in the gusts). Returns the mast's x and the
-    yard's height."""
+    yard's height. `scale`: the rig's size against the fishing boat's (the merchantman's, bo_pier.trade_ship);
+    `band` the part of the band across the sail."""
     L = x1 - x0
     mx = x0 + 0.58 * L
-    top = zt + 1.85
-    yz = top - 0.14
-    half = 0.95  # the yard's half length: a wide sail
-    b.log((t(mx), t(yc), t(zt - 0.3)), (t(mx), t(yc), t(top)), t(0.035), sides=10 if b.detail else 5, stage=0.9,
+    top = zt + 1.85 * scale
+    yz = top - 0.14 * scale
+    half = 0.95 * scale  # the yard's half length: a wide sail
+    b.log((t(mx), t(yc), t(zt - 0.3)), (t(mx), t(yc), t(top)), t(0.035 * scale), sides=10 if b.detail else 5, stage=0.9,
           tint=0.55)
     b.lathe(t(mx), t(yc), t(top), [(t(0.04), 0), (t(0.0), t(0.05))], "dark_wood", sides=8, stage=0.9)  # its truck
     if furled:  # moored: the yard lowered along her, fore and aft, the sail furled on it and tied with gaskets
@@ -292,14 +293,14 @@ def rig(b, x0, x1, yc, zt, rng, furled=True):
                         "rope", sides=4, stage=0.9)
     import bmesh
     from bo_asset import STILL
-    H = 1.3  # the sail's height under the yard
+    H = 1.3 * scale  # the sail's height under the yard
     cols, per = (12, 3) if b.detail else (4, 1)
     def at(u, v):  # u across (0..1, south to north side), v down (0..1)
-        belly = 0.26 * math.sin(math.pi * u) * math.sin(math.pi * (0.15 + 0.85 * v))
+        belly = 0.26 * scale * math.sin(math.pi * u) * math.sin(math.pi * (0.15 + 0.85 * v))
         return (mx + 0.03 + belly + 0.08 * v, yc - half * 0.95 * (1 - 0.06 * v) * (1 - 2 * u), yz - 0.05 - H * v)
     for k in range(SAIL_STAGES):
         b.loop = k + 1 if b.detail else None
-        part = "cloth" if k == 2 else "linen"  # a red band across the sail
+        part = band if k == 2 else "linen"  # a red band across the sail
         vs = [[b.bm.verts.new((t(p_[0]), -t(p_[1]), t(p_[2]))) for p_ in
                [at(c / cols, (k + r / per) / SAIL_STAGES) for c in range(cols + 1)]] for r in range(per + 1)]
         faces = []

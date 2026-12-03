@@ -1490,6 +1490,11 @@ def frigate(b, rng):
     _WH.trireme_at_sea(b, rng, kind="frigate")
 
 
+@model("trade_ship", "pier", "statek handlowy na wodzie (spacerujący `trade_ship`): krągły kadłub smołowany pod linią wody, czerwona listwa, oczy na dziobie, rufa zawinięta do przodu, dwa wiosła sterowe, ładownia z amforami wina i oliwy oraz skrzyniami, maszt z szerokim żaglem wypełnianym wiatrem w pętli")
+def trade_ship(b, rng):
+    _PI.trade_ship(b, rng)
+
+
 @model("fishery_boat", "fishery", "łódź rybacka na połowie (spacerujący rybak): kadłub, maszt z reją, żagiel rozwijany pasami i wypełniany wiatrem w pętli")
 def fishery_boat(b, rng):
     _FI.fishing_boat(b, rng)

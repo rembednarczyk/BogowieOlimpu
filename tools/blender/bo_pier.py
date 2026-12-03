@@ -462,3 +462,130 @@ def build(b, rng, story_name, room):
     if b.detail:
         b.loop_anim = (PERIOD, crane_pose(cz))
         b.loop_allow = ("crane post", "crane block", "mole", "windlass")
+
+
+# ---- the merchant ship (the `trade_ship` walker, boot.gd BOAT_WALKERS; docs/STYL-BUDOWLI.md ch. 53a)
+# A round merchantman (common knowledge of the Greek holkas and the Kyrenia wreck, no shapes taken): broad and
+# deep against the trireme (beam to length about 1:3), no ram, a short foredeck and afterdeck over an open hold,
+# one mast amidships with a broad square sail, the stern post curling up and forward, two steering oars on the
+# quarters, an eye on each side of the bow. Her hold full of amphorae of wine and oil and crates. In metres on
+# the pier's plot (8 x 8), her middle on the plot's middle, her bow east.
+SHIP_X = (1.8, 6.2)  # her stern and bow (x)
+SHIP_YC = 4.0
+SHIP_W, SHIP_D = 1.6, 0.95  # her beam and her depth amidships
+SHIP_ZK = FI.WATER - 0.15  # her keel amidships (check_models.py: the water side reaches 0.5 m down, as the trireme's)
+SHIP_SHEER = (0.55, 0.35)  # her sheer's rise to the stern and to the bow
+SHIP_RIG = 1.4  # her rig against the fishing boat's
+
+
+def _ship_half(f):
+    return 0.5 * SHIP_W * math.sin(math.pi * min(max(f, 0.0), 1.0)) ** 0.7
+
+
+def _ship_top(f):
+    return SHIP_ZK + SHIP_D + SHIP_SHEER[1 if f > 0.5 else 0] * (2 * f - 1) ** 2
+
+
+def _ship_f(x):
+    return (x - SHIP_X[0]) / (SHIP_X[1] - SHIP_X[0])
+
+
+def _ship_deck(b, xa, xb, steps):
+    """A deck of planks from xa to xb, flat, a hand under the gunwale at its inner (lower) end, each step as wide
+    as the hull is at its narrower end."""
+    fa, fb = _ship_f(xa), _ship_f(xb)
+    inner = fb if abs(fb - 0.5) < abs(fa - 0.5) else fa
+    z = _ship_top(inner) - 0.12
+    w = (xb - xa) / steps
+    for k in range(steps):
+        x = xa + k * w
+        hw = min(_ship_half(_ship_f(x)), _ship_half(_ship_f(x + w))) * 0.9
+        b.box(t(x), t(SHIP_YC - hw), t(z - 0.04), t(w), t(2 * hw), t(0.04), "wood", stage=0.94, tint=0.6)
+    return z
+
+
+@makes("oil", "wine", "cloth")
+def trade_ship(b, rng):
+    """The merchant ship at sea (the `trade_ship` walker): she comes whole, her sail set; her work loop is the
+    sail filling and slackening in the gusts (as the fishing boat's)."""
+    from mathutils import Matrix, Vector
+    import bo_corral
+    import bo_market as M
+    limb = bo_corral.limb
+    b.water_north = 0.0  # she lies within the plot
+    x0, x1 = SHIP_X
+    yc, zk = SHIP_YC, SHIP_ZK
+    zt = zk + SHIP_D  # the gunwale amidships
+    z_top = _ship_top(0.0) + 0.72  # the stern post's head
+    b.prop("ship", t(x0 - 0.3), t(yc - 0.85), t(zk - 0.05), t(x1 + 0.2), t(yc + 0.85), t(z_top))
+    # Her hull: pitched below, bare wood above, a red wale along the gunwale.
+    if b.detail:
+        FI.hull(b, x0, x1, yc, zk, SHIP_W, SHIP_D, "pitched_wood", tint=0.5, sections=36, around=24, sheer=SHIP_SHEER,
+                paint=lambda f, s: "wood" if s < 0.4 else None, levels=lambda f: [(0.4, 6)])
+        FI.hull(b, x0, x1, yc, zk, SHIP_W, SHIP_D, "pitched_wood", frame="keel", sheer=SHIP_SHEER)
+        for s_ in (-1, 1):
+            pts = [(x0 + (x1 - x0) * f, yc + s_ * (_ship_half(f) + 0.008), _ship_top(f) - 0.08)
+                   for f in [i / 24 for i in range(2, 23)]]
+            b.tube_path(_T(pts), t(0.028), "red_paint", sides=6, stage=0.95, caps=False)
+            FI.boat_eye(b, x0, x1, yc, zt, s_, half=0.5 * SHIP_W, depth=SHIP_D, sheer=SHIP_SHEER[1], back=0.5, scale=1.7,
+                        iris="red_paint")
+    else:
+        FI.hull(b, x0, x1, yc, zk, SHIP_W, SHIP_D, "pitched_wood", tint=0.5, sections=10, around=6, sheer=SHIP_SHEER,
+                paint=lambda f, s: "wood" if s < 0.4 else None)
+    # The stem, straight and raked, and the stern post curling up and forward over the afterdeck.
+    tb, ts = _ship_top(1.0), _ship_top(0.0)
+    for pts, radii in (([(x1 - 0.06, yc, tb - 0.55), (x1 + 0.05, yc, tb - 0.05), (x1 + 0.1, yc, tb + 0.18)],
+                        [0.06, 0.055, 0.04]),
+                       ([(x0 + 0.06, yc, ts - 0.5), (x0 - 0.08, yc, ts), (x0 - 0.1, yc, ts + 0.42), (x0, yc, ts + 0.64),
+                         (x0 + 0.16, yc, ts + 0.68), (x0 + 0.24, yc, ts + 0.58)], [0.07, 0.065, 0.055, 0.045, 0.036, 0.03])):
+        before = set(b.bm.verts)
+        limb(b, pts, radii, "pitched_wood", fine=b.detail)
+        for v in [v for v in b.bm.verts if v not in before]:
+            v.co.y = -t(yc) + (v.co.y + t(yc)) * 0.55
+    # The decks fore and aft and the hold's floor between them.
+    _ship_deck(b, x0 + 0.3, x0 + 1.05, 4 if b.detail else 1)
+    _ship_deck(b, x1 - 0.95, x1 - 0.25, 4 if b.detail else 1)
+    zf = zt - 0.55
+    for xa, xb in ((x0 + 1.05, 4.0), (4.0, x1 - 0.95)):
+        hw = min(_ship_half(_ship_f(xa)), _ship_half(_ship_f(xb))) * 0.66
+        b.box(t(xa), t(yc - hw), t(zf - 0.04), t(xb - xa), t(2 * hw), t(0.04), "wood", stage=0.93, tint=0.45)
+    # The cargo: amphorae of wine and oil standing in three rows aft of the mast, crates forward of it.
+    n = 0
+    for i, x in enumerate((3.1, 3.42, 3.74, 4.06)):
+        for j, dy in enumerate((-0.31, 0.0, 0.31)):
+            M.amphora(b, "wine" if (i + j) % 2 else "olive_oil", (x, yc + dy, zf), (0.0, 0.0, 1.0), 0.55,
+                      0.35 + 0.3 * rng.random())
+            n += 1
+    for cx, cy, cz in ((4.85, yc - 0.23, zf), (4.85, yc + 0.23, zf), (4.85, yc, zf + CRATE * 0.8)):
+        _crate(b, cx, cy, cz, sling=False)
+    # The steering oars on her quarters, their looms through the gunwale, their blades in the water astern.
+    for s_ in (-1, 1):
+        f = 0.13
+        a = (x0 + f * (x1 - x0), yc + s_ * (_ship_half(f) + 0.04), _ship_top(f) + 0.08)
+        e = (x0 - 0.2, yc + s_ * (_ship_half(f) + 0.18), FI.WATER - 0.08)
+        b.log(tuple(t(c) for c in a), tuple(t(c) for c in e), t(0.03), sides=6 if b.detail else 3, stage=0.95,
+              tint=0.5)
+        before = set(b.bm.verts)
+        m_ = tuple(a[c] + (e[c] - a[c]) * 0.6 for c in range(3))
+        limb(b, [m_, e], [0.03, 0.1], "wood", fine=b.detail)
+        c_ = -t(e[1])
+        for v in [v for v in b.bm.verts if v not in before]:
+            v.co.y = c_ + (v.co.y - c_) * 0.3
+    # Her rig: the mast amidships, the yard, the broad sail set with a band across it.
+    mx0 = x0 + 0.58 * (x1 - x0)
+    half = 0.95 * SHIP_RIG
+    b.prop("mast", t(mx0 - 0.06), t(yc - half * 1.03), t(z_top), t(mx0 + 0.06), t(yc + half * 1.03),
+           t(zt + 1.95 * SHIP_RIG))
+    mx, yz = FI.rig(b, x0, x1, yc, zt, rng, furled=False, scale=SHIP_RIG, band="cloth")
+    if not b.detail:
+        return
+    pivot = Vector((t(mx), 0.0, t(yz - 0.05 * SHIP_RIG)))
+
+    def pose(time):
+        out = {}
+        for k in range(FI.SAIL_STAGES):
+            a = math.radians(3 + 2 * k) * (0.55 + 0.45 * math.sin(2 * math.pi * time / FI.SAIL_PERIOD - 0.5 * k))
+            out[k + 1] = Matrix.Translation(pivot) @ Matrix.Rotation(-a, 4, "Y") @ Matrix.Translation(-pivot)
+        return out
+    b.loop_anim = (FI.SAIL_PERIOD, pose)
+    b.loop_allow = ("mast", "ship")

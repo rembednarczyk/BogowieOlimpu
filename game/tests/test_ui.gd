@@ -747,6 +747,11 @@ func _process(_d: float) -> bool:
 	var wine_pu: int = (game.STORE_GOODS.find("wine") + 1) * 5
 	check(game.store_slots({"wine": 5, "fish": 3}, game.PIER_ORDER) == Vector4((fish_pu + 3) | ((wine_pu + 4) << 8), wine_pu + 1, 0, 0),
 		"the pier's fish before its wine, 4 loads a bay")
+	# The partner city's merchant ship (ch. 53a): whole, her sail filling in 72 frames, her middle on the pier's plot.
+	check(game._model("trade_ship") != null and game._model("trade_ship_lod1") != null
+		and game._model_material("trade_ship").get_shader_parameter("loop_len") == 72, "the merchant ship, her far view, her sail in 72 frames")
+	check(game.BOAT_WALKERS.get("trade_ship", "") == "trade_ship" and game.BOAT_MIDDLE["trade_ship"] == 2.0
+		and "trade_ship" in game.WHOLE_BOATS, "the trade ship walker sails whole as her model, her middle on the 4 x 4 plot's")
 	# The water crossing (ch. 51): a model and a far view per length 1-8, no ruin (no risks); its name by its length,
 	# turned a quarter when it runs east-west; the large one's deck (bo_crossing.py deck_z) lifts the walkers on it.
 	for span in range(1, 9):

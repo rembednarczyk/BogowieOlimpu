@@ -185,7 +185,7 @@ Konsekwencja dla produkcji: na każdy model budynku dochodzą warianty "budowa" 
 |---|---|---|
 | Spacerujący standardowy | ok. 30 | chód 12, śmierć 8 |
 | Spacerujący z pracą | ok. 20 | np. strażak: chód, noszenie wody, gaszenie 40; rzemieślnik: budowa 9; górnik: kopanie 10; ogrodnik: praca i zbiór przy oliwkach i winoroślach; zbieracz jeżowców: pływanie, zbiór 40 |
-| Wozy i łodzie | | wóz z ładunkiem dla 16 towarów (2-3 poziomy załadunku), wóz z wołami (marmur, drewno, rzeźba, czarny marmur), łódź rybacka, statek handlowy, triera, fregata, okręty wroga |
+| Wozy i łodzie | | wóz z ładunkiem dla 16 towarów (2-3 poziomy załadunku), wóz z wołami (marmur, drewno, rzeźba, czarny marmur), łódź rybacka, statek handlowy, triera, fregata, okręty wroga; statek handlowy zrobiony 2026-12-03 (`trade_ship`, `tools/blender/bo_pier.py`, żagiel w pętli; `docs/STYL-BUDOWLI.md` rozdz. 53a) |
 | Zwierzęta | 11 | dzik, koza, wilk, jeleń, owca (ostrzyżona i nie), koń, byk, bydło (3 umaszczenia), wół, konie wyścigowe (4 maści), ryby i jeżowce jako znaczniki |
 | Jednostki gracza | 7 | rabble (rzut 12), hoplita, jeździec, łucznik na wieży; atlantydzkie: hoplita, łucznik, rydwan |
 | Wrogowie | 11 nacji, ok. 30 jednostek | Grecy, Trojanie, Persowie, centaury, Amazonki, Egipcjanie, Majowie, Fenicjanie, Oceanidy, Atlantydzi; wojownicy Aresa |

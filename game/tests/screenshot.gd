@@ -441,13 +441,21 @@ func _build_view() -> void:
 		for row in 3:
 			var pool := MeshInstance3D.new()
 			var pool_box := BoxMesh.new()
-			pool_box.size = Vector3(15.0, 0.1, 2.2)
+			pool_box.size = Vector3(19.0, 0.1, 2.2)
 			var pool_mat := StandardMaterial3D.new()
 			pool_mat.albedo_color = node.TERRAIN_COLORS["water"]
 			pool_box.material = pool_mat
 			pool.mesh = pool_box
-			pool.position = Vector3(1 + 7.5, -0.2, 40 + row * 6.5 - 1.1)
+			pool.position = Vector3(1 + 9.5, -0.2, 40 + row * 6.5 - 1.1)
 			node.add_child(pool)
+			if row < 2:  # the merchant ship (ch. 53a) on the sea east of them, her middle on the strip, sailing
+				var ship := MeshInstance3D.new()
+				ship.mesh = node._model("trade_ship" + ["", "_lod1"][row])
+				ship.material_override = node._model_material("trade_ship")
+				ship.position = Vector3(15.5, 0, 40 + row * 6.5 - 1.1 - 2.0)
+				ship.set_instance_shader_parameter("build", 1.0)
+				ship.set_instance_shader_parameter("working", 1.0)
+				node.add_child(ship)
 			for i in pstories.size():
 				var pname: String = "pier_" + pstories[i] + ["", "_lod1", "_ruin"][row]
 				var pm := MeshInstance3D.new()
@@ -460,8 +468,8 @@ func _build_view() -> void:
 				if row < 2:
 					pm.set_instance_shader_parameter("store", node.store_slots(fills[i], node.PIER_ORDER))
 		if zoom == 0.0:
-			node.cam_target = Vector3(8.0, 0, 48.0)
-			node.cam.size = 22.0
+			node.cam_target = Vector3(10.0, 0, 48.0)
+			node.cam.size = 24.0
 			node._place_camera()
 	elif build_view == 49:  # tax offices (tools/blender/bo_tax.py, docs/STYL-BUDOWLI.md ch. 50): the three stories at
 		# work (the balance swinging), their far views and ruins

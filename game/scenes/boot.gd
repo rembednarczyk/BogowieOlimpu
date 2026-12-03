@@ -1742,8 +1742,11 @@ func _redraw_track_at(x: int, y: int) -> void:
 # 0.9 to 1 over SAIL_UNFURL_S after she sets out, then fills and slackens in the wind (her work loop).
 # The trireme (tools/blender/bo_wharf.py trireme_at_sea, docs/STYL-BUDOWLI.md ch. 48) comes whole, her sails set,
 # rowing (her work loop); her middle lies at 1.5 tiles (the 3 x 3 wharf's plot), the fishing boat's at 1.
-const BOAT_WALKERS := {"fisherman": "fishery_boat", "trireme": "trireme", "frigate": "frigate"}
-const BOAT_MIDDLE := {"fishery_boat": 1.0, "trireme": 1.5, "frigate": 1.5}
+# The partner city's merchant ship (tools/blender/bo_pier.py trade_ship, docs/STYL-BUDOWLI.md ch. 53a) comes whole,
+# her sail set and filling in the wind; her middle at 2 tiles (the 4 x 4 pier's plot).
+const BOAT_WALKERS := {"fisherman": "fishery_boat", "trireme": "trireme", "frigate": "frigate", "trade_ship": "trade_ship"}
+const BOAT_MIDDLE := {"fishery_boat": 1.0, "trireme": 1.5, "frigate": 1.5, "trade_ship": 2.0}
+const WHOLE_BOATS := ["trireme", "frigate", "trade_ship"]
 const SAIL_UNFURL_S := 2.5
 
 func _add_walker(id: int, type: String) -> void:
@@ -1751,7 +1754,7 @@ func _add_walker(id: int, type: String) -> void:
 		var boat := MeshInstance3D.new()
 		boat.mesh = _model(BOAT_WALKERS[type])
 		boat.material_override = _model_material(BOAT_WALKERS[type])
-		var whole: bool = BOAT_WALKERS[type] in ["trireme", "frigate"]
+		var whole: bool = BOAT_WALKERS[type] in WHOLE_BOATS
 		boat.set_instance_shader_parameter("build", 1.0 if whole else 0.9)
 		boat.set_instance_shader_parameter("working", 1.0)
 		boat.set_meta("boat", -1 if whole else Time.get_ticks_msec())

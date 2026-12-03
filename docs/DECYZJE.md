@@ -116,6 +116,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-03: Statek handlowy
+- Polecenie właściciela: „tak zrobić” (na rekomendację modelu statku handlowego przypływającego do molo).
+- Decyzja: krągły statek handlowy 4,4 × 1,6 m bez taranu, smołowany pod linią wody, z czerwoną listwą i oczami na dziobie, tylnicą wygiętą do przodu, dwoma wiosłami sterowymi, ładownią z amforami i skrzyniami i jednym szerokim żaglem z czerwonym pasem; przypływa cały z postawionym żaglem, który pracuje w podmuchach (STYL-BUDOWLI rozdz. 53a). `bo_fishery.rig` dostał parametr skali (łódź rybacka bez zmian, plik identyczny bajt w bajt).
+- Odrzucone: głębokie zanurzenie ładownego statku (0,55 m pod wodą; kontrola `WATER_SIDE` pozwala na 0,5 m, a pod wodą i tak niewidoczne); wiosła jak w trierze (statki handlowe pływały pod żaglem); rozwijanie żagla pasami jak w łodzi rybackiej (statek przypływa z morza już pod żaglem).
+- Nie sprawdzono: statku płynącego w grze do doku molo (zrzut z widoku pokazowego; miasto demo nie ma partnera handlowego przez morze); zgrania żurawia molo z pokładem zacumowanego statku; wyglądu na telefonie.
+
 ### 2026-12-03: Molo handlowe
 - Polecenie właściciela: „zostawiamy, kolejny budynek” (po moście Atlantydy); wybór Claude: molo handlowe (Pier, Z:76-79), dalszy ciąg budowli nad wodą, w grze był tylko kolorowy klocek.
 - Decyzja: kamienne nabrzeże i molo z ciosów na doku 2 × 2 z pachołkami i żurawiem obrotowym z kołowrotem przenoszącym skrzynię ze statku na molo w pętli (12 s), długi skład z tynkowanej cegły pod dachówką z patyny, osiem otwartych przegród z każdą żywnością i towarem widocznymi z góry jak w magazynie, najpierw żywność, potem towary; trzy historie od strony kamery: Hermes, amfory, miary (STYL-BUDOWLI rozdz. 53).
