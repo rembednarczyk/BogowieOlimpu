@@ -706,7 +706,6 @@ def founder_head(x, y, z, s):
         f = 0.0
         f += _bump(a, el, 0, 20, 0.004, 22, 9)  # the forehead's round
         f += _ridge(a, el, [(0, 9.5), (8, 11.5), (18, 12.5), (28, 9.5), (34, 5)], 0.0075, 0.004, 2.2, 3.0)  # the brow
-        f += _bump(a, el, 0, 10, 0.003, 4, 3)  # the brow knitted over the nose's root
         f += _ridge(a, el, [(0, 18.5), (10, 19), (20, 18)], -0.0014, -0.0008, 1.1, 1.0)  # the forehead's lines
         f += _ridge(a, el, [(0, 22.5), (9, 23), (17, 22)], -0.0012, -0.0006, 1.1, 1.0)
         f += _bump(a, el, 17, 3.5, -0.015, 7.5, 5.2)  # the eye socket, oval
@@ -714,10 +713,12 @@ def founder_head(x, y, z, s):
         f += _ridge(a, el, [(10, 2.5), (14, 5.2), (19, 5.8), (24, 3.5)], 0.0028, 0.002, 1.2, 1.1)  # the upper lid
         f += _ridge(a, el, [(11, 1), (17, -0.6), (23, 1.2)], 0.0022, 0.0018, 1.0, 1.0)  # the lower lid
         f += _bump(a, el, 17, -4.5, 0.002, 5, 1.8)  # the bag under the eye
-        f += _bump(a, el, 0, 6.5, -0.003, 5, 3)  # the nose's root
-        f += _ridge(a, el, [(0, 5), (0, -12.5)], 0.005, 0.02, 2.4, 3.6)  # the nose, narrow at its root
-        f += _bump(a, el, 0, -13.5, 0.005, 3.4, 2.6)  # its tip
-        f += _bump(a, el, 5.5, -14.5, 0.0075, 2.8, 2.4)  # its wings
+        # The Greek nose (owner 2026-12-03: "popraw jeszcze nos na bardziej grecki"): one straight line from the
+        # forehead to the tip, no dip at its root; the ridge narrow and straight, the tip fine, the wings small.
+        f += _ridge(a, el, [(0, 17), (0, 8), (0, -2), (0, -12.5)], 0.0, 0.0215, 2.6, 3.0)  # the ridge from the brow
+        f += _bump(a, el, 0, 6, 0.0035, 3.0, 4.0)  # the root filled: the line runs on from the brow
+        f += _bump(a, el, 0, -13.5, 0.0025, 2.6, 2.0)  # its tip, fine
+        f += _bump(a, el, 4.8, -14.5, 0.0055, 2.4, 2.2)  # its wings, small
         f += _bump(a, el, 3.2, -17.0, -0.004, 1.5, 1.2)  # the nostril
         f += _bump(a, el, 0, -18.5, -0.005, 6, 1.6)  # under the nose
         f += _ridge(a, el, [(7, -12), (11, -18), (14, -25)], -0.0022, -0.0015, 1.6, 1.8)  # the fold from the nose
