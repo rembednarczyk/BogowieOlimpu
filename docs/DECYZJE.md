@@ -116,6 +116,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-03: Most Atlantydy
+- Polecenie właściciela: „Ok, lecimy następny budynek”, wybór: most Atlantydy (rekomendacja; Bridge, P:19).
+- Decyzja: ten sam moduł co duża przeprawa z rodzajem `atlantean`: łuk i garb przy każdej długości (statki przepływają zawsze), biały marmur, kliny na przemian marmurowe i turkusowe, zwornik z orichalku, turkusowy gzyms, bruk z niebieskoszarego kamienia, kule z orichalku na słupkach; na attykach błękitny pas z białą falą ze spiralami zamiast meandra, muszle z orichalku nad filarami (STYL-BUDOWLI rozdz. 52). Garb dla pieszych w grze tą samą krzywą.
+- Odrzucone: osobny moduł mostu (powtórzyłby łuki, garb i kontrolę rozpiętości); płaski most z wysoko podwieszonym pomostem na filarach (nie pasuje do łagodnych, zaokrąglonych kształtów Atlantydy, rozdz. 6); turkusowa dachówka ani tynk (most nie ma dachu ani muru z cegły).
+- Nie sprawdzono: mostu postawionego przez gracza w mieście demo Atlantydy; statku pod mostem; wyglądu na telefonie.
+
 ### 2026-12-03: Przeprawa
 - Polecenie właściciela: „Ok, lecimy następny budynek”, wybór: przeprawa (rekomendacja; Water Crossing, Z:101-102).
 - Decyzja: model na każdą długość 1-8 kafli; do 3 kafli mała przeprawa (kładka z desek na palach, pomost na wysokości gruntu), od 4 kafli duża (kamienny most z 2-4 łukami i garbem do 2 m, pod którym przepływają statki); próg 3/4 kafli jako [ZAŁOŻENIE, L-097], bo referencja podaje tylko „wąska woda daje małą”. Gra podnosi pieszych na garbie tą samą krzywą (`boot.gd` `crossing_height`) i nie maluje koloru drogi na wodzie pod modelem (STYL-BUDOWLI rozdz. 51). Bez historii, pętli i ruiny (brak pracowników i ryzyk).

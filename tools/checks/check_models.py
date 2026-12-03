@@ -27,7 +27,7 @@ TRIS_PER_TILE = {0: 30000, 1: 1250}
 # place_on_coast: that row is always water) and down to the water's face (boot.gd: water tiles 0.3 m under the
 # ground): how far north and how far down, in tiles (2 m). The fishery's jetty and its moored boat (STYL ch. 25).
 WATER_SIDE = {"fishery": (0.8, 0.25), "urchin_quay": (0.5, 0.25), "trireme_wharf": (0.625, 0.25), "frigate_wharf": (0.625, 0.25),  # the urchin quay: its steps and rinsing basket
-              "water_crossing": (0.0, 0.25)}  # its piles and piers down to the water's bed (bo_crossing.py)
+              "water_crossing": (0.0, 0.25), "bridge": (0.0, 0.25)}  # its piles and piers down to the water's bed (bo_crossing.py)
 
 
 def glb_json(path):
@@ -61,7 +61,7 @@ def parts_used(path, names, size):
 
 
 def footprint(root, building, entry=None):
-    if building == "water_crossing":  # 1 x its length, one model per length (tools/blender/bo_crossing.py)
+    if building in ("water_crossing", "bridge"):  # 1 x its length, one model per length (tools/blender/bo_crossing.py)
         return tuple(entry["footprint"])
     if building == "common_housing":
         return 2, 2

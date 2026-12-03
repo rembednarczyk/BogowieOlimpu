@@ -702,6 +702,198 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, chata myśliwych: chata z desek na kamiennym cokole pod strzechą, rzeźnia z dzikiem na szubienicy, tasak w pętli pracy, czaszka dzika; historia: trofea: tablica z czaszkami dzików i skrzyżowanymi oszczepami, sieć na dziki"
  },
+ "bridge_1.glb": {
+  "building": "bridge",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "most Atlantydy przez 1 kafel wody: biały marmurowy most z 1 łukiem, kliny na przemian z marmuru i turkusowego kamienia, zwornik z orichalku, pomost garbem (0.75 m), bruk z niebieskoszarego kamienia, attyki z turkusowym gzymsem, na nich błękitny pas z białą falą, muszle z orichalku nad filarami, kule z orichalku na słupkach"
+ },
+ "bridge_1_lod1.glb": {
+  "building": "bridge",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "most Atlantydy przez 1 kafel wody: biały marmurowy most z 1 łukiem, kliny na przemian z marmuru i turkusowego kamienia, zwornik z orichalku, pomost garbem (0.75 m), bruk z niebieskoszarego kamienia, attyki z turkusowym gzymsem, na nich błękitny pas z białą falą, muszle z orichalku nad filarami, kule z orichalku na słupkach"
+ },
+ "bridge_2.glb": {
+  "building": "bridge",
+  "footprint": [
+   1,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "most Atlantydy przez 2 kafle wody: biały marmurowy most z 1 łukiem, kliny na przemian z marmuru i turkusowego kamienia, zwornik z orichalku, pomost garbem (1.00 m), bruk z niebieskoszarego kamienia, attyki z turkusowym gzymsem, na nich błękitny pas z białą falą, muszle z orichalku nad filarami, kule z orichalku na słupkach"
+ },
+ "bridge_2_lod1.glb": {
+  "building": "bridge",
+  "footprint": [
+   1,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "most Atlantydy przez 2 kafle wody: biały marmurowy most z 1 łukiem, kliny na przemian z marmuru i turkusowego kamienia, zwornik z orichalku, pomost garbem (1.00 m), bruk z niebieskoszarego kamienia, attyki z turkusowym gzymsem, na nich błękitny pas z białą falą, muszle z orichalku nad filarami, kule z orichalku na słupkach"
+ },
+ "bridge_3.glb": {
+  "building": "bridge",
+  "footprint": [
+   1,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "most Atlantydy przez 3 kafle wody: biały marmurowy most z 1 łukiem, kliny na przemian z marmuru i turkusowego kamienia, zwornik z orichalku, pomost garbem (1.25 m), bruk z niebieskoszarego kamienia, attyki z turkusowym gzymsem, na nich błękitny pas z białą falą, muszle z orichalku nad filarami, kule z orichalku na słupkach"
+ },
+ "bridge_3_lod1.glb": {
+  "building": "bridge",
+  "footprint": [
+   1,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "most Atlantydy przez 3 kafle wody: biały marmurowy most z 1 łukiem, kliny na przemian z marmuru i turkusowego kamienia, zwornik z orichalku, pomost garbem (1.25 m), bruk z niebieskoszarego kamienia, attyki z turkusowym gzymsem, na nich błękitny pas z białą falą, muszle z orichalku nad filarami, kule z orichalku na słupkach"
+ },
+ "bridge_4.glb": {
+  "building": "bridge",
+  "footprint": [
+   1,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "most Atlantydy przez 4 kafle wody: biały marmurowy most z 2 łukami, kliny na przemian z marmuru i turkusowego kamienia, zwornik z orichalku, pomost garbem (1.50 m), bruk z niebieskoszarego kamienia, attyki z turkusowym gzymsem, na nich błękitny pas z białą falą, muszle z orichalku nad filarami, kule z orichalku na słupkach"
+ },
+ "bridge_4_lod1.glb": {
+  "building": "bridge",
+  "footprint": [
+   1,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "most Atlantydy przez 4 kafle wody: biały marmurowy most z 2 łukami, kliny na przemian z marmuru i turkusowego kamienia, zwornik z orichalku, pomost garbem (1.50 m), bruk z niebieskoszarego kamienia, attyki z turkusowym gzymsem, na nich błękitny pas z białą falą, muszle z orichalku nad filarami, kule z orichalku na słupkach"
+ },
+ "bridge_5.glb": {
+  "building": "bridge",
+  "footprint": [
+   1,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "most Atlantydy przez 5 kafli wody: biały marmurowy most z 2 łukami, kliny na przemian z marmuru i turkusowego kamienia, zwornik z orichalku, pomost garbem (1.75 m), bruk z niebieskoszarego kamienia, attyki z turkusowym gzymsem, na nich błękitny pas z białą falą, muszle z orichalku nad filarami, kule z orichalku na słupkach"
+ },
+ "bridge_5_lod1.glb": {
+  "building": "bridge",
+  "footprint": [
+   1,
+   5
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "most Atlantydy przez 5 kafli wody: biały marmurowy most z 2 łukami, kliny na przemian z marmuru i turkusowego kamienia, zwornik z orichalku, pomost garbem (1.75 m), bruk z niebieskoszarego kamienia, attyki z turkusowym gzymsem, na nich błękitny pas z białą falą, muszle z orichalku nad filarami, kule z orichalku na słupkach"
+ },
+ "bridge_6.glb": {
+  "building": "bridge",
+  "footprint": [
+   1,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "most Atlantydy przez 6 kafli wody: biały marmurowy most z 3 łukami, kliny na przemian z marmuru i turkusowego kamienia, zwornik z orichalku, pomost garbem (2.00 m), bruk z niebieskoszarego kamienia, attyki z turkusowym gzymsem, na nich błękitny pas z białą falą, muszle z orichalku nad filarami, kule z orichalku na słupkach"
+ },
+ "bridge_6_lod1.glb": {
+  "building": "bridge",
+  "footprint": [
+   1,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "most Atlantydy przez 6 kafli wody: biały marmurowy most z 3 łukami, kliny na przemian z marmuru i turkusowego kamienia, zwornik z orichalku, pomost garbem (2.00 m), bruk z niebieskoszarego kamienia, attyki z turkusowym gzymsem, na nich błękitny pas z białą falą, muszle z orichalku nad filarami, kule z orichalku na słupkach"
+ },
+ "bridge_7.glb": {
+  "building": "bridge",
+  "footprint": [
+   1,
+   7
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "most Atlantydy przez 7 kafli wody: biały marmurowy most z 3 łukami, kliny na przemian z marmuru i turkusowego kamienia, zwornik z orichalku, pomost garbem (2.20 m), bruk z niebieskoszarego kamienia, attyki z turkusowym gzymsem, na nich błękitny pas z białą falą, muszle z orichalku nad filarami, kule z orichalku na słupkach"
+ },
+ "bridge_7_lod1.glb": {
+  "building": "bridge",
+  "footprint": [
+   1,
+   7
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "most Atlantydy przez 7 kafli wody: biały marmurowy most z 3 łukami, kliny na przemian z marmuru i turkusowego kamienia, zwornik z orichalku, pomost garbem (2.20 m), bruk z niebieskoszarego kamienia, attyki z turkusowym gzymsem, na nich błękitny pas z białą falą, muszle z orichalku nad filarami, kule z orichalku na słupkach"
+ },
+ "bridge_8.glb": {
+  "building": "bridge",
+  "footprint": [
+   1,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "most Atlantydy przez 8 kafli wody: biały marmurowy most z 4 łukami, kliny na przemian z marmuru i turkusowego kamienia, zwornik z orichalku, pomost garbem (2.20 m), bruk z niebieskoszarego kamienia, attyki z turkusowym gzymsem, na nich błękitny pas z białą falą, muszle z orichalku nad filarami, kule z orichalku na słupkach"
+ },
+ "bridge_8_lod1.glb": {
+  "building": "bridge",
+  "footprint": [
+   1,
+   8
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "most Atlantydy przez 8 kafli wody: biały marmurowy most z 4 łukami, kliny na przemian z marmuru i turkusowego kamienia, zwornik z orichalku, pomost garbem (2.20 m), bruk z niebieskoszarego kamienia, attyki z turkusowym gzymsem, na nich błękitny pas z białą falą, muszle z orichalku nad filarami, kule z orichalku na słupkach"
+ },
  "carding_shed.glb": {
   "building": "carding_shed",
   "footprint": [

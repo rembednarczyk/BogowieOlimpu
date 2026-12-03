@@ -387,10 +387,12 @@ func _build_view() -> void:
 			node.cam_target = Vector3(8.0, 0, 45.0)
 			node.cam.size = 18.0
 			node._place_camera()
-	elif build_view == 50:  # water crossings (tools/blender/bo_crossing.py, docs/STYL-BUDOWLI.md ch. 51): 1, 2 and 3 tiles
-		# (small, timber), 4, 6 and 8 (large, stone arches) over a patch of water from a bank in the north, each landing
-		# on a tongue of land; their far views in a second row. All raised by the water's depth (0.15), as view 46.
+	elif build_view == 50 or build_view == 51:  # water crossings (tools/blender/bo_crossing.py, docs/STYL-BUDOWLI.md
+		# ch. 51): 1, 2 and 3 tiles (small, timber), 4, 6 and 8 (large, stone arches); 51: the Atlantean bridges (ch. 52)
+		# of the same lengths; over a patch of water from a bank in the north, each landing on a tongue of land; their
+		# far views in a second row. All raised by the water's depth (0.15), as view 46.
 		node.ui.visible = false
+		var kind := "water_crossing" if build_view == 50 else "bridge"
 		var spans := [1, 2, 3, 4, 6, 8]
 		for row in 2:
 			var z0 := 40.0 + row * 9.5
@@ -409,13 +411,13 @@ func _build_view() -> void:
 			for i in spans.size():
 				var x := 0.5 + i * 1.5
 				banks.append([x + 0.5, 1.1, z0 + spans[i] + (8.0 - spans[i]) / 2.0 + 0.1, 8.0 - spans[i] + 0.2])
-				var cname: String = "water_crossing_%d%s" % [spans[i], ["", "_lod1"][row]]
+				var cname: String = "%s_%d%s" % [kind, spans[i], ["", "_lod1"][row]]
 				var cm := MeshInstance3D.new()
 				cm.mesh = node._model(cname)
-				cm.material_override = node._model_material("water_crossing_%d" % spans[i])
+				cm.material_override = node._model_material("%s_%d" % [kind, spans[i]])
 				cm.position = Vector3(x, 0.15, z0)
 				node.add_child(cm)
-				node._set_look(cm, {"age_days": 40, "type": "water_crossing"})
+				node._set_look(cm, {"age_days": 40, "type": kind})
 			for bk in banks:
 				if bk[3] <= 0.25:
 					continue

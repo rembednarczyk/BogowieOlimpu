@@ -752,6 +752,19 @@ func _process(_d: float) -> bool:
 		and game.crossing_height(Vector2(69.5, 5.5)) == 0.0, "a walker on the crossing stands on its deck, off it on the ground")
 	game.crossing_tiles.erase(Vector2i(70, 5))
 	game.crossing_tiles.erase(Vector2i(71, 5))
+	# The Atlantean bridge (ch. 52): a model and a far view per length, no ruin; it rises at every length (ships pass).
+	for span in range(1, 9):
+		var brname := "bridge_%d" % span
+		check(game._model(brname) != null and game._model(brname + "_lod1") != null and game._model(brname + "_ruin") == null,
+			"bridge model and far view, no ruin: " + brname)
+	check(absf(game.crossing_deck(1, 0.5, true) - 0.375) < 1e-6 and game.crossing_deck(1, 0.0, true) == 0.0,
+		"the one-tile bridge rises 0.375 tiles (0.75 m) over its middle")
+	check(absf(game.crossing_deck(8, 4.0, true) - 1.1) < 1e-6, "the longest bridge rises 1.1 tiles (2.2 m)")
+	game.crossing_tiles[Vector2i(70, 5)] = [987655, Vector2i(70, 5), 2, false, true]
+	check(game._model_name("bridge", 0, 987655) == "bridge_2", "the bridge's model by its length")
+	check(absf(game.crossing_height(Vector2(70.5, 5.5)) - game.crossing_deck(2, 0.5, true)) < 1e-6,
+		"a walker on the bridge stands on its hump")
+	game.crossing_tiles.erase(Vector2i(70, 5))
 	# The mint (ch. 38): stories, far views, ruins, the hammer's loop; the silver baskets, the flans at 200 units.
 	for story in game.BUILDING_STORIES["mint"]:
 		var mtname: String = "mint_" + story

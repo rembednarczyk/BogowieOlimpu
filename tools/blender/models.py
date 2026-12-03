@@ -1692,6 +1692,17 @@ for _n in range(1, 9):  # core city.h kMaxCrossingSpan
     _crossing(_n)
 
 
+def _bridge(n):
+    MODELS["bridge_%d" % n] = ((lambda b, rng, n=n: _XC.build(b, rng, n, kind="atlantean")), "bridge",
+                               "most Atlantydy przez %d %s wody: biały marmurowy most z %d %s, kliny na przemian z marmuru i turkusowego kamienia, zwornik z orichalku, pomost garbem (%.2f m), bruk z niebieskoszarego kamienia, attyki z turkusowym gzymsem, na nich błękitny pas z białą falą, muszle z orichalku nad filarami, kule z orichalku na słupkach" % (
+                                   n, "kafel" if n == 1 else ("kafle" if n < 5 else "kafli"), max(1, n // 2),
+                                   "łukiem" if max(1, n // 2) == 1 else "łukami", _XC.rise(n, "atlantean")))
+
+
+for _n in range(1, 9):  # the Atlantean bridge (P:19): ships always pass, an arch at every length
+    _bridge(_n)
+
+
 import bo_sculptor as _SC
 
 
@@ -1768,8 +1779,8 @@ def main():
     provenance = json.loads(provenance_path.read_text()) if provenance_path.exists() else {}
     for name in names:
         fn, building, note = MODELS[name]
-        w, h = (1, int(name.rsplit("_", 1)[1])) if building == "water_crossing" else A.footprint(building)  # 1 x its length
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "water_crossing") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        w, h = (1, int(name.rsplit("_", 1)[1])) if building in ("water_crossing", "bridge") else A.footprint(building)  # 1 x its length
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             try:  # BO_KEEP_GOING=1: a violation is printed (FAIL) and the run goes on (the audit of all models)
                 A.reset()

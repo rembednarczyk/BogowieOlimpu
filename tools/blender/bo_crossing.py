@@ -23,16 +23,19 @@ WIDTH = 2.0  # the plot's width (m, one tile)
 HUMP = 0.75  # the deck's curve (deck_z); boot.gd crossing_lift the same
 
 
-def rise(n):
-    """The large crossing's hump at its middle (m): a sixth of its length, at most 2 m; the small lies flat."""
+def rise(n, kind="greek"):
+    """The hump at its middle (m). The large crossing: a sixth of its length, at most 2 m; the small lies flat.
+    The Atlantean bridge (ships always pass, P:19): a hump at every length, 0.75 m over one tile to 2.2 m."""
+    if kind == "atlantean":
+        return min(0.5 + 0.25 * n, 2.2)
     return 0.0 if n <= SMALL_MAX else min(0.32 * n, 2.0)
 
 
-def deck_z(n, y):
+def deck_z(n, y, kind="greek"):
     """The deck's top at y (m from its north end) on a crossing n tiles long: a hump, 0 at both ends, its
     shoulders full (a sine to the power HUMP) so the outer arches have room under it."""
     length = 2.0 * n
-    return rise(n) * math.sin(math.pi * min(max(y / length, 0.0), 1.0)) ** HUMP
+    return rise(n, kind) * math.sin(math.pi * min(max(y / length, 0.0), 1.0)) ** HUMP
 
 
 def _hexa(b, x0, x1, y0, y1, z00, z01, z10, z11, part, stage, tint):
@@ -115,17 +118,24 @@ END = 0.9  # the abutment at each end (m along it)
 PIER = 0.7  # between two arches
 PAVE = 0.1  # the paving's thickness on the deck
 COURSE = 0.32  # the courses of the spandrels
+# the stones of each kind: the Greek in plain stone; the Atlantean (STYL-BUDOWLI ch. 6) white marble with arch
+# stones in turns of marble and turquoise and an orichalc keystone, as Atlantis's walls of many-coloured stone
+KINDS = {"greek": dict(body="stone", ring=("stone",), key="stone", pave="stone", coping="stone", post="stone"),
+         "atlantean": dict(body="marble", ring=("marble", "teal_stone"), key="orichalc", pave="stone_cool",
+                           coping="teal_stone", post="marble")}
 
 
-def arches(n):
+def arches(n, kind="greek"):
     """The arches' clear openings (y0, y1) along a crossing of n tiles: one to each two tiles, the wider the
-    higher the deck over them (the middle ones the widest, as an old bridge's)."""
+    higher the deck over them (the middle ones the widest, as an old bridge's). The Atlantean bridge has an
+    arch at every length: one over 1-3 tiles, its abutments shorter on the shortest."""
     length = 2.0 * n
-    m = n // 2
-    open_ = length - 2 * END - (m - 1) * PIER
+    m = max(1, n // 2) if kind == "atlantean" else n // 2
+    end = min(END, 0.2 + 0.25 * n) if kind == "atlantean" else END
+    open_ = length - 2 * end - (m - 1) * PIER
     a = open_ / m
-    weights = [deck_z(n, END + k * (a + PIER) + a / 2) + 0.3 for k in range(m)]
-    out, y = [], END
+    weights = [deck_z(n, end + k * (a + PIER) + a / 2, kind) + 0.3 for k in range(m)]
+    out, y = [], end
     for w in weights:
         span = open_ * w / sum(weights)
         out.append((y, y + span))
@@ -133,7 +143,7 @@ def arches(n):
     return out
 
 
-def _ring_points(n, y0, y1, segs):
+def _ring_points(n, y0, y1, segs, kind="greek"):
     """The arch over (y0, y1): its intrados and extrados points (y, z) from the north springing to the south,
     a half ellipse as high as the hump lets its stones lie under the paving."""
     yc, half = (y0 + y1) / 2, (y1 - y0) / 2
@@ -152,7 +162,7 @@ def _ring_points(n, y0, y1, segs):
     lo, hi = 0.15, half
     for _ in range(30):  # the highest rise whose stones stay 0.25 m under the deck
         r = (lo + hi) / 2
-        if all(z + PAVE + 0.15 <= deck_z(n, y) for y, z in points(r)[1]):
+        if all(z + PAVE + 0.15 <= deck_z(n, y, kind) for y, z in points(r)[1]):
             lo = r
         else:
             hi = r
@@ -174,13 +184,14 @@ def _cuts(y0, y1, step):
     return [y0 + (y1 - y0) * i / k for i in range(k + 1)]
 
 
-def large(b, rng, n):
+def large(b, rng, n, kind="greek"):
+    k_ = KINDS[kind]
     length = 2.0 * n
     x0, x1 = BODY
     segs = 13 if b.detail else 7
-    openings = arches(n)
-    rings = [_ring_points(n, y0, y1, segs) for y0, y1 in openings]
-    b.solid("bridge", t(x0 - 0.05), 0, t(BED), t(x1 + 0.05), t(length), t(rise(n) + PARAPET_H + 0.1), block="bridge")
+    openings = arches(n, kind)
+    rings = [_ring_points(n, y0, y1, segs, kind) for y0, y1 in openings]
+    b.solid("bridge", t(x0 - 0.05), 0, t(BED), t(x1 + 0.05), t(length), t(rise(n, kind) + PARAPET_H + 0.1), block="bridge")
     # the piers and the abutments: from the bed to the springing, a plinth at the water
     solid_spans = [(0.0, openings[0][0])] + [(a[1], c[0]) for a, c in zip(openings, openings[1:])] + \
                   [(openings[-1][1], length)]
@@ -200,7 +211,8 @@ def large(b, rng, n):
             key = j == segs // 2
             corners = [(t(x), t(y), t(z)) for row in ((ins[j], ins[j + 1]), (outs[j], outs[j + 1]))
                        for y, z in row for x in (x0 - 0.02, x1 + 0.02)]
-            b.hexa(corners, "stone", stage=0.3 + 0.1 * j / segs, tint=0.78 if key else rng.uniform(0.6, 0.72))
+            ring = k_["ring"][j % len(k_["ring"])] if not key else k_["key"]
+            b.hexa(corners, ring, stage=0.3 + 0.1 * j / segs, tint=0.78 if key else rng.uniform(0.6, 0.72))
     # the spandrels over the piers and the arches, up to under the paving; cut along the extrados' points
     cuts = {0.0, length}
     for ya, yb in solid_spans:
@@ -213,7 +225,7 @@ def large(b, rng, n):
         if yb - ya < 1e-4:
             continue
         ba, bb = _bottom(rings, ya + 1e-6), _bottom(rings, yb - 1e-6)
-        ta, tb = deck_z(n, ya) - PAVE, deck_z(n, yb) - PAVE
+        ta, tb = deck_z(n, ya, kind) - PAVE, deck_z(n, yb, kind) - PAVE
         stage = 0.45 + 0.15 * i / len(cuts)
         level = SPRING
         while level < max(ta, tb) - 1e-4:  # course by course: horizontal joints, each end clamped to the stone
@@ -221,25 +233,30 @@ def large(b, rng, n):
             za1, zb1 = min(ta, level + step), min(tb, level + step)
             if za1 > za0 + 0.01 or zb1 > zb0 + 0.01:
                 za1, zb1 = max(za1, za0 + 0.002), max(zb1, zb0 + 0.002)
-                _hexa(b, x0, x1, ya, yb, za0, za1, zb0, zb1, "stone", stage, rng.uniform(0.38, 0.62))
+                _hexa(b, x0, x1, ya, yb, za0, za1, zb0, zb1, k_["body"], stage, rng.uniform(0.38, 0.62))
             level += step
     # the paving and the parapets with their coping, following the hump
     pave = _cuts(0.0, length, 0.45 if b.detail else 1.0)
     for i, (ya, yb) in enumerate(zip(pave, pave[1:])):
-        ta, tb = deck_z(n, ya), deck_z(n, yb)
+        ta, tb = deck_z(n, ya, kind), deck_z(n, yb, kind)
         stage = 0.65 + 0.1 * i / len(pave)
-        _hexa(b, x0 + PARAPET, x1 - PARAPET, ya + 0.004, yb - 0.004, ta - PAVE, ta, tb - PAVE, tb, "stone", stage,
+        _hexa(b, x0 + PARAPET, x1 - PARAPET, ya + 0.004, yb - 0.004, ta - PAVE, ta, tb - PAVE, tb, k_["pave"], stage,
               rng.uniform(0.45, 0.7))
         for px0, px1 in ((x0, x0 + PARAPET), (x1 - PARAPET, x1)):
-            _hexa(b, px0, px1, ya + 0.003, yb - 0.003, ta - PAVE, ta + PARAPET_H, tb - PAVE, tb + PARAPET_H, "stone",
+            _hexa(b, px0, px1, ya + 0.003, yb - 0.003, ta - PAVE, ta + PARAPET_H, tb - PAVE, tb + PARAPET_H, k_["body"],
                   stage + 0.12, rng.uniform(0.4, 0.6))
             _hexa(b, px0 - 0.03, px1 + 0.03, ya, yb, ta + PARAPET_H, ta + PARAPET_H + 0.08, tb + PARAPET_H,
-                  tb + PARAPET_H + 0.08, "stone", stage + 0.2, 0.75)  # the coping, in the far view too
+                  tb + PARAPET_H + 0.08, k_["coping"], stage + 0.2, 0.75)  # the coping, in the far view too
     for y in (0.0, length - 0.32):  # the end posts, where the parapets meet the landing
         for px in (x0 - 0.03, x1 - PARAPET - 0.03):
-            b.cbox(t(px), t(y), t(-PAVE), t(PARAPET + 0.06), t(0.32), t(PARAPET_H + 0.3 + PAVE), t(0.02), "stone",
+            b.cbox(t(px), t(y), t(-PAVE), t(PARAPET + 0.06), t(0.32), t(PARAPET_H + 0.3 + PAVE), t(0.02), k_["post"],
                    stage=0.9, tint=0.7)
-    paint(b, n, rings, solid_spans)
+            if kind == "atlantean":  # an orichalc ball on each end post (held by the bridge's own solid)
+                rr = 0.09
+                b.lathe(t(px + PARAPET / 2 + 0.03), t(y + 0.16), t(PARAPET_H + 0.3), [(t(0.05), 0), (t(0.04), t(0.03))] +
+                        [(t(rr * math.sin(math.pi * q / 8)), t(0.03 + rr - rr * math.cos(math.pi * q / 8))) for q in range(1, 9)],
+                        "orichalc", sides=12, stage=0.97)
+    (paint_atlantean if kind == "atlantean" else paint)(b, n, rings, solid_spans)
 
 
 # --- the painted sides (owner 2026-12-03: "dodać zdobienia do przeprawy kamiennej zgodne z naszym przewodnikiem
@@ -256,12 +273,12 @@ STROKES = [(0, 0, 1, 0), (1, 0, 1, 1), (1, 1, 0.33, 1), (0.33, 1, 0.33, 0.33), (
            (0.66, 0.33, 0.66, 0.66), (1, 0, 2, 0)]
 
 
-def _on_face(b, n, side, out0, out1, y0, y1, v00, v01, v10, v11, part, stage):
+def _on_face(b, n, side, out0, out1, y0, y1, v00, v01, v10, v11, part, stage, kind="greek"):
     """A coat on a side face of the bridge, `out0`-`out1` m out from it, following the deck: its bottom and top
     `v` m over the deck at y0 and y1."""
     x0, x1 = BODY
     xs = sorted((x0 - out0, x0 - out1)) if side < 0 else sorted((x1 + out0, x1 + out1))
-    za, zb = deck_z(n, y0), deck_z(n, y1)
+    za, zb = deck_z(n, y0, kind), deck_z(n, y1, kind)
     _hexa(b, xs[0], xs[1], y0, y1, za + v00, za + v01, zb + v10, zb + v11, part, stage, 0.5)
 
 
@@ -327,6 +344,98 @@ def paint(b, n, rings, solid_spans):
                            (0, t(-h * math.sin(a)), t(h * math.cos(a))), part, stage=0.95)
 
 
-def build(b, rng, n):
+def _stroke_on_face(b, n, side, p0, p1, w, part, stage, kind):
+    """A painted stroke from p0 to p1 ((y, v): along it, m over the deck) `w` wide, on a side face, bending with
+    the deck: a quad along the stroke with its corners on the hump."""
+    (ya, va), (yb, vb) = p0, p1
+    ln = math.hypot(yb - ya, vb - va)
+    if ln < 1e-5:
+        return
+    ty, tv = (yb - ya) / ln, (vb - va) / ln
+    ny, nv = -tv * w / 2, ty * w / 2  # the normal turned a quarter left of the stroke: the faces' winding stays
+    x0, x1 = BODY
+    xs = (x0 - LIFT - LAYER, x0 - LIFT) if side < 0 else (x1 + LIFT, x1 + LIFT + LAYER)
+    ext = 0.4 * w  # each end runs on a little: the strokes of a curve meet
+    a = (ya - ty * ext, va - tv * ext)
+    c = (yb + ty * ext, vb + tv * ext)
+    corners = [(t(x), t(y), t(deck_z(n, y, kind) + v)) for row in (((a[0] - ny, a[1] - nv), (c[0] - ny, c[1] - nv)),
+                                                                  ((a[0] + ny, a[1] + nv), (c[0] + ny, c[1] + nv)))
+               for y, v in row for x in xs]
+    b.hexa(corners, part, stage=stage)
+
+
+WAVE = 0.26  # the running wave's period along the parapet (m)
+WAVE_BAND = (0.16, 0.40)  # its blue band's edges over the deck
+
+
+def _wave(period):
+    """One period of the running wave (STYL-BUDOWLI ch. 6: waves and spirals instead of the meander), in its unit
+    (along 0-1, up 0-1): the line rising into a crest that curls forward into a spiral, then falling to the next."""
+    pts = [(0.0, 0.1)]
+    cy, cv = 0.55, 0.52  # the curl's centre
+    for q in range(9):  # up from the trough to the crest's top
+        u = q / 8
+        pts.append((0.05 + 0.5 * u, 0.1 + 0.8 * math.sin(0.5 * math.pi * u)))
+    spiral = []
+    for q in range(1, 15):  # the curl: a turn and a quarter, closing in on its centre
+        a = 0.5 * math.pi - 2.5 * math.pi * q / 14
+        r = 0.34 * (1 - 0.7 * q / 14)
+        spiral.append((cy + 0.7 * r * math.cos(a) * -1 + 0.0, cv + r * math.sin(a)))
+    tail = [(0.62 + 0.38 * q / 6, 0.1 + 0.25 * (1 - q / 6) ** 2) for q in range(7)]  # down from the curl's foot
+    return [(u * period, v) for u, v in pts], [(u * period, v) for u, v in spiral], [(u * period, v) for u, v in tail]
+
+
+def paint_atlantean(b, n, rings, solid_spans):
+    """The Atlantean bridge's sides (STYL-BUDOWLI ch. 6, ch. 52): on the parapets' white marble a sea-blue band with
+    a running wave in white plaster over it, the curls rolling forward; an orichalc shell over each pier between two
+    arches and over the abutments where they have room; the arch stones in marble and turquoise (large())."""
+    import bo_asset as A
+    import bo_refinery as RF
+    for part in ("blue_paint", "plaster"):
+        A.paint_only(b, part, "bridge wave")
+    kind = "atlantean"
+    length = 2.0 * n
+    y0, y1 = 0.36, length - 0.36
+    h = WAVE_BAND[1] - WAVE_BAND[0]
+    for side in (-1, 1):
+        cuts = _cuts(y0, y1, 0.3 if b.detail else 1.0)
+        for ya, yb in zip(cuts, cuts[1:]):
+            _on_face(b, n, side, 0, LIFT, ya, yb, WAVE_BAND[0], WAVE_BAND[1], WAVE_BAND[0], WAVE_BAND[1], "blue_paint",
+                     0.92, kind)
+        if not b.detail:
+            continue
+        k = int((y1 - y0 - 0.1) / WAVE)
+        start = (y0 + y1) / 2 - k * WAVE / 2
+        rise_, curl, fall = _wave(WAVE)
+        lift = WAVE_BAND[0] + 0.03
+        hh = h - 0.06
+        for i in range(k):
+            o = start + i * WAVE
+            for line in (rise_, curl, fall):
+                for (ua, va), (ub, vb) in zip(line, line[1:]):
+                    _stroke_on_face(b, n, side, (o + ua, lift + va * hh), (o + ub, lift + vb * hh), 0.017, "plaster",
+                                    0.94, kind)
+        for v in (WAVE_BAND[0] + 0.012, WAVE_BAND[1] - 0.012):  # white lines along the band's edges
+            for ya, yb in zip(cuts, cuts[1:]):
+                _on_face(b, n, side, LIFT, LIFT + LAYER, ya, yb, v - 0.007, v + 0.007, v - 0.007, v + 0.007, "plaster",
+                         0.94, kind)
+        # an orichalc shell on the spandrel over each pier between two arches, and over each abutment with room
+        x0, x1 = BODY
+        spots = [((ya + yb) / 2, 0.4) for ya, yb in solid_spans[1:-1]]
+        if rings:
+            spots += [(rings[0][1][0][0] - 0.05, 0.3), (rings[-1][1][-1][0] + 0.05, 0.3)]
+        for yp, size in spots:
+            hinge = max(_bottom(rings, yp + d) for d in (-0.15, 0, 0.15)) + 0.06
+            top = deck_z(n, yp, kind) - PAVE - 0.04
+            size = min(size, top - hinge)
+            if size < 0.14 or not 0.3 < yp < length - 0.3:
+                continue
+            RF.shell_fan(b, x0 if side < 0 else x1, yp, hinge, size, normal=(side, 0), stage=0.96)
+
+
+def build(b, rng, n, kind="greek"):
     b.water_north = 0.0
-    (small if n <= SMALL_MAX else large)(b, rng, n)
+    if kind == "atlantean":
+        large(b, rng, n, kind)
+    else:
+        (small if n <= SMALL_MAX else large)(b, rng, n)
