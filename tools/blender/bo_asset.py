@@ -143,6 +143,8 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("horsehair", (0.13, 0.11, 0.10)),  # a horse's mane, forelock and tail: long coarse black hair (the horse ranch, 2026-12-02)
     ("pitched_wood", (0.15, 0.12, 0.10)),  # planks payed with pitch: a trireme's hull (the trireme wharf, 2026-12-02)
     ("painted_wood_green", (0.30, 0.60, 0.28)),  # green-painted boards: a trireme's wale and bow (owner's photograph, 2026-12-02)
+    ("painted_wood_white", (0.92, 0.90, 0.84)),  # pearl-white painted boards: the Atlantean frigate's topsides (ch. 6, 48a)
+    ("painted_wood_blue", (0.20, 0.55, 0.66)),  # sea-blue painted boards: the frigate's wale and bow (ch. 6, 48a)
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 

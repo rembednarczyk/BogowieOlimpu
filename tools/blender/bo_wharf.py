@@ -27,6 +27,7 @@ import bo_detail as D
 import bo_fishery as FI
 import bo_goods as GD
 import bo_market as M
+import bo_refinery as RF
 from bo_detail import t
 from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing may be used)
 
@@ -51,6 +52,9 @@ SHED = (0.12, 0.5, 1.68, 1.7)  # the shipwrights' shed: x, y, w, d of its walls
 ARMOUR = ((4.6, 1.0), (5.4, 1.0), (4.6, 1.78), (5.4, 1.78))  # a helmet and a shield a load
 OARS = (4.35, 5.85, 2.75)  # the oar rack: x from, to, its rail's y
 STORY = (5.1, 5.0)
+FRIGATE_STORIES = {"beacon": "latarnia: kosz ognia z brązu na marmurowej kolumnie z muszlą z orichalku",
+                   "shrine": "ołtarz Posejdona: trójząb z orichalku, muszla z orichalku, amfora oliwy",
+                   "figurehead": "galion: rzeźbiony delfin malowany na niebiesko na kozłach, garnki farby"}
 STORIES = {"anchors": "kotwice: kamienne kotwice z otworami, drewniana kotwica z ołowianą poprzeczką, zwój liny",
            "altar": "ołtarz Posejdona: brązowy delfin na ołtarzu i amfory wina na wodowanie",
            "sail": "żagiel: złożony żagiel na kozłach, maszt i reja na klockach"}
@@ -128,6 +132,21 @@ FORE_F, FORE_TOP = 0.86, (0.42, 1.92)  # the foremast's foot (f) and its top: fo
 OAR_F = (0.34, 0.82)  # the oars' run along her (f)
 OAR_TIP = 1.0  # how far out from her middle line the blades reach (m: they stay over the slip)
 DRESS = ("painted_wood_ochre", "painted_wood_green")  # her topsides' paint: ochre strakes, the green wale and bow
+# The two wharves (ch. 48, 48a): the Greek trireme and the Atlantean frigate, the same slip and ship, their look
+# apart (ch. 6: orichalc for bronze, sea blue and pearl white for green and ochre, spirals and shells). `build`,
+# `trireme_at_sea` set KIND before building.
+KINDS = {
+    "trireme": dict(ship="trireme", dress=DRESS, metal="bronze", stripes=("cloth", "linen"), iris="red_paint",
+                    tail="fan", fire=False, walls="mudbrick", plinth=None),
+    "frigate": dict(ship="frigate", dress=("painted_wood_white", "painted_wood_blue"), metal="orichalc",
+                    stripes=("sky_cloth", "linen"), iris="blue_paint", tail="spiral", fire=True, walls="brick",
+                    plinth="blue_paint"),
+}
+KIND = "trireme"
+
+
+def _k(key):
+    return KINDS[KIND][key]
 
 
 def _loft(b, sections, part, stage=0.95, tint=0.5):
@@ -170,7 +189,7 @@ def _sail(b, x, z_top, z_foot, half, stripes, belly):
                 -half + 2 * half * u, z_top + (z_foot - z_top) * v)
     grid = [[at(k / cols, r / rows) for k in range(cols + 1)] for r in range(rows + 1)]
     per = cols // stripes
-    _sheet(b, grid, [("cloth", "linen")[(k // per) % 2] for k in range(cols)])
+    _sheet(b, grid, [_k("stripes")[(k // per) % 2] for k in range(cols)])
     return at
 
 
@@ -180,6 +199,69 @@ def _rail_y(f):  # the railing's line: on the outrigger, then in to the gunwale 
 
 def _bow_edge(f):  # the depth (s, 0 gunwale - 1 keel) of the ochre strake over the pitch: 0.5, sweeping down at the bow
     return 0.5 + 0.42 * min(max((f - 0.78) / 0.12, 0.0), 1.0)
+
+
+def limb(*args, **kw):  # a tapering smooth tube along points (bo_corral)
+    return __import__("bo_corral").limb(*args, **kw)
+
+
+def _spiral_tail(b, white, blue, mt):
+    """The frigate's stern ornament (ch. 48a, Atlantean spirals, ch. 6): her stern carried up out of the hull in a
+    pearl-white block and on up aft into a sea-blue spiral like a shell's, curling forward and in on itself over the
+    stern, banded in orichalc, an orichalc knob at its heart (her frame)."""
+    z0 = _top(0.0)
+    before_ = set(b.bm.verts)
+    limb(b, [(0.26, 0.0, z0 - 0.3), (0.08, 0.0, z0 - 0.08), (-0.02, 0.0, z0 + 0.06)], [0.08, 0.09, 0.07], white,
+         fine=b.detail)
+    for v in [v for v in b.bm.verts if v not in before_]:
+        v.co.y *= 0.8
+    cx, cz = 0.02, z0 + 0.3
+    n = 26 if b.detail else 8
+    pts, rad = [], []
+    for i in range(n + 1):  # from below its middle, aft, over the top, forward and down, in on itself (1.4 turns)
+        u = i / n
+        a = math.radians(-90 - 500 * u)
+        r = 0.28 * math.exp(-2.1 * u)
+        pts.append((cx + r * math.cos(a), 0.0, cz + r * math.sin(a)))
+        rad.append(0.068 * (1 - u) ** 1.3 + 0.01)
+    before_ = set(b.bm.verts)
+    limb(b, pts, rad, blue, fine=b.detail)
+    for v in [v for v in b.bm.verts if v not in before_]:
+        v.co.y *= 0.75  # a shell's whorl, flatter across her
+    if b.detail:
+        for i in range(3, n - 2, 4):  # orichalc bands round the whorl
+            c, q = pts[i], pts[i + 1]
+            d = (q[0] - c[0], q[2] - c[2])
+            ln = math.hypot(*d) or 1.0
+            nx, nz = -d[1] / ln, d[0] / ln
+            r = rad[i] + 0.006
+            ring = [(c[0] + nx * r * math.cos(g), 0.75 * r * math.sin(g), c[2] + nz * r * math.cos(g))
+                    for g in [2 * math.pi * k / 10 for k in range(11)]]
+            b.tube_path(_T(ring), t(0.007), mt, sides=4, stage=0.96, caps=False)
+        e = pts[-1]
+        limb(b, [(e[0], 0.0, e[2] + 0.02), (e[0], 0.0, e[2]), (e[0], 0.0, e[2] - 0.02)], [0.018, 0.03, 0.012], mt)
+
+
+def _siphon(b, mt):
+    """The frigate's Atlantean Fire (P:15-18, L-133; ours): on her foredeck a bronze tank on a block, banded in
+    orichalc, its pump handle aft, its pipe out over her starboard bow ending in an orichalc beast's mouth (her
+    frame). Slot 4 of the wharf (her orichalc in) or her wharf's fire at sea (boot.gd)."""
+    f = 0.79
+    x, z = LEN * f, _top(f) + 0.03
+    b.box(t(x - 0.07), t(-0.07), t(z), t(0.14), t(0.14), t(0.04), "dark_wood", stage=0.96, tint=0.4)
+    sd = 14 if b.detail else 6
+    b.lathe(t(x), t(0.0), t(z + 0.04), [(t(0.0), 0), (t(0.06), 0), (t(0.075), t(0.05)), (t(0.07), t(0.14)),
+                                        (t(0.035), t(0.18)), (t(0.0), t(0.19))], "bronze", sides=sd, stage=0.96)
+    if b.detail:
+        for zb in (0.06, 0.13):
+            b.lathe(t(x), t(0.0), t(z + 0.04 + zb), [(t(0.074), 0), (t(0.08), t(0.004)), (t(0.08), t(0.016)),
+                                                    (t(0.074), t(0.02))], mt, sides=sd, stage=0.97)
+        b.log(_T([(x - 0.03, 0.0, z + 0.22)])[0], _T([(x - 0.2, 0.0, z + 0.26)])[0], t(0.008), sides=4, stage=0.97)
+    pipe = [(x + 0.03, 0.0, z + 0.2), (x + 0.2, 0.05, z + 0.21), (LEN * 0.95, 0.15, _top(0.95) + 0.12),
+            (LEN * 0.95 + 0.08, 0.2, _top(0.95) + 0.09)]
+    b.tube_path(_T(pipe[:-1]), t(0.016 if b.detail else 0.024), "bronze", sides=6 if b.detail else 3, stage=0.96)
+    limb(b, [pipe[-2], pipe[-1], (pipe[-1][0] + 0.04, pipe[-1][1] + 0.02, pipe[-1][2] - 0.01)], [0.02, 0.03, 0.04],
+         mt, fine=b.detail)
 
 
 @makes("cloth")
@@ -192,7 +274,8 @@ def ship(b, rng, furled=True, sea=False):
     the helmsman and the stern ornament curling up and forward with a red pennant."""
     before = set(b.bm.verts)
     hull_part = "pitched_wood"
-    ochre, green = DRESS
+    ochre, green = _k("dress")
+    mt, st = _k("metal"), _k("stripes")  # the metal of her fittings, her cloth's two colours
 
     def paint(f, s):  # from the gunwale down: ochre behind the outrigger, the green wale under it, an ochre
         # strake, then the pitch; at the bow (as on the owner's photograph) a green panel round the eye from the
@@ -220,13 +303,13 @@ def ship(b, rng, furled=True, sea=False):
     rz = ZK + 0.13
     def flat(pts, radii, squash, axis=2):  # a tapering bronze limb pressed flat (a fin, the cutting edge)
         before_ = set(b.bm.verts)
-        limb(b, pts, radii, "bronze", fine=b.detail)
+        limb(b, pts, radii, mt, fine=b.detail)
         c = t(pts[0][axis])
         for v in [v for v in b.bm.verts if v not in before_]:
             v.co[axis] = c + (v.co[axis] - c) * squash
     # the ram (owner 2026-12-02: simpler and smaller): a tapering bronze head with one blade along it, flat at the tip
     limb(b, [(LEN - 0.02, 0.0, rz), (LEN + 0.12, 0.0, rz - 0.005), (LEN + 0.22, 0.0, rz - 0.01)], [0.075, 0.055, 0.03],
-         "bronze", fine=b.detail)
+         mt, fine=b.detail)
     flat([(LEN - 0.02, 0.0, rz), (LEN + 0.25, 0.0, rz - 0.01)], [0.1, 0.03], 0.22)
     flat([(LEN + 0.25, 0.0, rz - 0.06), (LEN + 0.25, 0.0, rz + 0.04)], [0.03, 0.03], 0.35, axis=1)  # the edge
     # the cutwater: her bow closed down to the forefoot, a deep thin timber
@@ -248,19 +331,19 @@ def ship(b, rng, furled=True, sea=False):
     if b.detail:
         for side in (-1, 1):  # the scroll's bosses
             limb(b, [(LEN - 0.04, side * 0.012, zt1 + 0.13), (LEN - 0.04, side * 0.026, zt1 + 0.13)], [0.03, 0.022],
-                 "bronze")
+                 mt)
     pz = zt1 - 0.16  # the small ram over the cutwater, on the stem: a bronze beast's head with a snout
     limb(b, [(LEN + 0.0, 0.0, pz + 0.01), (LEN + 0.09, 0.0, pz), (LEN + 0.17, 0.0, pz - 0.015)],
-         [0.05, 0.035, 0.018], "bronze", fine=b.detail)
+         [0.05, 0.035, 0.018], mt, fine=b.detail)
     if b.detail:
         for side in (-1, 1):  # its flanges against the planking
             b.tube_path(_T([(LEN - 0.04, side * 0.03, pz + 0.05), (LEN + 0.06, side * 0.03, pz + 0.035),
                             (LEN + 0.06, side * 0.03, pz - 0.035), (LEN - 0.04, side * 0.03, pz - 0.05)]), t(0.008),
-                        "bronze", sides=4, stage=0.96)
+                        mt, sides=4, stage=0.96)
     if b.detail:
         for side in (-1, 1):
             FI.boat_eye(b, 0.0, LEN, 0.0, _top(1.0) - SHEER[1], side, half=WID / 2, depth=DEP, sheer=SHEER[1],
-                        back=0.5, scale=1.7, iris="red_paint")
+                        back=0.5, scale=1.7, iris=_k("iris"))
     # The catheads: a round beam across her bow, its ends out over the eyes, each capped with a bronze boss.
     fc = 0.91
     hc = _half(fc) + 0.09
@@ -269,7 +352,13 @@ def ship(b, rng, furled=True, sea=False):
     if b.detail:
         for side in (-1, 1):
             limb(b, [(LEN * fc, side * (hc - 0.004), _top(fc) - 0.05), (LEN * fc, side * (hc + 0.014), _top(fc) - 0.05)],
-                 [0.04, 0.03], "bronze")
+                 [0.04, 0.03], mt)
+    if _k("fire") and b.detail is not None:  # the frigate: the siphon of her Atlantean Fire on the foredeck
+        prev = b.store
+        if prev is not None or sea:  # shown while the wharf holds her orichalc, at sea when her wharf gave it
+            b.store = (4, GD.code("orichalc"), 1)
+        _siphon(b, mt)
+        b.store = prev
     # The outrigger: a box along each side out from her gunwale, ochre, the upper oars' tholes under its lid.
     fs = [0.2 + (0.84 - 0.2) * i / (16 if b.detail else 4) for i in range((16 if b.detail else 4) + 1)]
     for side in (-1, 1):
@@ -355,7 +444,7 @@ def ship(b, rng, furled=True, sea=False):
             return [(LEN * f, ra * math.cos(math.pi * r_ / 8), za + 0.9 * ra * math.sin(math.pi * r_ / 8))
                     for r_ in range(9)]
         grid = [[arch(fa[0] + (fa[1] - fa[0]) * k / 6, 0)[r_] for k in range(7)] for r_ in range(9)]
-        _sheet(b, grid, ["cloth", "linen"] * 3)
+        _sheet(b, grid, list(st) * 3)
         for f in (fa[0], (fa[0] + fa[1]) / 2, fa[1]):  # its hoops, over the cloth
             b.tube_path(_T(arch(f, 0, 0.008)), t(0.008), "wood", sides=4, stage=0.95, tint=0.4)
         b.tube_path(_T([arch(fa[0], 4, 0.008)[4], arch(fa[1], 4, 0.008)[4]]), t(0.008), "wood", sides=4,
@@ -363,33 +452,38 @@ def ship(b, rng, furled=True, sea=False):
     # The stern ornament (the owner's photograph): her stern carried up out of the hull in a block, and from it a
     # fan of seven curved ribs rising up and aft side by side, spreading apart as they rise and curling forward over
     # the stern, each ending in a bronze knob; a bronze bar binds them halfway; ochre.
-    z0 = _top(0.0)
-    before_ = set(b.bm.verts)
-    limb(b, [(0.26, 0.0, z0 - 0.3), (0.08, 0.0, z0 - 0.08), (-0.04, 0.0, z0 + 0.08)], [0.08, 0.09, 0.07], ochre,
-         fine=b.detail)
-    for v in [v for v in b.bm.verts if v not in before_]:
-        v.co.y *= 0.8
-    nk = 7 if b.detail else 3
-    for k in range(nk):
-        y = (k - (nk - 1) / 2) * (0.03 if b.detail else 0.07)
-        h = 1.0 - 0.025 * abs(k - (nk - 1) / 2)
-        pts = [(-0.02, y * 0.6, z0 + 0.02), (-0.13, y, z0 + 0.25 * h), (-0.2, y * 1.5, z0 + 0.5 * h),
-               (-0.17, y * 2.0, z0 + 0.7 * h), (-0.06, y * 2.4, z0 + 0.82 * h), (0.06, y * 2.6, z0 + 0.8 * h),
-               (0.11, y * 2.6, z0 + 0.72 * h)]
-        limb(b, pts, [0.03, 0.028, 0.025, 0.02, 0.016, 0.013, 0.011], ochre, fine=b.detail)
+    if _k("tail") == "spiral":  # the frigate (ch. 48a): her stern curled up into a sea-shell spiral
+        _spiral_tail(b, ochre, green, mt)
+    else:
+        z0 = _top(0.0)
+        before_ = set(b.bm.verts)
+        limb(b, [(0.26, 0.0, z0 - 0.3), (0.08, 0.0, z0 - 0.08), (-0.04, 0.0, z0 + 0.08)], [0.08, 0.09, 0.07], ochre,
+             fine=b.detail)
+        for v in [v for v in b.bm.verts if v not in before_]:
+            v.co.y *= 0.8
+        nk = 7 if b.detail else 3
+        for k in range(nk):
+            y = (k - (nk - 1) / 2) * (0.03 if b.detail else 0.07)
+            h = 1.0 - 0.025 * abs(k - (nk - 1) / 2)
+            pts = [(-0.02, y * 0.6, z0 + 0.02), (-0.13, y, z0 + 0.25 * h), (-0.2, y * 1.5, z0 + 0.5 * h),
+                   (-0.17, y * 2.0, z0 + 0.7 * h), (-0.06, y * 2.4, z0 + 0.82 * h), (0.06, y * 2.6, z0 + 0.8 * h),
+                   (0.11, y * 2.6, z0 + 0.72 * h)]
+            limb(b, pts, [0.03, 0.028, 0.025, 0.02, 0.016, 0.013, 0.011], ochre, fine=b.detail)
+            if b.detail:
+                e = (0.115, y * 2.6, z0 + 0.7 * h)  # a bronze knob on its curled end
+                limb(b, [(e[0], e[1], e[2] + 0.012), (e[0] + 0.004, e[1], e[2] - 0.008), (e[0] - 0.004, e[1], e[2] - 0.024)],
+                     [0.017, 0.018, 0.005], mt)
         if b.detail:
-            e = (0.115, y * 2.6, z0 + 0.7 * h)  # a bronze knob on its curled end
-            limb(b, [(e[0], e[1], e[2] + 0.012), (e[0] + 0.004, e[1], e[2] - 0.008), (e[0] - 0.004, e[1], e[2] - 0.024)],
-                 [0.017, 0.018, 0.005], "bronze")
-    if b.detail:
-        b.tube_path(_T([(-0.2, -0.15, z0 + 0.5), (-0.2, 0.15, z0 + 0.5)]), t(0.012), "bronze", sides=6, stage=0.96)
+            b.tube_path(_T([(-0.2, -0.15, z0 + 0.5), (-0.2, 0.15, z0 + 0.5)]), t(0.012), mt, sides=6, stage=0.96)
     # A staff at her stern with a red pennant streaming aft.
-    sx_, sz0, sz1 = 0.16, _top(0.034) + 0.02, _top(0.034) + 0.6
+    sx_ = 0.16 if _k("tail") == "fan" else 0.42  # the frigate's clear of her spiral
+    fp = 0.034 if _k("tail") == "fan" else sx_ / LEN
+    sz0, sz1 = _top(fp) + 0.02, _top(fp) + 0.6
     b.log((t(sx_), 0, t(sz0)), (t(sx_), 0, t(sz1)), t(0.01 if b.detail else 0.016), sides=4, stage=0.95)
     if b.detail:
         _sheet(b, [[(sx_ - 0.01, 0.0, sz1 - 0.02), (sx_ - 0.14, 0.0, sz1 - 0.05), (sx_ - 0.24, 0.0, sz1 - 0.02)],
                    [(sx_ - 0.01, 0.0, sz1 - 0.16), (sx_ - 0.13, 0.0, sz1 - 0.14), (sx_ - 0.24, 0.0, sz1 - 0.03)]],
-               ["cloth", "cloth"])
+               [st[0], st[0]])
     # The main mast amidships with its yard and sail; the foremast raked forward at the bow with its small sail.
     xm = LEN * MAST_F
     b.log((t(xm), 0, t(_top(MAST_F) - 0.2)), (t(xm), 0, t(MAST_TOP)), t(0.032 if b.detail else 0.04),
@@ -412,7 +506,7 @@ def ship(b, rng, furled=True, sea=False):
                 ra = rr * (0.65 + 0.35 * math.sin(math.pi * (k + 0.0) / n_))
                 rb = rr * (0.65 + 0.35 * math.sin(math.pi * (k + 1.0) / n_))
                 b.tube_path(_T([(yx + 0.01, ya, yz - rr), (yx + 0.01, yb, yz - rr)]),
-                            lambda u, ra=ra, rb=rb: t(ra + (rb - ra) * u), ("cloth", "linen")[k % 2],
+                            lambda u, ra=ra, rb=rb: t(ra + (rb - ra) * u), st[k % 2],
                             sides=10 if b.detail else 4, stage=0.95, caps=k in (0, n_ - 1), tint=0.55)
             if b.detail:
                 for k in range(1, 2 * n_):  # the gaskets round yard and roll
@@ -468,7 +562,7 @@ def ship(b, rng, furled=True, sea=False):
         # The mast heads: a block at each, and a gilt finial on the main.
         b.box(t(xm - 0.04), t(-0.04), t(MAST_TOP - 0.1), t(0.08), t(0.08), t(0.08), "dark_wood", stage=0.96, tint=0.4)
         limb(b, [(xm, 0.0, MAST_TOP), (xm, 0.0, MAST_TOP + 0.04), (xm, 0.0, MAST_TOP + 0.07)], [0.02, 0.025, 0.008],
-             "bronze")
+             mt)
         for side in (-1, 1):  # the yards' lifts from the mastheads
             b.tube_path(_T([(xm, 0.0, MAST_TOP - 0.06), (xm + 0.04, side * (YARD_HALF - 0.02), YARD_Z + 0.01)]),
                         t(0.004), "rope", sides=4, stage=0.97)
@@ -494,11 +588,13 @@ def ship(b, rng, furled=True, sea=False):
     (_place_sea if sea else _place)(b, before)
 
 
-def trireme_at_sea(b, rng):
+def trireme_at_sea(b, rng, kind="trireme"):
     """The trireme on the water (the `trireme` walker, boot.gd BOAT_WALKERS): the finished ship with her sails set
     and her oars out in the water, her bow east, her middle on the plot's middle. Her work loop is her rowing:
     each side's oars (groups 1 and 2) dip at the bow end, pull aft through the water, rise and swing forward."""
     from mathutils import Matrix, Vector
+    global KIND
+    KIND = kind
     b.water_north = 0.0  # she lies within the plot
     x0, x1 = SEA_X0 - 0.4, SEA_X0 + LEN + 0.35
     zb, zd = WATER - 0.25, SEA_DZ + 1.5
@@ -591,9 +687,21 @@ def shed(b, rng, room):
     whitewashed mudbrick under tiles, its door east to the slip, a window south."""
     x, y, w, d = SHED
     D.footing(b, x - 0.05, y - 0.05, w + 0.1, d + 0.1, h=0.25, rng=rng)
-    room(b, rng, x, y, w, d, 0.25, 1.75, thick=0.3, part="mudbrick", plaster="plaster",
+    room(b, rng, x, y, w, d, 0.25, 1.75, thick=0.3, part=_k("walls"), plaster="plaster",
          doors=[("e", 0.25, 0.6, 1.4)], windows=[("s", "mid", 0.4, 0.9, 0.4)])
     D.tiled_roof(b, x, y, w, d, 0.25 + 1.75, 0.7 * D.ROOF_STEEP, rng, along_x=True, overhang=0.22)
+    if _k("plinth"):  # the frigate's (ch. 6, as the chariot works, ch. 47): a sea-blue dado on the faces to the
+        # camera, the door framed in orichalc, an orichalc shell on the east gable
+        face, east = y + d + 0.035, x + w + 0.035
+        b.box(t(x - 0.035), t(face), t(0.25), t(w + 0.07), t(0.012), t(0.2), _k("plinth"), stage=0.6)
+        dy0, dy1 = y + 0.25, y + 0.85
+        for by0, by1 in ((y - 0.035, dy0 - 0.06), (dy1 + 0.06, y + d + 0.035)):
+            b.box(t(east), t(by0), t(0.25), t(0.012), t(by1 - by0), t(0.2), _k("plinth"), stage=0.6)
+        for jy in (dy0 - 0.06, dy1):
+            b.cbox(t(east), t(jy), t(0.25), t(0.03), t(0.06), t(1.4), t(0.006), "orichalc", stage=0.85, tint=0.55)
+        b.cbox(t(east), t(dy0 - 0.09), t(0.25 + 1.4), t(0.035), t(dy1 - dy0 + 0.18), t(0.07), t(0.006), "orichalc",
+               stage=0.85, tint=0.6)
+        RF.shell_fan(b, east, y + d / 2, 0.25 + 1.75 + 0.1, 0.28, normal=(1, 0), stage=0.88, ribs=7 if b.detail else 3)
 
 
 @D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
@@ -632,6 +740,23 @@ def armour(b, rng):
         b.box(t(cx - 0.03), t(cy - 0.12), 0, t(0.06), t(0.06), t(0.55), "dark_wood", stage=0.95, tint=0.45)
         M._helmet(b, cx, cy - 0.09, 0.55, g.uniform(0.35, 0.6), crest=crests[k % 4])
         M._shield(b, (cx + 0.02, cy + 0.04, 0.33), (0.0, 1.0, 0.3), g.uniform(0.4, 0.6), deco=b.detail)
+    b.store = None
+
+
+ORICHALC = (4.5, 3.3)  # the frigate's orichalc for her fire, waiting on a pallet (slot 5)
+
+
+@D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
+def orichalc(b, rng):
+    """The frigate's orichalc for her Atlantean Fire (slot 5, 1 load: optional_inputs): three ox-hide ingots
+    crossed on a pallet (as the refinery's, ch. 45)."""
+    x0, y0 = ORICHALC
+    b.store = (5, GD.code("orichalc"), 1)
+    b.prop("orichalc", t(x0), t(y0), 0, t(x0 + 0.62), t(y0 + 0.62), t(0.28))
+    b.box(t(x0 + 0.03), t(y0 + 0.03), 0, t(0.56), t(0.56), t(0.08), "wood", stage=0.9, tint=0.45)
+    IN = __import__("bo_foundry").ingot
+    for k, along in enumerate((True, False, True)):
+        IN(b, x0 + 0.31, y0 + 0.31, 0.08 + 0.05 * k, along, 0.5 + 0.1 * k, part="orichalc")
     b.store = None
 
 
@@ -711,7 +836,7 @@ def oars(b, rng):
 
 
 @D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
-@makes("cloth")
+@makes("cloth", "fire")
 def story(b, rng, name):
     """In the south-east corner (x 4.35-5.9, y 4.25-5.9)."""
     sx, sy = STORY
@@ -746,6 +871,63 @@ def story(b, rng, name):
             b.box(t(sx + 0.11), t(sy - 0.02), t(0.9), t(0.1), t(0.2), t(0.012), "bronze", stage=0.96)  # tail flukes
         for k, dx in enumerate((-0.5, 0.5)):
             D.amphora(b, sx + dx, sy + 0.6, scale=0.75, stage=0.95, rng=rng, name="wine amphora %d" % k)
+    elif name == "beacon":  # the frigate's: a beacon for the ships coming in, a fire basket on a stone column
+        b.prop("beacon", t(sx - 0.3), t(sy - 0.3), 0, t(sx + 0.3), t(sy + 0.3), t(1.75))
+        sd = 16 if b.detail else 6
+        b.cbox(t(sx - 0.24), t(sy - 0.24), 0, t(0.48), t(0.48), t(0.16), t(0.02), "stone", stage=0.5, tint=0.45)
+        b.lathe(t(sx), t(sy), t(0.16), [(t(0.13), 0), (t(0.11), t(0.1)), (t(0.1), t(1.15)), (t(0.15), t(1.22)),
+                                        (t(0.15), t(1.28)), (t(0.0), t(1.28))], "marble", sides=sd, stage=0.6)
+        b.lathe(t(sx), t(sy), t(1.44), [(t(0.05), 0), (t(0.2), t(0.1)), (t(0.23), t(0.2)), (t(0.21), t(0.2)),
+                                        (t(0.18), t(0.11)), (t(0.0), t(0.11))], "bronze", sides=sd, stage=0.9)
+        for k in range(3):  # its three legs on the capital
+            a = 2 * math.pi * k / 3
+            b.log((t(sx + 0.12 * math.cos(a)), t(sy + 0.12 * math.sin(a)), t(1.44)),
+                  (t(sx + 0.05 * math.cos(a)), t(sy + 0.05 * math.sin(a)), t(1.5)), t(0.015), sides=4, stage=0.9)
+        with b.making("fire"):
+            b.lathe(t(sx), t(sy), t(1.55), [(t(0.18), 0), (t(0.12), t(0.06)), (t(0.0), t(0.08))], "embers", sides=sd,
+                    stage=0.95)
+            if b.detail:
+                for k in range(5):  # its tongues of fire
+                    a = 2 * math.pi * k / 5
+                    r = 0.08 if k else 0.0
+                    limb(b, [(sx + r * math.cos(a), sy + r * math.sin(a), 1.58),
+                             (sx + r * math.cos(a) * 0.7, sy + r * math.sin(a) * 0.7, 1.66 + 0.04 * (k % 2))],
+                         [0.05, 0.005], "flame")
+        RF.shell_fan(b, sx, sy + 0.115, 0.5, 0.18, normal=(0, 1), stage=0.88, ribs=7 if b.detail else 3)
+    elif name == "shrine":  # the frigate's: Poseidon's altar with an orichalc trident, shells and a jar of oil
+        __import__("bo_growers")._altar(b, sx - 0.25, sy - 0.1)
+        RF.shell_fan(b, sx, sy + 0.265, 0.3, 0.2, normal=(0, 1), stage=0.88, ribs=7 if b.detail else 3)
+        b.prop("trident", t(sx + 0.3), t(sy - 0.25), 0, t(sx + 0.5), t(sy + 0.3), t(1.55))
+        b.log((t(sx + 0.4), t(sy + 0.25), t(0.0)), (t(sx + 0.4), t(sy - 0.15), t(1.35)), t(0.016), sides=6,
+              stage=0.9, tint=0.4)
+        for e in (-1, 0, 1):  # its three prongs, orichalc
+            base = (sx + 0.4, sy - 0.15, 1.35)
+            b.tube_path(_T([base, (sx + 0.4 + e * 0.07, sy - 0.17, 1.4), (sx + 0.4 + e * 0.08, sy - 0.2, 1.5)]),
+                        t(0.012), "orichalc", sides=5, stage=0.95)
+        b.log((t(sx + 0.32), t(sy - 0.15), t(1.37)), (t(sx + 0.48), t(sy - 0.15), t(1.37)), t(0.015), sides=5,
+              stage=0.95)
+        D.amphora(b, sx - 0.45, sy + 0.6, scale=0.75, stage=0.95, rng=rng, name="oil amphora")
+    elif name == "figurehead":  # the frigate's: a carved dolphin for her bow on trestles, paint pots by it
+        b.prop("figurehead", t(sx - 0.7), t(sy - 0.45), 0, t(sx + 0.7), t(sy + 0.45), t(0.95))
+        for tx in (sx - 0.45, sx + 0.45):
+            for e in (-1, 1):
+                b.log((t(tx), t(sy + e * 0.18), t(0.0)), (t(tx), t(sy), t(0.48)), t(0.02), sides=5, stage=0.9)
+            b.log((t(tx), t(sy - 0.2), t(0.48)), (t(tx), t(sy + 0.2), t(0.48)), t(0.025), sides=5, stage=0.9)
+        body = [(sx - 0.62, sy, 0.62), (sx - 0.45, sy, 0.58), (sx - 0.1, sy, 0.6), (sx + 0.25, sy, 0.66),
+                (sx + 0.45, sy, 0.66), (sx + 0.58, sy, 0.62)]
+        limb(b, body, [0.02, 0.06, 0.1, 0.09, 0.06, 0.02], "painted_wood_blue", fine=b.detail)
+        if b.detail:
+            b.box(t(sx - 0.7), t(sy - 0.12), t(0.6), t(0.1), t(0.24), t(0.015), "painted_wood_blue", stage=0.96)  # flukes
+            limb(b, [(sx + 0.05, sy, 0.68), (sx + 0.12, sy, 0.8), (sx + 0.2, sy, 0.72)], [0.04, 0.02, 0.01],
+                 "painted_wood_blue")  # its dorsal fin
+            for e in (-1, 1):  # its eyes, orichalc
+                limb(b, [(sx + 0.42, sy + e * 0.05, 0.68), (sx + 0.43, sy + e * 0.058, 0.68)], [0.012, 0.008],
+                     "orichalc")
+        for k, (px, pc) in enumerate(((sx - 0.3, "blue_paint"), (sx + 0.1, "plaster"))):
+            b.lathe(t(px), t(sy + 0.38), 0, [(t(0.07), 0), (t(0.08), t(0.12)), (t(0.07), t(0.14)), (t(0.0), t(0.14))],
+                    "roof_tile", sides=10 if b.detail else 5, stage=0.95)
+            b.lathe(t(px), t(sy + 0.38), t(0.141), [(t(0.068), 0), (t(0.0), t(0.002))], pc, sides=10 if b.detail else 5,
+                    stage=0.96)
     else:  # sail: a sail folded on trestles, the mast and yard laid on blocks
         b.prop("sail", t(sx - 0.75), t(sy - 0.6), 0, t(sx + 0.75), t(sy + 0.75), t(0.75))
         for tx in (sx - 0.5, sx + 0.5):
@@ -762,7 +944,9 @@ def story(b, rng, name):
               stage=0.92)
 
 
-def build(b, rng, story_name, room):
+def build(b, rng, story_name, room, kind="trireme"):
+    global KIND
+    KIND = kind
     b.water_north = t(-RAMP)  # the ramp down under the water (check_models.py WATER_SIDE)
     slip(b, rng)
     shed(b, rng, room)
@@ -771,6 +955,8 @@ def build(b, rng, story_name, room):
     oars(b, rng)
     timber(b, rng)
     armour(b, rng)
+    if kind == "frigate":
+        orichalc(b, rng)
     story(b, rng, story_name)
     D.grass(b, rng, 14)
     b.scaffold(height=t(3.0))

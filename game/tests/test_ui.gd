@@ -660,6 +660,27 @@ func _process(_d: float) -> bool:
 	check(game._model_material("trireme").get_shader_parameter("loop_len") == 48, "her oars pull in 48 frames")
 	check(game.BOAT_WALKERS.get("trireme", "") == "trireme" and game.BOAT_MIDDLE["trireme"] == 1.5,
 		"the trireme walker sails as her model, her middle on the 3 x 3 plot's")
+	# The frigate wharf (ch. 48a): the trireme wharf's slip and stages, her orichalc (slot 5 waiting, slot 4 the
+	# siphon on her finished), the frigate at sea with her fire from her wharf.
+	for story in game.BUILDING_STORIES["frigate_wharf"]:
+		var fwname: String = "frigate_wharf_" + story
+		check(game._model(fwname) != null and game._model(fwname + "_lod1") != null and game._model(fwname + "_ruin") != null,
+			"frigate wharf model, far view and ruin: " + fwname)
+		check(game._model_material(fwname).get_shader_parameter("loop_len") == 144, "the plank is hoisted in 144 frames: " + fwname)
+	check("frigate_wharf" in game.COAST_MODELS, "the frigate wharf turns to the water")
+	var ori_cu: int = (game.STORE_GOODS.find("orichalc") + 1) * 5
+	check(game.frigate_slots({"wood": 4, "armor": 4, "orichalc": 1}, 0, 0.3).z == (ori_cu + 1) << 8,
+		"her orichalc waits on its pallet, no siphon while she is unfinished")
+	check(game.frigate_slots({"wood": 4, "armor": 4, "orichalc": 1}, 0, 0.8).z == (ori_cu + 1) | ((ori_cu + 1) << 8),
+		"finished with orichalc in: the siphon on her foredeck")
+	check(game.frigate_slots({"wood": 4, "armor": 4}, 0, 0.8).z == 0, "finished without orichalc: no siphon")
+	check(game.frigate_slots({"wood": 4, "armor": 4}, 0, 0.8).x == game.wharf_slots({"wood": 4, "armor": 4}, 0, 0.8).x,
+		"her timber and armour as the trireme wharf's")
+	check(game._model("frigate") != null and game._model("frigate_lod1") != null
+		and game._model_material("frigate").get_shader_parameter("loop_len") == 48, "the frigate at sea rows in 48 frames")
+	check(game.ship_fire_slots({"atlantean_fire": 1}).z == ori_cu + 1 and game.ship_fire_slots({}).z == 0,
+		"at sea her siphon only with her wharf's fire")
+	check(game.BOAT_WALKERS.get("frigate", "") == "frigate", "the frigate walker sails as her model")
 	var arm_cu: int = (game.STORE_GOODS.find("armor") + 1) * 5
 	check(game.wharf_slots({"wood": 4, "armor": 4}, 0, 0.0) == Vector4((wood_cu + 4) | ((arm_cu + 4) << 8), 0, 0, 0),
 		"all in, not begun: four stacks of timber, four loads of armour, an empty slip")

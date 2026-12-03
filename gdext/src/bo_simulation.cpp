@@ -1247,6 +1247,7 @@ Array BoSimulation::get_walkers() const {
         d["dir"] = static_cast<int64_t>(w.dir);
         d["phase"] = static_cast<int64_t>(w.phase);
         d["progress"] = static_cast<double>(w.step_accum_raw) / kStepsPerTileRaw;
+        d["home"] = static_cast<int64_t>(w.home);  // a ship's wharf: her Atlantean Fire (boot.gd, presentation only)
         out.push_back(d);
     }
     return out;

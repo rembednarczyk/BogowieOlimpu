@@ -66,7 +66,7 @@ func _init() -> void:
 # The showcases of models stand on the demo's far shore (tools/make_demo.py: rows 60-99 south of the strait, open
 # meadow), off the city and off the water (owner, 2026-11-29): each view lays them out as before, in rows
 # 28-57, and they are moved this far with the camera; `at=` is given in those same coordinates.
-const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46]
+const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
 const SHOWCASE_SHIFT := Vector3(8, 0, 33)  # 8 tiles off the map's west edge
 
 func _process(_delta: float) -> bool:
@@ -383,6 +383,56 @@ func _build_view() -> void:
 			node.add_child(sea)
 			sea.set_instance_shader_parameter("build", 1.0)
 			sea.set_instance_shader_parameter("working", 1.0)
+		if zoom == 0.0:
+			node.cam_target = Vector3(8.0, 0, 45.0)
+			node.cam.size = 18.0
+			node._place_camera()
+	elif build_view == 47:  # frigate wharves (tools/blender/bo_wharf.py kind "frigate", docs/STYL-BUDOWLI.md ch. 48a):
+		# the three stories with her keel, her ribs and her planking; finished with her orichalc (the siphon), launched;
+		# a far view, a ruin; the frigate on a patch of sea with and without her fire, her far view
+		node.ui.visible = false
+		var fstories := ["beacon", "shrine", "figurehead"]
+		var fstates := [[{"wood": 4, "armor": 4, "orichalc": 1}, 0, 0.1], [{"wood": 4, "armor": 4}, 0, 0.3],
+			[{"wood": 4, "armor": 3, "orichalc": 1}, 0, 0.6]]
+		for i in fstories.size():
+			var fname: String = "frigate_wharf_" + fstories[i]
+			var fm := MeshInstance3D.new()
+			fm.mesh = node._model(fname)
+			fm.material_override = node._model_material(fname)
+			fm.position = Vector3(1 + i * 4.0, 0, 41)
+			node.add_child(fm)
+			node._set_look(fm, {"age_days": 40, "workers": 100})
+			fm.set_instance_shader_parameter("loop_at", [0.5, 2.0, 3.5][i])
+			fm.set_instance_shader_parameter("store", node.frigate_slots(fstates[i][0], fstates[i][1], fstates[i][2]))
+		for k in 4:  # finished with orichalc, launched, the far view finished, the ruin
+			var fname2: String = "frigate_wharf_beacon" + ["", "", "_lod1", "_ruin"][k]
+			var f2 := MeshInstance3D.new()
+			f2.mesh = node._model(fname2)
+			f2.material_override = node._ruin_material(fname2) if k == 3 else node._model_material("frigate_wharf_beacon")
+			f2.position = Vector3(1 + k * 4.0, 0, 45.5)
+			node.add_child(f2)
+			node._set_look(f2, {"age_days": 40, "workers": 100})
+			if k < 3:
+				f2.set_instance_shader_parameter("store", node.frigate_slots({"wood": 4, "armor": 1 if k == 1 else 4,
+					"orichalc": 0 if k == 1 else 1}, 1 if k == 1 else 0, 0.0 if k == 1 else 0.9))
+		var fpool := MeshInstance3D.new()  # a patch of sea, raised with her by the water's depth (as in view 46)
+		var fpool_box := BoxMesh.new()
+		fpool_box.size = Vector3(13.0, 0.1, 3.6)
+		var fpool_mat := StandardMaterial3D.new()
+		fpool_mat.albedo_color = node.TERRAIN_COLORS["water"]
+		fpool_box.material = fpool_mat
+		fpool.mesh = fpool_box
+		fpool.position = Vector3(1 + 6.5, -0.04, 51.5)
+		node.add_child(fpool)
+		for k in 3:  # with her fire, without, her far view
+			var sea := MeshInstance3D.new()
+			sea.mesh = node._model("frigate" + ["", "", "_lod1"][k])
+			sea.material_override = node._model_material("frigate")
+			sea.position = Vector3(1 + k * 4.2, 0.15, 50)
+			node.add_child(sea)
+			sea.set_instance_shader_parameter("build", 1.0)
+			sea.set_instance_shader_parameter("working", 1.0)
+			sea.set_instance_shader_parameter("store", node.ship_fire_slots({"atlantean_fire": 1 if k != 1 else 0}))
 		if zoom == 0.0:
 			node.cam_target = Vector3(8.0, 0, 45.0)
 			node.cam.size = 18.0

@@ -1439,6 +1439,16 @@ def trireme_wharf(b, rng, story=None):
 for _story, _note in _WH.STORIES.items():
     MODELS["trireme_wharf_" + _story] = ((lambda b, rng, story=_story: trireme_wharf(b, rng, story)),
                                          "trireme_wharf", MODELS["trireme_wharf"][2] + "; historia: " + _note)
+
+
+@model("frigate_wharf", "frigate_wharf", "stocznia fregat (Atlantyda): pochylnia i nabrzeże jak w stoczni trier, fregata w etapach (stępka, wręgi, poszycie, gotowa w perłowej bieli i błękicie z orichalkiem, spiralą rufy i syfonem ognia Atlantydy, gdy jest orichalk), szopa z bielonej cegły z błękitnym cokołem i muszlą z orichalku, sztaby orichalku na palecie")
+def frigate_wharf(b, rng, story=None):
+    _WH.build(b, rng, story or "beacon", _room, kind="frigate")
+
+
+for _story, _note in _WH.FRIGATE_STORIES.items():
+    MODELS["frigate_wharf_" + _story] = ((lambda b, rng, story=_story: frigate_wharf(b, rng, story)),
+                                         "frigate_wharf", MODELS["frigate_wharf"][2] + "; historia: " + _note)
 import bo_fishery as _FI
 
 
@@ -1460,6 +1470,11 @@ for _story, _note in _FI.URCHIN_STORIES.items():
 @model("trireme", "trireme_wharf", "triera na wodzie (spacerujący `trireme`): gotowa triera z postawionymi żaglami, wiosła w wodzie, wiosłowanie w pętli")
 def trireme(b, rng):
     _WH.trireme_at_sea(b, rng)
+
+
+@model("frigate", "frigate_wharf", "fregata na wodzie (spacerujący `frigate`): gotowa fregata z postawionymi żaglami w błękitne pasy, syfon ognia Atlantydy (przegroda 4), wiosła w wodzie, wiosłowanie w pętli")
+def frigate(b, rng):
+    _WH.trireme_at_sea(b, rng, kind="frigate")
 
 
 @model("fishery_boat", "fishery", "łódź rybacka na połowie (spacerujący rybak): kadłub, maszt z reją, żagiel rozwijany pasami i wypełniany wiatrem w pętli")
@@ -1701,7 +1716,8 @@ RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_cra
     "artisans_guild",) + tuple("artisans_guild_" + st for st in _GU.STORIES) + ("black_marble_workshop",) + tuple(
     "black_marble_workshop_" + st for st in _BM.STORIES) + ("refinery",) + tuple("refinery_" + st for st in _RF.STORIES) + ("horse_ranch",) + tuple(
     "horse_ranch_" + st for st in _RA.STORIES) + ("chariot_factory",) + tuple("chariot_factory_" + st for st in _CH.STORIES) + (
-    "trireme_wharf",) + tuple("trireme_wharf_" + st for st in _WH.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
+    "trireme_wharf",) + tuple("trireme_wharf_" + st for st in _WH.STORIES) + ("frigate_wharf",) + tuple(
+    "frigate_wharf_" + st for st in _WH.FRIGATE_STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
 def main():
@@ -1713,7 +1729,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = A.footprint(building)
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             try:  # BO_KEEP_GOING=1: a violation is printed (FAIL) and the run goes on (the audit of all models)
                 A.reset()

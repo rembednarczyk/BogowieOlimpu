@@ -1006,7 +1006,7 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 # Coast buildings whose model has the water on its north (tools/blender/bo_fishery.py, docs/STYL-BUDOWLI.md ch. 25):
 # the core keeps the water side as the building's rotation (placement.cpp place_on_coast: 0 N, 1 E, 2 S, 3 W);
 # a turn by k quarters takes the model's north to north, west, south, east for k = 0..3.
-const COAST_MODELS := ["fishery", "urchin_quay", "trireme_wharf"]
+const COAST_MODELS := ["fishery", "urchin_quay", "trireme_wharf", "frigate_wharf"]
 
 # A boat's turn about +Y for its heading (the walker's dir 0 N, 1 E, 2 S, 3 W): the model's bow is its +x.
 static func boat_heading(dir: int) -> float:
@@ -1111,6 +1111,22 @@ static func wharf_slots(units: Dictionary, loads: int, progress: float) -> Vecto
 	var low := (w + wood if wood > 0 else 0) | ((a + armour if armour > 0 else 0) << 8)
 	var high := (w + stage if stage in [1, 2, 3] else 0) | ((w + 1 if stage == 4 else 0) << 8)
 	return Vector4(low, high, 0, 0)
+
+# The frigate wharf (ch. 48a) as the trireme wharf, and her orichalc for the Atlantean Fire (production.json
+# optional_inputs, P:15-18): slot 5 the ingots waiting while it holds any, slot 4 the siphon on her finished on the
+# slip (the orichalc goes into her fire when she is launched, core/src/husbandry.cpp).
+static func frigate_slots(units: Dictionary, loads: int, progress: float) -> Vector4:
+	var v := wharf_slots(units, loads, progress)
+	var o := (STORE_GOODS.find("orichalc") + 1) * 5
+	var has := int(units.get("orichalc", 0)) > 0
+	var finished := loads == 0 and progress >= 0.75
+	v.z = (o + 1 if has and finished else 0) | ((o + 1 if has else 0) << 8)
+	return v
+
+# A frigate at sea shows her siphon when her wharf gave her the fire (its units "atlantean_fire", naval.cpp).
+static func ship_fire_slots(home_units: Dictionary) -> Vector4:
+	var o := (STORE_GOODS.find("orichalc") + 1) * 5
+	return Vector4(0, 0, o + 1 if int(home_units.get("atlantean_fire", 0)) > 0 else 0, 0)
 
 static func corral_slots(loads: int, penned: int) -> Vector4:
 	var v := crate_slots("meat", loads)
@@ -1328,7 +1344,7 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"observatory": ["apollo", "sundial", "globe"],
 	"artisans_guild": ["plans", "model", "tools"], "black_marble_workshop": ["obelisk", "inlay", "vessels"],
 	"refinery": ["trident", "scales", "shell"], "horse_ranch": ["poseidon", "chariot", "harness"],
-	"chariot_factory": ["prize", "wheels", "yokes"], "trireme_wharf": ["anchors", "altar", "sail"],
+	"chariot_factory": ["prize", "wheels", "yokes"], "trireme_wharf": ["anchors", "altar", "sail"], "frigate_wharf": ["beacon", "shrine", "figurehead"],
 	"cattle": ["brown", "black", "fawn"]}  # cattle: a cow's coat by its id; the bull its own model (_model_name)
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
@@ -1462,6 +1478,9 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 		mi.set_instance_shader_parameter("store", chariot_slots(b.get("fruit_units", {}), int(b["output_loads"])))
 	if b.has("output_loads") and b.get("type", "") == "trireme_wharf":  # her timber, armour and stages on the slip
 		mi.set_instance_shader_parameter("store", wharf_slots(b.get("fruit_units", {}), int(b["output_loads"]),
+			float(b.get("make_progress", 0.0))))
+	if b.has("output_loads") and b.get("type", "") == "frigate_wharf":  # as the trireme wharf, and her orichalc
+		mi.set_instance_shader_parameter("store", frigate_slots(b.get("fruit_units", {}), int(b["output_loads"]),
 			float(b.get("make_progress", 0.0))))
 	if b.has("output_loads") and b.get("type", "") == "horse_ranch":  # its wheat in sacks (the horses: the enclosure)
 		mi.set_instance_shader_parameter("store", ranch_slots(b.get("fruit_units", {}), int(b.get("staffing", 0))))
@@ -1668,8 +1687,8 @@ func _redraw_track_at(x: int, y: int) -> void:
 # 0.9 to 1 over SAIL_UNFURL_S after she sets out, then fills and slackens in the wind (her work loop).
 # The trireme (tools/blender/bo_wharf.py trireme_at_sea, docs/STYL-BUDOWLI.md ch. 48) comes whole, her sails set,
 # rowing (her work loop); her middle lies at 1.5 tiles (the 3 x 3 wharf's plot), the fishing boat's at 1.
-const BOAT_WALKERS := {"fisherman": "fishery_boat", "trireme": "trireme"}
-const BOAT_MIDDLE := {"fishery_boat": 1.0, "trireme": 1.5}
+const BOAT_WALKERS := {"fisherman": "fishery_boat", "trireme": "trireme", "frigate": "frigate"}
+const BOAT_MIDDLE := {"fishery_boat": 1.0, "trireme": 1.5, "frigate": 1.5}
 const SAIL_UNFURL_S := 2.5
 
 func _add_walker(id: int, type: String) -> void:
@@ -1677,7 +1696,7 @@ func _add_walker(id: int, type: String) -> void:
 		var boat := MeshInstance3D.new()
 		boat.mesh = _model(BOAT_WALKERS[type])
 		boat.material_override = _model_material(BOAT_WALKERS[type])
-		var whole: bool = BOAT_WALKERS[type] == "trireme"
+		var whole: bool = BOAT_WALKERS[type] in ["trireme", "frigate"]
 		boat.set_instance_shader_parameter("build", 1.0 if whole else 0.9)
 		boat.set_instance_shader_parameter("working", 1.0)
 		boat.set_meta("boat", -1 if whole else Time.get_ticks_msec())
@@ -1706,6 +1725,11 @@ func _sync_walkers() -> void:
 			node = walker_nodes[w["id"]]
 		# Entered the current tile at progress 0; approximate the next tile by the last direction.
 		var p: Vector2 = Vector2(w["x"] + 0.5, w["y"] + 0.5) + STEP[w["dir"]] * clampf(w["progress"], 0.0, 1.0) * 0.5
+		if w["type"] == "frigate" and node.has_meta("boat") and not node.has_meta("fire_checked"):
+			node.set_meta("fire_checked", true)  # her fire is set when she is launched or comes home
+			for hb in sim.get_buildings():
+				if int(hb["id"]) == int(w.get("home", 0)):
+					node.set_instance_shader_parameter("store", ship_fire_slots(hb.get("fruit_units", {})))
 		if node.has_meta("boat"):  # her bow (the model's +x) to her heading: N, E, S, W; her middle at the point
 			var basis := Basis(Vector3.UP, boat_heading(int(w["dir"])))
 			var mid: float = node.get_meta("middle")
