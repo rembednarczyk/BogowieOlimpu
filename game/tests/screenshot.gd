@@ -66,7 +66,7 @@ func _init() -> void:
 # The showcases of models stand on the demo's far shore (tools/make_demo.py: rows 60-99 south of the strait, open
 # meadow), off the city and off the water (owner, 2026-11-29): each view lays them out as before, in rows
 # 28-57, and they are moved this far with the camera; `at=` is given in those same coordinates.
-const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]
 const SHOWCASE_SHIFT := Vector3(8, 0, 33)  # 8 tiles off the map's west edge
 
 func _process(_delta: float) -> bool:
@@ -256,14 +256,14 @@ func _build_view() -> void:
 			node.cam.size = 16.0
 			node._place_camera()
 	elif build_view == 17:  # agoras and stalls (tools/blender/bo_market.py, docs/STYL-BUDOWLI.md ch. 18): a grand
-		# agora with the six kinds of stall, a common one with the three stories of the oil stall, an empty one;
+		# agora with the six kinds of stall, a common one with the three stories of the oil stall, one with the chariot stall;
 		# every good shown
 		node.ui.visible = false
 		var sets := [["grand_agora", Vector2(2, 28), [["food_vendor_stall_family", 0, 0], ["fleece_vendor_stall_foreign", 0, 2],
 			["oil_vendor_stall_festive", 0, 4], ["wine_vendor_stall_family", 3, 0], ["arms_vendor_stall_foreign", 3, 2],
 			["horse_trainer_stall_festive", 3, 4]]],
 			["common_agora", Vector2(9, 28), [["oil_vendor_stall_family", 0, 0], ["oil_vendor_stall_foreign", 0, 2],
-			["oil_vendor_stall_festive", 0, 4]]], ["common_agora", Vector2(14, 28), []]]
+			["oil_vendor_stall_festive", 0, 4]]], ["common_agora", Vector2(14, 28), [["chariot_vendor_stall_family", 0, 0]]]]
 		var sfx := "_ruin" if ruins else ""
 		for set in sets:
 			var base := MeshInstance3D.new()
@@ -280,7 +280,7 @@ func _build_view() -> void:
 				mi.transform = Transform3D(basis, Vector3(set[1].x + st[1] + 1, 0, set[1].y + st[2] + 1) - basis * Vector3(1, 0, 1))
 				node.add_child(mi)
 				node._set_look(mi, {"age_days": 40, "workers": 4})
-				mi.set_instance_shader_parameter("goods", 32767.0)
+				mi.set_instance_shader_parameter("goods", 65535.0)
 		for i in (2 if ruins else 0):  # the roadblocks' ruins (an earthquake took them, boot.gd _fall_roadblock)
 			var rb := MeshInstance3D.new()
 			var rname: String = ["roadblock_beam_ruin", "roadblock_trestle_ruin"][i]
@@ -336,6 +336,312 @@ func _build_view() -> void:
 		if zoom == 0.0:
 			node.cam_target = Vector3(4.5, 0, 43.5)
 			node.cam.size = 9.0
+			node._place_camera()
+	elif build_view == 46:  # trireme wharves (tools/blender/bo_wharf.py, docs/STYL-BUDOWLI.md ch. 48): the three
+		# stories with her keel, her ribs and her planking, then finished, then launched (timber and armour coming in);
+		# a far view, a ruin (on the showcase's meadow: the water side over grass)
+		node.ui.visible = false
+		var wstories := ["anchors", "altar", "sail"]
+		var states := [[{"wood": 4, "armor": 4}, 0, 0.1], [{"wood": 4, "armor": 4}, 0, 0.3], [{"wood": 4, "armor": 3}, 0, 0.6]]
+		for i in wstories.size():
+			var name: String = "trireme_wharf_" + wstories[i]
+			var mi := MeshInstance3D.new()
+			mi.mesh = node._model(name)
+			mi.material_override = node._model_material(name)
+			mi.position = Vector3(1 + i * 4.0, 0, 41)
+			node.add_child(mi)
+			node._set_look(mi, {"age_days": 40, "workers": 100})
+			mi.set_instance_shader_parameter("loop_at", [0.5, 2.0, 3.5][i])
+			mi.set_instance_shader_parameter("store", node.wharf_slots(states[i][0], states[i][1], states[i][2]))
+		for k in 4:  # finished, launched, the far view finished, the ruin
+			var name2: String = "trireme_wharf_anchors" + ["", "", "_lod1", "_ruin"][k]
+			var m2 := MeshInstance3D.new()
+			m2.mesh = node._model(name2)
+			m2.material_override = node._ruin_material(name2) if k == 3 else node._model_material("trireme_wharf_anchors")
+			m2.position = Vector3(1 + k * 4.0, 0, 45.5)
+			node.add_child(m2)
+			node._set_look(m2, {"age_days": 40, "workers": 100})
+			if k < 3:
+				m2.set_instance_shader_parameter("store", node.wharf_slots({"wood": 4 if k == 1 else 4, "armor": 4 if k != 1 else 1},
+					1 if k == 1 else 0, 0.0 if k == 1 else 0.9))
+		# a patch of sea for her, over the showcase's meadow (the water tiles' colour); she and it raised by the
+		# water's depth under the ground (0.15), so her waterline lies on it as on a water tile
+		var pool := MeshInstance3D.new()
+		var pool_box := BoxMesh.new()
+		pool_box.size = Vector3(13.0, 0.1, 3.6)
+		var pool_mat := StandardMaterial3D.new()
+		pool_mat.albedo_color = node.TERRAIN_COLORS["water"]
+		pool_box.material = pool_mat
+		pool.mesh = pool_box
+		pool.position = Vector3(1 + 6.5, -0.04, 51.5)
+		node.add_child(pool)
+		for k in 2:  # the trireme on the water (the `trireme` walker), rowing; her far view
+			var sea := MeshInstance3D.new()
+			sea.mesh = node._model("trireme" + ["", "_lod1"][k])
+			sea.material_override = node._model_material("trireme")
+			sea.position = Vector3(1 + k * 6.0, 0.15, 50)
+			node.add_child(sea)
+			sea.set_instance_shader_parameter("build", 1.0)
+			sea.set_instance_shader_parameter("working", 1.0)
+		if zoom == 0.0:
+			node.cam_target = Vector3(8.0, 0, 45.0)
+			node.cam.size = 18.0
+			node._place_camera()
+	elif build_view == 50 or build_view == 51:  # water crossings (tools/blender/bo_crossing.py, docs/STYL-BUDOWLI.md
+		# ch. 51): 1, 2 and 3 tiles (small, timber), 4, 6 and 8 (large, stone arches); 51: the Atlantean bridges (ch. 52)
+		# of the same lengths; over a patch of water from a bank in the north, each landing on a tongue of land; their
+		# far views in a second row. All raised by the water's depth (0.15), as view 46.
+		node.ui.visible = false
+		var kind := "water_crossing" if build_view == 50 else "bridge"
+		var spans := [1, 2, 3, 4, 6, 8]
+		for row in 2:
+			var z0 := 40.0 + row * 9.5
+			var pool := MeshInstance3D.new()
+			var pool_box := BoxMesh.new()
+			pool_box.size = Vector3(9.5, 0.1, 8.0)
+			var pool_mat := StandardMaterial3D.new()
+			pool_mat.albedo_color = node.TERRAIN_COLORS["water"]
+			pool_box.material = pool_mat
+			pool.mesh = pool_box
+			pool.position = Vector3(4.75, -0.04, z0 + 4.0)
+			node.add_child(pool)
+			var grass_mat := StandardMaterial3D.new()
+			grass_mat.albedo_color = Color(0.68, 0.78, 0.42)  # as the lit ground reads
+			var banks := [[4.75, 9.5, z0 - 0.6, 1.2]]  # x centre, width, z centre, depth
+			for i in spans.size():
+				var x := 0.5 + i * 1.5
+				banks.append([x + 0.5, 1.1, z0 + spans[i] + (8.0 - spans[i]) / 2.0 + 0.1, 8.0 - spans[i] + 0.2])
+				var cname: String = "%s_%d%s" % [kind, spans[i], ["", "_lod1"][row]]
+				var cm := MeshInstance3D.new()
+				cm.mesh = node._model(cname)
+				cm.material_override = node._model_material("%s_%d" % [kind, spans[i]])
+				cm.position = Vector3(x, 0.15, z0)
+				node.add_child(cm)
+				node._set_look(cm, {"age_days": 40, "type": kind})
+			for bk in banks:
+				if bk[3] <= 0.25:
+					continue
+				var bank := MeshInstance3D.new()
+				var bank_box := BoxMesh.new()
+				bank_box.size = Vector3(bk[1], 0.2, bk[3])
+				bank_box.material = grass_mat
+				bank.mesh = bank_box
+				bank.position = Vector3(bk[0], 0.05, bk[2])
+				node.add_child(bank)
+		if zoom == 0.0:
+			node.cam_target = Vector3(5.0, 0, 48.0)
+			node.cam.size = 17.0
+			node._place_camera()
+	elif build_view == 52:  # trade piers (tools/blender/bo_pier.py, docs/STYL-BUDOWLI.md ch. 53): the three stories
+		# at work (the crane) with goods in their bays, then their far views and ruins; a strip of sea under each mole
+		node.ui.visible = false
+		var pstories := ["hermes", "amphorae", "measures"]
+		var fills := [{"wheat": 4, "fish": 3, "olive_oil": 4, "wine": 4, "wood": 6, "sculpture": 1},
+			{"carrots": 4, "onions": 2, "fleece": 4, "marble": 4, "bronze": 3}, {"cheese": 4, "oranges": 4, "grapes": 4, "armor": 4, "orichalc": 2}]
+		for row in 3:
+			var pool := MeshInstance3D.new()
+			var pool_box := BoxMesh.new()
+			pool_box.size = Vector3(19.0, 0.1, 2.2)
+			var pool_mat := StandardMaterial3D.new()
+			pool_mat.albedo_color = node.TERRAIN_COLORS["water"]
+			pool_box.material = pool_mat
+			pool.mesh = pool_box
+			pool.position = Vector3(1 + 9.5, -0.2, 40 + row * 6.5 - 1.1)
+			node.add_child(pool)
+			if row < 2:  # the merchant ship (ch. 53a) on the sea east of them, her middle on the strip, sailing
+				var ship := MeshInstance3D.new()
+				ship.mesh = node._model("trade_ship" + ["", "_lod1"][row])
+				ship.material_override = node._model_material("trade_ship")
+				ship.position = Vector3(15.5, 0, 40 + row * 6.5 - 1.1 - 2.0)
+				ship.set_instance_shader_parameter("build", 1.0)
+				ship.set_instance_shader_parameter("working", 1.0)
+				node.add_child(ship)
+			for i in pstories.size():
+				var pname: String = "pier_" + pstories[i] + ["", "_lod1", "_ruin"][row]
+				var pm := MeshInstance3D.new()
+				pm.mesh = node._model(pname)
+				pm.material_override = node._ruin_material(pname) if row == 2 else node._model_material("pier_" + pstories[i])
+				pm.position = Vector3(1 + i * 5.0, 0, 40 + row * 6.5)
+				node.add_child(pm)
+				node._set_look(pm, {"age_days": 40, "type": "pier", "workers": 24})
+				pm.set_instance_shader_parameter("loop_at", [2.0, 5.5, 7.5][i])
+				if row < 2:
+					pm.set_instance_shader_parameter("store", node.store_slots(fills[i], node.PIER_ORDER))
+		if zoom == 0.0:
+			node.cam_target = Vector3(10.0, 0, 48.0)
+			node.cam.size = 24.0
+			node._place_camera()
+	elif build_view == 53:  # trading posts (tools/blender/bo_trading.py, docs/STYL-BUDOWLI.md ch. 54): the three
+		# stories at work (the steelyard weighing) with goods in their bays, then their far views and ruins
+		node.ui.visible = false
+		var tpstories := ["horse", "rugs", "kerykeion"]
+		var tfills := [{"wheat": 4, "fleece": 4, "olive_oil": 4, "wine": 4, "marble": 6, "sculpture": 1},
+			{"onions": 4, "cheese": 2, "grapes": 4, "bronze": 4, "armor": 3}, {"carrots": 4, "olives": 4, "wood": 8, "orichalc": 2}]
+		for row in 3:
+			for i in tpstories.size():
+				var tpname: String = "trading_post_" + tpstories[i] + ["", "_lod1", "_ruin"][row]
+				var tpm := MeshInstance3D.new()
+				tpm.mesh = node._model(tpname)
+				tpm.material_override = node._ruin_material(tpname) if row == 2 else node._model_material("trading_post_" + tpstories[i])
+				tpm.position = Vector3(1 + i * 5.0, 0, 40 + row * 5.0)
+				node.add_child(tpm)
+				node._set_look(tpm, {"age_days": 40, "type": "trading_post", "workers": 24})
+				tpm.set_instance_shader_parameter("loop_at", [2.0, 4.5, 7.0][i])
+				if row < 2:
+					tpm.set_instance_shader_parameter("store", node.store_slots(tfills[i], node.PIER_ORDER))
+		if zoom == 0.0:
+			node.cam_target = Vector3(8.0, 0, 47.0)
+			node.cam.size = 19.0
+			node._place_camera()
+	elif build_view == 54:  # colleges (tools/blender/bo_college.py, docs/STYL-BUDOWLI.md ch. 55): the three stories at
+		# work (the compass turning), their far views and ruins
+		node.ui.visible = false
+		var cstories := ["athena", "scrolls", "klepsydra"]
+		for i in cstories.size():
+			for row in 3:
+				var cname: String = "college_" + cstories[i] + ["", "_lod1", "_ruin"][row]
+				var cm := MeshInstance3D.new()
+				cm.mesh = node._model(cname)
+				cm.material_override = node._ruin_material(cname) if row == 2 else node._model_material("college_" + cstories[i])
+				cm.position = Vector3(1 + i * 4.0, 0, 40 + row * 4.0)
+				node.add_child(cm)
+				node._set_look(cm, {"age_days": 40, "type": "college", "workers": 12})
+				cm.set_instance_shader_parameter("loop_at", [0.5, 2.5, 5.0][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(7.0, 0, 46.0)
+			node.cam.size = 14.0
+			node._place_camera()
+	elif build_view == 56:  # gymnasiums (tools/blender/bo_gymnasium.py, docs/STYL-BUDOWLI.md ch. 57): the three stories at
+		# work (the sack at three moments of its swing), their far views and ruins
+		node.ui.visible = false
+		var gstories := ["loutron", "discus", "oil"]
+		for i in gstories.size():
+			for row in 3:
+				var gname: String = "gymnasium_" + gstories[i] + ["", "_lod1", "_ruin"][row]
+				var gm := MeshInstance3D.new()
+				gm.mesh = node._model(gname)
+				gm.material_override = node._ruin_material(gname) if row == 2 else node._model_material("gymnasium_" + gstories[i])
+				gm.position = Vector3(1 + i * 4.0, 0, 40 + row * 4.0)
+				node.add_child(gm)
+				node._set_look(gm, {"age_days": 40, "type": "gymnasium", "workers": 7})
+				gm.set_instance_shader_parameter("loop_at", [0.5, 1.5, 4.5][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(7.0, 0, 46.0)
+			node.cam.size = 14.0
+			node._place_camera()
+	elif build_view == 55:  # podiums (tools/blender/bo_podium.py, docs/STYL-BUDOWLI.md ch. 56): the three stories at
+		# work (the water clock at three moments), their far views and ruins
+		node.ui.visible = false
+		var pstories := ["olive", "teacher", "tripod"]
+		for i in pstories.size():
+			for row in 3:
+				var pname: String = "podium_" + pstories[i] + ["", "_lod1", "_ruin"][row]
+				var pm := MeshInstance3D.new()
+				pm.mesh = node._model(pname)
+				pm.material_override = node._ruin_material(pname) if row == 2 else node._model_material("podium_" + pstories[i])
+				pm.position = Vector3(1 + i * 3.0, 0, 40 + row * 3.0)
+				node.add_child(pm)
+				node._set_look(pm, {"age_days": 40, "type": "podium", "workers": 4})
+				pm.set_instance_shader_parameter("loop_at", [1.5, 6.6, 7.0][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(5.0, 0, 44.0)
+			node.cam.size = 10.0
+			node._place_camera()
+	elif build_view == 49:  # tax offices (tools/blender/bo_tax.py, docs/STYL-BUDOWLI.md ch. 50): the three stories at
+		# work (the balance swinging), their far views and ruins
+		node.ui.visible = false
+		var tstories := ["abacus", "boards", "plouton"]
+		for i in tstories.size():
+			for row in 3:
+				var tname: String = "tax_office_" + tstories[i] + ["", "_lod1", "_ruin"][row]
+				var tm := MeshInstance3D.new()
+				tm.mesh = node._model(tname)
+				tm.material_override = node._ruin_material(tname) if row == 2 else node._model_material("tax_office_" + tstories[i])
+				tm.position = Vector3(1 + i * 3.0, 0, 40 + row * 3.0)
+				node.add_child(tm)
+				node._set_look(tm, {"age_days": 40, "type": "tax_office", "workers": 8})
+				tm.set_instance_shader_parameter("loop_at", [0.3, 1.1, 1.9][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(5.0, 0, 44.0)
+			node.cam.size = 11.0
+			node._place_camera()
+	elif build_view == 48:  # the palace (tools/blender/bo_palace.py, docs/STYL-BUDOWLI.md ch. 49): the three stories
+		# (founder, city, patron) with their pennants flying; the far view, the ruin and the palace turned 6x9 (front east)
+		node.ui.visible = false
+		var pstories := ["founder", "city", "patron"]
+		for i in pstories.size():
+			var pname: String = "palace_" + pstories[i]
+			var pm := MeshInstance3D.new()
+			pm.mesh = node._model(pname)
+			pm.material_override = node._model_material(pname)
+			pm.position = Vector3(1 + i * 10.0, 0, 40)
+			node.add_child(pm)
+			node._set_look(pm, {"age_days": 40, "type": "palace"})
+			pm.set_instance_shader_parameter("loop_at", [0.3, 1.1, 1.9][i])
+		for k in 3:  # the far view, the ruin, turned a quarter (core city.cpp: an odd rotation swaps it to 6x9)
+			var pname2: String = "palace" + ["_lod1", "_ruin", ""][k]
+			var p2 := MeshInstance3D.new()
+			p2.mesh = node._model(pname2)
+			p2.material_override = node._ruin_material(pname2) if k == 1 else node._model_material("palace")
+			if k == 2:
+				p2.transform = Transform3D(Basis(Vector3.UP, node.palace_turn(1) * PI / 2.0), Vector3(22, 0, 48 + 9))
+			else:
+				p2.position = Vector3(1 + k * 10.0, 0, 48)
+			node.add_child(p2)
+			node._set_look(p2, {"age_days": 40, "type": "palace"})
+		if zoom == 0.0:
+			node.cam_target = Vector3(15.0, 0, 47.0)
+			node.cam.size = 26.0
+			node._place_camera()
+	elif build_view == 47:  # frigate wharves (tools/blender/bo_wharf.py kind "frigate", docs/STYL-BUDOWLI.md ch. 48a):
+		# the three stories with her keel, her ribs and her planking; finished with her orichalc (the siphon), launched;
+		# a far view, a ruin; the frigate on a patch of sea with and without her fire, her far view
+		node.ui.visible = false
+		var fstories := ["beacon", "shrine", "figurehead"]
+		var fstates := [[{"wood": 4, "armor": 4, "orichalc": 1}, 0, 0.1], [{"wood": 4, "armor": 4}, 0, 0.3],
+			[{"wood": 4, "armor": 3, "orichalc": 1}, 0, 0.6]]
+		for i in fstories.size():
+			var fname: String = "frigate_wharf_" + fstories[i]
+			var fm := MeshInstance3D.new()
+			fm.mesh = node._model(fname)
+			fm.material_override = node._model_material(fname)
+			fm.position = Vector3(1 + i * 4.0, 0, 41)
+			node.add_child(fm)
+			node._set_look(fm, {"age_days": 40, "workers": 100})
+			fm.set_instance_shader_parameter("loop_at", [0.5, 2.0, 3.5][i])
+			fm.set_instance_shader_parameter("store", node.frigate_slots(fstates[i][0], fstates[i][1], fstates[i][2]))
+		for k in 4:  # finished with orichalc, launched, the far view finished, the ruin
+			var fname2: String = "frigate_wharf_beacon" + ["", "", "_lod1", "_ruin"][k]
+			var f2 := MeshInstance3D.new()
+			f2.mesh = node._model(fname2)
+			f2.material_override = node._ruin_material(fname2) if k == 3 else node._model_material("frigate_wharf_beacon")
+			f2.position = Vector3(1 + k * 4.0, 0, 45.5)
+			node.add_child(f2)
+			node._set_look(f2, {"age_days": 40, "workers": 100})
+			if k < 3:
+				f2.set_instance_shader_parameter("store", node.frigate_slots({"wood": 4, "armor": 1 if k == 1 else 4,
+					"orichalc": 0 if k == 1 else 1}, 1 if k == 1 else 0, 0.0 if k == 1 else 0.9))
+		var fpool := MeshInstance3D.new()  # a patch of sea, raised with her by the water's depth (as in view 46)
+		var fpool_box := BoxMesh.new()
+		fpool_box.size = Vector3(13.0, 0.1, 3.6)
+		var fpool_mat := StandardMaterial3D.new()
+		fpool_mat.albedo_color = node.TERRAIN_COLORS["water"]
+		fpool_box.material = fpool_mat
+		fpool.mesh = fpool_box
+		fpool.position = Vector3(1 + 6.5, -0.04, 51.5)
+		node.add_child(fpool)
+		for k in 3:  # with her fire, without, her far view
+			var sea := MeshInstance3D.new()
+			sea.mesh = node._model("frigate" + ["", "", "_lod1"][k])
+			sea.material_override = node._model_material("frigate")
+			sea.position = Vector3(1 + k * 4.2, 0.15, 50)
+			node.add_child(sea)
+			sea.set_instance_shader_parameter("build", 1.0)
+			sea.set_instance_shader_parameter("working", 1.0)
+			sea.set_instance_shader_parameter("store", node.ship_fire_slots({"atlantean_fire": 1 if k != 1 else 0}))
+		if zoom == 0.0:
+			node.cam_target = Vector3(8.0, 0, 45.0)
+			node.cam.size = 18.0
 			node._place_camera()
 	elif build_view == 45:  # chariot works (tools/blender/bo_chariots.py, docs/STYL-BUDOWLI.md ch. 47): the three
 		# stories with 1, 2 and 3 pieces of wood and horses and 1, 3 and 4 chariots, a far view, a ruin

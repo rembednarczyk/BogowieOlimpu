@@ -26,6 +26,13 @@ Priorytet = ważność × zasięg / koszt. S1 zawsze pierwsze.
 
 ## Otwarte
 
+### B-042 [S3] Kontrola widoku z daleka nie widzi wykończenia (historie, rekwizyty)
+- Status: otwarte (znalezione 2026-12-03 przy podium; nienaprawiane w tej zmianie)
+- Miejsce i liczba wystąpień: `tools/checks/check_lod_fit.py` `load()` pomija wierzchołki z fazą budowy (R koloru) od 0,99, żeby odsiać rusztowanie (faza 1,0); wykończenie (`@D.finishing`, historie i rekwizyty) dostaje fazę 0,975-0,995, więc wszystko z fazą 0,95 i wyższą wypada z porównania widoku z daleka z widokiem z bliska. Po zmianie progu na 0,999 kontrola zgłasza 70 widoków ponad limitem 0,45 m² (najgorszy `infirmary_baths` z góry, 1,63 m²).
+- Dowód: posąg nauczyciela na podium: z bliska (glina posągu, faza 0,9 → 0,985) liczony, z daleka (`figure`, 0,95 → 0,99) pominięty, różnica 0,51 m²; `SAVE=<katalog>` pokazuje cały posąg na czerwono.
+- Test "co dziś pada": brak (do dopisania z poprawką: próg 0,999 i model z historią, której widok z daleka nie ma).
+- Przyczyna: próg ustawiony przed wprowadzeniem wykończenia (B-040). Rekomendacja: osobna zmiana, próg 0,999 i poprawa 70 widoków z daleka (zapadka z bazą miejsc, jeśli nie wszystkie naraz).
+
 ### B-031 [S3] Ruina tego samego modelu wychodzi inna przy każdym eksporcie
 - Status: otwarte (znalezione 2026-11-29 przy kolizjach; nie naprawiane, żeby nie zmieniać wszystkich ruin w tej zmianie)
 - Miejsce i liczba wystąpień: `tools/blender/bo_collapse.py` (`ruin`); każda ruina: `common_housing_2_ruin.glb` z niezmienionego modelu ma przy każdym eksporcie te same 7 863 072 bajty, ale inną zawartość (trzy eksporty, trzy różne sumy SHA-256).
@@ -34,6 +41,13 @@ Priorytet = ważność × zasięg / koszt. S1 zawsze pierwsze.
 - Przyczyna (do sprawdzenia): kolejność wierzchołków brana ze zbioru (`list({v for f in faces ...})`) zależy od adresów w pamięci; środek kawałka i dalsze losowanie idą w innej kolejności. Rekomendacja: sortować po indeksie wierzchołka, jedna zmiana wszystkich ruin w osobnym commicie.
 
 ## Naprawione
+
+### B-041 [S2] Zagroda bydła i bydło budowane modułem kolegium po dodaniu kolegium
+- Status: naprawione (2026-12-03, znalezione przy następnym budynku po kolegium)
+- Miejsce i liczba wystąpień: `tools/blender/models.py`, alias `_CO` nadany dwa razy: `import bo_corral as _CO` i `import bo_college as _CO`. Funkcje `corral` i `cattle` oraz lista budynków z ruiną (`corral_<historia>`) czytały `_CO` dopiero przy eksporcie, czyli już moduł kolegium: następny eksport zagrody zbudowałby kolegium, eksport bydła by padł, a historie zagrody straciłyby ruiny. Pliki w `game/models` są nietknięte (od kolegium nikt nie eksportował zagrody; eksport po poprawce daje te same bajty `corral_hera`, `corral_hera_lod1`, `cattle_bull`).
+- Dowód: `check_models.duplicate_aliases` na `models.py` z commitu 923c085 zgłasza `_CO` (bo_corral i bo_college).
+- Test "co dziś pada": kontrola w `tools/checks/check_models.py` (CI): alias modułu nadany na poziomie modułu `models.py` dwóm różnym modułom jest naruszeniem; na pliku sprzed poprawki 1 naruszenie, po poprawce 0. Importy wewnątrz funkcji (`F` dla fontanny i jedzenia) są lokalne i kontrola ich nie liczy.
+- Przyczyna: skrót kolegium wzięty z pierwszych liter nazwy bez sprawdzenia, czy jest wolny; Python bez ostrzeżenia nadpisuje nazwę. Poprawka: kolegium ma alias `_CL`.
 
 ### B-040 [S3] Towar i historie budynków pojawiały się w czasie budowy, przed dachem
 - Status: naprawione (2026-12-01, audyt na polecenie właściciela: „sprawdź czy każdy budynek spełnia nasz przewodnik budowania”)

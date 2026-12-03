@@ -1211,6 +1211,13 @@ Array BoSimulation::get_buildings() const {
                 d["boat_progress"] = std::min(1.0, static_cast<double>(b.producer->progress) /
                                                        static_cast<double>(bp->second.boat_build_days));
             }
+            // A wharf's ship (or a chariot works' chariot) being made, 0-1 of the work since the last one
+            // (husbandry.cpp inputs_multi; presentation: the trireme's stages on the slip, docs/STYL-BUDOWLI.md ch. 48).
+            if (bp != catalog_->production.end() && !bp->second.inputs_multi.empty()) {
+                d["make_progress"] = std::min(1.0, static_cast<double>(b.producer->progress) /
+                                                       (100.0 * static_cast<double>(bo::core::kDaysPerMonth *
+                                                                                    bo::core::kMonthsPerYear)));
+            }
             // A farm's crop since its last harvest, 0-1 of a full year's growth at full staff (logistics.cpp
             // advance_production; presentation: its fields' stage, docs/STYL-BUDOWLI.md ch. 19).
             const auto pp = catalog_->production.find(b.type);
@@ -1240,6 +1247,7 @@ Array BoSimulation::get_walkers() const {
         d["dir"] = static_cast<int64_t>(w.dir);
         d["phase"] = static_cast<int64_t>(w.phase);
         d["progress"] = static_cast<double>(w.step_accum_raw) / kStepsPerTileRaw;
+        d["home"] = static_cast<int64_t>(w.home);  // a ship's wharf: her Atlantean Fire (boot.gd, presentation only)
         out.push_back(d);
     }
     return out;

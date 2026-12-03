@@ -1099,6 +1099,19 @@ for _story, _note in _CH.STORIES.items():
                                            "chariot_factory", MODELS["chariot_factory"][2] + "; historia: " + _note)
 
 
+import bo_palace as _PA
+
+
+@model("palace", "palace", "pałac: sala z niebiesko-szarych ciosów na podium z trzech stopni, olbrzymi portyk jońskich kolumn pod frontonem z błękitnym polem i dachem ze złotej dachówki, dwa pawilony z własnymi frontonami, loggie z tarasem i balustradą, złocone akroteria; dziedziniec z rozetą z barwnych kamieni, cztery maszty z proporcami powiewającymi w pętli pracy, latarnie ze złoconymi kulami, cyprysy")
+def palace(b, rng, story=None):
+    _PA.build(b, rng, story or "founder", _room)
+
+
+for _story, _note in _PA.STORIES.items():
+    MODELS["palace_" + _story] = ((lambda b, rng, story=_story: palace(b, rng, story)),
+                                  "palace", MODELS["palace"][2] + "; historia: " + _note)
+
+
 import bo_observatory as _OB
 
 
@@ -1428,6 +1441,27 @@ def hunting_lodge(b, rng, story=None):
 for _story, _note in _HU.DEER_STORIES.items():
     MODELS["hunting_lodge_" + _story] = ((lambda b, rng, story=_story: hunting_lodge(b, rng, story)),
                                          "hunting_lodge", MODELS["hunting_lodge"][2] + "; historia: " + _note)
+import bo_wharf as _WH
+
+
+@model("trireme_wharf", "trireme_wharf", "stocznia trier: nabrzeże z kamienia, brukowana pochylnia schodząca do wody, triera na klockach w etapach (stępka, wręgi, poszycie, gotowa smołowana z taranem, oczami, wysięgnikiem wioseł i rufą), brama z bloczkiem podnosząca deskę w pętli pracy, sterty desek i zbroje według zapasu, stojak wioseł, szopa cieśli")
+def trireme_wharf(b, rng, story=None):
+    _WH.build(b, rng, story or "anchors", _room)
+
+
+for _story, _note in _WH.STORIES.items():
+    MODELS["trireme_wharf_" + _story] = ((lambda b, rng, story=_story: trireme_wharf(b, rng, story)),
+                                         "trireme_wharf", MODELS["trireme_wharf"][2] + "; historia: " + _note)
+
+
+@model("frigate_wharf", "frigate_wharf", "stocznia fregat (Atlantyda): pochylnia i nabrzeże jak w stoczni trier, fregata w etapach (stępka, wręgi, poszycie, gotowa w perłowej bieli i błękicie z orichalkiem, spiralą rufy i syfonem ognia Atlantydy, gdy jest orichalk), szopa z bielonej cegły z błękitnym cokołem i muszlą z orichalku, sztaby orichalku na palecie")
+def frigate_wharf(b, rng, story=None):
+    _WH.build(b, rng, story or "beacon", _room, kind="frigate")
+
+
+for _story, _note in _WH.FRIGATE_STORIES.items():
+    MODELS["frigate_wharf_" + _story] = ((lambda b, rng, story=_story: frigate_wharf(b, rng, story)),
+                                         "frigate_wharf", MODELS["frigate_wharf"][2] + "; historia: " + _note)
 import bo_fishery as _FI
 
 
@@ -1444,6 +1478,21 @@ def urchin_quay(b, rng, story=None):
 for _story, _note in _FI.URCHIN_STORIES.items():
     MODELS["urchin_quay_" + _story] = ((lambda b, rng, story=_story: urchin_quay(b, rng, story)),
                                        "urchin_quay", MODELS["urchin_quay"][2] + "; historia: " + _note)
+
+
+@model("trireme", "trireme_wharf", "triera na wodzie (spacerujący `trireme`): gotowa triera z postawionymi żaglami, wiosła w wodzie, wiosłowanie w pętli")
+def trireme(b, rng):
+    _WH.trireme_at_sea(b, rng)
+
+
+@model("frigate", "frigate_wharf", "fregata na wodzie (spacerujący `frigate`): gotowa fregata z postawionymi żaglami w błękitne pasy, syfon ognia Atlantydy (przegroda 4), wiosła w wodzie, wiosłowanie w pętli")
+def frigate(b, rng):
+    _WH.trireme_at_sea(b, rng, kind="frigate")
+
+
+@model("trade_ship", "pier", "statek handlowy na wodzie (spacerujący `trade_ship`): krągły kadłub smołowany pod linią wody, czerwona listwa, oczy na dziobie, rufa zawinięta do przodu, dwa wiosła sterowe, ładownia z amforami wina i oliwy oraz skrzyniami, maszt z szerokim żaglem wypełnianym wiatrem w pętli")
+def trade_ship(b, rng):
+    _PI.trade_ship(b, rng)
 
 
 @model("fishery_boat", "fishery", "łódź rybacka na połowie (spacerujący rybak): kadłub, maszt z reją, żagiel rozwijany pasami i wypełniany wiatrem w pętli")
@@ -1622,6 +1671,102 @@ for _story, _note in _MI.STORIES.items():
                                 "mint", MODELS["mint"][2] + "; historia: " + _note)
 
 
+import bo_tax as _TX
+
+
+@model("tax_office", "tax_office", "urząd podatkowy: mały dom z niebieskoszarych ciosów pod dachówką łupkową, frontem jak świątynka: przedsionek między przedłużonymi ścianami, dwie jońskie kolumny, belka z meandrem, brązowa moneta we frontonie, złocone akroteria; pod przedsionkiem stół z tabliczkami woskowymi; na podwórzu waga belkowa ważąca monety w pętli pracy i otwarta skrzynia z monetami")
+def tax_office(b, rng, story=None):
+    _TX.build(b, rng, story or "abacus", _room)
+
+
+for _story, _note in _TX.STORIES.items():
+    MODELS["tax_office_" + _story] = ((lambda b, rng, story=_story: tax_office(b, rng, story)),
+                                      "tax_office", MODELS["tax_office"][2] + "; historia: " + _note)
+import bo_pier as _PI
+
+
+@model("pier", "pier", "molo handlowe: kamienne nabrzeże, molo z ciosów wysunięte w morze z czterema kamiennymi pachołkami i żurawiem obrotowym przenoszącym skrzynię ze statku na molo w pętli pracy, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu")
+def pier(b, rng, story=None):
+    _PI.build(b, rng, story or "hermes", _room)
+
+
+for _story, _note in _PI.STORIES.items():
+    MODELS["pier_" + _story] = ((lambda b, rng, story=_story: pier(b, rng, story)),
+                                "pier", MODELS["pier"][2] + "; historia: " + _note)
+import bo_trading as _TP
+
+
+@model("trading_post", "trading_post", "faktoria lądowa: brukowany plac, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, wózek ze skrzynią i wielki bezmian na ramie ważący ją w pętli pracy (przesuwnik wysuwa się po ramieniu, belka przechyla się i unosi skrzynię), osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu")
+def trading_post(b, rng, story=None):
+    _TP.build(b, rng, story or "horse", _room)
+
+
+for _story, _note in _TP.STORIES.items():
+    MODELS["trading_post_" + _story] = ((lambda b, rng, story=_story: trading_post(b, rng, story)),
+                                        "trading_post", MODELS["trading_post"][2] + "; historia: " + _note)
+import bo_college as _CL
+
+
+@model("college", "college", "kolegium: sala z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami jońskimi między antami, belka z meandrem; na dziedzińcu kamienna eksedra z marmurowym siedziskiem i taca z piaskiem na kozłach, w której brązowy cyrkiel kreśli okrąg w pętli pracy; cyprys i laury w donicach")
+def college(b, rng, story=None):
+    _CL.build(b, rng, story or "athena", _room)
+
+
+for _story, _note in _CL.STORIES.items():
+    MODELS["college_" + _story] = ((lambda b, rng, story=_story: college(b, rng, story)),
+                                   "college", MODELS["college"][2] + "; historia: " + _note)
+
+
+import bo_podium as _PD
+
+
+@model("podium", "podium", "podium: kamienna mównica z trzech stopni (dwa z niebieskoszarego kamienia, górny z marmurowych płyt), z tyłu murek z marmurowym zwieńczeniem, meandrem i napisem ΛΟΓΟΣ, na górze marmurowy pulpit z rozwiniętym zwojem i zegar wodny wypływowy w pętli pracy (dzban opróżnia się przez brązowy wylew do misy, strumień skraca się z opadaniem wody, hydria na czopach napełnia dzban, misa spływa rurą do garnka w ziemi); przed mównicą ława słuchaczy")
+def podium(b, rng, story=None):
+    _PD.build(b, rng, story or "olive")
+
+
+for _story, _note in _PD.STORIES.items():
+    MODELS["podium_" + _story] = ((lambda b, rng, story=_story: podium(b, rng, story)),
+                                  "podium", MODELS["podium"][2] + "; historia: " + _note)
+
+
+import bo_gymnasium as _GY
+
+
+@model("gymnasium", "gymnasium", "gimnazjon: okrągła arena z rozluźnionego piasku grabionego w kręgi w kamiennym krawężniku z kilofem; od północy eksedra w półpierścieniu: łukowa ściana z niebieskoszarych ciosów z pilastrami, marmurowa ława, sześć kolumn doryckich pod łukową belką z tryglifami, dach z łupkowej dachówki; drewniana rama z workiem treningowym ze skóry, który w pętli pracy waha się jak wahadło tłumione (okres 2 s); cyprys, laury w donicach, bluszcz")
+def gymnasium(b, rng, story=None):
+    _GY.build(b, rng, story or "loutron", _room)
+
+
+for _story, _note in _GY.STORIES.items():
+    MODELS["gymnasium_" + _story] = ((lambda b, rng, story=_story: gymnasium(b, rng, story)),
+                                     "gymnasium", MODELS["gymnasium"][2] + "; historia: " + _note)
+import bo_crossing as _XC
+
+
+def _crossing(n):
+    kind = ("mała: kładka z desek na palach, pomost na wysokości gruntu, poręcz z żerdzi na słupkach, kamienne progi na obu końcach"
+            if n <= _XC.SMALL_MAX else
+            "duża: kamienny most z %d łukami na filarach z cokołem, pomost wznoszący się garbem nad środek, bruk, attyki z gzymsem, słupki na końcach" % (n // 2))
+    MODELS["water_crossing_%d" % n] = ((lambda b, rng, n=n: _XC.build(b, rng, n)), "water_crossing",
+                                       "przeprawa przez %d %s wody, %s" % (n, "kafel" if n == 1 else ("kafle" if n < 5 else "kafli"), kind))
+
+
+for _n in range(1, 9):  # core city.h kMaxCrossingSpan
+    _crossing(_n)
+
+
+def _bridge(n):
+    MODELS["bridge_%d" % n] = ((lambda b, rng, n=n: _XC.build(b, rng, n, kind="atlantean")), "bridge",
+                               "most Atlantydy przez %d %s wody: biały marmurowy most z %d %s, kliny na przemian z marmuru i turkusowego kamienia, zwornik z orichalku, pomost garbem (%.2f m), bruk z niebieskoszarego kamienia, attyki z turkusowym gzymsem, na nich błękitny pas z białą falą, muszle z orichalku nad filarami, kule z orichalku na słupkach" % (
+                                   n, "kafel" if n == 1 else ("kafle" if n < 5 else "kafli"), max(1, n // 2),
+                                   "łukiem" if max(1, n // 2) == 1 else "łukami", _XC.rise(n, "atlantean")))
+
+
+for _n in range(1, 9):  # the Atlantean bridge (P:19): ships always pass, an arch at every length
+    _bridge(_n)
+
+
 import bo_sculptor as _SC
 
 
@@ -1684,7 +1829,10 @@ RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_cra
     "armory_" + st for st in _AR.STORIES) + ("observatory",) + tuple("observatory_" + st for st in _OB.STORIES) + (
     "artisans_guild",) + tuple("artisans_guild_" + st for st in _GU.STORIES) + ("black_marble_workshop",) + tuple(
     "black_marble_workshop_" + st for st in _BM.STORIES) + ("refinery",) + tuple("refinery_" + st for st in _RF.STORIES) + ("horse_ranch",) + tuple(
-    "horse_ranch_" + st for st in _RA.STORIES) + ("chariot_factory",) + tuple("chariot_factory_" + st for st in _CH.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
+    "horse_ranch_" + st for st in _RA.STORIES) + ("chariot_factory",) + tuple("chariot_factory_" + st for st in _CH.STORIES) + (
+    "trireme_wharf",) + tuple("trireme_wharf_" + st for st in _WH.STORIES) + ("frigate_wharf",) + tuple(
+    "frigate_wharf_" + st for st in _WH.FRIGATE_STORIES) + ("palace",) + tuple("palace_" + st for st in _PA.STORIES) + (
+    "tax_office",) + tuple("tax_office_" + st for st in _TX.STORIES) + ("pier",) + tuple("pier_" + st for st in _PI.STORIES) + ("trading_post",) + tuple("trading_post_" + st for st in _TP.STORIES) + ("college",) + tuple("college_" + st for st in _CL.STORIES) + ("podium",) + tuple("podium_" + st for st in _PD.STORIES) + ("gymnasium",) + tuple("gymnasium_" + st for st in _GY.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
 def main():
@@ -1695,8 +1843,8 @@ def main():
     provenance = json.loads(provenance_path.read_text()) if provenance_path.exists() else {}
     for name in names:
         fn, building, note = MODELS[name]
-        w, h = A.footprint(building)
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        w, h = (1, int(name.rsplit("_", 1)[1])) if building in ("water_crossing", "bridge") else A.footprint(building)  # 1 x its length
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "podium", "gymnasium", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             try:  # BO_KEEP_GOING=1: a violation is printed (FAIL) and the run goes on (the audit of all models)
                 A.reset()

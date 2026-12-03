@@ -648,6 +648,57 @@ func _process(_d: float) -> bool:
 		"two pieces of wood, four chariots at most, three horses")
 	check(game.chariot_slots({}, 0) == Vector4(0, 0, 0, 0), "an empty works")
 	check("chariot_factory" in game.DOOR_TO_ROAD, "the chariot works faces the road")
+	# The trireme wharf (ch. 48): stories, far views, ruins, the gantry's loop; on the coast as the fishery; its
+	# timber used as she grows, the armour, her stages on the slip, nothing once she is launched.
+	for story in game.BUILDING_STORIES["trireme_wharf"]:
+		var twname: String = "trireme_wharf_" + story
+		check(game._model(twname) != null and game._model(twname + "_lod1") != null and game._model(twname + "_ruin") != null,
+			"trireme wharf model, far view and ruin: " + twname)
+		check(game._model_material(twname).get_shader_parameter("loop_len") == 144, "the plank is hoisted in 144 frames: " + twname)
+	check("trireme_wharf" in game.COAST_MODELS and not ("trireme_wharf" in game.DOOR_TO_ROAD), "the wharf turns to the water")
+	check(game._model("trireme") != null and game._model("trireme_lod1") != null, "the trireme on the water and her far view")
+	check(game._model_material("trireme").get_shader_parameter("loop_len") == 48, "her oars pull in 48 frames")
+	check(game.BOAT_WALKERS.get("trireme", "") == "trireme" and game.BOAT_MIDDLE["trireme"] == 1.5,
+		"the trireme walker sails as her model, her middle on the 3 x 3 plot's")
+	# The frigate wharf (ch. 48a): the trireme wharf's slip and stages, her orichalc (slot 5 waiting, slot 4 the
+	# siphon on her finished), the frigate at sea with her fire from her wharf.
+	for story in game.BUILDING_STORIES["frigate_wharf"]:
+		var fwname: String = "frigate_wharf_" + story
+		check(game._model(fwname) != null and game._model(fwname + "_lod1") != null and game._model(fwname + "_ruin") != null,
+			"frigate wharf model, far view and ruin: " + fwname)
+		check(game._model_material(fwname).get_shader_parameter("loop_len") == 144, "the plank is hoisted in 144 frames: " + fwname)
+	check("frigate_wharf" in game.COAST_MODELS, "the frigate wharf turns to the water")
+	var ori_cu: int = (game.STORE_GOODS.find("orichalc") + 1) * 5
+	check(game.frigate_slots({"wood": 4, "armor": 4, "orichalc": 1}, 0, 0.3).z == (ori_cu + 1) << 8,
+		"her orichalc waits on its pallet, no siphon while she is unfinished")
+	check(game.frigate_slots({"wood": 4, "armor": 4, "orichalc": 1}, 0, 0.8).z == (ori_cu + 1) | ((ori_cu + 1) << 8),
+		"finished with orichalc in: the siphon on her foredeck")
+	check(game.frigate_slots({"wood": 4, "armor": 4}, 0, 0.8).z == 0, "finished without orichalc: no siphon")
+	check(game.frigate_slots({"wood": 4, "armor": 4}, 0, 0.8).x == game.wharf_slots({"wood": 4, "armor": 4}, 0, 0.8).x,
+		"her timber and armour as the trireme wharf's")
+	check(game._model("frigate") != null and game._model("frigate_lod1") != null
+		and game._model_material("frigate").get_shader_parameter("loop_len") == 48, "the frigate at sea rows in 48 frames")
+	check(game.ship_fire_slots({"atlantean_fire": 1}).z == ori_cu + 1 and game.ship_fire_slots({}).z == 0,
+		"at sea her siphon only with her wharf's fire")
+	check(game.BOAT_WALKERS.get("frigate", "") == "frigate", "the frigate walker sails as her model")
+	# The palace (ch. 49): three stories, each with its far view and ruin; its pennants fly in 58 frames, always (no
+	# workers); its front to the camera in both orientations.
+	for story in game.BUILDING_STORIES["palace"]:
+		var pname: String = "palace_" + story
+		check(game._model(pname) != null and game._model(pname + "_lod1") != null and game._model(pname + "_ruin") != null,
+			"palace model, far view and ruin: " + pname)
+		check(game._model_material(pname).get_shader_parameter("loop_len") == 58, "the pennants fly in 58 frames: " + pname)
+	check(game.palace_turn(0) == 0 and game.palace_turn(1) == 1 and game.palace_turn(2) == 0 and game.palace_turn(3) == 1,
+		"the palace's front south when it lies 9x6, east when 6x9")
+	var arm_cu: int = (game.STORE_GOODS.find("armor") + 1) * 5
+	check(game.wharf_slots({"wood": 4, "armor": 4}, 0, 0.0) == Vector4((wood_cu + 4) | ((arm_cu + 4) << 8), 0, 0, 0),
+		"all in, not begun: four stacks of timber, four loads of armour, an empty slip")
+	check(game.wharf_slots({"wood": 4, "armor": 4}, 0, 0.3) == Vector4((wood_cu + 2) | ((arm_cu + 4) << 8), wood_cu + 2, 0, 0),
+		"her ribs up, two stacks of timber used")
+	check(game.wharf_slots({"wood": 4, "armor": 4}, 0, 0.8) == Vector4((arm_cu + 4) << 8, (wood_cu + 1) << 8, 0, 0),
+		"the last quarter: she stands finished, the timber used")
+	check(game.wharf_slots({"wood": 1, "armor": 0}, 1, 0.0) == Vector4(wood_cu + 1, 0, 0, 0),
+		"launched: an empty slip, the timber for the next coming in")
 	# The observatory (ch. 41): stories, far views, ruins, the armillary sphere's loop.
 	for story in game.BUILDING_STORIES["observatory"]:
 		var obname: String = "observatory_" + story
@@ -677,6 +728,96 @@ func _process(_d: float) -> bool:
 	check(game.sculpture_slots(4, 0) == Vector4(bz_u + 4, 0, 0, 0), "four loads of bronze, no statue waiting")
 	check(game.sculpture_slots(1, 5) == Vector4((bz_u + 1) | ((sc_u + 2) << 8), 0, 0, 0), "two statues shown at most")
 	check("sculpture_studio" in game.DOOR_TO_ROAD, "the sculpture studio faces the road")
+	# The tax office (ch. 50): stories, far views, ruins, the balance's loop, its door to the road.
+	for story in game.BUILDING_STORIES["tax_office"]:
+		var txname: String = "tax_office_" + story
+		check(game._model(txname) != null and game._model(txname + "_lod1") != null and game._model(txname + "_ruin") != null,
+			"tax office model, far view and ruin: " + txname)
+		check(game._model_material(txname).get_shader_parameter("loop_len") == 96, "the balance swings in 96 frames: " + txname)
+	check("tax_office" in game.DOOR_TO_ROAD, "the tax office's door looks at the road")
+	# The trade pier (ch. 53): stories, far views, ruins, the crane's loop; turned to the water as the fishery; its
+	# bays in the storehouse's way, the foods first, then the goods.
+	for story in game.BUILDING_STORIES["pier"]:
+		var piname: String = "pier_" + story
+		check(game._model(piname) != null and game._model(piname + "_lod1") != null and game._model(piname + "_ruin") != null,
+			"pier model, far view and ruin: " + piname)
+		check(game._model_material(piname).get_shader_parameter("loop_len") == 288, "the crane works in 288 frames: " + piname)
+	check("pier" in game.COAST_MODELS and not ("pier" in game.DOOR_TO_ROAD), "the pier turns to the water")
+	var fish_pu: int = (game.STORE_GOODS.find("fish") + 1) * 5
+	var wine_pu: int = (game.STORE_GOODS.find("wine") + 1) * 5
+	check(game.store_slots({"wine": 5, "fish": 3}, game.PIER_ORDER) == Vector4((fish_pu + 3) | ((wine_pu + 4) << 8), wine_pu + 1, 0, 0),
+		"the pier's fish before its wine, 4 loads a bay")
+	# The partner city's merchant ship (ch. 53a): whole, her sail filling in 72 frames, her middle on the pier's plot.
+	check(game._model("trade_ship") != null and game._model("trade_ship_lod1") != null
+		and game._model_material("trade_ship").get_shader_parameter("loop_len") == 72, "the merchant ship, her far view, her sail in 72 frames")
+	check(game.BOAT_WALKERS.get("trade_ship", "") == "trade_ship" and game.BOAT_MIDDLE["trade_ship"] == 2.0
+		and "trade_ship" in game.WHOLE_BOATS, "the trade ship walker sails whole as her model, her middle on the 4 x 4 plot's")
+	# The trading post (ch. 54): three stories, each with its far view and ruin; the steelyard weighs in 240 frames; it
+	# does not turn (its yard and bays to the camera, as the storehouse); its bays as the pier's.
+	check(game.BUILDING_STORIES["trading_post"] == ["horse", "rugs", "kerykeion"], "the trading post's three stories")
+	for story in game.BUILDING_STORIES["trading_post"]:
+		var tpname: String = "trading_post_" + story
+		check(game._model(tpname) != null and game._model(tpname + "_lod1") != null and game._model(tpname + "_ruin") != null,
+			"trading post model, far view and ruin: " + tpname)
+		check(game._model_material(tpname).get_shader_parameter("loop_len") == 240, "the steelyard weighs in 240 frames: " + tpname)
+	check(not ("trading_post" in game.COAST_MODELS) and not ("trading_post" in game.DOOR_TO_ROAD), "the trading post does not turn")
+	# The college (ch. 55): three stories, each with its far view and ruin; the compass turns in 192 frames; its door
+	# to the road.
+	check(game.BUILDING_STORIES["college"] == ["athena", "scrolls", "klepsydra"], "the college's three stories")
+	for story in game.BUILDING_STORIES["college"]:
+		var coname: String = "college_" + story
+		check(game._model(coname) != null and game._model(coname + "_lod1") != null and game._model(coname + "_ruin") != null,
+			"college model, far view and ruin: " + coname)
+		check(game._model_material(coname).get_shader_parameter("loop_len") == 192, "the compass draws in 192 frames: " + coname)
+	check("college" in game.DOOR_TO_ROAD, "the college's door looks at the road")
+	# The podium (ch. 56): three stories, each with its far view and ruin; the water clock runs in 192 frames; its
+	# front (the speaker's side) to the road.
+	check(game.BUILDING_STORIES["podium"] == ["olive", "teacher", "tripod"], "the podium's three stories")
+	for story in game.BUILDING_STORIES["podium"]:
+		var pdname: String = "podium_" + story
+		check(game._model(pdname) != null and game._model(pdname + "_lod1") != null and game._model(pdname + "_ruin") != null,
+			"podium model, far view and ruin: " + pdname)
+		check(game._model_material(pdname).get_shader_parameter("loop_len") == 192, "the water clock runs in 192 frames: " + pdname)
+	check("podium" in game.DOOR_TO_ROAD, "the podium faces the road")
+	# The gymnasium (ch. 57): three stories, each with its far view and ruin; the sack swings in 192 frames; its door
+	# to the road.
+	check(game.BUILDING_STORIES["gymnasium"] == ["loutron", "discus", "oil"], "the gymnasium's three stories")
+	for story in game.BUILDING_STORIES["gymnasium"]:
+		var gyname: String = "gymnasium_" + story
+		check(game._model(gyname) != null and game._model(gyname + "_lod1") != null and game._model(gyname + "_ruin") != null,
+			"gymnasium model, far view and ruin: " + gyname)
+		check(game._model_material(gyname).get_shader_parameter("loop_len") == 192, "the sack swings in 192 frames: " + gyname)
+	check("gymnasium" in game.DOOR_TO_ROAD, "the gymnasium's door looks at the road")
+	# The water crossing (ch. 51): a model and a far view per length 1-8, no ruin (no risks); its name by its length,
+	# turned a quarter when it runs east-west; the large one's deck (bo_crossing.py deck_z) lifts the walkers on it.
+	for span in range(1, 9):
+		var xcname := "water_crossing_%d" % span
+		check(game._model(xcname) != null and game._model(xcname + "_lod1") != null and game._model(xcname + "_ruin") == null,
+			"water crossing model and far view, no ruin: " + xcname)
+	check(game.crossing_deck(3, 1.5) == 0.0 and game.crossing_deck(1, 0.5) == 0.0, "the small crossing lies at the ground")
+	check(game.crossing_deck(8, 0.0) == 0.0 and absf(game.crossing_deck(8, 4.0) - 1.0) < 1e-6
+		and game.crossing_deck(8, 8.0) < 1e-6, "the large crossing: 0 at its ends, 1 tile (2 m) over its middle")
+	check(absf(game.crossing_deck(6, 1.5) - 0.7403) < 1e-3, "the deck's curve as the model's (deck_z(6, 3 m) = 1.48 m)")
+	game.crossing_tiles[Vector2i(70, 5)] = [987654, Vector2i(70, 5), 6, true]
+	game.crossing_tiles[Vector2i(71, 5)] = [987654, Vector2i(70, 5), 6, true]
+	check(game._model_name("water_crossing", 0, 987654) == "water_crossing_6", "the crossing's model by its length")
+	check(absf(game.crossing_height(Vector2(71.5, 5.5)) - game.crossing_deck(6, 1.5)) < 1e-6
+		and game.crossing_height(Vector2(69.5, 5.5)) == 0.0, "a walker on the crossing stands on its deck, off it on the ground")
+	game.crossing_tiles.erase(Vector2i(70, 5))
+	game.crossing_tiles.erase(Vector2i(71, 5))
+	# The Atlantean bridge (ch. 52): a model and a far view per length, no ruin; it rises at every length (ships pass).
+	for span in range(1, 9):
+		var brname := "bridge_%d" % span
+		check(game._model(brname) != null and game._model(brname + "_lod1") != null and game._model(brname + "_ruin") == null,
+			"bridge model and far view, no ruin: " + brname)
+	check(absf(game.crossing_deck(1, 0.5, true) - 0.375) < 1e-6 and game.crossing_deck(1, 0.0, true) == 0.0,
+		"the one-tile bridge rises 0.375 tiles (0.75 m) over its middle")
+	check(absf(game.crossing_deck(8, 4.0, true) - 1.1) < 1e-6, "the longest bridge rises 1.1 tiles (2.2 m)")
+	game.crossing_tiles[Vector2i(70, 5)] = [987655, Vector2i(70, 5), 2, false, true]
+	check(game._model_name("bridge", 0, 987655) == "bridge_2", "the bridge's model by its length")
+	check(absf(game.crossing_height(Vector2(70.5, 5.5)) - game.crossing_deck(2, 0.5, true)) < 1e-6,
+		"a walker on the bridge stands on its hump")
+	game.crossing_tiles.erase(Vector2i(70, 5))
 	# The mint (ch. 38): stories, far views, ruins, the hammer's loop; the silver baskets, the flans at 200 units.
 	for story in game.BUILDING_STORIES["mint"]:
 		var mtname: String = "mint_" + story
@@ -808,7 +949,8 @@ func _process(_d: float) -> bool:
 			check(game._model(kind + "_" + story) != null and game._model(kind + "_" + story + "_lod1") != null,
 				"stall model and far view: %s_%s" % [kind, story])
 	check(game.stall_goods({"wheat": 5, "olive_oil": 0, "fleece": 3}) == (1 | 1 << 6 | 1 << 1)
-		and game.stall_goods({}) == 0 and game.stall_goods({"armor": 1, "horses": 2}) == (1 << 4 | 1 << 5),
+		and game.stall_goods({}) == 0 and game.stall_goods({"armor": 1, "horses": 2}) == (1 << 4 | 1 << 5)
+		and game.stall_goods({"chariot": 1}) == 1 << 15,
 		"a stall's goods from its units")
 	var agoras := 0
 	var lanes_ok := true
@@ -875,7 +1017,7 @@ func _process(_d: float) -> bool:
 			want |= (1 << g) if b["house_goods"][g] > 0 else 0
 		goods_ok = goods_ok and int((node.get_node("Model") as MeshInstance3D).get_instance_shader_parameter("goods")) == want
 	check(goods_ok, "every house shows the goods it holds")
-	check(game._model("granary") != null and game._model("palace") == null, "a granary has a model, the palace keeps its box")
+	check(game._model("granary") != null and game._model("drama_school") == null, "a granary has a model, the drama school keeps its box")
 	# Two views of a house: the far one at the start, brick by brick once the camera comes close.
 	var house_node: Node3D = null
 	for id in game.building_nodes:

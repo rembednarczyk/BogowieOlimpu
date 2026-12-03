@@ -63,6 +63,7 @@ var touches := {}  # finger index -> position, for the pinch zoom
 var tick_accumulator := 0.0
 var tiles := MultiMeshInstance3D.new()
 var building_nodes := {}  # id -> Node3D
+var crossing_tiles := {}  # Vector2i -> the crossing (or bridge) with a model over it: [id, its first tile, its length, along x, bridge]
 var sheep_models := {}  # a sheep's id -> its model (MeshInstance3D): it strolls and grazes about its tile (sheep_pose)
 var stroll_time := 0.0  # seconds of the sheep's strolling (presentation only, not the simulation's time)
 # Building models (docs/ASSETY.md, tools/blender/models.py): one mesh per model, one shared material; a building
@@ -379,6 +380,9 @@ func _handle_events(events: Array) -> void:
 			"building_placed":
 				_add_building(e)
 			"building_removed":
+				for at in crossing_tiles.keys():
+					if crossing_tiles[at][0] == int(e["id"]):
+						crossing_tiles.erase(at)
 				if building_nodes.has(e["id"]):
 					building_nodes[e["id"]].queue_free()
 					building_nodes.erase(e["id"])
@@ -546,8 +550,9 @@ func _rebuild_tiles() -> void:
 			var height: float = -0.05 + 0.5 * float(t["elevation"])
 			if t["terrain"] == "water":
 				height = -0.2
-			if t["road"]:
-				# A roadblock is a model on the road (_update_roadblocks); the flat colour only where it has none.
+			if t["road"] and not (t["terrain"] == "water" and crossing_tiles.has(Vector2i(x, y))):
+				# The water under a crossing's model stays water. A roadblock is a model on the road
+				# (_update_roadblocks); the flat colour only where it has none.
 				color = ROADBLOCK_COLOR if t["roadblock"] and _model("roadblock") == null else ROAD_COLOR
 			var i := y * w + x
 			var slope := tile_slope(int(t.get("ramp", 0)))
@@ -667,6 +672,12 @@ var roadblock_falls := {}  # tile index -> seconds since its roadblock fell
 func _add_building(e: Dictionary) -> void:
 	# One box per building; boulevards and avenues get a box per ornament tile (the road between stays visible).
 	var node := Node3D.new()
+	if e["building_type"] in CROSSINGS and _model(e["building_type"] + "_1") != null:  # its model by its length
+		var along_x: bool = int(e["width"]) > int(e["height"])
+		var span: int = maxi(int(e["width"]), int(e["height"]))
+		for i in span:
+			var at := Vector2i(int(e["x"]) + (i if along_x else 0), int(e["y"]) + (0 if along_x else i))
+			crossing_tiles[at] = [int(e["id"]), Vector2i(int(e["x"]), int(e["y"])), span, along_x, e["building_type"] == "bridge"]
 	var bw: float = e["width"]
 	var bh: float = e["height"]
 	var height: float = FLAT_BUILDINGS.get(e["building_type"], 0.6 + 0.3 * bw)
@@ -995,6 +1006,12 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 	elif e["building_type"] in COAST_MODELS:
 		turn = water_turn(int(e.get("rotation", 0)))
 		basis = Basis(Vector3.UP, turn * PI / 2.0)
+	elif e["building_type"] == "palace":
+		turn = palace_turn(int(e.get("rotation", 0)))
+		basis = Basis(Vector3.UP, turn * PI / 2.0)
+	elif e["building_type"] in CROSSINGS:  # built north-south; a quarter turn when it runs east-west
+		turn = 1 if w > h else 0
+		basis = Basis(Vector3.UP, turn * PI / 2.0)
 	mi.set_meta("turn", turn)
 	if e["building_type"] in ["sheep", "goat", "cattle"]:  # it strolls about its tile (_process, sheep_pose)
 		mi.set_meta("centre", centre)
@@ -1003,10 +1020,16 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 	var mh := h if turn % 2 == 0 else w
 	mi.transform = Transform3D(basis, centre - basis * Vector3(mw / 2.0, 0, mh / 2.0))
 
+# The palace (tools/blender/bo_palace.py, docs/STYL-BUDOWLI.md ch. 49) is built with its front south on a 9x6 plot; the
+# player may turn it (core city.cpp: an odd rotation swaps its footprint to 6x9). Two orientations, as the reference
+# (docs/ASSETY.md): the front always toward the camera, south when it lies 9x6, east (a quarter turn) when 6x9.
+static func palace_turn(rotation: int) -> int:
+	return rotation % 2
+
 # Coast buildings whose model has the water on its north (tools/blender/bo_fishery.py, docs/STYL-BUDOWLI.md ch. 25):
 # the core keeps the water side as the building's rotation (placement.cpp place_on_coast: 0 N, 1 E, 2 S, 3 W);
 # a turn by k quarters takes the model's north to north, west, south, east for k = 0..3.
-const COAST_MODELS := ["fishery", "urchin_quay"]
+const COAST_MODELS := ["fishery", "urchin_quay", "trireme_wharf", "frigate_wharf", "pier"]
 
 # A boat's turn about +Y for its heading (the walker's dir 0 N, 1 E, 2 S, 3 W): the model's bow is its +x.
 static func boat_heading(dir: int) -> float:
@@ -1015,6 +1038,28 @@ static func boat_heading(dir: int) -> float:
 # Her sail's build after she sets out: 0.9 furled, 1 set; its 5 strips (stages 0.91 ... 0.99) come one by one.
 static func sail_build(seconds: float) -> float:
 	return 0.9 + 0.1 * clampf(seconds / SAIL_UNFURL_S, 0.0, 1.0)
+
+# The deck of a water crossing (tools/blender/bo_crossing.py deck_z, docs/STYL-BUDOWLI.md ch. 51): the small one
+# (up to CROSSING_SMALL_MAX tiles) lies at the ground, the large rises in a hump over its middle, a sixth of its
+# length and at most 1 tile (2 m); `s` tiles from its first end, the height in tiles. Walkers on it go up and down.
+# The Atlantean bridge (P:19, ch. 52) rises at every length, ships always pass: 0.375 tiles over one tile to 1.1.
+const CROSSINGS := ["water_crossing", "bridge"]
+const CROSSING_SMALL_MAX := 3
+const CROSSING_HUMP := 0.75
+
+static func crossing_deck(span: int, s: float, bridge := false) -> float:
+	if span <= CROSSING_SMALL_MAX and not bridge:
+		return 0.0
+	var top := minf(0.25 + 0.125 * span, 1.1) if bridge else minf(0.16 * span, 1.0)
+	return top * pow(sin(PI * clampf(s / float(span), 0.0, 1.0)), CROSSING_HUMP)
+
+# How high a walker at `p` (tiles) stands on a crossing's deck: 0 off every crossing.
+func crossing_height(p: Vector2) -> float:
+	var c: Array = crossing_tiles.get(Vector2i(floori(p.x), floori(p.y)), [])
+	if c.is_empty():
+		return 0.0
+	var first: Vector2i = c[1]
+	return crossing_deck(int(c[2]), (p.x - first.x) if c[3] else (p.y - first.y), c.size() > 4 and c[4])
 
 static func water_turn(rotation: int) -> int:
 	return (4 - rotation) % 4
@@ -1094,6 +1139,39 @@ static func chariot_slots(units: Dictionary, loads: int) -> Vector4:
 	var c := clampi(loads, 0, 4)
 	var h := clampi(int(units.get("horses", 0)), 0, 3)
 	return Vector4((u + w if w > 0 else 0) | ((u + c if c > 0 else 0) << 8), u + h if h > 0 else 0, 0, 0)
+
+# The trireme wharf (docs/STYL-BUDOWLI.md ch. 48; S-008 eZeus etriremewharf.cpp shows the trireme being built while
+# it works): its timber (slot 0, a stack a load, 1-4) used up as her hull grows, the armour for her marines (slot 1,
+# 1-4, used when she is launched), her stages on the slip (slot 2: 1 keel, 2 ribs, 3 planking, from how far she is
+# built), slot 3 the finished trireme (the last quarter of the work); none once she is launched (output_loads 1,
+# the core builds the next only when she is lost, naval.cpp). The core keeps wood and armour in pieces.
+static func wharf_slots(units: Dictionary, loads: int, progress: float) -> Vector4:
+	var w := (STORE_GOODS.find("wood") + 1) * 5
+	var a := (STORE_GOODS.find("armor") + 1) * 5
+	var stage := 0  # 0 none, 1-3 on the slip, 4 finished
+	if loads == 0 and progress > 0.0:
+		stage = clampi(1 + int(floor(progress * 4.0)), 1, 4)
+	var wood := clampi(int(units.get("wood", 0)) - stage, 0, 4)
+	var armour := clampi(int(units.get("armor", 0)), 0, 4)
+	var low := (w + wood if wood > 0 else 0) | ((a + armour if armour > 0 else 0) << 8)
+	var high := (w + stage if stage in [1, 2, 3] else 0) | ((w + 1 if stage == 4 else 0) << 8)
+	return Vector4(low, high, 0, 0)
+
+# The frigate wharf (ch. 48a) as the trireme wharf, and her orichalc for the Atlantean Fire (production.json
+# optional_inputs, P:15-18): slot 5 the ingots waiting while it holds any, slot 4 the siphon on her finished on the
+# slip (the orichalc goes into her fire when she is launched, core/src/husbandry.cpp).
+static func frigate_slots(units: Dictionary, loads: int, progress: float) -> Vector4:
+	var v := wharf_slots(units, loads, progress)
+	var o := (STORE_GOODS.find("orichalc") + 1) * 5
+	var has := int(units.get("orichalc", 0)) > 0
+	var finished := loads == 0 and progress >= 0.75
+	v.z = (o + 1 if has and finished else 0) | ((o + 1 if has else 0) << 8)
+	return v
+
+# A frigate at sea shows her siphon when her wharf gave her the fire (its units "atlantean_fire", naval.cpp).
+static func ship_fire_slots(home_units: Dictionary) -> Vector4:
+	var o := (STORE_GOODS.find("orichalc") + 1) * 5
+	return Vector4(0, 0, o + 1 if int(home_units.get("atlantean_fire", 0)) > 0 else 0, 0)
 
 static func corral_slots(loads: int, penned: int) -> Vector4:
 	var v := crate_slots("meat", loads)
@@ -1240,14 +1318,14 @@ static func tree_slots(ripeness: float) -> Vector4:
 # Buildings whose door (the model's south) looks at the nearest road, as a house's: of the turns that do, the id
 # picks one (docs/STYL-BUDOWLI.md ch. 21: the works office's path runs from its door to the road).
 const DOOR_TO_ROAD := ["maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge",
-	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "chariot_factory"]  # and the watch post (ch. 22), the infirmary (ch. 23)
+	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "chariot_factory", "tax_office", "college", "podium", "gymnasium"]  # and the watch post (ch. 22), the infirmary (ch. 23)
 
 # The agora and its stalls (docs/STYL-BUDOWLI.md ch. 18). An agora's model has its lanes along x and its road lane
 # at x 4-6 m (the third lane); a turn by k quarters counter-clockwise from above takes the model's +x to east,
 # north, west, south for k = 0, 1, 2, 3 and its +y (a stall's front) to south, east, north, west.
 const AGORAS := ["common_agora", "grand_agora"]
 const STALL_STORIES := {"food_vendor_stall": true, "fleece_vendor_stall": true, "oil_vendor_stall": true,
-	"wine_vendor_stall": true, "arms_vendor_stall": true, "horse_trainer_stall": true}
+	"wine_vendor_stall": true, "arms_vendor_stall": true, "horse_trainer_stall": true, "chariot_vendor_stall": true}
 
 # Lying 3 (or 5) wide and 6 long: the road lane on the third column from the west (k 0) or the east (k 2); lying 6
 # long and 3 wide: on the third row from the north (k 3) or the south (k 1).
@@ -1279,15 +1357,15 @@ func stall_road_side(x: int, y: int, agora: int = 0) -> int:
 
 # The goods a stall shows (tools/blender/bo_asset.py Builder.GOODS): each it holds, each food on its own.
 const STALL_GOODS := {"fleece": 1, "olive_oil": 2, "wine": 3, "armor": 4, "horses": 5, "wheat": 6, "carrots": 7,
-	"onions": 8, "cheese": 9, "fish": 10, "urchins": 11, "pork": 12, "meat": 13, "oranges": 14}
+	"onions": 8, "cheese": 9, "fish": 10, "urchins": 11, "pork": 12, "meat": 13, "oranges": 14, "chariot": 15}
 
 static func stall_goods(units: Dictionary) -> int:
 	var bits := 0
 	for g in units:
 		if units[g] > 0 and STALL_GOODS.has(g):
 			bits |= 1 << STALL_GOODS[g]
-			if STALL_GOODS[g] >= 6:
-				bits |= 1  # a food
+			if STALL_GOODS[g] >= 6 and STALL_GOODS[g] <= 14:
+				bits |= 1  # a food (wheat to oranges; the chariot, 15, is none)
 	return bits
 
 # A house takes the model of its level and story, else of its level, else of the highest level below it that has
@@ -1311,7 +1389,9 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"observatory": ["apollo", "sundial", "globe"],
 	"artisans_guild": ["plans", "model", "tools"], "black_marble_workshop": ["obelisk", "inlay", "vessels"],
 	"refinery": ["trident", "scales", "shell"], "horse_ranch": ["poseidon", "chariot", "harness"],
-	"chariot_factory": ["prize", "wheels", "yokes"],
+	"chariot_factory": ["prize", "wheels", "yokes"], "trireme_wharf": ["anchors", "altar", "sail"], "frigate_wharf": ["beacon", "shrine", "figurehead"], "palace": ["founder", "city", "patron"],
+	"tax_office": ["abacus", "boards", "plouton"], "pier": ["hermes", "amphorae", "measures"],
+	"trading_post": ["horse", "rugs", "kerykeion"], "college": ["athena", "scrolls", "klepsydra"], "podium": ["olive", "teacher", "tripod"], "gymnasium": ["loutron", "discus", "oil"],
 	"cattle": ["brown", "black", "fawn"]}  # cattle: a cow's coat by its id; the bull its own model (_model_name)
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
@@ -1323,6 +1403,11 @@ static func building_story(type: String, id: int) -> String:
 func _model_name(type: String, house_level: int, id: int = 0, bull := false) -> String:
 	if bull and type == "cattle" and _model("cattle_bull") != null:  # the corral's bull (gdext `bull`, ch. 34)
 		return "cattle_bull"
+	if type in CROSSINGS:  # one model per length (tools/blender/bo_crossing.py)
+		for c in crossing_tiles.values():
+			if c[0] == id:
+				return "%s_%d" % [type, c[2]]
+		return type + "_1"
 	if type != "common_housing":
 		var story := building_story(type, id)
 		return type + "_" + story if story != "" and _model(type + "_" + story) != null else type
@@ -1399,7 +1484,8 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 	var burning: int = b.get("burning_days", 0)
 	var phase := 0.0 if burning == 0 else (1.0 if burning > 21 else (2.0 if burning > 10 else 3.0))  # 32 days a fire
 	mi.set_instance_shader_parameter("fire", phase)
-	mi.set_instance_shader_parameter("working", 1.0 if b.get("workers", 0) > 0 else 0.0)
+	mi.set_instance_shader_parameter("working", 1.0 if b.get("workers", 0) > 0 or b.get("type", "") == "palace" else 0.0)  # the palace has no
+	# workers: its pennants fly while the city lives (STYL-BUDOWLI ch. 49)
 	var held := 15  # not a house: every prop shows
 	if b.has("house_goods"):  # food, fleece, olive oil, wine (data.h HouseGood): the props of the goods it holds
 		held = 0
@@ -1443,6 +1529,12 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 		mi.set_instance_shader_parameter("store", timber_slots(b.get("fruit_units", {}), int(b["output_loads"])))
 	if b.has("output_loads") and b.get("type", "") == "chariot_factory":  # its wood, horses and chariots
 		mi.set_instance_shader_parameter("store", chariot_slots(b.get("fruit_units", {}), int(b["output_loads"])))
+	if b.has("output_loads") and b.get("type", "") == "trireme_wharf":  # her timber, armour and stages on the slip
+		mi.set_instance_shader_parameter("store", wharf_slots(b.get("fruit_units", {}), int(b["output_loads"]),
+			float(b.get("make_progress", 0.0))))
+	if b.has("output_loads") and b.get("type", "") == "frigate_wharf":  # as the trireme wharf, and her orichalc
+		mi.set_instance_shader_parameter("store", frigate_slots(b.get("fruit_units", {}), int(b["output_loads"]),
+			float(b.get("make_progress", 0.0))))
 	if b.has("output_loads") and b.get("type", "") == "horse_ranch":  # its wheat in sacks (the horses: the enclosure)
 		mi.set_instance_shader_parameter("store", ranch_slots(b.get("fruit_units", {}), int(b.get("staffing", 0))))
 	if b.has("output_loads") and b.get("type", "") == "refinery":  # its ore brought in, its orichalc waiting
@@ -1463,8 +1555,8 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 		mi.set_instance_shader_parameter("store", urchin_slots(int(b["output_loads"])))
 	if b.has("fruit_units") and b.get("type", "") == "hunting_lodge":  # its cart: venison and pork apart
 		mi.set_instance_shader_parameter("store", lodge_slots(b["fruit_units"]))
-	if b.has("stock_loads") and b.get("type", "") in ["granary", "storehouse"]:
-		var order: Array = FOOD_ORDER if b["type"] == "granary" else STOREHOUSE_ORDER
+	if b.has("stock_loads") and b.get("type", "") in ["granary", "storehouse", "pier", "trading_post"]:
+		var order: Array = FOOD_ORDER if b["type"] == "granary" else (PIER_ORDER if b["type"] in ["pier", "trading_post"] else STOREHOUSE_ORDER)
 		mi.set_instance_shader_parameter("store", store_slots(b["stock_loads"], order))
 
 # A granary's 8 bins (doc 19: 8 slots x 4 loads; owner, 2026-11-28: every food visible from above, a fixed order):
@@ -1480,6 +1572,9 @@ const STOREHOUSE_ORDER := ["wheat", "olives", "grapes", "fleece", "olive_oil", "
 	"sculpture", "armor", "orichalc", "black_marble"]
 const STORE_GOODS := ["wheat", "carrots", "onions", "cheese", "fish", "urchins", "pork", "meat", "oranges", "olives",
 	"grapes", "fleece", "olive_oil", "wine", "marble", "wood", "bronze", "sculpture", "armor", "orichalc", "black_marble"]
+# The trade pier's 8 bays (tools/blender/bo_pier.py, docs/STYL-BUDOWLI.md ch. 53; data/trade.json: 32 loads, 8 slots
+# of 4, L-105): whatever its ship brought or waits for the next, food and goods alike; the foods first, then the goods. The trading post (bo_trading.py, ch. 54) keeps its 8 bays the same way.
+const PIER_ORDER := STORE_GOODS
 
 # A farm's five plots (tools/blender/bo_farm.py; S-008, eZeus eFarmBase::getOverlays): 1 + 4 x the staff's share of
 # them sown, the rest fallow; a sown plot shows the crop's stage, 0 just tilled to 5 ripe, from the farm's growth
@@ -1646,7 +1741,13 @@ func _redraw_track_at(x: int, y: int) -> void:
 # The fisherman sails his boat (tools/blender/bo_fishery.py fishing_boat, docs/STYL-BUDOWLI.md ch. 25): her model
 # instead of a walker's capsule, her bow along her heading; her sail unfurls strip by strip as her build rises from
 # 0.9 to 1 over SAIL_UNFURL_S after she sets out, then fills and slackens in the wind (her work loop).
-const BOAT_WALKERS := {"fisherman": "fishery_boat"}
+# The trireme (tools/blender/bo_wharf.py trireme_at_sea, docs/STYL-BUDOWLI.md ch. 48) comes whole, her sails set,
+# rowing (her work loop); her middle lies at 1.5 tiles (the 3 x 3 wharf's plot), the fishing boat's at 1.
+# The partner city's merchant ship (tools/blender/bo_pier.py trade_ship, docs/STYL-BUDOWLI.md ch. 53a) comes whole,
+# her sail set and filling in the wind; her middle at 2 tiles (the 4 x 4 pier's plot).
+const BOAT_WALKERS := {"fisherman": "fishery_boat", "trireme": "trireme", "frigate": "frigate", "trade_ship": "trade_ship"}
+const BOAT_MIDDLE := {"fishery_boat": 1.0, "trireme": 1.5, "frigate": 1.5, "trade_ship": 2.0}
+const WHOLE_BOATS := ["trireme", "frigate", "trade_ship"]
 const SAIL_UNFURL_S := 2.5
 
 func _add_walker(id: int, type: String) -> void:
@@ -1654,9 +1755,11 @@ func _add_walker(id: int, type: String) -> void:
 		var boat := MeshInstance3D.new()
 		boat.mesh = _model(BOAT_WALKERS[type])
 		boat.material_override = _model_material(BOAT_WALKERS[type])
-		boat.set_instance_shader_parameter("build", 0.9)
+		var whole: bool = BOAT_WALKERS[type] in WHOLE_BOATS
+		boat.set_instance_shader_parameter("build", 1.0 if whole else 0.9)
 		boat.set_instance_shader_parameter("working", 1.0)
-		boat.set_meta("boat", Time.get_ticks_msec())
+		boat.set_meta("boat", -1 if whole else Time.get_ticks_msec())
+		boat.set_meta("middle", BOAT_MIDDLE[BOAT_WALKERS[type]])
 		add_child(boat)
 		walker_nodes[id] = boat
 		return
@@ -1681,13 +1784,20 @@ func _sync_walkers() -> void:
 			node = walker_nodes[w["id"]]
 		# Entered the current tile at progress 0; approximate the next tile by the last direction.
 		var p: Vector2 = Vector2(w["x"] + 0.5, w["y"] + 0.5) + STEP[w["dir"]] * clampf(w["progress"], 0.0, 1.0) * 0.5
+		if w["type"] == "frigate" and node.has_meta("boat") and not node.has_meta("fire_checked"):
+			node.set_meta("fire_checked", true)  # her fire is set when she is launched or comes home
+			for hb in sim.get_buildings():
+				if int(hb["id"]) == int(w.get("home", 0)):
+					node.set_instance_shader_parameter("store", ship_fire_slots(hb.get("fruit_units", {})))
 		if node.has_meta("boat"):  # her bow (the model's +x) to her heading: N, E, S, W; her middle at the point
 			var basis := Basis(Vector3.UP, boat_heading(int(w["dir"])))
-			node.transform = Transform3D(basis, Vector3(p.x, 0, p.y) - basis * Vector3(1, 0, 1))
-			var since := (Time.get_ticks_msec() - int(node.get_meta("boat"))) / 1000.0
-			node.set_instance_shader_parameter("build", sail_build(since))
+			var mid: float = node.get_meta("middle")
+			node.transform = Transform3D(basis, Vector3(p.x, 0, p.y) - basis * Vector3(mid, 0, mid))
+			if int(node.get_meta("boat")) >= 0:
+				var since := (Time.get_ticks_msec() - int(node.get_meta("boat"))) / 1000.0
+				node.set_instance_shader_parameter("build", sail_build(since))
 			continue
-		node.position = Vector3(p.x, 0.35, p.y)
+		node.position = Vector3(p.x, 0.35 + crossing_height(p), p.y)
 
 func _build_environment() -> void:
 	var sun := DirectionalLight3D.new()

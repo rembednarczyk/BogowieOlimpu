@@ -119,3 +119,8 @@ Potrzebne do zamknięcia pozostałych luk P0 (`docs/gameplay/99-luki.md`: L-001,
 - Typ: trzy zrzuty ekranu gry referencyjnej (agora ze stoiskami, widok miasta), przesłane w rozmowie jako inspiracja do stoisk.
 - Użycie: obejrzane w rozmowie, poza repo; wnioski tylko słowami: stoiska mają nad sobą chorągiew ze znakiem towaru, towaru jest dużo, leży nieregularnie, przy stoisku z oliwą stoi wiele naczyń i trochę oliwy jest rozlane. Kształty, znaki i kolory nasze (`tools/blender/bo_market.py`), `docs/STYL-BUDOWLI.md` rozdz. 18.
 
+
+### S-014: Skan grupy „Herkules i Omfale” od właściciela (2026-12-03)
+- Typ: model 3D (glTF, 687 tys. trójkątów), skan marmurowej grupy z Museo Archeologico Nazionale di Napoli (inw. 84835), autor skanu Ancient World 3D, Sketchfab; licencja CC BY-NC-SA 4.0 (zapis w pliku).
+- Decyzja właściciela 2026-12-03: tylko jako wzór. Licencja NC wyklucza użycie komercyjne, SA narzuciłaby tę licencję naszemu modelowi; pliku nie ma w repo ani w grze.
+- Użycie: obejrzany w folderze roboczym poza repo; wnioski tylko słowami w `docs/STYL-BUDOWLI.md` rozdz. 49 pkt 7 (pomnik fundatora pałacu): mocne barki i naramienne, grube ramię i przedramię przy łokciu, szeroka płaska pierś z wyraźną dolną krawędzią, zębate na boku żeber, gruba szyja z czworobocznym. Siatka nasza (`tools/blender/bo_palace.py`, `statue`).

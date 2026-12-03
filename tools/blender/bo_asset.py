@@ -141,6 +141,14 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("horse_grey", (0.80, 0.79, 0.75)),  # a grey horse's short hair (and its pale mane and tail) (the horse ranch, 2026-12-02)
     ("horse_chestnut", (0.66, 0.36, 0.17)),  # a chestnut horse's short hair (and its mane and tail a shade lighter) (the horse ranch, 2026-12-02)
     ("horsehair", (0.13, 0.11, 0.10)),  # a horse's mane, forelock and tail: long coarse black hair (the horse ranch, 2026-12-02)
+    ("pitched_wood", (0.15, 0.12, 0.10)),  # planks payed with pitch: a trireme's hull (the trireme wharf, 2026-12-02)
+    ("painted_wood_green", (0.30, 0.60, 0.28)),  # green-painted boards: a trireme's wale and bow (owner's photograph, 2026-12-02)
+    ("painted_wood_white", (0.92, 0.90, 0.84)),  # pearl-white painted boards: the Atlantean frigate's topsides (ch. 6, 48a)
+    ("painted_wood_blue", (0.20, 0.55, 0.66)),  # sea-blue painted boards: the frigate's wale and bow (ch. 6, 48a)
+    ("gilt_bronze", (0.96, 0.76, 0.30)),  # gilded bronze: the palace's acroteria, lantern balls, finials, emblem (ch. 49)
+    ("skin_paint", (0.80, 0.52, 0.38)),  # flesh-coloured paint: the painted figures' skin (the palace's pediment, ch. 49)
+    ("papyrus", (0.90, 0.82, 0.62)),  # papyrus sheets rolled into scrolls: the college's books (ch. 55)
+    ("sand", (0.91, 0.84, 0.66)),  # fine pale sand: the college's geometry tray (ch. 55)
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 
@@ -512,7 +520,7 @@ class Builder:
     GOODS = {"food": 0, "fleece": 1, "olive_oil": 2, "wine": 3,
              # a stall's goods (boot.gd stall_goods, from its stall_units): armour, horses, each food on its own
              "armor": 4, "horses": 5, "wheat": 6, "carrots": 7, "onions": 8, "cheese": 9, "fish": 10, "urchins": 11,
-             "pork": 12, "meat": 13, "oranges": 14}
+             "pork": 12, "meat": 13, "oranges": 14, "chariot": 15}
     good = None
     # A storage building's slot (granary: 8 bins): (slot, food, load) tags a prop that shows while that slot
     # holds that food with at least that many loads: UV2.x = -(1000 + slot*100 + food*10 + load), read by
@@ -684,6 +692,16 @@ class Builder:
         idx = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
         faces = [self.bm.faces.new([verts[i] for i in q]) for q in idx]
         self._tag(faces, part, stage, plaster, loose, STILL, (0, 0), tint)
+        return faces
+
+    def hexa(self, corners, part, stage=WALLS, tint=0.5):
+        """A six-sided block through eight corners (tiles, y grows south), in obox's order: the bottom four then
+        the top four, each (y-, x-), (y-, x+), (y+, x-), (y+, x+). Its faces follow a curve where boxes would step
+        (a bridge's deck and its arch, bo_crossing.py)."""
+        verts = [self.bm.verts.new((x, -y, z)) for x, y, z in corners]
+        idx = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+        faces = [self.bm.faces.new([verts[i] for i in q]) for q in idx]
+        self._tag(faces, part, stage, False, False, STILL, (0, 0), tint)
         return faces
 
     def half_tube(self, start, end, radius, up, part, sides=4, stage=ROOF, tint=0.5, two_sided=False):

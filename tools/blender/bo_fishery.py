@@ -41,12 +41,17 @@ def _T(pts):
     return [tuple(t(c) for c in p) for p in pts]
 
 
-def hull(b, x0, x1, yc, zk, width, depth, part, tint=0.5, sections=28, around=14, bands=None, frame=False):
+def hull(b, x0, x1, yc, zk, width, depth, part, tint=0.5, sections=28, around=14, bands=None, frame=False,
+         sheer=0.12, paint=None, levels=None):
     """A small boat's hull along x: pointed at both ends, its sheer rising to them, a U section deepest amidships;
     a planked shell of two faces (out and in) joined along the gunwale. zk the keel's height amidships. `bands`:
     the strakes to plank, as (from, to) in the section's steps (0 and `around` the two gunwales, around / 2 the
     keel), all of them when None (the gunwale only then); `frame` the keel, its stem and stern posts and the ribs
-    alone (a hull on its stocks, ch. 25 point 3)."""
+    alone (a hull on its stocks, ch. 25 point 3). `sheer`: how far the gunwale rises to the ends, or (stern, bow)
+    (the trireme, ch. 48: her stern rises higher). `paint(f, s)`: the outer planks' part by f along (0-1) and s down
+    the side (0 the gunwale, 1 the keel), None for `part` (the trireme's painted strakes). `levels(f)`: the depths (s,
+    rising) where the paint changes, each pinned to its own step of the half section ([(s, step), ...], steps up to
+    around / 2), so the edges run along the planks instead of stepping from face to face (owner 2026-12-02)."""
     from bo_asset import STILL
     import bmesh
     L = x1 - x0
@@ -55,13 +60,23 @@ def hull(b, x0, x1, yc, zk, width, depth, part, tint=0.5, sections=28, around=14
         f = i / sections
         w = 0.5 * width * math.sin(math.pi * f) ** 0.7
         d = depth * (0.55 + 0.45 * math.sin(math.pi * f))
-        top = zk + depth + 0.12 * (2 * f - 1) ** 2  # the sheer
-        ring = [(x0 + L * f, yc - w * math.cos(math.pi * j / around), top - d * math.sin(math.pi * j / around))
-                for j in range(around + 1)]
-        rows.append((ring, top))
+        rise = sheer if not isinstance(sheer, tuple) else sheer[1 if f > 0.5 else 0]
+        top = zk + depth + rise * (2 * f - 1) ** 2  # the sheer
+        half = around // 2
+        anchors = [(0, 0.0)] + [(k, math.asin(min(1.0, lv))) for lv, k in (levels(f) if levels else [])] + \
+            [(half, math.pi / 2)]
+        th = []
+        for j in range(half + 1):
+            for (k0, a0), (k1, a1) in zip(anchors, anchors[1:]):
+                if k0 <= j <= k1:
+                    th.append(a0 + (a1 - a0) * (j - k0) / max(1, k1 - k0))
+                    break
+        th = th + [math.pi - a for a in reversed(th[:-1])]
+        ring = [(x0 + L * f, yc - w * math.cos(a), top - d * math.sin(a)) for a in th]
+        rows.append((ring, top, th))
     sd, step = (8, 1) if b.detail else (4, 7)  # the far view: fewer sides and points
     if frame == "keel":  # the keel along the bottom, the stem and the stern post rising at its ends
-        b.tube_path(_T([ring[around // 2] for ring, _ in rows[::step]] + ([rows[-1][0][around // 2]] if step > 1 else [])),
+        b.tube_path(_T([ring[around // 2] for ring, _, _ in rows[::step]] + ([rows[-1][0][around // 2]] if step > 1 else [])),
                     t(0.035), "dark_wood", sides=sd, stage=0.9)
         for k in (0, sections):
             top = rows[k][1]
@@ -77,10 +92,11 @@ def hull(b, x0, x1, yc, zk, width, depth, part, tint=0.5, sections=28, around=14
     full = bands is None
     bands = bands or [(0, around)]
     shrink = 0.86
-    verts_o = [[b.bm.verts.new((t(p[0]), -t(p[1]), t(p[2]))) for p in ring] for ring, _ in rows]
+    verts_o = [[b.bm.verts.new((t(p[0]), -t(p[1]), t(p[2]))) for p in ring] for ring, _, _ in rows]
     verts_i = [[b.bm.verts.new((t(p[0]), -t(yc + (p[1] - yc) * shrink), t(p[2] + 0.03))) for p in ring]
-               for ring, _ in rows]
+               for ring, _, _ in rows]
     faces = []
+    painted = {}
     for i in range(sections):
         for j0, j1 in bands:
             for j in range(j0, j1):
@@ -91,7 +107,13 @@ def hull(b, x0, x1, yc, zk, width, depth, part, tint=0.5, sections=28, around=14
                     try:
                         faces.append(b.bm.faces.new(q))
                     except ValueError:
-                        pass
+                        continue
+                    if paint and not flip:
+                        th0, th1 = rows[i][2], rows[i + 1][2]
+                        s = 0.25 * (math.sin(th0[j]) + math.sin(th0[j + 1]) + math.sin(th1[j]) + math.sin(th1[j + 1]))
+                        p = paint((i + 0.5) / sections, s)
+                        if p:
+                            painted.setdefault(p, []).append(faces[-1])
         for j in ((0, around) if full else ()):  # the gunwale: out to in
             q = [verts_o[i][j], verts_i[i][j], verts_i[i + 1][j], verts_o[i + 1][j]]
             if j == around:
@@ -120,24 +142,29 @@ def hull(b, x0, x1, yc, zk, width, depth, part, tint=0.5, sections=28, around=14
         back = [g for g in dup["geom"] if isinstance(g, bmesh.types.BMFace)]
         bmesh.ops.reverse_faces(b.bm, faces=back)
         faces = faces + back
+        b.two_sided.update(faces)  # the two windings kept as built (recalc_face_normals turned one of them back)
     b._tag(faces, part, 0.9, False, False, STILL, (0, 0), tint)
+    for p, fs in painted.items():
+        b._tag(fs, p, 0.9, False, False, STILL, (0, 0), tint)
     return faces
 
 
-def boat_eye(b, x0, x1, yc, zt, side):
+def boat_eye(b, x0, x1, yc, zt, side, half=0.4, depth=0.4, sheer=0.12, back=0.32, scale=1.0, iris="blue_paint"):
     """The eye painted on each side of the bow (owner, 2026-11-29, after a photograph of a Greek boat's eye): an
     almond outlined in black, pointed at its back, its front end rounded, a black spur down from under its front;
     white inside, a teal iris ringed in black towards the bow, the dark pupil filling the iris's upper half. Each
     layer is laid on the hull (`hull`: width 0.8, depth 0.4, the sheer zt + 0.12 (2f - 1)^2) a little further
-    out, so the paint follows the planks' curve (B-036: a coat lies on what it is painted on)."""
+    out, so the paint follows the planks' curve (B-036: a coat lies on what it is painted on). Another hull (the
+    trireme, ch. 48): its half width, depth and bow sheer, the eye `back` from the bow, `scale` its size."""
     L = x1 - x0
     def at(u, v, out):  # u along her towards the bow, v up, from the eye's middle; metres
-        x = x1 - 0.32 + u
+        u, v = u * scale, v * scale
+        x = x1 - back + u
         f = min(max((x - x0) / L, 0.02), 0.98)
-        w = 0.4 * math.sin(math.pi * f) ** 0.7
-        d = 0.4 * (0.55 + 0.45 * math.sin(math.pi * f))
-        top = zt + 0.12 * (2 * f - 1) ** 2
-        z = top - 0.12 + v
+        w = half * math.sin(math.pi * f) ** 0.7
+        d = depth * (0.55 + 0.45 * math.sin(math.pi * f))
+        top = zt + sheer * (2 * f - 1) ** 2
+        z = top - 0.12 * scale + v
         sn = min(max((top - z) / d, 0.0), 1.0)
         return (t(x), t(yc + side * (w * math.sqrt(1 - sn * sn) + out)), t(z))
     def paint(pts, part, out, tint=0.5):
@@ -164,7 +191,7 @@ def boat_eye(b, x0, x1, yc, zt, side):
     paint([(0.095, -0.036), (0.135, -0.085), (0.118, -0.03)], "black_paint", 0.004)  # the spur
     paint([(mid[0] + (u - mid[0]) * 0.84, mid[1] + (v - mid[1]) * 0.8) for u, v in almond], "plaster", 0.007, 0.9)
     paint(ring(0.055, 0.0, 0.04), "black_paint", 0.010)
-    paint(ring(0.055, 0.0, 0.032), "blue_paint", 0.013, 0.9)  # the iris, a light teal
+    paint(ring(0.055, 0.0, 0.032), iris, 0.013, 0.9)  # the iris, a light teal (the trireme's red)
     paint(ring(0.05, 0.009, 0.023, 14), "black_paint", 0.016, 0.3)  # the pupil over its upper half
 
 
@@ -227,19 +254,20 @@ SAIL_PERIOD = 3.0  # a gust (s)
 @makes("cloth")
 
 
-def rig(b, x0, x1, yc, zt, rng, furled=True):
+def rig(b, x0, x1, yc, zt, rng, furled=True, scale=1.0, band="cloth"):
     """A fishing boat's rig (owner 2026-11-29: a wide sail on one yard): a mast stepped a little forward of
     amidships, its yard across the boat near the top on a halyard, the sail furled along the yard and tied
     (furled), or set (not furled): strips of linen from the yard down, bellied forward by the wind, a red band
     across them, sheets from its foot to the stern; each strip its own build stage (it unfurls as the walker's
     build rises, boot.gd) and its own loop group (it fills and slackens in the gusts). Returns the mast's x and the
-    yard's height."""
+    yard's height. `scale`: the rig's size against the fishing boat's (the merchantman's, bo_pier.trade_ship);
+    `band` the part of the band across the sail."""
     L = x1 - x0
     mx = x0 + 0.58 * L
-    top = zt + 1.85
-    yz = top - 0.14
-    half = 0.95  # the yard's half length: a wide sail
-    b.log((t(mx), t(yc), t(zt - 0.3)), (t(mx), t(yc), t(top)), t(0.035), sides=10 if b.detail else 5, stage=0.9,
+    top = zt + 1.85 * scale
+    yz = top - 0.14 * scale
+    half = 0.95 * scale  # the yard's half length: a wide sail
+    b.log((t(mx), t(yc), t(zt - 0.3)), (t(mx), t(yc), t(top)), t(0.035 * scale), sides=10 if b.detail else 5, stage=0.9,
           tint=0.55)
     b.lathe(t(mx), t(yc), t(top), [(t(0.04), 0), (t(0.0), t(0.05))], "dark_wood", sides=8, stage=0.9)  # its truck
     if furled:  # moored: the yard lowered along her, fore and aft, the sail furled on it and tied with gaskets
@@ -265,14 +293,14 @@ def rig(b, x0, x1, yc, zt, rng, furled=True):
                         "rope", sides=4, stage=0.9)
     import bmesh
     from bo_asset import STILL
-    H = 1.3  # the sail's height under the yard
+    H = 1.3 * scale  # the sail's height under the yard
     cols, per = (12, 3) if b.detail else (4, 1)
     def at(u, v):  # u across (0..1, south to north side), v down (0..1)
-        belly = 0.26 * math.sin(math.pi * u) * math.sin(math.pi * (0.15 + 0.85 * v))
+        belly = 0.26 * scale * math.sin(math.pi * u) * math.sin(math.pi * (0.15 + 0.85 * v))
         return (mx + 0.03 + belly + 0.08 * v, yc - half * 0.95 * (1 - 0.06 * v) * (1 - 2 * u), yz - 0.05 - H * v)
     for k in range(SAIL_STAGES):
         b.loop = k + 1 if b.detail else None
-        part = "cloth" if k == 2 else "linen"  # a red band across the sail
+        part = band if k == 2 else "linen"  # a red band across the sail
         vs = [[b.bm.verts.new((t(p_[0]), -t(p_[1]), t(p_[2]))) for p_ in
                [at(c / cols, (k + r / per) / SAIL_STAGES) for c in range(cols + 1)]] for r in range(per + 1)]
         faces = []
@@ -284,6 +312,7 @@ def rig(b, x0, x1, yc, zt, rng, furled=True):
         back = [g for g in dup["geom"] if isinstance(g, bmesh.types.BMFace)]
         bmesh.ops.reverse_faces(b.bm, faces=back)
         b._tag(faces + back, part, 0.91 + 0.02 * k, False, False, STILL, (0, 0), 0.6 if part == "linen" else 0.45)
+        b.two_sided.update(faces + back)  # both windings kept as built (recalc_face_normals turned one back)
     b.loop = None
     if b.detail:  # the sheets from the sail's foot corners aft (shown once it is set)
         for u in (0.0, 1.0):

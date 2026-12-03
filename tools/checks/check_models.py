@@ -26,7 +26,8 @@ TRIS_PER_TILE = {0: 30000, 1: 1250}
 # Coast buildings whose model reaches over the water on its north side (the water side, core placement.cpp
 # place_on_coast: that row is always water) and down to the water's face (boot.gd: water tiles 0.3 m under the
 # ground): how far north and how far down, in tiles (2 m). The fishery's jetty and its moored boat (STYL ch. 25).
-WATER_SIDE = {"fishery": (0.8, 0.25), "urchin_quay": (0.5, 0.25)}  # the urchin quay: its steps and rinsing basket
+WATER_SIDE = {"fishery": (0.8, 0.25), "urchin_quay": (0.5, 0.25), "trireme_wharf": (0.625, 0.25), "frigate_wharf": (0.625, 0.25), "pier": (1.975, 0.25),  # the pier's mole (bo_pier.py); the urchin quay: its steps and rinsing basket
+              "water_crossing": (0.0, 0.25), "bridge": (0.0, 0.25)}  # its piles and piers down to the water's bed (bo_crossing.py)
 
 
 def glb_json(path):
@@ -59,7 +60,9 @@ def parts_used(path, names, size):
     return used
 
 
-def footprint(root, building):
+def footprint(root, building, entry=None):
+    if building in ("water_crossing", "bridge"):  # 1 x its length, one model per length (tools/blender/bo_crossing.py)
+        return tuple(entry["footprint"])
     if building == "common_housing":
         return 2, 2
     if building == "horse_ranch_enclosure":  # the ranch's 3x3 enclosure, its own model (tools/blender/bo_ranch.py)
@@ -84,10 +87,27 @@ def palette_shader(root):
     return re.findall(r"vec3\(([\d., ]+)\),?\s*// (\w+)", body)
 
 
+def duplicate_aliases(text):
+    """Module aliases bound twice in tools/blender/models.py (B-041): the second import rebinds the name, so the
+    first building's functions and its list of ruins quietly use the other module."""
+    seen, out = {}, []
+    for line in text.splitlines():
+        m = re.match(r"import (\w+) as (\w+)\s*$", line)  # module level: an import inside a function is its own
+        if m:
+            mod, alias = m.groups()
+            if alias in seen and seen[alias] != mod:
+                out.append(f"tools/blender/models.py: alias {alias} names both {seen[alias]} and {mod} (B-041)")
+            seen.setdefault(alias, mod)
+    return out
+
+
 def main():
     args = [a for a in sys.argv[1:] if a != "-v"]
     root = pathlib.Path(args[0] if args else ".")
     errors = []
+    script = root / "tools" / "blender" / "models.py"
+    if script.exists():
+        errors += duplicate_aliases(script.read_text())
     models = root / "game" / "models"
     provenance = json.loads((models / "provenance.json").read_text())
     files = sorted(p.name for p in models.glob("*.glb"))
@@ -119,7 +139,7 @@ def main():
             errors.append(f"{name}: {tris} triangles > {budget} for LOD{lod} ({fw}x{fh} tiles)")
         if "building" not in entry:
             continue
-        w, h = footprint(root, entry["building"])
+        w, h = footprint(root, entry["building"], entry)
         acc = g["accessors"][attrs["POSITION"]]
         lo, hi = acc["min"], acc["max"]
         north, down = WATER_SIDE.get(entry["building"], (0.0, 0.0))
