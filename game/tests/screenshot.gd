@@ -432,6 +432,37 @@ func _build_view() -> void:
 			node.cam_target = Vector3(5.0, 0, 48.0)
 			node.cam.size = 17.0
 			node._place_camera()
+	elif build_view == 52:  # trade piers (tools/blender/bo_pier.py, docs/STYL-BUDOWLI.md ch. 53): the three stories
+		# at work (the crane) with goods in their bays, then their far views and ruins; a strip of sea under each mole
+		node.ui.visible = false
+		var pstories := ["hermes", "amphorae", "measures"]
+		var fills := [{"wheat": 4, "fish": 3, "olive_oil": 4, "wine": 4, "wood": 6, "sculpture": 1},
+			{"carrots": 4, "onions": 2, "fleece": 4, "marble": 4, "bronze": 3}, {"cheese": 4, "oranges": 4, "grapes": 4, "armor": 4, "orichalc": 2}]
+		for row in 3:
+			var pool := MeshInstance3D.new()
+			var pool_box := BoxMesh.new()
+			pool_box.size = Vector3(15.0, 0.1, 2.2)
+			var pool_mat := StandardMaterial3D.new()
+			pool_mat.albedo_color = node.TERRAIN_COLORS["water"]
+			pool_box.material = pool_mat
+			pool.mesh = pool_box
+			pool.position = Vector3(1 + 7.5, -0.2, 40 + row * 6.5 - 1.1)
+			node.add_child(pool)
+			for i in pstories.size():
+				var pname: String = "pier_" + pstories[i] + ["", "_lod1", "_ruin"][row]
+				var pm := MeshInstance3D.new()
+				pm.mesh = node._model(pname)
+				pm.material_override = node._ruin_material(pname) if row == 2 else node._model_material("pier_" + pstories[i])
+				pm.position = Vector3(1 + i * 5.0, 0, 40 + row * 6.5)
+				node.add_child(pm)
+				node._set_look(pm, {"age_days": 40, "type": "pier", "workers": 24})
+				pm.set_instance_shader_parameter("loop_at", [2.0, 5.5, 7.5][i])
+				if row < 2:
+					pm.set_instance_shader_parameter("store", node.store_slots(fills[i], node.PIER_ORDER))
+		if zoom == 0.0:
+			node.cam_target = Vector3(8.0, 0, 48.0)
+			node.cam.size = 22.0
+			node._place_camera()
 	elif build_view == 49:  # tax offices (tools/blender/bo_tax.py, docs/STYL-BUDOWLI.md ch. 50): the three stories at
 		# work (the balance swinging), their far views and ruins
 		node.ui.visible = false

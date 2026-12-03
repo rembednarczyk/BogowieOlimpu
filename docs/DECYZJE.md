@@ -116,6 +116,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-03: Molo handlowe
+- Polecenie właściciela: „zostawiamy, kolejny budynek” (po moście Atlantydy); wybór Claude: molo handlowe (Pier, Z:76-79), dalszy ciąg budowli nad wodą, w grze był tylko kolorowy klocek.
+- Decyzja: kamienne nabrzeże i molo z ciosów na doku 2 × 2 z pachołkami i żurawiem obrotowym z kołowrotem przenoszącym skrzynię ze statku na molo w pętli (12 s), długi skład z tynkowanej cegły pod dachówką z patyny, osiem otwartych przegród z każdą żywnością i towarem widocznymi z góry jak w magazynie, najpierw żywność, potem towary; trzy historie od strony kamery: Hermes, amfory, miary (STYL-BUDOWLI rozdz. 53).
+- Odrzucone: drewniany pomost na palach jak w łowisku (molo handlowe to budowla miejska, kamień odróżnia je od łowiska z daleka); skład z kolumnadą na całej długości (wymaga posadzki pod dachem i zasłania przegrody); historia na nabrzeżu za składem (od strony kamery widoczna tylko przy wodzie od południa).
+- Nie sprawdzono: molo postawionego przez gracza w mieście demo; statku handlowego przy molo (spacerujący statku nie ma jeszcze modelu); wyglądu na telefonie.
+
 ### 2026-12-03: Most Atlantydy
 - Polecenie właściciela: „Ok, lecimy następny budynek”, wybór: most Atlantydy (rekomendacja; Bridge, P:19).
 - Decyzja: ten sam moduł co duża przeprawa z rodzajem `atlantean`: łuk i garb przy każdej długości (statki przepływają zawsze), biały marmur, kliny na przemian marmurowe i turkusowe, zwornik z orichalku, turkusowy gzyms, bruk z niebieskoszarego kamienia, kule z orichalku na słupkach; na attykach błękitny pas z białą falą ze spiralami zamiast meandra, muszle z orichalku nad filarami (STYL-BUDOWLI rozdz. 52). Garb dla pieszych w grze tą samą krzywą.

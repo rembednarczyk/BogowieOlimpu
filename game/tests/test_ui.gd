@@ -735,6 +735,18 @@ func _process(_d: float) -> bool:
 			"tax office model, far view and ruin: " + txname)
 		check(game._model_material(txname).get_shader_parameter("loop_len") == 96, "the balance swings in 96 frames: " + txname)
 	check("tax_office" in game.DOOR_TO_ROAD, "the tax office's door looks at the road")
+	# The trade pier (ch. 53): stories, far views, ruins, the crane's loop; turned to the water as the fishery; its
+	# bays in the storehouse's way, the foods first, then the goods.
+	for story in game.BUILDING_STORIES["pier"]:
+		var piname: String = "pier_" + story
+		check(game._model(piname) != null and game._model(piname + "_lod1") != null and game._model(piname + "_ruin") != null,
+			"pier model, far view and ruin: " + piname)
+		check(game._model_material(piname).get_shader_parameter("loop_len") == 288, "the crane works in 288 frames: " + piname)
+	check("pier" in game.COAST_MODELS and not ("pier" in game.DOOR_TO_ROAD), "the pier turns to the water")
+	var fish_pu: int = (game.STORE_GOODS.find("fish") + 1) * 5
+	var wine_pu: int = (game.STORE_GOODS.find("wine") + 1) * 5
+	check(game.store_slots({"wine": 5, "fish": 3}, game.PIER_ORDER) == Vector4((fish_pu + 3) | ((wine_pu + 4) << 8), wine_pu + 1, 0, 0),
+		"the pier's fish before its wine, 4 loads a bay")
 	# The water crossing (ch. 51): a model and a far view per length 1-8, no ruin (no risks); its name by its length,
 	# turned a quarter when it runs east-west; the large one's deck (bo_crossing.py deck_z) lifts the walkers on it.
 	for span in range(1, 9):

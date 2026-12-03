@@ -5795,6 +5795,154 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, pałac: sala z niebiesko-szarych ciosów na podium z trzech stopni, olbrzymi portyk jońskich kolumn pod frontonem z błękitnym polem i dachem ze złotej dachówki, dwa pawilony z własnymi frontonami, loggie z tarasem i balustradą, złocone akroteria; dziedziniec z rozetą z barwnych kamieni, cztery maszty z proporcami powiewającymi w pętli pracy, latarnie ze złoconymi kulami, cyprysy"
  },
+ "pier.glb": {
+  "building": "pier",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "molo handlowe: kamienne nabrzeże, molo z ciosów wysunięte w morze z czterema kamiennymi pachołkami i żurawiem obrotowym przenoszącym skrzynię ze statku na molo w pętli pracy, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu"
+ },
+ "pier_amphorae.glb": {
+  "building": "pier",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "molo handlowe: kamienne nabrzeże, molo z ciosów wysunięte w morze z czterema kamiennymi pachołkami i żurawiem obrotowym przenoszącym skrzynię ze statku na molo w pętli pracy, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu; historia: amfory: rząd amfor transportowych w kamiennych pierścieniach, stojak z leżącymi amforami"
+ },
+ "pier_amphorae_lod1.glb": {
+  "building": "pier",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "molo handlowe: kamienne nabrzeże, molo z ciosów wysunięte w morze z czterema kamiennymi pachołkami i żurawiem obrotowym przenoszącym skrzynię ze statku na molo w pętli pracy, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu; historia: amfory: rząd amfor transportowych w kamiennych pierścieniach, stojak z leżącymi amforami"
+ },
+ "pier_amphorae_ruin.glb": {
+  "building": "pier",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, molo handlowe: kamienne nabrzeże, molo z ciosów wysunięte w morze z czterema kamiennymi pachołkami i żurawiem obrotowym przenoszącym skrzynię ze statku na molo w pętli pracy, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu; historia: amfory: rząd amfor transportowych w kamiennych pierścieniach, stojak z leżącymi amforami"
+ },
+ "pier_hermes.glb": {
+  "building": "pier",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "molo handlowe: kamienne nabrzeże, molo z ciosów wysunięte w morze z czterema kamiennymi pachołkami i żurawiem obrotowym przenoszącym skrzynię ze statku na molo w pętli pracy, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu; historia: Hermes: brązowy posąg boga handlu w locie na marmurowym cokole z napisem, wieniec"
+ },
+ "pier_hermes_lod1.glb": {
+  "building": "pier",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "molo handlowe: kamienne nabrzeże, molo z ciosów wysunięte w morze z czterema kamiennymi pachołkami i żurawiem obrotowym przenoszącym skrzynię ze statku na molo w pętli pracy, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu; historia: Hermes: brązowy posąg boga handlu w locie na marmurowym cokole z napisem, wieniec"
+ },
+ "pier_hermes_ruin.glb": {
+  "building": "pier",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, molo handlowe: kamienne nabrzeże, molo z ciosów wysunięte w morze z czterema kamiennymi pachołkami i żurawiem obrotowym przenoszącym skrzynię ze statku na molo w pętli pracy, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu; historia: Hermes: brązowy posąg boga handlu w locie na marmurowym cokole z napisem, wieniec"
+ },
+ "pier_lod1.glb": {
+  "building": "pier",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "molo handlowe: kamienne nabrzeże, molo z ciosów wysunięte w morze z czterema kamiennymi pachołkami i żurawiem obrotowym przenoszącym skrzynię ze statku na molo w pętli pracy, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu"
+ },
+ "pier_measures.glb": {
+  "building": "pier",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "molo handlowe: kamienne nabrzeże, molo z ciosów wysunięte w morze z czterema kamiennymi pachołkami i żurawiem obrotowym przenoszącym skrzynię ze statku na molo w pętli pracy, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu; historia: miary: marmurowy stół z brązowymi miarami i bezmian na trójnogu ważący worek"
+ },
+ "pier_measures_lod1.glb": {
+  "building": "pier",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "molo handlowe: kamienne nabrzeże, molo z ciosów wysunięte w morze z czterema kamiennymi pachołkami i żurawiem obrotowym przenoszącym skrzynię ze statku na molo w pętli pracy, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu; historia: miary: marmurowy stół z brązowymi miarami i bezmian na trójnogu ważący worek"
+ },
+ "pier_measures_ruin.glb": {
+  "building": "pier",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, molo handlowe: kamienne nabrzeże, molo z ciosów wysunięte w morze z czterema kamiennymi pachołkami i żurawiem obrotowym przenoszącym skrzynię ze statku na molo w pętli pracy, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu; historia: miary: marmurowy stół z brązowymi miarami i bezmian na trójnogu ważący worek"
+ },
+ "pier_ruin.glb": {
+  "building": "pier",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, molo handlowe: kamienne nabrzeże, molo z ciosów wysunięte w morze z czterema kamiennymi pachołkami i żurawiem obrotowym przenoszącym skrzynię ze statku na molo w pętli pracy, długi skład z tynkowanej cegły pod dachówką z patyny z meandrem i palmetami, osiem otwartych przegród z każdym towarem i żywnością widocznymi z góry według zapasu"
+ },
  "refinery.glb": {
   "building": "refinery",
   "footprint": [
