@@ -21,6 +21,7 @@ import random
 
 import bo_detail as D
 import bo_growers as GR
+import bo_letters as L
 import bo_palace as P
 import bo_sculpt as K
 from bo_detail import t
@@ -239,6 +240,34 @@ def chest(b, rng):
         b.box(t(bx), t(y0 - 0.056), t(h), t(0.04), t(0.062), t(0.36), "iron", stage=0.73, tint=0.3)
 
 
+# The list of dues on the boards (owner 2026-12-03: "na tablicy jakiś spis podatków po grecku z ilością drachm"):
+# names of house-holders of our own choosing, each with the drachmas it paid in Attic numerals; the second board
+# ends with the sum of both in red (ΣΥΜΠΑΝ). The headings: "the dues of the houses", "the first month".
+LEDGER = (("ΤΕΛΗ ΟΙΚΙΩΝ", (("ΚΛΕΩΝ", 36), ("ΔΑΜΩΝ", 12), ("ΝΙΚΙΑΣ", 55), ("ΦΙΛΩΝ", 20), ("ΛΥΚΟΣ", 8),
+                           ("ΜΕΝΩΝ", 27), ("ΘΕΩΝ", 15), ("ΓΛΑΥΚΟΣ", 41))),
+          ("ΜΗΝ ΠΡΩΤΟΣ", (("ΤΙΜΩΝ", 30), ("ΑΡΙΣΤΩΝ", 62), ("ΒΙΩΝ", 11), ("ΧΑΡΗΣ", 25), ("ΔΙΩΝ", 16),
+                          ("ΕΥΠΟΛΙΣ", 50), ("ΙΩΝ", 7))))
+
+
+def ledger(b, k, x0, x1, y):
+    """Board `k`'s heading in red, then a row a house-holder: the name at the left, the drachmas at the right."""
+    head, rows = LEDGER[k]
+    L.write(b, head, (x0 + x1) / 2 - L.text_width(head, 0.034) / 2, 1.42, 0.034, y, part="red_paint")
+    b.box(t(x0), t(y), t(1.405), t(x1 - x0), t(0.0015), t(0.004), "red_paint", stage=0.74)  # a rule under it
+    lines = list(rows)
+    if k == 1:  # the sum of both boards
+        lines.append(("ΣΥΜΠΑΝ", sum(n for _h, rs in LEDGER for _nm, n in rs)))
+    for r, (name, n) in enumerate(lines):
+        z = 1.33 - r * 0.074
+        part = "red_paint" if name == "ΣΥΜΠΑΝ" else "black_paint"
+        num = L.attic_drachmas(n)
+        h = 0.026
+        while L.text_width(name, h) + L.text_width(num, h) + 0.03 > x1 - x0:
+            h *= 0.95  # a long row set smaller
+        L.write(b, name, x0, z, h, y, part=part)
+        L.write(b, num, x1, z, h, y, part=part, align="right")
+
+
 @D.finishing  # goods and the story come last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def story(b, rng, name):
     """West of the path (x 0.15-1.55, y 3.0-3.95), in sight of the camera."""
@@ -278,15 +307,7 @@ def story(b, rng, name):
             b.box(t(bx), t(y + 0.035), t(0.7), t(bw), t(0.03), t(0.82), "painted_wood", stage=0.7, tint=0.5)
             if b.detail:
                 b.box(t(bx + 0.02), t(y + 0.065), t(0.72), t(bw - 0.04), t(0.002), t(0.78), "plaster", stage=0.72, tint=0.8)
-                g = random.Random(b.name + " list %d" % k)
-                for r in range(9):  # the names, a row each: dark marks of our own
-                    zz = 1.44 - r * 0.075
-                    xx = bx + 0.05
-                    while xx < bx + bw - 0.1:
-                        ln = g.uniform(0.02, 0.07)
-                        b.box(t(xx), t(y + 0.067), t(zz), t(min(ln, bx + bw - 0.06 - xx)), t(0.001), t(0.012),
-                              "black_paint", stage=0.74)
-                        xx += ln + g.uniform(0.015, 0.03)
+                ledger(b, k, bx + 0.045, bx + bw - 0.045, y + 0.067)
     else:  # plouton: an altar, a bronze horn of plenty on it spilling coins, a cypress in a pot by it
         ax, ay = 0.35, 3.25
         GR._altar(b, ax, ay)

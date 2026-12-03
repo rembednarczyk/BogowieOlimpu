@@ -121,6 +121,7 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Decyzja: mały dom urzędowy z niebieskoszarego ciosu pod łupkową dachówką, frontem jak świątynka in antis (dwie kolumny jońskie z porządku pałacu, belka z meandrem, brązowa moneta we frontonie, złocone akroteria); w pętli pracy waga belkowa ważąca monety, obok otwarta skrzynia; historie: liczydło, tablice, ołtarzyk Plutona z rogiem obfitości (STYL-BUDOWLI rozdz. 50). Kolumna jońska pałacu skaluje profile z promieniem; jej poduszki wolut z marmuru zamiast kory (błąd z `b.log`), pałac wyeksportowany ponownie.
 - Odrzucone: kolumny doryckie (ma je mennica; jońskie wiążą urząd z pałacem); poborcy przy pracy jako postacie w modelu (postacie to spacerujący, rozdz. 15); ołtarzyk Hadesa z dwuzębem (jest już w mennicy).
 - Nie sprawdzono: urzędu w mieście demo; wyglądu na telefonie.
+- Poprawka właściciela: „w urzędzie podatkowym w wariancie tablice zamockuj na tablicy jakiś spis podatków po grecku z ilością drachm”. Decyzja: dwie deski z nagłówkami ΤΕΛΗ ΟΙΚΙΩΝ i ΜΗΝ ΠΡΩΤΟΣ, 15 gospodarzy z kwotami w liczebnikach attyckich (system akrofoniczny z inskrypcji ateńskich, znak drachmy ├) i sumą ΣΥΜΠΑΝ; litery kreskowe z nowego modułu `bo_letters.py`, nadają się też na stelę pałacu (STYL-BUDOWLI rozdz. 50 pkt 4). Odrzucone: litery z czcionki systemowej (licencja i wygląd druku, inskrypcje są kreskowe); cyfry arabskie (anachronizm).
 
 ### 2026-12-03: Pałac
 - Polecenie właściciela: „Robimy pałac. Zrób z przytupem”.
