@@ -35,7 +35,7 @@ from bo_asset import makes  # noqa: E402  (B-036: where a material of a thing ma
 W_PLOT, D_PLOT = 18.0, 12.0
 STEP = 0.3  # each of the podium's three steps
 BASE = 3 * STEP  # the platform's top
-PLAT = (1.8, 1.0, 16.2, 8.4)  # the platform (the top step): x0, y0, x1, y1
+PLAT = (1.0, 1.0, 17.0, 8.4)  # the platform (the top step): x0, y0, x1, y1
 COURT_Y = 9.2  # the forecourt from here to the plot's south edge (ground level)
 HALL = (6.0, 1.6, 6.0, 4.0)  # x, y, w, d of the hall's walls
 PORCH_Y = 8.0  # the portico's front (its entablature's face)
@@ -44,11 +44,12 @@ COL_Y, COL_R = 7.7, 0.28
 COL_TOP = 6.8
 HALL_RISE = 1.8
 PAV_W, PAV_D = 2.8, 4.0
-PAVS = (2.0, 13.2)  # the pavilions' west walls
+PAVS = (1.2, 14.0)  # the pavilions' west walls (owner 2026-12-03: the links widened from 1.2 m to 2 m)
 PAV_Y = 2.4
 PAV_TOP = 4.9
 PAV_RISE = 1.0
 LINK_TOP = 4.05  # the loggias' roof slab's top
+LINK_W = 2.0  # a loggia's width between its pavilion and the hall
 OVERHANG = 0.35
 MASTS = ((2.4, 10.9, "cloth"), (5.4, 10.9, "sky_cloth"), (12.5, 10.9, "saffron_cloth"), (16.9, 10.9, "purple_cloth"))
 MAST_H = 7.0
@@ -56,9 +57,9 @@ FLAG = (0.68, 4, 0.42)  # the pennant's height at the mast, its segments, a segm
 LANTERNS = ((6.6, 9.75), (11.4, 9.75), (2.6, 9.75), (15.4, 9.75))
 STORY = (15.0, 11.0)  # the story's big thing in the forecourt's south-east
 PERIOD = 2.4
-STORIES = {"founder": "fundator: brązowy posąg fundatora na marmurowym cokole i stela z napisem",
+STORIES = {"founder": "fundator: malowany fronton z założeniem miasta, brązowy posąg fundatora na marmurowym cokole i stela z napisem",
            "city": "godło miasta: złocone słońce w wieńcu laurowym we frontonie i wysoki sztandar z godłem",
-           "patron": "mecenas: malowany fronton z postaciami na błękitnym polu i brązowy trójnóg ze złoconym kotłem"}
+           "patron": "mecenas: malowany fronton z postaciami na błękitnym polu i złocony trójnóg z kotłem"}
 
 
 def _T(pts):
@@ -103,6 +104,8 @@ def podium(b, rng):
             s = a0
             while s < a1 - 1e-6:
                 ln = min(g.uniform(0.7, 1.1), a1 - s)
+                if a1 - s - ln < 0.3:  # no sliver at the end (a slab shorter than its chamfers turned inside out, under
+                    ln = a1 - s  # the ground: the founder's east step after the platform was widened)
                 if along_x:
                     yy = ay1 - 0.42 if side == 0 else ay0
                     b.cbox(t(s + 0.004), t(yy + 0.004), t(z0), t(ln - 0.008), t(0.412), t(STEP - 0.004), t(0.012), "stone_cool",
@@ -324,10 +327,12 @@ def hall(b, rng, room):
     golden tiles with the pediment south; gilt acroteria."""
     x, y, w, d = HALL
     room(b, rng, x, y, w, d, BASE, HALL_TOP - BASE, thick=0.42, part="stone_cool", block=(0.62, 0.31),
-         doors=[("s", (w - 1.8) / 2, 1.8, 3.5)],
+         doors=[("s", (w - 1.8) / 2, 1.8, 3.5), ("w", PASS_Y - y - 0.42, PASS_W, PASS_H), ("e", PASS_Y - y - 0.42, PASS_W, PASS_H)],
          windows=[("s", 0.75, 0.8, 3.9, 1.3), ("s", w - 1.55, 0.8, 3.9, 1.3), ("e", "mid", 0.8, 4.0, 1.3),
                   ("w", "mid", 0.8, 4.0, 1.3), ("n", 1.2, 0.8, 4.0, 1.3), ("n", w - 2.0, 0.8, 4.0, 1.3)],
          wreath=True, ornate=True)
+    for xw, inward in ((x, 1), (x + w, -1)):  # the doorways to the loggias, their leaves standing open
+        open_leaves(b, xw, PASS_Y, inward, 0.42)
     # The door's leaves: bronze in panels with gilt studs, a hair inside the opening.
     dx0 = x + (w - 1.8) / 2
     for s in range(2):
@@ -374,9 +379,13 @@ def pavilion(b, rng, room, px):
     """A pavilion: ashlar walls a storey and a half high, two tall windows south with stone surrounds, one in its
     outer side; a golden roof with its own pediment south, a blue field, gilt acroteria; a flower box under each
     window."""
+    # Its side toward the hall opens into the loggia by a tall doorway (owner 2026-12-03: it must be clear one can
+    # walk from the hall to the pavilions): the window stays in its outer side.
+    inner, outer = ("e", "w") if px < HALL[0] else ("w", "e")
     room(b, rng, px, PAV_Y, PAV_W, PAV_D, BASE, PAV_TOP - BASE, thick=0.4, part="stone_cool", block=(0.62, 0.31),
-         windows=[("s", 0.5, 0.65, 0.9, 2.1), ("s", PAV_W - 1.15, 0.65, 0.9, 2.1), ("e", "mid", 0.65, 0.9, 2.1),
-                  ("w", "mid", 0.65, 0.9, 2.1)], ornate=True)
+         doors=[(inner, PASS_Y - PAV_Y - 0.4, PASS_W, PASS_H)],
+         windows=[("s", 0.5, 0.65, 0.9, 2.1), ("s", PAV_W - 1.15, 0.65, 0.9, 2.1), (outer, "mid", 0.65, 0.9, 2.1)], ornate=True)
+    open_leaves(b, px + (PAV_W if inner == "e" else 0.0), PASS_Y, -1 if inner == "e" else 1, 0.4)
     ridge = D.tiled_roof(b, px, PAV_Y, PAV_W, PAV_D, PAV_TOP, PAV_RISE, rng, along_x=False, overhang=OVERHANG,
                          tiles="roof_gold", gable="marble")
     cx, yf = px + PAV_W / 2, PAV_Y + PAV_D
@@ -396,37 +405,49 @@ def pavilion(b, rng, room, px):
         D.flower_box(b, px + at, yf, BASE + 0.82, 0.65, rng, along_x=True, out=1, name="flower box %.1f" % (px + at))
 
 
+PASS_W, PASS_H = 1.1, 2.6  # the doorways from the loggias into the hall and the pavilions
+PASS_Y = PAV_Y + 0.4 + (PAV_D - 0.8 - PASS_W) / 2  # where they start (y): the hall's and the pavilion's face each other
+
+
+def open_leaves(b, xw, y0, inward, thick):
+    """A doorway's two bronze leaves standing open against its reveals, inside the wall (xw the wall's outer face,
+    `inward` the side the room is on, y0 the opening's start): the passage clear between them."""
+    for ys, sgn in ((y0, 1), (y0 + PASS_W, -1)):
+        yy = ys if sgn > 0 else ys - 0.05
+        xx = xw + inward * (thick + 0.02)
+        b.box(t(min(xx, xx + inward * 0.5)), t(yy), t(BASE + 0.02), t(0.5), t(0.05), t(PASS_H - 0.06), "bronze", stage=0.85,
+              tint=0.45)
+
+
 def loggia(b, rng, x0):
-    """A loggia between a pavilion and the hall: a back wall, a column in front, a beam on it, a flat roof of
-    slabs with a balustrade round its terrace."""
-    x1 = x0 + 1.2
-    D.brick_wall(b, D.Wall(x0, PAV_Y, 1.2, "x", BASE, LINK_TOP - 0.15 - BASE, 0.4), rng, part="stone_cool", block=(0.62, 0.31))
+    """A loggia between a pavilion and the hall (owner 2026-12-03: "poszerzyć łącznik ... aby było jasne że tam da
+    się przejść do bocznych budynków"): 2 m wide, its front open its whole width between two antae (flat marble
+    pilasters against the pavilion's and the hall's walls) under a beam; a back wall; in the walls either side a tall
+    doorway with deep reveals, its bronze leaves standing open, from the loggia into the hall and into the pavilion;
+    a flat roof of slabs, its terrace railed front and back from wall to wall."""
+    x1 = x0 + LINK_W
+    D.brick_wall(b, D.Wall(x0, PAV_Y, LINK_W, "x", BASE, LINK_TOP - 0.15 - BASE, 0.4), rng, part="stone_cool", block=(0.62, 0.31))
     fy = PAV_Y + PAV_D - 0.2  # the front beam's south face
-    ionic(b, (x0 + x1) / 2, fy - 0.2, BASE, LINK_TOP - 0.45 - BASE, 0.17, rng, group="loggia")
+    for xa, sgn in ((x0, 1), (x1, -1)):  # the antae: a pilaster, its base and its capital
+        xl = xa if sgn > 0 else xa - 0.14
+        b.solid("loggia anta %.1f" % xa, t(xl), t(fy - 0.36), t(BASE), t(xl + 0.14), t(fy), t(LINK_TOP - 0.45), block="loggia")
+        b.cbox(t(xl), t(fy - 0.34), t(BASE), t(0.14), t(0.34), t(LINK_TOP - 0.45 - BASE), t(0.01), "marble", stage=0.45, tint=0.62)
+        b.cbox(t(xl - (0.0 if sgn > 0 else 0.04)), t(fy - 0.38), t(BASE), t(0.18), t(0.38), t(0.16), t(0.01), "marble", stage=0.46,
+               tint=0.68)
+        b.cbox(t(xl - (0.0 if sgn > 0 else 0.05)), t(fy - 0.39), t(LINK_TOP - 0.65), t(0.19), t(0.39), t(0.2), t(0.012), "marble",
+               stage=0.46, tint=0.7)
     b.solid("loggia beam", t(x0), t(fy - 0.4), t(LINK_TOP - 0.45), t(x1), t(fy), t(LINK_TOP - 0.15), block="loggia")
-    b.box(t(x0), t(fy - 0.4), t(LINK_TOP - 0.45), t(1.2), t(0.4), t(0.3), "marble", stage=0.5, tint=0.6)
+    b.box(t(x0), t(fy - 0.4), t(LINK_TOP - 0.45), t(LINK_W), t(0.4), t(0.3), "marble", stage=0.5, tint=0.6)
     if b.detail:
-        b.box(t(x0 + 0.02), t(fy), t(LINK_TOP - 0.36), t(1.16), t(0.006), t(0.14), "blue_paint", stage=0.52)
+        b.box(t(x0 + 0.02), t(fy), t(LINK_TOP - 0.36), t(LINK_W - 0.04), t(0.006), t(0.14), "blue_paint", stage=0.52)
     b.solid("loggia roof", t(x0), t(PAV_Y), t(LINK_TOP - 0.15), t(x1), t(fy), t(LINK_TOP), block="loggia")
-    b.box(t(x0), t(PAV_Y), t(LINK_TOP - 0.15), t(1.2), t(fy - PAV_Y), t(0.15), "marble", stage=0.55, tint=0.55)
-    # The terrace's balustrade (owner 2026-12-03: "popraw te balkony po bokach, póki co mają ucięte balustrady"):
-    # round three sides, south, north and along the pavilion, kept out from under the pavilion's eaves; square
-    # posts with caps at the corners and where it meets the hall's wall; the hall's wall closes the fourth side.
-    pav = -1 if abs(x0 - (PAVS[0] + PAV_W)) < 0.01 else 1  # the pavilion west of it (-1) or east
-    xp = x0 + OVERHANG + 0.12 if pav < 0 else x1 - OVERHANG - 0.12  # the rail along the pavilion
-    xh = x1 - 0.1 if pav < 0 else x0 + 0.1  # at the hall's wall
-    ys, yn = fy - 0.12, PAV_Y + 0.16  # the south and the north rails' lines
-    rail(b, (xp, ys), (xh, ys))
-    rail(b, (xp, yn), (xh, yn))
-    rail(b, (xp, ys), (xp, yn))
-    for px, py in ((xp, ys), (xp, yn), (xh, ys), (xh, yn)):
-        b.solid("balustrade post %.2f %.2f" % (px, py), t(px - 0.08), t(py - 0.08), t(LINK_TOP), t(px + 0.08), t(py + 0.08),
-                t(LINK_TOP + 0.62), block="loggia")
-        b.cbox(t(px - 0.075), t(py - 0.075), t(LINK_TOP), t(0.15), t(0.15), t(0.55), t(0.01), "marble", stage=0.6, tint=0.66)
-        b.cbox(t(px - 0.09), t(py - 0.09), t(LINK_TOP + 0.55), t(0.18), t(0.18), t(0.06), t(0.012), "marble", stage=0.61, tint=0.7)
-        if b.detail:
-            b.lathe(t(px), t(py), t(LINK_TOP + 0.61), [(t(0.05), 0), (t(0.055), t(0.03)), (t(0.03), t(0.06)), (t(0.0), t(0.07))],
-                    "gilt_bronze", sides=10, stage=0.62)  # a gilt knob on each post
+    b.box(t(x0), t(PAV_Y), t(LINK_TOP - 0.15), t(LINK_W), t(fy - PAV_Y), t(0.15), "marble", stage=0.55, tint=0.55)
+    # The terrace's balustrade (owner 2026-12-03: "dociągnij jeszcze poręcze balkonowe do ścian - tylko z przodu i
+    # z tyłu bez balustrad skierowanych na portyki"): front and back only, each running from the pavilion's wall to
+    # the hall's and dying into both; the walls close the sides.
+    ys, yn = fy - 0.12, PAV_Y + 0.16
+    rail(b, (x0, ys), (x1, ys))
+    rail(b, (x0, yn), (x1, yn))
 
 
 def rail(b, a, c):
@@ -998,6 +1019,8 @@ def story(b, rng, name, field):
     """The south-east of the forecourt (x 13.6-15.6, y 10.4-11.6), and for two stories the hall's pediment."""
     sx, sy = STORY
     if name == "founder":  # a bronze statue of the founder on a marble pedestal, a stele with his name beside it
+        if field is not None:
+            founding_pediment(b, field)
         b.prop("founder", t(sx - 0.62), t(sy - 0.62), t(0.11), t(sx + 0.62), t(sy + 0.62), t(3.8))
         b.cbox(t(sx - 0.5), t(sy - 0.5), t(0.11), t(1.0), t(1.0), t(0.2), t(0.02), "marble", stage=0.9, tint=0.55)
         b.cbox(t(sx - 0.4), t(sy - 0.4), t(0.31), t(0.8), t(0.8), t(0.85), t(0.02), "marble", stage=0.9, tint=0.65)
@@ -1035,19 +1058,72 @@ def story(b, rng, name, field):
     else:  # patron: the painted pediment and a bronze tripod with a gilt cauldron on a pedestal
         if field is not None:
             painted_pediment(b, field)
-        b.prop("tripod", t(sx - 0.5), t(sy - 0.5), t(0.11), t(sx + 0.5), t(sy + 0.5), t(2.55))
+        b.prop("tripod", t(sx - 0.55), t(sy - 0.55), t(0.11), t(sx + 0.55), t(sy + 0.55), t(2.6))
         b.cbox(t(sx - 0.45), t(sy - 0.45), t(0.11), t(0.9), t(0.9), t(0.7), t(0.02), "marble", stage=0.9, tint=0.6)
-        for k in range(3):
-            a = 2 * math.pi * k / 3 + 0.5
-            b.tube_path(_T([(sx + 0.36 * math.cos(a), sy + 0.36 * math.sin(a), 0.81), (sx + 0.3 * math.cos(a), sy + 0.3 * math.sin(a), 1.4),
-                            (sx + 0.34 * math.cos(a), sy + 0.34 * math.sin(a), 1.9)]), t(0.03), "bronze", sides=8 if b.detail else 4,
-                        stage=0.92)
-        b.lathe(t(sx), t(sy), t(1.7), [(t(0.12), 0), (t(0.3), t(0.12)), (t(0.42), t(0.35)), (t(0.4), t(0.52)), (t(0.36), t(0.55)),
-                                        (t(0.0), t(0.5))], "gilt_bronze", sides=24 if b.detail else 8, stage=0.94, tint=0.55)
-        if b.detail:
-            for s in (-1, 1):  # its ring handles
-                K.revolve(b, (sx + s * 0.4, sy, 2.32), (0.0, 1.0, 0.0), [(0.1, -0.012), (0.13, -0.012), (0.13, 0.012), (0.1, 0.012),
-                          (0.1, -0.012)], "gilt_bronze", sides=14, stage=0.95)
+        tripod(b, sx, sy, 0.81)
+
+
+def tripod(b, sx, sy, z0):
+    """A gilt tripod cauldron, a victor's prize given to the god (owner 2026-12-03: "popraw rzeźbę złotą w
+    wariancie mecenas na bardziej realistyczną ... trzeba dodać jej głębię"), as the bronze tripods of Olympia and
+    Delphi are made (pattern: public-domain bronzes of the 8th-7th c. BC): the cauldron (lebes) a deep round bowl
+    open at the top, its wall with a thickness, its rim rolled outward, its inside in shadow; three tall legs standing
+    out round it, each on a lion's paw, bowed a little and fastened under the rim by a collar; a hoop half way up
+    bracing them; three upright ring handles on the rim; on the shoulder between them three griffins' heads looking
+    out; the far view the bowl and the legs."""
+    rim = z0 + 1.48  # the rim's height
+    R = 0.4  # the bowl's radius at its rim
+    det = b.detail
+    # The bowl: its outside from the bottom up to the rolled lip, back over it and down its inside.
+    outer = [(0.0, 0.0), (0.14, 0.015), (0.26, 0.06), (0.35, 0.14), (0.4, 0.25), (0.415, 0.36), (0.41, 0.42)]
+    lip = [(0.43, 0.445), (0.455, 0.46), (0.445, 0.485), (0.415, 0.48)]
+    inner = [(0.39, 0.45), (0.385, 0.36), (0.37, 0.25), (0.32, 0.15), (0.23, 0.09), (0.12, 0.065), (0.0, 0.06)]
+    base = rim - 0.45
+    b.lathe(t(sx), t(sy), t(base), [(t(r), t(h)) for r, h in outer + lip + (inner if det else [(0.0, 0.47)])], "gilt_bronze",
+            sides=28 if det else 10, stage=0.93, tint=0.6, smooth=3 if det else 0)  # one wall, out over the lip and in
+    for k in range(3):
+        a = 2 * math.pi * k / 3 + 0.5
+        ca, sa = math.cos(a), math.sin(a)
+        foot = (sx + 0.42 * ca, sy + 0.42 * sa, z0)
+        knee = (sx + 0.49 * ca, sy + 0.49 * sa, z0 + 0.75)
+        top = (sx + (R + 0.07) * ca, sy + (R + 0.07) * sa, rim - 0.06)
+        b.tube_path(_T([foot, (foot[0], foot[1], z0 + 0.12), knee, top]), t(0.036), "gilt_bronze", sides=8 if det else 4,
+                    stage=0.92, tint=0.55)
+        if det:  # the lion's paw: a pad, four toes forward; the palmette fastening the leg under the rim
+            K.blob(b, (foot[0], foot[1], z0 + 0.04), (-sa, ca, 0.0), (0.0, 0.0, 1.0), (ca, sa, 0.0),
+                   lambda x, y, z: 0.055 * (1.0 + 0.25 * max(0.0, z)) * (0.75 if y > 0.3 else 1.0), "gilt_bronze", rings=8, segs=12,
+                   stage=0.92, tint=0.55)
+            for e in (-1.5, -0.5, 0.5, 1.5):
+                tx = foot[0] + 0.06 * ca - e * 0.022 * sa
+                ty = foot[1] + 0.06 * sa + e * 0.022 * ca
+                b.lathe(t(tx), t(ty), t(z0), [(t(0.016), 0), (t(0.018), t(0.02)), (t(0.0), t(0.035))], "gilt_bronze", sides=6,
+                        stage=0.92, tint=0.6)
+            K.revolve(b, (top[0], top[1], rim - 0.2), (0.0, 0.0, 1.0), [(0.034, 0.0), (0.048, 0.03), (0.04, 0.07), (0.03, 0.1)],
+                      "gilt_bronze", sides=10, stage=0.92, tint=0.6)  # the collar where the leg is fastened to the bowl
+        # A ring handle upright on the rim over each leg's gap, in the rim's tangent plane.
+        h = a + math.pi / 3
+        ch, sh = math.cos(h), math.sin(h)
+        if det:
+            K.revolve(b, (sx + (R + 0.035) * ch, sy + (R + 0.035) * sh, rim + 0.1), (ch, sh, 0.0),
+                      [(0.085, -0.012), (0.11, -0.012), (0.11, 0.012), (0.085, 0.012), (0.085, -0.012)], "gilt_bronze", sides=14,
+                      stage=0.95, tint=0.6)
+            # A griffin's head on the shoulder looking out: the neck rising, the head, the beak, the ears up.
+            g = a - math.pi / 6  # between a leg and a handle
+            cg, sg = math.cos(g), math.sin(g)
+            nb = (sx + 0.41 * cg, sy + 0.41 * sg, rim - 0.08)
+            neck = [nb, (nb[0] + 0.07 * cg, nb[1] + 0.07 * sg, rim + 0.06), (nb[0] + 0.09 * cg, nb[1] + 0.09 * sg, rim + 0.16)]
+            b.tube_path(_T(neck), t(0.03), "gilt_bronze", sides=8, stage=0.95, tint=0.6)
+            hd = neck[-1]
+            K.blob(b, hd, (-sg, cg, 0.0), (0.0, 0.0, 1.0), (cg, sg, 0.0),
+                   lambda x, y, z: 0.042 * (1.0 + 0.6 * max(0.0, z) ** 2), "gilt_bronze", rings=8, segs=12, stage=0.95, tint=0.6)
+            b.lathe(t(hd[0] + 0.06 * cg), t(hd[1] + 0.06 * sg), t(hd[2] - 0.035), [(t(0.016), 0), (t(0.012), t(0.03)), (t(0.0), t(0.045))],
+                    "gilt_bronze", sides=6, stage=0.95)  # the beak, hooked down
+            for e in (-1, 1):
+                b.lathe(t(hd[0] - 0.01 * cg - e * 0.022 * sg), t(hd[1] - 0.01 * sg + e * 0.022 * cg), t(hd[2] + 0.03),
+                        [(t(0.01), 0), (t(0.0), t(0.05))], "gilt_bronze", sides=5, stage=0.95)  # its ears
+    # The hoop half way up bracing the legs.
+    hoop = [(sx + 0.47 * math.cos(2 * math.pi * k / 18), sy + 0.47 * math.sin(2 * math.pi * k / 18), z0 + 0.62) for k in range(19)]
+    b.tube_path(_T(hoop), t(0.016), "gilt_bronze", sides=6 if det else 4, stage=0.92, tint=0.55, caps=False)
 
 
 def sun(b, x, y, z, r, wreath=True):
@@ -1077,6 +1153,21 @@ def sun(b, x, y, z, r, wreath=True):
                         (0, 1, 0), 0.01, "gilt_bronze", stage=0.9, tint=0.5)
 
 
+def _pediment_top(field):
+    """The field's upper edge over u, from its outline (pediment_field), and its foot."""
+    z0 = HALL_TOP + 0.16
+    edge = sorted(field[1:])
+
+    def top(u):
+        if u <= edge[0][0] or u >= edge[-1][0]:
+            return z0
+        for (ua, za), (ub, zb) in zip(edge, edge[1:]):
+            if ua <= u <= ub:
+                return za + (zb - za) * (u - ua) / ((ub - ua) or 1.0)
+        return z0
+    return top, z0
+
+
 def painted_pediment(b, field):
     """Figures painted on the pediment's blue field (bo_painted.py; owner 2026-12-03: realistic human figures): the
     city's goddess standing in the middle with her spear and shield, a young woman and a young man walking to her
@@ -1084,21 +1175,29 @@ def painted_pediment(b, field):
     import bo_painted as P
     fx = HALL[0] + HALL[2] / 2
     yf = PORCH_Y + 0.012  # the field's face (pediment_field)
-    z0 = HALL_TOP + 0.16
-    edge = sorted(field[1:])
-
-    def top(u):  # the field's upper edge over u (its outline from the west corner to the east)
-        if u <= edge[0][0] or u >= edge[-1][0]:
-            return z0
-        for (ua, za), (ub, zb) in zip(edge, edge[1:]):
-            if ua <= u <= ub:
-                return za + (zb - za) * (u - ua) / ((ub - ua) or 1.0)
-        return z0
+    top, z0 = _pediment_top(field)
     P.lay(b, P.goddess(), fx, z0, 1.3, False, yf, top)
     P.lay(b, P.walker(True, "ochre", "plaster"), fx - 0.95, z0, 1.02, False, yf, top)
     P.lay(b, P.walker(False, "red_paint", "skin_paint"), fx + 0.95, z0, 1.02, True, yf, top)
     P.lay(b, P.recliner("skin_paint", "ochre"), fx - 1.55, z0, 1.0, False, yf, top)
     P.lay(b, P.recliner("skin_paint", "red_paint", beard=True), fx + 1.55, z0, 1.0, True, yf, top)
+
+
+def founding_pediment(b, field):
+    """The founder's story painted on the pediment (owner 2026-12-03: "do wariantu fundator też dałbym jakieś inne
+    malowidło ludzi na górze"): the founding of the city. In the middle the founder, a bearded man in his mantle,
+    a tall staff in one hand, the other pointing out where the walls will run; walking to him from the west a young
+    man carrying a squared stone on his shoulder, from the east a young woman with a water jar on her head; in each
+    corner a mason kneeling at the new wall, setting a stone, his mallet raised."""
+    import bo_painted as P
+    fx = HALL[0] + HALL[2] / 2
+    yf = PORCH_Y + 0.012
+    top, z0 = _pediment_top(field)
+    P.lay(b, P.walker(False, "red_paint", "skin_paint", beard=True, load="staff"), fx + 0.12, z0, 1.32, True, yf, top)
+    P.lay(b, P.walker(False, "ochre", "skin_paint", load="stone"), fx - 0.9, z0, 1.05, False, yf, top)
+    P.lay(b, P.walker(True, "red_paint", "plaster", load="jar"), fx + 0.92, z0, 1.0, True, yf, top)
+    P.lay(b, P.kneeler("skin_paint", "red_paint", beard=True), fx - 1.62, z0, 1.0, False, yf, top)
+    P.lay(b, P.kneeler("skin_paint", "ochre"), fx + 1.62, z0, 1.0, True, yf, top)
 
 
 # --- the whole -------------------------------------------------------------------------------------------------

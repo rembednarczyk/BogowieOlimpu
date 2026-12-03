@@ -210,12 +210,19 @@ def goddess(robe="red_paint", over="red_paint", skin="plaster", shield="ochre"):
     return p
 
 
-def walker(woman, robe, skin, hair="black_paint", carry=True):
+def walker(woman, robe, skin, hair="black_paint", carry=True, beard=False, load=None):
     """A figure walking in profile towards +u, the near arm held out with a wreath: a young woman in a long belted
-    chiton, or a young man with a mantle (himation) round his hips and over the far shoulder."""
+    chiton, or a young man with a mantle (himation) round his hips and over the far shoulder. `beard` a man of years;
+    `load` instead of the wreath: "stone" a squared block on the near shoulder steadied by the near hand, "jar" a
+    water jar (hydria) on the head steadied by the near hand, "staff" a tall staff in the near hand, the far hand
+    pointing ahead (the founder showing where the walls will run)."""
     p = []
-    p += [(skin, limb([(-0.01, 0.785), (-0.06, 0.635), (-0.05, 0.49)], [0.045, 0.035, 0.026]), True)]  # the far arm
-    p += [(skin, ellipse(-0.046, 0.462, 0.02, 0.03, 0.1), True)]
+    if load == "staff":  # the far arm raised forward, pointing
+        p += [(skin, limb([(-0.01, 0.785), (0.1, 0.8), (0.21, 0.86)], [0.045, 0.035, 0.026]), True)]
+        p += [(skin, limb([(0.21, 0.86), (0.27, 0.885)], [0.022, 0.012]), True)]  # the pointing finger
+    else:
+        p += [(skin, limb([(-0.01, 0.785), (-0.06, 0.635), (-0.05, 0.49)], [0.045, 0.035, 0.026]), True)]  # the far arm
+        p += [(skin, ellipse(-0.046, 0.462, 0.02, 0.03, 0.1), True)]
     p += [(skin, limb([(-0.02, 0.5), (-0.065, 0.27), (-0.14, 0.075)], [0.085, 0.052, 0.034]), True)]  # the far leg, behind
     p += [(skin, smooth([(-0.17, 0.07), (-0.15, 0.045), (-0.07, 0.0), (-0.04, 0.006), (-0.065, 0.032), (-0.12, 0.08)], 2), True)]
     torso = [(-0.055, 0.83), (0.035, 0.835), (0.075, 0.77), (0.08, 0.72), (0.06, 0.63), (0.055, 0.56), (0.07, 0.5), (0.04, 0.46),
@@ -241,7 +248,26 @@ def walker(woman, robe, skin, hair="black_paint", carry=True):
         p += [("black_paint", stroke([(0.0, 0.69), (0.045, 0.67), (0.072, 0.7)], 0.006), False)]  # the chest's line
     p += [(skin, smooth([(0.035, 0.0), (0.15, 0.0), (0.158, 0.014), (0.1, 0.032), (0.075, 0.065), (0.04, 0.065), (0.03, 0.03)], 2), True)]
     p += [(skin, limb([(-0.005, 0.825), (0.012, 0.885)], [0.048, 0.044]), True)]  # the neck
-    p += head(0.018, 0.92, 0.063, skin, hair, woman=woman, band="red_paint" if woman else None)
+    p += head(0.018, 0.92, 0.063, skin, hair, woman=woman, band="red_paint" if woman else None, beard=beard)
+    if load == "stone":  # the block on the near shoulder, the near arm bent up to steady it
+        p += [("plaster", [(-0.09, 0.84), (0.09, 0.84), (0.09, 0.95), (-0.09, 0.95)], True)]
+        p += [("black_paint", stroke([(-0.03, 0.845), (-0.03, 0.945)], 0.006), False)]  # its tooled face
+        p += [(skin, limb([(0.0, 0.79), (0.075, 0.74), (0.06, 0.86)], [0.045, 0.035, 0.026]), True)]
+        p += [(skin, ellipse(0.06, 0.875, 0.022, 0.016, 1.2), True)]
+        return p
+    if load == "jar":  # the water jar on the head, the near arm raised to its handle
+        jar = [(-0.04, 0.985), (0.04, 0.985), (0.075, 1.03), (0.07, 1.09), (0.03, 1.12), (0.022, 1.15), (0.035, 1.16), (-0.035, 1.16),
+               (-0.022, 1.15), (-0.03, 1.12), (-0.07, 1.09), (-0.075, 1.03)]
+        p += [("red_paint", smooth(jar, 2), True)]
+        p += [("black_paint", stroke([(-0.06, 1.06), (0.06, 1.06)], 0.008), False), ("black_paint", stroke([(-0.045, 1.1), (0.045, 1.1)], 0.006), False)]
+        p += [(skin, limb([(0.0, 0.79), (0.085, 0.88), (0.07, 1.03)], [0.045, 0.035, 0.026]), True)]
+        p += [(skin, ellipse(0.07, 1.045, 0.016, 0.022), True)]
+        return p
+    if load == "staff":  # the tall staff in the near hand, held a little forward
+        p += [("ochre", stroke([(0.15, 0.0), (0.12, 1.02)], 0.014), False)]
+        p += [(skin, limb([(0.0, 0.79), (0.07, 0.68), (0.135, 0.6)], [0.045, 0.035, 0.026]), True)]
+        p += [(skin, ellipse(0.138, 0.6, 0.02, 0.026), True)]
+        return p
     if carry:
         p += [(skin, limb([(0.0, 0.79), (0.11, 0.695), (0.22, 0.74)], [0.045, 0.035, 0.026]), True)]  # the near arm held out
         p += [(skin, ellipse(0.245, 0.75, 0.024, 0.015, 0.4), True)]
@@ -273,6 +299,36 @@ def recliner(skin, robe, hair="black_paint", beard=True, urn="ochre"):
     p += head(0.04, 0.31, 0.06, skin, hair, woman=False, beard=beard, tilt=0.1)
     p += [(skin, limb([(-0.07, 0.23), (-0.22, 0.17), (-0.43, 0.205)], [0.044, 0.034, 0.026]), True)]  # the near arm on his knee
     p += [(skin, ellipse(-0.45, 0.21, 0.022, 0.016), True)]
+    return p
+
+
+def kneeler(skin, robe, hair="black_paint", beard=False):
+    """A mason kneeling towards +u in a pediment's corner, setting a squared stone on a course of the new wall
+    with a mallet raised in the near hand: the far knee on the ground, the near knee up, a short tunic (exomis)
+    leaving the near shoulder bare, the wall's stones before him."""
+    p = []
+    for k, (u0, v0) in enumerate(((0.1, 0.0), (0.26, 0.0), (0.42, 0.0), (0.18, 0.11), (0.34, 0.11))):  # the new wall
+        p += [("plaster", [(u0, v0), (u0 + 0.155, v0), (u0 + 0.155, v0 + 0.105), (u0, v0 + 0.105)], True)]
+    p += [("plaster", [(0.055, 0.25), (0.205, 0.25), (0.205, 0.345), (0.055, 0.345)], True)]  # the stone he sets
+    p += [(skin, limb([(-0.17, 0.27), (-0.25, 0.04), (-0.42, 0.03)], [0.08, 0.05, 0.034]), True)]  # the far leg kneeling
+    p += [(skin, smooth([(-0.42, 0.005), (-0.52, 0.0), (-0.53, 0.03), (-0.45, 0.05)], 2), True)]
+    torso = [(-0.1, 0.62), (-0.01, 0.6), (0.04, 0.53), (0.05, 0.45), (0.02, 0.36), (-0.06, 0.26), (-0.19, 0.24), (-0.22, 0.33),
+             (-0.19, 0.47), (-0.17, 0.57)]
+    p += [(skin, smooth(torso, 3), True)]
+    p += [(skin, limb([(-0.1, 0.3), (0.06, 0.4), (0.06, 0.08)], [0.08, 0.05, 0.034]), True)]  # the near knee up
+    p += [(skin, smooth([(0.02, 0.0), (0.15, 0.0), (0.155, 0.015), (0.1, 0.03), (0.07, 0.07), (0.04, 0.065)], 2), True)]
+    ex = [(-0.17, 0.5), (-0.1, 0.46), (0.02, 0.43), (0.06, 0.36), (0.09, 0.3), (0.03, 0.27), (-0.08, 0.24), (-0.24, 0.22),
+          (-0.25, 0.33), (-0.2, 0.43)]
+    p += [(robe, smooth(ex, 3), True)]
+    p += folds([[(-0.15, 0.45), (-0.1, 0.35), (-0.05, 0.27)], [(-0.04, 0.42), (0.02, 0.33), (0.05, 0.29)], [(-0.2, 0.38), (-0.18, 0.27)]])
+    p += [(skin, limb([(-0.08, 0.59), (0.02, 0.48), (0.07, 0.36)], [0.042, 0.033, 0.025]), True)]  # the far arm to the stone
+    p += [(skin, ellipse(0.085, 0.345, 0.02, 0.026), True)]
+    p += [(skin, limb([(-0.03, 0.665), (0.0, 0.715)], [0.046, 0.042]), True)]  # the neck
+    p += head(0.03, 0.75, 0.06, skin, hair, woman=False, beard=beard, tilt=-0.15)
+    p += [(skin, limb([(-0.07, 0.6), (-0.02, 0.76), (0.08, 0.86)], [0.044, 0.034, 0.026]), True)]  # the near arm raised
+    p += [("ochre", stroke([(0.07, 0.84), (0.16, 0.97)], 0.014), False)]  # the mallet's handle
+    p += [("ochre", ellipse(0.165, 0.985, 0.045, 0.028, 0.95, 12), True)]  # its head
+    p += [(skin, ellipse(0.085, 0.865, 0.022, 0.018), True)]
     return p
 
 
