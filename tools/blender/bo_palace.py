@@ -667,34 +667,51 @@ def statue(b, x, y, z, height=1.95, yaw=0.35):
     s = height / 1.75
     fr = HE.Frame(x, y, z, s, yaw)
     c = HE.Clay(fr)
-    # The robe from the hem to the chest (owner 2026-12-03: "popraw jeszcze trochę rzeźbę"): a body as deep as a
-    # man's (it read as a board from the side), narrowing a little to the knees and straight to the hem; broad
-    # shallow folds falling from the right hip, set into it so only their ridges show; the left knee pressing
-    # forward through the cloth over the relaxed leg.
-    for u, sx, sy in ((0.05, 0.205, 0.175), (0.3, 0.195, 0.17), (0.55, 0.19, 0.165), (0.8, 0.19, 0.16), (0.97, 0.195, 0.16)):
+    # The robe from the hem to the hips (owner 2026-12-03: "popraw jeszcze dolne szaty na równomierne opadające"):
+    # a body as deep as a man's, straight to the hem and widening a little over the feet; the cloth falling in
+    # even vertical folds all round it from under the mantle's roll to the hem, as the charioteer's chiton at
+    # Delphi falls (pattern: public-domain bronze of the 5th c. BC), each a rounded ridge of the same size, the
+    # same distance apart, straight, a little fuller at the hem where the cloth lies on the ground.
+    for u, sx, sy in ((0.05, 0.2, 0.17), (0.3, 0.185, 0.16), (0.55, 0.18, 0.155), (0.8, 0.185, 0.155), (0.97, 0.195, 0.16)):
         c.ell((0.0, 0.0, u), sx, sy, 0.16)
-    for k in range(9):
-        a = math.radians(-110 + 220 * k / 8)
-        top_u = 0.9 - 0.15 * abs(math.sin(2.2 * a))
-        def at(u, a=a, k=k):  # a fold wanders a little as it falls
-            aa = a + 0.06 * math.sin(7 * u + k)
-            return (0.19 * 0.86 * math.sin(aa), 0.165 * 0.86 * math.cos(aa) + 0.005, u)
-        us = [top_u - (top_u - 0.07) * q / 5 for q in range(6)]
+    n_f = 22
+    for k in range(n_f):
+        a = 2 * math.pi * (k + 0.5) / n_f
+        sa, ca = math.sin(a), math.cos(a)
+        top_u = 0.86 if ca > -0.3 else 0.92  # under the roll in front, under the mantle's edge at the back
+
+        def at(u, sa=sa, ca=ca):
+            r = 1.0 + 0.06 * max(0.0, (0.3 - u) / 0.3)  # fuller at the hem
+            return (0.172 * r * sa, 0.146 * r * ca, u)
+        us = [top_u - (top_u - 0.05) * q / 6 for q in range(7)]
         for u0, u1 in zip(us, us[1:]):
-            c.cap(at(u0), at(u1), 0.022 - 0.002 * (k % 2))
-    c.ball((-0.08, 0.1, 0.52), 0.08)  # the left knee
-    c.cap((-0.085, 0.11, 0.48), (-0.09, 0.125, 0.12), 0.055)  # the shin under the cloth
+            c.cap(at(u0), at(u1), 0.021)
+    c.ball((-0.08, 0.09, 0.52), 0.06)  # the left knee, only just pressing through the folds
     for side, fwd in ((-1, 0.15), (1, 0.07)):  # the feet under the hem, in sandals, the toes rounded
         c.ell((side * 0.09, fwd, 0.035), 0.045, 0.11, 0.033, ax=(1, 0, 0), ay=(0, 1, 0))
         c.ell((side * 0.09, fwd + 0.07, 0.03), 0.04, 0.04, 0.025)
-    # The body: the hips under the mantle, the waist, the chest broad and deep, the shoulders square with the
-    # deltoids round them; all covered (owner 2026-12-03: "idź w togę z szarfą"): no muscle shows through the cloth.
-    c.ell((0.0, 0.0, 1.0), 0.205, 0.16, 0.14)
-    c.ell((0.0, 0.01, 1.14), 0.175, 0.14, 0.1)
-    c.ell((0.0, 0.02, 1.29), 0.195, 0.15, 0.17)
+    # The body (owner 2026-12-03: "popraw ramiona i mięśnie rąk oraz klatki piersiowej"): the mantle wound round
+    # the hips and over the left shoulder, the chest and the right arm bare, as the mature gods and the healer are
+    # carved (pattern: public-domain marbles of the Asklepios and Zeus types); the anatomy as bo_hermes.body's,
+    # a man of mature years: broad pectorals with their lower edge clear, the breastbone's groove between them,
+    # the belly's blocks soft, the obliques over the hip, the ribcage's side, collarbones, neck muscles, trapezius.
+    c.ell((0.0, 0.0, 1.0), 0.205, 0.16, 0.14)  # the hips in the mantle
+    c.ell((0.0, 0.0, 1.14), 0.16, 0.115, 0.12)  # the belly
+    c.ell((0.0, 0.0, 1.3), 0.17, 0.12, 0.16)  # the ribcage
+    c.ell((0.0, 0.025, 1.41), 0.15, 0.075, 0.07)  # the upper chest under the collarbones
     for sd in (-1, 1):
-        c.cap((0.0, -0.02, 1.48), (sd * 0.2, -0.01, 1.43), 0.07)
-        c.ball((sd * 0.205, 0.0, 1.405), 0.075)
+        c.ell((sd * 0.078, 0.085, 1.35), 0.09, 0.042, 0.068, ax=(1, 0, -0.15 * sd))  # the pectorals
+        c.ell((sd * 0.15, -0.01, 1.27), 0.04, 0.08, 0.12)  # the lats, the ribcage's side
+        c.ell((sd * 0.08, -0.095, 1.36), 0.06, 0.03, 0.08, ax=(1, 0, 0.3 * sd))  # the shoulder blades
+        c.cap((0.0, -0.03, 1.53), (sd * 0.19, -0.02, 1.45), 0.045)  # the trapezius
+        c.cap((sd * 0.018, 0.075, 1.45), (sd * 0.17, 0.03, 1.47), 0.011)  # the collarbone
+        c.cap((sd * 0.045, -0.005, 1.6), (sd * 0.02, 0.06, 1.475), 0.022)  # the sterno-mastoid
+        c.ball((sd * 0.205, 0.0, 1.41), 0.07)  # the shoulder's round under the deltoid
+    for uu in (1.08, 1.15, 1.22):  # the rectus in its blocks, soft (a man of years)
+        for sd in (-1, 1):
+            c.ell((sd * 0.038, 0.088, uu), 0.036, 0.022, 0.034)
+    c.ell((0.14, 0.04, 1.1), 0.04, 0.075, 0.08)  # the oblique over the right hip
+    c.cap((0.0, -0.125, 1.05), (0.0, -0.12, 1.42), 0.014, neg=True)  # the groove of the spine
     # The toga's sash (balteus): a broad flat band of folded cloth across the body from the right hip over the left
     # shoulder and down the back, its two edges standing out as rolled hems; the cloth over it pulled out in
     # a pouch at the chest (the umbo).
@@ -722,41 +739,43 @@ def statue(b, x, y, z, height=1.95, yaw=0.35):
             c.cap(HE._add(a_, cross, e * 0.052), HE._add(b_, cross, e * 0.052), 0.012)
     c.ell((0.06, 0.2, 1.05), 0.07, 0.04, 0.06)  # the umbo pulled out over the sash
     c.cap((-0.21, -0.03, 0.98), (0.21, -0.03, 0.86), 0.055)  # the mantle's edge round the hips at the back
-    # The tunic over the chest: its rounded neckline, folds sagging from the right shoulder down to the sash, and
-    # below the sash folds fanning over the belly to the right hip.
-    neck = []  # the neckline: one rolled hem dipping in a curve from shoulder to shoulder over the breastbone
-    for k in range(17):
-        a = math.radians(-80 + 160 * k / 16)
-        neck.append((0.085 * math.sin(a), 0.02 + 0.075 * math.cos(a), 1.475 - 0.04 * math.cos(a) ** 2))
-    for a_, b_ in zip(neck, neck[1:]):
-        c.cap(a_, b_, 0.011)
-    for k in range(3):  # from the right shoulder and the neck, sagging, to the sash
-        top = (0.06 + 0.04 * k, 0.11 - 0.01 * k, 1.4 - 0.01 * k)
-        low = (-0.07 + 0.05 * k, 0.185, 1.27 - 0.045 * k)
-        mid = HE._add(HE._lerp(top, low, 0.5), (0.0, -0.012, -0.015))  # sagging, set into the cloth
-        c.cap(HE._add(top, (0.0, -0.01, 0.0)), mid, 0.009)
-        c.cap(mid, HE._add(low, (0.0, -0.012, 0.0)), 0.009)
-    for k in range(4):  # below the sash, over the belly
-        c.cap((-0.12 + 0.03 * k, 0.158, 1.2 - 0.04 * k), (0.12 + 0.02 * k, 0.158, 0.92 - 0.02 * k), 0.011)
-    # The left arm bent in the mantle, the hand at the waist round the scroll; the cloth from the forearm hanging
-    # in a heavy fall to the knee with its folds.
+    # The mantle's cloth under its roll: folds over the left of the belly, fanning to the right hip.
+    c.ell((-0.07, 0.03, 1.12), 0.13, 0.13, 0.1)  # the mantle over the left of the belly, under the roll
+    for k in range(4):
+        c.cap((-0.13 + 0.03 * k, 0.15, 1.17 - 0.045 * k), (0.12 + 0.02 * k, 0.155, 0.9 - 0.02 * k), 0.011)
+    # The arms (owner 2026-12-03: "popraw ramiona i mięśnie rąk"), as bo_hermes.body's: the deltoid in three heads
+    # round the shoulder, biceps in front and triceps behind, the elbow's knob, the forearm swelling below the
+    # elbow and slimming to the wrist. The left upper arm wrapped in the mantle from the shoulder, its forearm
+    # bare, the hand at the waist round the scroll; the cloth from the forearm hanging in a heavy fall to the knee.
     shL, elL, wrL = (-0.21, 0.0, 1.42), (-0.26, 0.03, 1.13), (-0.12, 0.2, 1.07)
-    HE._limb(c, shL, elL, 0.075, 0.062)
-    HE._limb(c, elL, wrL, 0.062, 0.045)
-    c.ell((-0.27, 0.08, 0.86), 0.075, 0.06, 0.24)  # the fall of cloth
+    shR, elR, wrR = (0.21, 0.0, 1.43), (0.31, 0.14, 1.59), (0.34, 0.27, 1.81)
+    for sh, el, wr in ((shL, elL, wrL), (shR, elR, wrR)):
+        sd = 1 if sh[0] > 0 else -1
+        up = HE._norm(HE._sub(el, sh))
+        fa = HE._norm(HE._sub(wr, el))
+        # the side the forearm folds to: the biceps's
+        bend = HE._norm(HE._sub(fa, tuple(up[i_] * sum(fa[j_] * up[j_] for j_ in range(3)) for i_ in range(3))))
+        side = HE._norm(HE._cross(up, bend))
+        for off in (tuple(0.03 * v for v in bend), (sd * 0.028, 0.0, 0.0), tuple(-0.03 * v for v in bend)):  # the
+            # deltoid's front, side and back heads
+            c.ell(HE._add(HE._add(sh, up, 0.05), off), 0.042, 0.042, 0.075, ax=side, ay=bend)
+        HE._limb(c, sh, el, 0.05, 0.037)
+        HE._muscle(c, sh, el, 0.55, tuple(0.024 * v for v in bend), 0.034, 0.033, 0.11, side=side)  # the biceps
+        HE._muscle(c, sh, el, 0.42, tuple(-0.028 * v for v in bend), 0.038, 0.034, 0.13, side=side)  # the triceps
+        c.ball(el, 0.031)
+        c.ball(HE._add(el, bend, -0.022), 0.018)  # the elbow's knob
+        HE._limb(c, el, wr, 0.042, 0.026)
+        HE._muscle(c, el, wr, 0.22, tuple(0.012 * v for v in side), 0.042, 0.036, 0.085, side=side)  # the forearm's belly
+        HE._muscle(c, el, wr, 0.3, tuple(-0.011 * v for v in side), 0.033, 0.03, 0.08, side=side)  # the inner forearm
+    HE._limb(c, (-0.2, 0.0, 1.45), HE._lerp(shL, elL, 0.85), 0.078, 0.066)  # the mantle round the left upper arm
+    for k in range(3):  # its folds hanging from the shoulder over the arm
+        c.cap((-0.17 - 0.03 * k, 0.05 - 0.04 * k, 1.47), (-0.27 - 0.01 * k, 0.04 - 0.04 * k, 1.17), 0.016)
+    c.ell((-0.27, 0.08, 0.86), 0.075, 0.06, 0.24)  # the fall of cloth from the forearm
     for k in range(3):
         c.cap((-0.29 + 0.03 * k, 0.1 + 0.02 * k, 1.06), (-0.31 + 0.035 * k, 0.11 + 0.02 * k, 0.62), 0.024)
     c.ell((-0.1, 0.225, 1.06), 0.032, 0.03, 0.042)  # the left hand closed round the scroll
     for k in range(3):  # its fingers over the scroll
         c.cap((-0.085, 0.245, 1.085 - 0.022 * k), (-0.06, 0.25, 1.08 - 0.022 * k), 0.011)
-    # The right arm raised forward: the chiton's sleeve to the elbow, the bare forearm, the hand holding the
-    # wreath, its fingers closed round the wreath's twig.
-    shR, elR, wrR = (0.21, 0.0, 1.43), (0.31, 0.14, 1.59), (0.34, 0.27, 1.81)
-    c.ell((0.22, 0.02, 1.43), 0.085, 0.09, 0.09)  # the sleeve over the shoulder
-    HE._limb(c, shR, elR, 0.065, 0.055)  # the upper arm in its sleeve
-    c.ell(HE._lerp(shR, elR, 0.5), 0.07, 0.068, 0.1, ax=(1, 0, 0), ay=(0, 1, 0))
-    HE._limb(c, elR, wrR, 0.045, 0.031)
-    c.ball(elR, 0.045)
     # The hand closed round the wreath's lower edge (owner 2026-12-03: "niech chwyta ten dysk bo na razie
     # lewituje"): the fist, four fingers wrapped over the ring from behind, the thumb round it from the front.
     H, nL, uL, sL = WREATH_GRIP
