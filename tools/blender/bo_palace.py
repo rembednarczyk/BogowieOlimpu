@@ -409,17 +409,56 @@ def loggia(b, rng, x0):
         b.box(t(x0 + 0.02), t(fy), t(LINK_TOP - 0.36), t(1.16), t(0.006), t(0.14), "blue_paint", stage=0.52)
     b.solid("loggia roof", t(x0), t(PAV_Y), t(LINK_TOP - 0.15), t(x1), t(fy), t(LINK_TOP), block="loggia")
     b.box(t(x0), t(PAV_Y), t(LINK_TOP - 0.15), t(1.2), t(fy - PAV_Y), t(0.15), "marble", stage=0.55, tint=0.55)
-    # The balustrade along its south edge.
-    b.solid("balustrade", t(x0 + 0.02), t(fy - 0.2), t(LINK_TOP), t(x1 - 0.02), t(fy - 0.04), t(LINK_TOP + 0.55), block="loggia")
+    # The terrace's balustrade (owner 2026-12-03: "popraw te balkony po bokach, póki co mają ucięte balustrady"):
+    # round three sides, south, north and along the pavilion, kept out from under the pavilion's eaves; square
+    # posts with caps at the corners and where it meets the hall's wall; the hall's wall closes the fourth side.
+    pav = -1 if abs(x0 - (PAVS[0] + PAV_W)) < 0.01 else 1  # the pavilion west of it (-1) or east
+    xp = x0 + OVERHANG + 0.12 if pav < 0 else x1 - OVERHANG - 0.12  # the rail along the pavilion
+    xh = x1 - 0.1 if pav < 0 else x0 + 0.1  # at the hall's wall
+    ys, yn = fy - 0.12, PAV_Y + 0.16  # the south and the north rails' lines
+    rail(b, (xp, ys), (xh, ys))
+    rail(b, (xp, yn), (xh, yn))
+    rail(b, (xp, ys), (xp, yn))
+    for px, py in ((xp, ys), (xp, yn), (xh, ys), (xh, yn)):
+        b.solid("balustrade post %.2f %.2f" % (px, py), t(px - 0.08), t(py - 0.08), t(LINK_TOP), t(px + 0.08), t(py + 0.08),
+                t(LINK_TOP + 0.62), block="loggia")
+        b.cbox(t(px - 0.075), t(py - 0.075), t(LINK_TOP), t(0.15), t(0.15), t(0.55), t(0.01), "marble", stage=0.6, tint=0.66)
+        b.cbox(t(px - 0.09), t(py - 0.09), t(LINK_TOP + 0.55), t(0.18), t(0.18), t(0.06), t(0.012), "marble", stage=0.61, tint=0.7)
+        if b.detail:
+            b.lathe(t(px), t(py), t(LINK_TOP + 0.61), [(t(0.05), 0), (t(0.055), t(0.03)), (t(0.03), t(0.06)), (t(0.0), t(0.07))],
+                    "gilt_bronze", sides=10, stage=0.62)  # a gilt knob on each post
+
+
+def rail(b, a, c):
+    """A marble balustrade between two posts (plot metres, on the loggia's roof): turned balusters about 16 cm
+    apart under a moulded handrail; the far view a plain screen."""
+    (xa, ya), (xc, yc) = a, c
+    L = math.hypot(xc - xa, yc - ya)
+    ux, uy = (xc - xa) / L, (yc - ya) / L
+    inner = L - 0.16  # between the posts
+    n = max(2, int(round(inner / 0.16)))
+    x0, y0 = min(xa, xc), min(ya, yc)
+    along_x = abs(ux) > 0.5
+    w = 0.12
+    b.solid("balustrade %.2f %.2f %.2f %.2f" % (xa, ya, xc, yc), t(x0 - (0 if along_x else w / 2)), t(y0 - (w / 2 if along_x else 0)),
+            t(LINK_TOP), t(x0 + (L if along_x else w / 2)), t(y0 + (w / 2 if along_x else L)), t(LINK_TOP + 0.55), block="loggia")
     if b.detail:
-        for k in range(7):
-            bx, hh = x0 + 0.12 + k * (0.96 / 6), 0.47
-            b.lathe(t(bx), t(fy - 0.12), t(LINK_TOP), [(t(0.045), 0), (t(0.045), t(hh * 0.1)), (t(0.025), t(hh * 0.22)),
-                    (t(0.05), t(hh * 0.5)), (t(0.024), t(hh * 0.78)), (t(0.04), t(hh * 0.92)), (t(0.045), t(hh))], "marble",
+        for k in range(n):
+            f = 0.08 + inner * (k + 0.5) / n
+            bx, by = xa + ux * f, ya + uy * f
+            hh = 0.47
+            b.lathe(t(bx), t(by), t(LINK_TOP), [(t(0.042), 0), (t(0.042), t(hh * 0.1)), (t(0.024), t(hh * 0.22)), (t(0.048), t(hh * 0.5)),
+                                              (t(0.023), t(hh * 0.78)), (t(0.038), t(hh * 0.92)), (t(0.042), t(hh))], "marble",
                     sides=12, stage=0.6, tint=0.62, smooth=2)
     else:
-        b.box(t(x0 + 0.05), t(fy - 0.16), t(LINK_TOP), t(1.1), t(0.08), t(0.47), "marble", stage=0.6)
-    b.box(t(x0 + 0.02), t(fy - 0.2), t(LINK_TOP + 0.47), t(1.16), t(0.16), t(0.08), "marble", stage=0.61, tint=0.65)
+        if along_x:
+            b.box(t(x0), t(y0 - 0.04), t(LINK_TOP), t(L), t(0.08), t(0.47), "marble", stage=0.6)
+        else:
+            b.box(t(x0 - 0.04), t(y0), t(LINK_TOP), t(0.08), t(L), t(0.47), "marble", stage=0.6)
+    if along_x:  # the handrail
+        b.box(t(x0), t(y0 - w / 2), t(LINK_TOP + 0.47), t(L), t(w), t(0.07), "marble", stage=0.61, tint=0.65)
+    else:
+        b.box(t(x0 - w / 2), t(y0), t(LINK_TOP + 0.47), t(w), t(L), t(0.07), "marble", stage=0.61, tint=0.65)
 
 
 # --- the forecourt's furniture ---------------------------------------------------------------------------------
@@ -484,33 +523,195 @@ def mast(b, rng, k, mx, my, colour):
     return hinges
 
 
+def _pot(b, x, y, z, r, h):
+    """A big terracotta pot with a rolled lip and a band, earth in it."""
+    b.lathe(t(x), t(y), t(z), [(t(r * 0.7), 0), (t(r * 0.9), t(h * 0.5)), (t(r), t(h * 0.86)), (t(r * 1.1), t(h * 0.9)),
+                               (t(r * 1.1), t(h)), (t(r * 0.95), t(h)), (t(0.0), t(h * 0.96))], "roof_tile",
+            sides=24 if b.detail else 8, stage=0.9, tint=0.5, smooth=2 if b.detail else 0)
+    if b.detail:
+        b.lathe(t(x), t(y), t(z + h * 0.62), [(t(r * 0.955), 0), (t(r * 0.975), t(0.02)), (t(r * 0.99), t(0.05)), (t(r * 0.97), t(0.07))],
+                "red_paint", sides=24, stage=0.9, tint=0.4)  # a painted band
+        b.lathe(t(x), t(y), t(z + h * 0.955), [(t(r * 0.95), 0), (t(0.0), t(0.015))], "soil", sides=16, stage=0.91, tint=0.5)
+
+
 def cypress(b, rng, x, y, z=0.0, h=3.2, potted=False):
-    """A cypress, in a big terracotta pot on the platform or in the ground."""
-    r = 0.36
-    b.prop("cypress %.1f %.1f" % (x, y), t(x - r), t(y - r), t(z), t(x + r), t(y + r), t(z + h + 0.2))
+    """A cypress (owner 2026-12-03: "popraw drzewa"): a slim column of dark green tufts of scale-leaves rising in a
+    spiral round a straight stem, fullest a quarter up, closing to a soft point, the lowest tufts lifted off the
+    stem's foot; in a big terracotta pot on the platform. The far view: its outline in one turned body."""
+    R = 0.38
+    b.prop("cypress %.1f %.1f" % (x, y), t(x - R - 0.06), t(y - R - 0.06), t(z), t(x + R + 0.06), t(y + R + 0.06), t(z + h + 0.15))
     zz = z
     if potted:
-        b.lathe(t(x), t(y), t(z), [(t(0.22), 0), (t(0.3), t(0.36)), (t(0.33), t(0.5)), (t(0.28), t(0.52)), (t(0.0), t(0.52))],
-                "roof_tile", sides=20 if b.detail else 8, stage=0.9, tint=0.5)
+        _pot(b, x, y, z, 0.3, 0.52)
         zz = z + 0.5
-    b.log((t(x), t(y), t(zz)), (t(x), t(y), t(zz + 0.4)), t(0.07), sides=8 if b.detail else 4, stage=0.96, tint=0.4)
-    prof = [(0.0, 0.25), (0.3, 0.5), (0.33, 1.1), (0.26, 1.9), (0.13, 2.5), (0.0, h - (zz - z))]
-    b.lathe(t(x), t(y), t(zz), [(t(rr * (1.0 if b.detail else 1.04)), t(hh)) for rr, hh in prof], "leaves",
-            sides=14 if b.detail else 10, stage=0.97, tint=rng.uniform(0.25, 0.45),
-            shape=(lambda a, s=rng.uniform(0, 6): 1.0 + 0.08 * math.sin(5 * a + s)) if b.detail else None)
+    hh = h - (zz - z)
+    f0 = 0.1  # the foliage from here up (share of hh)
+
+    def env(f):  # the crown's radius at share f of its height
+        if f < f0:
+            return 0.0
+        q = (f - f0) / (1 - f0)
+        return R * min(1.0, (q / 0.22) ** 0.6) * (1.0 - q) ** 0.75
+    b.log((t(x), t(y), t(zz - 0.02)), (t(x), t(y), t(zz + hh * 0.5)), t(0.06), sides=8 if b.detail else 4, stage=0.96, tint=0.4)
+    prof = [(env(k / 12) * 0.98, hh * k / 12) for k in range(13)]
+    prof[0] = (0.0, hh * f0)
+    prof = [(0.06, hh * f0 - 0.05)] + prof[1:]
+    tint = rng.uniform(0.25, 0.4)
+    if not b.detail:
+        b.lathe(t(x), t(y), t(zz), [(t(r), t(v)) for r, v in prof] + [(t(0.0), t(hh))], "leaves", sides=10, stage=0.97, tint=tint)
+        return
+    b.lathe(t(x), t(y), t(zz), [(t(r * 0.78), t(v)) for r, v in prof] + [(t(0.0), t(hh * 0.98))], "leaves", sides=14, stage=0.97,
+            tint=tint * 0.7)  # the dark core between the tufts
+    g = random.Random("cypress %.2f %.2f" % (x, y))
+    n = 34
+    for k in range(n):
+        f = f0 + 0.03 + (0.94 - f0) * k / (n - 1)
+        r = env(f)
+        a = 2.39996 * k + g.uniform(-0.3, 0.3)
+        tr = max(0.07, 0.5 * r + 0.05)
+        cx, cy = x + 0.55 * r * math.cos(a), y + 0.55 * r * math.sin(a)
+        cz = zz + hh * f
+        ph = g.uniform(0, 6)
+        K.blob(b, (cx, cy, cz), (math.cos(a), math.sin(a), 0.0), (0.0, 0.0, 1.0), (-math.sin(a), math.cos(a), 0.0),
+               lambda u, v, w, tr=tr, ph=ph: tr / math.sqrt(u * u * 1.4 + (v / 1.7) ** 2 + w * w) *
+               (1.0 + 0.12 * math.sin(6 * u + ph) * math.cos(5 * v + ph)), "leaves", rings=7, segs=9, stage=0.97,
+               tint=tint + g.uniform(-0.05, 0.2))
+
+
+def bay(b, rng, x, y, z=0.0, h=1.9, name="bay"):
+    """A bay laurel clipped to a ball on a straight stem, in a terracotta pot (by the great door): the stem with
+    its bark, the crown of glossy leaf tufts round a dark core. The far view: the ball and the stem."""
+    R = 0.36
+    b.prop(name, t(x - R - 0.05), t(y - R - 0.05), t(z), t(x + R + 0.05), t(y + R + 0.05), t(z + h + 0.05))
+    _pot(b, x, y, z, 0.24, 0.42)
+    cz = z + h - R
+    b.log((t(x), t(y), t(z + 0.38)), (t(x), t(y), t(cz)), t(0.035), sides=8 if b.detail else 4, stage=0.96, tint=0.45)
+    tint = rng.uniform(0.35, 0.5)
+    K.blob(b, (x, y, cz), (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda u, v, w: R * (0.82 if b.detail else 0.97), "leaves",
+           rings=8 if b.detail else 5, segs=12 if b.detail else 7, stage=0.97, tint=tint * 0.7)
+    if not b.detail:
+        return
+    g = random.Random("%s %.2f" % (name, x))
+    for k in range(26):  # the tufts over the ball (a Fibonacci sphere)
+        v = 1 - 2 * (k + 0.5) / 26
+        rr = math.sqrt(1 - v * v)
+        a = 2.39996 * k
+        p = (x + 0.62 * R * rr * math.cos(a), y + 0.62 * R * rr * math.sin(a), cz + 0.62 * R * v)
+        ph = g.uniform(0, 6)
+        K.blob(b, p, (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda u, v_, w, ph=ph: 0.13 * (1.0 + 0.15 * math.sin(5 * u + ph) * math.cos(4 * w + ph)),
+               "leaves", rings=6, segs=8, stage=0.97, tint=tint + g.uniform(-0.05, 0.2))
 
 
 @makes("plant", "soil")
 def garden(b, rng):
-    """Potted cypresses on the platform in front of the pavilions, potted laurels either side of the great door,
-    cypresses in the ground at the forecourt's corners."""
+    """Potted cypresses on the platform in front of the pavilions, bay laurels clipped to balls in pots either
+    side of the great door."""
     for px in PAVS:
         cypress(b, rng, px + PAV_W / 2, 7.75, z=BASE, h=3.0, potted=True)
     for x in (HALL[0] + 1.0, HALL[0] + HALL[2] - 1.0):
-        D.potted_plant(b, x, HALL[1] + HALL[3] + 0.5, scale=0.7, rng=rng, z=BASE, name="laurel %.1f" % x, bloom=None)
+        bay(b, rng, x, HALL[1] + HALL[3] + 0.5, z=BASE, name="laurel %.1f" % x)
 
 
 # --- the stories -----------------------------------------------------------------------------------------------
+
+def statue(b, x, y, z, height=1.95, yaw=0.35):
+    """The founder in bronze (owner 2026-12-03: "popraw pomnik"), modelled as bo_hermes.py models Hermes, mass by
+    mass in clay melted into one surface: a bearded man of mature years standing in a long chiton with a mantle
+    (himation) wound round him, its roll drawn across the body from the right hip over the left shoulder, its end
+    hanging from the left forearm; the weight on the right leg, the left knee pressing through the cloth, the left
+    foot forward under the hem; the left hand holding a scroll at the waist, the right arm raised forward holding
+    out a gilt laurel wreath to the city; the head with its curls and beard turned a little up. The far view:
+    plain masses (figure)."""
+    if not b.detail:
+        figure(b, x, y, z, None, height)
+        return
+    import bo_hermes as HE
+    s = height / 1.75
+    fr = HE.Frame(x, y, z, s, yaw)
+    c = HE.Clay(fr)
+    # The robe from the hem to the chest: its body in rings narrowing to the waist, the folds falling straight down
+    # from the hips round the front and the sides, the hem flaring, the left knee pressing forward.
+    for u, sx, sy in ((0.06, 0.25, 0.18), (0.25, 0.22, 0.165), (0.5, 0.2, 0.15), (0.75, 0.185, 0.14), (0.95, 0.18, 0.135)):
+        c.ell((0.0, 0.0, u), sx, sy, 0.16)
+    for k in range(9):  # broad shallow folds, set into the robe's body so only their ridges show
+        a = math.radians(-110 + 220 * k / 8)
+        top_u = 0.9 - 0.15 * abs(math.sin(2.2 * a))
+        for u0, u1 in ((top_u, 0.5), (0.5, 0.06)):
+            def at(u):
+                sx = 0.25 + (0.18 - 0.25) * (u - 0.06) / 0.89
+                sy = 0.18 + (0.135 - 0.18) * (u - 0.06) / 0.89
+                return (sx * 0.86 * math.sin(a), sy * 0.86 * math.cos(a) + 0.005, u)
+            c.cap(at(u0), at(u1), 0.03)
+    c.ball((-0.085, 0.11, 0.52), 0.075)  # the left knee
+    c.cap((-0.09, 0.12, 0.5), (-0.1, 0.13, 0.08), 0.05)  # the shin under the cloth
+    for side, fwd in ((-1, 0.14), (1, 0.06)):  # the feet under the hem, in sandals
+        c.ell((side * 0.09, fwd, 0.035), 0.045, 0.11, 0.032, ax=(1, 0, 0), ay=(0, 1, 0))
+    # The body: the hips under the mantle, the chest under the chiton, the shoulders.
+    c.ell((0.0, 0.0, 1.0), 0.2, 0.135, 0.14)
+    c.ell((0.0, 0.0, 1.25), 0.175, 0.115, 0.18)
+    for sd in (-1, 1):
+        c.cap((0.0, -0.02, 1.47), (sd * 0.19, -0.01, 1.42), 0.06)
+        c.ell((sd * 0.07, 0.06, 1.33), 0.08, 0.04, 0.06)  # the chest under the cloth
+    # The himation's roll across the body, from the right hip over the left shoulder, and the band of its edge
+    # round the waist; its folds over the belly radiating from the shoulder.
+    roll = [(0.19, 0.04, 0.82), (0.12, 0.13, 0.98), (0.0, 0.15, 1.13), (-0.11, 0.12, 1.3), (-0.19, 0.04, 1.45)]
+    for a_, b_ in zip(roll, roll[1:]):
+        c.cap(a_, b_, 0.045)
+    c.cap((-0.2, -0.02, 1.0), (0.2, -0.02, 0.86), 0.05)  # its edge round the hips at the back
+    for k in range(4):
+        c.cap((-0.15, 0.08 + 0.01 * k, 1.38 - 0.02 * k), (0.05 + 0.04 * k, 0.15, 0.95 - 0.05 * k), 0.018)
+    # The left arm bent, wrapped in the mantle, the hand at the waist with the scroll; the cloth hanging from the
+    # forearm in folds to the knee.
+    shL, elL, wrL = (-0.2, 0.0, 1.42), (-0.25, 0.02, 1.13), (-0.12, 0.17, 1.06)
+    HE._limb(c, shL, elL, 0.065, 0.055)
+    HE._limb(c, elL, wrL, 0.055, 0.04)
+    for k in range(4):
+        c.cap((-0.26 + 0.035 * k, 0.04 + 0.03 * k, 1.08), (-0.3 + 0.03 * k, 0.05 + 0.03 * k, 0.6 + 0.05 * k), 0.032)
+    c.ell((-0.1, 0.2, 1.05), 0.035, 0.03, 0.045)  # the left hand closed round the scroll
+    # The right arm raised forward: the chiton's short sleeve, the bare forearm, the hand holding the wreath.
+    shR, elR, wrR = (0.2, 0.0, 1.43), (0.3, 0.14, 1.58), (0.33, 0.27, 1.8)
+    c.ell((0.205, 0.01, 1.4), 0.075, 0.08, 0.09)  # the sleeve over the shoulder
+    HE._limb(c, shR, elR, 0.055, 0.042)
+    HE._limb(c, elR, wrR, 0.04, 0.028)
+    c.ell((0.335, 0.29, 1.85), 0.025, 0.035, 0.045, ax=(1, 0, 0), ay=(0, 0.4, 1))  # the hand
+    # The neck, the beard (curls on the jaw and the chin, a full moustache), the head's curls with the hair head.
+    c.cap((0.0, -0.01, 1.46), (0.0, 0.01, 1.6), 0.055)
+    for bx, bf, bu, br in ((0.0, 0.1, 1.575, 0.045), (-0.045, 0.075, 1.6, 0.04), (0.045, 0.075, 1.6, 0.04), (0.0, 0.11, 1.535, 0.035),
+                           (-0.03, 0.095, 1.55, 0.032), (0.03, 0.095, 1.55, 0.032), (-0.065, 0.04, 1.62, 0.032), (0.065, 0.04, 1.62, 0.032)):
+        c.ball((bx, bf, bu), br)
+    c.surface(b, "bronze", 0.42, resolution=0.012, target_tris=16000)
+    face = fr.vec(HE._norm((0.08, 0.95, 0.18)))
+    hf = HE.HeadFrame(fr, fr((0.0, 0.025, 1.67)), face, (0.0, 0.0, 1.0))
+    first = len(b.bm.faces)
+    K.blob(b, hf(0.0, 0.0, 0.0), hf.ra, hf.ua, hf.fa, lambda u_, v_, w_: HE.head_radius(u_, v_, w_, s), "bronze", rings=44,
+           segs=60, tint=0.42)
+    b.bm.faces.ensure_lookup_table()
+    b.smooth.update(b.bm.faces[i_] for i_ in range(first, len(b.bm.faces)))
+    for sd in (-1, 1):  # the moustache over the lips
+        b.tube_path(_T([fr((sd * 0.002, 0.118, 1.632)), fr((sd * 0.025, 0.112, 1.625)), fr((sd * 0.04, 0.1, 1.605))]), t(0.008 * s),
+                    "bronze", sides=6, stage=0.92, tint=0.38)
+    # The scroll in the left hand, the wreath held up in the right: a ring of gilt laurel leaves round a twig.
+    b.tube_path(_T([fr((-0.16, 0.21, 1.04)), fr((-0.03, 0.22, 1.06))]), t(0.028 * s), "bronze", sides=10, stage=0.93, tint=0.55)
+    wc = fr((0.335, 0.31, 1.95))
+    ax = HE._norm(fr.vec((0.0, 0.35, 1.0)))
+    sideax = fr.vec((1.0, 0.0, 0.0))
+    upax = HE._cross(ax, sideax)
+    ring = [tuple(wc[i] + 0.1 * s * (math.cos(a) * sideax[i] + math.sin(a) * upax[i]) for i in range(3)) for a in
+            [2 * math.pi * k / 20 for k in range(21)]]
+    b.tube_path(_T(ring), t(0.008 * s), "gilt_bronze", sides=5, stage=0.94, caps=False)
+    for k in range(20):
+        a = 2 * math.pi * k / 20
+        p0 = ring[k]
+        rad = tuple(math.cos(a) * sideax[i] + math.sin(a) * upax[i] for i in range(3))
+        tan = tuple(-math.sin(a) * sideax[i] + math.cos(a) * upax[i] for i in range(3))
+        for e in (-1, 1):
+            d = tuple(0.8 * tan[i] + e * 0.6 * rad[i] for i in range(3))
+            tip = tuple(p0[i] + 0.045 * s * d[i] for i in range(3))
+            mid = tuple(p0[i] + 0.022 * s * d[i] for i in range(3))
+            wing = tuple(0.012 * s * (e * tan[i] - 0.6 * rad[i]) for i in range(3))
+            K.plate(b, [p0, tuple(mid[i] + wing[i] for i in range(3)), tip, tuple(mid[i] - wing[i] for i in range(3))], ax, 0.004,
+                    "gilt_bronze", stage=0.95, tint=0.55)
+
 
 def figure(b, x, y, z, rng, height=1.95):
     """A bronze figure in a long robe: the robe's folds round the legs, the himation over the left shoulder, the
@@ -548,11 +749,11 @@ def story(b, rng, name, field):
     """The south-east of the forecourt (x 13.6-15.6, y 10.4-11.6), and for two stories the hall's pediment."""
     sx, sy = STORY
     if name == "founder":  # a bronze statue of the founder on a marble pedestal, a stele with his name beside it
-        b.prop("founder", t(sx - 0.55), t(sy - 0.55), t(0.11), t(sx + 0.55), t(sy + 0.55), t(3.35))
+        b.prop("founder", t(sx - 0.55), t(sy - 0.55), t(0.11), t(sx + 0.55), t(sy + 0.55), t(3.55))
         b.cbox(t(sx - 0.5), t(sy - 0.5), t(0.11), t(1.0), t(1.0), t(0.2), t(0.02), "marble", stage=0.9, tint=0.55)
         b.cbox(t(sx - 0.4), t(sy - 0.4), t(0.31), t(0.8), t(0.8), t(0.85), t(0.02), "marble", stage=0.9, tint=0.65)
         b.cbox(t(sx - 0.47), t(sy - 0.47), t(1.16), t(0.94), t(0.94), t(0.1), t(0.02), "marble", stage=0.9, tint=0.6)
-        figure(b, sx, sy, 1.26, rng)
+        statue(b, sx, sy, 1.26)
         if b.detail:
             W.inscription(b, sx - 0.35, sx + 0.35, sy + 0.4, 0.95, ["ΚΛΕΟΜΕΝΗΣ"], height=0.07, stroke=0.006)
         b.prop("stele", t(sx - 1.35), t(sy + 0.05), t(0.11), t(sx - 0.75), t(sy + 0.35), t(1.65))
@@ -628,31 +829,27 @@ def sun(b, x, y, z, r, wreath=True):
 
 
 def painted_pediment(b, field):
-    """Figures painted on the pediment's blue field (our own: a seated goddess with a spear in the middle, a figure
-    bringing a wreath either side, reclining figures in the corners), each in red, ochre and white paint."""
+    """Figures painted on the pediment's blue field (bo_painted.py; owner 2026-12-03: realistic human figures): the
+    city's goddess standing in the middle with her spear and shield, a young woman and a young man walking to her
+    with wreaths, a river's god reclining in each corner; skin, garments, hair and the dark outlines in paint."""
+    import bo_painted as P
     fx = HALL[0] + HALL[2] / 2
-    yf = PORCH_Y + 0.02
-    z0 = HALL_TOP + 0.13
+    yf = PORCH_Y + 0.012  # the field's face (pediment_field)
+    z0 = HALL_TOP + 0.16
+    edge = sorted(field[1:])
 
-    def shape(pts, part):
-        fan(b, [(px, yf, pz) for px, pz in pts], part, stage=0.92)
-
-    def person(cx, h, robe, skin="plaster", lean=0.0):
-        shape([(cx, z0 + h * 0.4), (cx - 0.16 * h, z0), (cx + 0.16 * h, z0), (cx + 0.12 * h + lean, z0 + h * 0.72),
-               (cx - 0.12 * h + lean, z0 + h * 0.72)], robe)
-        shape([(cx + lean, z0 + h * 0.86)] + [(cx + lean + 0.08 * h * math.cos(2 * math.pi * k / 10), z0 + h * 0.86 + 0.09 * h *
-                                               math.sin(2 * math.pi * k / 10)) for k in range(11)], skin)
-    person(fx, 1.2, "red_paint")  # the goddess, seated on a throne (ochre), her spear
-    shape([(fx, z0 + 0.25), (fx - 0.3, z0), (fx + 0.3, z0), (fx + 0.3, z0 + 0.5), (fx - 0.3, z0 + 0.5)], "ochre")
-    shape([(fx + 0.32, z0 + 0.6), (fx + 0.3, z0), (fx + 0.34, z0), (fx + 0.36, z0 + 1.32), (fx + 0.32, z0 + 1.32)], "black_paint")
-    for s in (-1, 1):
-        person(fx + s * 1.05, 0.92, "ochre", lean=-s * 0.08)
-        pts = [(fx + s * 0.78 + 0.08 * math.cos(2 * math.pi * k / 12), z0 + 0.78 + 0.08 * math.sin(2 * math.pi * k / 12)) for k in range(13)]
-        b.tube_path(_T([(px, yf + 0.004, pz) for px, pz in pts]), t(0.012), "leaves", sides=4, stage=0.93, caps=False)
-        cx = fx + s * 2.05  # reclining in the corner
-        shape([(cx, z0 + 0.12), (cx - 0.38, z0), (cx + 0.38, z0), (cx + 0.3, z0 + 0.22), (cx - 0.3, z0 + 0.22)], "red_paint")
-        shape([(cx - s * 0.32, z0 + 0.3)] + [(cx - s * 0.32 + 0.07 * math.cos(2 * math.pi * k / 10), z0 + 0.3 + 0.07 *
-                                              math.sin(2 * math.pi * k / 10)) for k in range(11)], "plaster")
+    def top(u):  # the field's upper edge over u (its outline from the west corner to the east)
+        if u <= edge[0][0] or u >= edge[-1][0]:
+            return z0
+        for (ua, za), (ub, zb) in zip(edge, edge[1:]):
+            if ua <= u <= ub:
+                return za + (zb - za) * (u - ua) / ((ub - ua) or 1.0)
+        return z0
+    P.lay(b, P.goddess(), fx, z0, 1.3, False, yf, top)
+    P.lay(b, P.walker(True, "ochre", "plaster"), fx - 0.95, z0, 1.02, False, yf, top)
+    P.lay(b, P.walker(False, "red_paint", "skin_paint"), fx + 0.95, z0, 1.02, True, yf, top)
+    P.lay(b, P.recliner("skin_paint", "ochre"), fx - 1.55, z0, 1.0, False, yf, top)
+    P.lay(b, P.recliner("skin_paint", "red_paint", beard=True), fx + 1.55, z0, 1.0, True, yf, top)
 
 
 # --- the whole -------------------------------------------------------------------------------------------------
