@@ -628,28 +628,162 @@ def _grip():
 WREATH_GRIP = _grip()
 
 
-def bearded_head(x, y, z, s):
-    """The founder's head (bo_hermes.head_radius, the classical face and curls) with a full beard grown on it: curls
-    over the cheeks below the cheekbones, along the jaw and round the chin, fuller and longer under it, the lips
-    left bare; a moustache over the upper lip down past the corners of the mouth. Direction (x right, y up, z the
+def _ss(v, a, b_):
+    u = min(1.0, max(0.0, (v - a) / (b_ - a)))
+    return u * u * (3 - 2 * u)
+
+
+def _ridge(az, el, pts, h0, h1, w0, w1):
+    """A ridge (or with h < 0 a groove) along a polyline of (az, el) points (degrees): its height and its width
+    (one sigma) changing from the first point to the last, a gaussian across it, its ends rounded."""
+    best = None
+    total = sum(math.dist(a, b_) for a, b_ in zip(pts, pts[1:])) or 1.0
+    run = 0.0
+    for (a0, e0), (a1, e1) in zip(pts, pts[1:]):
+        la, le = a1 - a0, e1 - e0
+        L2 = la * la + le * le or 1e-9
+        q = max(0.0, min(1.0, ((az - a0) * la + (el - e0) * le) / L2))
+        d = math.hypot(az - a0 - q * la, el - e0 - q * le)
+        f = (run + q * math.sqrt(L2)) / total
+        if best is None or d < best[0]:
+            best = (d, f)
+        run += math.sqrt(L2)
+    d, f = best
+    w = w0 + (w1 - w0) * f
+    return (h0 + (h1 - h0) * f) * math.exp(-0.5 * (d / w) ** 2)
+
+
+def _bump(az, el, a0, e0, h, sa, se):
+    return h * math.exp(-0.5 * (((az - a0) / sa) ** 2 + ((el - e0) / se) ** 2))
+
+
+def _locks(az, el, da_step, de_step, sa, se, phase=0.0):
+    """Locks of hair or beard (0..1): rows of soft round bumps, each row shifted half a lock and every lock moved
+    a little from its place (a fixed hash: no two alike, the rows not ruled), each longer below its middle (it
+    hangs to its tip); measured across the surface (the azimuth shrunk by the cosine of the elevation, so the
+    locks keep their size up to the crown); blended softly (a soft maximum) so a shallow crease shows between."""
+    w = az * max(0.25, math.cos(math.radians(el)))
+    i0 = math.floor(el / de_step)
+    acc = 0.0
+    for i in (i0 - 1, i0, i0 + 1, i0 + 2):
+        off = (0.5 * da_step if i % 2 else 0.0) + phase
+        j0 = math.floor((w - off) / da_step)
+        for jj in (j0 - 1, j0, j0 + 1, j0 + 2):
+            hsh = math.sin(i * 12.9898 + jj * 78.233) * 43758.5453
+            hsh -= math.floor(hsh)
+            a0 = jj * da_step + off + (hsh - 0.5) * 0.45 * da_step
+            e0 = i * de_step + (math.modf(hsh * 7.31)[0] - 0.5) * 0.35 * de_step
+            de = el - e0
+            sev = se * (1.3 if de < 0 else 0.8)
+            acc += math.exp(8.0 * math.exp(-0.5 * (((w - a0) / sa) ** 2 + (de / sev) ** 2)))
+    return max(0.0, min(1.0, math.log(acc) / 8.0))
+
+
+def founder_head(x, y, z, s):
+    """The founder's head (owner 2026-12-03: "popraw jeszcze twarz i brodę"), its own, as the bronzes of bearded
+    gods and statesmen of the 5th century BC are made (pattern: public-domain bronzes, the god from Artemision,
+    the Riace warriors): the skull as bo_hermes.head_radius's; the face's forms drawn along their curves (a flat
+    bar across the face read as a band): the brows arching over each eye and meeting over the nose's root, the eyes
+    in oval sockets with their lids, the straight nose narrow at its root and broad at its wings, cheekbones, the
+    temples sunk, the lips; a man of years: two lines on the forehead, the brow knitted, the bags under the eyes.
+    The beard in rows of hanging locks from the cheekbones and the sideburns round the jaw, fuller and longer under
+    the chin, the lips left bare; the moustache from under the nose sweeping down past the mouth into the beard;
+    the hair in rows of locks, bound with a fillet (tainia) round the head. Direction (x right, y up, z the
     face's), metres."""
-    import bo_hermes as HE
-    r = HE.head_radius(x, y, z, s)
     az = math.degrees(math.atan2(x, z))
     el = math.degrees(math.asin(max(-1.0, min(1.0, y))))
+    across, fwd = (0.072, 0.094) if z >= 0 else (0.074, 0.1)
+    up = 0.105 if y >= 0 else 0.096
+    if y < -0.2:
+        across *= 1.0 - 0.34 * min(1.0, (-y - 0.2) / 0.7)
+        fwd *= 1.0 - 0.1 * min(1.0, (-y - 0.2) / 0.7) * (1.0 if z < 0 else 0.0)
+    pw = 2.0 if z < 0 else 2.6
+    r = 1.0 / ((abs(x / across) ** pw + abs(z / fwd) ** pw) ** (2.0 / pw) + (y / up) ** 2) ** 0.5
+    A_ = abs(az)
+    if A_ < 110:
+        sd = 1.0 if az >= 0 else -1.0
+        a = A_  # the face is symmetric: its features drawn for one side
+        f = 0.0
+        f += _bump(a, el, 0, 20, 0.004, 22, 9)  # the forehead's round
+        f += _ridge(a, el, [(0, 9.5), (8, 11.5), (18, 12.5), (28, 9.5), (34, 5)], 0.0075, 0.004, 2.2, 3.0)  # the brow
+        f += _bump(a, el, 0, 10, 0.003, 4, 3)  # the brow knitted over the nose's root
+        f += _ridge(a, el, [(0, 18.5), (10, 19), (20, 18)], -0.0014, -0.0008, 1.1, 1.0)  # the forehead's lines
+        f += _ridge(a, el, [(0, 22.5), (9, 23), (17, 22)], -0.0012, -0.0006, 1.1, 1.0)
+        f += _bump(a, el, 17, 3.5, -0.015, 7.5, 5.2)  # the eye socket, oval
+        f += _bump(a, el, 17, 2.5, 0.0085, 4.6, 3.0)  # the eyeball
+        f += _ridge(a, el, [(10, 2.5), (14, 5.2), (19, 5.8), (24, 3.5)], 0.0028, 0.002, 1.2, 1.1)  # the upper lid
+        f += _ridge(a, el, [(11, 1), (17, -0.6), (23, 1.2)], 0.0022, 0.0018, 1.0, 1.0)  # the lower lid
+        f += _bump(a, el, 17, -4.5, 0.002, 5, 1.8)  # the bag under the eye
+        f += _bump(a, el, 0, 6.5, -0.003, 5, 3)  # the nose's root
+        f += _ridge(a, el, [(0, 5), (0, -12.5)], 0.005, 0.02, 2.4, 3.6)  # the nose, narrow at its root
+        f += _bump(a, el, 0, -13.5, 0.005, 3.4, 2.6)  # its tip
+        f += _bump(a, el, 5.5, -14.5, 0.0075, 2.8, 2.4)  # its wings
+        f += _bump(a, el, 3.2, -17.0, -0.004, 1.5, 1.2)  # the nostril
+        f += _bump(a, el, 0, -18.5, -0.005, 6, 1.6)  # under the nose
+        f += _ridge(a, el, [(7, -12), (11, -18), (14, -25)], -0.0022, -0.0015, 1.6, 1.8)  # the fold from the nose
+        f += _bump(a, el, 32, -6, 0.0075, 9, 6)  # the cheekbone
+        f += _bump(a, el, 30, -20, -0.004, 10, 7)  # the cheek falling in
+        f += _bump(a, el, 46, 9, -0.004, 8, 8)  # the temple
+        f += _ridge(a, el, [(0, -24), (5, -23.5), (10, -25.5)], 0.0045, 0.002, 1.8, 1.4)  # the upper lip
+        f += _ridge(a, el, [(0, -27), (10, -26.8)], -0.003, -0.002, 0.8, 0.8)  # the lips' parting, closed
+        f += _ridge(a, el, [(0, -29.5), (8, -28.8)], 0.0055, 0.003, 2.2, 1.8)  # the lower lip, full
+        f += _bump(a, el, 11.5, -27, -0.004, 2.4, 2.4)  # the mouth's corner
+        f += _bump(a, el, 0, -41, 0.008, 8, 4.5)  # the chin
+        f += _bump(a, el, 44, -36, 0.006, 6, 5)  # the jaw's angle
+        r += f
+        # The beard: from under the cheekbones, the sideburns up to the hair, round the jaw and under the chin.
+        top_el = -13.0 + 22.0 * _ss(a, 55.0, 85.0)
+        beard = _ss(top_el - el, 0.0, 9.0) * _ss(-a, -105.0, -85.0)
+        deep = _ss(top_el - el, 0.0, 22.0)  # thin at its edge, full further in
+        lips = math.exp(-0.5 * ((a / 9.5) ** 2 + ((el + 28.0) / 3.4) ** 2))
+        if beard > 0.0:
+            under = _ss(-el, 34.0, 68.0) * _ss(-a, -60.0, -15.0)
+            lk = _locks(az, el, 10.0, 8.5, 4.4, 3.9)
+            r += beard * (1.0 - 0.9 * lips) * (0.003 + 0.006 * deep + 0.009 * lk * (0.4 + 0.6 * deep) + 0.03 * under)
+        r += 0.009 * lips * _ss(top_el - el, 0.0, 9.0)  # the lips brought forward to the beard's face: no hollow
+        r += _ridge(a, el, [(1.5, -20.3), (7, -21.2), (12, -24), (15, -29)], 0.0085, 0.006, 1.9, 1.6)  # the moustache
+    # The hair: locks over the crown, the back and the sides above the ears, its edge blended; the fillet round it.
+    front = _ss(el, 22.0, 34.0)
+    side = _ss(A_, 36.0, 48.0) * _ss(el, -12.0, -4.0)
+    back = _ss(A_, 95.0, 110.0) * _ss(el, -38.0, -28.0)
+    hair = max(front, side, back)
+    if hair > 0.0:
+        lk = _locks(az, el, 14.0, 11.0, 6.2, 5.2, phase=2.0)
+        r += hair * (0.007 + 0.011 * lk)
+    band = 40.0 - 18.0 * _ss(A_, 30.0, 150.0)  # the fillet: over the forehead's hair, lower round the back
+    r += 0.007 * math.exp(-0.5 * ((el - band) / 1.8) ** 2) * hair
+    return r * s * 1.06
 
-    def ss(v, a, b_):
-        u = min(1.0, max(0.0, (v - a) / (b_ - a)))
-        return u * u * (3 - 2 * u)
-    beard = ss(-el, 14.0, 26.0) * ss(-abs(az), -95.0, -70.0)  # below the cheekbones, round to the ears
-    lips = math.exp(-0.5 * ((az / 13.0) ** 2 + ((el + 29.0) / 4.5) ** 2))  # the mouth kept clear
-    curl = 0.5 + 0.5 * math.sin(math.radians(az) * 14.0 + 2.0 * math.sin(math.radians(el) * 9.0)) * math.sin(math.radians(el) * 16.0)
-    under = ss(-el, 40.0, 70.0) * ss(-abs(az), -60.0, -20.0)  # fuller and longer under the chin
-    r += s * beard * (1.0 - 0.9 * lips) * (0.014 + 0.008 * curl + 0.028 * under)
-    for side in (-1, 1):  # the moustache
-        da = az - side * 13.0
-        r += s * 0.007 * math.exp(-0.5 * ((da / 9.0) ** 2 + ((el + 22.0 + 0.25 * abs(da)) / 2.6) ** 2))
-    return r
+
+def head_mesh(b, c, u, v, w, rfn, part, tint):
+    """A head as K.blob's, sampled finer over the face: 80 columns across its front 120 degrees and 48 round the
+    back, 60 rows from the hairline to under the chin and fewer over the crown and under the jaw (a face's forms
+    are a few degrees wide: a coarse even net blurs them into bands)."""
+    azs = [-60.0 + 120.0 * k / 80 for k in range(80)] + [60.0 + 240.0 * k / 48 for k in range(48)]
+    els = [90.0 - 55.0 * k / 18 for k in range(1, 18)] + [35.0 - 85.0 * k / 60 for k in range(60)] + \
+        [-50.0 - 40.0 * k / 10 for k in range(10)]
+
+    def p(az, el):
+        ca, ce = math.radians(az), math.radians(el)
+        x, y, z = math.cos(ce) * math.sin(ca), math.sin(ce), math.cos(ce) * math.cos(ca)
+        r = rfn(x, y, z)
+        return tuple(c[k] + (u[k] * x + v[k] * y + w[k] * z) * r for k in range(3))
+    top = K._v(b, K._tiles, p(0.0, 90.0))
+    bottom = K._v(b, K._tiles, p(0.0, -90.0))
+    rows = [[K._v(b, K._tiles, p(a_, e_)) for a_ in azs] for e_ in els]
+    n = len(azs)
+    faces = []
+    for j in range(n):
+        k = (j + 1) % n  # the columns run toward the figure's left (+az): the faces wound outward
+        faces.append(b.bm.faces.new((top, rows[0][j], rows[0][k])))
+        faces.append(b.bm.faces.new((bottom, rows[-1][k], rows[-1][j])))
+    for r0, r1 in zip(rows, rows[1:]):
+        for j in range(n):
+            k = (j + 1) % n
+            faces.append(b.bm.faces.new((r0[j], r1[j], r1[k], r0[k])))
+    b._tag(faces, part, 0.9, False, False, A.STILL, (0, 0), tint)
+    b.smooth.update(faces)
+    return faces
 
 
 def statue(b, x, y, z, height=1.95, yaw=0.35):
@@ -790,17 +924,13 @@ def statue(b, x, y, z, height=1.95, yaw=0.35):
         c.cap(k1, k2, 0.0115)
         c.cap(k2, k3, 0.0105)
     c.cap(HE._add(HE._add(H, sL, -0.035), nL, 0.0), HE._add(HE._add(HE._add(H, sL, -0.02), nL, 0.022), uL, 0.008), 0.012)
-    # The neck (the beard is the head's: bearded_head).
+    # The neck (the beard is the head's: founder_head).
     c.cap((0.0, -0.01, 1.46), (0.0, 0.015, 1.61), 0.068)
     c.surface(b, "bronze", 0.42, resolution=0.012, target_tris=16000)
     face = fr.vec(HE._norm((0.08, 0.95, 0.18)))
     hf = HE.HeadFrame(fr, fr((0.0, 0.025, 1.685)), face, (0.0, 0.0, 1.0))  # the head a tenth over life against the
     # broad mantled body, as the sculptors made it
-    first = len(b.bm.faces)
-    K.blob(b, hf(0.0, 0.0, 0.0), hf.ra, hf.ua, hf.fa, lambda u_, v_, w_: bearded_head(u_, v_, w_, s * 1.1), "bronze", rings=56,
-           segs=72, tint=0.42)
-    b.bm.faces.ensure_lookup_table()
-    b.smooth.update(b.bm.faces[i_] for i_ in range(first, len(b.bm.faces)))
+    head_mesh(b, hf(0.0, 0.0, 0.0), hf.ra, hf.ua, hf.fa, lambda u_, v_, w_: founder_head(u_, v_, w_, s * 1.1), "bronze", 0.42)
     # The scroll in the left hand, the wreath held up in the right: a ring of gilt laurel leaves round a twig.
     p0, p1 = fr((-0.17, 0.235, 1.035)), fr((-0.0, 0.245, 1.055))  # the scroll: a roll with its two rolled ends
     L = math.dist(p0, p1)
