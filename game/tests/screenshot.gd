@@ -511,6 +511,24 @@ func _build_view() -> void:
 			node.cam_target = Vector3(7.0, 0, 46.0)
 			node.cam.size = 14.0
 			node._place_camera()
+	elif build_view == 57:  # drama schools (tools/blender/bo_drama.py, docs/STYL-BUDOWLI.md ch. 58): the three stories at
+		# work (the periaktoi at three moments of their turn), their far views and ruins
+		node.ui.visible = false
+		var gstories := ["dionysus", "masks", "choregic"]
+		for i in gstories.size():
+			for row in 3:
+				var gname: String = "drama_school_" + gstories[i] + ["", "_lod1", "_ruin"][row]
+				var gm := MeshInstance3D.new()
+				gm.mesh = node._model(gname)
+				gm.material_override = node._ruin_material(gname) if row == 2 else node._model_material("drama_school_" + gstories[i])
+				gm.position = Vector3(1 + i * 4.0, 0, 40 + row * 4.0)
+				node.add_child(gm)
+				node._set_look(gm, {"age_days": 40, "type": "drama_school", "workers": 10})
+				gm.set_instance_shader_parameter("loop_at", [0.4, 3.0, 5.7][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(7.0, 0, 46.0)
+			node.cam.size = 14.0
+			node._place_camera()
 	elif build_view == 56:  # gymnasiums (tools/blender/bo_gymnasium.py, docs/STYL-BUDOWLI.md ch. 57): the three stories at
 		# work (the sack at three moments of its swing), their far views and ruins
 		node.ui.visible = false

@@ -1741,6 +1741,17 @@ def gymnasium(b, rng, story=None):
 for _story, _note in _GY.STORIES.items():
     MODELS["gymnasium_" + _story] = ((lambda b, rng, story=_story: gymnasium(b, rng, story)),
                                      "gymnasium", MODELS["gymnasium"][2] + "; historia: " + _note)
+import bo_drama as _DR
+
+
+@model("drama_school", "drama_school", "szkoła dramatu: sala z niebieskoszarych ciosów pod dachówką łupkową na cokole wysokości sceny, drzwi na scenę, nad nimi maska tragiczna i komiczna, malowane tablice morza i świątyni; przed salą scena z kamienia z podłogą z desek i stopniami; na jej końcach dwa periakty, trójgraniaste graniastosłupy z malowanymi scenami (morze ze statkiem, gaj, miasto ze świątynią), które w pętli pracy obracają się razem o jedną trzecią obrotu trzy razy; ława nauczyciela ze zwojem roli, laury, cyprys, bluszcz")
+def drama_school(b, rng, story=None):
+    _DR.build(b, rng, story or "dionysus", _room)
+
+
+for _story, _note in _DR.STORIES.items():
+    MODELS["drama_school_" + _story] = ((lambda b, rng, story=_story: drama_school(b, rng, story)),
+                                        "drama_school", MODELS["drama_school"][2] + "; historia: " + _note)
 import bo_crossing as _XC
 
 
@@ -1832,7 +1843,7 @@ RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_cra
     "horse_ranch_" + st for st in _RA.STORIES) + ("chariot_factory",) + tuple("chariot_factory_" + st for st in _CH.STORIES) + (
     "trireme_wharf",) + tuple("trireme_wharf_" + st for st in _WH.STORIES) + ("frigate_wharf",) + tuple(
     "frigate_wharf_" + st for st in _WH.FRIGATE_STORIES) + ("palace",) + tuple("palace_" + st for st in _PA.STORIES) + (
-    "tax_office",) + tuple("tax_office_" + st for st in _TX.STORIES) + ("pier",) + tuple("pier_" + st for st in _PI.STORIES) + ("trading_post",) + tuple("trading_post_" + st for st in _TP.STORIES) + ("college",) + tuple("college_" + st for st in _CL.STORIES) + ("podium",) + tuple("podium_" + st for st in _PD.STORIES) + ("gymnasium",) + tuple("gymnasium_" + st for st in _GY.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
+    "tax_office",) + tuple("tax_office_" + st for st in _TX.STORIES) + ("pier",) + tuple("pier_" + st for st in _PI.STORIES) + ("trading_post",) + tuple("trading_post_" + st for st in _TP.STORIES) + ("college",) + tuple("college_" + st for st in _CL.STORIES) + ("podium",) + tuple("podium_" + st for st in _PD.STORIES) + ("gymnasium",) + tuple("gymnasium_" + st for st in _GY.STORIES) + ("drama_school",) + tuple("drama_school_" + st for st in _DR.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
 def main():
@@ -1844,7 +1855,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = (1, int(name.rsplit("_", 1)[1])) if building in ("water_crossing", "bridge") else A.footprint(building)  # 1 x its length
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "podium", "gymnasium", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "podium", "gymnasium", "drama_school", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             try:  # BO_KEEP_GOING=1: a violation is printed (FAIL) and the run goes on (the audit of all models)
                 A.reset()

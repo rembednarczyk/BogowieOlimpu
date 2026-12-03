@@ -128,6 +128,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Odrzucone: eksedra jako pełny półkrąg przed areną (pierwsza próba): wschodnia ściana zasłaniała z kamery wnętrze i kolumny.
 - Nie sprawdzono: gimnazjon postawiony przez gracza w mieście demo; wygląd na telefonie.
 
+### 2026-12-03: Szkoła dramatu
+- Polecenie właściciela: „PR i merge. Następnie kolejny budynek”; wybór Claude: szkoła dramatu (Drama School, Z:107-108), następna w wierszu kultury inwentarza (`docs/ASSETY.md`), w grze był kolorowy klocek.
+- Decyzja: sala na cokole wysokim jak scena, drzwi na scenę, maski nad drzwiami, malowane tablice; przed nią drewniana scena; na jej końcach dwa periakty z trzema dekoracjami, które w pętli obracają się razem o 120° trzy razy na 8 s; trzy historie: ołtarz Dionizosa, maski, pomnik chorega (STYL-BUDOWLI rozdz. 58).
+- Odrzucone: żuraw sceniczny (mechane) z zawieszoną postacią (budynki nie mają postaci); ekkyklemat, wózek wytaczany z drzwi (zasłaniałby drzwi, rozdz. 3 pkt 13b); półokrągła orkiestra (powtórzyłaby układ gimnazjonu i należy do teatru).
+- Nie sprawdzono: szkoła postawiona przez gracza w mieście demo; wygląd na telefonie.
+
 ### 2026-12-03: Podium
 - Polecenie właściciela: „Ok, teraz następny” (po zegarze wodnym kolegium); wybór Claude: podium (Podium, Z:85-86), para kolegium (filozofowie idą z kolegium na podium), w grze był tylko kolorowy klocek; zapisane jako brak przy kolegium.
 - Decyzja: kamienna mównica z trzech stopni bez dachu (bema), murek z meandrem i napisem ΛΟΓΟΣ, marmurowy pulpit ze zwojem; w pętli pracy zegar wypływowy, jakim mierzono czas mowy (dzban 6,4 l opróżnia się w 6 minut, strumień skraca się z opadaniem wody, hydria napełnia dzban, misa spływa do garnka); ława słuchaczy; trzy historie: święta oliwka, nauczyciel, trójnóg (STYL-BUDOWLI rozdz. 56). Front do drogi.

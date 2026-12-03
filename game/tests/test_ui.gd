@@ -788,6 +788,15 @@ func _process(_d: float) -> bool:
 			"gymnasium model, far view and ruin: " + gyname)
 		check(game._model_material(gyname).get_shader_parameter("loop_len") == 192, "the sack swings in 192 frames: " + gyname)
 	check("gymnasium" in game.DOOR_TO_ROAD, "the gymnasium's door looks at the road")
+	# The drama school (ch. 58): three stories, each with its far view and ruin; the periaktoi turn in 192 frames;
+	# its door to the road.
+	check(game.BUILDING_STORIES["drama_school"] == ["dionysus", "masks", "choregic"], "the drama school's three stories")
+	for story in game.BUILDING_STORIES["drama_school"]:
+		var drname: String = "drama_school_" + story
+		check(game._model(drname) != null and game._model(drname + "_lod1") != null and game._model(drname + "_ruin") != null,
+			"drama school model, far view and ruin: " + drname)
+		check(game._model_material(drname).get_shader_parameter("loop_len") == 192, "the periaktoi turn in 192 frames: " + drname)
+	check("drama_school" in game.DOOR_TO_ROAD, "the drama school's door looks at the road")
 	# The water crossing (ch. 51): a model and a far view per length 1-8, no ruin (no risks); its name by its length,
 	# turned a quarter when it runs east-west; the large one's deck (bo_crossing.py deck_z) lifts the walkers on it.
 	for span in range(1, 9):
@@ -1017,7 +1026,7 @@ func _process(_d: float) -> bool:
 			want |= (1 << g) if b["house_goods"][g] > 0 else 0
 		goods_ok = goods_ok and int((node.get_node("Model") as MeshInstance3D).get_instance_shader_parameter("goods")) == want
 	check(goods_ok, "every house shows the goods it holds")
-	check(game._model("granary") != null and game._model("drama_school") == null, "a granary has a model, the drama school keeps its box")
+	check(game._model("granary") != null and game._model("theater") == null, "a granary has a model, the theatre keeps its box")
 	# Two views of a house: the far one at the start, brick by brick once the camera comes close.
 	var house_node: Node3D = null
 	for id in game.building_nodes:
