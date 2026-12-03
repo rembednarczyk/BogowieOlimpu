@@ -116,6 +116,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-03: Gimnazjon
+- Polecenie właściciela: „Ok, następny” (po podium); wybór Claude: gimnazjon (Gymnasium, Z:85-86), następny budynek kultury w wierszu inwentarza (`docs/ASSETY.md`), w grze był tylko kolorowy klocek. Rekomendacja z raportu podium (najpierw B-042) czeka na decyzję właściciela.
+- Decyzja: palestra: przebieralnia z portykiem doryckim pod dachówką łupkową, plac zapaśniczy z piasku w kamiennym krawężniku, rama z workiem treningowym, który w pętli waha się jak wahadło tłumione (L = 0,99 m, okres 2 s, cztery wahnięcia na pętlę 8 s); drzwi do drogi; trzy historie: louterion, dysk, oliwa (STYL-BUDOWLI rozdz. 57).
+- Odrzucone: bieżnia (dromos ma ok. 180 m, na 6 m nie ma czytelnej skali); herma Hermesa lub Heraklesa (głowa wymaga osobnej rzeźby).
+- Nie sprawdzono: gimnazjon postawiony przez gracza w mieście demo; wygląd na telefonie.
+
 ### 2026-12-03: Podium
 - Polecenie właściciela: „Ok, teraz następny” (po zegarze wodnym kolegium); wybór Claude: podium (Podium, Z:85-86), para kolegium (filozofowie idą z kolegium na podium), w grze był tylko kolorowy klocek; zapisane jako brak przy kolegium.
 - Decyzja: kamienna mównica z trzech stopni bez dachu (bema), murek z meandrem i napisem ΛΟΓΟΣ, marmurowy pulpit ze zwojem; w pętli pracy zegar wypływowy, jakim mierzono czas mowy (dzban 6,4 l opróżnia się w 6 minut, strumień skraca się z opadaniem wody, hydria napełnia dzban, misa spływa do garnka); ława słuchaczy; trzy historie: święta oliwka, nauczyciel, trójnóg (STYL-BUDOWLI rozdz. 56). Front do drogi.

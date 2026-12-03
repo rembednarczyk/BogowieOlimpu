@@ -4058,6 +4058,154 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, chata ogrodników: dom z cegły suszonej pod strzechą, kosze oliwek i winogron według zapasu, sito z oliwkami na trójnogu w pętli pracy, drabina"
  },
+ "gymnasium.glb": {
+  "building": "gymnasium",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "gimnazjon: przebieralnia z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami doryckimi między antami, fryz z tryglifami; na dziedzińcu plac zapaśniczy z rozluźnionego piasku w kamiennym krawężniku z kilofem i drewniana rama z workiem treningowym ze skóry, który w pętli pracy waha się jak wahadło tłumione (okres 2 s); laury w donicach, bluszcz"
+ },
+ "gymnasium_discus.glb": {
+  "building": "gymnasium",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "gimnazjon: przebieralnia z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami doryckimi między antami, fryz z tryglifami; na dziedzińcu plac zapaśniczy z rozluźnionego piasku w kamiennym krawężniku z kilofem i drewniana rama z workiem treningowym ze skóry, który w pętli pracy waha się jak wahadło tłumione (okres 2 s); laury w donicach, bluszcz; historia: dysk: kamienny blok z brązowym dyskiem, para kamiennych hantli do skoku, stojak z trzema oszczepami"
+ },
+ "gymnasium_discus_lod1.glb": {
+  "building": "gymnasium",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "gimnazjon: przebieralnia z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami doryckimi między antami, fryz z tryglifami; na dziedzińcu plac zapaśniczy z rozluźnionego piasku w kamiennym krawężniku z kilofem i drewniana rama z workiem treningowym ze skóry, który w pętli pracy waha się jak wahadło tłumione (okres 2 s); laury w donicach, bluszcz; historia: dysk: kamienny blok z brązowym dyskiem, para kamiennych hantli do skoku, stojak z trzema oszczepami"
+ },
+ "gymnasium_discus_ruin.glb": {
+  "building": "gymnasium",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, gimnazjon: przebieralnia z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami doryckimi między antami, fryz z tryglifami; na dziedzińcu plac zapaśniczy z rozluźnionego piasku w kamiennym krawężniku z kilofem i drewniana rama z workiem treningowym ze skóry, który w pętli pracy waha się jak wahadło tłumione (okres 2 s); laury w donicach, bluszcz; historia: dysk: kamienny blok z brązowym dyskiem, para kamiennych hantli do skoku, stojak z trzema oszczepami"
+ },
+ "gymnasium_lod1.glb": {
+  "building": "gymnasium",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "gimnazjon: przebieralnia z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami doryckimi między antami, fryz z tryglifami; na dziedzińcu plac zapaśniczy z rozluźnionego piasku w kamiennym krawężniku z kilofem i drewniana rama z workiem treningowym ze skóry, który w pętli pracy waha się jak wahadło tłumione (okres 2 s); laury w donicach, bluszcz"
+ },
+ "gymnasium_loutron.glb": {
+  "building": "gymnasium",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "gimnazjon: przebieralnia z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami doryckimi między antami, fryz z tryglifami; na dziedzińcu plac zapaśniczy z rozluźnionego piasku w kamiennym krawężniku z kilofem i drewniana rama z workiem treningowym ze skóry, który w pętli pracy waha się jak wahadło tłumione (okres 2 s); laury w donicach, bluszcz; historia: louterion: marmurowa misa z wodą na żłobkowanej stopie, brązowy aryballos u jej stóp"
+ },
+ "gymnasium_loutron_lod1.glb": {
+  "building": "gymnasium",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "gimnazjon: przebieralnia z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami doryckimi między antami, fryz z tryglifami; na dziedzińcu plac zapaśniczy z rozluźnionego piasku w kamiennym krawężniku z kilofem i drewniana rama z workiem treningowym ze skóry, który w pętli pracy waha się jak wahadło tłumione (okres 2 s); laury w donicach, bluszcz; historia: louterion: marmurowa misa z wodą na żłobkowanej stopie, brązowy aryballos u jej stóp"
+ },
+ "gymnasium_loutron_ruin.glb": {
+  "building": "gymnasium",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, gimnazjon: przebieralnia z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami doryckimi między antami, fryz z tryglifami; na dziedzińcu plac zapaśniczy z rozluźnionego piasku w kamiennym krawężniku z kilofem i drewniana rama z workiem treningowym ze skóry, który w pętli pracy waha się jak wahadło tłumione (okres 2 s); laury w donicach, bluszcz; historia: louterion: marmurowa misa z wodą na żłobkowanej stopie, brązowy aryballos u jej stóp"
+ },
+ "gymnasium_oil.glb": {
+  "building": "gymnasium",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "gimnazjon: przebieralnia z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami doryckimi między antami, fryz z tryglifami; na dziedzińcu plac zapaśniczy z rozluźnionego piasku w kamiennym krawężniku z kilofem i drewniana rama z workiem treningowym ze skóry, który w pętli pracy waha się jak wahadło tłumione (okres 2 s); laury w donicach, bluszcz; historia: oliwa: słup z kołkami, na nich aryballosy na rzemieniach i brązowe strigile, amfora oliwy na podstawie"
+ },
+ "gymnasium_oil_lod1.glb": {
+  "building": "gymnasium",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "gimnazjon: przebieralnia z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami doryckimi między antami, fryz z tryglifami; na dziedzińcu plac zapaśniczy z rozluźnionego piasku w kamiennym krawężniku z kilofem i drewniana rama z workiem treningowym ze skóry, który w pętli pracy waha się jak wahadło tłumione (okres 2 s); laury w donicach, bluszcz; historia: oliwa: słup z kołkami, na nich aryballosy na rzemieniach i brązowe strigile, amfora oliwy na podstawie"
+ },
+ "gymnasium_oil_ruin.glb": {
+  "building": "gymnasium",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, gimnazjon: przebieralnia z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami doryckimi między antami, fryz z tryglifami; na dziedzińcu plac zapaśniczy z rozluźnionego piasku w kamiennym krawężniku z kilofem i drewniana rama z workiem treningowym ze skóry, który w pętli pracy waha się jak wahadło tłumione (okres 2 s); laury w donicach, bluszcz; historia: oliwa: słup z kołkami, na nich aryballosy na rzemieniach i brązowe strigile, amfora oliwy na podstawie"
+ },
+ "gymnasium_ruin.glb": {
+  "building": "gymnasium",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, gimnazjon: przebieralnia z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami doryckimi między antami, fryz z tryglifami; na dziedzińcu plac zapaśniczy z rozluźnionego piasku w kamiennym krawężniku z kilofem i drewniana rama z workiem treningowym ze skóry, który w pętli pracy waha się jak wahadło tłumione (okres 2 s); laury w donicach, bluszcz"
+ },
  "horse_ranch.glb": {
   "building": "horse_ranch",
   "footprint": [
