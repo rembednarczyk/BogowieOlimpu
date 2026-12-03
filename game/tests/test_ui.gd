@@ -681,6 +681,15 @@ func _process(_d: float) -> bool:
 	check(game.ship_fire_slots({"atlantean_fire": 1}).z == ori_cu + 1 and game.ship_fire_slots({}).z == 0,
 		"at sea her siphon only with her wharf's fire")
 	check(game.BOAT_WALKERS.get("frigate", "") == "frigate", "the frigate walker sails as her model")
+	# The palace (ch. 49): three stories, each with its far view and ruin; its pennants fly in 58 frames, always (no
+	# workers); its front to the camera in both orientations.
+	for story in game.BUILDING_STORIES["palace"]:
+		var pname: String = "palace_" + story
+		check(game._model(pname) != null and game._model(pname + "_lod1") != null and game._model(pname + "_ruin") != null,
+			"palace model, far view and ruin: " + pname)
+		check(game._model_material(pname).get_shader_parameter("loop_len") == 58, "the pennants fly in 58 frames: " + pname)
+	check(game.palace_turn(0) == 0 and game.palace_turn(1) == 1 and game.palace_turn(2) == 0 and game.palace_turn(3) == 1,
+		"the palace's front south when it lies 9x6, east when 6x9")
 	var arm_cu: int = (game.STORE_GOODS.find("armor") + 1) * 5
 	check(game.wharf_slots({"wood": 4, "armor": 4}, 0, 0.0) == Vector4((wood_cu + 4) | ((arm_cu + 4) << 8), 0, 0, 0),
 		"all in, not begun: four stacks of timber, four loads of armour, an empty slip")
@@ -918,7 +927,7 @@ func _process(_d: float) -> bool:
 			want |= (1 << g) if b["house_goods"][g] > 0 else 0
 		goods_ok = goods_ok and int((node.get_node("Model") as MeshInstance3D).get_instance_shader_parameter("goods")) == want
 	check(goods_ok, "every house shows the goods it holds")
-	check(game._model("granary") != null and game._model("palace") == null, "a granary has a model, the palace keeps its box")
+	check(game._model("granary") != null and game._model("tax_office") == null, "a granary has a model, the tax office keeps its box")
 	# Two views of a house: the far one at the start, brick by brick once the camera comes close.
 	var house_node: Node3D = null
 	for id in game.building_nodes:

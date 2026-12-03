@@ -66,7 +66,7 @@ func _init() -> void:
 # The showcases of models stand on the demo's far shore (tools/make_demo.py: rows 60-99 south of the strait, open
 # meadow), off the city and off the water (owner, 2026-11-29): each view lays them out as before, in rows
 # 28-57, and they are moved this far with the camera; `at=` is given in those same coordinates.
-const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
+const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]
 const SHOWCASE_SHIFT := Vector3(8, 0, 33)  # 8 tiles off the map's west edge
 
 func _process(_delta: float) -> bool:
@@ -386,6 +386,34 @@ func _build_view() -> void:
 		if zoom == 0.0:
 			node.cam_target = Vector3(8.0, 0, 45.0)
 			node.cam.size = 18.0
+			node._place_camera()
+	elif build_view == 48:  # the palace (tools/blender/bo_palace.py, docs/STYL-BUDOWLI.md ch. 49): the three stories
+		# (founder, city, patron) with their pennants flying; the far view, the ruin and the palace turned 6x9 (front east)
+		node.ui.visible = false
+		var pstories := ["founder", "city", "patron"]
+		for i in pstories.size():
+			var pname: String = "palace_" + pstories[i]
+			var pm := MeshInstance3D.new()
+			pm.mesh = node._model(pname)
+			pm.material_override = node._model_material(pname)
+			pm.position = Vector3(1 + i * 10.0, 0, 40)
+			node.add_child(pm)
+			node._set_look(pm, {"age_days": 40, "type": "palace"})
+			pm.set_instance_shader_parameter("loop_at", [0.3, 1.1, 1.9][i])
+		for k in 3:  # the far view, the ruin, turned a quarter (core city.cpp: an odd rotation swaps it to 6x9)
+			var pname2: String = "palace" + ["_lod1", "_ruin", ""][k]
+			var p2 := MeshInstance3D.new()
+			p2.mesh = node._model(pname2)
+			p2.material_override = node._ruin_material(pname2) if k == 1 else node._model_material("palace")
+			if k == 2:
+				p2.transform = Transform3D(Basis(Vector3.UP, node.palace_turn(1) * PI / 2.0), Vector3(22, 0, 48 + 9))
+			else:
+				p2.position = Vector3(1 + k * 10.0, 0, 48)
+			node.add_child(p2)
+			node._set_look(p2, {"age_days": 40, "type": "palace"})
+		if zoom == 0.0:
+			node.cam_target = Vector3(15.0, 0, 47.0)
+			node.cam.size = 26.0
 			node._place_camera()
 	elif build_view == 47:  # frigate wharves (tools/blender/bo_wharf.py kind "frigate", docs/STYL-BUDOWLI.md ch. 48a):
 		# the three stories with her keel, her ribs and her planking; finished with her orichalc (the siphon), launched;

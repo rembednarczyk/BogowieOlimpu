@@ -995,6 +995,9 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 	elif e["building_type"] in COAST_MODELS:
 		turn = water_turn(int(e.get("rotation", 0)))
 		basis = Basis(Vector3.UP, turn * PI / 2.0)
+	elif e["building_type"] == "palace":
+		turn = palace_turn(int(e.get("rotation", 0)))
+		basis = Basis(Vector3.UP, turn * PI / 2.0)
 	mi.set_meta("turn", turn)
 	if e["building_type"] in ["sheep", "goat", "cattle"]:  # it strolls about its tile (_process, sheep_pose)
 		mi.set_meta("centre", centre)
@@ -1002,6 +1005,12 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 	var mw := w if turn % 2 == 0 else h  # the model's own footprint: a quarter turn swaps it
 	var mh := h if turn % 2 == 0 else w
 	mi.transform = Transform3D(basis, centre - basis * Vector3(mw / 2.0, 0, mh / 2.0))
+
+# The palace (tools/blender/bo_palace.py, docs/STYL-BUDOWLI.md ch. 49) is built with its front south on a 9x6 plot; the
+# player may turn it (core city.cpp: an odd rotation swaps its footprint to 6x9). Two orientations, as the reference
+# (docs/ASSETY.md): the front always toward the camera, south when it lies 9x6, east (a quarter turn) when 6x9.
+static func palace_turn(rotation: int) -> int:
+	return rotation % 2
 
 # Coast buildings whose model has the water on its north (tools/blender/bo_fishery.py, docs/STYL-BUDOWLI.md ch. 25):
 # the core keeps the water side as the building's rotation (placement.cpp place_on_coast: 0 N, 1 E, 2 S, 3 W);
@@ -1344,7 +1353,7 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"observatory": ["apollo", "sundial", "globe"],
 	"artisans_guild": ["plans", "model", "tools"], "black_marble_workshop": ["obelisk", "inlay", "vessels"],
 	"refinery": ["trident", "scales", "shell"], "horse_ranch": ["poseidon", "chariot", "harness"],
-	"chariot_factory": ["prize", "wheels", "yokes"], "trireme_wharf": ["anchors", "altar", "sail"], "frigate_wharf": ["beacon", "shrine", "figurehead"],
+	"chariot_factory": ["prize", "wheels", "yokes"], "trireme_wharf": ["anchors", "altar", "sail"], "frigate_wharf": ["beacon", "shrine", "figurehead"], "palace": ["founder", "city", "patron"],
 	"cattle": ["brown", "black", "fawn"]}  # cattle: a cow's coat by its id; the bull its own model (_model_name)
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
@@ -1432,7 +1441,8 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 	var burning: int = b.get("burning_days", 0)
 	var phase := 0.0 if burning == 0 else (1.0 if burning > 21 else (2.0 if burning > 10 else 3.0))  # 32 days a fire
 	mi.set_instance_shader_parameter("fire", phase)
-	mi.set_instance_shader_parameter("working", 1.0 if b.get("workers", 0) > 0 else 0.0)
+	mi.set_instance_shader_parameter("working", 1.0 if b.get("workers", 0) > 0 or b.get("type", "") == "palace" else 0.0)  # the palace has no
+	# workers: its pennants fly while the city lives (STYL-BUDOWLI ch. 49)
 	var held := 15  # not a house: every prop shows
 	if b.has("house_goods"):  # food, fleece, olive oil, wine (data.h HouseGood): the props of the goods it holds
 		held = 0

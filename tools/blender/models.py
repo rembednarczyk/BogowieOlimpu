@@ -1099,6 +1099,19 @@ for _story, _note in _CH.STORIES.items():
                                            "chariot_factory", MODELS["chariot_factory"][2] + "; historia: " + _note)
 
 
+import bo_palace as _PA
+
+
+@model("palace", "palace", "pałac: sala z niebiesko-szarych ciosów na podium z trzech stopni, olbrzymi portyk jońskich kolumn pod frontonem z błękitnym polem i dachem ze złotej dachówki, dwa pawilony z własnymi frontonami, loggie z tarasem i balustradą, złocone akroteria; dziedziniec z rozetą z barwnych kamieni, cztery maszty z proporcami powiewającymi w pętli pracy, latarnie ze złoconymi kulami, cyprysy")
+def palace(b, rng, story=None):
+    _PA.build(b, rng, story or "founder", _room)
+
+
+for _story, _note in _PA.STORIES.items():
+    MODELS["palace_" + _story] = ((lambda b, rng, story=_story: palace(b, rng, story)),
+                                  "palace", MODELS["palace"][2] + "; historia: " + _note)
+
+
 import bo_observatory as _OB
 
 
@@ -1717,7 +1730,7 @@ RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_cra
     "black_marble_workshop_" + st for st in _BM.STORIES) + ("refinery",) + tuple("refinery_" + st for st in _RF.STORIES) + ("horse_ranch",) + tuple(
     "horse_ranch_" + st for st in _RA.STORIES) + ("chariot_factory",) + tuple("chariot_factory_" + st for st in _CH.STORIES) + (
     "trireme_wharf",) + tuple("trireme_wharf_" + st for st in _WH.STORIES) + ("frigate_wharf",) + tuple(
-    "frigate_wharf_" + st for st in _WH.FRIGATE_STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
+    "frigate_wharf_" + st for st in _WH.FRIGATE_STORIES) + ("palace",) + tuple("palace_" + st for st in _PA.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
 def main():
@@ -1729,7 +1742,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = A.footprint(building)
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             try:  # BO_KEEP_GOING=1: a violation is printed (FAIL) and the run goes on (the audit of all models)
                 A.reset()

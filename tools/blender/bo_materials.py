@@ -128,6 +128,7 @@ MATERIALS = {
     "painted_wood_green": dict(cls="wood", thickness=0.03, density=650, coat=False, shape="a painted board (green): a trireme's wale and bow"),
     "painted_wood_white": dict(cls="wood", thickness=0.03, density=650, coat=False, shape="a painted board (pearl white): an Atlantean frigate's topsides"),
     "painted_wood_blue": dict(cls="wood", thickness=0.03, density=650, coat=False, shape="a painted board (sea blue): an Atlantean frigate's wale and bow"),
+    "gilt_bronze": dict(cls="metal", thickness=0.008, density=8800, coat=False, shape="cast bronze with gold leaf: the palace's acroteria, lantern balls, finials and emblem"),
     "wool": dict(cls="soft", thickness=0.03, density=250, coat=False, only="wool", tears=True, shape="raw wool and pale fur: a fleece, a bale, wool on a distaff, a deer's rump [ZAŁOŻENIE density]"),
     "dark_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, only="cloth", tears=True, shape="dark-dyed cloth: a banner's cut-out"),
     "black_cloth": dict(cls="soft", thickness=0.004, density=500, coat=False, only="cloth", tears=True, shape="black horsehair: a helmet's crest"),
