@@ -614,6 +614,30 @@ def garden(b, rng):
 
 # --- the stories -----------------------------------------------------------------------------------------------
 
+def bearded_head(x, y, z, s):
+    """The founder's head (bo_hermes.head_radius, the classical face and curls) with a full beard grown on it: curls
+    over the cheeks below the cheekbones, along the jaw and round the chin, fuller and longer under it, the lips
+    left bare; a moustache over the upper lip down past the corners of the mouth. Direction (x right, y up, z the
+    face's), metres."""
+    import bo_hermes as HE
+    r = HE.head_radius(x, y, z, s)
+    az = math.degrees(math.atan2(x, z))
+    el = math.degrees(math.asin(max(-1.0, min(1.0, y))))
+
+    def ss(v, a, b_):
+        u = min(1.0, max(0.0, (v - a) / (b_ - a)))
+        return u * u * (3 - 2 * u)
+    beard = ss(-el, 14.0, 26.0) * ss(-abs(az), -95.0, -70.0)  # below the cheekbones, round to the ears
+    lips = math.exp(-0.5 * ((az / 13.0) ** 2 + ((el + 29.0) / 4.5) ** 2))  # the mouth kept clear
+    curl = 0.5 + 0.5 * math.sin(math.radians(az) * 14.0 + 2.0 * math.sin(math.radians(el) * 9.0)) * math.sin(math.radians(el) * 16.0)
+    under = ss(-el, 40.0, 70.0) * ss(-abs(az), -60.0, -20.0)  # fuller and longer under the chin
+    r += s * beard * (1.0 - 0.9 * lips) * (0.014 + 0.008 * curl + 0.028 * under)
+    for side in (-1, 1):  # the moustache
+        da = az - side * 13.0
+        r += s * 0.007 * math.exp(-0.5 * ((da / 9.0) ** 2 + ((el + 22.0 + 0.25 * abs(da)) / 2.6) ** 2))
+    return r
+
+
 def statue(b, x, y, z, height=1.95, yaw=0.35):
     """The founder in bronze (owner 2026-12-03: "popraw pomnik"), modelled as bo_hermes.py models Hermes, mass by
     mass in clay melted into one surface: a bearded man of mature years standing in a long chiton with a mantle
@@ -629,69 +653,84 @@ def statue(b, x, y, z, height=1.95, yaw=0.35):
     s = height / 1.75
     fr = HE.Frame(x, y, z, s, yaw)
     c = HE.Clay(fr)
-    # The robe from the hem to the chest: its body in rings narrowing to the waist, the folds falling straight down
-    # from the hips round the front and the sides, the hem flaring, the left knee pressing forward.
-    for u, sx, sy in ((0.06, 0.25, 0.18), (0.25, 0.22, 0.165), (0.5, 0.2, 0.15), (0.75, 0.185, 0.14), (0.95, 0.18, 0.135)):
+    # The robe from the hem to the chest (owner 2026-12-03: "popraw jeszcze trochę rzeźbę"): a body as deep as a
+    # man's (it read as a board from the side), narrowing a little to the knees and straight to the hem; broad
+    # shallow folds falling from the right hip, set into it so only their ridges show; the left knee pressing
+    # forward through the cloth over the relaxed leg.
+    for u, sx, sy in ((0.05, 0.205, 0.175), (0.3, 0.195, 0.17), (0.55, 0.19, 0.165), (0.8, 0.19, 0.16), (0.97, 0.195, 0.16)):
         c.ell((0.0, 0.0, u), sx, sy, 0.16)
-    for k in range(9):  # broad shallow folds, set into the robe's body so only their ridges show
+    for k in range(9):
         a = math.radians(-110 + 220 * k / 8)
         top_u = 0.9 - 0.15 * abs(math.sin(2.2 * a))
-        for u0, u1 in ((top_u, 0.5), (0.5, 0.06)):
-            def at(u):
-                sx = 0.25 + (0.18 - 0.25) * (u - 0.06) / 0.89
-                sy = 0.18 + (0.135 - 0.18) * (u - 0.06) / 0.89
-                return (sx * 0.86 * math.sin(a), sy * 0.86 * math.cos(a) + 0.005, u)
-            c.cap(at(u0), at(u1), 0.03)
-    c.ball((-0.085, 0.11, 0.52), 0.075)  # the left knee
-    c.cap((-0.09, 0.12, 0.5), (-0.1, 0.13, 0.08), 0.05)  # the shin under the cloth
-    for side, fwd in ((-1, 0.14), (1, 0.06)):  # the feet under the hem, in sandals
-        c.ell((side * 0.09, fwd, 0.035), 0.045, 0.11, 0.032, ax=(1, 0, 0), ay=(0, 1, 0))
-    # The body: the hips under the mantle, the chest under the chiton, the shoulders.
-    c.ell((0.0, 0.0, 1.0), 0.2, 0.135, 0.14)
-    c.ell((0.0, 0.0, 1.25), 0.175, 0.115, 0.18)
+        def at(u, a=a, k=k):  # a fold wanders a little as it falls
+            aa = a + 0.06 * math.sin(7 * u + k)
+            return (0.19 * 0.86 * math.sin(aa), 0.165 * 0.86 * math.cos(aa) + 0.005, u)
+        us = [top_u - (top_u - 0.07) * q / 5 for q in range(6)]
+        for u0, u1 in zip(us, us[1:]):
+            c.cap(at(u0), at(u1), 0.022 - 0.002 * (k % 2))
+    c.ball((-0.08, 0.1, 0.52), 0.08)  # the left knee
+    c.cap((-0.085, 0.11, 0.48), (-0.09, 0.125, 0.12), 0.055)  # the shin under the cloth
+    for side, fwd in ((-1, 0.15), (1, 0.07)):  # the feet under the hem, in sandals, the toes rounded
+        c.ell((side * 0.09, fwd, 0.035), 0.045, 0.11, 0.033, ax=(1, 0, 0), ay=(0, 1, 0))
+        c.ell((side * 0.09, fwd + 0.07, 0.03), 0.04, 0.04, 0.025)
+    # The body: the hips under the mantle, the waist, the chest broad and deep under the chiton, the pectorals,
+    # the shoulders square with the deltoids round them.
+    c.ell((0.0, 0.0, 1.0), 0.205, 0.16, 0.14)
+    c.ell((0.0, 0.01, 1.14), 0.175, 0.14, 0.1)
+    c.ell((0.0, 0.01, 1.29), 0.19, 0.14, 0.17)
     for sd in (-1, 1):
-        c.cap((0.0, -0.02, 1.47), (sd * 0.19, -0.01, 1.42), 0.06)
-        c.ell((sd * 0.07, 0.06, 1.33), 0.08, 0.04, 0.06)  # the chest under the cloth
-    # The himation's roll across the body, from the right hip over the left shoulder, and the band of its edge
-    # round the waist; its folds over the belly radiating from the shoulder.
-    roll = [(0.19, 0.04, 0.82), (0.12, 0.13, 0.98), (0.0, 0.15, 1.13), (-0.11, 0.12, 1.3), (-0.19, 0.04, 1.45)]
+        c.ell((sd * 0.08, 0.085, 1.34), 0.085, 0.05, 0.065)
+        c.cap((0.0, -0.02, 1.48), (sd * 0.2, -0.01, 1.43), 0.07)
+        c.ball((sd * 0.205, 0.0, 1.405), 0.075)
+    # The himation: its thick roll across the body from the right hip over the left shoulder, the cloth heaped on
+    # that shoulder and falling down the back, its edge round the hips; folds over the belly fanning from the
+    # shoulder.
+    roll = [(0.2, 0.06, 0.84), (0.13, 0.16, 0.98), (0.0, 0.18, 1.13), (-0.11, 0.15, 1.3), (-0.19, 0.06, 1.46)]
     for a_, b_ in zip(roll, roll[1:]):
-        c.cap(a_, b_, 0.045)
-    c.cap((-0.2, -0.02, 1.0), (0.2, -0.02, 0.86), 0.05)  # its edge round the hips at the back
+        c.cap(a_, b_, 0.052)
+    c.ell((-0.17, 0.0, 1.43), 0.09, 0.11, 0.08)
+    c.cap((-0.17, -0.1, 1.42), (-0.12, -0.15, 0.95), 0.05)  # down the back
+    c.cap((-0.21, -0.03, 0.98), (0.21, -0.03, 0.86), 0.055)  # its edge round the hips at the back
     for k in range(4):
-        c.cap((-0.15, 0.08 + 0.01 * k, 1.38 - 0.02 * k), (0.05 + 0.04 * k, 0.15, 0.95 - 0.05 * k), 0.018)
-    # The left arm bent, wrapped in the mantle, the hand at the waist with the scroll; the cloth hanging from the
-    # forearm in folds to the knee.
-    shL, elL, wrL = (-0.2, 0.0, 1.42), (-0.25, 0.02, 1.13), (-0.12, 0.17, 1.06)
-    HE._limb(c, shL, elL, 0.065, 0.055)
-    HE._limb(c, elL, wrL, 0.055, 0.04)
-    for k in range(4):
-        c.cap((-0.26 + 0.035 * k, 0.04 + 0.03 * k, 1.08), (-0.3 + 0.03 * k, 0.05 + 0.03 * k, 0.6 + 0.05 * k), 0.032)
-    c.ell((-0.1, 0.2, 1.05), 0.035, 0.03, 0.045)  # the left hand closed round the scroll
-    # The right arm raised forward: the chiton's short sleeve, the bare forearm, the hand holding the wreath.
-    shR, elR, wrR = (0.2, 0.0, 1.43), (0.3, 0.14, 1.58), (0.33, 0.27, 1.8)
-    c.ell((0.205, 0.01, 1.4), 0.075, 0.08, 0.09)  # the sleeve over the shoulder
-    HE._limb(c, shR, elR, 0.055, 0.042)
-    HE._limb(c, elR, wrR, 0.04, 0.028)
-    c.ell((0.335, 0.29, 1.85), 0.025, 0.035, 0.045, ax=(1, 0, 0), ay=(0, 0.4, 1))  # the hand
-    # The neck, the beard (curls on the jaw and the chin, a full moustache), the head's curls with the hair head.
-    c.cap((0.0, -0.01, 1.46), (0.0, 0.01, 1.6), 0.055)
-    for bx, bf, bu, br in ((0.0, 0.1, 1.575, 0.045), (-0.045, 0.075, 1.6, 0.04), (0.045, 0.075, 1.6, 0.04), (0.0, 0.11, 1.535, 0.035),
-                           (-0.03, 0.095, 1.55, 0.032), (0.03, 0.095, 1.55, 0.032), (-0.065, 0.04, 1.62, 0.032), (0.065, 0.04, 1.62, 0.032)):
-        c.ball((bx, bf, bu), br)
+        c.cap((-0.15, 0.1 + 0.01 * k, 1.38 - 0.02 * k), (0.05 + 0.04 * k, 0.17, 0.96 - 0.05 * k), 0.019)
+    # The left arm bent in the mantle, the hand at the waist round the scroll; the cloth from the forearm hanging
+    # in a heavy fall to the knee with its folds.
+    shL, elL, wrL = (-0.21, 0.0, 1.42), (-0.26, 0.03, 1.13), (-0.12, 0.2, 1.07)
+    HE._limb(c, shL, elL, 0.075, 0.062)
+    HE._limb(c, elL, wrL, 0.062, 0.045)
+    c.ell((-0.27, 0.08, 0.86), 0.075, 0.06, 0.24)  # the fall of cloth
+    for k in range(3):
+        c.cap((-0.29 + 0.03 * k, 0.1 + 0.02 * k, 1.06), (-0.31 + 0.035 * k, 0.11 + 0.02 * k, 0.62), 0.024)
+    c.ell((-0.1, 0.225, 1.06), 0.032, 0.03, 0.042)  # the left hand closed round the scroll
+    for k in range(3):  # its fingers over the scroll
+        c.cap((-0.085, 0.245, 1.085 - 0.022 * k), (-0.06, 0.25, 1.08 - 0.022 * k), 0.011)
+    # The right arm raised forward: the chiton's sleeve to the elbow, the bare forearm, the hand holding the
+    # wreath, its fingers closed round the wreath's twig.
+    shR, elR, wrR = (0.21, 0.0, 1.43), (0.31, 0.14, 1.59), (0.34, 0.27, 1.81)
+    c.ell((0.22, 0.02, 1.43), 0.085, 0.09, 0.09)  # the sleeve over the shoulder
+    HE._limb(c, shR, elR, 0.065, 0.055)  # the upper arm in its sleeve
+    c.ell(HE._lerp(shR, elR, 0.5), 0.07, 0.068, 0.1, ax=(1, 0, 0), ay=(0, 1, 0))
+    HE._limb(c, elR, wrR, 0.045, 0.031)
+    c.ball(elR, 0.045)
+    c.ell((0.345, 0.285, 1.855), 0.03, 0.036, 0.05, ax=(1, 0, 0), ay=(0, 0.4, 1))  # the hand
+    c.cap((0.32, 0.29, 1.84), (0.325, 0.305, 1.88), 0.012)  # its thumb
+    # The neck (the beard is the head's: bearded_head).
+    c.cap((0.0, -0.01, 1.46), (0.0, 0.015, 1.61), 0.063)
     c.surface(b, "bronze", 0.42, resolution=0.012, target_tris=16000)
     face = fr.vec(HE._norm((0.08, 0.95, 0.18)))
-    hf = HE.HeadFrame(fr, fr((0.0, 0.025, 1.67)), face, (0.0, 0.0, 1.0))
+    hf = HE.HeadFrame(fr, fr((0.0, 0.025, 1.685)), face, (0.0, 0.0, 1.0))  # the head a tenth over life against the
+    # broad mantled body, as the sculptors made it
     first = len(b.bm.faces)
-    K.blob(b, hf(0.0, 0.0, 0.0), hf.ra, hf.ua, hf.fa, lambda u_, v_, w_: HE.head_radius(u_, v_, w_, s), "bronze", rings=44,
-           segs=60, tint=0.42)
+    K.blob(b, hf(0.0, 0.0, 0.0), hf.ra, hf.ua, hf.fa, lambda u_, v_, w_: bearded_head(u_, v_, w_, s * 1.1), "bronze", rings=56,
+           segs=72, tint=0.42)
     b.bm.faces.ensure_lookup_table()
     b.smooth.update(b.bm.faces[i_] for i_ in range(first, len(b.bm.faces)))
-    for sd in (-1, 1):  # the moustache over the lips
-        b.tube_path(_T([fr((sd * 0.002, 0.118, 1.632)), fr((sd * 0.025, 0.112, 1.625)), fr((sd * 0.04, 0.1, 1.605))]), t(0.008 * s),
-                    "bronze", sides=6, stage=0.92, tint=0.38)
     # The scroll in the left hand, the wreath held up in the right: a ring of gilt laurel leaves round a twig.
-    b.tube_path(_T([fr((-0.16, 0.21, 1.04)), fr((-0.03, 0.22, 1.06))]), t(0.028 * s), "bronze", sides=10, stage=0.93, tint=0.55)
+    p0, p1 = fr((-0.17, 0.235, 1.035)), fr((-0.0, 0.245, 1.055))  # the scroll: a roll with its two rolled ends
+    L = math.dist(p0, p1)
+    K.revolve(b, p0, HE._norm(tuple(p1[i_] - p0[i_] for i_ in range(3))),
+              [(0.034 * s, 0.0), (0.036 * s, 0.006), (0.03 * s, 0.012), (0.03 * s, L - 0.012), (0.036 * s, L - 0.006),
+               (0.034 * s, L), (0.0, L)], "bronze", sides=16, stage=0.93, tint=0.55)
     wc = fr((0.335, 0.31, 1.95))
     ax = HE._norm(fr.vec((0.0, 0.35, 1.0)))
     sideax = fr.vec((1.0, 0.0, 0.0))
