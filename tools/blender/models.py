@@ -1744,7 +1744,7 @@ for _story, _note in _GY.STORIES.items():
 import bo_drama as _DR
 
 
-@model("drama_school", "drama_school", "szkoła dramatu: sala z niebieskoszarych ciosów pod dachówką łupkową na cokole wysokości sceny, drzwi na scenę, nad nimi maska tragiczna i komiczna, malowane tablice morza i świątyni; przed salą scena z kamienia z podłogą z desek i stopniami; na jej końcach dwa periakty, trójgraniaste graniastosłupy z malowanymi scenami (morze ze statkiem, gaj, miasto ze świątynią), które w pętli pracy obracają się razem o jedną trzecią obrotu trzy razy; ława nauczyciela ze zwojem roli, laury, cyprys, bluszcz")
+@model("drama_school", "drama_school", "szkoła dramatu jako mały teatr: od północy skene z niebieskoszarych ciosów pod dachówką łupkową na cokole wysokości logejonu, drzwi na logejon, nad nimi maska tragiczna i komiczna, malowane tablice morza i świątyni; przed nią proskenion z kolumienkami doryckimi i malowanymi tablicami, na nim logejon z desek i dwa periakty, trójgraniaste graniastosłupy z malowanymi scenami (morze ze statkiem, gaj, miasto ze świątynią), które w pętli pracy obracają się razem o jedną trzecią obrotu trzy razy; pośrodku okrągła orchestra z piasku w kamiennym krawężniku; od południa widownia w półokręgu, pięć rzędów z marmurowym rzędem honorowym, trzy przejścia ze stopniami, mur tylny i mury boczne; ścieżka z płyt od drogi do parodosu, zwój roli na siedzeniu, laury, cyprys, bluszcz")
 def drama_school(b, rng, story=None):
     _DR.build(b, rng, story or "dionysus", _room)
 

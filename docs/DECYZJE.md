@@ -128,6 +128,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Odrzucone: eksedra jako pełny półkrąg przed areną (pierwsza próba): wschodnia ściana zasłaniała z kamery wnętrze i kolumny.
 - Nie sprawdzono: gimnazjon postawiony przez gracza w mieście demo; wygląd na telefonie.
 
+### 2026-12-03: Szkoła dramatu jako amfiteatr
+- Polecenie właściciela: „zmniejsz w skali budynek i niech stanie się skene i proskenion a reszta to widownia w półokręgu i Orchestra w środku (czyli amfiteatr). Periakty w wariantach zostają. W jednym wariancie na wysięgniku jest lina gdzie będzie przyczepiony aktor jak dodamy postacie”.
+- Decyzja: skene 4,0 × 1,1 m na cokole 0,9 m, proskenion z kolumienkami i tablicami, logejon z periaktami (mniejsze, promień 0,3 m), okrągła orchestra z piasku, widownia z pięciu rzędów w południowym półokręgu z trzema przejściami, mur tylny i boczne; ścieżka od drogi do parodosu zachodniego. Historie: ołtarz Dionizosa w orchestrze, maski w parodosie wschodnim, żuraw (mechane) z liną i hakiem nad logejonem; punkt zaczepienia aktora zapisany w STYL-BUDOWLI rozdz. 58 pkt 9 (STYL-BUDOWLI rozdz. 58).
+- Odrzucone: pomnik chorega (zastąpiony żurawiem, trzy historie zostają); widownia wyższa niż 1,0 m (zasłoniłaby orchestrę z kamery); ścieżka przez środkowe przejście (tylny mur widowni stoi przy drodze, nie ma miejsca na schody w dół).
+- Nie sprawdzono: szkoła postawiona przez gracza w mieście demo; wygląd na telefonie; zawieszenie postaci (postaci jeszcze nie ma).
+
 ### 2026-12-03: Szkoła dramatu
 - Polecenie właściciela: „PR i merge. Następnie kolejny budynek”; wybór Claude: szkoła dramatu (Drama School, Z:107-108), następna w wierszu kultury inwentarza (`docs/ASSETY.md`), w grze był kolorowy klocek.
 - Decyzja: sala na cokole wysokim jak scena, drzwi na scenę, maski nad drzwiami, malowane tablice; przed nią drewniana scena; na jej końcach dwa periakty z trzema dekoracjami, które w pętli obracają się razem o 120° trzy razy na 8 s; trzy historie: ołtarz Dionizosa, maski, pomnik chorega (STYL-BUDOWLI rozdz. 58).
