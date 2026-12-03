@@ -700,17 +700,20 @@ def statue(b, x, y, z, height=1.95, yaw=0.35):
     c.ell((0.0, 0.0, 1.3), 0.17, 0.12, 0.16)  # the ribcage
     c.ell((0.0, 0.025, 1.41), 0.15, 0.075, 0.07)  # the upper chest under the collarbones
     for sd in (-1, 1):
-        c.ell((sd * 0.078, 0.085, 1.35), 0.09, 0.042, 0.068, ax=(1, 0, -0.15 * sd))  # the pectorals
+        c.ell((sd * 0.08, 0.088, 1.355), 0.095, 0.044, 0.064, ax=(1, 0, -0.18 * sd))  # the pectorals, broad and flat
+        c.cap((sd * 0.03, 0.105, 1.3), (sd * 0.13, 0.09, 1.31), 0.022)  # their lower edge, crisp
         c.ell((sd * 0.15, -0.01, 1.27), 0.04, 0.08, 0.12)  # the lats, the ribcage's side
         c.ell((sd * 0.08, -0.095, 1.36), 0.06, 0.03, 0.08, ax=(1, 0, 0.3 * sd))  # the shoulder blades
-        c.cap((0.0, -0.03, 1.53), (sd * 0.19, -0.02, 1.45), 0.045)  # the trapezius
+        c.cap((0.0, -0.03, 1.55), (sd * 0.19, -0.02, 1.46), 0.05)  # the trapezius, heavy
         c.cap((sd * 0.018, 0.075, 1.45), (sd * 0.17, 0.03, 1.47), 0.011)  # the collarbone
         c.cap((sd * 0.045, -0.005, 1.6), (sd * 0.02, 0.06, 1.475), 0.022)  # the sterno-mastoid
         c.ball((sd * 0.205, 0.0, 1.41), 0.07)  # the shoulder's round under the deltoid
     for uu in (1.08, 1.15, 1.22):  # the rectus in its blocks, soft (a man of years)
         for sd in (-1, 1):
-            c.ell((sd * 0.038, 0.088, uu), 0.036, 0.022, 0.034)
+            c.ell((sd * 0.038, 0.08, uu), 0.036, 0.022, 0.034)
     c.ell((0.14, 0.04, 1.1), 0.04, 0.075, 0.08)  # the oblique over the right hip
+    for k in range(3):  # the serratus's fingers on the right side of the ribs, under the raised arm
+        c.ell((0.15, 0.05, 1.31 - 0.045 * k), 0.018, 0.026, 0.015, ax=(0.3, 1, -0.4))
     c.cap((0.0, -0.125, 1.05), (0.0, -0.12, 1.42), 0.014, neg=True)  # the groove of the spine
     # The toga's sash (balteus): a broad flat band of folded cloth across the body from the right hip over the left
     # shoulder and down the back, its two edges standing out as rolled hems; the cloth over it pulled out in
@@ -758,14 +761,14 @@ def statue(b, x, y, z, height=1.95, yaw=0.35):
         side = HE._norm(HE._cross(up, bend))
         for off in (tuple(0.03 * v for v in bend), (sd * 0.028, 0.0, 0.0), tuple(-0.03 * v for v in bend)):  # the
             # deltoid's front, side and back heads
-            c.ell(HE._add(HE._add(sh, up, 0.05), off), 0.042, 0.042, 0.075, ax=side, ay=bend)
-        HE._limb(c, sh, el, 0.05, 0.037)
-        HE._muscle(c, sh, el, 0.55, tuple(0.024 * v for v in bend), 0.034, 0.033, 0.11, side=side)  # the biceps
-        HE._muscle(c, sh, el, 0.42, tuple(-0.028 * v for v in bend), 0.038, 0.034, 0.13, side=side)  # the triceps
+            c.ell(HE._add(HE._add(sh, up, 0.05), off), 0.048, 0.046, 0.08, ax=side, ay=bend)
+        HE._limb(c, sh, el, 0.054, 0.04)
+        HE._muscle(c, sh, el, 0.55, tuple(0.024 * v for v in bend), 0.04, 0.038, 0.11, side=side)  # the biceps
+        HE._muscle(c, sh, el, 0.42, tuple(-0.028 * v for v in bend), 0.042, 0.038, 0.13, side=side)  # the triceps
         c.ball(el, 0.031)
         c.ball(HE._add(el, bend, -0.022), 0.018)  # the elbow's knob
-        HE._limb(c, el, wr, 0.042, 0.026)
-        HE._muscle(c, el, wr, 0.22, tuple(0.012 * v for v in side), 0.042, 0.036, 0.085, side=side)  # the forearm's belly
+        HE._limb(c, el, wr, 0.045, 0.028)
+        HE._muscle(c, el, wr, 0.22, tuple(0.012 * v for v in side), 0.048, 0.04, 0.09, side=side)  # the forearm's belly, thick by the elbow
         HE._muscle(c, el, wr, 0.3, tuple(-0.011 * v for v in side), 0.033, 0.03, 0.08, side=side)  # the inner forearm
     HE._limb(c, (-0.2, 0.0, 1.45), HE._lerp(shL, elL, 0.85), 0.078, 0.066)  # the mantle round the left upper arm
     for k in range(3):  # its folds hanging from the shoulder over the arm
@@ -788,7 +791,7 @@ def statue(b, x, y, z, height=1.95, yaw=0.35):
         c.cap(k2, k3, 0.0105)
     c.cap(HE._add(HE._add(H, sL, -0.035), nL, 0.0), HE._add(HE._add(HE._add(H, sL, -0.02), nL, 0.022), uL, 0.008), 0.012)
     # The neck (the beard is the head's: bearded_head).
-    c.cap((0.0, -0.01, 1.46), (0.0, 0.015, 1.61), 0.063)
+    c.cap((0.0, -0.01, 1.46), (0.0, 0.015, 1.61), 0.068)
     c.surface(b, "bronze", 0.42, resolution=0.012, target_tris=16000)
     face = fr.vec(HE._norm((0.08, 0.95, 0.18)))
     hf = HE.HeadFrame(fr, fr((0.0, 0.025, 1.685)), face, (0.0, 0.0, 1.0))  # the head a tenth over life against the
