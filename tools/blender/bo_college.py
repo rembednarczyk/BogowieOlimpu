@@ -47,7 +47,7 @@ HINGE = 0.36  # its head over the sand
 PERIOD = 8.0
 STORIES = {"athena": "ołtarzyk Ateny: ołtarz z brązową sową i wieńcem oliwnym",
            "scrolls": "zwoje: marmurowa ława z trzema okrągłymi skrzynkami zwojów papirusu i rozwiniętym zwojem",
-           "klepsydra": "klepsydra: zegar wodny z dwóch glinianych naczyń na kamiennych stopniach, woda ściekająca brązową rurką"}
+           "klepsydra": "zegar wodny Ktesibiosa: zbiornik o stałym poziomie, strumień do naczynia pomiarowego, pływak ze wskazówką przy kolumnie godzin, lewar opróżniający naczynie"}
 
 
 def _T(pts):
@@ -267,38 +267,200 @@ def scrolls(b, rng):
                 b.box(t(lx), t(oy - 0.085 + row * 0.02), t(zt + 0.004), t(ll), t(0.006), t(0.0015), "black_paint", stage=0.97)
 
 
+# The water clock (owner 2026-12-03: "popraw zegar wodny, niech będzie animowany i miał sens od strony fizyki"):
+# the inflow clock of Ktesibios of Alexandria (3rd c. BC; Vitruvius IX.8), our shapes. A stele pours water into a
+# tank kept brim-full by an overflow pipe (its lip at the water: what comes in over the nozzle's flow runs down
+# it), so the head over the nozzle stays H and the jet from it runs at a steady rate Q = a sqrt(2 g H); the jet
+# falls on its free parabola into the measuring vessel, whose level rises evenly; a float on it lifts a rod with a
+# pointer along the marked column. When the water reaches the bend of the bronze siphon inside the vessel, the
+# siphon fills and empties the vessel through its floor pipe into a basin (Torricelli: the flow sqrt(2 g h) of
+# the fall from the level to the outlet, a discharge coefficient), until its mouth draws air; then the vessel
+# fills again. The loop shows one fill and one emptying in 8 s (a quarter-hour run about 95 times faster); the
+# sizes, the jet's path and the share of the loop each takes are the physics'.
+G_ACC = 9.81
+CLOCK_Y = 5.55
+TANK = (4.42, CLOCK_Y, 0.99)  # the constant-head tank: its middle and its floor (outside)
+TANK_WATER = 1.14  # the overflow pipe's lip: the tank's water stays here
+NOZZLE = (4.595, 5.63, 1.04)  # the jet's mouth: head H = 0.10 m
+NOZZLE_R = 0.004
+VESSEL = (5.0, CLOCK_Y)  # the measuring vessel's middle
+VESSEL_R = 0.17  # inside; floor at 0.15, rim at 0.82
+LEVELS = (0.30, 0.76)  # the siphon's mouth (it draws air) and the inside of its bend (it fills)
+OUTLET = 0.14  # the siphon's outlet over the basin
+SIPHON_R = 0.008  # inside
+CD = 0.6  # the siphon's discharge coefficient (its bends and length) [ZAŁOŻENIE]
+FLOAT = (4.95, 5.46)
+ROD = 0.80  # the pointer's height over the water
+COLUMN = (5.42, 5.40, 5.56, 5.54)
+BASIN = (5.35, 5.82)
+
+
+def clock_levels(n=192):
+    """The measuring vessel's level at n even points of the loop: the steady rise (Q_in / A) to the siphon's bend,
+    then the emptying, dL/dt = (Q_in - Cd a sqrt(2 g (L - outlet))) / A, to its mouth; real time scaled into the
+    loop. Returns the levels, the share of the loop taken by the rise, the real seconds of one cycle."""
+    area = math.pi * VESSEL_R ** 2
+    q_in = math.pi * NOZZLE_R ** 2 * math.sqrt(2 * G_ACC * (TANK_WATER - NOZZLE[2]))
+    a = CD * math.pi * SIPHON_R ** 2
+    lo, hi = LEVELS
+    rise = area * (hi - lo) / q_in
+    drain, ts, dt = [(0.0, hi)], 0.0, 0.05
+    lv = hi
+    while lv > lo:
+        lv += (q_in - a * math.sqrt(2 * G_ACC * (lv - OUTLET))) / area * dt
+        ts += dt
+        drain.append((ts, max(lv, lo)))
+    total = rise + ts
+    out = []
+    for k in range(n):
+        real = total * k / n
+        if real <= rise:
+            out.append(lo + (hi - lo) * real / rise)
+        else:
+            r = real - rise
+            j = min(int(r / dt), len(drain) - 2)
+            (t0, l0), (t1, l1) = drain[j], drain[j + 1]
+            out.append(l0 + (l1 - l0) * min(1.0, (r - t0) / max(t1 - t0, 1e-9)))
+    return out, rise / total, total
+
+
+def _stream(b, p0, v0, z_end, r, n=10):
+    """Water in free flight from p0 (m) at v0 (m/s) down to z_end: a thin tube, each vertex its time of flight."""
+    import bo_fountain as FI
+    pts, times, _speeds, T = FI.flight(p0, v0, z_end, n)
+    faces = b.tube_path(_T(pts), t(r), "water", sides=6, stage=0.99, caps=False)
+    b.water(faces, along=FI._along_time(pts, times), total=T)
+    b.smooth.update(faces)
+    return pts
+
+
+def _band(b, x, y, z, r, h, part, sides):
+    """A ring moulding of thickness 6 mm round a vessel of radius r."""
+    import bo_observatory as OB
+    OB.band(b, t(x), t(y), t(z), [(t(r), 0), (t(r + 0.006), 0), (t(r + 0.006), t(h)), (t(r), t(h)), (t(r), 0)], part,
+            sides=sides, stage=0.92)
+
+
 @makes("water")
 def klepsydra(b, rng):
-    """A water clock: two steps of stone, a clay vessel full of water on the upper with a bronze spout near its
-    foot, the water running from it into a second vessel on the lower step; the lines of the hours scored on it."""
-    x0, y0, x1, y1 = 4.0, 5.25, 5.6, 5.75
-    b.solid("clock step", t(x0), t(y0), 0, t(x1), t(y1), t(0.22))
-    b.cbox(t(x0), t(y0), 0, t(x1 - x0), t(y1 - y0), t(0.22), t(0.015), "stone", stage=0.55, tint=0.45)
-    b.solid("clock stand", t(x0 + 0.05), t(y0 + 0.05), t(0.22), t(x0 + 0.7), t(y1 - 0.05), t(0.82))
-    b.cbox(t(x0 + 0.05), t(y0 + 0.05), t(0.22), t(0.65), t(y1 - y0 - 0.1), t(0.6), t(0.015), "stone_cool", stage=0.58, tint=0.55)
-    cy = (y0 + y1) / 2
-    ux, uz = x0 + 0.38, 0.82
-    b.prop("upper vessel", t(ux - 0.2), t(cy - 0.2), t(uz), t(ux + 0.2), t(cy + 0.2), t(uz + 0.42))
-    sides = 28 if b.detail else 8
-    b.lathe(t(ux), t(cy), t(uz), [(t(0.1), 0), (t(0.17), t(0.08)), (t(0.19), t(0.22)), (t(0.17), t(0.34)), (t(0.15), t(0.38)),
-                                  (t(0.17), t(0.4))], "roof_tile", sides=sides, stage=0.9, tint=0.6, top="water", smooth=2)
+    """The water clock in the south-east corner (see the note above clock_levels): on a stone base, west to east,
+    the marble stele with its bronze spout, the tank on its pedestal, the measuring vessel with its float, rod and
+    siphon, the marked column; the basin the siphon empties into on the ground south of the base."""
+    sides = 32 if b.detail else 10
+    cy = CLOCK_Y
+    b.solid("clock base", t(3.88), t(5.22), 0, t(5.62), t(5.7), t(0.1))
+    b.cbox(t(3.88), t(5.22), 0, t(1.74), t(0.48), t(0.11), t(0.015), "stone", stage=0.55, tint=0.45)  # 11 cm: a thinner slab grows to its 14 cm about its middle, under the ground
+    # The stele: a marble pillar under a moulded cap, a gilt rosette on its east face round the bronze spout.
+    b.solid("clock stele", t(3.92), t(5.45), t(0.1), t(4.12), t(5.65), t(1.5))
+    b.cbox(t(3.94), t(5.47), t(0.1), t(0.16), t(0.16), t(1.32), t(0.012), "marble", stage=0.6, tint=0.62)
+    b.cbox(t(3.92), t(5.45), t(1.42), t(0.2), t(0.2), t(0.08), t(0.015), "marble", stage=0.62, tint=0.7)
     if b.detail:
-        import bo_observatory as OB
-        prof = [(0.1, 0.0), (0.17, 0.08), (0.19, 0.22), (0.17, 0.34)]
-        for k in range(4):  # the hours: lines of black glaze round it
-            zz = 0.12 + 0.06 * k
-            r = next(r0 + (r1 - r0) * (zz - z0) / (z1 - z0) for (r0, z0), (r1, z1) in zip(prof, prof[1:]) if z0 <= zz <= z1) + 0.004
-            OB.band(b, t(ux), t(cy), t(uz + zz), [(t(r), 0), (t(r + 0.004), 0), (t(r + 0.004), t(0.008)), (t(r), t(0.008)), (t(r), 0)],
-                    "black_glaze", sides=sides, stage=0.92)
-    # The spout: a bronze pipe from the vessel's foot east, bent down over the lower vessel's mouth.
-    lx, lz = x0 + 1.15, 0.22
-    sp = [(ux + 0.14, cy, uz + 0.05), (ux + 0.3, cy, uz + 0.04), (ux + 0.38, cy, uz + 0.0)]
-    b.tube_path(_T(sp), t(0.014), "bronze", sides=6, stage=0.92, tint=0.45)
-    b.prop("lower vessel", t(lx - 0.22), t(cy - 0.22), t(lz), t(lx + 0.22), t(cy + 0.22), t(lz + 0.44))
-    b.lathe(t(lx), t(cy), t(lz), [(t(0.12), 0), (t(0.2), t(0.12)), (t(0.21), t(0.26)), (t(0.17), t(0.36)), (t(0.15), t(0.38)),
-                                  (t(0.17), t(0.4))], "roof_tile", sides=sides, stage=0.9, tint=0.5, top="water", smooth=2)
-    if b.detail:  # the thin stream from the spout into it
-        b.tube_path(_T([(ux + 0.39, cy, uz - 0.01), (ux + 0.4, cy, lz + 0.38)]), t(0.005), "water", sides=5, stage=0.95)
+        import bo_sculpt as K
+        K.revolve(b, (4.1, cy, 1.38), (1.0, 0.0, 0.0), [(0.0, 0.0), (0.06, 0.0), (0.055, 0.012), (0.03, 0.016), (0.0, 0.018)],
+                  "gilt_bronze", sides=16, stage=0.9)
+        b.tube_path(_T([(4.1, cy, 1.38), (4.2, cy, 1.38)]), t(0.014), "bronze", sides=8, stage=0.92, tint=0.45)
+        _stream(b, (4.2, cy, 1.375), (0.72, 0.0, 0.0), TANK_WATER, 0.009, n=8)  # the supply, steady
+    # The tank on its pedestal: a black-marble vessel with a gilt band, brim-full; the overflow pipe standing in it.
+    tx, ty, tz = TANK
+    b.solid("clock pedestal", t(4.3), t(5.43), t(0.1), t(4.54), t(5.67), t(tz))
+    b.cbox(t(4.3), t(5.43), t(0.1), t(0.24), t(0.24), t(tz - 0.1), t(0.015), "stone_cool", stage=0.58, tint=0.55)
+    b.cbox(t(4.28), t(5.41), t(tz - 0.05), t(0.28), t(0.28), t(0.05), t(0.012), "marble", stage=0.6, tint=0.65)
+    b.prop("clock tank", t(tx - 0.17), t(ty - 0.17), t(tz), t(NOZZLE[0] + 0.01), t(ty + 0.17), t(tz + 0.24))
+    b.lathe(t(tx), t(ty), t(tz), [(t(0.0), 0), (t(0.12), 0), (t(0.15), t(0.04)), (t(0.15), t(0.2)), (t(0.16), t(0.22)),
+                                  (t(0.16), t(0.235)), (t(0.135), t(0.235)), (t(0.135), t(0.03)), (t(0.0), t(0.03))],
+            "black_marble", sides=sides, stage=0.9, tint=0.5)
+    b.lathe(t(tx), t(ty), t(TANK_WATER - 0.004), [(t(0.0), 0), (t(0.134), 0), (t(0.134), t(0.004)), (t(0.0), t(0.004))],
+            "water", sides=sides, stage=0.95, tint=0.5)
+    if b.detail:
+        _band(b, tx, ty, tz + 0.205, 0.16, 0.03, "gilt_bronze", sides)
+        b.lathe(t(tx + 0.05), t(ty - 0.07), t(tz + 0.03), [(t(0.012), 0), (t(0.012), t(TANK_WATER - tz - 0.03)),
+                                                           (t(0.016), t(TANK_WATER - tz - 0.03)), (t(0.016), t(TANK_WATER - tz - 0.026)),
+                                                           (t(0.0), t(TANK_WATER - tz - 0.026))], "bronze", sides=10, stage=0.92,
+                tint=0.35)  # the overflow pipe, its lip at the water
+        nx, ny, nz = NOZZLE
+        b.tube_path(_T([(nx - 0.07, ny, nz), (nx - 0.005, ny, nz)]), t(0.012), "bronze", sides=8, stage=0.92, tint=0.55)
+        b.lathe(t(nx - 0.012), t(ny), t(nz - 0.012), [(t(0.0), 0), (t(0.016), 0), (t(0.016), t(0.024)), (t(0.0), t(0.024))],
+                "gilt_bronze", sides=10, stage=0.93)  # the nozzle's gilt collar
+        v = math.sqrt(2 * G_ACC * (TANK_WATER - nz))
+        _stream(b, (nx, ny, nz), (v, 0.0, 0.0), LEVELS[0], NOZZLE_R * 1.6, n=12)  # the jet (drawn a little thicker)
+    # The measuring vessel: a marble (alabaster) cylinder with gilt bands, open, its floor 5 cm over the base.
+    vx, vy = VESSEL
+    rim = 0.82
+    b.prop("clock vessel", t(vx - 0.205), t(vy - 0.205), t(0.1), t(vx + 0.205), t(vy + 0.205), t(rim + 0.02))
+    b.lathe(t(vx), t(vy), t(0.1), [(t(0.0), 0), (t(0.17), 0), (t(0.19), t(0.03)), (t(0.19), t(rim - 0.13)), (t(0.2), t(rim - 0.11)),
+                                   (t(0.2), t(rim - 0.1)), (t(VESSEL_R), t(rim - 0.1)), (t(VESSEL_R), t(0.05)), (t(0.0), t(0.05))],
+            "marble", sides=sides, stage=0.9, tint=0.7)
+    if b.detail:
+        for zb in (0.16, 0.45):
+            _band(b, vx, vy, zb, 0.19, 0.025, "gilt_bronze", sides)
+        # The siphon: up from its open mouth over the floor, over its bend, down and out through the wall.
+        lo, hi = LEVELS
+        bend = hi + SIPHON_R
+        b.tube_path(_T([(5.07, 5.48, lo), (5.07, 5.48, bend - 0.03), (5.075, 5.482, bend - 0.005), (5.095, 5.49, bend + 0.004),
+                        (5.115, 5.498, bend - 0.005), (5.12, 5.5, bend - 0.03), (5.12, 5.5, 0.2), (5.13, 5.5, 0.17),
+                        (5.27, 5.52, 0.17), (5.29, 5.64, 0.16), (5.35, 5.77, 0.155), (5.35, 5.8, 0.14)]), t(SIPHON_R + 0.004),
+                    "bronze", sides=8, stage=0.92, tint=0.4)
+        b.prop("siphon pipe", t(5.21), t(5.46), t(0.1), t(5.31), t(5.65), t(0.2))
+    # The basin the siphon empties into, on the ground.
+    bx, by = BASIN
+    b.prop("clock basin", t(bx - 0.13), t(by - 0.13 + 0.01), 0, t(bx + 0.13), t(by + 0.13), t(0.13))
+    b.lathe(t(bx), t(by), 0, [(t(0.0), 0), (t(0.12), 0), (t(0.12), t(0.12)), (t(0.1), t(0.12)), (t(0.1), t(0.03)), (t(0.0), t(0.03))],
+            "stone", sides=sides, stage=0.6, tint=0.5)
+    b.lathe(t(bx), t(by), t(0.088), [(t(0.0), 0), (t(0.099), 0), (t(0.099), t(0.004)), (t(0.0), t(0.004))], "water",
+            sides=sides, stage=0.95)
+    # The column of the hours: marble, a base and a cap, five parts marked on its south face, Α to Ε.
+    c0, d0, c1, d1 = COLUMN
+    b.solid("hour column", t(c0), t(d0), t(0.1), t(c1), t(d1), t(1.68))
+    b.cbox(t(c0 - 0.02), t(d0 - 0.02), t(0.1), t(c1 - c0 + 0.04), t(d1 - d0 + 0.04), t(0.08), t(0.012), "marble", stage=0.6, tint=0.6)
+    b.cbox(t(c0), t(d0), t(0.18), t(c1 - c0), t(d1 - d0), t(1.42), t(0.01), "marble", stage=0.62, tint=0.68)
+    b.cbox(t(c0 - 0.02), t(d0 - 0.02), t(1.6), t(c1 - c0 + 0.04), t(d1 - d0 + 0.04), t(0.08), t(0.012), "marble", stage=0.64, tint=0.6)
+    if b.detail:
+        import bo_letters as LT
+        lo, hi = LEVELS
+        for k in range(6):
+            z = lo + ROD + (hi - lo) * k / 5
+            b.box(t(c0 + 0.004), t(d1), t(z - 0.003), t(0.06), t(0.002), t(0.006), "black_paint", stage=0.7)
+            if k < 5:
+                LT.write(b, "ΑΒΓΔΕ"[k], c0 + 0.07, z + (hi - lo) / 10 - 0.015, 0.03, d1, part="red_paint", stage=0.7)
+        b.lathe(t((c0 + c1) / 2), t((d0 + d1) / 2), t(1.68), [(t(0.0), 0), (t(0.05), 0), (t(0.03), t(0.06)), (t(0.0), t(0.1))],
+                "gilt_bronze", sides=12, stage=0.95)  # a gilt cone on its cap
+    # What moves (the work loop): the vessel's water, the float, its rod and pointer (group 2) rise with the level;
+    # the siphon's outflow (group 3) runs only while it empties the vessel.
+    lo = LEVELS[0]
+    b.loop = 2 if b.detail else None
+    b.lathe(t(vx), t(vy), t(lo - 0.004), [(t(0.0), 0), (t(VESSEL_R - 0.002), 0), (t(VESSEL_R - 0.002), t(0.004)), (t(0.0), t(0.004))],
+            "water", sides=sides, stage=0.95)
+    if b.detail:
+        fx, fy = FLOAT
+        b.lathe(t(fx), t(fy), t(lo - 0.012), [(t(0.0), 0), (t(0.05), 0), (t(0.05), t(0.03)), (t(0.0), t(0.03))], "wood",
+                sides=16, stage=0.95, tint=0.6)  # the float
+        top = lo + ROD
+        b.tube_path(_T([(fx, fy, lo + 0.015), (fx, fy, top)]), t(0.006), "bronze", sides=6, stage=0.95, tint=0.5)
+        tip = (c0 - 0.03, d1 - 0.01, top)
+        b.tube_path(_T([(fx, fy, top), (tip[0] - 0.04, tip[1], top)]), t(0.006), "bronze", sides=6, stage=0.95, tint=0.5)
+        import bo_sculpt as K
+        K.revolve(b, (tip[0] - 0.045, tip[1], top), (1.0, 0.0, 0.0), [(0.0, 0.0), (0.016, 0.0), (0.0, 0.045)], "gilt_bronze",
+                  sides=8, stage=0.96)  # the pointer's gilt arrow head
+        b.loop = 3
+        _stream(b, (BASIN[0], BASIN[1] - 0.02, OUTLET - 0.004), (0.0, 0.0, -1.2), 0.092, SIPHON_R * 0.9, n=4)  # the outflow
+    b.loop = None
+
+
+def clock_pose(time, period):
+    """The water clock's groups at `time` of the loop: the level (group 2) and the siphon's outflow (group 3)."""
+    from mathutils import Matrix, Vector
+    levels, share, _total = clock_levels(int(round(period * 24)))
+    f = (time % period) / period
+    k = f * len(levels)
+    i = int(k) % len(levels)
+    lv = levels[i] + (levels[(i + 1) % len(levels)] - levels[i]) * (k - int(k))
+    out = {2: Matrix.Translation(Vector((0.0, 0.0, t(lv - LEVELS[0]))))}
+    if f > share:  # the siphon runs
+        out[3] = Matrix.Identity(4)
+    else:  # shrunk to a point at the outlet: no water
+        o = Vector((t(BASIN[0]), -t(BASIN[1] - 0.02), t(OUTLET)))
+        out[3] = Matrix.Translation(o) @ Matrix.Scale(0.001, 4) @ Matrix.Translation(-o)
+    return out
 
 
 def build(b, rng, story_name, room):
@@ -320,6 +482,9 @@ def build(b, rng, story_name, room):
     def pose(time):
         f = (time % PERIOD) / PERIOD
         a = 2 * math.pi * f  # one turn about the fixed leg: the circle drawn
-        return {1: Matrix.Translation(pivot) @ Matrix.Rotation(a, 4, "Z") @ Matrix.Translation(-pivot)}
+        out = {1: Matrix.Translation(pivot) @ Matrix.Rotation(a, 4, "Z") @ Matrix.Translation(-pivot)}
+        if story_name == "klepsydra":
+            out.update(clock_pose(time, PERIOD))
+        return out
     b.loop_anim = (PERIOD, pose)
-    b.loop_allow = ("sand table",)
+    b.loop_allow = ("sand table", "clock vessel", "clock basin") if story_name == "klepsydra" else ("sand table",)

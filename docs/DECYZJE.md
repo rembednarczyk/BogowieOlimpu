@@ -116,6 +116,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-03: Zegar wodny kolegium
+- Polecenie właściciela: „Popraw zegar wodny, niech będzie animowany i miał sens od strony fizyki. Niech będzie też ładniejszy”.
+- Decyzja: historia `klepsydra` jako zegar wpływowy Ktesibiosa (Witruwiusz IX.8, kształty nasze): zbiornik ze stałym poziomem dzięki rurce przelewowej, stały strumień z dyszy po paraboli rzutu, naczynie pomiarowe z pływakiem i wskazówką przy kolumnie godzin, lewar opróżniający naczynie do misy. Poziomy liczone z fizyki (`clock_levels`: wypływ a·√(2gH), opróżnianie lewarem z wypływem Torricellego), pętla 8 s pokazuje cykl ok. 13 min z zachowanym udziałem napełniania i opróżniania (STYL-BUDOWLI rozdz. 55 pkt 6). Naczynia z czarnego marmuru i alabastru ze złotymi obręczami (brąz w palecie wyglądał jak drewniana beczka).
+- Odrzucone: klepsydra wypływowa sądów ateńskich (dzban z otworem): poziom w niej opada nierówno, a bez pływaka i wskazówki pętla pokazuje mniej.
+- Nie sprawdzono: wyglądu na telefonie.
+
 ### 2026-12-03: Kolegium
 - Polecenie właściciela: „zostawiamy, kolejny budynek” (po faktorii lądowej); wybór Claude: kolegium (College, Z:85-86), pierwszy budynek kultury z kolejnego wiersza inwentarza (`docs/ASSETY.md`), w grze był tylko kolorowy klocek.
 - Decyzja: sala z niebieskoszarego ciosu pod dachówką łupkową, portyk z czterema kolumnami jońskimi między antami; na dziedzińcu eksedra i taca z piaskiem, w której brązowy cyrkiel kreśli okrąg w pętli (8 s); drzwi do drogi; trzy historie w narożniku od kamery: ołtarzyk Ateny, zwoje, klepsydra (STYL-BUDOWLI rozdz. 55). Dwa nowe materiały: `papyrus` i `sand` (materiał według rzeczy, rozdz. 3 pkt 12a).
