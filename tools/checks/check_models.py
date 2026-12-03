@@ -26,7 +26,8 @@ TRIS_PER_TILE = {0: 30000, 1: 1250}
 # Coast buildings whose model reaches over the water on its north side (the water side, core placement.cpp
 # place_on_coast: that row is always water) and down to the water's face (boot.gd: water tiles 0.3 m under the
 # ground): how far north and how far down, in tiles (2 m). The fishery's jetty and its moored boat (STYL ch. 25).
-WATER_SIDE = {"fishery": (0.8, 0.25), "urchin_quay": (0.5, 0.25), "trireme_wharf": (0.625, 0.25), "frigate_wharf": (0.625, 0.25)}  # the urchin quay: its steps and rinsing basket
+WATER_SIDE = {"fishery": (0.8, 0.25), "urchin_quay": (0.5, 0.25), "trireme_wharf": (0.625, 0.25), "frigate_wharf": (0.625, 0.25),  # the urchin quay: its steps and rinsing basket
+              "water_crossing": (0.0, 0.25)}  # its piles and piers down to the water's bed (bo_crossing.py)
 
 
 def glb_json(path):
@@ -59,7 +60,9 @@ def parts_used(path, names, size):
     return used
 
 
-def footprint(root, building):
+def footprint(root, building, entry=None):
+    if building == "water_crossing":  # 1 x its length, one model per length (tools/blender/bo_crossing.py)
+        return tuple(entry["footprint"])
     if building == "common_housing":
         return 2, 2
     if building == "horse_ranch_enclosure":  # the ranch's 3x3 enclosure, its own model (tools/blender/bo_ranch.py)
@@ -119,7 +122,7 @@ def main():
             errors.append(f"{name}: {tris} triangles > {budget} for LOD{lod} ({fw}x{fh} tiles)")
         if "building" not in entry:
             continue
-        w, h = footprint(root, entry["building"])
+        w, h = footprint(root, entry["building"], entry)
         acc = g["accessors"][attrs["POSITION"]]
         lo, hi = acc["min"], acc["max"]
         north, down = WATER_SIDE.get(entry["building"], (0.0, 0.0))

@@ -692,6 +692,16 @@ class Builder:
         self._tag(faces, part, stage, plaster, loose, STILL, (0, 0), tint)
         return faces
 
+    def hexa(self, corners, part, stage=WALLS, tint=0.5):
+        """A six-sided block through eight corners (tiles, y grows south), in obox's order: the bottom four then
+        the top four, each (y-, x-), (y-, x+), (y+, x-), (y+, x+). Its faces follow a curve where boxes would step
+        (a bridge's deck and its arch, bo_crossing.py)."""
+        verts = [self.bm.verts.new((x, -y, z)) for x, y, z in corners]
+        idx = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+        faces = [self.bm.faces.new([verts[i] for i in q]) for q in idx]
+        self._tag(faces, part, stage, False, False, STILL, (0, 0), tint)
+        return faces
+
     def half_tube(self, start, end, radius, up, part, sides=4, stage=ROOF, tint=0.5, two_sided=False):
         """A half cylinder from `start` to `end` (tiles), its round side towards `up` (a cover tile)."""
         import mathutils

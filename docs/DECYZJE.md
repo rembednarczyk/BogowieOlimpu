@@ -116,6 +116,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-03: Przeprawa
+- Polecenie właściciela: „Ok, lecimy następny budynek”, wybór: przeprawa (rekomendacja; Water Crossing, Z:101-102).
+- Decyzja: model na każdą długość 1-8 kafli; do 3 kafli mała przeprawa (kładka z desek na palach, pomost na wysokości gruntu), od 4 kafli duża (kamienny most z 2-4 łukami i garbem do 2 m, pod którym przepływają statki); próg 3/4 kafli jako [ZAŁOŻENIE, L-097], bo referencja podaje tylko „wąska woda daje małą”. Gra podnosi pieszych na garbie tą samą krzywą (`boot.gd` `crossing_height`) i nie maluje koloru drogi na wodzie pod modelem (STYL-BUDOWLI rozdz. 51). Bez historii, pętli i ruiny (brak pracowników i ryzyk).
+- Odrzucone: model złożony w grze z odcinków (przyczółek, przęsło, środek) zamiast 8 modeli (szwy między odcinkami, łuki nie dopasowują się do długości); płaski most na wysokości gruntu także dla dużej przeprawy (statki „przepływałyby” przez pomost); próg według statków z modułu D (rdzeń jeszcze nie decyduje o rodzaju).
+- Nie sprawdzono: przeprawy postawionej przez gracza w mieście demo (zrzut z widoku pokazowego, testy na danych ręcznych); statku pod mostem; wyglądu na telefonie.
+
 ### 2026-12-03: Urząd podatkowy
 - Polecenie właściciela: „Ok, lecimy następny budynek” (kolejny budynek administracji po pałacu: Tax Office, Z:96).
 - Decyzja: mały dom urzędowy z niebieskoszarego ciosu pod łupkową dachówką, frontem jak świątynka in antis (dwie kolumny jońskie z porządku pałacu, belka z meandrem, brązowa moneta we frontonie, złocone akroteria); w pętli pracy waga belkowa ważąca monety, obok otwarta skrzynia; historie: liczydło, tablice, ołtarzyk Plutona z rogiem obfitości (STYL-BUDOWLI rozdz. 50). Kolumna jońska pałacu skaluje profile z promieniem; jej poduszki wolut z marmuru zamiast kory (błąd z `b.log`), pałac wyeksportowany ponownie.

@@ -63,6 +63,7 @@ var touches := {}  # finger index -> position, for the pinch zoom
 var tick_accumulator := 0.0
 var tiles := MultiMeshInstance3D.new()
 var building_nodes := {}  # id -> Node3D
+var crossing_tiles := {}  # Vector2i -> the water crossing with a model over it: [id, its first tile, its length, along x]
 var sheep_models := {}  # a sheep's id -> its model (MeshInstance3D): it strolls and grazes about its tile (sheep_pose)
 var stroll_time := 0.0  # seconds of the sheep's strolling (presentation only, not the simulation's time)
 # Building models (docs/ASSETY.md, tools/blender/models.py): one mesh per model, one shared material; a building
@@ -379,6 +380,9 @@ func _handle_events(events: Array) -> void:
 			"building_placed":
 				_add_building(e)
 			"building_removed":
+				for at in crossing_tiles.keys():
+					if crossing_tiles[at][0] == int(e["id"]):
+						crossing_tiles.erase(at)
 				if building_nodes.has(e["id"]):
 					building_nodes[e["id"]].queue_free()
 					building_nodes.erase(e["id"])
@@ -546,8 +550,9 @@ func _rebuild_tiles() -> void:
 			var height: float = -0.05 + 0.5 * float(t["elevation"])
 			if t["terrain"] == "water":
 				height = -0.2
-			if t["road"]:
-				# A roadblock is a model on the road (_update_roadblocks); the flat colour only where it has none.
+			if t["road"] and not (t["terrain"] == "water" and crossing_tiles.has(Vector2i(x, y))):
+				# The water under a crossing's model stays water. A roadblock is a model on the road
+				# (_update_roadblocks); the flat colour only where it has none.
 				color = ROADBLOCK_COLOR if t["roadblock"] and _model("roadblock") == null else ROAD_COLOR
 			var i := y * w + x
 			var slope := tile_slope(int(t.get("ramp", 0)))
@@ -667,6 +672,12 @@ var roadblock_falls := {}  # tile index -> seconds since its roadblock fell
 func _add_building(e: Dictionary) -> void:
 	# One box per building; boulevards and avenues get a box per ornament tile (the road between stays visible).
 	var node := Node3D.new()
+	if e["building_type"] == "water_crossing" and _model("water_crossing_1") != null:  # its model by its length
+		var along_x: bool = int(e["width"]) > int(e["height"])
+		var span: int = maxi(int(e["width"]), int(e["height"]))
+		for i in span:
+			var at := Vector2i(int(e["x"]) + (i if along_x else 0), int(e["y"]) + (0 if along_x else i))
+			crossing_tiles[at] = [int(e["id"]), Vector2i(int(e["x"]), int(e["y"])), span, along_x]
 	var bw: float = e["width"]
 	var bh: float = e["height"]
 	var height: float = FLAT_BUILDINGS.get(e["building_type"], 0.6 + 0.3 * bw)
@@ -998,6 +1009,9 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 	elif e["building_type"] == "palace":
 		turn = palace_turn(int(e.get("rotation", 0)))
 		basis = Basis(Vector3.UP, turn * PI / 2.0)
+	elif e["building_type"] == "water_crossing":  # built north-south; a quarter turn when it runs east-west
+		turn = 1 if w > h else 0
+		basis = Basis(Vector3.UP, turn * PI / 2.0)
 	mi.set_meta("turn", turn)
 	if e["building_type"] in ["sheep", "goat", "cattle"]:  # it strolls about its tile (_process, sheep_pose)
 		mi.set_meta("centre", centre)
@@ -1024,6 +1038,26 @@ static func boat_heading(dir: int) -> float:
 # Her sail's build after she sets out: 0.9 furled, 1 set; its 5 strips (stages 0.91 ... 0.99) come one by one.
 static func sail_build(seconds: float) -> float:
 	return 0.9 + 0.1 * clampf(seconds / SAIL_UNFURL_S, 0.0, 1.0)
+
+# The deck of a water crossing (tools/blender/bo_crossing.py deck_z, docs/STYL-BUDOWLI.md ch. 51): the small one
+# (up to CROSSING_SMALL_MAX tiles) lies at the ground, the large rises in a hump over its middle, a sixth of its
+# length and at most 1 tile (2 m); `s` tiles from its first end, the height in tiles. Walkers on it go up and down.
+const CROSSING_SMALL_MAX := 3
+const CROSSING_HUMP := 0.75
+
+static func crossing_deck(span: int, s: float) -> float:
+	if span <= CROSSING_SMALL_MAX:
+		return 0.0
+	var top := minf(0.16 * span, 1.0)
+	return top * pow(sin(PI * clampf(s / float(span), 0.0, 1.0)), CROSSING_HUMP)
+
+# How high a walker at `p` (tiles) stands on a crossing's deck: 0 off every crossing.
+func crossing_height(p: Vector2) -> float:
+	var c: Array = crossing_tiles.get(Vector2i(floori(p.x), floori(p.y)), [])
+	if c.is_empty():
+		return 0.0
+	var first: Vector2i = c[1]
+	return crossing_deck(int(c[2]), (p.x - first.x) if c[3] else (p.y - first.y))
 
 static func water_turn(rotation: int) -> int:
 	return (4 - rotation) % 4
@@ -1366,6 +1400,11 @@ static func building_story(type: String, id: int) -> String:
 func _model_name(type: String, house_level: int, id: int = 0, bull := false) -> String:
 	if bull and type == "cattle" and _model("cattle_bull") != null:  # the corral's bull (gdext `bull`, ch. 34)
 		return "cattle_bull"
+	if type == "water_crossing":  # one model per length (tools/blender/bo_crossing.py)
+		for c in crossing_tiles.values():
+			if c[0] == id:
+				return "water_crossing_%d" % c[2]
+		return "water_crossing_1"
 	if type != "common_housing":
 		var story := building_story(type, id)
 		return type + "_" + story if story != "" and _model(type + "_" + story) != null else type
@@ -1749,7 +1788,7 @@ func _sync_walkers() -> void:
 				var since := (Time.get_ticks_msec() - int(node.get_meta("boat"))) / 1000.0
 				node.set_instance_shader_parameter("build", sail_build(since))
 			continue
-		node.position = Vector3(p.x, 0.35, p.y)
+		node.position = Vector3(p.x, 0.35 + crossing_height(p), p.y)
 
 func _build_environment() -> void:
 	var sun := DirectionalLight3D.new()

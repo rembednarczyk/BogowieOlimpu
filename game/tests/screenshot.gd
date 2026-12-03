@@ -387,6 +387,49 @@ func _build_view() -> void:
 			node.cam_target = Vector3(8.0, 0, 45.0)
 			node.cam.size = 18.0
 			node._place_camera()
+	elif build_view == 50:  # water crossings (tools/blender/bo_crossing.py, docs/STYL-BUDOWLI.md ch. 51): 1, 2 and 3 tiles
+		# (small, timber), 4, 6 and 8 (large, stone arches) over a patch of water from a bank in the north, each landing
+		# on a tongue of land; their far views in a second row. All raised by the water's depth (0.15), as view 46.
+		node.ui.visible = false
+		var spans := [1, 2, 3, 4, 6, 8]
+		for row in 2:
+			var z0 := 40.0 + row * 9.5
+			var pool := MeshInstance3D.new()
+			var pool_box := BoxMesh.new()
+			pool_box.size = Vector3(9.5, 0.1, 8.0)
+			var pool_mat := StandardMaterial3D.new()
+			pool_mat.albedo_color = node.TERRAIN_COLORS["water"]
+			pool_box.material = pool_mat
+			pool.mesh = pool_box
+			pool.position = Vector3(4.75, -0.04, z0 + 4.0)
+			node.add_child(pool)
+			var grass_mat := StandardMaterial3D.new()
+			grass_mat.albedo_color = Color(0.68, 0.78, 0.42)  # as the lit ground reads
+			var banks := [[4.75, 9.5, z0 - 0.6, 1.2]]  # x centre, width, z centre, depth
+			for i in spans.size():
+				var x := 0.5 + i * 1.5
+				banks.append([x + 0.5, 1.1, z0 + spans[i] + (8.0 - spans[i]) / 2.0 + 0.1, 8.0 - spans[i] + 0.2])
+				var cname: String = "water_crossing_%d%s" % [spans[i], ["", "_lod1"][row]]
+				var cm := MeshInstance3D.new()
+				cm.mesh = node._model(cname)
+				cm.material_override = node._model_material("water_crossing_%d" % spans[i])
+				cm.position = Vector3(x, 0.15, z0)
+				node.add_child(cm)
+				node._set_look(cm, {"age_days": 40, "type": "water_crossing"})
+			for bk in banks:
+				if bk[3] <= 0.25:
+					continue
+				var bank := MeshInstance3D.new()
+				var bank_box := BoxMesh.new()
+				bank_box.size = Vector3(bk[1], 0.2, bk[3])
+				bank_box.material = grass_mat
+				bank.mesh = bank_box
+				bank.position = Vector3(bk[0], 0.05, bk[2])
+				node.add_child(bank)
+		if zoom == 0.0:
+			node.cam_target = Vector3(5.0, 0, 48.0)
+			node.cam.size = 17.0
+			node._place_camera()
 	elif build_view == 49:  # tax offices (tools/blender/bo_tax.py, docs/STYL-BUDOWLI.md ch. 50): the three stories at
 		# work (the balance swinging), their far views and ruins
 		node.ui.visible = false

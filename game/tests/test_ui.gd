@@ -735,6 +735,23 @@ func _process(_d: float) -> bool:
 			"tax office model, far view and ruin: " + txname)
 		check(game._model_material(txname).get_shader_parameter("loop_len") == 96, "the balance swings in 96 frames: " + txname)
 	check("tax_office" in game.DOOR_TO_ROAD, "the tax office's door looks at the road")
+	# The water crossing (ch. 51): a model and a far view per length 1-8, no ruin (no risks); its name by its length,
+	# turned a quarter when it runs east-west; the large one's deck (bo_crossing.py deck_z) lifts the walkers on it.
+	for span in range(1, 9):
+		var xcname := "water_crossing_%d" % span
+		check(game._model(xcname) != null and game._model(xcname + "_lod1") != null and game._model(xcname + "_ruin") == null,
+			"water crossing model and far view, no ruin: " + xcname)
+	check(game.crossing_deck(3, 1.5) == 0.0 and game.crossing_deck(1, 0.5) == 0.0, "the small crossing lies at the ground")
+	check(game.crossing_deck(8, 0.0) == 0.0 and absf(game.crossing_deck(8, 4.0) - 1.0) < 1e-6
+		and game.crossing_deck(8, 8.0) < 1e-6, "the large crossing: 0 at its ends, 1 tile (2 m) over its middle")
+	check(absf(game.crossing_deck(6, 1.5) - 0.7403) < 1e-3, "the deck's curve as the model's (deck_z(6, 3 m) = 1.48 m)")
+	game.crossing_tiles[Vector2i(70, 5)] = [987654, Vector2i(70, 5), 6, true]
+	game.crossing_tiles[Vector2i(71, 5)] = [987654, Vector2i(70, 5), 6, true]
+	check(game._model_name("water_crossing", 0, 987654) == "water_crossing_6", "the crossing's model by its length")
+	check(absf(game.crossing_height(Vector2(71.5, 5.5)) - game.crossing_deck(6, 1.5)) < 1e-6
+		and game.crossing_height(Vector2(69.5, 5.5)) == 0.0, "a walker on the crossing stands on its deck, off it on the ground")
+	game.crossing_tiles.erase(Vector2i(70, 5))
+	game.crossing_tiles.erase(Vector2i(71, 5))
 	# The mint (ch. 38): stories, far views, ruins, the hammer's loop; the silver baskets, the flans at 200 units.
 	for story in game.BUILDING_STORIES["mint"]:
 		var mtname: String = "mint_" + story

@@ -6946,6 +6946,198 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, strażnica: wieża z niebieskoszarego kamienia z galerią pod dachówką łupkową, proporzec na maszcie w pętli pracy, ława przy drzwiach; historia: ognisko straży: żelazny kosz z żarem na trójnogu, sąg drewna"
  },
+ "water_crossing_1.glb": {
+  "building": "water_crossing",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "przeprawa przez 1 kafel wody, mała: kładka z desek na palach, pomost na wysokości gruntu, poręcz z żerdzi na słupkach, kamienne progi na obu końcach"
+ },
+ "water_crossing_1_lod1.glb": {
+  "building": "water_crossing",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "przeprawa przez 1 kafel wody, mała: kładka z desek na palach, pomost na wysokości gruntu, poręcz z żerdzi na słupkach, kamienne progi na obu końcach"
+ },
+ "water_crossing_2.glb": {
+  "building": "water_crossing",
+  "footprint": [
+   1,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "przeprawa przez 2 kafle wody, mała: kładka z desek na palach, pomost na wysokości gruntu, poręcz z żerdzi na słupkach, kamienne progi na obu końcach"
+ },
+ "water_crossing_2_lod1.glb": {
+  "building": "water_crossing",
+  "footprint": [
+   1,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "przeprawa przez 2 kafle wody, mała: kładka z desek na palach, pomost na wysokości gruntu, poręcz z żerdzi na słupkach, kamienne progi na obu końcach"
+ },
+ "water_crossing_3.glb": {
+  "building": "water_crossing",
+  "footprint": [
+   1,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "przeprawa przez 3 kafle wody, mała: kładka z desek na palach, pomost na wysokości gruntu, poręcz z żerdzi na słupkach, kamienne progi na obu końcach"
+ },
+ "water_crossing_3_lod1.glb": {
+  "building": "water_crossing",
+  "footprint": [
+   1,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "przeprawa przez 3 kafle wody, mała: kładka z desek na palach, pomost na wysokości gruntu, poręcz z żerdzi na słupkach, kamienne progi na obu końcach"
+ },
+ "water_crossing_4.glb": {
+  "building": "water_crossing",
+  "footprint": [
+   1,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "przeprawa przez 4 kafle wody, duża: kamienny most z 2 łukami na filarach z cokołem, pomost wznoszący się garbem nad środek, bruk, attyki z gzymsem, słupki na końcach"
+ },
+ "water_crossing_4_lod1.glb": {
+  "building": "water_crossing",
+  "footprint": [
+   1,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "przeprawa przez 4 kafle wody, duża: kamienny most z 2 łukami na filarach z cokołem, pomost wznoszący się garbem nad środek, bruk, attyki z gzymsem, słupki na końcach"
+ },
+ "water_crossing_5.glb": {
+  "building": "water_crossing",
+  "footprint": [
+   1,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "przeprawa przez 5 kafli wody, duża: kamienny most z 2 łukami na filarach z cokołem, pomost wznoszący się garbem nad środek, bruk, attyki z gzymsem, słupki na końcach"
+ },
+ "water_crossing_5_lod1.glb": {
+  "building": "water_crossing",
+  "footprint": [
+   1,
+   5
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "przeprawa przez 5 kafli wody, duża: kamienny most z 2 łukami na filarach z cokołem, pomost wznoszący się garbem nad środek, bruk, attyki z gzymsem, słupki na końcach"
+ },
+ "water_crossing_6.glb": {
+  "building": "water_crossing",
+  "footprint": [
+   1,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "przeprawa przez 6 kafli wody, duża: kamienny most z 3 łukami na filarach z cokołem, pomost wznoszący się garbem nad środek, bruk, attyki z gzymsem, słupki na końcach"
+ },
+ "water_crossing_6_lod1.glb": {
+  "building": "water_crossing",
+  "footprint": [
+   1,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "przeprawa przez 6 kafli wody, duża: kamienny most z 3 łukami na filarach z cokołem, pomost wznoszący się garbem nad środek, bruk, attyki z gzymsem, słupki na końcach"
+ },
+ "water_crossing_7.glb": {
+  "building": "water_crossing",
+  "footprint": [
+   1,
+   7
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "przeprawa przez 7 kafli wody, duża: kamienny most z 3 łukami na filarach z cokołem, pomost wznoszący się garbem nad środek, bruk, attyki z gzymsem, słupki na końcach"
+ },
+ "water_crossing_7_lod1.glb": {
+  "building": "water_crossing",
+  "footprint": [
+   1,
+   7
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "przeprawa przez 7 kafli wody, duża: kamienny most z 3 łukami na filarach z cokołem, pomost wznoszący się garbem nad środek, bruk, attyki z gzymsem, słupki na końcach"
+ },
+ "water_crossing_8.glb": {
+  "building": "water_crossing",
+  "footprint": [
+   1,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "przeprawa przez 8 kafli wody, duża: kamienny most z 4 łukami na filarach z cokołem, pomost wznoszący się garbem nad środek, bruk, attyki z gzymsem, słupki na końcach"
+ },
+ "water_crossing_8_lod1.glb": {
+  "building": "water_crossing",
+  "footprint": [
+   1,
+   8
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "przeprawa przez 8 kafli wody, duża: kamienny most z 4 łukami na filarach z cokołem, pomost wznoszący się garbem nad środek, bruk, attyki z gzymsem, słupki na końcach"
+ },
  "wheat_farm_old.glb": {
   "building": "wheat_farm",
   "footprint": [
