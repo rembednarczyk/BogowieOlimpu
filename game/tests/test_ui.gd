@@ -788,10 +788,9 @@ func _process(_d: float) -> bool:
 			"gymnasium model, far view and ruin: " + gyname)
 		check(game._model_material(gyname).get_shader_parameter("loop_len") == 192, "the sack swings in 192 frames: " + gyname)
 	check("gymnasium" in game.DOOR_TO_ROAD, "the gymnasium's door looks at the road")
-	# The drama school (ch. 58), a small theatre: three stories (the altar, the masks, the crane with its rope for an
-	# actor), each with its far view and ruin; the periaktoi turn in 192 frames;
+	# The drama school (ch. 58): three stories, each with its far view and ruin; the periaktoi turn in 192 frames;
 	# its door to the road.
-	check(game.BUILDING_STORIES["drama_school"] == ["dionysus", "masks", "mechane"], "the drama school's three stories")
+	check(game.BUILDING_STORIES["drama_school"] == ["dionysus", "masks", "choregic"], "the drama school's three stories")
 	for story in game.BUILDING_STORIES["drama_school"]:
 		var drname: String = "drama_school_" + story
 		check(game._model(drname) != null and game._model(drname + "_lod1") != null and game._model(drname + "_ruin") != null,

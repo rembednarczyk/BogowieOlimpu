@@ -1391,7 +1391,7 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"refinery": ["trident", "scales", "shell"], "horse_ranch": ["poseidon", "chariot", "harness"],
 	"chariot_factory": ["prize", "wheels", "yokes"], "trireme_wharf": ["anchors", "altar", "sail"], "frigate_wharf": ["beacon", "shrine", "figurehead"], "palace": ["founder", "city", "patron"],
 	"tax_office": ["abacus", "boards", "plouton"], "pier": ["hermes", "amphorae", "measures"],
-	"trading_post": ["horse", "rugs", "kerykeion"], "college": ["athena", "scrolls", "klepsydra"], "podium": ["olive", "teacher", "tripod"], "gymnasium": ["loutron", "discus", "oil"], "drama_school": ["dionysus", "masks", "mechane"], "theater": ["dionysus", "masks", "mechane"],
+	"trading_post": ["horse", "rugs", "kerykeion"], "college": ["athena", "scrolls", "klepsydra"], "podium": ["olive", "teacher", "tripod"], "gymnasium": ["loutron", "discus", "oil"], "drama_school": ["dionysus", "masks", "choregic"], "theater": ["dionysus", "masks", "mechane"],
 	"cattle": ["brown", "black", "fawn"]}  # cattle: a cow's coat by its id; the bull its own model (_model_name)
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]

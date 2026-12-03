@@ -532,7 +532,7 @@ func _build_view() -> void:
 	elif build_view == 57:  # drama schools (tools/blender/bo_drama.py, docs/STYL-BUDOWLI.md ch. 58): the three stories at
 		# work (the periaktoi at three moments of their turn), their far views and ruins
 		node.ui.visible = false
-		var gstories := ["dionysus", "masks", "mechane"]
+		var gstories := ["dionysus", "masks", "choregic"]
 		for i in gstories.size():
 			for row in 3:
 				var gname: String = "drama_school_" + gstories[i] + ["", "_lod1", "_ruin"][row]

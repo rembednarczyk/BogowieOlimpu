@@ -128,6 +128,11 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Odrzucone: eksedra jako pełny półkrąg przed areną (pierwsza próba): wschodnia ściana zasłaniała z kamery wnętrze i kolumny.
 - Nie sprawdzono: gimnazjon postawiony przez gracza w mieście demo; wygląd na telefonie.
 
+### 2026-12-03: Szkoła dramatu wraca do pierwszej wersji
+- Polecenie właściciela: „szkole przywrócić ten poprzedni wygląd” (z decyzją o teatrze, wpis niżej).
+- Decyzja: `bo_drama.py`, modele `drama_school*`, ich wpisy w `provenance.json` i rozdz. 58 wracają do commita f7c9ef8 (sala na cokole, scena z desek, dwa periakty, historie: ołtarz Dionizosa, maski, pomnik chorega); amfiteatr żyje dalej jako teatr. `bo_theater.py` bierze ze szkoły tylko funkcję maski.
+- Nie sprawdzono: wygląd na telefonie (jak przy pierwszej wersji).
+
 ### 2026-12-03: Teatr z amfiteatru szkoły dramatu
 - Polecenie właściciela: „Model szkoły jest idealny - zastanawiam się, czy nie przenieść jej w całości na teatr, a szkole przywrócić ten poprzedni wygląd”; po rekomendacji Claude: „Tak, rób w tej kolejności i tak jak napisałeś”.
 - Decyzja: teatr (5×5, `bo_theater.py`) to amfiteatr szkoły powiększony do 10 × 10 m: skene 6,5 m z trojgiem drzwi, proskenion z 15 kolumienkami, orchestra o promieniu 1,6 m, widownia w dwóch piętrach z obejściem (4 + 3 rzędy, 3 i 4 przejścia), dwa cyprysy; te same historie (ołtarz, maski, żuraw z hakiem na aktora). Szkoła dramatu wraca do wersji z commita f7c9ef8 (osobna zmiana) (STYL-BUDOWLI rozdz. 59).
