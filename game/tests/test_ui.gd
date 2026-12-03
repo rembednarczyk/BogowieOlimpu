@@ -728,6 +728,13 @@ func _process(_d: float) -> bool:
 	check(game.sculpture_slots(4, 0) == Vector4(bz_u + 4, 0, 0, 0), "four loads of bronze, no statue waiting")
 	check(game.sculpture_slots(1, 5) == Vector4((bz_u + 1) | ((sc_u + 2) << 8), 0, 0, 0), "two statues shown at most")
 	check("sculpture_studio" in game.DOOR_TO_ROAD, "the sculpture studio faces the road")
+	# The tax office (ch. 50): stories, far views, ruins, the balance's loop, its door to the road.
+	for story in game.BUILDING_STORIES["tax_office"]:
+		var txname: String = "tax_office_" + story
+		check(game._model(txname) != null and game._model(txname + "_lod1") != null and game._model(txname + "_ruin") != null,
+			"tax office model, far view and ruin: " + txname)
+		check(game._model_material(txname).get_shader_parameter("loop_len") == 96, "the balance swings in 96 frames: " + txname)
+	check("tax_office" in game.DOOR_TO_ROAD, "the tax office's door looks at the road")
 	# The mint (ch. 38): stories, far views, ruins, the hammer's loop; the silver baskets, the flans at 200 units.
 	for story in game.BUILDING_STORIES["mint"]:
 		var mtname: String = "mint_" + story

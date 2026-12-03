@@ -116,6 +116,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-03: Urząd podatkowy
+- Polecenie właściciela: „Ok, lecimy następny budynek” (kolejny budynek administracji po pałacu: Tax Office, Z:96).
+- Decyzja: mały dom urzędowy z niebieskoszarego ciosu pod łupkową dachówką, frontem jak świątynka in antis (dwie kolumny jońskie z porządku pałacu, belka z meandrem, brązowa moneta we frontonie, złocone akroteria); w pętli pracy waga belkowa ważąca monety, obok otwarta skrzynia; historie: liczydło, tablice, ołtarzyk Plutona z rogiem obfitości (STYL-BUDOWLI rozdz. 50). Kolumna jońska pałacu skaluje profile z promieniem; jej poduszki wolut z marmuru zamiast kory (błąd z `b.log`), pałac wyeksportowany ponownie.
+- Odrzucone: kolumny doryckie (ma je mennica; jońskie wiążą urząd z pałacem); poborcy przy pracy jako postacie w modelu (postacie to spacerujący, rozdz. 15); ołtarzyk Hadesa z dwuzębem (jest już w mennicy).
+- Nie sprawdzono: urzędu w mieście demo; wyglądu na telefonie.
+
 ### 2026-12-03: Pałac
 - Polecenie właściciela: „Robimy pałac. Zrób z przytupem”.
 - Decyzja: sala główna z niebieskoszarego ciosu na trzystopniowym podium, portyk joński o sześciu kolumnach pod frontonem z błękitnym tympanonem, dwa pawilony z frontonami połączone loggiami z tarasem, złote dachy i złocone akroteria; dziedziniec z rozetą z kolorowych kamieni; cztery maszty z proporcami łopoczącymi w pętli (pałac nie ma pracowników, więc pętla działa zawsze) i cztery latarnie ze złoconymi kulami; historie: fundator, miasto, mecenas (STYL-BUDOWLI rozdz. 49). Dach złoty według rozdz. 8 pkt 1 (złoto dachów głównych budynków), choć tabela rozdz. 2 daje administracji łupek: pałac jest punktem orientacyjnym miasta i ma się wyróżniać. Nowy materiał `gilt_bronze` (paleta 110). Dwie orientacje (`boot.gd` `palace_turn`: obrót nieparzysty to front na wschód). Krzywizna ręczna pałacu zmniejszona (`b.wonk = 0.25`), bo na 9 polach rozjeżdżała widok z bliska i z daleka.

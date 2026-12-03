@@ -387,6 +387,24 @@ func _build_view() -> void:
 			node.cam_target = Vector3(8.0, 0, 45.0)
 			node.cam.size = 18.0
 			node._place_camera()
+	elif build_view == 49:  # tax offices (tools/blender/bo_tax.py, docs/STYL-BUDOWLI.md ch. 50): the three stories at
+		# work (the balance swinging), their far views and ruins
+		node.ui.visible = false
+		var tstories := ["abacus", "boards", "plouton"]
+		for i in tstories.size():
+			for row in 3:
+				var tname: String = "tax_office_" + tstories[i] + ["", "_lod1", "_ruin"][row]
+				var tm := MeshInstance3D.new()
+				tm.mesh = node._model(tname)
+				tm.material_override = node._ruin_material(tname) if row == 2 else node._model_material("tax_office_" + tstories[i])
+				tm.position = Vector3(1 + i * 3.0, 0, 40 + row * 3.0)
+				node.add_child(tm)
+				node._set_look(tm, {"age_days": 40, "type": "tax_office", "workers": 8})
+				tm.set_instance_shader_parameter("loop_at", [0.3, 1.1, 1.9][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(5.0, 0, 44.0)
+			node.cam.size = 11.0
+			node._place_camera()
 	elif build_view == 48:  # the palace (tools/blender/bo_palace.py, docs/STYL-BUDOWLI.md ch. 49): the three stories
 		# (founder, city, patron) with their pennants flying; the far view, the ruin and the palace turned 6x9 (front east)
 		node.ui.visible = false
