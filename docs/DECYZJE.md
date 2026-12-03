@@ -122,6 +122,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Odrzucone: bieżnia (dromos ma ok. 180 m, na 6 m nie ma czytelnej skali); herma Hermesa lub Heraklesa (głowa wymaga osobnej rzeźby).
 - Nie sprawdzono: gimnazjon postawiony przez gracza w mieście demo; wygląd na telefonie.
 
+### 2026-12-03: Gimnazjon jako arena z eksedrą
+- Polecenie właściciela: „Chciałbym, żebyś go przerobił bardziej na arenę walk w okręgu a obok właśnie budynek w półokręgu i wszelkie akcesoria które już utworzyłeś”.
+- Decyzja: okrągła arena z piasku w kamiennym krawężniku pośrodku działki, od północy eksedra (półpierścień z kolumnadą dorycką, ławą wzdłuż łukowej ściany i dachem z łupka) współśrodkowa z areną i otwarta na nią; worek treningowy, kilof, cyprys, laury, bluszcz i trzy historie przeniesione (STYL-BUDOWLI rozdz. 57).
+- Odrzucone: eksedra jako pełny półkrąg przed areną (pierwsza próba): wschodnia ściana zasłaniała z kamery wnętrze i kolumny.
+- Nie sprawdzono: gimnazjon postawiony przez gracza w mieście demo; wygląd na telefonie.
+
 ### 2026-12-03: Podium
 - Polecenie właściciela: „Ok, teraz następny” (po zegarze wodnym kolegium); wybór Claude: podium (Podium, Z:85-86), para kolegium (filozofowie idą z kolegium na podium), w grze był tylko kolorowy klocek; zapisane jako brak przy kolegium.
 - Decyzja: kamienna mównica z trzech stopni bez dachu (bema), murek z meandrem i napisem ΛΟΓΟΣ, marmurowy pulpit ze zwojem; w pętli pracy zegar wypływowy, jakim mierzono czas mowy (dzban 6,4 l opróżnia się w 6 minut, strumień skraca się z opadaniem wody, hydria napełnia dzban, misa spływa do garnka); ława słuchaczy; trzy historie: święta oliwka, nauczyciel, trójnóg (STYL-BUDOWLI rozdz. 56). Front do drogi.

@@ -1733,7 +1733,7 @@ for _story, _note in _PD.STORIES.items():
 import bo_gymnasium as _GY
 
 
-@model("gymnasium", "gymnasium", "gimnazjon: przebieralnia z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami doryckimi między antami, fryz z tryglifami; na dziedzińcu plac zapaśniczy z rozluźnionego piasku w kamiennym krawężniku z kilofem i drewniana rama z workiem treningowym ze skóry, który w pętli pracy waha się jak wahadło tłumione (okres 2 s); laury w donicach, bluszcz")
+@model("gymnasium", "gymnasium", "gimnazjon: okrągła arena z rozluźnionego piasku grabionego w kręgi w kamiennym krawężniku z kilofem; od północy eksedra w półpierścieniu: łukowa ściana z niebieskoszarych ciosów z pilastrami, marmurowa ława, sześć kolumn doryckich pod łukową belką z tryglifami, dach z łupkowej dachówki; drewniana rama z workiem treningowym ze skóry, który w pętli pracy waha się jak wahadło tłumione (okres 2 s); cyprys, laury w donicach, bluszcz")
 def gymnasium(b, rng, story=None):
     _GY.build(b, rng, story or "loutron", _room)
 
