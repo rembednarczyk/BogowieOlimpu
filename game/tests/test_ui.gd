@@ -770,6 +770,15 @@ func _process(_d: float) -> bool:
 			"college model, far view and ruin: " + coname)
 		check(game._model_material(coname).get_shader_parameter("loop_len") == 192, "the compass draws in 192 frames: " + coname)
 	check("college" in game.DOOR_TO_ROAD, "the college's door looks at the road")
+	# The podium (ch. 56): three stories, each with its far view and ruin; the water clock runs in 192 frames; its
+	# front (the speaker's side) to the road.
+	check(game.BUILDING_STORIES["podium"] == ["olive", "teacher", "tripod"], "the podium's three stories")
+	for story in game.BUILDING_STORIES["podium"]:
+		var pdname: String = "podium_" + story
+		check(game._model(pdname) != null and game._model(pdname + "_lod1") != null and game._model(pdname + "_ruin") != null,
+			"podium model, far view and ruin: " + pdname)
+		check(game._model_material(pdname).get_shader_parameter("loop_len") == 192, "the water clock runs in 192 frames: " + pdname)
+	check("podium" in game.DOOR_TO_ROAD, "the podium faces the road")
 	# The water crossing (ch. 51): a model and a far view per length 1-8, no ruin (no risks); its name by its length,
 	# turned a quarter when it runs east-west; the large one's deck (bo_crossing.py deck_z) lifts the walkers on it.
 	for span in range(1, 9):

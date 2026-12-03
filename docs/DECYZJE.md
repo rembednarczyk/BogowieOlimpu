@@ -116,6 +116,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-03: Podium
+- Polecenie właściciela: „Ok, teraz następny” (po zegarze wodnym kolegium); wybór Claude: podium (Podium, Z:85-86), para kolegium (filozofowie idą z kolegium na podium), w grze był tylko kolorowy klocek; zapisane jako brak przy kolegium.
+- Decyzja: kamienna mównica z trzech stopni bez dachu (bema), murek z meandrem i napisem ΛΟΓΟΣ, marmurowy pulpit ze zwojem; w pętli pracy zegar wypływowy, jakim mierzono czas mowy (dzban 6,4 l opróżnia się w 6 minut, strumień skraca się z opadaniem wody, hydria napełnia dzban, misa spływa do garnka); ława słuchaczy; trzy historie: święta oliwka, nauczyciel, trójnóg (STYL-BUDOWLI rozdz. 56). Front do drogi.
+- Odrzucone: dach nad mównicą (bema stała pod gołym niebem; urok +3 daje zieleń i marmur); postać mówcy (budynki nie mają postaci, filozof to spacerujący); drugi zegar jak w kolegium (tu zegar wypływowy, o innej fizyce: poziom opada nierówno).
+- Nie sprawdzono: podium postawione przez gracza w mieście demo; wygląd na telefonie.
+
 ### 2026-12-03: Zegar wodny kolegium
 - Polecenie właściciela: „Popraw zegar wodny, niech będzie animowany i miał sens od strony fizyki. Niech będzie też ładniejszy”.
 - Decyzja: historia `klepsydra` jako zegar wpływowy Ktesibiosa (Witruwiusz IX.8, kształty nasze): zbiornik ze stałym poziomem dzięki rurce przelewowej, stały strumień z dyszy po paraboli rzutu, naczynie pomiarowe z pływakiem i wskazówką przy kolumnie godzin, lewar opróżniający naczynie do misy. Poziomy liczone z fizyki (`clock_levels`: wypływ a·√(2gH), opróżnianie lewarem z wypływem Torricellego), pętla 8 s pokazuje cykl ok. 13 min z zachowanym udziałem napełniania i opróżniania (STYL-BUDOWLI rozdz. 55 pkt 6). Naczynia z czarnego marmuru i alabastru ze złotymi obręczami (brąz w palecie wyglądał jak drewniana beczka).

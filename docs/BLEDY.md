@@ -26,6 +26,13 @@ Priorytet = ważność × zasięg / koszt. S1 zawsze pierwsze.
 
 ## Otwarte
 
+### B-042 [S3] Kontrola widoku z daleka nie widzi wykończenia (historie, rekwizyty)
+- Status: otwarte (znalezione 2026-12-03 przy podium; nienaprawiane w tej zmianie)
+- Miejsce i liczba wystąpień: `tools/checks/check_lod_fit.py` `load()` pomija wierzchołki z fazą budowy (R koloru) od 0,99, żeby odsiać rusztowanie (faza 1,0); wykończenie (`@D.finishing`, historie i rekwizyty) dostaje fazę 0,975-0,995, więc wszystko z fazą 0,95 i wyższą wypada z porównania widoku z daleka z widokiem z bliska. Po zmianie progu na 0,999 kontrola zgłasza 70 widoków ponad limitem 0,45 m² (najgorszy `infirmary_baths` z góry, 1,63 m²).
+- Dowód: posąg nauczyciela na podium: z bliska (glina posągu, faza 0,9 → 0,985) liczony, z daleka (`figure`, 0,95 → 0,99) pominięty, różnica 0,51 m²; `SAVE=<katalog>` pokazuje cały posąg na czerwono.
+- Test "co dziś pada": brak (do dopisania z poprawką: próg 0,999 i model z historią, której widok z daleka nie ma).
+- Przyczyna: próg ustawiony przed wprowadzeniem wykończenia (B-040). Rekomendacja: osobna zmiana, próg 0,999 i poprawa 70 widoków z daleka (zapadka z bazą miejsc, jeśli nie wszystkie naraz).
+
 ### B-031 [S3] Ruina tego samego modelu wychodzi inna przy każdym eksporcie
 - Status: otwarte (znalezione 2026-11-29 przy kolizjach; nie naprawiane, żeby nie zmieniać wszystkich ruin w tej zmianie)
 - Miejsce i liczba wystąpień: `tools/blender/bo_collapse.py` (`ruin`); każda ruina: `common_housing_2_ruin.glb` z niezmienionego modelu ma przy każdym eksporcie te same 7 863 072 bajty, ale inną zawartość (trzy eksporty, trzy różne sumy SHA-256).

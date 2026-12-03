@@ -511,6 +511,24 @@ func _build_view() -> void:
 			node.cam_target = Vector3(7.0, 0, 46.0)
 			node.cam.size = 14.0
 			node._place_camera()
+	elif build_view == 55:  # podiums (tools/blender/bo_podium.py, docs/STYL-BUDOWLI.md ch. 56): the three stories at
+		# work (the water clock at three moments), their far views and ruins
+		node.ui.visible = false
+		var pstories := ["olive", "teacher", "tripod"]
+		for i in pstories.size():
+			for row in 3:
+				var pname: String = "podium_" + pstories[i] + ["", "_lod1", "_ruin"][row]
+				var pm := MeshInstance3D.new()
+				pm.mesh = node._model(pname)
+				pm.material_override = node._ruin_material(pname) if row == 2 else node._model_material("podium_" + pstories[i])
+				pm.position = Vector3(1 + i * 3.0, 0, 40 + row * 3.0)
+				node.add_child(pm)
+				node._set_look(pm, {"age_days": 40, "type": "podium", "workers": 4})
+				pm.set_instance_shader_parameter("loop_at", [1.5, 6.6, 7.0][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(5.0, 0, 44.0)
+			node.cam.size = 10.0
+			node._place_camera()
 	elif build_view == 49:  # tax offices (tools/blender/bo_tax.py, docs/STYL-BUDOWLI.md ch. 50): the three stories at
 		# work (the balance swinging), their far views and ruins
 		node.ui.visible = false

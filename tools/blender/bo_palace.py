@@ -985,7 +985,7 @@ def statue(b, x, y, z, height=1.95, yaw=0.35):
                     "gilt_bronze", stage=0.95, tint=0.55)
 
 
-def figure(b, x, y, z, rng, height=1.95):
+def figure(b, x, y, z, rng, height=1.95, stage=0.95):
     """A bronze figure in a long robe: the robe's folds round the legs, the himation over the left shoulder, the
     head with its hair bound, the right arm raised holding out a gilt laurel wreath, the left holding a scroll."""
     s = height / 1.95
@@ -993,25 +993,25 @@ def figure(b, x, y, z, rng, height=1.95):
         return 1.0 - 0.04 * abs(math.sin(9 * a))  # the folds
     b.lathe(t(x), t(y), t(z), [(t(0.27 * s), 0), (t(0.24 * s), t(0.3 * s)), (t(0.2 * s), t(0.9 * s)), (t(0.18 * s), t(1.05 * s)),
                                (t(0.22 * s), t(1.35 * s)), (t(0.24 * s), t(1.48 * s)), (t(0.1 * s), t(1.56 * s)),
-                               (t(0.06 * s), t(1.62 * s))], "bronze", sides=24 if b.detail else 8, stage=0.95, tint=0.42,
+                               (t(0.06 * s), t(1.62 * s))], "bronze", sides=24 if b.detail else 8, stage=stage, tint=0.42,
             shape=sh if b.detail else None)
     K.blob(b, (x, y, z + 1.74 * s), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.12 * s, "bronze",
-           rings=10 if b.detail else 4, segs=12 if b.detail else 6, stage=0.95, tint=0.45)
+           rings=10 if b.detail else 4, segs=12 if b.detail else 6, stage=stage, tint=0.45)
     arm_r = 0.045 * s
     shoulder = (x + 0.22 * s, y, z + 1.45 * s)
     elbow = (x + 0.36 * s, y + 0.1 * s, z + 1.62 * s)
     hand = (x + 0.42 * s, y + 0.2 * s, z + 1.9 * s)
-    b.tube_path(_T([shoulder, elbow, hand]), t(arm_r), "bronze", sides=8 if b.detail else 4, stage=0.95)
+    b.tube_path(_T([shoulder, elbow, hand]), t(arm_r), "bronze", sides=8 if b.detail else 4, stage=stage)
     b.tube_path(_T([(x - 0.22 * s, y, z + 1.45 * s), (x - 0.28 * s, y + 0.06 * s, z + 1.18 * s),
-                    (x - 0.2 * s, y + 0.18 * s, z + 1.02 * s)]), t(arm_r), "bronze", sides=8 if b.detail else 4, stage=0.95)
+                    (x - 0.2 * s, y + 0.18 * s, z + 1.02 * s)]), t(arm_r), "bronze", sides=8 if b.detail else 4, stage=stage)
     b.log((t(x - 0.26 * s), t(y + 0.2 * s), t(z + 0.98 * s)), (t(x - 0.12 * s), t(y + 0.22 * s), t(z + 1.0 * s)), t(0.035 * s),
-          sides=8 if b.detail else 4, stage=0.96, tint=0.6)  # the scroll
+          sides=8 if b.detail else 4, stage=stage + 0.01, tint=0.6)  # the scroll
     if b.detail:
         pts = [(hand[0] + 0.1 * s * math.cos(2 * math.pi * i / 16), hand[1] + 0.02, hand[2] + 0.08 * s + 0.1 * s * math.sin(2 * math.pi * i / 16))
                for i in range(17)]
-        b.tube_path(_T(pts), t(0.016), "gilt_bronze", sides=6, stage=0.97, caps=False)  # the wreath held up
+        b.tube_path(_T(pts), t(0.016), "gilt_bronze", sides=6, stage=stage + 0.02, caps=False)  # the wreath held up
         b.tube_path(_T([(x + 0.2 * s, y - 0.12 * s, z + 1.5 * s), (x - 0.05 * s, y + 0.2 * s, z + 1.1 * s),
-                        (x - 0.24 * s, y + 0.16 * s, z + 0.6 * s)]), t(0.05 * s), "bronze", sides=6, stage=0.96, tint=0.5)
+                        (x - 0.24 * s, y + 0.16 * s, z + 0.6 * s)]), t(0.05 * s), "bronze", sides=6, stage=stage + 0.01, tint=0.5)
         # the himation's fold over the chest and down the left side
 
 
