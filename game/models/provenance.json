@@ -7262,6 +7262,154 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, urząd podatkowy: mały dom z niebieskoszarych ciosów pod dachówką łupkową, frontem jak świątynka: przedsionek między przedłużonymi ścianami, dwie jońskie kolumny, belka z meandrem, brązowa moneta we frontonie, złocone akroteria; pod przedsionkiem stół z tabliczkami woskowymi; na podwórzu waga belkowa ważąca monety w pętli pracy i otwarta skrzynia z monetami"
  },
+ "theater.glb": {
+  "building": "theater",
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "teatr: od północy skene z niebieskoszarych ciosów pod dachówką łupkową na cokole wysokości logejonu, troje drzwi na logejon (środkowe największe), nad nimi maska tragiczna i komiczna, malowane tablice morza i świątyni między drzwiami; przed nią proskenion z piętnastoma kolumienkami doryckimi i malowanymi tablicami, na nim logejon z desek i dwa periakty, trójgraniaste graniastosłupy z malowanymi scenami (morze ze statkiem, gaj, miasto ze świątynią), które w pętli pracy obracają się razem o jedną trzecią obrotu trzy razy; pośrodku okrągła orchestra z piasku w kamiennym krawężniku; od południa widownia w półokręgu w dwóch piętrach rozdzielonych obejściem (diazoma), cztery rzędy na dole z marmurowym rzędem honorowym i trzema przejściami, trzy na górze z czterema, mur tylny i mury boczne; ścieżka z płyt od drogi do parodosu zachodniego, zwój roli na logejonie, dwa cyprysy, laury, bluszcz"
+ },
+ "theater_dionysus.glb": {
+  "building": "theater",
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "teatr: od północy skene z niebieskoszarych ciosów pod dachówką łupkową na cokole wysokości logejonu, troje drzwi na logejon (środkowe największe), nad nimi maska tragiczna i komiczna, malowane tablice morza i świątyni między drzwiami; przed nią proskenion z piętnastoma kolumienkami doryckimi i malowanymi tablicami, na nim logejon z desek i dwa periakty, trójgraniaste graniastosłupy z malowanymi scenami (morze ze statkiem, gaj, miasto ze świątynią), które w pętli pracy obracają się razem o jedną trzecią obrotu trzy razy; pośrodku okrągła orchestra z piasku w kamiennym krawężniku; od południa widownia w półokręgu w dwóch piętrach rozdzielonych obejściem (diazoma), cztery rzędy na dole z marmurowym rzędem honorowym i trzema przejściami, trzy na górze z czterema, mur tylny i mury boczne; ścieżka z płyt od drogi do parodosu zachodniego, zwój roli na logejonie, dwa cyprysy, laury, bluszcz; historia: ołtarz Dionizosa (thymele) pośrodku orchestry: ołtarz z wieńcem bluszczu, brązowym kantarosem i kiścią winogron, amfora wina"
+ },
+ "theater_dionysus_lod1.glb": {
+  "building": "theater",
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "teatr: od północy skene z niebieskoszarych ciosów pod dachówką łupkową na cokole wysokości logejonu, troje drzwi na logejon (środkowe największe), nad nimi maska tragiczna i komiczna, malowane tablice morza i świątyni między drzwiami; przed nią proskenion z piętnastoma kolumienkami doryckimi i malowanymi tablicami, na nim logejon z desek i dwa periakty, trójgraniaste graniastosłupy z malowanymi scenami (morze ze statkiem, gaj, miasto ze świątynią), które w pętli pracy obracają się razem o jedną trzecią obrotu trzy razy; pośrodku okrągła orchestra z piasku w kamiennym krawężniku; od południa widownia w półokręgu w dwóch piętrach rozdzielonych obejściem (diazoma), cztery rzędy na dole z marmurowym rzędem honorowym i trzema przejściami, trzy na górze z czterema, mur tylny i mury boczne; ścieżka z płyt od drogi do parodosu zachodniego, zwój roli na logejonie, dwa cyprysy, laury, bluszcz; historia: ołtarz Dionizosa (thymele) pośrodku orchestry: ołtarz z wieńcem bluszczu, brązowym kantarosem i kiścią winogron, amfora wina"
+ },
+ "theater_dionysus_ruin.glb": {
+  "building": "theater",
+  "ruin": true,
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, teatr: od północy skene z niebieskoszarych ciosów pod dachówką łupkową na cokole wysokości logejonu, troje drzwi na logejon (środkowe największe), nad nimi maska tragiczna i komiczna, malowane tablice morza i świątyni między drzwiami; przed nią proskenion z piętnastoma kolumienkami doryckimi i malowanymi tablicami, na nim logejon z desek i dwa periakty, trójgraniaste graniastosłupy z malowanymi scenami (morze ze statkiem, gaj, miasto ze świątynią), które w pętli pracy obracają się razem o jedną trzecią obrotu trzy razy; pośrodku okrągła orchestra z piasku w kamiennym krawężniku; od południa widownia w półokręgu w dwóch piętrach rozdzielonych obejściem (diazoma), cztery rzędy na dole z marmurowym rzędem honorowym i trzema przejściami, trzy na górze z czterema, mur tylny i mury boczne; ścieżka z płyt od drogi do parodosu zachodniego, zwój roli na logejonie, dwa cyprysy, laury, bluszcz; historia: ołtarz Dionizosa (thymele) pośrodku orchestry: ołtarz z wieńcem bluszczu, brązowym kantarosem i kiścią winogron, amfora wina"
+ },
+ "theater_lod1.glb": {
+  "building": "theater",
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "teatr: od północy skene z niebieskoszarych ciosów pod dachówką łupkową na cokole wysokości logejonu, troje drzwi na logejon (środkowe największe), nad nimi maska tragiczna i komiczna, malowane tablice morza i świątyni między drzwiami; przed nią proskenion z piętnastoma kolumienkami doryckimi i malowanymi tablicami, na nim logejon z desek i dwa periakty, trójgraniaste graniastosłupy z malowanymi scenami (morze ze statkiem, gaj, miasto ze świątynią), które w pętli pracy obracają się razem o jedną trzecią obrotu trzy razy; pośrodku okrągła orchestra z piasku w kamiennym krawężniku; od południa widownia w półokręgu w dwóch piętrach rozdzielonych obejściem (diazoma), cztery rzędy na dole z marmurowym rzędem honorowym i trzema przejściami, trzy na górze z czterema, mur tylny i mury boczne; ścieżka z płyt od drogi do parodosu zachodniego, zwój roli na logejonie, dwa cyprysy, laury, bluszcz"
+ },
+ "theater_masks.glb": {
+  "building": "theater",
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "teatr: od północy skene z niebieskoszarych ciosów pod dachówką łupkową na cokole wysokości logejonu, troje drzwi na logejon (środkowe największe), nad nimi maska tragiczna i komiczna, malowane tablice morza i świątyni między drzwiami; przed nią proskenion z piętnastoma kolumienkami doryckimi i malowanymi tablicami, na nim logejon z desek i dwa periakty, trójgraniaste graniastosłupy z malowanymi scenami (morze ze statkiem, gaj, miasto ze świątynią), które w pętli pracy obracają się razem o jedną trzecią obrotu trzy razy; pośrodku okrągła orchestra z piasku w kamiennym krawężniku; od południa widownia w półokręgu w dwóch piętrach rozdzielonych obejściem (diazoma), cztery rzędy na dole z marmurowym rzędem honorowym i trzema przejściami, trzy na górze z czterema, mur tylny i mury boczne; ścieżka z płyt od drogi do parodosu zachodniego, zwój roli na logejonie, dwa cyprysy, laury, bluszcz; historia: maski: stojak z trzema maskami (tragiczna, komiczna, satyra) i skrzynia z kostiumem w parodosie wschodnim"
+ },
+ "theater_masks_lod1.glb": {
+  "building": "theater",
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "teatr: od północy skene z niebieskoszarych ciosów pod dachówką łupkową na cokole wysokości logejonu, troje drzwi na logejon (środkowe największe), nad nimi maska tragiczna i komiczna, malowane tablice morza i świątyni między drzwiami; przed nią proskenion z piętnastoma kolumienkami doryckimi i malowanymi tablicami, na nim logejon z desek i dwa periakty, trójgraniaste graniastosłupy z malowanymi scenami (morze ze statkiem, gaj, miasto ze świątynią), które w pętli pracy obracają się razem o jedną trzecią obrotu trzy razy; pośrodku okrągła orchestra z piasku w kamiennym krawężniku; od południa widownia w półokręgu w dwóch piętrach rozdzielonych obejściem (diazoma), cztery rzędy na dole z marmurowym rzędem honorowym i trzema przejściami, trzy na górze z czterema, mur tylny i mury boczne; ścieżka z płyt od drogi do parodosu zachodniego, zwój roli na logejonie, dwa cyprysy, laury, bluszcz; historia: maski: stojak z trzema maskami (tragiczna, komiczna, satyra) i skrzynia z kostiumem w parodosie wschodnim"
+ },
+ "theater_masks_ruin.glb": {
+  "building": "theater",
+  "ruin": true,
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, teatr: od północy skene z niebieskoszarych ciosów pod dachówką łupkową na cokole wysokości logejonu, troje drzwi na logejon (środkowe największe), nad nimi maska tragiczna i komiczna, malowane tablice morza i świątyni między drzwiami; przed nią proskenion z piętnastoma kolumienkami doryckimi i malowanymi tablicami, na nim logejon z desek i dwa periakty, trójgraniaste graniastosłupy z malowanymi scenami (morze ze statkiem, gaj, miasto ze świątynią), które w pętli pracy obracają się razem o jedną trzecią obrotu trzy razy; pośrodku okrągła orchestra z piasku w kamiennym krawężniku; od południa widownia w półokręgu w dwóch piętrach rozdzielonych obejściem (diazoma), cztery rzędy na dole z marmurowym rzędem honorowym i trzema przejściami, trzy na górze z czterema, mur tylny i mury boczne; ścieżka z płyt od drogi do parodosu zachodniego, zwój roli na logejonie, dwa cyprysy, laury, bluszcz; historia: maski: stojak z trzema maskami (tragiczna, komiczna, satyra) i skrzynia z kostiumem w parodosie wschodnim"
+ },
+ "theater_mechane.glb": {
+  "building": "theater",
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "teatr: od północy skene z niebieskoszarych ciosów pod dachówką łupkową na cokole wysokości logejonu, troje drzwi na logejon (środkowe największe), nad nimi maska tragiczna i komiczna, malowane tablice morza i świątyni między drzwiami; przed nią proskenion z piętnastoma kolumienkami doryckimi i malowanymi tablicami, na nim logejon z desek i dwa periakty, trójgraniaste graniastosłupy z malowanymi scenami (morze ze statkiem, gaj, miasto ze świątynią), które w pętli pracy obracają się razem o jedną trzecią obrotu trzy razy; pośrodku okrągła orchestra z piasku w kamiennym krawężniku; od południa widownia w półokręgu w dwóch piętrach rozdzielonych obejściem (diazoma), cztery rzędy na dole z marmurowym rzędem honorowym i trzema przejściami, trzy na górze z czterema, mur tylny i mury boczne; ścieżka z płyt od drogi do parodosu zachodniego, zwój roli na logejonie, dwa cyprysy, laury, bluszcz; historia: żuraw (mechane) przy wschodnim końcu skene: maszt, wysięgnik nad logejonem, lina z brązowym hakiem, na którym zawiśnie aktor, przeciwwaga i kołowrót"
+ },
+ "theater_mechane_lod1.glb": {
+  "building": "theater",
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "teatr: od północy skene z niebieskoszarych ciosów pod dachówką łupkową na cokole wysokości logejonu, troje drzwi na logejon (środkowe największe), nad nimi maska tragiczna i komiczna, malowane tablice morza i świątyni między drzwiami; przed nią proskenion z piętnastoma kolumienkami doryckimi i malowanymi tablicami, na nim logejon z desek i dwa periakty, trójgraniaste graniastosłupy z malowanymi scenami (morze ze statkiem, gaj, miasto ze świątynią), które w pętli pracy obracają się razem o jedną trzecią obrotu trzy razy; pośrodku okrągła orchestra z piasku w kamiennym krawężniku; od południa widownia w półokręgu w dwóch piętrach rozdzielonych obejściem (diazoma), cztery rzędy na dole z marmurowym rzędem honorowym i trzema przejściami, trzy na górze z czterema, mur tylny i mury boczne; ścieżka z płyt od drogi do parodosu zachodniego, zwój roli na logejonie, dwa cyprysy, laury, bluszcz; historia: żuraw (mechane) przy wschodnim końcu skene: maszt, wysięgnik nad logejonem, lina z brązowym hakiem, na którym zawiśnie aktor, przeciwwaga i kołowrót"
+ },
+ "theater_mechane_ruin.glb": {
+  "building": "theater",
+  "ruin": true,
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, teatr: od północy skene z niebieskoszarych ciosów pod dachówką łupkową na cokole wysokości logejonu, troje drzwi na logejon (środkowe największe), nad nimi maska tragiczna i komiczna, malowane tablice morza i świątyni między drzwiami; przed nią proskenion z piętnastoma kolumienkami doryckimi i malowanymi tablicami, na nim logejon z desek i dwa periakty, trójgraniaste graniastosłupy z malowanymi scenami (morze ze statkiem, gaj, miasto ze świątynią), które w pętli pracy obracają się razem o jedną trzecią obrotu trzy razy; pośrodku okrągła orchestra z piasku w kamiennym krawężniku; od południa widownia w półokręgu w dwóch piętrach rozdzielonych obejściem (diazoma), cztery rzędy na dole z marmurowym rzędem honorowym i trzema przejściami, trzy na górze z czterema, mur tylny i mury boczne; ścieżka z płyt od drogi do parodosu zachodniego, zwój roli na logejonie, dwa cyprysy, laury, bluszcz; historia: żuraw (mechane) przy wschodnim końcu skene: maszt, wysięgnik nad logejonem, lina z brązowym hakiem, na którym zawiśnie aktor, przeciwwaga i kołowrót"
+ },
+ "theater_ruin.glb": {
+  "building": "theater",
+  "ruin": true,
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, teatr: od północy skene z niebieskoszarych ciosów pod dachówką łupkową na cokole wysokości logejonu, troje drzwi na logejon (środkowe największe), nad nimi maska tragiczna i komiczna, malowane tablice morza i świątyni między drzwiami; przed nią proskenion z piętnastoma kolumienkami doryckimi i malowanymi tablicami, na nim logejon z desek i dwa periakty, trójgraniaste graniastosłupy z malowanymi scenami (morze ze statkiem, gaj, miasto ze świątynią), które w pętli pracy obracają się razem o jedną trzecią obrotu trzy razy; pośrodku okrągła orchestra z piasku w kamiennym krawężniku; od południa widownia w półokręgu w dwóch piętrach rozdzielonych obejściem (diazoma), cztery rzędy na dole z marmurowym rzędem honorowym i trzema przejściami, trzy na górze z czterema, mur tylny i mury boczne; ścieżka z płyt od drogi do parodosu zachodniego, zwój roli na logejonie, dwa cyprysy, laury, bluszcz"
+ },
  "timber_mill.glb": {
   "building": "timber_mill",
   "footprint": [

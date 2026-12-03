@@ -511,6 +511,24 @@ func _build_view() -> void:
 			node.cam_target = Vector3(7.0, 0, 46.0)
 			node.cam.size = 14.0
 			node._place_camera()
+	elif build_view == 58:  # theatres (tools/blender/bo_theater.py, docs/STYL-BUDOWLI.md ch. 59): the three stories at
+		# work (the periaktoi at three moments of their turn), their far views and ruins
+		node.ui.visible = false
+		var tstories := ["dionysus", "masks", "mechane"]
+		for i in tstories.size():
+			for row in 3:
+				var tname: String = "theater_" + tstories[i] + ["", "_lod1", "_ruin"][row]
+				var tm := MeshInstance3D.new()
+				tm.mesh = node._model(tname)
+				tm.material_override = node._ruin_material(tname) if row == 2 else node._model_material("theater_" + tstories[i])
+				tm.position = Vector3(1 + i * 6.0, 0, 38 + row * 6.0)
+				node.add_child(tm)
+				node._set_look(tm, {"age_days": 40, "type": "theater", "workers": 18})
+				tm.set_instance_shader_parameter("loop_at", [0.4, 3.0, 5.7][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(9.5, 0, 46.0)
+			node.cam.size = 20.0
+			node._place_camera()
 	elif build_view == 57:  # drama schools (tools/blender/bo_drama.py, docs/STYL-BUDOWLI.md ch. 58): the three stories at
 		# work (the periaktoi at three moments of their turn), their far views and ruins
 		node.ui.visible = false

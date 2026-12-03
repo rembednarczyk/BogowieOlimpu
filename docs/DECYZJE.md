@@ -128,6 +128,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Odrzucone: eksedra jako pełny półkrąg przed areną (pierwsza próba): wschodnia ściana zasłaniała z kamery wnętrze i kolumny.
 - Nie sprawdzono: gimnazjon postawiony przez gracza w mieście demo; wygląd na telefonie.
 
+### 2026-12-03: Teatr z amfiteatru szkoły dramatu
+- Polecenie właściciela: „Model szkoły jest idealny - zastanawiam się, czy nie przenieść jej w całości na teatr, a szkole przywrócić ten poprzedni wygląd”; po rekomendacji Claude: „Tak, rób w tej kolejności i tak jak napisałeś”.
+- Decyzja: teatr (5×5, `bo_theater.py`) to amfiteatr szkoły powiększony do 10 × 10 m: skene 6,5 m z trojgiem drzwi, proskenion z 15 kolumienkami, orchestra o promieniu 1,6 m, widownia w dwóch piętrach z obejściem (4 + 3 rzędy, 3 i 4 przejścia), dwa cyprysy; te same historie (ołtarz, maski, żuraw z hakiem na aktora). Szkoła dramatu wraca do wersji z commita f7c9ef8 (osobna zmiana) (STYL-BUDOWLI rozdz. 59).
+- Odrzucone: więcej niż 7 rzędów (widownia wyższa niż 1,3 m zasłoniłaby orchestrę); pełna siła ręcznego wybrzuszenia (mur widowni wychodził poza widok z daleka).
+- Nie sprawdzono: teatr postawiony przez gracza w mieście demo; wygląd na telefonie; zawieszenie postaci.
+
 ### 2026-12-03: Szkoła dramatu jako amfiteatr
 - Polecenie właściciela: „zmniejsz w skali budynek i niech stanie się skene i proskenion a reszta to widownia w półokręgu i Orchestra w środku (czyli amfiteatr). Periakty w wariantach zostają. W jednym wariancie na wysięgniku jest lina gdzie będzie przyczepiony aktor jak dodamy postacie”.
 - Decyzja: skene 4,0 × 1,1 m na cokole 0,9 m, proskenion z kolumienkami i tablicami, logejon z periaktami (mniejsze, promień 0,3 m), okrągła orchestra z piasku, widownia z pięciu rzędów w południowym półokręgu z trzema przejściami, mur tylny i boczne; ścieżka od drogi do parodosu zachodniego. Historie: ołtarz Dionizosa w orchestrze, maski w parodosie wschodnim, żuraw (mechane) z liną i hakiem nad logejonem; punkt zaczepienia aktora zapisany w STYL-BUDOWLI rozdz. 58 pkt 9 (STYL-BUDOWLI rozdz. 58).

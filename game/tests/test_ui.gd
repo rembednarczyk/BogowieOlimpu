@@ -798,6 +798,15 @@ func _process(_d: float) -> bool:
 			"drama school model, far view and ruin: " + drname)
 		check(game._model_material(drname).get_shader_parameter("loop_len") == 192, "the periaktoi turn in 192 frames: " + drname)
 	check("drama_school" in game.DOOR_TO_ROAD, "the drama school's door looks at the road")
+	# The theatre (ch. 59), the drama school's amphitheatre grown to 5x5: three stories, each with its far view and
+	# ruin; the periaktoi turn in 192 frames; its door to the road.
+	check(game.BUILDING_STORIES["theater"] == ["dionysus", "masks", "mechane"], "the theatre's three stories")
+	for story in game.BUILDING_STORIES["theater"]:
+		var thname: String = "theater_" + story
+		check(game._model(thname) != null and game._model(thname + "_lod1") != null and game._model(thname + "_ruin") != null,
+			"theatre model, far view and ruin: " + thname)
+		check(game._model_material(thname).get_shader_parameter("loop_len") == 192, "the periaktoi turn in 192 frames: " + thname)
+	check("theater" in game.DOOR_TO_ROAD, "the theatre's door looks at the road")
 	# The water crossing (ch. 51): a model and a far view per length 1-8, no ruin (no risks); its name by its length,
 	# turned a quarter when it runs east-west; the large one's deck (bo_crossing.py deck_z) lifts the walkers on it.
 	for span in range(1, 9):
@@ -1027,7 +1036,7 @@ func _process(_d: float) -> bool:
 			want |= (1 << g) if b["house_goods"][g] > 0 else 0
 		goods_ok = goods_ok and int((node.get_node("Model") as MeshInstance3D).get_instance_shader_parameter("goods")) == want
 	check(goods_ok, "every house shows the goods it holds")
-	check(game._model("granary") != null and game._model("theater") == null, "a granary has a model, the theatre keeps its box")
+	check(game._model("granary") != null and game._model("stadium") == null, "a granary has a model, the stadium keeps its box")
 	# Two views of a house: the far one at the start, brick by brick once the camera comes close.
 	var house_node: Node3D = null
 	for id in game.building_nodes:
