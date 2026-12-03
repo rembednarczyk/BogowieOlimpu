@@ -87,10 +87,27 @@ def palette_shader(root):
     return re.findall(r"vec3\(([\d., ]+)\),?\s*// (\w+)", body)
 
 
+def duplicate_aliases(text):
+    """Module aliases bound twice in tools/blender/models.py (B-041): the second import rebinds the name, so the
+    first building's functions and its list of ruins quietly use the other module."""
+    seen, out = {}, []
+    for line in text.splitlines():
+        m = re.match(r"import (\w+) as (\w+)\s*$", line)  # module level: an import inside a function is its own
+        if m:
+            mod, alias = m.groups()
+            if alias in seen and seen[alias] != mod:
+                out.append(f"tools/blender/models.py: alias {alias} names both {seen[alias]} and {mod} (B-041)")
+            seen.setdefault(alias, mod)
+    return out
+
+
 def main():
     args = [a for a in sys.argv[1:] if a != "-v"]
     root = pathlib.Path(args[0] if args else ".")
     errors = []
+    script = root / "tools" / "blender" / "models.py"
+    if script.exists():
+        errors += duplicate_aliases(script.read_text())
     models = root / "game" / "models"
     provenance = json.loads((models / "provenance.json").read_text())
     files = sorted(p.name for p in models.glob("*.glb"))

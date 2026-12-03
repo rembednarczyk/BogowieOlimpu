@@ -35,6 +35,13 @@ Priorytet = ważność × zasięg / koszt. S1 zawsze pierwsze.
 
 ## Naprawione
 
+### B-041 [S2] Zagroda bydła i bydło budowane modułem kolegium po dodaniu kolegium
+- Status: naprawione (2026-12-03, znalezione przy następnym budynku po kolegium)
+- Miejsce i liczba wystąpień: `tools/blender/models.py`, alias `_CO` nadany dwa razy: `import bo_corral as _CO` i `import bo_college as _CO`. Funkcje `corral` i `cattle` oraz lista budynków z ruiną (`corral_<historia>`) czytały `_CO` dopiero przy eksporcie, czyli już moduł kolegium: następny eksport zagrody zbudowałby kolegium, eksport bydła by padł, a historie zagrody straciłyby ruiny. Pliki w `game/models` są nietknięte (od kolegium nikt nie eksportował zagrody; eksport po poprawce daje te same bajty `corral_hera`, `corral_hera_lod1`, `cattle_bull`).
+- Dowód: `check_models.duplicate_aliases` na `models.py` z commitu 923c085 zgłasza `_CO` (bo_corral i bo_college).
+- Test "co dziś pada": kontrola w `tools/checks/check_models.py` (CI): alias modułu nadany na poziomie modułu `models.py` dwóm różnym modułom jest naruszeniem; na pliku sprzed poprawki 1 naruszenie, po poprawce 0. Importy wewnątrz funkcji (`F` dla fontanny i jedzenia) są lokalne i kontrola ich nie liczy.
+- Przyczyna: skrót kolegium wzięty z pierwszych liter nazwy bez sprawdzenia, czy jest wolny; Python bez ostrzeżenia nadpisuje nazwę. Poprawka: kolegium ma alias `_CL`.
+
 ### B-040 [S3] Towar i historie budynków pojawiały się w czasie budowy, przed dachem
 - Status: naprawione (2026-12-01, audyt na polecenie właściciela: „sprawdź czy każdy budynek spełnia nasz przewodnik budowania”)
 - Miejsce i liczba wystąpień: 18 modułów budynków (`tools/blender/bo_armory.py`, `bo_carding.py`, `bo_corral.py`, `bo_dairy.py`, `bo_fishery.py`, `bo_foundry.py`, `bo_growers.py`, `bo_hunt.py`, `bo_infirmary.py`, `bo_masonry.py`, `bo_mint.py`, `bo_orchard.py`, `bo_press.py`, `bo_sculptor.py`, `bo_timber.py`, `bo_watch.py`, `bo_winery.py`, `bo_works.py`), 39 funkcji towaru i historii bez dekoratora `finishing` (STYL-BUDOWLI rozdz. 3 pkt 13); dekorator miały tylko domy, stragany, fontanna i blokada.
