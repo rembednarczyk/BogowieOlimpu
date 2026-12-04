@@ -116,6 +116,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-04: Fasada stadionu z rzeźbami
+- Polecenie właściciela (ze zrzutem z gry referencyjnej): „dodaj efektowne zdobienia na brzegach stadionu jak na załączonym screenshocie - tam jedną z fasady podtrzymywały wyżłobione rzeźby - możesz dodać siłaczy, filozofów, rydwany, kolumny”.
+- Decyzja: fasada przed murem tylnym na południowej prostej i wokół zachodniego półkola: telamony (siłacze dźwigający architraw) na przemian z kolumnami doryckimi, fryz z płaskorzeźbą wyścigu dwukonnych rydwanów, gzyms z filozofami nad telamonami, dwaj filozofowie na bramie; północna prosta tylko z kolumnami i belkowaniem (STYL-BUDOWLI rozdz. 60 pkt 13-14). `bo_sculptor.figure` dostał pozę `lift` (domyślnie wyłączona; pracownia rzeźbiarska bez zmian, porównanie bajtowe).
+- Odrzucone: płaskorzeźby z pełną anatomią koni (578 tys. trójkątów z bliska zamiast 175 tys.); figury na północnej prostej (kamera jej nie widzi w żadnej z dwóch orientacji); kariatydy (właściciel wskazał siłaczy).
+- Nie sprawdzono: wyglądu na telefonie i wydajności przy 175 tys. trójkątów (stadion jest jeden w mieście, pałac ma 388 tys.).
+
 ### 2026-12-04: Stadion jako owalna arena
 - Polecenie właściciela (ze zrzutem stadionu z gry referencyjnej): „przerób stadion na taki”, z pytaniem „chyba, że źle zrozumiałem i ten stadion który zbudowałeś to część hipodromu?”. Odpowiedź: nie, model to stadion (Z:108-109); hipodrom Atlantydy to osobny budynek, zamknięta pętla z odcinków 4×4 na rydwany (P:13-15).
 - Decyzja: arena w kształcie stadionu (prosta 8 m, półkola 2,4 m) zamknięta murem 0,5 m, cztery rzędy trybun wokół obu prostych i zachodniego półkola, trybuna sędziów na północnej prostej, na wschodzie taras z półkolem siedmiu kolumn doryckich pod łukową belką, brama z napisem jako przejście przez południową trybunę (od kamery), hysplex na zachodnim progu, historie w południowo-wschodnim narożniku (STYL-BUDOWLI rozdz. 60). Ze zrzutu tylko układ (R-002): kolory, kształty kolumnady i detale nasze.
