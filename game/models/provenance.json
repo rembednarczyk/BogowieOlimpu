@@ -5831,7 +5831,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz"
+  "note": "muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach"
  },
  "museum_ketos.glb": {
   "building": "museum",
@@ -5843,7 +5843,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz; historia: kości potwora morskiego: łuk z dwóch kości szczęki nad marmurową podstawą z czterema kręgami i napisem ΚΗΤΟΣ"
+  "note": "muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach; historia: kości potwora morskiego: łuk z dwóch kości szczęki nad marmurową podstawą z czterema kręgami i napisem ΚΗΤΟΣ"
  },
  "museum_ketos_lod1.glb": {
   "building": "museum",
@@ -5855,7 +5855,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz; historia: kości potwora morskiego: łuk z dwóch kości szczęki nad marmurową podstawą z czterema kręgami i napisem ΚΗΤΟΣ"
+  "note": "muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach; historia: kości potwora morskiego: łuk z dwóch kości szczęki nad marmurową podstawą z czterema kręgami i napisem ΚΗΤΟΣ"
  },
  "museum_ketos_ruin.glb": {
   "building": "museum",
@@ -5868,7 +5868,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz; historia: kości potwora morskiego: łuk z dwóch kości szczęki nad marmurową podstawą z czterema kręgami i napisem ΚΗΤΟΣ"
+  "note": "ruina po zawaleniu, muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach; historia: kości potwora morskiego: łuk z dwóch kości szczęki nad marmurową podstawą z czterema kręgami i napisem ΚΗΤΟΣ"
  },
  "museum_lod1.glb": {
   "building": "museum",
@@ -5880,7 +5880,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz"
+  "note": "muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach"
  },
  "museum_ruin.glb": {
   "building": "museum",
@@ -5893,7 +5893,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz"
+  "note": "ruina po zawaleniu, muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach"
  },
  "museum_trophy.glb": {
   "building": "museum",
@@ -5905,7 +5905,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz; historia: trofeum: dębowy słup w zbroi, z hełmem z grzebieniem, tarczą i włócznią, na kamiennej podstawie"
+  "note": "muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach; historia: trofeum: dębowy słup w zbroi, z hełmem z grzebieniem, tarczą i włócznią, na kamiennej podstawie"
  },
  "museum_trophy_lod1.glb": {
   "building": "museum",
@@ -5917,7 +5917,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz; historia: trofeum: dębowy słup w zbroi, z hełmem z grzebieniem, tarczą i włócznią, na kamiennej podstawie"
+  "note": "muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach; historia: trofeum: dębowy słup w zbroi, z hełmem z grzebieniem, tarczą i włócznią, na kamiennej podstawie"
  },
  "museum_trophy_ruin.glb": {
   "building": "museum",
@@ -5930,9 +5930,9 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz; historia: trofeum: dębowy słup w zbroi, z hełmem z grzebieniem, tarczą i włócznią, na kamiennej podstawie"
+  "note": "ruina po zawaleniu, muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach; historia: trofeum: dębowy słup w zbroi, z hełmem z grzebieniem, tarczą i włócznią, na kamiennej podstawie"
  },
- "museum_wreck.glb": {
+ "museum_vases.glb": {
   "building": "museum",
   "footprint": [
    6,
@@ -5942,9 +5942,9 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz; historia: znaleziska z morza: brązowa głowa boga na kozłach, kamienna kotwica i amfory z pąklami"
+  "note": "muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach; historia: kolekcja waz: dwustopniowa marmurowa ława z malowanymi amforami, hydrią, kraterem, czarą i lekytem"
  },
- "museum_wreck_lod1.glb": {
+ "museum_vases_lod1.glb": {
   "building": "museum",
   "footprint": [
    6,
@@ -5954,9 +5954,9 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz; historia: znaleziska z morza: brązowa głowa boga na kozłach, kamienna kotwica i amfory z pąklami"
+  "note": "muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach; historia: kolekcja waz: dwustopniowa marmurowa ława z malowanymi amforami, hydrią, kraterem, czarą i lekytem"
  },
- "museum_wreck_ruin.glb": {
+ "museum_vases_ruin.glb": {
   "building": "museum",
   "ruin": true,
   "footprint": [
@@ -5967,7 +5967,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz; historia: znaleziska z morza: brązowa głowa boga na kozłach, kamienna kotwica i amfory z pąklami"
+  "note": "ruina po zawaleniu, muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach; historia: kolekcja waz: dwustopniowa marmurowa ława z malowanymi amforami, hydrią, kraterem, czarą i lekytem"
  },
  "observatory.glb": {
   "building": "observatory",
