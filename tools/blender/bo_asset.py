@@ -543,7 +543,7 @@ class Builder:
     finishing = 0
 
     def _tag(self, faces, part, stage, plaster, loose, anim, pivot, tint=0.5):
-        if self.finishing and stage < 0.999:
+        if self.finishing and stage < 0.999 and stage != GROUND_COVER:  # wild grass keeps its own phase (B-042)
             stage = 0.975 + 0.02 * min(max((stage - 0.8) / 0.2, 0.0), 1.0)
         if self.good is not None and pivot == (0, 0):
             pivot = (-1.0 - self.GOODS[self.good], 0.0)
