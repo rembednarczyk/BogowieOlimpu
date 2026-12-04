@@ -5081,6 +5081,154 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem; historia: wotywny: półki z glinianymi wotami uzdrowionych, marmurowa stela, stół ofiarny i kadzielnica"
  },
+ "laboratory.glb": {
+  "building": "laboratory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz"
+ },
+ "laboratory_clock.glb": {
+  "building": "laboratory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: zegar wodny: woda kapie ze zbiornika do brązowego naczynia, pływak z figurką wskazuje godzinę na kolumnie"
+ },
+ "laboratory_clock_lod1.glb": {
+  "building": "laboratory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: zegar wodny: woda kapie ze zbiornika do brązowego naczynia, pływak z figurką wskazuje godzinę na kolumnie"
+ },
+ "laboratory_clock_ruin.glb": {
+  "building": "laboratory",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: zegar wodny: woda kapie ze zbiornika do brązowego naczynia, pływak z figurką wskazuje godzinę na kolumnie"
+ },
+ "laboratory_lod1.glb": {
+  "building": "laboratory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz"
+ },
+ "laboratory_organ.glb": {
+  "building": "laboratory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: organy wodne: marmurowa podstawa ze zbiornikiem, skrzynia z rzędem brązowych piszczałek, klawisze i dwie pompy"
+ },
+ "laboratory_organ_lod1.glb": {
+  "building": "laboratory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: organy wodne: marmurowa podstawa ze zbiornikiem, skrzynia z rzędem brązowych piszczałek, klawisze i dwie pompy"
+ },
+ "laboratory_organ_ruin.glb": {
+  "building": "laboratory",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: organy wodne: marmurowa podstawa ze zbiornikiem, skrzynia z rzędem brązowych piszczałek, klawisze i dwie pompy"
+ },
+ "laboratory_ruin.glb": {
+  "building": "laboratory",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz"
+ },
+ "laboratory_screw.glb": {
+  "building": "laboratory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: śruba wodna: śruba Archimedesa podnosi wodę z kadzi do koryta na kozłach, korba u góry"
+ },
+ "laboratory_screw_lod1.glb": {
+  "building": "laboratory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: śruba wodna: śruba Archimedesa podnosi wodę z kadzi do koryta na kozłach, korba u góry"
+ },
+ "laboratory_screw_ruin.glb": {
+  "building": "laboratory",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: śruba wodna: śruba Archimedesa podnosi wodę z kadzi do koryta na kozłach, korba u góry"
+ },
  "maintenance_office.glb": {
   "building": "maintenance_office",
   "footprint": [

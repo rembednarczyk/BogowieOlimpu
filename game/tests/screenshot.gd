@@ -511,6 +511,24 @@ func _build_view() -> void:
 			node.cam_target = Vector3(7.0, 0, 46.0)
 			node.cam.size = 14.0
 			node._place_camera()
+	elif build_view == 62:  # laboratories (tools/blender/bo_laboratory.py, docs/STYL-BUDOWLI.md ch. 63): the three stories
+		# at work (the wheel, the gears and the ball at three moments), their far views and ruins
+		node.ui.visible = false
+		var ustories := ["screw", "clock", "organ"]
+		for i in ustories.size():
+			for row in 3:
+				var uname: String = "laboratory_" + ustories[i] + ["", "_lod1", "_ruin"][row]
+				var um := MeshInstance3D.new()
+				um.mesh = node._model(uname)
+				um.material_override = node._ruin_material(uname) if row == 2 else node._model_material("laboratory_" + ustories[i])
+				um.position = Vector3(1 + i * 5.0, 0, 35 + row * 5.0)
+				node.add_child(um)
+				node._set_look(um, {"age_days": 40, "type": "laboratory", "workers": 9})
+				um.set_instance_shader_parameter("loop_at", [1.0, 3.0, 6.5][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(9.0, 0, 43.0)
+			node.cam.size = 17.0
+			node._place_camera()
 	elif build_view == 61:  # universities (tools/blender/bo_university.py, docs/STYL-BUDOWLI.md ch. 62): the three stories
 		# at work (the wandering stars at three moments of their rounds), their far views and ruins
 		node.ui.visible = false

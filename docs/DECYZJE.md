@@ -703,3 +703,8 @@ Biblioteka Atlantydy (2×2) jako marmurowa sala pod turkusową dachówką ze szc
 ### 2026-12-04: Biblioteka, mapa Grecji i pulpit przy wejściu
 
 Właściciel: „mapa w bibliotece: popraw na mapę grecji / basen morza, tam będzie rozgrywała się akcja” oraz „ławka zastawia stolik ze zwojem. Nie usuwaj ławki, przesuń stojak i postaw go pod kątem przy wejściu dla wszystkich wariantów”. Historia `map` ma prostokątną mapę Grecji i Morza Egejskiego z dziewięcioma miastami. Pulpit ze zwojem stoi na zachód od schodów, obrócony o 35° ku kamerze, we wszystkich wariantach; ława została na miejscu (przesunięta 4 cm na północ). Pętla obrotu drążków obraca się razem z pulpitem. STYL-BUDOWLI rozdz. 61 pkt 4 i 7.
+
+### 2026-12-04: Laboratorium
+
+Właściciel: „Ok, następny budynek”. Następny w wierszu nauki `ASSETY.md` jest Laboratory (Atlantyda, 4×4). Model według rozdz. 63 STYL-BUDOWLI: sala wynalazców, otwarta pracownia z kulą Herona, koło wodne w korycie z przekładnią zębatą w pętli pracy (8 s), historie śruba wodna, zegar wodny, organy wodne. Wzorzec: inżynierowie Aleksandrii (Ktesibios, Heron, Archimedes, Witruwiusz), wiedza ogólna; kształty nasze (R-002).
+

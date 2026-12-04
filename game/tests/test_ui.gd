@@ -788,6 +788,15 @@ func _process(_d: float) -> bool:
 			"university model, far view and ruin: " + unname)
 		check(game._model_material(unname).get_shader_parameter("loop_len") == 288, "the heavens turn in 288 frames: " + unname)
 	check("university" in game.DOOR_TO_ROAD, "the university's door looks at the road")
+	# The laboratory (ch. 63): three stories, each with its far view and ruin; the water wheel, the gears and Hero's
+	# ball turn in 192 frames (8 s); its door to the road.
+	check(game.BUILDING_STORIES["laboratory"] == ["screw", "clock", "organ"], "the laboratory's three stories")
+	for story in game.BUILDING_STORIES["laboratory"]:
+		var laname: String = "laboratory_" + story
+		check(game._model(laname) != null and game._model(laname + "_lod1") != null and game._model(laname + "_ruin") != null,
+			"laboratory model, far view and ruin: " + laname)
+		check(game._model_material(laname).get_shader_parameter("loop_len") == 192, "the wheel turns in 192 frames: " + laname)
+	check("laboratory" in game.DOOR_TO_ROAD, "the laboratory's door looks at the road")
 	# The podium (ch. 56): three stories, each with its far view and ruin; the water clock runs in 192 frames; its
 	# front (the speaker's side) to the road.
 	check(game.BUILDING_STORIES["podium"] == ["olive", "teacher", "tripod"], "the podium's three stories")
@@ -1062,7 +1071,7 @@ func _process(_d: float) -> bool:
 			want |= (1 << g) if b["house_goods"][g] > 0 else 0
 		goods_ok = goods_ok and int((node.get_node("Model") as MeshInstance3D).get_instance_shader_parameter("goods")) == want
 	check(goods_ok, "every house shows the goods it holds")
-	check(game._model("granary") != null and game._model("laboratory") == null, "a granary has a model, the laboratory keeps its box")
+	check(game._model("granary") != null and game._model("inventors_workshop") == null, "a granary has a model, the inventors' workshop keeps its box")
 	# Two views of a house: the far one at the start, brick by brick once the camera comes close.
 	var house_node: Node3D = null
 	for id in game.building_nodes:
