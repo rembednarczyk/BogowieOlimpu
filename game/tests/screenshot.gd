@@ -521,12 +521,12 @@ func _build_view() -> void:
 				var mm := MeshInstance3D.new()
 				mm.mesh = node._model(mname)
 				mm.material_override = node._ruin_material(mname) if row == 2 else node._model_material("museum_" + mstories[i])
-				mm.position = Vector3(1 + i * 7.0, 0, 35 + row * 7.0)
+				mm.position = Vector3(1 + i * 6.5, 0, 30.5 + row * 6.5)
 				node.add_child(mm)
 				node._set_look(mm, {"age_days": 40, "type": "museum", "workers": 50})
 				mm.set_instance_shader_parameter("loop_at", [0.5, 4.0, 8.0][i])
 		if zoom == 0.0:
-			node.cam_target = Vector3(11.0, 0, 45.0)
+			node.cam_target = Vector3(10.5, 0, 39.5)
 			node.cam.size = 22.0
 			node._place_camera()
 	elif build_view == 63:  # inventors' workshops (tools/blender/bo_inventors.py, docs/STYL-BUDOWLI.md ch. 64): the three

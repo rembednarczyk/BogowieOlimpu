@@ -5821,6 +5821,154 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, mennica: mały dom z niebieskoszarego kamienia pod brązową dachówką z portykiem czterech kolumn od strony kamery; pod portykiem kowadło z matrycą i stemplem, młot bije w pętli pracy, kociołek srebra na żarze, stół z krążkami i monetami, gdy mennica ma srebro na bicie; przed portykiem kosze rudy srebra według zapasu; historia: waga: stół z wagą szalkową, odważniki i stos monet do zważenia"
  },
+ "museum.glb": {
+  "building": "museum",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz"
+ },
+ "museum_ketos.glb": {
+  "building": "museum",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz; historia: kości potwora morskiego: łuk z dwóch kości szczęki nad marmurową podstawą z czterema kręgami i napisem ΚΗΤΟΣ"
+ },
+ "museum_ketos_lod1.glb": {
+  "building": "museum",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz; historia: kości potwora morskiego: łuk z dwóch kości szczęki nad marmurową podstawą z czterema kręgami i napisem ΚΗΤΟΣ"
+ },
+ "museum_ketos_ruin.glb": {
+  "building": "museum",
+  "ruin": true,
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz; historia: kości potwora morskiego: łuk z dwóch kości szczęki nad marmurową podstawą z czterema kręgami i napisem ΚΗΤΟΣ"
+ },
+ "museum_lod1.glb": {
+  "building": "museum",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz"
+ },
+ "museum_ruin.glb": {
+  "building": "museum",
+  "ruin": true,
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz"
+ },
+ "museum_trophy.glb": {
+  "building": "museum",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz; historia: trofeum: dębowy słup w zbroi, z hełmem z grzebieniem, tarczą i włócznią, na kamiennej podstawie"
+ },
+ "museum_trophy_lod1.glb": {
+  "building": "museum",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz; historia: trofeum: dębowy słup w zbroi, z hełmem z grzebieniem, tarczą i włócznią, na kamiennej podstawie"
+ },
+ "museum_trophy_ruin.glb": {
+  "building": "museum",
+  "ruin": true,
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz; historia: trofeum: dębowy słup w zbroi, z hełmem z grzebieniem, tarczą i włócznią, na kamiennej podstawie"
+ },
+ "museum_wreck.glb": {
+  "building": "museum",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz; historia: znaleziska z morza: brązowa głowa boga na kozłach, kamienna kotwica i amfory z pąklami"
+ },
+ "museum_wreck_lod1.glb": {
+  "building": "museum",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz; historia: znaleziska z morza: brązowa głowa boga na kozłach, kamienna kotwica i amfory z pąklami"
+ },
+ "museum_wreck_ruin.glb": {
+  "building": "museum",
+  "ruin": true,
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz; historia: znaleziska z morza: brązowa głowa boga na kozłach, kamienna kotwica i amfory z pąklami"
+ },
  "observatory.glb": {
   "building": "observatory",
   "footprint": [
