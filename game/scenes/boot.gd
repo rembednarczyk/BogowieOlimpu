@@ -28,7 +28,7 @@ const BUILDING_COLORS := {
 	"wall": Color(0.62, 0.60, 0.55), "tower": Color(0.55, 0.53, 0.50), "gatehouse": Color(0.58, 0.56, 0.52),
 	"sanctuary_hermes": Color(0.70, 0.80, 0.95), "sanctuary_athena": Color(0.85, 0.85, 0.60),
 	"heros_hall": Color(0.95, 0.75, 0.35), "elite_housing": Color(0.95, 0.85, 0.70), "college": Color(0.80, 0.80, 0.95),
-	"podium": Color(0.70, 0.70, 0.90), "drama_school": Color(0.85, 0.60, 0.75), "theater": Color(0.90, 0.65, 0.80), "stadium": Color(0.88, 0.78, 0.55),
+	"podium": Color(0.70, 0.70, 0.90), "drama_school": Color(0.85, 0.60, 0.75), "theater": Color(0.90, 0.65, 0.80), "stadium": Color(0.88, 0.78, 0.55), "bibliotheke": Color(0.62, 0.82, 0.84),
 	"tax_office": Color(0.85, 0.80, 0.30), "timber_mill": Color(0.45, 0.32, 0.20), "foundry": Color(0.70, 0.40, 0.25),
 	"mint": Color(0.80, 0.80, 0.82), "masonry_shop": Color(0.85, 0.85, 0.80), "sculpture_studio": Color(0.90, 0.90, 0.88),
 	"armory": Color(0.45, 0.45, 0.50), "olive_press": Color(0.55, 0.60, 0.25), "winery": Color(0.50, 0.20, 0.35),
@@ -1319,7 +1319,7 @@ static func tree_slots(ripeness: float) -> Vector4:
 # Buildings whose door (the model's south) looks at the nearest road, as a house's: of the turns that do, the id
 # picks one (docs/STYL-BUDOWLI.md ch. 21: the works office's path runs from its door to the road).
 const DOOR_TO_ROAD := ["maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge",
-	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "chariot_factory", "tax_office", "college", "podium", "gymnasium", "drama_school", "theater"]  # and the watch post (ch. 22), the infirmary (ch. 23)
+	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "chariot_factory", "tax_office", "college", "podium", "gymnasium", "drama_school", "theater", "bibliotheke"]  # and the watch post (ch. 22), the infirmary (ch. 23)
 
 # The agora and its stalls (docs/STYL-BUDOWLI.md ch. 18). An agora's model has its lanes along x and its road lane
 # at x 4-6 m (the third lane); a turn by k quarters counter-clockwise from above takes the model's +x to east,
@@ -1392,7 +1392,7 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"refinery": ["trident", "scales", "shell"], "horse_ranch": ["poseidon", "chariot", "harness"],
 	"chariot_factory": ["prize", "wheels", "yokes"], "trireme_wharf": ["anchors", "altar", "sail"], "frigate_wharf": ["beacon", "shrine", "figurehead"], "palace": ["founder", "city", "patron"],
 	"tax_office": ["abacus", "boards", "plouton"], "pier": ["hermes", "amphorae", "measures"],
-	"trading_post": ["horse", "rugs", "kerykeion"], "college": ["athena", "scrolls", "klepsydra"], "podium": ["olive", "teacher", "tripod"], "gymnasium": ["loutron", "discus", "oil"], "drama_school": ["dionysus", "masks", "choregic"], "theater": ["dionysus", "masks", "mechane"], "stadium": ["apollo", "prizes", "judges"],
+	"trading_post": ["horse", "rugs", "kerykeion"], "college": ["athena", "scrolls", "klepsydra"], "podium": ["olive", "teacher", "tripod"], "gymnasium": ["loutron", "discus", "oil"], "drama_school": ["dionysus", "masks", "choregic"], "theater": ["dionysus", "masks", "mechane"], "stadium": ["apollo", "prizes", "judges"], "bibliotheke": ["scribe", "papyrus", "map"],
 	"cattle": ["brown", "black", "fawn"]}  # cattle: a cow's coat by its id; the bull its own model (_model_name)
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]

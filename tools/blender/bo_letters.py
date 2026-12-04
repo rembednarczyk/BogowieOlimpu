@@ -104,3 +104,34 @@ def write(b, text, x, z, h, y, part="black_paint", stage=0.74, align="left"):
             _glyph(b, ch, x, z, h, y, w, part, stage)
         x += (_width(ch) + GAP) * h
     return width
+
+
+def write_on(b, text, origin, along, up, normal, h, part="black_paint", stage=0.97, lift=0.0008):
+    """Set `text` on any flat face (a scroll lying on a desk, a sloping top): its baseline from `origin` (plot
+    metres) along the unit vector `along`, the letters rising along `up`, the face's normal `normal` (all plot
+    axes, y south); letters `h` high, strokes an eighth of it wide (at least 1.2 mm), `lift` off the face.
+    Returns the width set."""
+    w = max(0.0012, h / 8)
+    x = 0.0
+
+    def stroke(p0, p1):
+        (x0, z0), (x1, z1) = p0, p1
+        ln = math.hypot(x1 - x0, z1 - z0)
+        if ln < 1e-6:
+            return
+        dx, dz = (x1 - x0) / ln, (z1 - z0) / ln
+        ex = 0.5 * w
+        mx, mz = (x0 + x1) / 2, (z0 + z1) / 2
+        c = [origin[i] + along[i] * mx + up[i] * mz + normal[i] * (lift + 0.0004) for i in range(3)]
+        ax = [(along[i] * dx + up[i] * dz) * (ln / 2 + ex) for i in range(3)]
+        ay = [normal[i] * 0.0004 for i in range(3)]
+        az = [(-along[i] * dz + up[i] * dx) * w / 2 for i in range(3)]
+        b.obox(tuple(t(v) for v in c), tuple(t(v) for v in ax), tuple(t(v) for v in ay), tuple(t(v) for v in az), part,
+               stage=stage)
+    for ch in text:
+        gw, lines = GLYPHS[ch]
+        for line in lines:
+            for (u0, v0), (u1, v1) in zip(line, line[1:]):
+                stroke((x + u0 * h, v0 * h), (x + u1 * h, v1 * h))
+        x += (gw + GAP) * h
+    return x - GAP * h if text else 0.0
