@@ -324,7 +324,7 @@ def olive_tree(b, rng):
     for k, (lx, ly) in enumerate(limbs if b.detail else limbs[::2]):
         b.tube_path([(t(x), t(y), t(0.7)), (t(x + lx * 0.5), t(y + ly * 0.5), t(0.88 + 0.03 * k)), (t(x + lx), t(y + ly), t(crown_z))],
                     t(0.035), "bark", sides=6, stage=0.9, tint=0.5)
-    for k, (cx, cy, cz, r) in enumerate(lobes if b.detail else lobes[:4]):
+    for k, (cx, cy, cz, r) in enumerate(lobes):  # all of them far too: the crown's outline (B-042)
         ph = g.uniform(0, 6)
         K.blob(b, (cx, cy, cz), (1, 0, 0), (0, 0, 1), (0, 1, 0),
                lambda a, e, f, r=r, ph=ph: r / math.sqrt(a * a + (e / 0.75) ** 2 + f * f) * (1.0 + 0.16 * math.sin(7 * a + ph) * math.cos(5 * f + ph)),
