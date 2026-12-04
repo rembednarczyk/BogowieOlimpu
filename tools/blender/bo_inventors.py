@@ -75,6 +75,14 @@ WIRE_A = (4.62, 1.9, 3.75)
 WIRE_B = (2.35, 5.55, 2.45)
 DOVE_U = (0.2, 0.72)
 PERIOD = 8.0
+PUMP = (4.55, 5.5)
+BEAM_Z = 0.69
+PISTON = 0.035
+SHRINE = (5.1, 5.45, 0.72)
+ALTAR = (5.62, 5.7, 0.5)
+CART = (5.05, 5.5, 0.36)  # x, y of the axle, wheel radius
+ROLL = 0.28
+PEBBLE = (4.81, 5.5, 0.69, 5.7, 0.68)  # x, y and z in the bowl; y and z of the jar's floor
 STORIES = {"pump": "pompa: tłocznia Ktesibiosa, dwa brązowe cylindry, wahacz i dysza, strumień wody do kadzi",
            "automaton": "automat: świątynka z otwartymi drzwiami na marmurowym postumencie, figurka z orichalku, ołtarzyk",
            "hodometer": "drogomierz: dwukołowy wózek z kołem zębatym na skrzyni i misą kamyków liczących mile"}
@@ -346,22 +354,84 @@ def dove(b, rng):
     cz = c[2] - 0.17
     if det:
         LA._x_ring(b, c[0], c[1], c[2], 0.02, 0.004, "bronze", 8, 0.95)
-    b.tube_path(_T([(c[0], c[1], c[2] - 0.02), (c[0], c[1], cz + 0.03)]), t(0.004), "bronze", sides=4, stage=0.95)
-    import bo_sculpt as K
-
-    def body(x, y, z):
-        return 1.0 / math.sqrt((x / 0.065) ** 2 + (y / 0.07) ** 2 + (z / (0.16 if z > 0 else 0.2)) ** 2)
-    K.blob(b, (c[0], c[1], cz), (px, py, 0.0), (0.0, 0.0, 1.0), (fx, fy, 0.0), body, "bronze", rings=8 if det else 4,
-           segs=10 if det else 5, stage=0.95, tint=0.6)
-    K.blob(b, (c[0] + fx * 0.17, c[1] + fy * 0.17, cz + 0.06), (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda u, v, w: 0.05, "bronze",
-           rings=6 if det else 3, segs=8 if det else 4, stage=0.95, tint=0.62)
-    for s in (-1, 1):  # its wings, spread and lifted
-        wc = (c[0] + px * s * 0.22, c[1] + py * s * 0.22, cz + 0.07)
-        b.obox((t(wc[0]), t(wc[1]), t(wc[2])), (t(px * s * 0.19), t(py * s * 0.19), t(0.07)), (t(fx * 0.08), t(fy * 0.08), 0.0),
-               (0.0, 0.0, t(0.004)), "bronze", stage=0.95, tint=0.55)
-    b.obox((t(c[0] - fx * 0.24), t(c[1] - fy * 0.24), t(cz)), (t(-fx * 0.08), t(-fy * 0.08), 0.0), (t(px * 0.07), t(py * 0.07), 0.0),
-           (0.0, 0.0, t(0.004)), "bronze", stage=0.95, tint=0.5)  # the tail
+    b.tube_path(_T([(c[0], c[1], c[2] - 0.02), (c[0], c[1], cz + 0.055)]), t(0.004), "bronze", sides=4, stage=0.95)
+    _dove_body(b, (c[0], c[1], cz), (fx, fy), (px, py))
+    for s in (-1, 1):  # its wings (groups 10, 11): beating while it flies
+        b.loop = (10 if s < 0 else 11) if det else None
+        _dove_wing(b, (c[0], c[1], cz), (fx, fy), (px, py), s)
     b.loop = None
+
+
+def _dove_at(bc, f, p, fw, sd, up):
+    return (bc[0] + f[0] * fw + p[0] * sd, bc[1] + f[1] * fw + p[1] * sd, bc[2] + up)
+
+
+DOVE_SHOULDER = (0.035, 0.045, 0.035)  # forward, out, up from the body's middle
+
+
+def _dove_body(b, bc, f, p):
+    """Archytas' dove in bronze: a plump egg of a body, longer behind, fuller below; a round head raised on the
+    breast, a tapering beak, orichalc eyes; a fan of seven tail feathers."""
+    import bo_sculpt as K
+    from bo_corral import limb
+    det = b.detail
+
+    def egg(x, y, z):
+        ax = 0.058
+        ay = 0.055 if y > 0 else 0.068
+        az = 0.12 if z > 0 else 0.17
+        return 1.0 / math.sqrt((x / ax) ** 2 + (y / ay) ** 2 + (z / az) ** 2)
+    K.blob(b, bc, (p[0], p[1], 0.0), (0.0, 0.0, 1.0), (f[0], f[1], 0.0), egg, "bronze", rings=10 if det else 4,
+           segs=12 if det else 5, stage=0.95, tint=0.6)
+    hc = _dove_at(bc, f, p, 0.12, 0.0, 0.065)
+
+    def head(x, y, z):
+        return 1.0 / math.sqrt((x / 0.04) ** 2 + (y / 0.042) ** 2 + (z / (0.05 if z > 0 else 0.045)) ** 2)
+    K.blob(b, hc, (p[0], p[1], 0.0), (0.0, 0.0, 1.0), (f[0], f[1], 0.0), head, "bronze", rings=8 if det else 3,
+           segs=10 if det else 4, stage=0.95, tint=0.64)
+    if det:
+        limb(b, [_dove_at(bc, f, p, 0.165, 0.0, 0.062), _dove_at(bc, f, p, 0.215, 0.0, 0.05)], [0.012, 0.003], "orichalc",
+             tint=0.55, fine=True)  # the beak
+        for s in (-1, 1):  # the eyes: orichalc beads
+            e = _dove_at(bc, f, p, 0.14, s * 0.034, 0.078)
+            K.blob(b, e, (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda u, v, w: 0.009, "orichalc", rings=4, segs=6, stage=0.96, tint=0.7)
+    n = 7 if det else 3
+    for k in range(n):  # the tail
+        a = math.radians(-30 + 60 * k / (n - 1))
+        d = (-f[0] * math.cos(a) + p[0] * math.sin(a), -f[1] * math.cos(a) + p[1] * math.sin(a))
+        r0 = _dove_at(bc, f, p, -0.13, 0.0, 0.01)
+        ln, wd = 0.15 - 0.02 * abs(a), 0.034
+        cc = (r0[0] + d[0] * ln / 2, r0[1] + d[1] * ln / 2, r0[2] + 0.02 + 0.002 * (k % 2))
+        b.obox((t(cc[0]), t(cc[1]), t(cc[2])), (t(d[0] * ln / 2), t(d[1] * ln / 2), t(0.02)), (t(-d[1] * wd / 2), t(d[0] * wd / 2), 0.0),
+               (0.0, 0.0, t(0.002)), "bronze", stage=0.96, tint=0.5 + 0.06 * (k % 2))
+
+
+def _dove_wing(b, bc, f, p, side):
+    """A wing of the dove: a tapering bronze leading edge lifting outward, a covert sheet at the root and six
+    feathers fanned back, the outer ones long and swept like a pigeon's primaries."""
+    from bo_corral import limb
+    det = b.detail
+    fw0, out0, up0 = DOVE_SHOULDER
+    span = 0.27
+
+    def lead(u):
+        return _dove_at(bc, f, p, fw0 + 0.02 * u, side * (out0 + span * u), up0 + 0.07 * u)
+    limb(b, [lead(0.0), lead(0.5), lead(1.0)], [0.016, 0.01, 0.004], "bronze", tint=0.58, fine=det)
+    m = lead(0.25)
+    d = (-f[0], -f[1])
+    m = lead(0.4)
+    b.obox((t(m[0] + d[0] * 0.06), t(m[1] + d[1] * 0.06), t(m[2] - 0.003)), (t(d[0] * 0.06), t(d[1] * 0.06), 0.0),
+           (t(side * p[0] * 0.11), t(side * p[1] * 0.11), t(0.028)), (0.0, 0.0, t(0.002)), "bronze", stage=0.96, tint=0.62)
+    n = 8 if det else 3
+    for k in range(n):
+        u = 0.12 + 0.88 * k / (n - 1)
+        th = math.radians(4 + 46 * u ** 1.6)
+        dd = (-f[0] * math.cos(th) + side * p[0] * math.sin(th), -f[1] * math.cos(th) + side * p[1] * math.sin(th))
+        ln, wd = 0.1 + 0.08 * u, 0.062 if det else 0.12
+        r0 = lead(u)
+        cc = (r0[0] + dd[0] * ln / 2, r0[1] + dd[1] * ln / 2, r0[2] - 0.004 * (k % 2))
+        b.obox((t(cc[0]), t(cc[1]), t(cc[2])), (t(dd[0] * ln / 2), t(dd[1] * ln / 2), t(-0.006)),
+               (t(-dd[1] * wd / 2), t(dd[0] * wd / 2), 0.0), (0.0, 0.0, t(0.002)), "bronze", stage=0.96, tint=0.52 + 0.06 * (k % 2))
 
 
 def _ease(x):
@@ -404,6 +474,80 @@ def pose(time):
     c0, c = _wire_at(u1), _wire_at(u)
     out[7] = (Matrix.Translation(Vector((t(c[0] - c0[0]), -t(c[1] - c0[1]), t(c[2] - c0[2])))) @
               about(c0[0], c0[1], 0.0, "Z", turn))
+    fx, fy, px, py = _dove_frame()
+    flap = 0.55 * math.sin(2 * math.pi * 1.5 * f)  # 12 beats in the loop
+    for side, grp in ((-1, 10), (1, 11)):
+        sh = _dove_at((c0[0], c0[1], c0[2] - 0.17), (fx, fy), (px, py), DOVE_SHOULDER[0], side * DOVE_SHOULDER[1], DOVE_SHOULDER[2])
+        sv = Vector((t(sh[0]), -t(sh[1]), t(sh[2])))
+        out[grp] = out[7] @ Matrix.Translation(sv) @ Matrix.Rotation(-side * flap, 4, Vector((fx, -fy, 0.0))) @ Matrix.Translation(-sv)
+    out.update(_story_pose(f, about))
+    return out
+
+
+def _dove_frame():
+    d = [WIRE_B[k] - WIRE_A[k] for k in range(3)]
+    hl = math.hypot(d[0], d[1])
+    fx, fy = -d[0] / hl, -d[1] / hl  # at rest by the mast, facing the tower
+    return fx, fy, -fy, fx
+
+
+def _story_pose(f, about):
+    """The stories at work: the pump's beam rocks and its pistons go up and down a stroke a second (groups 12-14);
+    the fire on the automaton's altar flares, the doors swing open, the figure turns round, the fire sinks and the
+    doors close (groups 15-19); the hodometer rolls east and back, its wheels turning, its gear stepping a tooth
+    each way and a pebble dropping from the bowl into the jar at the east end (groups 20-23)."""
+    from mathutils import Matrix, Vector
+    out = {}
+    d = PISTON * math.sin(2 * math.pi * f)  # the right piston's lift
+    out[12] = about(PUMP[0], 0.0, BEAM_Z, "Y", -math.atan2(d, 0.24))
+    out[13] = Matrix.Translation(Vector((0.0, 0.0, t(-d))))
+    out[14] = Matrix.Translation(Vector((0.0, 0.0, t(d))))
+    # Automaton: open (rest) 0-3 s with the fire high, closing 3-4, closed 4-7 with the fire low, opening 7-8.
+    shut = _ease(f - 3.0) if f < 4.0 else (1.0 if f < 7.0 else 1.0 - _ease(f - 7.0))
+    sx, sy, z0 = SHRINE
+    for s, grp in ((-1, 18), (1, 19)):
+        out[grp] = about(sx + s * 0.245, sy + 0.2, 0.0, "Z", -s * math.radians(100) * shut)
+    out[17] = about(sx, sy + 0.02, 0.0, "Z", 2 * math.pi * _ease(f / 3.0) if f < 3.0 else 0.0)
+    for k, grp in enumerate((15, 16)):
+        fl = 0.85 + 0.15 * math.sin(2 * math.pi * 3 * f + k * 2.1)
+        h = (1.0 - 0.8 * shut) * fl
+        w = 0.6 + 0.4 * (1.0 - shut)
+        p = Vector((t(ALTAR[0]), -t(ALTAR[1]), t(ALTAR[2])))
+        out[grp] = Matrix.Translation(p) @ Matrix.Diagonal((w, w, h, 1.0)) @ Matrix.Translation(-p)
+    # Hodometer: east 0-3.5 s, the pebble drops 3.5-4.2, back 4.2-7.7, rests.
+    if f < 3.5:
+        x = ROLL * _ease(f / 3.5)
+    elif f < 4.2:
+        x = ROLL
+    elif f < 7.7:
+        x = ROLL * (1.0 - _ease((f - 4.2) / 3.5))
+    else:
+        x = 0.0
+    hc, hy, hr = CART
+    mv = Matrix.Translation(Vector((t(x), 0.0, 0.0)))
+    out[21] = mv
+    out[20] = mv @ about(hc, 0.0, hr + 0.005, "Y", x / hr)
+    step = 2 * math.pi / 20
+    turned = step * (min(1.0, x / ROLL) if f < 4.2 else 1.0 + (1.0 - x / ROLL))
+    out[22] = mv @ about(hc + 0.12, hy, 0.0, "Z", turned)
+    px_, py_, pz_, jy_, jz_ = PEBBLE
+    zm = jz_ + 0.11  # over the jar's mouth
+    if f < 3.5 or f >= 7.95:
+        m = Matrix.Identity(4)
+    elif f < 4.2:
+        u = (f - 3.5) / 0.7
+        if u < 0.6:
+            v = u / 0.6
+            dy, dz = (jy_ - py_) * v, (zm - pz_) * math.sin(math.pi * v / 2)
+        else:
+            w = (u - 0.6) / 0.4
+            dy, dz = jy_ - py_, (zm - pz_) - (zm - jz_) * w * w
+        m = Matrix.Translation(Vector((0.0, -t(dy), t(dz))))
+    else:  # in the jar: hidden until it is back in the bowl
+        q = Vector((t(px_), -t(jy_), t(jz_)))
+        m = (Matrix.Translation(q) @ Matrix.Diagonal((0.0, 0.0, 0.0, 1.0)) @ Matrix.Translation(-q) @
+             Matrix.Translation(Vector((0.0, -t(jy_ - py_), t(jz_ - pz_)))))
+    out[23] = mv @ m
     return out
 
 
@@ -533,16 +677,20 @@ def pump(b, rng):
         b.lathe(t(cxx), t(py), t(0.07), [(t(0.08), 0), (t(0.08), t(0.04)), (t(0.065), t(0.05)), (t(0.065), t(0.42)),
                                          (t(0.075), t(0.45)), (t(0.0), t(0.45))], "bronze", sides=14 if b.detail else 6, stage=0.92,
                 tint=0.55)
-        b.tube_path(_T([(cxx, py, 0.52), (cxx, py, 0.66)]), t(0.012), "bronze", sides=5 if b.detail else 4, stage=0.93)
         b.tube_path(_T([(cxx, py, 0.15), (px, py, 0.15)]), t(0.02), "bronze", sides=6 if b.detail else 4, stage=0.92)
     b.lathe(t(px), t(py), t(0.07), [(t(0.07), 0), (t(0.07), t(0.3)), (t(0.05), t(0.36)), (t(0.025), t(0.4)), (t(0.0), t(0.4))],
             "bronze", sides=14 if b.detail else 6, stage=0.92, tint=0.6)  # the air chamber
     b.box(t(px - 0.03), t(py + 0.08), t(0.07), t(0.06), t(0.06), t(0.72), "wood", stage=0.9, tint=0.45)  # the beam's post
-    b.tube_path(_T([(px - 0.34, py + 0.11, 0.72), (px + 0.34, py + 0.11, 0.66)]), t(0.022), "wood", sides=6 if b.detail else 4,
+    b.tube_path(_T([(px, py + 0.06, BEAM_Z), (px, py + 0.16, BEAM_Z)]), t(0.01), "iron", sides=6 if b.detail else 4, stage=0.93)
+    b.loop = 12 if b.detail else None
+    b.tube_path(_T([(px - 0.34, py + 0.11, BEAM_Z), (px + 0.34, py + 0.11, BEAM_Z)]), t(0.022), "wood", sides=6 if b.detail else 4,
                 stage=0.93, tint=0.5)  # the rocking beam
-    for s in (-1, 1):
-        b.tube_path(_T([(px + s * 0.24, py, 0.66), (px + s * 0.24, py + 0.11, 0.69 - s * 0.02)]), t(0.008), "bronze", sides=4,
-                    stage=0.94)
+    for s in (-1, 1):  # the piston rods and their links up to the beam
+        b.loop = (13 if s < 0 else 14) if b.detail else None
+        b.tube_path(_T([(px + s * 0.24, py, 0.48), (px + s * 0.24, py, 0.66)]), t(0.012), "bronze", sides=5 if b.detail else 4,
+                    stage=0.93)
+        b.tube_path(_T([(px + s * 0.24, py, 0.66), (px + s * 0.24, py + 0.11, BEAM_Z)]), t(0.008), "bronze", sides=4, stage=0.94)
+    b.loop = None
     nozzle = (px + 0.1, py, 0.98)
     b.tube_path(_T([(px, py, 0.46), (px, py, 0.9), (px + 0.04, py, 0.95), nozzle]), t(0.014), "bronze", sides=6 if b.detail else 4,
                 stage=0.93)
@@ -585,17 +733,44 @@ def automaton(b, rng):
                "painted_wood_blue", stage=0.93, tint=0.5)
     if b.detail:
         RF.shell_fan(b, sx, sy + 0.2, zg + 0.02, 0.1, normal=(0, 1), stage=0.94, ribs=7)
-        for s in (-1, 1):  # the open doors, swung out
-            c = (sx + s * 0.27, sy + 0.24, z0 + 0.3)
-            b.obox((t(c[0]), t(c[1]), t(c[2])), (t(s * 0.03), t(0.08), 0.0), (t(0.008), t(-s * 0.003), 0.0), (0.0, 0.0, t(0.2)),
-                   "wood", stage=0.94, tint=0.6)
+    for s in (-1, 1):  # the doors on bronze hinges, standing open (groups 18, 19: they close and open again)
+        hx, hy = sx + s * 0.245, sy + 0.2
+        b.tube_path(_T([(hx, hy, z0 + 0.08), (hx, hy, z0 + 0.48)]), t(0.008), "bronze", sides=4, stage=0.94)
+        b.loop = (18 if s < 0 else 19) if b.detail else None
+        a = math.radians(-s * 100)
+        dx, dy = -s * math.cos(a), -s * math.sin(a)  # the closed door's run (-s, 0) turned open by a
+        ln = 0.215
+        c = (hx + dx * (ln / 2 + 0.01), hy + dy * (ln / 2 + 0.01), z0 + 0.28)
+        b.obox((t(c[0]), t(c[1]), t(c[2])), (t(dx * ln / 2), t(dy * ln / 2), 0.0), (t(-dy * 0.008), t(dx * 0.008), 0.0), (0.0, 0.0, t(0.19)),
+               "wood", stage=0.94, tint=0.6)
+    b.loop = 17 if b.detail else None  # the figure: it turns round while the doors stand open
+    b.lathe(t(sx), t(sy + 0.02), t(z0 + 0.07), [(t(0.06), 0), (t(0.06), t(0.03)), (t(0.0), t(0.03))], "orichalc",
+            sides=12 if b.detail else 6, stage=0.95, tint=0.5)
     K.blob(b, (sx, sy + 0.02, z0 + 0.2), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.05 + 0.012 * w, "orichalc",
            rings=8 if b.detail else 4, segs=10 if b.detail else 6, stage=0.95, tint=0.6)
     K.blob(b, (sx, sy + 0.02, z0 + 0.33), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.032, "orichalc",
            rings=6 if b.detail else 4, segs=8 if b.detail else 5, stage=0.95, tint=0.65)
+    if b.detail:  # an arm raised with a cup, so its turning shows
+        b.tube_path(_T([(sx + 0.04, sy + 0.04, z0 + 0.26), (sx + 0.09, sy + 0.07, z0 + 0.36), (sx + 0.1, sy + 0.08, z0 + 0.4)]),
+                    t(0.012), "orichalc", sides=5, stage=0.95, tint=0.6)
+        b.lathe(t(sx + 0.1), t(sy + 0.08), t(z0 + 0.4), [(t(0.012), 0), (t(0.025), t(0.03)), (t(0.0), t(0.03))], "orichalc",
+                sides=8, stage=0.95, tint=0.7)
+    b.loop = None
     ax, ay = 5.62, 5.7  # the altar, by the pedestal's south-east corner
     b.lathe(t(ax), t(ay), 0, [(t(0.18), 0), (t(0.18), t(0.06)), (t(0.12), t(0.1)), (t(0.12), t(0.42)), (t(0.17), t(0.46)),
                               (t(0.17), t(0.5)), (t(0.0), t(0.5))], "bronze", sides=14 if b.detail else 6, stage=0.92, tint=0.5)
+    altar_fire(b, rng)
+
+
+@makes("fire")
+def altar_fire(b, rng):
+    """Hero's fire on the altar: embers and tongues of flame (groups 15, 16): high while the doors stand open, low
+    while they are shut (the heated air that worked the doors)."""
+    import bo_foundry as FO
+    ax, ay, az = ALTAR
+    b.lathe(t(ax), t(ay), t(az), [(t(0.13), 0), (t(0.1), t(0.02)), (t(0.0), t(0.03))], "embers", sides=12 if b.detail else 6,
+            stage=0.95, tint=0.7)
+    FO.flames(b, ax, ay, az + 0.02, 0.08, 0.06, (0.14, 0.26), 6, (15, 16), "altar")
 
 
 def _wheel_y(b, cx, wy, cz, r):
@@ -615,10 +790,12 @@ def hodometer(b, rng):
     a tooth each mile by a peg on the axle) and a bronze bowl of pebbles that drop one by one into a jar; its shafts
     resting on the ground."""
     b.prop("hodometer", t(4.0), t(5.05), 0, t(5.95), t(5.95), t(0.98))
-    cx, cy, r = 5.05, 5.5, 0.36
+    cx, cy, r = CART
+    b.loop = 20 if b.detail else None  # the wheels and axle roll (group 20), the cart moves (21), the gear steps (22)
     for wy in (cy - 0.36, cy + 0.36):
         _wheel_y(b, cx, wy, r + 0.005, r)
     b.tube_path(_T([(cx, cy - 0.42, r + 0.005), (cx, cy + 0.42, r + 0.005)]), t(0.03), "wood", sides=6 if b.detail else 4, stage=0.9)
+    b.loop = 21 if b.detail else None
     b.box(t(cx - 0.4), t(cy - 0.26), t(r + 0.03), t(0.8), t(0.52), t(0.26), "wood", stage=0.91, tint=0.5)  # the box
     for s in (-1, 1):  # the shafts, down to the ground in the west
         b.tube_path(_T([(cx - 0.38, cy + s * 0.2, r + 0.08), (4.08, cy + s * 0.22, 0.03)]), t(0.025), "wood",
@@ -626,6 +803,10 @@ def hodometer(b, rng):
     zt = r + 0.29
     gx, gy, gr, n = cx + 0.12, cy, 0.18, 20
     b.lathe(t(gx), t(gy), t(zt), [(t(0.03), 0), (t(0.03), t(0.06)), (t(0.0), t(0.06))], "bronze", sides=8, stage=0.93)
+    jx, jy = PEBBLE[0], PEBBLE[3]  # the jar the pebbles drop into
+    b.lathe(t(jx), t(jy), t(zt), [(t(0.035), 0), (t(0.05), t(0.05)), (t(0.03), t(0.09)), (t(0.04), t(0.1)), (t(0.025), t(0.1)),
+                                  (t(0.0), t(0.015))], "orange_clay", sides=12 if b.detail else 6, stage=0.94, tint=0.5)
+    b.loop = 22 if b.detail else None
     b.lathe(t(gx), t(gy), t(zt + 0.06), [(t(gr - 0.015), 0), (t(gr - 0.015), t(0.025)), (t(0.0), t(0.025))], "bronze",
             sides=24 if b.detail else 8, stage=0.94, tint=0.55)
     if b.detail:
@@ -634,7 +815,8 @@ def hodometer(b, rng):
             b.obox((t(gx + math.cos(a) * gr), t(gy + math.sin(a) * gr), t(zt + 0.0725)),
                    (t(math.cos(a) * 0.015), t(math.sin(a) * 0.015), 0.0), (t(-math.sin(a) * 0.014), t(math.cos(a) * 0.014), 0.0),
                    (0.0, 0.0, t(0.0125)), "bronze", stage=0.95, tint=0.5)
-    bx, by = cx - 0.24, cy  # the bowl of pebbles
+    b.loop = 21 if b.detail else None
+    bx, by = cx - 0.24, cy - 0.05  # the bowl of pebbles
     b.lathe(t(bx), t(by), t(zt), [(t(0.04), 0), (t(0.1), t(0.06)), (t(0.11), t(0.08)), (t(0.0), t(0.02))], "bronze",
             sides=14 if b.detail else 6, stage=0.94, tint=0.5)
     if b.detail:
@@ -643,6 +825,10 @@ def hodometer(b, rng):
             a, rr = g.uniform(0, 6.3), g.uniform(0.0, 0.07)
             b.lathe(t(bx + rr * math.cos(a)), t(by + rr * math.sin(a)), t(zt + 0.04), [(t(0.016), 0), (t(0.016), t(0.02)), (t(0.0), t(0.024))],
                     "marble", sides=6, stage=0.95, tint=g.uniform(0.4, 0.8))
+        b.loop = 23  # the pebble that drops
+        b.lathe(t(PEBBLE[0]), t(PEBBLE[1]), t(PEBBLE[2]), [(t(0.017), 0), (t(0.017), t(0.02)), (t(0.0), t(0.025))], "marble", sides=6,
+                stage=0.95, tint=0.85)
+    b.loop = None
 
 
 def build(b, rng, story_name, room):
@@ -663,4 +849,4 @@ def build(b, rng, story_name, room):
     if not b.detail:
         return
     b.loop_anim = (PERIOD, pose)
-    b.loop_allow = ("wind wheel", "wheel head", "wall gears", "tower drive", "line shaft", "wing rig", "north wing", "south wing", "dove", "dove mast")
+    b.loop_allow = ("force pump", "automaton", "hodometer", "wind wheel", "wheel head", "wall gears", "tower drive", "line shaft", "wing rig", "north wing", "south wing", "dove", "dove mast")

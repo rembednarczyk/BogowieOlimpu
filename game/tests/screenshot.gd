@@ -512,7 +512,8 @@ func _build_view() -> void:
 			node.cam.size = 14.0
 			node._place_camera()
 	elif build_view == 63:  # inventors' workshops (tools/blender/bo_inventors.py, docs/STYL-BUDOWLI.md ch. 64): the three
-		# stories at work (the wind wheel, the wings and the dove at three moments), their far views and ruins
+		# stories at work (the wheel, the wings and the dove at three moments; the pump's pistons, the automaton's doors
+		# open and its figure turning, the hodometer rolled east), their far views and ruins
 		node.ui.visible = false
 		var istories := ["pump", "automaton", "hodometer"]
 		for i in istories.size():

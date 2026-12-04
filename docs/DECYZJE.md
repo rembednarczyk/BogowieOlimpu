@@ -719,3 +719,7 @@ Właściciel: „Ok, następny budynek”. Następny w wierszu nauki `ASSETY.md`
 ### 2026-12-04: Warsztat wynalazców, wersja szalona
 
 Właściciel: „proponuję przerobić warsztat wynalazców na coś bardziej szalonego - ten budynek w oryginalnej grze był zakręcony”. Kozioł z blokiem marmuru zastąpiony maszyną napędzaną jednym kołem wiatrowym na wieży: wał w dół wieży, wał poprzeczny do skrzydeł Dedala machających na kołysce, koła zębate na froncie sali, gołąb Archytasa latający po drucie do masztu i z powrotem. Wzorzec: Heron, Dedal, Archytas, wiedza ogólna; kształty nasze (R-002). Historie bez zmian. STYL-BUDOWLI rozdz. 64.
+
+### 2026-12-04: Warsztat wynalazców, gołąb i ruch w historiach
+
+Właściciel: „popraw model tego latającego ptaka”, „animuj dodatkowo tłoki pompy, automat i drogomierz dodane w historiach”, „reszta zostaje jak jest, jest doskonała”. Gołąb ma kształt ptaka (ciało, głowa z dziobem i oczami, ogon, skrzydła z piór) i macha skrzydłami w locie. W pompie kołysze się wahacz i chodzą tłoki, w automacie ogień na ołtarzu otwiera drzwi, a figurka się obraca, drogomierz toczy się tam i z powrotem i wrzuca kamyk do dzbanka. Reszta budynku bez zmian. STYL-BUDOWLI rozdz. 64 pkt 5-7.
