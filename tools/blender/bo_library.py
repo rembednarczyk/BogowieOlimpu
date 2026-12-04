@@ -46,10 +46,15 @@ STAND_Z = 0.8  # its top's front edge
 RODS = (1.04, 1.30)  # the two rods' x
 ROLL_R = (0.034, 0.026)  # the west roll fatter: it has taken in more
 PERIOD = 8.0
-BENCH = (0.55, 3.6, 1.4, 3.94)  # the readers' bench's seat (x0, y0, x1, y1); its back north of it
+# Owner 2026-12-04: "ławka zastawia stolik ze zwojem. Nie usuwaj ławki, przesuń stojak i postaw go pod kątem przy
+# wejściu": the desk is built in its own frame (STAND) and then turned about its middle and set down at PLACE, west
+# of the steps, its sheet turned to the camera.
+PLACE = (1.37, 3.23)
+TURN = math.radians(35)  # anticlockwise seen from above (Blender): its front from the south towards the east
+BENCH = (0.55, 3.64, 1.4, 3.97)  # the readers' bench's seat (x0, y0, x1, y1); its back north of it
 STORIES = {"scribe": "pisarz: stół kopisty z rozwiniętym zwojem, kałamarzem i rylcami, stołek",
            "papyrus": "papirus: rama z suszącymi się arkuszami papirusu i skrzynka zwojów",
-           "map": "mapa: brązowa tarcza zamieszkanego świata w obręczy Okeanosu z orichalku na trójnogu"}
+           "map": "mapa: malowana mapa Grecji i Morza Egejskiego na desce na sztaludze, czerwone kropki dawnych miast"}
 
 
 # The writing (owner 2026-12-04: "teksty na zwojach i na znaku z pasków przerób na faktyczny tekst"): Greek of our
@@ -185,7 +190,47 @@ def _slope():
     return at, u, n, (y1 - y0) / math.cos(th)
 
 
+def _turn_xy(x, y):
+    """A point of the desk's own frame (plot metres) turned about its middle and moved to PLACE."""
+    mx, my = (STAND[0] + STAND[2]) / 2, (STAND[1] + STAND[3]) / 2
+    dx, dy = x - mx, -(y - my)  # Blender's y is the plot's north
+    c, s_ = math.cos(TURN), math.sin(TURN)
+    return PLACE[0] + c * dx - s_ * dy, PLACE[1] - (s_ * dx + c * dy)
+
+
+def _turn_matrix():
+    """The desk's turn and move as a Blender matrix (tiles)."""
+    from mathutils import Matrix, Vector
+    mx, my = (STAND[0] + STAND[2]) / 2, (STAND[1] + STAND[3]) / 2
+    return (Matrix.Translation(Vector((t(PLACE[0]), -t(PLACE[1]), 0.0))) @ Matrix.Rotation(TURN, 4, "Z")
+            @ Matrix.Translation(Vector((-t(mx), t(my), 0.0))))
+
+
 def stand(b, rng):
+    """The reading desk built in its own frame, then turned and set down by the entrance (_turn_xy): its faces
+    moved, its boxes re-drawn round their turned corners."""
+    f0, p0, s0 = b.mark(), len(b.props), len(b.solids)
+    _stand(b, rng)
+    m = _turn_matrix()
+    b.bm.faces.ensure_lookup_table()
+    verts = {v for f in b.bm.faces[f0:] for v in f.verts}
+    for v in verts:
+        v.co = m @ v.co
+
+    def turned(box):
+        x0, y0, z0, x1, y1, z1 = box
+        pts = [_turn_xy(x / t(1.0), y / t(1.0)) for x in (x0, x1) for y in (y0, y1)]
+        xs, ys = [t(p[0]) for p in pts], [t(p[1]) for p in pts]
+        return (min(xs), min(ys), z0, max(xs), max(ys), z1)
+    b.props[p0:] = [(n, turned(box)) for n, box in b.props[p0:]]
+    top = [v.co for v in verts if v.co.z >= t(STAND_Z)]  # the roll above the desk: its own corners, the turned box
+    i = next(i for i in range(p0, len(b.props)) if b.props[i][0] == "open roll")  # of its box is too coarse
+    b.props[i] = ("open roll", (min(c.x for c in top), min(-c.y for c in top), t(STAND_Z),
+                                max(c.x for c in top), max(-c.y for c in top), max(c.z for c in top)))
+    b.solids[s0:] = [(n, turned(box), blk) for n, box, blk in b.solids[s0:]]
+
+
+def _stand(b, rng):
     """Before the porch's west end: a reading desk of dark wood, its top sloping up to the north (its sheet to the
     camera), an open roll on it between its two rods, each roll on its rod with an orichalc knob on both
     ends, a title tag hanging from the front end. The rods turn (groups 1 and 2), winding the roll from the east rod
@@ -244,7 +289,8 @@ def stand_pose(time):
         p = at(rx, 0.0, ROLL_R[k])
         pivot = Vector((t(p[0]), -t(p[1]), t(p[2])))
         out[k + 1] = Matrix.Translation(pivot) @ Matrix.Rotation(a, 4, axis) @ Matrix.Translation(-pivot)
-    return out
+    m = _turn_matrix()  # the desk stands turned by the entrance
+    return {k: m @ v @ m.inverted() for k, v in out.items()}
 
 
 @makes("plant", "cloth")
@@ -395,42 +441,117 @@ def papyrus(b, rng):
             sides=12 if b.detail else 6, stage=0.94, tint=0.6)
 
 
+# The map of Greece and the Aegean (owner 2026-12-04: "popraw na mapę grecji / basen morza - tam będzie rozgrywała
+# się akcja"): coastlines drawn coarsely by hand from common geographic knowledge (degrees east, degrees north).
+MAP_LON, MAP_LAT = (19.5, 29.5), (34.6, 41.5)
+LANDS = {
+    "north": [(19.5, 41.5), (19.5, 40.5), (20.0, 39.7), (20.3, 39.3), (20.7, 39.0), (21.0, 38.6), (21.3, 38.42),
+              (22.0, 38.38), (22.9, 38.2), (23.05, 37.98), (23.4, 37.95), (23.7, 37.85), (24.05, 37.65), (24.0, 38.15),
+              (23.55, 38.45), (23.0, 38.8), (22.6, 38.85), (23.0, 39.2), (23.3, 39.15), (22.9, 39.6), (22.6, 40.0),
+              (22.6, 40.5), (22.9, 40.6), (23.4, 40.3), (23.7, 39.95), (23.9, 40.3), (24.3, 40.15), (23.9, 40.5),
+              (24.4, 40.9), (25.1, 40.95), (26.0, 40.8), (26.2, 40.6), (26.6, 40.4), (26.2, 40.05), (26.5, 40.45),
+              (27.0, 40.95), (28.0, 41.0), (29.0, 41.05), (29.5, 41.1), (29.5, 41.5)],
+    "peloponnese": [(22.95, 37.94), (23.15, 37.45), (22.75, 37.55), (22.95, 36.9), (23.05, 36.45), (22.5, 36.75),
+                    (22.4, 36.45), (22.15, 36.9), (21.95, 36.8), (21.7, 36.85), (21.65, 37.4), (21.1, 37.7),
+                    (21.35, 38.2), (21.85, 38.3), (22.4, 38.15)],
+    "asia": [(29.5, 40.8), (29.0, 40.4), (27.5, 40.35), (26.4, 40.1), (26.1, 39.5), (26.9, 39.5), (26.7, 39.0),
+             (26.9, 38.6), (26.4, 38.4), (26.3, 38.25), (27.0, 38.0), (27.2, 37.6), (27.3, 37.2), (27.5, 36.9),
+             (28.0, 36.8), (28.2, 36.65), (29.0, 36.6), (29.5, 36.25)],
+    "crete": [(23.55, 35.3), (24.0, 35.55), (24.3, 35.35), (25.0, 35.42), (25.8, 35.3), (26.3, 35.3), (26.2, 35.0),
+              (25.5, 34.98), (24.7, 34.93), (24.0, 35.2)],
+    "euboea": [(22.85, 38.85), (23.3, 38.95), (23.6, 38.75), (24.15, 38.6), (24.6, 38.1), (24.3, 37.98), (23.7, 38.4),
+               (23.2, 38.65)],
+}
+# islands: centre (E, N), half-length, half-width (degrees), turn (degrees)
+ISLES = ((26.3, 39.2, 0.3, 0.2, 20), (26.0, 38.4, 0.12, 0.2, 0), (26.8, 37.75, 0.2, 0.08, 0), (28.0, 36.2, 0.3, 0.12, 50),
+         (25.45, 37.05, 0.12, 0.12, 0), (25.15, 37.05, 0.08, 0.08, 0), (25.4, 36.4, 0.08, 0.05, 0), (24.85, 37.85, 0.15, 0.07, 40),
+         (25.1, 37.6, 0.08, 0.05, 30), (25.35, 37.45, 0.07, 0.05, 0), (24.4, 36.7, 0.1, 0.06, 0), (23.0, 36.25, 0.07, 0.1, 0),
+         (25.25, 39.9, 0.16, 0.1, 0), (24.7, 40.7, 0.1, 0.1, 0), (25.55, 40.47, 0.07, 0.06, 0), (19.85, 39.6, 0.25, 0.07, -50),
+         (20.55, 38.2, 0.18, 0.1, -60), (20.85, 37.75, 0.1, 0.08, 0), (20.65, 38.7, 0.08, 0.06, 0), (23.5, 37.72, 0.05, 0.05, 0),
+         (27.15, 35.6, 0.15, 0.05, 80), (27.1, 36.85, 0.12, 0.05, 20), (24.55, 38.85, 0.12, 0.06, 30), (24.33, 37.6, 0.06, 0.05, 0),
+         (26.15, 37.6, 0.15, 0.05, 20))
+# cities of the old Aegean, a red dot each: Athens, Corinth, Sparta, Thebes, Delphi, Argos, Knossos, Miletus, Troy
+CITIES = ((23.72, 37.98), (22.88, 37.9), (22.43, 37.08), (23.32, 38.32), (22.5, 38.48), (22.72, 37.63), (25.16, 35.3),
+          (27.28, 37.53), (26.24, 39.96))
+
+
+def _flat(b, pts, origin, ux, uy, n, z0, z1, part, stage, tint=0.5):
+    """A flat piece of paint: the outline pts (metres along ux, uy from origin) as a prism from z0 to z1 along n, its
+    faces triangulated (the outline may be concave)."""
+    import bo_asset as A
+    from mathutils import Vector, geometry
+    def v(p, z):
+        q = [origin[i] + ux[i] * p[0] + uy[i] * p[1] + n[i] * z for i in range(3)]
+        return b.bm.verts.new((t(q[0]), -t(q[1]), t(q[2])))
+    lo = [v(p, z0) for p in pts]
+    hi = [v(p, z1) for p in pts]
+    tris = geometry.tessellate_polygon([[Vector((p[0], p[1], 0.0)) for p in pts]])
+    faces = []
+    for a, c, d in tris:
+        faces.append(b.bm.faces.new((hi[a], hi[c], hi[d])))
+        faces.append(b.bm.faces.new((lo[d], lo[c], lo[a])))
+    k = len(pts)
+    for i in range(k):
+        faces.append(b.bm.faces.new((lo[i], lo[(i + 1) % k], hi[(i + 1) % k], hi[i])))
+    import bmesh
+    bmesh.ops.recalc_face_normals(b.bm, faces=faces)
+    b._tag(faces, part, stage, False, False, A.STILL, (0, 0), tint)
+
+
 def world_map(b, rng):
-    """A round board of wood on an easel, tilted back to the camera, the inhabited world painted on it: the round
-    Ocean a sea-blue ring, the land ochre, the inner sea blue across its middle, the city a red dot (a painted
-    pinax, as the Ionian maps were drawn)."""
+    """A board of wood on an easel, tilted back to the camera, with a frame of dark oak; Greece and the Aegean
+    painted on it, north up: the sea blue, the lands ochre (the mainland, the Peloponnese, Euboea, Crete, the coast
+    of Asia), the islands, red dots for the old cities."""
     cx, cy, cz = 3.3, 3.5, 0.95
-    rd = 0.34
+    hw, hh = 0.34, 0.24  # the board's half width and half height
     tilt = math.radians(20)
     n = (0.55 * math.cos(tilt), 0.83 * math.cos(tilt), math.sin(tilt))  # out of its face: south-east and up
     nl = math.sqrt(sum(v * v for v in n))
     n = tuple(v / nl for v in n)
-    b.prop("map", t(cx - rd - 0.05), t(cy - 0.3), 0, t(cx + rd + 0.05), t(cy + 0.3), t(cz + rd + 0.06))
-    # The easel: two front legs and a back one, a ledge the board stands on.
-    for lx, ly, top in ((cx - 0.22, cy + 0.12, cz - 0.2), (cx + 0.22, cy - 0.05, cz - 0.2), (cx - 0.05, cy - 0.25, cz + 0.2)):
-        b.tube_path(_T([(lx, ly, 0.0), (lx + (cx - lx) * 0.2, ly + (cy - ly) * 0.2, top)]), t(0.018), "wood",
-                    sides=6 if b.detail else 4, stage=0.9, tint=0.5)
-    import bo_sculpt as K
-    back = (cx - n[0] * 0.03, cy - n[1] * 0.03, cz - n[2] * 0.03)
-    K.revolve(b, back, n, [(0.0, 0.0), (rd, 0.0), (rd, 0.03), (0.0, 0.03)], "wood", sides=32 if b.detail else 10, stage=0.9,
-              tint=0.55)  # the board, 3 cm
+    ux, uy, _n = _face_axes(n)
+    b.prop("map", t(cx - 0.4), t(cy - 0.3), 0, t(cx + 0.4), t(cy + 0.3), t(cz + hh + 0.12))
+    # The easel: two front legs and a back one.
+    for side in (-1, 1):  # the front legs, their tops behind the board's lower corners
+        top = tuple((cx, cy, cz)[k] - n[k] * 0.088 + ux[k] * side * 0.22 - uy[k] * 0.12 for k in range(3))
+        foot = (top[0] + ux[0] * side * 0.05 + n[0] * 0.12, top[1] + ux[1] * side * 0.05 + n[1] * 0.12, 0.022)
+        b.tube_path(_T([foot, top]), t(0.018), "wood", sides=6 if b.detail else 4, stage=0.9, tint=0.5)
+    back = tuple((cx, cy, cz)[k] - n[k] * 0.088 + uy[k] * 0.1 for k in range(3))  # the back leg to the board's back
+    b.tube_path(_T([(cx - 0.05 - n[0] * 0.35, cy - n[1] * 0.35, 0.022), back]), t(0.018), "wood", sides=6 if b.detail else 4,
+                stage=0.9, tint=0.5)
+    c = (cx - n[0] * 0.035, cy - n[1] * 0.035, cz - n[2] * 0.035)
+    b.obox(_T([c])[0], tuple(t(v * (hw + 0.03)) for v in ux), tuple(t(v * (hh + 0.03)) for v in uy),
+           tuple(t(v * 0.035) for v in n), "wood", stage=0.9, tint=0.55)  # the board, 7 cm (R-019), its face at the centre
+    for (fx, fy, sx, sy) in ((0, hh + 0.015, hw + 0.03, 0.015), (0, -hh - 0.015, hw + 0.03, 0.015), (hw + 0.015, 0, 0.015, hh),
+                             (-hw - 0.015, 0, 0.015, hh)):  # the frame on its face
+        p = tuple(cx * (k == 0) + cy * (k == 1) + cz * (k == 2) + ux[k] * fx + uy[k] * fy + n[k] * 0.01 for k in range(3))
+        b.obox(_T([p])[0], tuple(t(v * sx) for v in ux), tuple(t(v * sy) for v in uy), tuple(t(v * 0.01) for v in n),
+               "dark_wood", stage=0.91, tint=0.4)
+    origin = (cx, cy, cz)
+    sx = 2 * hw / (MAP_LON[1] - MAP_LON[0])
+    sy = 2 * hh / (MAP_LAT[1] - MAP_LAT[0])
 
-    def layer(o, r0, r1, part, centre=(0.0, 0.0), squash=1.0):
-        p = (cx + n[0] * o, cy + n[1] * o, cz + n[2] * o)
-        if centre != (0.0, 0.0):
-            ux, uy, uz = _face_axes(n)
-            p = (p[0] + ux[0] * centre[0] + uy[0] * centre[1], p[1] + ux[1] * centre[0] + uy[1] * centre[1],
-                 p[2] + ux[2] * centre[0] + uy[2] * centre[1])
-        prof = [(r0, 0.0), (r1, 0.0), (r1, 0.003), (r0, 0.003)] if r0 > 0 else [(0.0, 0.0), (r1, 0.0), (r1, 0.003), (0.0, 0.003)]
-        faces, _frame = K.revolve(b, p, n, prof, part, sides=32 if b.detail else 10, stage=0.93)
-        return faces
-    layer(-0.002, 0.27, rd, "blue_paint")  # the Ocean round the world
-    layer(-0.002, 0.0, 0.27, "ochre")  # the land
-    if b.detail:  # the inner sea across the middle, a smaller one to the north-east, the city a red dot
-        for (u, v, r) in ((-0.1, 0.0, 0.07), (-0.02, -0.01, 0.075), (0.06, 0.01, 0.065), (0.12, 0.06, 0.04)):
-            layer(0.0005, 0.0, r, "blue_paint", centre=(u, v))
-        layer(0.0005, 0.0, 0.035, "blue_paint", centre=(0.07, 0.15))
-        layer(0.003, 0.0, 0.014, "red_paint", centre=(-0.03, 0.09))
+    def m(lon, lat):
+        return ((lon - (MAP_LON[0] + MAP_LON[1]) / 2) * sx, (lat - (MAP_LAT[0] + MAP_LAT[1]) / 2) * sy)
+    _flat(b, [(-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh)], origin, ux, uy, n, -0.001, 0.002, "blue_paint", 0.93, tint=0.5)
+    for name, pts in LANDS.items():
+        if not b.detail and name == "euboea":
+            continue
+        q = [m(*p) for p in (pts if b.detail else pts[::2])]
+        _flat(b, q, origin, ux, uy, n, 0.0015, 0.004, "ochre", 0.94, tint=0.55)
+    if not b.detail:
+        return
+    for (lon, lat, a, w, turn) in ISLES:
+        r = math.radians(turn)
+        pts = []
+        for k in range(10):
+            e = 2 * math.pi * k / 10
+            dx, dy = a * math.cos(e), w * math.sin(e)
+            pts.append(m(lon + dx * math.cos(r) - dy * math.sin(r), lat + dx * math.sin(r) + dy * math.cos(r)))
+        _flat(b, pts, origin, ux, uy, n, 0.0015, 0.004, "ochre", 0.94, tint=0.55)
+    for lon, lat in CITIES:
+        x, y = m(lon, lat)
+        pts = [(x + 0.006 * math.cos(2 * math.pi * k / 8), y + 0.006 * math.sin(2 * math.pi * k / 8)) for k in range(8)]
+        _flat(b, pts, origin, ux, uy, n, 0.0035, 0.0055, "red_paint", 0.95)
 
 
 def _face_axes(n):

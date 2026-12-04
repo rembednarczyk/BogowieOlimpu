@@ -699,3 +699,7 @@ Biblioteka Atlantydy (2×2) jako marmurowa sala pod turkusową dachówką ze szc
 - Odrzucone: Unity 6 (wcześniejsza rekomendacja robocza z `07-TECHNOLOGIA.md`; brak edytora w kontenerze), Unreal (ciężki na telefonie), własny silnik natywny (koszt).
 - Nie sprawdzono: wydajności 3 000 animowanych postaci w WebView na telefonie odniesienia. To jest kryterium prototypu pomiarowego.
 - Status: czeka na decyzję właściciela (`11-OTWARTE-PYTANIA.md`, pytanie 11).
+
+### 2026-12-04: Biblioteka, mapa Grecji i pulpit przy wejściu
+
+Właściciel: „mapa w bibliotece: popraw na mapę grecji / basen morza, tam będzie rozgrywała się akcja” oraz „ławka zastawia stolik ze zwojem. Nie usuwaj ławki, przesuń stojak i postaw go pod kątem przy wejściu dla wszystkich wariantów”. Historia `map` ma prostokątną mapę Grecji i Morza Egejskiego z dziewięcioma miastami. Pulpit ze zwojem stoi na zachód od schodów, obrócony o 35° ku kamerze, we wszystkich wariantach; ława została na miejscu (przesunięta 4 cm na północ). Pętla obrotu drążków obraca się razem z pulpitem. STYL-BUDOWLI rozdz. 61 pkt 4 i 7.

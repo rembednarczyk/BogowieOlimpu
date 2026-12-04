@@ -416,7 +416,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; na portyku pulpit z rozwiniętym zwojem, którego dwa wałki obracają się i przewijają go w pętli pracy; okrągły basen z muszlą lejącą wodę, donica z kwiatami, bluszcz"
+  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz"
  },
  "bibliotheke_lod1.glb": {
   "building": "bibliotheke",
@@ -428,7 +428,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; na portyku pulpit z rozwiniętym zwojem, którego dwa wałki obracają się i przewijają go w pętli pracy; okrągły basen z muszlą lejącą wodę, donica z kwiatami, bluszcz"
+  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz"
  },
  "bibliotheke_map.glb": {
   "building": "bibliotheke",
@@ -440,7 +440,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; na portyku pulpit z rozwiniętym zwojem, którego dwa wałki obracają się i przewijają go w pętli pracy; okrągły basen z muszlą lejącą wodę, donica z kwiatami, bluszcz; historia: mapa: brązowa tarcza zamieszkanego świata w obręczy Okeanosu z orichalku na trójnogu"
+  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz; historia: mapa: malowana mapa Grecji i Morza Egejskiego na desce na sztaludze, czerwone kropki dawnych miast"
  },
  "bibliotheke_map_lod1.glb": {
   "building": "bibliotheke",
@@ -452,7 +452,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; na portyku pulpit z rozwiniętym zwojem, którego dwa wałki obracają się i przewijają go w pętli pracy; okrągły basen z muszlą lejącą wodę, donica z kwiatami, bluszcz; historia: mapa: brązowa tarcza zamieszkanego świata w obręczy Okeanosu z orichalku na trójnogu"
+  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz; historia: mapa: malowana mapa Grecji i Morza Egejskiego na desce na sztaludze, czerwone kropki dawnych miast"
  },
  "bibliotheke_map_ruin.glb": {
   "building": "bibliotheke",
@@ -465,7 +465,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; na portyku pulpit z rozwiniętym zwojem, którego dwa wałki obracają się i przewijają go w pętli pracy; okrągły basen z muszlą lejącą wodę, donica z kwiatami, bluszcz; historia: mapa: brązowa tarcza zamieszkanego świata w obręczy Okeanosu z orichalku na trójnogu"
+  "note": "ruina po zawaleniu, biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz; historia: mapa: malowana mapa Grecji i Morza Egejskiego na desce na sztaludze, czerwone kropki dawnych miast"
  },
  "bibliotheke_papyrus.glb": {
   "building": "bibliotheke",
@@ -477,7 +477,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; na portyku pulpit z rozwiniętym zwojem, którego dwa wałki obracają się i przewijają go w pętli pracy; okrągły basen z muszlą lejącą wodę, donica z kwiatami, bluszcz; historia: papirus: rama z suszącymi się arkuszami papirusu i skrzynka zwojów"
+  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz; historia: papirus: rama z suszącymi się arkuszami papirusu i skrzynka zwojów"
  },
  "bibliotheke_papyrus_lod1.glb": {
   "building": "bibliotheke",
@@ -489,7 +489,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; na portyku pulpit z rozwiniętym zwojem, którego dwa wałki obracają się i przewijają go w pętli pracy; okrągły basen z muszlą lejącą wodę, donica z kwiatami, bluszcz; historia: papirus: rama z suszącymi się arkuszami papirusu i skrzynka zwojów"
+  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz; historia: papirus: rama z suszącymi się arkuszami papirusu i skrzynka zwojów"
  },
  "bibliotheke_papyrus_ruin.glb": {
   "building": "bibliotheke",
@@ -502,7 +502,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; na portyku pulpit z rozwiniętym zwojem, którego dwa wałki obracają się i przewijają go w pętli pracy; okrągły basen z muszlą lejącą wodę, donica z kwiatami, bluszcz; historia: papirus: rama z suszącymi się arkuszami papirusu i skrzynka zwojów"
+  "note": "ruina po zawaleniu, biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz; historia: papirus: rama z suszącymi się arkuszami papirusu i skrzynka zwojów"
  },
  "bibliotheke_ruin.glb": {
   "building": "bibliotheke",
@@ -515,7 +515,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; na portyku pulpit z rozwiniętym zwojem, którego dwa wałki obracają się i przewijają go w pętli pracy; okrągły basen z muszlą lejącą wodę, donica z kwiatami, bluszcz"
+  "note": "ruina po zawaleniu, biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz"
  },
  "bibliotheke_scribe.glb": {
   "building": "bibliotheke",
@@ -527,7 +527,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; na portyku pulpit z rozwiniętym zwojem, którego dwa wałki obracają się i przewijają go w pętli pracy; okrągły basen z muszlą lejącą wodę, donica z kwiatami, bluszcz; historia: pisarz: stół kopisty z rozwiniętym zwojem, kałamarzem i rylcami, stołek"
+  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz; historia: pisarz: stół kopisty z rozwiniętym zwojem, kałamarzem i rylcami, stołek"
  },
  "bibliotheke_scribe_lod1.glb": {
   "building": "bibliotheke",
@@ -539,7 +539,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; na portyku pulpit z rozwiniętym zwojem, którego dwa wałki obracają się i przewijają go w pętli pracy; okrągły basen z muszlą lejącą wodę, donica z kwiatami, bluszcz; historia: pisarz: stół kopisty z rozwiniętym zwojem, kałamarzem i rylcami, stołek"
+  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz; historia: pisarz: stół kopisty z rozwiniętym zwojem, kałamarzem i rylcami, stołek"
  },
  "bibliotheke_scribe_ruin.glb": {
   "building": "bibliotheke",
@@ -552,7 +552,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; na portyku pulpit z rozwiniętym zwojem, którego dwa wałki obracają się i przewijają go w pętli pracy; okrągły basen z muszlą lejącą wodę, donica z kwiatami, bluszcz; historia: pisarz: stół kopisty z rozwiniętym zwojem, kałamarzem i rylcami, stołek"
+  "note": "ruina po zawaleniu, biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz; historia: pisarz: stół kopisty z rozwiniętym zwojem, kałamarzem i rylcami, stołek"
  },
  "black_marble_workshop.glb": {
   "building": "black_marble_workshop",
