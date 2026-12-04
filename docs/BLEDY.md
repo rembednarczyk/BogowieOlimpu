@@ -34,11 +34,11 @@ Priorytet = ważność × zasięg / koszt. S1 zawsze pierwsze.
 - Przyczyna: `_wonk` traktował części ruchome jak mury. Naprawa: część pętli nie jest dzielona ani gięta, przesuwa się w całości o wybrzuszenie w środku grupy, a `bo_loop.write` składa to przesunięcie z klatkami. Warstwy obrazów periaktów na nowo: każda wchodzi tyłem 2 mm w poprzednią, płaskorzeźba 14 mm (STYL-BUDOWLI rozdz. 58 pkt 4). W przeglądarce normalne obracane z klatką pętli, paleta do 115 kolorów.
 
 ### B-042 [S3] Kontrola widoku z daleka nie widzi wykończenia (historie, rekwizyty)
-- Status: otwarte (znalezione 2026-12-03 przy podium; nienaprawiane w tej zmianie)
-- Miejsce i liczba wystąpień: `tools/checks/check_lod_fit.py` `load()` pomija wierzchołki z fazą budowy (R koloru) od 0,99, żeby odsiać rusztowanie (faza 1,0); wykończenie (`@D.finishing`, historie i rekwizyty) dostaje fazę 0,975-0,995, więc wszystko z fazą 0,95 i wyższą wypada z porównania widoku z daleka z widokiem z bliska. Po zmianie progu na 0,999 kontrola zgłasza 70 widoków ponad limitem 0,45 m² (najgorszy `infirmary_baths` z góry, 1,63 m²).
-- Dowód: posąg nauczyciela na podium: z bliska (glina posągu, faza 0,9 → 0,985) liczony, z daleka (`figure`, 0,95 → 0,99) pominięty, różnica 0,51 m²; `SAVE=<katalog>` pokazuje cały posąg na czerwono.
-- Test "co dziś pada": brak (do dopisania z poprawką: próg 0,999 i model z historią, której widok z daleka nie ma).
-- Przyczyna: próg ustawiony przed wprowadzeniem wykończenia (B-040). Rekomendacja: osobna zmiana, próg 0,999 i poprawa 70 widoków z daleka (zapadka z bazą miejsc, jeśli nie wszystkie naraz).
+- Status: naprawione 2026-12-04 (gałąź `claude/b042-lod-fit-finishing`)
+- Miejsce i liczba wystąpień: `tools/checks/check_lod_fit.py` `load()` pomijał wierzchołki z fazą budowy (R koloru) od 0,99, żeby odsiać rusztowanie (faza 1,0); wykończenie (`@D.finishing`, historie i rekwizyty) dostaje fazę 0,975-0,995, więc wszystko z fazą 0,95 i wyższą wypadało z porównania. Przy progu 0,999 kontrola zgłosiła 93 widoki w 48 modelach ponad limitem 0,45 m² (najgorszy `infirmary_baths` z góry, 1,63 m²).
+- Dowód: posąg nauczyciela na podium (różnica 0,51 m², `SAVE=<katalog>` pokazuje cały posąg na czerwono); mapy różnic 2026-12-04: w 47 z 48 modeli czerwień to kępki dzikiej trawy (`D.grass`, tylko z bliska), w drzewie oliwnym 6 z 10 kęp korony.
+- Test "co dziś pada": `tools/checks/test_check_lod_fit.py` (w CI): wierzchołki o fazie 0,975-0,995 muszą wejść do porównania, rusztowanie, dzika trawa i dobra warunkowe nie; pada przy progu 0,99.
+- Przyczyna: próg ustawiony przed wprowadzeniem wykończenia (B-040); dzika trawa dzieliła fazę z wykończeniem. Poprawka: próg 0,999; trawa ma własną fazę `GROUND_COVER` 0,997 (`bo_asset.py`, `_tag` jej nie przelicza), którą kontrola pomija; drzewo oliwne z daleka ma wszystkie kępy korony. Zapadka `tools/checks/lod_fit_baseline.json` (widok z listy nie może urosnąć, naprawiony musi z niej zejść) jest po poprawce pusta.
 
 ### B-031 [S3] Ruina tego samego modelu wychodzi inna przy każdym eksporcie
 - Status: otwarte (znalezione 2026-11-29 przy kolizjach; nie naprawiane, żeby nie zmieniać wszystkich ruin w tej zmianie)
