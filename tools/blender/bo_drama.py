@@ -208,12 +208,12 @@ def hall(b, rng, room):
                 for r in range(3):
                     zz = BASE + 0.65 + 0.22 * r
                     b.tube_path(_T([(px + 0.05 + 0.5 * j / 10, fy + 0.073, zz + 0.025 * math.sin(j * 1.9 + r)) for j in range(11)]),
-                                t(0.008), "plaster", sides=4, stage=0.84)
+                                t(0.008), "white_paint", sides=4, stage=0.84)
             else:  # a little temple front
                 for j in range(4):
-                    b.box(t(px + 0.12 + 0.11 * j), t(fy + 0.07), t(BASE + 0.65), t(0.035), t(0.006), t(0.45), "plaster", stage=0.84)
-                b.box(t(px + 0.08), t(fy + 0.07), t(BASE + 0.6), t(0.44), t(0.006), t(0.05), "plaster", stage=0.84)
-                b.box(t(px + 0.08), t(fy + 0.07), t(BASE + 1.1), t(0.44), t(0.006), t(0.05), "plaster", stage=0.84)
+                    b.box(t(px + 0.12 + 0.11 * j), t(fy + 0.068), t(BASE + 0.65), t(0.035), t(0.007), t(0.45), "white_paint", stage=0.84)
+                b.box(t(px + 0.08), t(fy + 0.068), t(BASE + 0.6), t(0.44), t(0.007), t(0.05), "white_paint", stage=0.84)
+                b.box(t(px + 0.08), t(fy + 0.068), t(BASE + 1.1), t(0.44), t(0.007), t(0.05), "white_paint", stage=0.84)
                 b.tube_path(_T([(px + 0.08, fy + 0.076, BASE + 1.16), (px + 0.3, fy + 0.076, BASE + 1.32), (px + 0.52, fy + 0.076, BASE + 1.16),
                                 (px + 0.08, fy + 0.076, BASE + 1.16)]), t(0.01), "red_paint", sides=4, stage=0.84)
     D.tiled_roof(b, x, y, w, d, TOP, RISE, rng, along_x=True, overhang=OVER, antefix=True, tiles="roof_slate",
@@ -273,73 +273,125 @@ def path(b):
         yy += 0.4
 
 
-def _face(c, k, u, z, out):
-    """A point (m) on face k of a periaktos about c: u along the face (0 at its corner k), z up, `out` off it."""
+def _face(c, k, u, z, out, r=PR_R):
+    """A point (m) on face k of a periaktos about c (corner radius r): u along the face (0 at its corner k), z up,
+    `out` off its plane (the plane through the corners; the body's face lies 1 cm behind it)."""
     a0, a1 = 2 * math.pi * k / 3, 2 * math.pi * (k + 1) / 3
-    p0 = (c[0] + PR_R * math.cos(a0), c[1] + PR_R * math.sin(a0))
-    p1 = (c[0] + PR_R * math.cos(a1), c[1] + PR_R * math.sin(a1))
+    p0 = (c[0] + r * math.cos(a0), c[1] + r * math.sin(a0))
+    p1 = (c[0] + r * math.cos(a1), c[1] + r * math.sin(a1))
     an = a0 + math.pi / 3
     return (p0[0] + (p1[0] - p0[0]) * u + math.cos(an) * out, p0[1] + (p1[1] - p0[1]) * u + math.sin(an) * out, z)
 
 
-def _panel(b, c, k, u0, u1, z0, z1, out0, out1, part, stage=0.86, tint=0.5):
+# The layers of a scene off the face's plane (m). Each lies on the one under it with its back 2 mm inside it, so no two
+# faces share a plane (no z-fighting) and each relief stands far enough out to cast a shadow (owner 2026-12-04: "aby
+# nie było z-przecięcia i żeby cienie się dobrze kładły na wypukłościach również podczas okręcania").
+BOARD = (-0.012, 0.010)  # the painted board, its back 2 mm in the body
+SINK = 0.002
+PAINT = BOARD[1] + 0.003  # a coat of paint on the board (a line, a mast, a trunk): 3 mm proud
+RELIEF = BOARD[1] + 0.014  # a cut-out board on it (a hill, a hull, a temple): 14 mm proud
+ON_RELIEF = RELIEF + 0.003  # paint on a cut-out (the pediment's red)
+
+
+def _quad(b, c, k, corners, out0, out1, part, r, stage=0.88, tint=0.5):
+    """A block on face k between four (u, z) corners (bottom left, bottom right, top left, top right), out0 to out1
+    off the face: a board cut to a trapezium (a hull, a pediment)."""
+    (ua, za), (ub, zb), (uc, zc), (ud, zd) = corners
+    pts = [_face(c, k, u, z, o, r) for (u, z) in ((ua, za), (ub, zb)) for o in (out0, out1)]
+    pts = [pts[0], pts[2], pts[1], pts[3]]
+    top = [_face(c, k, u, z, o, r) for (u, z) in ((uc, zc), (ud, zd)) for o in (out0, out1)]
+    pts += [top[0], top[2], top[1], top[3]]
+    b.hexa(_T([pts[0], pts[1], pts[2], pts[3], pts[4], pts[5], pts[6], pts[7]]), part, stage=stage, tint=tint)
+
+
+def _panel(b, c, k, u0, u1, z0, z1, out0, out1, part, r=PR_R, stage=0.86, tint=0.5):
     """A flat board on face k of a periaktos: from u0 to u1 along it, z0 to z1 up, out0 to out1 off it."""
-    pts = [_face(c, k, u, z, o) for z in (z0, z1) for o in (out0, out1) for u in (u0, u1)]
+    pts = [_face(c, k, u, z, o, r) for z in (z0, z1) for o in (out0, out1) for u in (u0, u1)]
     b.hexa(_T(pts), part, stage=stage, tint=tint)
 
 
-def periaktos(b, rng, c, group):
-    """A periaktos: a three-sided prism of dark wood on a bronze turntable, a scene painted on each face: the sea
-    with a ship, a grove, a city's temple; its own loop group (it turns about its pivot)."""
-    z0, z1 = PR_Z
-    b.lathe(t(c[0]), t(c[1]), t(BASE), [(t(0.09), 0), (t(0.09), t(0.03)), (t(0.0), t(0.03))], "bronze", sides=12, stage=0.6,
+def periaktos(b, rng, c, group, r=PR_R, zr=PR_Z, base=BASE):
+    """A periaktos (corner radius r, its body from zr[0] to zr[1] on the floor at `base`): a three-sided prism of dark
+    wood on a bronze turntable, a scene on each face, painted and cut in low relief: the sea with a ship, a grove, a
+    city's temple; its own loop group (it turns about its pivot, whole: bo_asset._wonk does not bend it). The scenes
+    are drawn for a face 1.82 m high and 0.74 m wide and scaled to it."""
+    z0, z1 = zr
+    b.lathe(t(c[0]), t(c[1]), t(base), [(t(0.09), 0), (t(0.09), t(0.03)), (t(0.0), t(0.03))], "bronze", sides=12, stage=0.6,
             tint=0.5)  # the turntable on its pin (it stands)
     if not b.detail:
-        b.prop("periaktos %d" % group, t(c[0] - PR_R), t(c[1] - PR_R), t(BASE), t(c[0] + PR_R), t(c[1] + PR_R), t(z1 + 0.05))
+        b.prop("periaktos %d" % group, t(c[0] - r), t(c[1] - r), t(base), t(c[0] + r), t(c[1] + r), t(z1 + 0.05))
     b.loop = group if b.detail else None
-    b.lathe(t(c[0]), t(c[1]), t(z0), [(t(PR_R - 0.02), 0), (t(PR_R - 0.02), t(z1 - z0)), (t(0.0), t(z1 - z0))], "dark_wood",
+    b.lathe(t(c[0]), t(c[1]), t(z0), [(t(r - 0.02), 0), (t(r - 0.02), t(z1 - z0)), (t(0.0), t(z1 - z0))], "dark_wood",
             sides=3, stage=0.8, tint=0.4)
     for zz in (z0, z1 - 0.05):  # the head and the foot: a frame a little wider
-        b.lathe(t(c[0]), t(c[1]), t(zz), [(t(PR_R + 0.02), 0), (t(PR_R + 0.02), t(0.05)), (t(0.0), t(0.05))], "dark_wood",
+        b.lathe(t(c[0]), t(c[1]), t(zz), [(t(r + 0.02), 0), (t(r + 0.02), t(0.05)), (t(0.0), t(0.05))], "dark_wood",
                 sides=3, stage=0.8, tint=0.3)
     if b.detail:
         lo, hi = z0 + 0.1, z1 - 0.1
-        # the sea: blue, rows of white waves, a black ship with a white sail
-        _panel(b, c, 0, 0.07, 0.93, lo, hi, -0.005, 0.012, "painted_wood_blue")
-        for r in range(4):
-            zz = lo + 0.25 + 0.3 * r
-            b.tube_path(_T([_face(c, 0, 0.12 + 0.76 * j / 12, zz + 0.03 * math.sin(j * 1.8 + r), 0.016) for j in range(13)]),
-                        t(0.008), "plaster", sides=4, stage=0.88)
-        _panel(b, c, 0, 0.32, 0.68, lo + 1.35, lo + 1.43, 0.012, 0.018, "black_paint", stage=0.88)
-        _panel(b, c, 0, 0.495, 0.505, lo + 1.43, lo + 1.75, 0.012, 0.018, "black_paint", stage=0.88)
-        _panel(b, c, 0, 0.4, 0.6, lo + 1.48, lo + 1.72, 0.018, 0.022, "plaster", stage=0.88)
-        # the grove: a white sky, a green hill, three trees
-        _panel(b, c, 1, 0.07, 0.93, lo, hi, -0.005, 0.012, "painted_wood_white")
-        _panel(b, c, 1, 0.07, 0.93, lo, lo + 0.45, 0.012, 0.016, "painted_wood_green", stage=0.88, tint=0.6)
-        for j, u in enumerate((0.25, 0.5, 0.75)):
-            h = (0.55, 0.8, 0.6)[j]
-            _panel(b, c, 1, u - 0.015, u + 0.015, lo + 0.45, lo + 0.45 + h, 0.012, 0.018, "ochre", stage=0.88)
-            p = _face(c, 1, u, lo + 0.5 + h, 0.018)
-            an = 2 * math.pi / 3 + math.pi / 3
-            nrm = (math.cos(an), math.sin(an), 0.0)
-            tan = (-math.sin(an), math.cos(an), 0.0)
-            K.blob(b, p, tan, (0, 0, 1), nrm, lambda q, v, w: 1.0 / math.sqrt((q / 0.11) ** 2 + (v / 0.16) ** 2 + (w / 0.008) ** 2),
-                   "painted_wood_green", rings=6, segs=10, stage=0.89, tint=0.2)
-        # the city: ochre, a white temple front with a red pediment
-        _panel(b, c, 2, 0.07, 0.93, lo, hi, -0.005, 0.012, "painted_wood_ochre")
-        base = lo + 0.5
-        _panel(b, c, 2, 0.2, 0.8, base, base + 0.08, 0.012, 0.018, "plaster", stage=0.88)
+        s, q = (hi - lo) / 1.82, r / 0.43
+
+        def face(k, u, z, out):
+            return _face(c, k, u, z, out, r)
+
+        def panel(k, u0, u1, za, zb, out0, out1, part, stage=0.88, tint=0.5):
+            _panel(b, c, k, u0, u1, za, zb, out0, out1, part, r, stage=stage, tint=tint)
+
+        def quad(k, corners, out0, out1, part, tint=0.5):
+            _quad(b, c, k, corners, out0, out1, part, r, tint=tint)
+
+        def crown(k, u, z, rx, rz, deep):  # a round cut-out (a tree's crown), its back sunk in the board
+            an = 2 * math.pi * k / 3 + math.pi / 3
+            nrm, tan = (math.cos(an), math.sin(an), 0.0), (-math.sin(an), math.cos(an), 0.0)
+            K.blob(b, face(k, u, z, BOARD[1] + deep / 2 - SINK), tan, (0, 0, 1), nrm,
+                   lambda qq, v, w: 1.0 / math.sqrt((qq / rx) ** 2 + (v / rz) ** 2 + (w / (deep / 2 + SINK)) ** 2),
+                   "painted_wood_green", rings=8, segs=12, stage=0.89, tint=0.25)
+
+        # The sea: a blue board, four rows of white waves (paint laid thick, a rounded ridge), a black ship (a hull of
+        # pitched planks cut out) with a black mast and a white sail (cut out).
+        panel(0, 0.07, 0.93, lo, hi, *BOARD, "painted_wood_blue", stage=0.86)
+        for row in range(4):
+            zz = lo + (0.25 + 0.3 * row) * s
+            b.tube_path(_T([face(0, 0.12 + 0.76 * j / 16, zz + 0.03 * s * math.sin(j * 1.35 + row), BOARD[1] + 0.001)
+                            for j in range(17)]), t(0.007 * s), "white_paint", sides=6, stage=0.88)
+        hz = lo + 1.33 * s
+        quad(0, ((0.36, hz), (0.64, hz), (0.3, hz + 0.09 * s), (0.7, hz + 0.09 * s)), BOARD[1] - SINK, RELIEF, "pitched_wood")
+        panel(0, 0.494, 0.506, hz + 0.08 * s, lo + 1.76 * s, BOARD[1] - SINK, PAINT, "black_paint")
+        quad(0, ((0.4, lo + 1.47 * s), (0.6, lo + 1.47 * s), (0.41, lo + 1.73 * s), (0.59, lo + 1.73 * s)),
+             BOARD[1] - SINK, RELIEF - 0.004, "painted_wood_white")
+        # The grove: a white board (the sky), a green hill cut out with a rounded top, three trees: trunks painted
+        # ochre, crowns cut out round.
+        panel(1, 0.07, 0.93, lo, hi, *BOARD, "painted_wood_white", stage=0.86)
+        hill = lambda u: lo + (0.3 + 0.17 * math.sin(math.pi * (u - 0.08) / 0.84)) * s
+        n = 8
+        for j in range(n):
+            ua, ub = 0.08 + 0.84 * j / n, 0.08 + 0.84 * (j + 1) / n
+            quad(1, ((ua, lo + 0.005), (ub, lo + 0.005), (ua, hill(ua)), (ub, hill(ub))), BOARD[1] - SINK, RELIEF - 0.004,
+                 "painted_wood_green", tint=0.6)
+        for j, u in enumerate((0.27, 0.5, 0.73)):
+            h = (0.55, 0.8, 0.6)[j] * s
+            foot = hill(u) - 0.04 * s  # the trunk goes down behind the hill's cut-out
+            panel(1, u - 0.016, u + 0.016, foot, hill(u) + h, BOARD[1] - SINK, PAINT, "ochre")
+            crown(1, u, hill(u) + h + 0.05 * s, 0.11 * q, 0.16 * s, 0.016)
+        # The city: an ochre board, a temple's front cut out of white boards (steps, four columns, the beam, the
+        # pediment), the pediment's field painted red.
+        panel(2, 0.07, 0.93, lo, hi, *BOARD, "painted_wood_ochre", stage=0.86)
+        bz = lo + 0.5 * s
+        panel(2, 0.2, 0.8, bz, bz + 0.08 * s, BOARD[1] - SINK, RELIEF, "painted_wood_white")
         for j in range(4):
             u = 0.26 + 0.16 * j
-            _panel(b, c, 2, u - 0.02, u + 0.02, base + 0.08, base + 0.7, 0.012, 0.018, "plaster", stage=0.88)
-        _panel(b, c, 2, 0.2, 0.8, base + 0.7, base + 0.78, 0.012, 0.018, "plaster", stage=0.88)
-        b.tube_path(_T([_face(c, 2, 0.2, base + 0.8, 0.018), _face(c, 2, 0.5, base + 1.02, 0.018), _face(c, 2, 0.8, base + 0.8, 0.018),
-                        _face(c, 2, 0.2, base + 0.8, 0.018)]), t(0.012), "red_paint", sides=4, stage=0.88)
+            panel(2, u - 0.022, u + 0.022, bz + 0.08 * s - 0.004, bz + 0.7 * s + 0.004, BOARD[1] - SINK, RELIEF - 0.004,
+                  "painted_wood_white")
+        panel(2, 0.2, 0.8, bz + 0.7 * s, bz + 0.79 * s, BOARD[1] - SINK, RELIEF, "painted_wood_white")
+        pz = bz + 0.79 * s
+        quad(2, ((0.2, pz - 0.004), (0.8, pz - 0.004), (0.49, pz + 0.22 * s), (0.51, pz + 0.22 * s)), BOARD[1] - SINK, RELIEF,
+             "painted_wood_white")
+        quad(2, ((0.28, pz + 0.025 * s), (0.72, pz + 0.025 * s), (0.495, pz + 0.17 * s), (0.505, pz + 0.17 * s)),
+             RELIEF - SINK, ON_RELIEF, "red_paint")
         # the corner posts: rounded edges of the frame
         for k in range(3):
             a = 2 * math.pi * k / 3
-            b.log((t(c[0] + (PR_R - 0.01) * math.cos(a)), t(c[1] + (PR_R - 0.01) * math.sin(a)), t(z0 + 0.05)),
-                  (t(c[0] + (PR_R - 0.01) * math.cos(a)), t(c[1] + (PR_R - 0.01) * math.sin(a)), t(z1 - 0.05)), t(0.025), sides=6,
+            b.log((t(c[0] + (r - 0.01) * math.cos(a)), t(c[1] + (r - 0.01) * math.sin(a)), t(z0 + 0.05)),
+                  (t(c[0] + (r - 0.01) * math.cos(a)), t(c[1] + (r - 0.01) * math.sin(a)), t(z1 - 0.05)), t(0.025), sides=6,
                   stage=0.82, tint=0.35)
     b.loop = None
 

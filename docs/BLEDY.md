@@ -26,6 +26,13 @@ Priorytet = ważność × zasięg / koszt. S1 zawsze pierwsze.
 
 ## Otwarte
 
+### B-043 [S2] Części pętli pracy gięte ręcznym wybrzuszeniem: obrazy na periaktach przecinały deskę
+- Status: naprawione (2026-12-04, zgłoszenie właściciela: „popraw jeszcze obrazy na periaktach, aby nie było z-przecięcia i żeby cienie się dobrze kładły na wypukłościach również podczas okręcania”)
+- Miejsce i liczba wystąpień: `tools/blender/bo_asset.py` `Builder._wonk` (wszystkie 163 modele z pętlą pracy); najbardziej widoczne na periaktach szkoły dramatu i teatru (warstwy 4-6 mm od siebie). Osobno przeglądarka domów: shader nie obracał normalnych części pętli (światło i cień na wypukłościach stały jak w spoczynku) i przycinał indeks koloru do 111 (papirus i piasek kolegium w złym kolorze).
+- Dowód: wybrzuszenie zależy od wysokości (sinus), a deska periaktu i farba na niej miały inaczej podzielone krawędzie, więc w połowie wysokości przesuwały się o różną odległość; w teście farba 1 mm przed deską kończy 2,8 setnej pola (5,5 cm) w desce.
+- Test "co dziś pada": `test_checks.py` „a loop's part under the swell” (na kodzie sprzed poprawki: 16 różnych przesunięć i farba w desce; po poprawce jedno przesunięcie, `loop_shift[1]`).
+- Przyczyna: `_wonk` traktował części ruchome jak mury. Naprawa: część pętli nie jest dzielona ani gięta, przesuwa się w całości o wybrzuszenie w środku grupy, a `bo_loop.write` składa to przesunięcie z klatkami. Warstwy obrazów periaktów na nowo: każda wchodzi tyłem 2 mm w poprzednią, płaskorzeźba 14 mm (STYL-BUDOWLI rozdz. 58 pkt 4). W przeglądarce normalne obracane z klatką pętli, paleta do 115 kolorów.
+
 ### B-042 [S3] Kontrola widoku z daleka nie widzi wykończenia (historie, rekwizyty)
 - Status: otwarte (znalezione 2026-12-03 przy podium; nienaprawiane w tej zmianie)
 - Miejsce i liczba wystąpień: `tools/checks/check_lod_fit.py` `load()` pomija wierzchołki z fazą budowy (R koloru) od 0,99, żeby odsiać rusztowanie (faza 1,0); wykończenie (`@D.finishing`, historie i rekwizyty) dostaje fazę 0,975-0,995, więc wszystko z fazą 0,95 i wyższą wypada z porównania widoku z daleka z widokiem z bliska. Po zmianie progu na 0,999 kontrola zgłasza 70 widoków ponad limitem 0,45 m² (najgorszy `infirmary_baths` z góry, 1,63 m²).

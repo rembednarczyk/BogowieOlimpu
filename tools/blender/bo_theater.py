@@ -27,6 +27,7 @@ import bo_detail as D
 import bo_sculpt as K
 from bo_asset import makes
 from bo_detail import t
+import bo_drama as _DR
 from bo_drama import mask, mask_box
 from bo_gymnasium import arc_solids, sector
 
@@ -85,13 +86,13 @@ def pinax(b, px, fy, z0, z1, k, w=0.5):
         for r in range(3):
             zz = z0 + 0.3 + 0.25 * r
             b.tube_path(_T([(px + 0.05 + (w - 0.1) * j / 10, fy + 0.073, zz + 0.025 * math.sin(j * 1.9 + r)) for j in range(11)]),
-                        t(0.008), "plaster", sides=4, stage=0.84)
+                        t(0.008), "white_paint", sides=4, stage=0.84)
     else:  # a little temple front
         u = w / 0.6
         for j in range(4):
-            b.box(t(px + (0.12 + 0.11 * j) * u), t(fy + 0.07), t(z0 + 0.25), t(0.035), t(0.006), t(0.5), "plaster", stage=0.84)
-        b.box(t(px + 0.08 * u), t(fy + 0.07), t(z0 + 0.2), t(0.44 * u), t(0.006), t(0.05), "plaster", stage=0.84)
-        b.box(t(px + 0.08 * u), t(fy + 0.07), t(z0 + 0.75), t(0.44 * u), t(0.006), t(0.05), "plaster", stage=0.84)
+            b.box(t(px + (0.12 + 0.11 * j) * u), t(fy + 0.068), t(z0 + 0.25), t(0.035), t(0.007), t(0.5), "white_paint", stage=0.84)
+        b.box(t(px + 0.08 * u), t(fy + 0.068), t(z0 + 0.2), t(0.44 * u), t(0.007), t(0.05), "white_paint", stage=0.84)
+        b.box(t(px + 0.08 * u), t(fy + 0.068), t(z0 + 0.75), t(0.44 * u), t(0.007), t(0.05), "white_paint", stage=0.84)
         b.tube_path(_T([(px + 0.08 * u, fy + 0.076, z0 + 0.81), (px + 0.3 * u, fy + 0.076, z0 + 0.97), (px + 0.52 * u, fy + 0.076, z0 + 0.81),
                         (px + 0.08 * u, fy + 0.076, z0 + 0.81)]), t(0.01), "red_paint", sides=4, stage=0.84)
 
@@ -147,7 +148,7 @@ def proskenion(b, rng):
                    part, stage=0.18, tint=g.uniform(0.4, 0.6))
             mx = (cx + nx) / 2  # a white garland painted across it
             b.tube_path(_T([(mx - 0.14 + 0.28 * j / 8, face + 0.014, 0.66 - 0.09 * math.sin(math.pi * j / 8)) for j in range(9)]),
-                        t(0.008), "plaster", sides=4, stage=0.19)
+                        t(0.008), "white_paint", sides=4, stage=0.19)
     n = 8  # the logeion's planks along x
     for i in range(n):
         py0 = y0 + (y1 - 0.04 - y0) * i / n + (0.004 if det else 0)
@@ -268,76 +269,9 @@ def path(b):
             k += 1
 
 
-def _face(c, k, u, z, out):
-    """A point (m) on face k of a periaktos about c: u along the face (0 at its corner k), z up, `out` off it."""
-    a0, a1 = 2 * math.pi * k / 3, 2 * math.pi * (k + 1) / 3
-    p0 = (c[0] + PR_R * math.cos(a0), c[1] + PR_R * math.sin(a0))
-    p1 = (c[0] + PR_R * math.cos(a1), c[1] + PR_R * math.sin(a1))
-    an = a0 + math.pi / 3
-    return (p0[0] + (p1[0] - p0[0]) * u + math.cos(an) * out, p0[1] + (p1[1] - p0[1]) * u + math.sin(an) * out, z)
-
-
-def _panel(b, c, k, u0, u1, z0, z1, out0, out1, part, stage=0.86, tint=0.5):
-    """A flat board on face k of a periaktos: from u0 to u1 along it, z0 to z1 up, out0 to out1 off it."""
-    pts = [_face(c, k, u, z, o) for z in (z0, z1) for o in (out0, out1) for u in (u0, u1)]
-    b.hexa(_T(pts), part, stage=stage, tint=tint)
-
-
 def periaktos(b, rng, c, group):
-    """A periaktos: a three-sided prism of dark wood on a bronze turntable, a scene painted on each face: the sea
-    with a ship, a grove, a city's temple; its own loop group (it turns about its pivot)."""
-    z0, z1 = PR_Z
-    b.lathe(t(c[0]), t(c[1]), t(BASE), [(t(0.09), 0), (t(0.09), t(0.03)), (t(0.0), t(0.03))], "bronze", sides=12, stage=0.6,
-            tint=0.5)  # the turntable on its pin (it stands)
-    if not b.detail:
-        b.prop("periaktos %d" % group, t(c[0] - PR_R), t(c[1] - PR_R), t(BASE), t(c[0] + PR_R), t(c[1] + PR_R), t(z1 + 0.05))
-    b.loop = group if b.detail else None
-    b.lathe(t(c[0]), t(c[1]), t(z0), [(t(PR_R - 0.02), 0), (t(PR_R - 0.02), t(z1 - z0)), (t(0.0), t(z1 - z0))], "dark_wood",
-            sides=3, stage=0.8, tint=0.4)
-    for zz in (z0, z1 - 0.05):  # the head and the foot: a frame a little wider
-        b.lathe(t(c[0]), t(c[1]), t(zz), [(t(PR_R + 0.02), 0), (t(PR_R + 0.02), t(0.05)), (t(0.0), t(0.05))], "dark_wood",
-                sides=3, stage=0.8, tint=0.3)
-    if b.detail:
-        lo, hi = z0 + 0.1, z1 - 0.1
-        s, q = (hi - lo) / 1.82, PR_R / 0.43  # the scenes drawn for a face 1.82 m high and 0.74 m wide
-        # the sea: blue, rows of white waves, a black ship with a white sail
-        _panel(b, c, 0, 0.07, 0.93, lo, hi, -0.005, 0.012, "painted_wood_blue")
-        for r in range(4):
-            zz = lo + (0.25 + 0.3 * r) * s
-            b.tube_path(_T([_face(c, 0, 0.12 + 0.76 * j / 12, zz + 0.03 * s * math.sin(j * 1.8 + r), 0.016) for j in range(13)]),
-                        t(0.008), "plaster", sides=4, stage=0.88)
-        _panel(b, c, 0, 0.32, 0.68, lo + 1.35 * s, lo + 1.43 * s, 0.012, 0.018, "black_paint", stage=0.88)
-        _panel(b, c, 0, 0.495, 0.505, lo + 1.43 * s, lo + 1.75 * s, 0.012, 0.018, "black_paint", stage=0.88)
-        _panel(b, c, 0, 0.4, 0.6, lo + 1.48 * s, lo + 1.72 * s, 0.018, 0.022, "plaster", stage=0.88)
-        # the grove: a white sky, a green hill, three trees
-        _panel(b, c, 1, 0.07, 0.93, lo, hi, -0.005, 0.012, "painted_wood_white")
-        _panel(b, c, 1, 0.07, 0.93, lo, lo + 0.45 * s, 0.012, 0.016, "painted_wood_green", stage=0.88, tint=0.6)
-        for j, u in enumerate((0.25, 0.5, 0.75)):
-            h = (0.55, 0.8, 0.6)[j] * s
-            _panel(b, c, 1, u - 0.015, u + 0.015, lo + 0.45 * s, lo + 0.45 * s + h, 0.012, 0.018, "ochre", stage=0.88)
-            p = _face(c, 1, u, lo + 0.5 * s + h, 0.018)
-            an = 2 * math.pi / 3 + math.pi / 3
-            nrm = (math.cos(an), math.sin(an), 0.0)
-            tan = (-math.sin(an), math.cos(an), 0.0)
-            K.blob(b, p, tan, (0, 0, 1), nrm, lambda qq, v, w: 1.0 / math.sqrt((qq / (0.11 * q)) ** 2 + (v / (0.16 * s)) ** 2 + (w / 0.008) ** 2),
-                   "painted_wood_green", rings=6, segs=10, stage=0.89, tint=0.2)
-        # the city: ochre, a white temple front with a red pediment
-        _panel(b, c, 2, 0.07, 0.93, lo, hi, -0.005, 0.012, "painted_wood_ochre")
-        base = lo + 0.5 * s
-        _panel(b, c, 2, 0.2, 0.8, base, base + 0.08 * s, 0.012, 0.018, "plaster", stage=0.88)
-        for j in range(4):
-            u = 0.26 + 0.16 * j
-            _panel(b, c, 2, u - 0.02, u + 0.02, base + 0.08 * s, base + 0.7 * s, 0.012, 0.018, "plaster", stage=0.88)
-        _panel(b, c, 2, 0.2, 0.8, base + 0.7 * s, base + 0.78 * s, 0.012, 0.018, "plaster", stage=0.88)
-        b.tube_path(_T([_face(c, 2, 0.2, base + 0.8 * s, 0.018), _face(c, 2, 0.5, base + 1.02 * s, 0.018), _face(c, 2, 0.8, base + 0.8 * s, 0.018),
-                        _face(c, 2, 0.2, base + 0.8 * s, 0.018)]), t(0.012), "red_paint", sides=4, stage=0.88)
-        # the corner posts: rounded edges of the frame
-        for k in range(3):
-            a = 2 * math.pi * k / 3
-            b.log((t(c[0] + (PR_R - 0.01) * math.cos(a)), t(c[1] + (PR_R - 0.01) * math.sin(a)), t(z0 + 0.05)),
-                  (t(c[0] + (PR_R - 0.01) * math.cos(a)), t(c[1] + (PR_R - 0.01) * math.sin(a)), t(z1 - 0.05)), t(0.025), sides=6,
-                  stage=0.82, tint=0.35)
-    b.loop = None
+    """A periaktos of the theatre: the school's (bo_drama.periaktos), its corner radius and height the theatre's."""
+    _DR.periaktos(b, rng, c, group, r=PR_R, zr=PR_Z, base=BASE)
 
 
 def turn_angle(time):
