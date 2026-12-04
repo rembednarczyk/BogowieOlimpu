@@ -144,6 +144,7 @@ MATERIALS = {
     "red_paint": dict(cls="masonry", thickness=0.10, density=1700, coat=True, shape="red paint on plaster or a pot: a frieze, a band"),
     "sponge": dict(cls="soft", thickness=0.05, density=100, coat=False, only="sponge", shape="a dried sea sponge, light and full of holes"),
     "black_paint": dict(cls="masonry", thickness=0.10, density=1500, coat=True, shape="black paint on wood or plaster: an eye's outline, a line"),
+    "white_paint": dict(cls="masonry", thickness=0.10, density=1500, coat=True, shape="white paint on a board: a painted scene's waves, sail and temple"),
     "dark_flesh": dict(cls="food", thickness=0.0, density=1050, coat=False, shape="an animal's eye, nose and nostrils (a fish's, a boar's, a deer's)"),
     "horn": dict(cls="wood", thickness=0.01, density=1300, coat=False, shape="horn: an animal's hooves"),
     "copper_ore": dict(cls="loose", thickness=0.0, density=3600, coat=False, shape="green malachite crusting a lump of copper ore (its rock: ore_rock), in patches on its faces"),

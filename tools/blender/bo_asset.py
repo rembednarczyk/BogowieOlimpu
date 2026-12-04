@@ -149,6 +149,7 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("skin_paint", (0.80, 0.52, 0.38)),  # flesh-coloured paint: the painted figures' skin (the palace's pediment, ch. 49)
     ("papyrus", (0.90, 0.82, 0.62)),  # papyrus sheets rolled into scrolls: the college's books (ch. 55)
     ("sand", (0.91, 0.84, 0.66)),  # fine pale sand: the college's geometry tray (ch. 55)
+    ("white_paint", (0.95, 0.94, 0.90)),  # white paint on a board: a painted scene's waves, sail and temple (ch. 58)
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 
@@ -1019,13 +1020,27 @@ class Builder:
     def _wonk(self):
         if not self.wonk or not self.bm.verts:
             return
+        # A work loop's part (bo_loop.py) is rigid: it turns or swings whole, so it does not bend with the swell.
+        # Bent, its layers a few millimetres apart (a periaktos's board and the scene painted on it) crossed where
+        # they were cut into vertices differently (owner 2026-12-04: "aby nie było z-przecięcia"). Each group moves
+        # whole by the swell at its middle instead (self.loop_shift, which bo_loop.write puts round its frames).
+        def loop_groups():
+            out = {}
+            for f in self.bm.faces:
+                lp = f.loops[0]
+                if abs(lp[self.col][3] - LOOP) < 0.01 or abs(lp[self.col][3] - LOOP_FLOW) < 0.01:
+                    out.setdefault(int(round(lp[self.pivot].uv[0])), set()).update(f.verts)
+            return out
         # Long flat faces (a plaster coat, a slab) get more vertices first, or they would stay flat while the
         # bricks under them bend, and the bricks would show through.
         for _ in range(4 if self.detail else 0):  # the far view keeps its budget: only the lean, no swell
-            long_edges = [e for e in self.bm.edges if e.calc_length() > 0.3 and all(len(f.verts) == 4 for f in e.link_faces)]
+            rigid = set().union(*loop_groups().values())  # found again each pass: subdividing renews every BMVert
+            long_edges = [e for e in self.bm.edges if e.calc_length() > 0.3 and all(len(f.verts) == 4 for f in e.link_faces)
+                          and not (e.verts[0] in rigid or e.verts[1] in rigid)]
             if not long_edges:
                 break
             bmesh.ops.subdivide_edges(self.bm, edges=long_edges, cuts=1, use_grid_fill=True)
+        groups = loop_groups()  # again: subdividing made new vertices
         rnd = random.Random("wonk " + self.name.replace("_lod1", ""))
         top = max(v.co.z for v in self.bm.verts) or 1.0
         lean = (rnd.uniform(-1, 1) * 0.012 * self.wonk, rnd.uniform(-1, 1) * 0.012 * self.wonk)
@@ -1036,24 +1051,40 @@ class Builder:
         # as wide as the largest move (B-033: held on the edge instead, every vertex pushed past it landed on one
         # plane there, and a wall of fine brick along the edge flickered brick and mortar on that plane). The fade
         # keeps the order of the vertices (no fold) and their relief (at most halved), and nothing leaves the plot.
-        moves = []
-        for v in self.bm.verts:
-            x, y, z = v.co
+        def move(x, y, z):
             f = min(max(z / top, 0.0), 1.0)
             bulge = swell * math.sin(math.pi * min(f * 1.3, 1.0))  # most at about two thirds of the height
-            moves.append((lean[0] * z + (x - cx) * bulge, -lean[1] * z + (y - cy) * bulge, f))
+            return lean[0] * z + (x - cx) * bulge, -lean[1] * z + (y - cy) * bulge, f
+
+        moves = [move(*v.co) for v in self.bm.verts]
         band = 2.0 * max([max(abs(dx), abs(dy)) for dx, dy, _ in moves] + [1e-6])
-        self.clamped = 0  # vertices past the plot's edge after the move: only what the model built past it (eaves)
-        for v, (dx, dy, f) in zip(self.bm.verts, moves):
-            x, y, z = v.co
+
+        def moved(x, y, z, dx, dy, f):
             room_x = x if dx < 0 else self.width - x  # how far it is from the edge it moves toward
             room_y = (y + self.height) if dy < 0 else self.water_north - y
             nx = x + dx * min(max(room_x / band, 0.0), 1.0)
             ny = y + dy * min(max(room_y / band, 0.0), 1.0)
+            return nx, ny, z + wave * f * f * math.sin(x * 2.1 + ph) * math.cos(y * 1.7 - ph)
+
+        self.loop_shift = {}
+        for g, vs in groups.items():  # the move of the group's middle (its box's), the same for all of it
+            lo = [min(v.co[i] for v in vs) for i in range(3)]
+            hi = [max(v.co[i] for v in vs) for i in range(3)]
+            mx, my, mz = ((lo[i] + hi[i]) / 2 for i in range(3))
+            nx, ny, nz = moved(mx, my, mz, *move(mx, my, mz))
+            self.loop_shift[g] = (nx - mx, ny - my, nz - mz)
+        shift = {v: self.loop_shift[g] for g, vs in groups.items() for v in vs}
+        self.clamped = 0  # vertices past the plot's edge after the move: only what the model built past it (eaves)
+        for v, (dx, dy, f) in zip(self.bm.verts, moves):
+            x, y, z = v.co
+            if v in shift:
+                nx, ny, nz = x + shift[v][0], y + shift[v][1], z + shift[v][2]
+            else:
+                nx, ny, nz = moved(x, y, z, dx, dy, f)
             self.clamped += (not -1e-6 <= nx <= self.width + 1e-6) or (not -self.height - 1e-6 <= ny <= self.water_north + 1e-6)
             v.co.x = min(max(nx, 0.0), self.width)
             v.co.y = min(max(ny, -self.height), self.water_north)
-            v.co.z = z + wave * f * f * math.sin(x * 2.1 + ph) * math.cos(y * 1.7 - ph)
+            v.co.z = nz
 
     # How far (tiles) a coast building reaches north over the water (its water side, placement.cpp place_on_coast):
     # props and the hand-drawn swell may go there (the fishery's jetty and boat; check_models.py WATER_SIDE).

@@ -122,11 +122,40 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Odrzucone: bieżnia (dromos ma ok. 180 m, na 6 m nie ma czytelnej skali); herma Hermesa lub Heraklesa (głowa wymaga osobnej rzeźby).
 - Nie sprawdzono: gimnazjon postawiony przez gracza w mieście demo; wygląd na telefonie.
 
+### 2026-12-04: Maski teatralne w szkole dramatu i teatrze
+- Polecenie właściciela: „Popraw jeszcze maski na typowo teatralne dla szkoły i teatru”, potem zdjęcie klasycznych masek: „maski popraw na któreś z tych”.
+- Decyzja: wspólna funkcja `bo_drama.mask` rysuje maski w stylu zdjęcia: jeden kolor kości słoniowej, rysy w reliefie, otwarte oczy i usta, loki z kulek. Trzy rodzaje: tragiczna (młoda twarz pod czapą loków, smutna), komiczna (brodaty starzec ze śmiechem), satyr (łysy sylen z wieńcem, uszami i brodą). Kolizja z `mask_box` (STYL-BUDOWLI rozdz. 58 pkt 13).
+- Odrzucone: pierwsza wersja z malowanymi czarnymi brwiami, czerwonymi ustami i wysokim onkosem (właściciel wskazał zdjęcie).
+- Nie sprawdzono: wygląd na telefonie (maska ma 0,26 × 0,41 m, z kamery gry to kilka pikseli).
+
 ### 2026-12-03: Gimnazjon jako arena z eksedrą
 - Polecenie właściciela: „Chciałbym, żebyś go przerobił bardziej na arenę walk w okręgu a obok właśnie budynek w półokręgu i wszelkie akcesoria które już utworzyłeś”.
 - Decyzja: okrągła arena z piasku w kamiennym krawężniku pośrodku działki, od północy eksedra (półpierścień z kolumnadą dorycką, ławą wzdłuż łukowej ściany i dachem z łupka) współśrodkowa z areną i otwarta na nią; worek treningowy, kilof, cyprys, laury, bluszcz i trzy historie przeniesione (STYL-BUDOWLI rozdz. 57).
 - Odrzucone: eksedra jako pełny półkrąg przed areną (pierwsza próba): wschodnia ściana zasłaniała z kamery wnętrze i kolumny.
 - Nie sprawdzono: gimnazjon postawiony przez gracza w mieście demo; wygląd na telefonie.
+
+### 2026-12-03: Szkoła dramatu wraca do pierwszej wersji
+- Polecenie właściciela: „szkole przywrócić ten poprzedni wygląd” (z decyzją o teatrze, wpis niżej).
+- Decyzja: `bo_drama.py`, modele `drama_school*`, ich wpisy w `provenance.json` i rozdz. 58 wracają do commita f7c9ef8 (sala na cokole, scena z desek, dwa periakty, historie: ołtarz Dionizosa, maski, pomnik chorega); amfiteatr żyje dalej jako teatr. `bo_theater.py` bierze ze szkoły tylko funkcję maski.
+- Nie sprawdzono: wygląd na telefonie (jak przy pierwszej wersji).
+
+### 2026-12-03: Teatr z amfiteatru szkoły dramatu
+- Polecenie właściciela: „Model szkoły jest idealny - zastanawiam się, czy nie przenieść jej w całości na teatr, a szkole przywrócić ten poprzedni wygląd”; po rekomendacji Claude: „Tak, rób w tej kolejności i tak jak napisałeś”.
+- Decyzja: teatr (5×5, `bo_theater.py`) to amfiteatr szkoły powiększony do 10 × 10 m: skene 6,5 m z trojgiem drzwi, proskenion z 15 kolumienkami, orchestra o promieniu 1,6 m, widownia w dwóch piętrach z obejściem (4 + 3 rzędy, 3 i 4 przejścia), dwa cyprysy; te same historie (ołtarz, maski, żuraw z hakiem na aktora). Szkoła dramatu wraca do wersji z commita f7c9ef8 (osobna zmiana) (STYL-BUDOWLI rozdz. 59).
+- Odrzucone: więcej niż 7 rzędów (widownia wyższa niż 1,3 m zasłoniłaby orchestrę); pełna siła ręcznego wybrzuszenia (mur widowni wychodził poza widok z daleka).
+- Nie sprawdzono: teatr postawiony przez gracza w mieście demo; wygląd na telefonie; zawieszenie postaci.
+
+### 2026-12-03: Szkoła dramatu jako amfiteatr
+- Polecenie właściciela: „zmniejsz w skali budynek i niech stanie się skene i proskenion a reszta to widownia w półokręgu i Orchestra w środku (czyli amfiteatr). Periakty w wariantach zostają. W jednym wariancie na wysięgniku jest lina gdzie będzie przyczepiony aktor jak dodamy postacie”.
+- Decyzja: skene 4,0 × 1,1 m na cokole 0,9 m, proskenion z kolumienkami i tablicami, logejon z periaktami (mniejsze, promień 0,3 m), okrągła orchestra z piasku, widownia z pięciu rzędów w południowym półokręgu z trzema przejściami, mur tylny i boczne; ścieżka od drogi do parodosu zachodniego. Historie: ołtarz Dionizosa w orchestrze, maski w parodosie wschodnim, żuraw (mechane) z liną i hakiem nad logejonem; punkt zaczepienia aktora zapisany w STYL-BUDOWLI rozdz. 58 pkt 9 (STYL-BUDOWLI rozdz. 58).
+- Odrzucone: pomnik chorega (zastąpiony żurawiem, trzy historie zostają); widownia wyższa niż 1,0 m (zasłoniłaby orchestrę z kamery); ścieżka przez środkowe przejście (tylny mur widowni stoi przy drodze, nie ma miejsca na schody w dół).
+- Nie sprawdzono: szkoła postawiona przez gracza w mieście demo; wygląd na telefonie; zawieszenie postaci (postaci jeszcze nie ma).
+
+### 2026-12-03: Szkoła dramatu
+- Polecenie właściciela: „PR i merge. Następnie kolejny budynek”; wybór Claude: szkoła dramatu (Drama School, Z:107-108), następna w wierszu kultury inwentarza (`docs/ASSETY.md`), w grze był kolorowy klocek.
+- Decyzja: sala na cokole wysokim jak scena, drzwi na scenę, maski nad drzwiami, malowane tablice; przed nią drewniana scena; na jej końcach dwa periakty z trzema dekoracjami, które w pętli obracają się razem o 120° trzy razy na 8 s; trzy historie: ołtarz Dionizosa, maski, pomnik chorega (STYL-BUDOWLI rozdz. 58).
+- Odrzucone: żuraw sceniczny (mechane) z zawieszoną postacią (budynki nie mają postaci); ekkyklemat, wózek wytaczany z drzwi (zasłaniałby drzwi, rozdz. 3 pkt 13b); półokrągła orkiestra (powtórzyłaby układ gimnazjonu i należy do teatru).
+- Nie sprawdzono: szkoła postawiona przez gracza w mieście demo; wygląd na telefonie.
 
 ### 2026-12-03: Podium
 - Polecenie właściciela: „Ok, teraz następny” (po zegarze wodnym kolegium); wybór Claude: podium (Podium, Z:85-86), para kolegium (filozofowie idą z kolegium na podium), w grze był tylko kolorowy klocek; zapisane jako brak przy kolegium.

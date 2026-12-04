@@ -78,6 +78,38 @@ def edge_relief():
     return face(brick), face(mortar)
 
 
+def loop_rigid():
+    """B-043: the hand-drawn swell (Builder._wonk) bent a work loop's part like a wall, so on a periaktos the scene's
+    layers a few millimetres apart (cut into vertices differently) crossed. A tall board in loop group 1 away from the
+    middle, and a coat of paint 1 mm before it: after the swell the board must have moved whole (every vertex by the
+    same vector, b.loop_shift) and the paint still lie before it."""
+    A.reset()
+    b = A.Builder("loop rigid", 3, 3)
+    b.box(2.9 * M, 2.9 * M, 0, 0.2 * M, 0.2 * M, 3.0 * M, "wood")  # a post: the swell's height scale (3 m)
+    b.loop = 1
+    b.box(0.3 * M, 1.0 * M, 0.2 * M, 0.02 * M, 1.4 * M, 2.0 * M, "painted_wood_blue")
+    b.box(0.326 * M, 1.2 * M, 0.4 * M, 0.006 * M, 0.4 * M, 1.0 * M, "white_paint")  # 1 mm before the board (grown to 3 cm)
+    b.loop = None
+
+    def parts():  # the loop's vertices by part, sorted (subdividing renews every BMVert, so found again by tag)
+        out = {}
+        for f in b.bm.faces:
+            if abs(f.loops[0][b.col][3] - A.LOOP) < 0.01:
+                part = int(f.loops[0][b.uv].uv[0] * A.PALETTE_SIZE)
+                out.setdefault(part, set()).update(tuple(v.co) for v in f.verts)
+        return {k: sorted(v) for k, v in out.items()}
+    rest = parts()
+    b.wonk = 1.0
+    b._wonk()
+    now = parts()
+    board, paint = A.PALETTE_INDEX["painted_wood_blue"], A.PALETTE_INDEX["white_paint"]
+    moves = {tuple(round(n[i] - r[i], 6) for i in range(3)) for k in rest
+             for r, n in zip(rest[k], now.get(k, []))}
+    lost = sum(len(rest[k]) != len(now.get(k, [])) for k in rest)
+    gap = min(v[0] for v in now[paint]) - max(v[0] for v in now[board])
+    return moves, lost, gap, getattr(b, "loop_shift", {})
+
+
 def corner(door_at):
     """B-034: the works office's door (0.8 m) in a 2.4 m front wall with 0.3 m side walls: at 1.7 m it ran into the
     east wall (a slit at the corner), at 1.2 m it stands clear."""
@@ -133,6 +165,11 @@ def fillers():
 for z1, got in fillers():
     if not got or abs(got[0][2] - 1.72) > 1e-6 or abs(got[0][3] - z1) > 1e-6:
         failures.append("a course over a lintel: expected a filler from 1.72 m to %.3f m, got %s" % (z1, got))
+moves, lost, gap, shift = loop_rigid()
+if lost or len(moves) != 1 or 1 not in shift:
+    failures.append(f"a loop's part under the swell: expected it moved whole (one move, loop_shift[1]), got {len(moves)} moves, {lost} lost, {shift}")
+if gap < 0.0:
+    failures.append(f"a loop's paint under the swell: expected it still before its board, it is {-gap:.5f} tiles inside")
 front, behind = edge_relief()
 if not 0.0 <= front < behind:
     failures.append(f"the swell at the plot's edge: the brick's face {front:.5f} must stay before the mortar's {behind:.5f}")

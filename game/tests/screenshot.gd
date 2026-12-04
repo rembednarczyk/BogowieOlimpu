@@ -511,6 +511,42 @@ func _build_view() -> void:
 			node.cam_target = Vector3(7.0, 0, 46.0)
 			node.cam.size = 14.0
 			node._place_camera()
+	elif build_view == 58:  # theatres (tools/blender/bo_theater.py, docs/STYL-BUDOWLI.md ch. 59): the three stories at
+		# work (the periaktoi at three moments of their turn), their far views and ruins
+		node.ui.visible = false
+		var tstories := ["dionysus", "masks", "mechane"]
+		for i in tstories.size():
+			for row in 3:
+				var tname: String = "theater_" + tstories[i] + ["", "_lod1", "_ruin"][row]
+				var tm := MeshInstance3D.new()
+				tm.mesh = node._model(tname)
+				tm.material_override = node._ruin_material(tname) if row == 2 else node._model_material("theater_" + tstories[i])
+				tm.position = Vector3(1 + i * 6.0, 0, 38 + row * 6.0)
+				node.add_child(tm)
+				node._set_look(tm, {"age_days": 40, "type": "theater", "workers": 18})
+				tm.set_instance_shader_parameter("loop_at", [0.4, 3.0, 5.7][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(9.5, 0, 46.0)
+			node.cam.size = 20.0
+			node._place_camera()
+	elif build_view == 57:  # drama schools (tools/blender/bo_drama.py, docs/STYL-BUDOWLI.md ch. 58): the three stories at
+		# work (the periaktoi at three moments of their turn), their far views and ruins
+		node.ui.visible = false
+		var gstories := ["dionysus", "masks", "choregic"]
+		for i in gstories.size():
+			for row in 3:
+				var gname: String = "drama_school_" + gstories[i] + ["", "_lod1", "_ruin"][row]
+				var gm := MeshInstance3D.new()
+				gm.mesh = node._model(gname)
+				gm.material_override = node._ruin_material(gname) if row == 2 else node._model_material("drama_school_" + gstories[i])
+				gm.position = Vector3(1 + i * 4.0, 0, 40 + row * 4.0)
+				node.add_child(gm)
+				node._set_look(gm, {"age_days": 40, "type": "drama_school", "workers": 10})
+				gm.set_instance_shader_parameter("loop_at", [0.4, 3.0, 5.7][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(7.0, 0, 46.0)
+			node.cam.size = 14.0
+			node._place_camera()
 	elif build_view == 56:  # gymnasiums (tools/blender/bo_gymnasium.py, docs/STYL-BUDOWLI.md ch. 57): the three stories at
 		# work (the sack at three moments of its swing), their far views and ruins
 		node.ui.visible = false

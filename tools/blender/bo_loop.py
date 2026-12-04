@@ -14,6 +14,14 @@ import bo_collapse as C
 FPS = 24
 
 
+def _shifted(m, d):
+    """A group's transform about its rest place moved by d (Builder._wonk: the group moved whole by the swell)."""
+    if not d:
+        return m
+    t = Matrix.Translation(d)
+    return t @ m @ t.inverted()
+
+
 def write(b, out_dir, name):
     seconds, fn = b.loop_anim
     frames = []
@@ -22,7 +30,8 @@ def write(b, out_dir, name):
         pose = fn(k / FPS)
         groups = groups or sorted(pose)
         p = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
-        frames.append([p @ pose[g] @ p.inverted() for g in range(1, max(groups) + 1)])
+        frames.append([p @ _shifted(pose[g], getattr(b, "loop_shift", {}).get(g)) @ p.inverted()
+                       for g in range(1, max(groups) + 1)])
     C._write_bin(pathlib.Path(out_dir) / (name + "_loop.bin"), frames, max(groups) + 1)
 
 
