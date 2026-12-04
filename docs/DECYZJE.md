@@ -116,6 +116,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-04: Stadion
+- Polecenie właściciela: „Ok, następny budynek” (po teatrze); wybór Claude: stadion (Stadium, Z:108-109), ostatni budynek kultury z wiersza inwentarza (ASSETY.md), 10×5, obracany, jeden w mieście.
+- Decyzja: działka 20 × 10 m z bramą na południe: bieżnia z piasku z pięcioma torami i marmurowymi progami startowymi, kamienne kanały z wodą i baseny, pięć rzędów siedzisk z trybuną sędziów i czterema tronami, brama z napisem ΣΤΑΔΙΟΝ, trawnik z cyprysami, laurami i bukszpanem; hysplex przy wschodnim progu z pięcioma belkami opadającymi w pętli 8 s; historie: ołtarz Apollina, stół nagród, baldachim sędziów (STYL-BUDOWLI rozdz. 60). W grze dwie orientacje jak pałac (`palace_turn`).
+- Odrzucone: pełny stadion z dwoma nasypami (na 10 m głębokości bieżnia zniknęłaby za trybunami z kamery z południowego wschodu); mirt i oleander na trawniku (ich widok z daleka ma mniej kul, `check_lod_fit` 0,48 m² przy limicie 0,45).
+- Nie sprawdzono: stadionu postawionego przez gracza w mieście demo i orientacji 5×10 na zrzucie; wyglądu na telefonie.
+
 ### 2026-12-03: Gimnazjon
 - Polecenie właściciela: „Ok, następny” (po podium); wybór Claude: gimnazjon (Gymnasium, Z:85-86), następny budynek kultury w wierszu inwentarza (`docs/ASSETY.md`), w grze był tylko kolorowy klocek. Rekomendacja z raportu podium (najpierw B-042) czeka na decyzję właściciela.
 - Decyzja: palestra: przebieralnia z portykiem doryckim pod dachówką łupkową, plac zapaśniczy z piasku w kamiennym krawężniku, rama z workiem treningowym, który w pętli waha się jak wahadło tłumione (L = 0,99 m, okres 2 s, cztery wahnięcia na pętlę 8 s); drzwi do drogi; trzy historie: louterion, dysk, oliwa (STYL-BUDOWLI rozdz. 57).

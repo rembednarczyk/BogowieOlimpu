@@ -28,7 +28,7 @@ const BUILDING_COLORS := {
 	"wall": Color(0.62, 0.60, 0.55), "tower": Color(0.55, 0.53, 0.50), "gatehouse": Color(0.58, 0.56, 0.52),
 	"sanctuary_hermes": Color(0.70, 0.80, 0.95), "sanctuary_athena": Color(0.85, 0.85, 0.60),
 	"heros_hall": Color(0.95, 0.75, 0.35), "elite_housing": Color(0.95, 0.85, 0.70), "college": Color(0.80, 0.80, 0.95),
-	"podium": Color(0.70, 0.70, 0.90), "drama_school": Color(0.85, 0.60, 0.75), "theater": Color(0.90, 0.65, 0.80),
+	"podium": Color(0.70, 0.70, 0.90), "drama_school": Color(0.85, 0.60, 0.75), "theater": Color(0.90, 0.65, 0.80), "stadium": Color(0.88, 0.78, 0.55),
 	"tax_office": Color(0.85, 0.80, 0.30), "timber_mill": Color(0.45, 0.32, 0.20), "foundry": Color(0.70, 0.40, 0.25),
 	"mint": Color(0.80, 0.80, 0.82), "masonry_shop": Color(0.85, 0.85, 0.80), "sculpture_studio": Color(0.90, 0.90, 0.88),
 	"armory": Color(0.45, 0.45, 0.50), "olive_press": Color(0.55, 0.60, 0.25), "winery": Color(0.50, 0.20, 0.35),
@@ -1006,7 +1006,7 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 	elif e["building_type"] in COAST_MODELS:
 		turn = water_turn(int(e.get("rotation", 0)))
 		basis = Basis(Vector3.UP, turn * PI / 2.0)
-	elif e["building_type"] == "palace":
+	elif e["building_type"] in ["palace", "stadium"]:  # the stadium as the palace: its gate toward the camera
 		turn = palace_turn(int(e.get("rotation", 0)))
 		basis = Basis(Vector3.UP, turn * PI / 2.0)
 	elif e["building_type"] in CROSSINGS:  # built north-south; a quarter turn when it runs east-west
@@ -1023,6 +1023,7 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 # The palace (tools/blender/bo_palace.py, docs/STYL-BUDOWLI.md ch. 49) is built with its front south on a 9x6 plot; the
 # player may turn it (core city.cpp: an odd rotation swaps its footprint to 6x9). Two orientations, as the reference
 # (docs/ASSETY.md): the front always toward the camera, south when it lies 9x6, east (a quarter turn) when 6x9.
+# The stadium (tools/blender/bo_stadium.py, ch. 60) the same: built 10x5 with its gate south, 5x10 turned a quarter.
 static func palace_turn(rotation: int) -> int:
 	return rotation % 2
 
@@ -1391,7 +1392,7 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"refinery": ["trident", "scales", "shell"], "horse_ranch": ["poseidon", "chariot", "harness"],
 	"chariot_factory": ["prize", "wheels", "yokes"], "trireme_wharf": ["anchors", "altar", "sail"], "frigate_wharf": ["beacon", "shrine", "figurehead"], "palace": ["founder", "city", "patron"],
 	"tax_office": ["abacus", "boards", "plouton"], "pier": ["hermes", "amphorae", "measures"],
-	"trading_post": ["horse", "rugs", "kerykeion"], "college": ["athena", "scrolls", "klepsydra"], "podium": ["olive", "teacher", "tripod"], "gymnasium": ["loutron", "discus", "oil"], "drama_school": ["dionysus", "masks", "choregic"], "theater": ["dionysus", "masks", "mechane"],
+	"trading_post": ["horse", "rugs", "kerykeion"], "college": ["athena", "scrolls", "klepsydra"], "podium": ["olive", "teacher", "tripod"], "gymnasium": ["loutron", "discus", "oil"], "drama_school": ["dionysus", "masks", "choregic"], "theater": ["dionysus", "masks", "mechane"], "stadium": ["apollo", "prizes", "judges"],
 	"cattle": ["brown", "black", "fawn"]}  # cattle: a cow's coat by its id; the bull its own model (_model_name)
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]

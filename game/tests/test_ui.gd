@@ -806,6 +806,15 @@ func _process(_d: float) -> bool:
 			"theatre model, far view and ruin: " + thname)
 		check(game._model_material(thname).get_shader_parameter("loop_len") == 192, "the periaktoi turn in 192 frames: " + thname)
 	check("theater" in game.DOOR_TO_ROAD, "the theatre's door looks at the road")
+	# The stadium (ch. 60): three stories, each with its far view and ruin; the starting gate drops in 192 frames;
+	# turned as the palace (its gate south at 10x5, east at 5x10).
+	check(game.BUILDING_STORIES["stadium"] == ["apollo", "prizes", "judges"], "the stadium's three stories")
+	for story in game.BUILDING_STORIES["stadium"]:
+		var sdname: String = "stadium_" + story
+		check(game._model(sdname) != null and game._model(sdname + "_lod1") != null and game._model(sdname + "_ruin") != null,
+			"stadium model, far view and ruin: " + sdname)
+		check(game._model_material(sdname).get_shader_parameter("loop_len") == 192, "the starting gate drops in 192 frames: " + sdname)
+	check(game.palace_turn(0) == 0 and game.palace_turn(1) == 1, "the stadium turns a quarter when it lies 5x10")
 	# The water crossing (ch. 51): a model and a far view per length 1-8, no ruin (no risks); its name by its length,
 	# turned a quarter when it runs east-west; the large one's deck (bo_crossing.py deck_z) lifts the walkers on it.
 	for span in range(1, 9):
@@ -1035,7 +1044,7 @@ func _process(_d: float) -> bool:
 			want |= (1 << g) if b["house_goods"][g] > 0 else 0
 		goods_ok = goods_ok and int((node.get_node("Model") as MeshInstance3D).get_instance_shader_parameter("goods")) == want
 	check(goods_ok, "every house shows the goods it holds")
-	check(game._model("granary") != null and game._model("stadium") == null, "a granary has a model, the stadium keeps its box")
+	check(game._model("granary") != null and game._model("bibliotheke") == null, "a granary has a model, the library keeps its box")
 	# Two views of a house: the far one at the start, brick by brick once the camera comes close.
 	var house_node: Node3D = null
 	for id in game.building_nodes:

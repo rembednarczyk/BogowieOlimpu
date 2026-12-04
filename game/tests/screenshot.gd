@@ -511,6 +511,24 @@ func _build_view() -> void:
 			node.cam_target = Vector3(7.0, 0, 46.0)
 			node.cam.size = 14.0
 			node._place_camera()
+	elif build_view == 59:  # stadiums (tools/blender/bo_stadium.py, docs/STYL-BUDOWLI.md ch. 60): the three stories at
+		# work (the starting gate shut, falling, down), their far views and ruins
+		node.ui.visible = false
+		var sstories := ["apollo", "prizes", "judges"]
+		for i in sstories.size():
+			for row in 3:
+				var sname: String = "stadium_" + sstories[i] + ["", "_lod1", "_ruin"][row]
+				var sm := MeshInstance3D.new()
+				sm.mesh = node._model(sname)
+				sm.material_override = node._ruin_material(sname) if row == 2 else node._model_material("stadium_" + sstories[i])
+				sm.position = Vector3(1 + i * 11.0, 0, 38 + row * 6.0)
+				node.add_child(sm)
+				node._set_look(sm, {"age_days": 40, "type": "stadium", "workers": 45})
+				sm.set_instance_shader_parameter("loop_at", [1.0, 2.7, 4.5][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(17.0, 0, 46.0)
+			node.cam.size = 30.0
+			node._place_camera()
 	elif build_view == 58:  # theatres (tools/blender/bo_theater.py, docs/STYL-BUDOWLI.md ch. 59): the three stories at
 		# work (the periaktoi at three moments of their turn), their far views and ruins
 		node.ui.visible = false
