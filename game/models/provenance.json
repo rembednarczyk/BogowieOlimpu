@@ -4536,7 +4536,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z przejściem przez tor w 1. rzędzie kafli: pas płyt w poprzek piasku, przerwy w murkach i siedziskach, po obu stronach słupki bramy z kulami z orichalku"
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z kładką w 1. kolumnie kafli: kamienny mostek nad torem (2,15 m), schody z murawy i przez przerwę w siedziskach, balustrady z turkusową nakrywą i niebieskim pasem z meandrem; piasek i murki pod nim ciągłe"
  },
  "hippodrome_crosswalk_0_lod1.glb": {
   "building": "hippodrome",
@@ -4548,7 +4548,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z przejściem przez tor w 1. rzędzie kafli: pas płyt w poprzek piasku, przerwy w murkach i siedziskach, po obu stronach słupki bramy z kulami z orichalku"
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z kładką w 1. kolumnie kafli: kamienny mostek nad torem (2,15 m), schody z murawy i przez przerwę w siedziskach, balustrady z turkusową nakrywą i niebieskim pasem z meandrem; piasek i murki pod nim ciągłe"
  },
  "hippodrome_crosswalk_1.glb": {
   "building": "hippodrome",
@@ -4560,7 +4560,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z przejściem przez tor w 2. rzędzie kafli: pas płyt w poprzek piasku, przerwy w murkach i siedziskach, po obu stronach słupki bramy z kulami z orichalku"
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z kładką w 2. kolumnie kafli: kamienny mostek nad torem (2,15 m), schody z murawy i przez przerwę w siedziskach, balustrady z turkusową nakrywą i niebieskim pasem z meandrem; piasek i murki pod nim ciągłe"
  },
  "hippodrome_crosswalk_1_lod1.glb": {
   "building": "hippodrome",
@@ -4572,7 +4572,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z przejściem przez tor w 2. rzędzie kafli: pas płyt w poprzek piasku, przerwy w murkach i siedziskach, po obu stronach słupki bramy z kulami z orichalku"
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z kładką w 2. kolumnie kafli: kamienny mostek nad torem (2,15 m), schody z murawy i przez przerwę w siedziskach, balustrady z turkusową nakrywą i niebieskim pasem z meandrem; piasek i murki pod nim ciągłe"
  },
  "hippodrome_crosswalk_2.glb": {
   "building": "hippodrome",
@@ -4584,7 +4584,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z przejściem przez tor w 3. rzędzie kafli: pas płyt w poprzek piasku, przerwy w murkach i siedziskach, po obu stronach słupki bramy z kulami z orichalku"
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z kładką w 3. kolumnie kafli: kamienny mostek nad torem (2,15 m), schody z murawy i przez przerwę w siedziskach, balustrady z turkusową nakrywą i niebieskim pasem z meandrem; piasek i murki pod nim ciągłe"
  },
  "hippodrome_crosswalk_2_lod1.glb": {
   "building": "hippodrome",
@@ -4596,7 +4596,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z przejściem przez tor w 3. rzędzie kafli: pas płyt w poprzek piasku, przerwy w murkach i siedziskach, po obu stronach słupki bramy z kulami z orichalku"
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z kładką w 3. kolumnie kafli: kamienny mostek nad torem (2,15 m), schody z murawy i przez przerwę w siedziskach, balustrady z turkusową nakrywą i niebieskim pasem z meandrem; piasek i murki pod nim ciągłe"
  },
  "hippodrome_crosswalk_3.glb": {
   "building": "hippodrome",
@@ -4608,7 +4608,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z przejściem przez tor w 4. rzędzie kafli: pas płyt w poprzek piasku, przerwy w murkach i siedziskach, po obu stronach słupki bramy z kulami z orichalku"
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z kładką w 4. kolumnie kafli: kamienny mostek nad torem (2,15 m), schody z murawy i przez przerwę w siedziskach, balustrady z turkusową nakrywą i niebieskim pasem z meandrem; piasek i murki pod nim ciągłe"
  },
  "hippodrome_crosswalk_3_lod1.glb": {
   "building": "hippodrome",
@@ -4620,7 +4620,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z przejściem przez tor w 4. rzędzie kafli: pas płyt w poprzek piasku, przerwy w murkach i siedziskach, po obu stronach słupki bramy z kulami z orichalku"
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z kładką w 4. kolumnie kafli: kamienny mostek nad torem (2,15 m), schody z murawy i przez przerwę w siedziskach, balustrady z turkusową nakrywą i niebieskim pasem z meandrem; piasek i murki pod nim ciągłe"
  },
  "hippodrome_finish.glb": {
   "building": "hippodrome",

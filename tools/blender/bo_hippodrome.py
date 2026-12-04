@@ -16,7 +16,8 @@ marble front row against a back wall; the inside (y 0-1.6) is the infield: grass
 corner turns the track a quarter about the plot's south-west corner (the track's middle at 4 m from it), the rows
 outside on the arc, the turning post on the inside. The game turns each piece so that its rows face away from the
 loop (boot.gd hippodrome_piece). A finish stade has a white line across the sand and the judges' post with the
-three rings; a crosswalk stade keeps one tile wide row free across it, paved, with a gate post on each side.
+three rings; a crosswalk stade carries a stone footbridge over the track in one tile column, the sand and the walls
+whole beneath it.
 """
 import math
 import random
@@ -44,8 +45,8 @@ NOTES = {
     "finish": "prosty kawałek z metą: biała linia w poprzek piasku i słup sędziów z trzema pierścieniami Atlantydy po wewnętrznej stronie",
 }
 for _k in range(4):
-    NOTES["crosswalk_%d" % _k] = ("prosty kawałek z przejściem przez tor w %d. rzędzie kafli: pas płyt w poprzek piasku, przerwy w murkach i siedziskach, "
-                                  "po obu stronach słupki bramy z kulami z orichalku" % (_k + 1))
+    NOTES["crosswalk_%d" % _k] = ("prosty kawałek z kładką w %d. kolumnie kafli: kamienny mostek nad torem (2,15 m), schody z murawy i przez przerwę "
+                                  "w siedziskach, balustrady z turkusową nakrywą i niebieskim pasem z meandrem; piasek i murki pod nim ciągłe" % (_k + 1))
 
 
 def _T(pts):
@@ -124,14 +125,16 @@ def _infield_x(b, rng, xa, xb, gaps=()):
                 G.shrub(b, x, 0.8, 0.0, 0.7, "box", random.Random(b.name.replace("_lod1", "") + " box %.1f" % x), name="box %.1f" % x)
 
 
-def straight(b, rng, gaps=()):
+def straight(b, rng, gaps=(), whole=False):
     """A straight stade along x: sand, the two low walls, the rows outside (south), the infield (north); `gaps` are
-    x ranges left free across it (a crosswalk)."""
+    x ranges left free across the rows and the infield (a crosswalk's stairs); `whole` keeps the sand and the walls
+    unbroken under them (the footbridge)."""
     g = random.Random(b.name.replace("_lod1", "") + " straight")
-    for xa, xb in _cuts(0.0, S, gaps):
+    for xa, xb in ([(0.0, S)] if whole else _cuts(0.0, S, gaps)):
         _sand_x(b, xa, xb)
         _wall_x(b, g, xa, xb, WALL_IN[0], WALL_IN[1], "inner wall")
         _wall_x(b, g, xa, xb, WALL_OUT[0], WALL_OUT[1], "outer wall")
+    for xa, xb in _cuts(0.0, S, gaps):
         for i in range(ROWS):
             y0, y1, zt = _row(i)
             _straight_band(b, g, xa, xb, y0, y1, zt, "marble" if i == 0 else "stone_cool", True, name="row %d" % i)
@@ -274,29 +277,111 @@ def finish(b, rng):
         IW._y_disc(b, x, y + 0.03, y + 0.05, cz, 0.06, "orichalc", 12, 0.74, tint=0.7)
 
 
+# The crosswalk: a footbridge over the stade (the owner 2026-12-04: "a deck over the hippodrome, the track under it
+# untouched and unbroken"). Stairs up from the infield, a deck over both walls and the sand, stairs down through a
+# gap in the rows; the sand, the walls and the infield run on beneath it.
+BRIDGE_W = 1.5  # its width (x), about the tile's middle
+DECK_Z = 2.15  # the deck's top: 1.97 m clear over the sand
+DECK_T = 0.18
+STAIR = 1.43  # each flight's run (y), from the plot's edge
+N_STEP = 11  # risers up to the deck's underside; the deck's edge is the last step
+PARAPET = 0.9
+NEWEL = 1.45  # the posts at the stairs' feet, over the sloping parapet's start
+
+
+def deck_z(y):
+    """The walking height (m) at y (m) across the crosswalk: up the stairs, along the deck, down the stairs; the game's
+    walkers follow it (boot.gd crosswalk_deck)."""
+    run = min(y - 0.02, S - 0.02 - y)
+    return DECK_Z if run >= STAIR else max(0.0, DECK_Z * run / STAIR)
+
+
+def _flight(b, g, xa, xb, south):
+    """A flight of N_STEP stone steps, each a block from the ground up to its tread: from the plot's north edge up
+    southward (the infield), or from the south edge up northward (through the rows)."""
+    tread = STAIR / N_STEP
+    riser = (DECK_Z - DECK_T) / N_STEP
+    for i in range(N_STEP):  # i = 0 the lowest
+        ya = (S - 0.02 - (i + 1) * tread) if south else (0.02 + i * tread)
+        z1 = (i + 1) * riser
+        b.solid("stairs", t(xa), t(ya), 0, t(xb), t(ya + tread), t(z1), block="bridge")
+        if not b.detail:
+            b.box(t(xa), t(ya), 0, t(xb - xa), t(tread), t(z1), "stone_cool", stage=0.2, tint=0.5)
+            continue
+        b.box(t(xa + 0.01), t(ya), 0, t(xb - xa - 0.02), t(tread), t(z1 - 0.06), "mortar", stage=0.2, tint=0.4)
+        b.cbox(t(xa + 0.005), t(ya + 0.002), t(z1 - 0.06), t(xb - xa - 0.01), t(tread - 0.004), t(0.06), t(0.006),
+               "marble", stage=0.22, tint=g.uniform(0.5, 0.72))
+
+
+def _side(b, g, x0, x1, ya, yb, za, zb, h, name):
+    """A parapet from ya to yb, its top from za + h to zb + h, on the ground under the stairs (za = 0 at the foot)
+    or on the deck: marble with a turquoise coping."""
+    lo_a, lo_b = (0.0, 0.0) if za < DECK_Z or zb < DECK_Z else (DECK_Z, DECK_Z)
+    n = max(1, round((yb - ya) / 0.4))
+    for i in range(n):
+        y0, y1 = ya + (yb - ya) * i / n, ya + (yb - ya) * (i + 1) / n
+        z0, z1 = za + (zb - za) * i / n, za + (zb - za) * (i + 1) / n
+        b.solid(name, t(x0), t(y0), t(lo_a), t(x1), t(y1), t(max(z0, z1) + h), block="bridge")
+    if not b.detail:
+        _hexa(b, x0, x1, ya, yb, lo_a, za + h, lo_b, zb + h, "marble", 0.3, 0.6)
+        return
+    _hexa(b, x0, x1, ya, yb, lo_a, za + h - 0.06, lo_b, zb + h - 0.06, "marble", 0.3, g.uniform(0.55, 0.7))
+    _hexa(b, x0 - 0.02, x1 + 0.02, ya, yb, za + h - 0.06, za + h, zb + h - 0.06, zb + h, "teal_stone", 0.32, g.uniform(0.45, 0.6))
+
+
+def _hexa(b, x0, x1, y0, y1, z00, z01, z10, z11, part, stage, tint):
+    """A block from x0 to x1 and y0 to y1 (m): its bottom at z00 (y0) and z10 (y1), its top at z01 (y0) and z11 (y1)."""
+    c = []
+    for zb in ((z00, z10), (z01, z11)):
+        for y, z in ((y0, zb[0]), (y1, zb[1])):
+            for x in (x0, x1):
+                c.append((t(x), t(y), t(z)))
+    b.hexa(c, part, stage=stage, tint=tint)
+
+
 def crosswalk(b, rng, k):
-    """A straight with the k-th tile row (x 2k-2k+2) free across it: paved, a gate post with an orichalc ball at
-    each end."""
-    x0, x1 = 2.0 * k + 0.1, 2.0 * k + 1.9
-    straight(b, rng, gaps=((x0, x1),))
+    """A straight with a footbridge over it in the k-th tile column (x 2k-2k+2): the sand, the walls and the infield
+    whole beneath it, the rows broken for its southern stairs."""
+    cx = 2.0 * k + 1.0
+    xa, xb = cx - BRIDGE_W / 2, cx + BRIDGE_W / 2
+    straight(b, rng, gaps=((xa - 0.05, xb + 0.05),), whole=True)
     g = random.Random(b.name.replace("_lod1", "") + " crosswalk")
-    b.solid("crosswalk", t(x0), 0, 0, t(x1), t(S), t(0.14), block="path")
+    p = 0.12  # the parapets' thickness
+    for south in (False, True):
+        _flight(b, g, xa + p, xb - p, south)
+    y0, y1 = STAIR + 0.02 - STAIR / N_STEP, S - STAIR - 0.02 + STAIR / N_STEP  # the deck lies on the top steps
+    b.solid("deck", t(xa), t(y0), t(DECK_Z - DECK_T), t(xb), t(y1), t(DECK_Z), block="bridge")
     if b.detail:
-        yy = 0.02
-        while yy < S - 0.05:
-            d = min(0.5, S - 0.02 - yy)
-            for j in range(3):
-                b.cbox(t(x0 + 0.02 + j * 0.59), t(yy), 0, t(0.57), t(d - 0.02), t(0.14), t(0.012),
-                       "teal_stone" if (j + int(yy / 0.5)) % 3 == 0 else "stone_cool", stage=0.07, tint=g.uniform(0.4, 0.65))
+        yy = y0
+        while yy < y1 - 0.01:
+            d = min(0.5, y1 - yy)
+            b.cbox(t(xa), t(yy + 0.002), t(DECK_Z - DECK_T), t(xb - xa), t(d - 0.004), t(DECK_T), t(0.008),
+                   "teal_stone" if int(round((yy - y0) / 0.5)) % 3 == 1 else "marble", stage=0.25, tint=g.uniform(0.45, 0.7))
             yy += 0.5
     else:
-        b.box(t(x0), 0, 0, t(x1 - x0), t(S), t(0.14), "stone_cool", stage=0.07, tint=0.5)
+        b.box(t(xa), t(y0), t(DECK_Z - DECK_T), t(xb - xa), t(y1 - y0), t(DECK_T), "marble", stage=0.25, tint=0.55)
+    nw = 0.24  # the newel post at each stair's foot, the sloping parapet from it
+    zn = DECK_Z * (nw - 0.02) / STAIR
+    for x0 in (xa, xb - p):  # the parapets: up the north stairs, along the deck, down the south stairs
+        _side(b, g, x0, x0 + p, nw, y0, zn, DECK_Z, PARAPET, "parapet")
+        _side(b, g, x0, x0 + p, y0, y1, DECK_Z, DECK_Z, PARAPET, "parapet")
+        _side(b, g, x0, x0 + p, y1, S - nw, DECK_Z, zn, PARAPET, "parapet")
+        for ya in (0.02, S - nw):
+            b.solid("newel", t(x0 - 0.02), t(ya), 0, t(x0 + p + 0.02), t(ya + nw - 0.02), t(NEWEL), block="bridge")
+            b.cbox(t(x0 - 0.02), t(ya), 0, t(p + 0.04), t(nw - 0.02), t(NEWEL - 0.06), t(0.01), "marble", stage=0.3, tint=0.62)
+            b.cbox(t(x0 - 0.04), t(ya), t(NEWEL - 0.06), t(p + 0.08), t(nw - 0.02), t(0.06), t(0.01), "teal_stone", stage=0.32,
+                   tint=0.55)
+    if b.detail:  # the parapets' outsides over the track: a band of sea blue with a white meander
+        for x, out in ((xa, -1), (xb, 1)):
+            bx = x - 0.012 if out < 0 else x
+            b.box(t(bx), t(y0 + 0.3), t(DECK_Z + 0.2), t(0.012), t(y1 - y0 - 0.6), t(0.38), "blue_paint", stage=0.34)
+            D.meander(b, x if out < 0 else x + 0.012, y0 + 0.36, y1 - y0 - 0.72, DECK_Z + 0.31, along_x=False, outward=out,
+                      unit=0.1, part="white_paint", stage=0.36)
     sd = 16 if b.detail else 6
-    for px in (x0 + 0.17, x1 - 0.17):  # the gate posts on the paving at both ends, a way of 1.1 m between them
-        for py in (S - 0.3, 0.3):
-            b.prop("gate post", t(px - 0.15), t(py - 0.15), t(0.14), t(px + 0.15), t(py + 0.15), t(1.99))
-            b.cbox(t(px - 0.13), t(py - 0.13), t(0.14), t(0.26), t(0.26), t(1.6), t(0.01), "marble", stage=0.5, tint=0.6)
-            b.lathe(t(px), t(py), t(1.74), [(t(0.03), 0), (t(0.04), t(0.03)), (t(0.11), t(0.12)), (t(0.08), t(0.21)), (t(0.0), t(0.24))],
+    for px in (xa + p / 2, xb - p / 2):  # orichalc balls on the newels and on the deck's parapets
+        for py, z in ((0.13, NEWEL), (S - 0.13, NEWEL), (S / 2 - 1.2, DECK_Z + PARAPET), (S / 2 + 1.2, DECK_Z + PARAPET)):
+            b.prop("finial", t(px - 0.08), t(py - 0.08), t(z), t(px + 0.08), t(py + 0.08), t(z + 0.16))
+            b.lathe(t(px), t(py), t(z), [(t(0.03), 0), (t(0.05), t(0.03)), (t(0.075), t(0.08)), (t(0.05), t(0.14)), (t(0.0), t(0.16))],
                     "orichalc", sides=sd, stage=0.7, tint=0.65)
 
 
@@ -311,4 +396,4 @@ def build(b, rng, piece):
     else:
         crosswalk(b, rng, int(piece.rsplit("_", 1)[1]))
     D.grass(b, rng, 30)
-    b.scaffold(height=t(2.2))
+    b.scaffold(height=t(3.2 if piece.startswith("crosswalk") else 2.2))

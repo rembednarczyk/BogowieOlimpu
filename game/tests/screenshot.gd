@@ -212,7 +212,7 @@ func _build_view() -> void:
 				mi.set_instance_shader_parameter("store", node.store_slots({"wheat": 6, "cheese": 4, "fish": 5}))
 		if zoom == 0.0:
 			node.cam_target = Vector3(8, 0, 42)
-			node.cam.size = 30.0
+			node.cam.size = 18.0
 			node._place_camera()
 	elif build_view == 15:  # storehouses (bo_goods.py): the plain one empty, a little, mixed, full; the three
 		# stories mixed; the far view mixed
@@ -533,8 +533,8 @@ func _build_view() -> void:
 				node.add_child(hm)
 				node._set_look(hm, {"age_days": 40, "type": "hippodrome"})
 		if zoom == 0.0:
-			node.cam_target = Vector3(14.0, 0, 36.0)
-			node.cam.size = 30.0
+			node.cam_target = Vector3(7.0, 0, 34.0)
+			node.cam.size = 18.0
 			node._place_camera()
 	elif build_view == 64:  # museums (tools/blender/bo_museum.py, docs/STYL-BUDOWLI.md ch. 65): the two stories with the
 		# dial at two moments of its turn, their far views and ruins
@@ -643,7 +643,7 @@ func _build_view() -> void:
 				sm.set_instance_shader_parameter("loop_at", [1.0, 2.7, 4.5][i])
 		if zoom == 0.0:
 			node.cam_target = Vector3(17.0, 0, 46.0)
-			node.cam.size = 30.0
+			node.cam.size = 18.0
 			node._place_camera()
 	elif build_view == 58:  # theatres (tools/blender/bo_theater.py, docs/STYL-BUDOWLI.md ch. 59): the three stories at
 		# work (the periaktoi at three moments of their turn), their far views and ruins

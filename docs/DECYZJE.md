@@ -747,3 +747,7 @@ Właściciel: „Pozbywamy się wariantu trofeum i robimy kolejny budynek”. Hi
 ### 2026-12-04: Hipodrom z kawałków
 
 Właściciel: „Pozbywamy się wariantu trofeum i robimy kolejny budynek”. Następny w wierszu kultury Atlantydy w ASSETY: hipodrom. Model składa się z kawałków 4 × 4 jak stadiony w rdzeniu (L-127 (czym jest stadion toru)): prosty, łuk, meta i kładka w czterech kolumnach (`tools/blender/bo_hippodrome.py`); gra wybiera kawałek i obrót każdego stadionu według sąsiadów (`boot.gd` `hippodrome_pieces`), trybuny na zewnątrz pętli, meta na pierwszym prostym. Wzorzec: przeprawa (model według geometrii, rozdz. 51). Konie zostają pudełkami. STYL-BUDOWLI rozdz. 66.
+
+### 2026-12-04: Kładka hipodromu jako mostek
+
+Właściciel: „Kładkę proponuję jako pomost nad Hippodrome. Pod spodem tor pozostaje nietknięty i nieprzerwany”. Kładka to kamienny mostek nad kolumną kafla: piasek, murki i murawa pod nim ciągłe, schody z murawy i przez przerwę w trybunach, pomost na 2,15 m (prześwit 1,97 m). Mechanika bez zmian: cztery kafle w poprzek dalej są drogą (`core/src/crosswalk.cpp`); piesi w grze idą po schodach i pomoście (`boot.gd` `crosswalk_deck`). Schody mają ok. 55°, bo murawa ma 1,6 m. STYL-BUDOWLI rozdz. 66 pkt 6.

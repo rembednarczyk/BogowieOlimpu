@@ -1066,6 +1066,9 @@ static func crossing_deck(span: int, s: float, bridge := false) -> float:
 # How high a walker at `p` (tiles) stands on a crossing's deck: 0 off every crossing.
 func crossing_height(p: Vector2) -> float:
 	var c: Array = crossing_tiles.get(Vector2i(floori(p.x), floori(p.y)), [])
+	var hb: Array = hippodrome_bridges.get(Vector2i(floori(p.x), floori(p.y)), [])
+	if not hb.is_empty():  # up the footbridge over the hippodrome
+		return crosswalk_deck(hippodrome_local(p, hb[0], int(hb[1])).y)
 	if c.is_empty():
 		return 0.0
 	var first: Vector2i = c[1]
@@ -1748,6 +1751,7 @@ func _redraw_track_at(x: int, y: int) -> bool:
 # Every stade drawn again: a stade placed or removed changes its neighbours' pieces, a crosswalk its own.
 func _redraw_hippodrome() -> void:
 	hippodrome_cache.clear()
+	hippodrome_bridges.clear()
 	for id in building_nodes.keys():
 		var e: Dictionary = building_nodes[id].get_meta("placed", {})
 		if e.get("building_type", "") == "hippodrome":
@@ -1767,6 +1771,25 @@ func _redraw_hippodrome() -> void:
 # Returns Vector2i stade -> [piece, turn]. A corner whose loop bends inward keeps its stands outside its arc.
 const HIPPODROME_DIRS := [Vector2i(0, -4), Vector2i(4, 0), Vector2i(0, 4), Vector2i(-4, 0)]
 var hippodrome_cache := {}  # building id -> [piece, turn], emptied by _redraw_hippodrome
+var hippodrome_bridges := {}  # a crosswalk's road tile -> [its stade's first tile, the stade's turn]
+
+# The crosswalk's footbridge (tools/blender/bo_hippodrome.py deck_z, ch. 66): up 11 steps from the infield's edge over
+# 1.43 m, the deck at 2.15 m over the walls and the sand, down through the rows; `y` metres across the model from its
+# infield side, the height in tiles.
+const CROSSWALK_DECK := 2.15
+const CROSSWALK_STAIR := 1.43
+
+static func crosswalk_deck(y: float) -> float:
+	var run := minf(y - 0.02, 7.98 - y)
+	return (CROSSWALK_DECK if run >= CROSSWALK_STAIR else maxf(0.0, CROSSWALK_DECK * run / CROSSWALK_STAIR)) / 2.0
+
+# A point `p` (tiles) in the model's own metres on the stade at `origin` turned `turn` quarters (as _place_model: a
+# turn takes the model's east to north): the inverse turn about the stade's middle.
+static func hippodrome_local(p: Vector2, origin: Vector2i, turn: int) -> Vector2:
+	var d := p - Vector2(origin.x + 2.0, origin.y + 2.0)
+	for i in posmod(turn, 4):
+		d = Vector2(-d.y, d.x)
+	return (d + Vector2(2.0, 2.0)) * 2.0
 
 static func hippodrome_pieces(stades: Array, roads: Dictionary) -> Dictionary:
 	var out := {}
@@ -1845,8 +1868,14 @@ func _hippodrome_pick(id: int) -> Array:
 				if sim.get_tile(s.x + x, s.y + y)["road"]:
 					roads[s + Vector2i(x, y)] = true
 	var pieces := hippodrome_pieces(stades, roads)
+	hippodrome_bridges.clear()
 	for i in ids.size():
 		hippodrome_cache[ids[i]] = pieces[stades[i]]
+		if str(pieces[stades[i]][0]).begins_with("crosswalk"):
+			for y in 4:
+				for x in 4:
+					if roads.has(stades[i] + Vector2i(x, y)):
+						hippodrome_bridges[stades[i] + Vector2i(x, y)] = [stades[i], int(pieces[stades[i]][1])]
 	return hippodrome_cache.get(id, ["straight", 0])
 
 # The fisherman sails his boat (tools/blender/bo_fishery.py fishing_boat, docs/STYL-BUDOWLI.md ch. 25): her model

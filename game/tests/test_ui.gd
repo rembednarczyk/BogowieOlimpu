@@ -841,6 +841,10 @@ func _process(_d: float) -> bool:
 		"a crosswalk's model by its column after the stade's turn")
 	check(big[Vector2i(4, 8)] == ["finish", 0] and big[Vector2i(0, 4)] == ["straight", 3],
 		"the west straight's stands west, the south one's south")
+	check(game.crosswalk_deck(0.02) == 0.0 and absf(game.crosswalk_deck(4.0) - 1.075) < 1e-6
+		and absf(game.crosswalk_deck(7.98 - 0.715) - 0.5375) < 1e-6, "the footbridge: stairs at both ends, the deck at 2.15 m")
+	check(game.hippodrome_local(Vector2(8, 2), Vector2i(4, 0), 1).is_equal_approx(Vector2(4, 8)),
+		"a quarter-turned stade's east middle is its model's south edge (its stands)")
 	check(game.hippodrome_loop(ring).size() == 8 and game.hippodrome_loop([Vector2i(0, 0), Vector2i(4, 0), Vector2i(8, 0),
 		Vector2i(12, 0)]).is_empty(), "a closed loop is ordered, a line is not a loop")
 	# The podium (ch. 56): three stories, each with its far view and ruin; the water clock runs in 192 frames; its
@@ -1251,6 +1255,10 @@ func _process(_d: float) -> bool:
 	check(plain == "hippodrome_finish" and corner == "hippodrome_corner", "the ring's first straight carries the finish: " + plain)
 	check(piece.call(stade) == "hippodrome_crosswalk_2", "the stade is drawn again with the crosswalk: " + piece.call(stade))
 	check(int(atl.building_nodes[stade].get_node("Model").get_meta("turn")) == 2, "the north stade's stands face north")
+	check(absf(atl.crossing_height(Vector2(18.5, 25.0)) - 1.075) < 1e-3, "walkers cross on the footbridge's deck, 2.15 m over the track")
+	check(atl.crossing_height(Vector2(18.5, 23.1)) < 0.2 and atl.crossing_height(Vector2(18.5, 26.9)) < 0.2,
+		"walkers go up and down its stairs at both ends")
+	check(atl.crossing_height(Vector2(20.5, 25.0)) == 0.0, "the stade beside the crosswalk lifts nobody")
 
 	# The gods' demo (DECYZJE.md 2026-11-27): an adventure, the parent city's autopilot first, then the colony's.
 	var gods = (load("res://scenes/boot.tscn") as PackedScene).instantiate()
