@@ -60,118 +60,126 @@ def mask_box(x, y, z, s=1.0):
 
 @makes("cloth")
 def mask(b, x, y, z, kind, s=1.0, part="linen", stage=0.9):
-    """A theatre mask of stiffened linen facing south (+y), its middle at (x, y, z) (m), the three of the Greek
-    stage (common knowledge, no shapes taken): the tragic one with the open mouth turned down at its corners, the
-    brows drawn up over the nose, the eyes slanting down outward and the onkos, a tall crown of dark hair, with locks
-    down to the jaw; the comic one with a wide open grin turned up, the eyes narrowed to arcs, high arched brows,
-    red cheeks and a roll of ochre curls; the satyr with a snub nose, pointed ears, brows drawn down, a smaller grin
-    and a pointed dark beard. The mouth and the eyes are open: dark holes painted inside, the lips red."""
+    """A theatre mask of stiffened linen facing south (+y), its middle at (x, y, z) (m), modelled like the masks of
+    the Greek stage (owner 2026-12-04, a photograph of classical masks: "maski popraw na któreś z tych"): one ivory
+    colour, the features modelled in relief, the eyes and the mouth open (dark holes). Three of them: "tragic", a
+    young face under a cap of curls, the brows drawn up over the nose, the mouth a little open, turned down; "comic",
+    an old man with curled hair and a curled beard, laughing with the mouth wide open; "satyr", a bald Silenus with
+    pointed ears, a snub nose, a wreath over the brow, a curled beard and a wide laugh."""
     rx, rz, d = 0.1 * s, 0.14 * s, 0.05 * s
     K.blob(b, (x, y, z), (1, 0, 0), (0, 0, 1), (0, 1, 0),
-           lambda u, v, w: 1.0 / math.sqrt((u / (rx * (1.0 + 0.1 * v))) ** 2 + (v / rz) ** 2 + (w / d) ** 2),
-           part, rings=12 if b.detail else 5, segs=16 if b.detail else 6, stage=stage, tint=0.75)
-    if kind == "tragic":  # the onkos: the hair piled high over the brow
-        K.blob(b, (x, y - 0.012 * s, z + 0.11 * s), (1, 0, 0), (0, 0, 1), (0, 1, 0),
-               lambda u, v, w: 1.0 / math.sqrt((u / (0.09 * s * (1.0 - 0.28 * max(v, 0.0)))) ** 2
-                                               + (v / (0.1 * s)) ** 2 + (w / (0.04 * s)) ** 2),
-               "black_paint", rings=8 if b.detail else 4, segs=12 if b.detail else 6, stage=stage + 0.01, tint=0.3)
+           lambda u, v, w: 1.0 / math.sqrt((u / (rx * (1.0 + 0.08 * v - 0.1 * max(-v, 0.0) ** 2))) ** 2 + (v / rz) ** 2
+                                           + (w / d) ** 2),
+           part, rings=12 if b.detail else 5, segs=16 if b.detail else 6, stage=stage, tint=0.8)
     if not b.detail:
         return
 
-    def front(ux, uz):  # the face's front at (ux, uz) from its middle (m), the widening forehead included
-        wx = rx * (1.0 + 0.1 * uz / rz)
-        f = 1.0 - (ux / wx) ** 2 - (uz / rz) ** 2
+    def front(ux, uz):  # the face's front at (ux, uz) from its middle (m)
+        vv = uz / rz
+        wx = rx * (1.0 + 0.08 * vv - 0.1 * max(-vv, 0.0) ** 2)
+        f = 1.0 - (ux / wx) ** 2 - vv ** 2
         return y + d * math.sqrt(max(f, 0.0))
 
     def on(ux, uz, out=0.003):
         return (x + ux, front(ux, uz) + out, z + uz)
 
-    def hole(cx, cz, w, top, bottom, part="black_paint", n=8):
-        """A dark opening painted on the face: across 2w round (cx, cz), its upper edge at cz + top(f) and its
-        lower at cz + bottom(f), f from -1 to 1 across it."""
-        b.surface(lambda u, v: tuple(t(c) for c in on(cx + w * (2 * u - 1), cz + top(2 * u - 1) * (1 - v) + bottom(2 * u - 1) * v,
-                                                     0.0025)),
-                  n, 3, part, stage=stage + 0.01)
+    def hole(cx, cz, w, top, bottom, n=8):
+        """A dark opening on the face across 2w round (cx, cz): its upper edge at cz + top(f), its lower at
+        cz + bottom(f), f from -1 to 1 across it."""
+        b.surface(lambda u, v: tuple(t(c) for c in on(cx + w * (2 * u - 1),
+                                                     cz + top(2 * u - 1) * (1 - v) + bottom(2 * u - 1) * v, 0.0025)),
+                  n, 3, "black_paint", stage=stage + 0.01)
 
-    def lip(cx, cz, w, edge, n=8, r=0.006):  # a red lip along an edge of the mouth
-        b.tube_path(_T([on(cx + w * (2 * k / n - 1), cz + edge(2 * k / n - 1), 0.003) for k in range(n + 1)]),
-                    t(r * s), "red_paint", sides=5, stage=stage + 0.015)
+    def ridge(pts, r, out=0.002):  # a modelled ridge on the face: a brow, a lid, a lip
+        b.tube_path(_T([on(px, pz, out) for px, pz in pts]), t(r), part, sides=5, stage=stage, tint=0.78)
 
-    # The nose: a ridge from the brow, the satyr's short and wide, turned up.
+    def lump(c, rr, tint=0.78, n=(4, 6)):  # a round lump: a curl, a nose, a cheek
+        K.blob(b, c, (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda u, v, w: rr, part, rings=n[0], segs=n[1], stage=stage,
+               tint=tint)
+
+    def curl(ux, uz, rr, back=0.004):  # a curl of hair or beard sitting on the face (or past its edge)
+        e = max(abs(ux) - rx * 0.95, 0.0)
+        lump((x + ux, front(min(max(ux, -rx * 0.93), rx * 0.93), uz) - back * s - e * 0.6, z + uz), rr,
+             tint=0.7 + 0.06 * ((int(ux * 997) + int(uz * 991)) % 3))
+
+    # The nose: a ridge down from the brow, its tip and wings; the satyr's short, wide and turned up.
     if kind == "satyr":
-        nose = (0.0, 0.0, 0.028 * s, 0.022 * s, 0.017 * s)
+        K.blob(b, (x, front(0.0, -0.005 * s) - 0.004 * s, z - 0.005 * s), (1, 0, 0), (0, 0, 1), (0, 1, 0),
+               lambda u, v, w: 1.0 / math.sqrt((u / (0.026 * s)) ** 2 + (v / (0.024 * s)) ** 2 + (w / (0.018 * s)) ** 2),
+               part, rings=6, segs=8, stage=stage, tint=0.8)
     else:
-        nose = (0.0, 0.005 * s, 0.014 * s, 0.035 * s, 0.016 * s)
-    nx, nz, nwx, nwz, nwy = nose
-    K.blob(b, (x + nx, front(nx, nz) - 0.006 * s, z + nz), (1, 0, 0), (0, 0, 1), (0, 1, 0),
-           lambda u, v, w: 1.0 / math.sqrt((u / nwx) ** 2 + (v / nwz) ** 2 + (w / nwy) ** 2), part,
-           rings=6, segs=8, stage=stage, tint=0.72)
-    ez = 0.035 * s
+        K.blob(b, (x, front(0.0, 0.0) - 0.008 * s, z + 0.002 * s), (1, 0, 0), (0, 0, 1), (0, 1, 0),
+               lambda u, v, w: 1.0 / math.sqrt((u / (0.014 * s * (1.0 + 0.5 * max(-v, 0.0)))) ** 2
+                                               + (v / (0.042 * s)) ** 2 + (w / (0.017 * s)) ** 2),
+               part, rings=7, segs=8, stage=stage, tint=0.8)
+    # The eyes: dark almonds under a modelled lid and brow.
+    ez = 0.034 * s
     for sd in (-1, 1):
-        ex = sd * 0.042 * s
-        if kind == "tragic":  # the eyes slanting down outward, the brows climbing to the nose
-            hole(ex, ez, 0.024 * s, lambda f: (0.012 - 0.008 * f * sd - 0.006 * f * f) * s,
-                 lambda f: (-0.011 - 0.007 * f * sd + 0.006 * f * f) * s)
-            brow = [(sd * 0.012, 0.085), (sd * 0.035, 0.07), (sd * 0.062, 0.05), (sd * 0.075, 0.035)]
-        elif kind == "comic":  # the eyes narrowed to arcs over the raised cheeks, the brows arched high
-            hole(ex, ez, 0.024 * s, lambda f: (0.011 - 0.01 * f * f) * s, lambda f: (-0.001 - 0.01 * f * f) * s)
-            brow = [(sd * 0.018, 0.07), (sd * 0.038, 0.088), (sd * 0.062, 0.083), (sd * 0.078, 0.062)]
-        else:  # the satyr: round eyes, the brows drawn down to the nose
-            hole(ex, ez, 0.016 * s, lambda f: 0.012 * math.sqrt(max(1 - f * f, 0.0)) * s,
-                 lambda f: -0.012 * math.sqrt(max(1 - f * f, 0.0)) * s)
-            brow = [(sd * 0.014, 0.05), (sd * 0.038, 0.062), (sd * 0.064, 0.075), (sd * 0.075, 0.08)]
-        b.tube_path(_T([on(bx * s, bz * s, 0.002) for bx, bz in brow]), t(0.006 * s), "black_paint", sides=4,
-                    stage=stage + 0.01)
-    if kind == "tragic":  # a furrow between the brows, the open mouth turned down
-        b.tube_path(_T([on(0.0, 0.085 * s, 0.002), on(0.0, 0.06 * s, 0.002)]), t(0.003 * s), "black_paint",
-                    sides=4, stage=stage + 0.01)
-        mz, mw = -0.075 * s, 0.044 * s
-        top = lambda f: (0.022 - 0.036 * f * f) * s
-        bottom = lambda f: (-0.02 - 0.002 * f * f) * s
-    elif kind == "comic":  # the wide grin turned up, red cheeks
-        mz, mw = -0.07 * s, 0.056 * s
-        top = lambda f: (0.0 + 0.022 * f * f) * s
-        bottom = lambda f: (-0.036 + 0.046 * f * f) * s
-        for sd in (-1, 1):
-            c = on(sd * 0.06 * s, -0.025 * s, -0.004 * s)
-            K.blob(b, c, (1, 0, 0), (0, 0, 1), (0, 1, 0),
-                   lambda u, v, w: 1.0 / math.sqrt((u / (0.018 * s)) ** 2 + (v / (0.014 * s)) ** 2 + (w / (0.006 * s)) ** 2),
-                   "red_paint", rings=5, segs=8, stage=stage + 0.01, tint=0.35)
-    else:  # the satyr's smaller grin
-        mz, mw = -0.07 * s, 0.042 * s
-        top = lambda f: (0.0 + 0.012 * f * f) * s
-        bottom = lambda f: (-0.016 + 0.022 * f * f) * s
+        ex = sd * 0.04 * s
+        if kind == "tragic":  # sad: the inner corners raised, the brows drawn up to the nose
+            top = lambda f, sd=sd: (0.009 * (1 - f * f) - 0.004 * f * sd) * s
+            bottom = lambda f, sd=sd: (-0.007 * (1 - f * f) - 0.004 * f * sd) * s
+            brow = [(sd * 0.012, 0.072), (sd * 0.032, 0.066), (sd * 0.055, 0.052), (sd * 0.07, 0.04)]
+        else:  # laughing: the eyes narrowed to arcs over the raised cheeks, the brows high
+            top = lambda f: 0.009 * (1 - f * f) * s
+            bottom = lambda f: 0.002 * (1 - f * f) * s - 0.003 * s
+            brow = [(sd * 0.014, 0.06), (sd * 0.035, 0.07), (sd * 0.058, 0.066), (sd * 0.074, 0.05)]
+        hole(ex, ez, 0.02 * s, top, bottom)
+        ridge([(ex + 0.02 * s * f, ez + top(f) + 0.002 * s) for f in (-1.0, -0.5, 0.0, 0.5, 1.0)], 0.0035 * s)
+        ridge([(bx * s, bz * s) for bx, bz in brow], 0.006 * s, out=0.0)
+        if kind != "tragic":  # the cheeks pushed up by the laugh
+            lump(on(sd * 0.055 * s, -0.02 * s, -0.012 * s), 0.016 * s, n=(5, 8))
+    # The mouth: a dark opening between modelled lips.
+    if kind == "tragic":
+        mz, mw = -0.068 * s, 0.03 * s
+        top = lambda f: (0.008 - 0.016 * f * f) * s
+        bottom = lambda f: (-0.012 * (1 - f * f) - 0.012 * f * f) * s
+    elif kind == "comic":
+        mz, mw = -0.068 * s, 0.046 * s
+        top = lambda f: (0.006 + 0.014 * f * f) * s
+        bottom = lambda f: (-0.03 * (1 - f * f) + 0.018 * f * f) * s
+    else:
+        mz, mw = -0.07 * s, 0.05 * s
+        top = lambda f: (0.004 + 0.016 * f * f) * s
+        bottom = lambda f: (-0.034 * (1 - f * f) + 0.02 * f * f) * s
     hole(0.0, mz, mw, top, bottom, n=10)
-    lip(0.0, mz, mw, lambda f: top(f) + 0.002 * s)
-    lip(0.0, mz, mw, lambda f: bottom(f) - 0.002 * s)
-    if kind == "tragic":  # curls of the onkos along the hairline, locks down beside the face to the jaw
-        for k in range(7):
-            ux = -0.072 * s + 0.144 * s * k / 6
-            uz = (0.112 - 0.035 * (ux / (0.072 * s)) ** 2 + 0.006 * (k % 2)) * s
-            K.blob(b, (x + ux, front(ux, min(uz, rz * 0.9)) - 0.01 * s, z + uz), (1, 0, 0), (0, 0, 1), (0, 1, 0),
-                   lambda u, v, w: 0.017 * s, "black_paint", rings=5, segs=8, stage=stage + 0.01, tint=0.3)
-        for sd in (-1, 1):
-            for k in range(3):
-                x0 = sd * (0.075 + 0.009 * k) * s
-                b.tube_path(_T([(x + x0, y - 0.004 * s, z + 0.08 * s), (x + x0 + sd * 0.01 * s, y - 0.006 * s, z - 0.0 * s),
-                                (x + x0 + sd * 0.004 * s, y - 0.004 * s, z - 0.08 * s + 0.012 * k * s)]),
-                            t(0.009 * s), "black_paint", sides=5, stage=stage + 0.01)
-    if kind == "comic":  # a roll of ochre curls over the brow
-        for k in range(9):
-            ux = -0.085 * s + 0.17 * s * k / 8
-            uz = (0.105 + 0.01 * math.sin(k * 2.2) - 0.02 * (ux / (0.085 * s)) ** 2) * s
-            K.blob(b, (x + ux, front(ux, min(uz, rz * 0.9)) - 0.012 * s, z + uz), (1, 0, 0), (0, 0, 1), (0, 1, 0),
-                   lambda u, v, w: 0.02 * s, "ochre", rings=5, segs=8, stage=stage + 0.01, tint=0.4 + 0.05 * (k % 3))
-    if kind == "satyr":  # pointed ears, a pointed dark beard
+    for edge in (top, bottom):
+        ridge([(mw * f, mz + edge(f) + (0.003 if edge is top else -0.003) * s) for f in (-1.0, -0.6, -0.2, 0.2, 0.6, 1.0)],
+              0.005 * s)
+    # Hair, beard, ears, wreath.
+    if kind in ("tragic", "comic"):  # rows of curls round the brow down to the temples
+        rows = 3 if kind == "tragic" else 2
+        for r in range(rows):
+            n = 9 + r
+            for k in range(n):
+                a = math.pi * (0.06 + 0.88 * k / (n - 1))
+                ux = math.cos(a) * rx * (0.9 + 0.08 * r)
+                uz = 0.02 * s + math.sin(a) * (0.072 + 0.026 * r) * s + (0.012 * s if r == 0 else 0.0)
+                curl(ux, uz, (0.015 - 0.001 * r) * s, back=0.004 + 0.004 * r)
+    if kind in ("comic", "satyr"):  # a beard of curls round the jaw and the chin, a moustache
+        for r, kk in enumerate((0.8, 0.92, 1.03, 1.13)):
+            n = 12 - r
+            for k in range(n):
+                a = math.pi * (1.07 + 0.86 * k / (n - 1))
+                ux, uz = math.cos(a) * rx * kk * 0.97, -0.012 * s + math.sin(a) * 0.118 * s * kk
+                if abs(ux) < mw + 0.008 * s and uz > mz - 0.04 * s:
+                    continue  # the mouth
+                curl(ux, uz, (0.013 + 0.001 * r) * s, back=0.002 + 0.005 * r)
+        for sd in (-1, 1):  # the moustache: two locks over the lip's corners
+            ridge([(sd * 0.008 * s, mz + 0.02 * s), (sd * 0.03 * s, mz + 0.016 * s), (sd * (mw + 0.006 * s), mz + 0.002 * s)],
+                  0.007 * s)
+    if kind == "satyr":  # pointed ears, a wreath of leaves over the bald brow
         for sd in (-1, 1):
             K.blob(b, (x + sd * 0.1 * s, y - 0.004 * s, z + 0.035 * s), (sd * 0.6, 0, 0.8), (-sd * 0.8, 0, 0.6), (0, 1, 0),
                    lambda u, v, w: 1.0 / math.sqrt((u / (0.042 * s)) ** 2 + (v / (0.012 * s)) ** 2 + (w / (0.006 * s)) ** 2),
-                   part, rings=6, segs=8, stage=stage, tint=0.72)
-        K.blob(b, (x, y + 0.012 * s, z - 0.12 * s), (1, 0, 0), (0, 0, 1), (0, 1, 0),
-               lambda u, v, w: 1.0 / math.sqrt((u / (0.06 * s * (0.35 + 0.65 * min(1.0, 1.0 + v)) * (1.0 - 0.75 * max(-v, 0.0)))) ** 2
-                                               + (v / (0.065 * s)) ** 2 + (w / (0.035 * s)) ** 2),
-               "black_paint", rings=8, segs=10, stage=stage + 0.01, tint=0.3)
-
+                   part, rings=6, segs=8, stage=stage, tint=0.78)
+        for k in range(11):
+            a = math.pi * (0.08 + 0.84 * k / 10)
+            ux, uz = math.cos(a) * rx * 0.9, 0.03 * s + math.sin(a) * 0.08 * s
+            c = (x + ux, front(ux, uz) - 0.002 * s, z + uz)
+            K.blob(b, c, (math.cos(a + 1.2), 0, math.sin(a + 1.2)), (-math.sin(a + 1.2), 0, math.cos(a + 1.2)), (0, 1, 0),
+                   lambda u, v, w: 1.0 / math.sqrt((u / (0.016 * s)) ** 2 + (v / (0.009 * s)) ** 2 + (w / (0.005 * s)) ** 2),
+                   part, rings=4, segs=6, stage=stage, tint=0.72)
 
 def hall(b, rng, room):
     """The stage building: a hall on a plinth as high as the stage, its door onto the stage, the roof along x."""
