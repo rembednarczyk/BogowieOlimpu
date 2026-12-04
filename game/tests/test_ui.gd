@@ -806,9 +806,9 @@ func _process(_d: float) -> bool:
 			"inventors' workshop model, far view and ruin: " + iwname)
 		check(game._model_material(iwname).get_shader_parameter("loop_len") == 192, "the block rises in 192 frames: " + iwname)
 	check("inventors_workshop" in game.DOOR_TO_ROAD, "the inventors' workshop's door looks at the road")
-	# The museum (ch. 65): three stories, each with its far view and ruin; the dial turns in 288 frames (12 s); its
+	# The museum (ch. 65): two stories, each with its far view and ruin; the dial turns in 288 frames (12 s); its
 	# door to the road.
-	check(game.BUILDING_STORIES["museum"] == ["ketos", "vases", "trophy"], "the museum's three stories")
+	check(game.BUILDING_STORIES["museum"] == ["ketos", "vases"], "the museum's two stories")
 	for story in game.BUILDING_STORIES["museum"]:
 		var muname: String = "museum_" + story
 		check(game._model(muname) != null and game._model(muname + "_lod1") != null and game._model(muname + "_ruin") != null,

@@ -5895,43 +5895,6 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach"
  },
- "museum_trophy.glb": {
-  "building": "museum",
-  "footprint": [
-   6,
-   6
-  ],
-  "lod": 0,
-  "source": "tools/blender/models.py",
-  "author": "Bogowie Olimpu (model ze skryptu)",
-  "license": "własny (R-017)",
-  "note": "muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach; historia: trofeum: dębowy słup w pancerzu z brązu, z hełmem korynckim pod czarnym grzebieniem, tarczą hoplity z trójzębem i włócznią, na kamiennej podstawie"
- },
- "museum_trophy_lod1.glb": {
-  "building": "museum",
-  "footprint": [
-   6,
-   6
-  ],
-  "lod": 1,
-  "source": "tools/blender/models.py",
-  "author": "Bogowie Olimpu (model ze skryptu)",
-  "license": "własny (R-017)",
-  "note": "muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach; historia: trofeum: dębowy słup w pancerzu z brązu, z hełmem korynckim pod czarnym grzebieniem, tarczą hoplity z trójzębem i włócznią, na kamiennej podstawie"
- },
- "museum_trophy_ruin.glb": {
-  "building": "museum",
-  "ruin": true,
-  "footprint": [
-   6,
-   6
-  ],
-  "lod": 0,
-  "source": "tools/blender/bo_collapse.py",
-  "author": "Bogowie Olimpu (model ze skryptu)",
-  "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach; historia: trofeum: dębowy słup w pancerzu z brązu, z hełmem korynckim pod czarnym grzebieniem, tarczą hoplity z trójzębem i włócznią, na kamiennej podstawie"
- },
  "museum_vases.glb": {
   "building": "museum",
   "footprint": [

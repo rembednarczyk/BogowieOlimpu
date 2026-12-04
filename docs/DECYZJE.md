@@ -739,3 +739,7 @@ Właściciel: „popraw Detale architektoniczne. Budynek otoczony jest rzędem m
 ### 2026-12-04: Muzeum, trofeum poprawione
 
 Właściciel: „Popraw lub zmień historię trofeum”. Poprawione zamiast zmienione: trofeum (tropaion) pasuje do muzeum jako dar ze zwycięstwa, a słabe były kształty. Pancerz z elipsoidy (czytał się jak kula) zastąpiony pancerzem dzwonowym z ramionami, talią i mięśniami; hełm z misy z pudełkami na policzkach zastąpiony hełmem korynckim; tarcza przesunięta, żeby nie wchodziła w pancerz, z czarnym trójzębem zamiast czerwonego guza; włócznia oparta o koniec poprzeczki. Nagolenniki próbowane i usunięte (z kamery wyglądały jak drewniane kołki). STYL-BUDOWLI rozdz. 65 pkt 9.
+
+### 2026-12-04: Muzeum bez trofeum
+
+Właściciel: „Pozbywamy się wariantu trofeum i robimy kolejny budynek”. Historia `trophy` usunięta (kod, modele, gra, testy, zrzut, podgląd); muzeum ma dwie historie: kości potwora morskiego i kolekcję waz. STYL-BUDOWLI rozdz. 65 pkt 9.

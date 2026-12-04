@@ -66,8 +66,7 @@ PIER = (DIAL[0] - 0.3, DIAL[1] - 0.35, DIAL[0] + 0.3, DIAL[1] + 0.05, 1.0)
 POOL = (3.2, 10.65, 4.75, 11.85)
 PERIOD = 12.0
 STORIES = {"ketos": "kości potwora morskiego: łuk z dwóch kości szczęki nad marmurową podstawą z czterema kręgami i napisem ΚΗΤΟΣ",
-           "vases": "kolekcja waz: dwustopniowa marmurowa ława z malowanymi amforami, hydrią, kraterem, czarą i lekytem",
-           "trophy": "trofeum: dębowy słup w pancerzu z brązu, z hełmem korynckim pod czarnym grzebieniem, tarczą hoplity z trójzębem i włócznią, na kamiennej podstawie"}
+           "vases": "kolekcja waz: dwustopniowa marmurowa ława z malowanymi amforami, hydrią, kraterem, czarą i lekytem"}
 
 
 def _T(pts):
@@ -499,10 +498,8 @@ def story(b, rng, name):
     """In the south-east corner (x 8.7-11.2, y 9.6-11.7), on the grass, in sight of the camera."""
     if name == "ketos":
         ketos(b, rng)
-    elif name == "vases":
-        vases(b, rng)
     else:
-        trophy(b, rng)
+        vases(b, rng)
 
 
 def _pot(b, x, y, z, prof, body, tint, bands=(), handles=(), sides=16):
@@ -616,114 +613,6 @@ def vases(b, rng):
     b.prop("lekythos", t(lx - 0.08), t(yf - 0.08), t(h1), t(lx + 0.08), t(yf + 0.08), t(h1 + 0.32))
     _pot(b, lx, yf, h1, lek, "orange_clay", 0.4, bands=[(0.02, 0.2, "black_glaze")],
          handles=[((0.0, 0.0, 0.28), (0.035, 0.0, 0.27), (0.04, 0.0, 0.225))], sides=sd)
-
-
-def _torso(h, waist, chest, hem, depth):
-    """A bell cuirass as a surface of directions (bo_sculpt.blob): a flattened tube `h` m from its middle to the
-    shoulders and to the hem, its half-width `chest` at the shoulders, `waist` a third of the way down, flaring to
-    `hem` at the hem; `depth` its depth over its width; flat on top and at the hem (a super-ellipse, power 4), the
-    two breasts and the belly's arch raised on its front (+z of the frame)."""
-    import bo_sculpt as K
-
-    def half_width(v):  # v from -1 (the hem) to 1 (the shoulders)
-        if v >= -0.35:
-            k = (v + 0.35) / 1.35
-            return waist + (chest - waist) * (3 * k * k - 2 * k ** 3)
-        k = (-0.35 - v) / 0.65
-        return waist + (hem - waist) * k * k
-
-    def rfn(x, y, z):
-        r = 0.25
-        for _ in range(8):  # the half-width depends on the height the point reaches: settle it
-            a = half_width(max(-1.0, min(1.0, r * y / h)))
-            side = math.sqrt((x / a) ** 2 + (z / (a * depth)) ** 2)
-            r = (side ** 4 + (abs(y) / h) ** 4) ** -0.25
-        if z > 0:  # the muscles chased in the bronze
-            r += 0.016 * (K.bump3(x, y, z, 0.42, 0.4, 0.8, 0.06, 0.04, 0.2) + K.bump3(x, y, z, -0.42, 0.4, 0.8, 0.06, 0.04, 0.2))
-            r += 0.008 * K.bump3(x, y, z, 0.0, -0.3, 0.95, 0.08, 0.1, 0.2)
-        return r
-    return rfn
-
-
-def trophy(b, rng):
-    """A trophy as raised on a battlefield and kept in the sanctuary: on a stone base an oak post with a crossbar at
-    the shoulders; on it a bell cuirass of bronze with its chest and belly chased, the leather strips (pteryges) of
-    its skirt below; on the post's top a Corinthian helmet (its face closed but for the eyes and the long slot of the
-    mouth) under a tall black crest from front to back; on the bar's west arm a hoplite's shield, its bowl to the
-    south with a broad rim and a black trident painted on it; a spear leaning on the bar's east arm, its butt on the
-    ground."""
-    import bo_corral as C
-    import bo_sculpt as K
-    det = b.detail
-    side, up, fwd = (1, 0, 0), (0, 0, 1), (0, 1, 0)
-    tx, ty = 10.0, 10.25
-    b.solid("trophy base", t(tx - 0.4), t(ty - 0.35), 0, t(tx + 0.4), t(ty + 0.35), t(0.25))
-    b.cbox(t(tx - 0.4), t(ty - 0.35), 0, t(0.8), t(0.7), t(0.25), t(0.015), "stone", stage=0.6, tint=0.5)
-    b.prop("trophy", t(tx - 0.95), t(ty - 0.25), t(0.25), t(tx + 0.82), t(ty + 0.3), t(2.5))
-    b.box(t(tx - 0.045), t(ty - 0.045), t(0.25), t(0.09), t(0.09), t(1.8), "wood", stage=0.88, tint=0.45)  # the post
-    bar_z = 1.52
-    b.box(t(tx - 0.8), t(ty - 0.04), t(bar_z), t(1.55), t(0.08), t(0.08), "wood", stage=0.88, tint=0.5)  # the crossbar
-    # The cuirass: its shoulders just under the bar, its hem at 1.0 m.
-    cz, ch = 1.27, 0.26
-    K.blob(b, (tx, ty + 0.005, cz), side, up, fwd, _torso(ch, 0.17, 0.21, 0.195, 0.62), "bronze",
-           rings=16 if det else 6, segs=20 if det else 8, stage=0.9, tint=0.6)
-    if det:
-        # the rolled edges at the neck and at the hem, and the shoulder guards over the bar
-        for zz, rr in ((cz + ch - 0.02, 0.07), (cz - ch + 0.015, None)):
-            if rr:
-                ring = [(tx + rr * math.cos(2 * math.pi * i / 16), ty + 0.005 + 0.75 * rr * math.sin(2 * math.pi * i / 16), zz)
-                        for i in range(17)]
-                b.tube_path(_T(ring), t(0.012), "bronze", sides=5, stage=0.91, tint=0.75, caps=False)
-        for sgn in (-1, 1):
-            b.obox(_T([(tx + sgn * 0.14, ty + 0.005, cz + ch - 0.005)])[0], (t(0.06), 0, t(-sgn * 0.012)), (0, t(0.1), 0),
-                   (t(0.004), 0, t(0.018)), "bronze", stage=0.91, tint=0.7)
-    for k in range(9 if det else 5):  # the pteryges: leather strips round the front and sides below the hem
-        a = math.radians(-80 + 160 * k / (8 if det else 4))
-        px, py = tx + 0.19 * math.sin(a), ty + 0.005 + 0.12 * math.cos(a)
-        b.obox(_T([(px, py, cz - ch - 0.08)])[0], (t(0.026 * math.cos(a)), t(-0.026 * math.sin(a)), 0),
-               (t(0.008 * math.sin(a)), t(0.008 * math.cos(a)), 0), (0, 0, t(0.09)), "dark_wood", stage=0.9, tint=0.35 + 0.05 * (k % 2))
-    # The Corinthian helmet on the post's top, its face to the south.
-    hz = 1.8
-    prof = [(0.112, 0.0), (0.118, 0.06), (0.128, 0.15), (0.13, 0.22), (0.118, 0.29), (0.085, 0.34), (0.04, 0.37), (0.0, 0.375)]
-    b.lathe(t(tx), t(ty), t(hz), [(t(r), t(h)) for r, h in prof], "bronze", sides=20 if det else 8, stage=0.92, tint=0.62,
-            smooth=det)
-    if det:
-        fy = ty + 0.118  # the face's surface at the eyes and the mouth
-        for sgn in (-1, 1):  # the almond eyes
-            b.obox(_T([(tx + sgn * 0.045, fy + 0.012, hz + 0.19)])[0], (t(0.03), t(-sgn * 0.006), t(sgn * 0.004)),
-                   (0, t(0.012), 0), (0, 0, t(0.013)), "black_paint", stage=0.93)
-        b.box(t(tx - 0.016), t(fy - 0.01), t(hz), t(0.032), t(0.02), t(0.18), "black_paint", stage=0.93)  # the mouth's slot
-        b.box(t(tx - 0.012), t(fy + 0.004), t(hz + 0.175), t(0.024), t(0.012), t(0.025), "bronze", stage=0.93, tint=0.7)  # nose guard
-    b.box(t(tx - 0.012), t(ty - 0.1), t(hz + 0.36), t(0.024), t(0.2), t(0.05), "bronze", stage=0.93, tint=0.5)  # the crest's holder
-    n = 12 if det else 5
-    crest = [(tx, ty + 0.17 - 0.42 * i / n, hz + 0.43 + 0.08 * math.sin(math.pi * i / n) - 0.06 * i / n) for i in range(n + 1)]
-    for i in range(n):
-        p0, p1 = crest[i], crest[i + 1]
-        b.obox(_T([((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, (p0[2] + p1[2]) / 2 - 0.02)])[0], (0, t((p1[1] - p0[1]) / 2 + 0.006), 0),
-               (t(0.025), 0, 0), (0, 0, t(0.065)), "black_cloth", stage=0.94, tint=0.4)
-    # The hoplite's shield on the west arm, hung from the bar by a strap: a shallow bronze bowl to the south with a
-    # broad flat rim, a black trident painted in the middle.
-    sx, sz, sr = tx - 0.53, 1.17, 0.31
-    K.revolve(b, (sx, ty + 0.05, sz), (0.0, 1.0, 0.0),
-              [(sr, 0.0), (sr + 0.01, 0.015), (sr - 0.005, 0.03), (sr - 0.05, 0.03), (sr - 0.12, 0.07), (sr - 0.22, 0.09), (0.0, 0.095)],
-              "bronze", sides=28 if det else 10, stage=0.93, tint=0.55)
-    b.box(t(sx - 0.025), t(ty + 0.0), t(sz + sr - 0.02), t(0.05), t(0.05), t(bar_z - sz - sr + 0.04), "dark_wood", stage=0.93)  # the strap
-    if det:
-        fy = ty + 0.05 + 0.088  # the bowl's face where the trident lies
-        b.box(t(sx - 0.009), t(fy), t(sz - 0.15), t(0.018), t(0.012), t(0.26), "black_paint", stage=0.94)  # the shaft
-        b.box(t(sx - 0.08), t(fy - 0.004), t(sz + 0.07), t(0.16), t(0.012), t(0.018), "black_paint", stage=0.94)  # the bar of the head
-        for dx in (-0.075, 0.0, 0.075):  # its three prongs
-            b.box(t(sx + dx - 0.008), t(fy - (0.004 if dx else 0.0)), t(sz + 0.085), t(0.016), t(0.012), t(0.08), "black_paint", stage=0.94)
-    # The spear leaning on the east arm's end, its head over the bar, its butt on the ground to the south-east.
-    touch = (tx + 0.7, ty + 0.04 + 0.018, bar_z + 0.08)
-    foot = (tx + 0.78, ty + 0.27, 0.02)
-    d = [touch[i] - foot[i] for i in range(3)]
-    n_ = math.sqrt(sum(v * v for v in d))
-    d = [v / n_ for v in d]
-    top = tuple(foot[i] + d[i] * 2.15 for i in range(3))
-    C.limb(b, [foot, top], [0.018, 0.016], "wood", tint=0.55, fine=det)
-    tip = tuple(top[i] + d[i] * 0.2 for i in range(3))
-    C.limb(b, [top, tip], [0.03, 0.004], "bronze", tint=0.7, fine=det)
 
 
 def build(b, rng, story_name, room):

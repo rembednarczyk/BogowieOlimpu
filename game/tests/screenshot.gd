@@ -511,10 +511,10 @@ func _build_view() -> void:
 			node.cam_target = Vector3(7.0, 0, 46.0)
 			node.cam.size = 14.0
 			node._place_camera()
-	elif build_view == 64:  # museums (tools/blender/bo_museum.py, docs/STYL-BUDOWLI.md ch. 65): the three stories with the
-		# dial at three moments of its turn, their far views and ruins
+	elif build_view == 64:  # museums (tools/blender/bo_museum.py, docs/STYL-BUDOWLI.md ch. 65): the two stories with the
+		# dial at two moments of its turn, their far views and ruins
 		node.ui.visible = false
-		var mstories := ["ketos", "vases", "trophy"]
+		var mstories := ["ketos", "vases"]
 		for i in mstories.size():
 			for row in 3:
 				var mname: String = "museum_" + mstories[i] + ["", "_lod1", "_ruin"][row]
@@ -526,7 +526,7 @@ func _build_view() -> void:
 				node._set_look(mm, {"age_days": 40, "type": "museum", "workers": 50})
 				mm.set_instance_shader_parameter("loop_at", [0.5, 4.0, 8.0][i])
 		if zoom == 0.0:
-			node.cam_target = Vector3(10.5, 0, 39.5)
+			node.cam_target = Vector3(7.5, 0, 39.5)
 			node.cam.size = 22.0
 			node._place_camera()
 	elif build_view == 63:  # inventors' workshops (tools/blender/bo_inventors.py, docs/STYL-BUDOWLI.md ch. 64): the three
