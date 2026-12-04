@@ -715,3 +715,7 @@ Właściciel: „popraw osadzenie śruby wodnej w wiadrze”, „animuj wodę wy
 ### 2026-12-04: Warsztat wynalazców
 
 Właściciel: „Ok, następny budynek”. Następny w wierszu nauki `ASSETY.md` jest Inventors' Workshop (Atlantyda, 3×3, 12 pracowników, szkoli wynalazców dla laboratorium). Model według rozdz. 64 STYL-BUDOWLI: marmurowa sala, otwarta szopa z ławą uczniów, kozioł z bloczkiem i kołowrotem podnoszący marmurowy blok w pętli pracy (8 s), historie pompa Ktesibiosa ze strugą wody do kadzi, świątynka automatów Herona, drogomierz. Wzorzec: maszyny inżynierów Aleksandrii i Witruwiusza, wiedza ogólna; kształty nasze (R-002). Gra: kontrola „budynek bez modelu zostaje bryłą” w `test_ui.gd` używa teraz muzeum.
+
+### 2026-12-04: Warsztat wynalazców, wersja szalona
+
+Właściciel: „proponuję przerobić warsztat wynalazców na coś bardziej szalonego - ten budynek w oryginalnej grze był zakręcony”. Kozioł z blokiem marmuru zastąpiony maszyną napędzaną jednym kołem wiatrowym na wieży: wał w dół wieży, wał poprzeczny do skrzydeł Dedala machających na kołysce, koła zębate na froncie sali, gołąb Archytasa latający po drucie do masztu i z powrotem. Wzorzec: Heron, Dedal, Archytas, wiedza ogólna; kształty nasze (R-002). Historie bez zmian. STYL-BUDOWLI rozdz. 64.

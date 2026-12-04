@@ -512,7 +512,7 @@ func _build_view() -> void:
 			node.cam.size = 14.0
 			node._place_camera()
 	elif build_view == 63:  # inventors' workshops (tools/blender/bo_inventors.py, docs/STYL-BUDOWLI.md ch. 64): the three
-		# stories at work (the block on the ground, rising and held high), their far views and ruins
+		# stories at work (the wind wheel, the wings and the dove at three moments), their far views and ruins
 		node.ui.visible = false
 		var istories := ["pump", "automaton", "hodometer"]
 		for i in istories.size():
@@ -524,7 +524,7 @@ func _build_view() -> void:
 				im.position = Vector3(1 + i * 5.0, 0, 35 + row * 5.0)
 				node.add_child(im)
 				node._set_look(im, {"age_days": 40, "type": "inventors_workshop", "workers": 9})
-				im.set_instance_shader_parameter("loop_at", [0.2, 1.8, 4.0][i])
+				im.set_instance_shader_parameter("loop_at", [0.4, 1.9, 3.3][i])
 		if zoom == 0.0:
 			node.cam_target = Vector3(8.0, 0, 43.0)
 			node.cam.size = 16.0

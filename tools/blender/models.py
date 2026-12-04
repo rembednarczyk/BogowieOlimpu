@@ -1743,7 +1743,7 @@ for _story, _note in _LA.STORIES.items():
 import bo_inventors as _IW
 
 
-@model("inventors_workshop", "inventors_workshop", "warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie, stojak narzędzi na froncie; na zachód od dziedzińca otwarta szopa na czterech kolumnach atlantydzkich z ławą uczniów (koła zębate, świder łukowy, młotek); na wschód od ścieżki kozioł z dwóch dębowych nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy blok (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz")
+@model("inventors_workshop", "inventors_workshop", "warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką i wieża z płaskim tarasem w północno-wschodnim narożniku; na tarasie koło wiatrowe Herona z żaglami z białego i błękitnego lnu, zwrócone do kamery; jego wał biegnie w dół wieży, wał poprzeczny do kołyski, na której machają lniane skrzydła Dedala; dwa brązowe koła zębate na froncie sali; brązowy gołąb Archytasa lata po drucie od wieży do masztu (wszystko w pętli pracy); otwarta szopa z ławą uczniów, dziedziniec z marmuru i turkusowego kamienia, cyprys, laur, bluszcz")
 def inventors_workshop(b, rng, story=None):
     _IW.build(b, rng, story or "pump", _room)
 

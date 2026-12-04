@@ -3,16 +3,17 @@
 Mechanics unchanged (data/buildings.json, data/building_stats.json): an Atlantean building, 3x3 by a road, 12
 workers, a risk of fire (B 8 to O 20), no risk of falling down, no appeal; it trains inventors, who walk to a
 laboratory joined to it by road. Pattern (S-008, eZeus, analysis only): one image of the building and a work
-overlay. Our own (common knowledge, no shapes taken): the apprentices of the Alexandrian engineers learnt on
-machines: shear legs with a pulley and a windlass lifting a block (Vitruvius' hoisting machines), Ctesibius' force
-pump throwing a jet of water, Hero's little temple of automata, the hodometer cart that counts the miles. Atlantis
-(ch. 6): marble, sea turquoise tiles, orichalc, waves, water by the building.
+overlay; the owner (2026-12-04): "przerobić warsztat wynalazców na coś bardziej szalonego - ten budynek w
+oryginalnej grze był zakręcony". Our own (common knowledge, no shapes taken): Hero's wind wheel (the anemourion that
+worked an organ), Daedalus' wings, Archytas' flying dove, gear trains of the Alexandrian engineers: one wind wheel
+driving everything at once, as an inventor's folly. Atlantis (ch. 6): marble, sea turquoise tiles, orichalc, waves.
 
 The workshop (6 x 6 m, x east, y south, the camera from the south-east): a hall of marble ashlar along the north
-under turquoise tiles, its ridge east-west, a shell of orichalc in its east gable, a rack of tools on its front.
-West of the court an open shed on four Atlantean columns with the apprentices' bench; east of the path the shear
-legs: a windlass between them winds the rope over the pulley and lifts a marble block and lets it down again (the
-work loop). The story in the south-east corner, a cypress in the south-west.
+under turquoise tiles; in the north-east corner a narrow tower with a wind wheel of six linen sails on its south face.
+The wheel turns a crown gear, the crown gear a shaft running down the tower, the shaft a line shaft running south
+over trestles to a scotch yoke under a pair of linen wings on a cradle: the wings flap. From an arm on the tower a
+bronze wire runs to a mast in the south-west; a bronze dove flies along it and back. West of the court an open shed
+with the apprentices' bench; the story in the south-east corner, a cypress in the south-west.
 """
 import math
 import random
@@ -28,13 +29,14 @@ from bo_asset import makes
 from bo_detail import t
 
 BASE = 0.3
-HALL = (0.3, 0.3, 5.4, 1.9)
+HALL = (0.3, 0.3, 3.8, 1.9)
 THICK = 0.34
 WALL_H = 2.8
 TOP = BASE + WALL_H
 RISE = 0.6
 OVER = 0.32
 DOOR_W, DOOR_H = 1.0, 2.0
+DOOR_X = 2.5
 HY = HALL[1] + HALL[3]  # 2.2
 PATH = (2.7, 3.3)
 PAVE = 0.14
@@ -45,14 +47,33 @@ SHED_YS = (3.1, 4.35)
 SHED_BEAM = (1.95, 2.18)
 SHED_ROOF = (0.36, 2.86, 1.53, 1.78)  # x, y, w, d
 BENCH = (0.78, 3.15, 1.42, 4.3)
-# The shear legs: feet north of the block, the apex over it; the windlass between the legs.
-CRANE = (4.7, 3.75)
-APEX_Z = 2.5
-FEET = ((4.15, 3.25), (5.25, 3.25))
-DRUM_Z = 0.75
-BLOCK = (0.5, 0.4, 0.32)  # w, d, h
-LIFT = 0.85
-DRUM_R = 0.06
+# The tower: flat-topped, a terrace with a parapet; on its south edge the head of the wind wheel, the wheel facing
+# the camera (its axle pointing south-east), a shaft from the head down the tower's south face.
+TOWER = (4.7, 0.35, 1.2, 1.2)
+TOWER_H = 4.4
+TERRACE = BASE + TOWER_H + 0.15  # the top of its roof slab
+AX = 5.15  # the x of the drive: head, shaft, line shaft, wings
+HEAD = (5.15, 1.7, 6.1)  # the head on the terrace's south edge (x, y, z of the axle)
+AXLE = 0.26  # from the head to the hub along the axle
+WHEEL_R = 0.9
+SHAFT_Y = 1.75
+SHAFT_Z = (0.95, 5.95)
+LINE_Z = 0.8
+LINE_Y = (1.9, 3.63)
+CRANK = 0.09
+# The hall's wall gears (axis along y, on its front between the window and the door).
+GEAR_BIG = (1.95, 1.95, 0.42, 18)  # x, z, r, teeth
+GEAR_SMALL = (1.95, 2.6, 0.21, 9)
+# The wings: two cradles of posts (x AX -+ 0.15) at y 3.45 and 3.75, hinges at z 1.6, the push rod between them.
+HINGE_Z = 1.6
+HINGES = (3.45, 3.75)
+STUB = 0.15
+SPAN = 0.85
+RIG_Y = (3.3, 3.9)  # the cradle's box
+# The dove's wire: from the tower's arm to a mast.
+WIRE_A = (4.62, 1.9, 3.75)
+WIRE_B = (2.35, 5.55, 2.45)
+DOVE_U = (0.2, 0.72)
 PERIOD = 8.0
 STORIES = {"pump": "pompa: tłocznia Ktesibiosa, dwa brązowe cylindry, wahacz i dysza, strumień wody do kadzi",
            "automaton": "automat: świątynka z otwartymi drzwiami na marmurowym postumencie, figurka z orichalku, ołtarzyk",
@@ -67,11 +88,9 @@ def hall(b, rng, room):
     x, y, w, d = HALL
     D.footing(b, x - 0.05, y - 0.05, w + 0.1, d + 0.1, h=BASE, rng=rng)
     room(b, rng, x, y, w, d, BASE, WALL_H, thick=THICK, part="marble", block=(0.5, 0.28),
-         doors=[("s", (w - DOOR_W) / 2, DOOR_W, DOOR_H)],
-         windows=[("s", 1.4, 0.4, 1.0, 0.8), ("s", w - 1.4 - 0.4, 0.4, 1.0, 0.8),
-                  ("e", "mid", 0.4, 1.2, 0.6), ("w", "mid", 0.4, 1.2, 0.6)], wreath=True, ornate=True)
-    dx0 = x + (w - DOOR_W) / 2
-    dx1 = dx0 + DOOR_W
+         doors=[("s", DOOR_X - x, DOOR_W, DOOR_H)],
+         windows=[("s", 0.6, 0.4, 1.0, 0.8), ("w", "mid", 0.4, 1.2, 0.6)], wreath=True, ornate=True)
+    dx0, dx1 = DOOR_X, DOOR_X + DOOR_W
     for jx in (dx0 - 0.06, dx1):
         b.cbox(t(jx), t(HY), t(BASE), t(0.06), t(0.03), t(DOOR_H), t(0.006), "orichalc", stage=0.85, tint=0.55)
     b.cbox(t(dx0 - 0.09), t(HY), t(BASE + DOOR_H), t(DOOR_W + 0.18), t(0.035), t(0.07), t(0.006), "orichalc", stage=0.85,
@@ -82,9 +101,310 @@ def hall(b, rng, room):
                tint=0.5 if dy > 0.2 else 0.62)
     D.tiled_roof(b, x, y, w, d, TOP, RISE, rng, along_x=True, overhang=OVER, antefix=True, tiles="roof_turquoise",
                  gable="marble")
-    RF.shell_fan(b, x + w, y + d / 2, TOP + 0.08, 0.32, normal=(1, 0), stage=0.88, ribs=9 if b.detail else 5)
-    UN.waves(b, (x + w, y + 0.2), d - 0.4, "y", (1, 0), BASE + 2.05)
-    UN.waves(b, (dx1 + 0.25, HY), 0.95, "x", (0, 1), BASE + 2.25)
+
+
+def tower(b, rng, room):
+    """The wind tower: marble ashlar on its own footing, narrow windows, a flat roof: a marble slab, a parapet with a
+    gap on the south edge for the wind wheel's head; an orichalc shell and waves on its east face."""
+    x, y, w, d = TOWER
+    D.footing(b, x - 0.05, y - 0.05, w + 0.1, d + 0.1, h=BASE, rng=rng)
+    room(b, rng, x, y, w, d, BASE, TOWER_H, thick=0.3, part="marble", block=(0.5, 0.28), doors=[],
+         windows=[("s", 0.3, 0.25, 2.2, 0.55), ("e", "mid", 0.35, 0.9, 0.7), ("e", "mid", 0.35, 2.7, 0.6)],
+         wreath=False, ornate=True)
+    top = BASE + TOWER_H
+    x0, x1, y0, y1 = x - 0.05, x + w + 0.05, y - 0.03, y + d + 0.03
+    b.solid("tower roof", t(x0), t(y0), t(top), t(x1), t(y1), t(TERRACE), block="tower")
+    b.cbox(t(x0), t(y0), t(top), t(x1 - x0), t(y1 - y0), t(TERRACE - top), t(0.012), "marble", stage=0.8, tint=0.6)
+    ph = 0.26
+    runs = [(x0, y0, x1, y0 + 0.12), (x0, y0 + 0.12, x0 + 0.12, y1), (x1 - 0.12, y0 + 0.12, x1, y1),
+            (x0 + 0.12, y1 - 0.12, AX - 0.17, y1), (AX + 0.17, y1 - 0.12, x1 - 0.12, y1)]
+    for a0, b0, a1, b1 in runs:
+        b.solid("parapet", t(a0), t(b0), t(TERRACE), t(a1), t(b1), t(TERRACE + ph), block="tower")
+        b.cbox(t(a0), t(b0), t(TERRACE), t(a1 - a0), t(b1 - b0), t(ph), t(0.01), "marble", stage=0.82, tint=0.55)
+    RF.shell_fan(b, x + w, y + d / 2, top - 0.5, 0.26, normal=(1, 0), stage=0.88, ribs=9 if b.detail else 5)
+    UN.waves(b, (x + w, y + 0.15), d - 0.3, "y", (1, 0), top - 0.85)
+
+
+def _y_disc(b, x, y0, y1, z, r, part, sides, stage, tint=0.5):
+    """A disc or a short drum with its axis along y."""
+    b.tube_path(_T([(x, y0, z), (x, y1, z)]), t(r), part, sides=sides, stage=stage, tint=tint)
+
+
+def _teeth_y(b, x, y, z, r, n, width, tooth=0.04):
+    for k in range(n):
+        a = 2 * math.pi * k / n
+        c, s = math.cos(a), math.sin(a)
+        b.obox((t(x + c * r), t(y), t(z + s * r)), (t(c * tooth / 2), 0.0, t(s * tooth / 2)),
+               (0.0, t(width / 2), 0.0), (t(-s * 0.016), 0.0, t(c * 0.016)), "bronze", stage=0.93, tint=0.5)
+
+
+def _teeth_z(b, x, y, z, r, n, height, tooth=0.04):
+    for k in range(n):
+        a = 2 * math.pi * k / n
+        c, s = math.cos(a), math.sin(a)
+        b.obox((t(x + c * r), t(y + s * r), t(z + height / 2)), (t(c * tooth / 2), t(s * tooth / 2), 0.0),
+               (t(-s * 0.016), t(c * 0.016), 0.0), (0.0, 0.0, t(height / 2)), "bronze", stage=0.93, tint=0.5)
+
+
+def _hub():
+    h = (math.sqrt(0.5), math.sqrt(0.5), 0.0)  # the axle, pointing south-east at the camera
+    return tuple(HEAD[k] + AXLE * h[k] for k in range(3)), h
+
+
+@makes("cloth")
+def wind_works(b, rng):
+    """Hero's wind wheel and the drive: on the terrace's south edge a bronze head on two oak legs; from it an oak
+    axle pointing south-east with a bronze crown gear and a bronze hub, eight oak spars with sails of white and sky
+    blue linen and a rim (group 1); a bronze shaft from the head down the tower's south face in bronze straps, a gear
+    at its foot (group 2); a line shaft south over two trestles, its gear under the foot gear and a crank disc at its
+    end (group 3)."""
+    det = b.detail
+    hub, h = _hub()
+    e1 = (h[1], -h[0], 0.0)
+    ext = WHEEL_R * abs(e1[0]) + 0.03
+    b.prop("wind wheel", t(hub[0] - ext), t(min(hub[1] - WHEEL_R * abs(e1[1]), HEAD[1] - 0.1) - 0.03), t(hub[2] - WHEEL_R - 0.03),
+           t(hub[0] + ext), t(hub[1] + WHEEL_R * abs(e1[1]) + 0.05), t(hub[2] + WHEEL_R + 0.03))
+    zlow = hub[2] - WHEEL_R - 0.03
+    b.prop("wheel head", t(AX - 0.17), t(1.4), t(TERRACE), t(AX + 0.17), t(1.95), t(zlow))
+    hx, hy, hz = HEAD
+    for lx in (hx - 0.1, hx + 0.1):  # the head's legs
+        b.tube_path(_T([(lx, 1.45, TERRACE), (lx, hy - 0.05, hz - 0.15)]), t(0.03), "wood", sides=6 if det else 4, stage=0.86, tint=0.45)
+    b.cbox(t(hx - 0.12), t(hy - 0.1), t(hz - 0.15), t(0.24), t(0.2), t(0.3), t(0.01), "bronze", stage=0.88, tint=0.5)
+    b.loop = 1 if det else None
+
+    def at(r, a, off=0.0):
+        c, s_ = math.cos(a), math.sin(a)
+        return (hub[0] + r * c * e1[0] + off * h[0], hub[1] + r * c * e1[1] + off * h[1], hub[2] + r * s_)
+    b.tube_path(_T([(hx + 0.08 * h[0], hy + 0.08 * h[1], hz), (hub[0] + 0.06 * h[0], hub[1] + 0.06 * h[1], hub[2])]), t(0.04),
+                "wood", sides=10 if det else 6, stage=0.9, tint=0.45)
+    c0 = (hx + 0.16 * h[0], hy + 0.16 * h[1], hz)
+    b.tube_path(_T([(c0[0] - 0.02 * h[0], c0[1] - 0.02 * h[1], hz), (c0[0] + 0.02 * h[0], c0[1] + 0.02 * h[1], hz)]), t(0.16),
+                "bronze", sides=18 if det else 8, stage=0.91)  # the crown gear
+    b.tube_path(_T([(hub[0] - 0.04 * h[0], hub[1] - 0.04 * h[1], hub[2]), (hub[0] + 0.04 * h[0], hub[1] + 0.04 * h[1], hub[2])]),
+                t(0.12), "bronze", sides=14 if det else 6, stage=0.92, tint=0.55)
+    n = 8
+    for k in range(n):
+        a = 2 * math.pi * k / n + 0.15
+        b.tube_path(_T([at(0.1, a), at(WHEEL_R, a)]), t(0.02), "wood", sides=6 if det else 4, stage=0.92, tint=0.5)
+        r0, r1, wd = 0.2, WHEEL_R - 0.05, 0.26
+        mid = (r0 + r1) / 2
+        d = (math.cos(a) * e1[0], math.cos(a) * e1[1], math.sin(a))
+        q = (-math.sin(a) * e1[0], -math.sin(a) * e1[1], math.cos(a))
+        cc = at(mid, a, 0.02)
+        cc = tuple(cc[i] + q[i] * wd / 2 for i in range(3))
+        b.obox(tuple(t(v) for v in cc), tuple(t(d[i] * (r1 - r0) / 2) for i in range(3)),
+               tuple(t(q[i] * wd / 2 + h[i] * 0.04) for i in range(3)), tuple(t(h[i] * 0.002) for i in range(3)),
+               "linen" if k % 2 == 0 else "sky_cloth", stage=0.95, tint=0.5)
+    if det:
+        ring = [at(WHEEL_R - 0.01, 2 * math.pi * i / 40) for i in range(41)]
+        b.tube_path(_T(ring), t(0.014), "wood", sides=5, stage=0.93, tint=0.4, caps=False)
+    b.loop = 2 if det else None
+    b.tube_path(_T([(AX, SHAFT_Y, SHAFT_Z[0]), (AX, SHAFT_Y, SHAFT_Z[1])]), t(0.025), "bronze", sides=8 if det else 4,
+                stage=0.9, tint=0.5)
+    b.lathe(t(AX), t(SHAFT_Y), t(SHAFT_Z[0]), [(t(0.12), 0), (t(0.12), t(0.03)), (t(0.0), t(0.03))], "bronze",
+            sides=16 if det else 6, stage=0.92)
+    if det:
+        _teeth_z(b, AX, SHAFT_Y, SHAFT_Z[0], 0.12, 14, 0.03)
+    b.loop = None
+    for zz in (1.7, 2.7, 3.7, 4.5):  # the straps holding the shaft to the wall
+        b.box(t(AX - 0.02), t(TOWER[1] + TOWER[3]), t(zz), t(0.04), t(SHAFT_Y - 0.03 - TOWER[1] - TOWER[3]), t(0.03), "bronze",
+              stage=0.9, tint=0.4)
+        if det:
+            b.lathe(t(AX), t(SHAFT_Y), t(zz), [(t(0.045), 0), (t(0.045), t(0.03)), (t(0.03), t(0.03)), (t(0.03), 0)], "bronze",
+                    sides=10, stage=0.9, tint=0.4)
+    b.prop("tower drive", t(AX - 0.15), t(TOWER[1] + TOWER[3] + 0.03), t(SHAFT_Z[0] - 0.01), t(AX + 0.15), t(LINE_Y[0]), t(TERRACE))
+    b.prop("line shaft", t(AX - 0.16), t(LINE_Y[0]), t(PAVE), t(AX + 0.16), t(RIG_Y[0]), t(LINE_Z + 0.16))
+    for ty in (2.35, 3.0):  # oak trestles on the paving
+        for s in (-1, 1):
+            b.tube_path(_T([(AX + s * 0.14, ty, PAVE), (AX + s * 0.02, ty, LINE_Z - 0.03)]), t(0.022), "wood",
+                        sides=6 if det else 4, stage=0.85, tint=0.45)
+        b.box(t(AX - 0.06), t(ty - 0.04), t(LINE_Z - 0.06), t(0.12), t(0.08), t(0.03), "wood", stage=0.86, tint=0.4)
+    b.loop = 3 if det else None
+    b.tube_path(_T([(AX, LINE_Y[0], LINE_Z), (AX, LINE_Y[1] - 0.03, LINE_Z)]), t(0.025), "bronze", sides=8 if det else 4,
+                stage=0.9, tint=0.55)
+    _y_disc(b, AX, LINE_Y[0], LINE_Y[0] + 0.03, LINE_Z, 0.12, "bronze", 16 if det else 6, 0.92)
+    _y_disc(b, AX, LINE_Y[1] - 0.06, LINE_Y[1] - 0.03, LINE_Z, 0.12, "bronze", 14 if det else 6, 0.92, 0.45)  # the crank
+    b.tube_path(_T([(AX + CRANK, LINE_Y[1] - 0.06, LINE_Z), (AX + CRANK, LINE_Y[1] + 0.01, LINE_Z)]), t(0.012), "iron",
+                sides=6 if det else 4, stage=0.93)  # its pin
+    if det:
+        _teeth_y(b, AX, LINE_Y[0] + 0.015, LINE_Z, 0.12, 12, 0.03)
+    b.loop = None
+
+
+def wall_gears(b, rng):
+    """Two bronze gears on the hall's front between the window and the door, on iron pins: the big one turns once,
+    the small one twice the other way (groups 8, 9): the workshop's clockwork shown off to the street."""
+    det = b.detail
+    y0 = HY + 0.03
+    gx, gz, gr, gn = GEAR_BIG
+    sx, sz, sr, sn = GEAR_SMALL
+    b.prop("wall gears", t(gx - gr - 0.04), t(y0), t(gz - gr - 0.04), t(gx + gr + 0.04), t(y0 + 0.1), t(sz + sr + 0.04))
+    for (cx, cz, r, n), grp in ((GEAR_BIG, 8), (GEAR_SMALL, 9)):
+        b.tube_path(_T([(cx, y0, cz), (cx, y0 + 0.09, cz)]), t(0.025), "iron", sides=8 if det else 4, stage=0.9)
+        b.loop = grp if det else None
+        _y_disc(b, cx, y0 + 0.03, y0 + 0.06, cz, r - 0.02, "bronze", 24 if det else 8, 0.92, 0.5 if grp == 8 else 0.6)
+        if det:
+            _teeth_y(b, cx, y0 + 0.045, cz, r - 0.01, n, 0.03)
+            for k in range(4 if grp == 8 else 3):  # spokes cut in its web: dark bars
+                a = 2 * math.pi * k / (4 if grp == 8 else 3) + 0.3
+                b.tube_path(_T([(cx + 0.06 * math.cos(a), y0 + 0.065, cz + 0.06 * math.sin(a)),
+                                (cx + (r - 0.07) * math.cos(a), y0 + 0.065, cz + (r - 0.07) * math.sin(a))]), t(0.012), "bronze",
+                            sides=4, stage=0.93, tint=0.3)
+        b.loop = None
+
+
+@makes("cloth")
+def wings(b, rng):
+    """Daedalus' wings tried on a cradle: two pairs of oak posts on sills, a bronze hinge pin across each pair; on
+    each pin a wing: an oak spar along its leading edge and linen feathers fanned back from it, short and straight at
+    the root, long and swept out at the tip, every other one with an oak quill; its stub reaches the push rod between
+    the pairs. The crank's pin runs in a bronze yoke on the rod's foot: the rod rises and falls (group 4) and the
+    wings flap (groups 5, 6)."""
+    det = b.detail
+    b.prop("wing rig", t(AX - 0.2), t(RIG_Y[0]), t(PAVE), t(AX + 0.2), t(RIG_Y[1]), t(HINGE_Z + 0.06))
+    for sx in (AX - 0.15, AX + 0.15):
+        b.box(t(sx - 0.035), t(HINGES[0] - 0.12), t(PAVE), t(0.07), t(HINGES[1] - HINGES[0] + 0.24), t(0.07), "wood", stage=0.82,
+              tint=0.4)
+        for hy in HINGES:
+            b.box(t(sx - 0.03), t(hy - 0.03), t(PAVE + 0.07), t(0.06), t(0.06), t(HINGE_Z - 0.03 - PAVE - 0.07), "wood",
+                  stage=0.84, tint=0.5)
+    for hy in HINGES:
+        b.tube_path(_T([(AX - 0.18, hy, HINGE_Z), (AX + 0.18, hy, HINGE_Z)]), t(0.015), "bronze", sides=6 if det else 4, stage=0.88)
+        if det:  # a brace
+            b.tube_path(_T([(AX - 0.15, hy, PAVE + 0.1), (AX + 0.15, hy, HINGE_Z - 0.3)]), t(0.012), "wood", sides=4, stage=0.84)
+    b.loop = 4 if det else None
+    ym = (HINGES[0] + HINGES[1]) / 2
+    b.box(t(AX - 0.15), t(LINE_Y[1] + 0.012), t(LINE_Z - 0.04), t(0.3), t(0.02), t(0.012), "bronze", stage=0.9)  # the yoke
+    b.box(t(AX - 0.15), t(LINE_Y[1] + 0.012), t(LINE_Z + 0.028), t(0.3), t(0.02), t(0.012), "bronze", stage=0.9)
+    for s in (-1, 1):
+        b.box(t(AX + s * 0.15 - 0.006), t(LINE_Y[1] + 0.012), t(LINE_Z - 0.04), t(0.012), t(0.02), t(0.08), "bronze", stage=0.9)
+    b.tube_path(_T([(AX, ym, LINE_Z + 0.04), (AX, ym, HINGE_Z + 0.02)]), t(0.016), "bronze", sides=6 if det else 4, stage=0.9)
+    b.loop = None
+    lead = AX + 0.14
+    zf = HINGE_Z + 0.01
+    for side, hy in ((-1, HINGES[0]), (1, HINGES[1])):  # -1 the north wing (its tip at smaller y)
+        b.loop = (5 if side < 0 else 6) if det else None
+        tip = hy + side * SPAN
+        root = hy - side * STUB
+        b.tube_path(_T([(lead, root, HINGE_Z), (lead, tip, HINGE_Z + 0.02)]), t(0.02), "wood", sides=6 if det else 4, stage=0.94,
+                    tint=0.45)
+        b.tube_path(_T([(lead, root, HINGE_Z), (lead - 0.3, hy + side * 0.1, HINGE_Z)]), t(0.014), "wood", sides=5 if det else 4,
+                    stage=0.94, tint=0.45)  # the root brace
+        cov = 0.7 * SPAN  # the coverts: one sheet of linen along the spar's inner part
+        b.obox((t(lead - 0.15), t(hy + side * (0.06 + cov / 2)), t(zf - 0.003)), (t(0.13), 0.0, 0.0), (0.0, t(cov / 2), 0.0),
+               (0.0, 0.0, t(0.002)), "linen", stage=0.955, tint=0.7)
+        lo, hi = [9.0, 9.0], [-9.0, -9.0]
+        n = 11 if det else 5
+        for k in range(n):
+            f = 0.12 + 0.88 * k / (n - 1)
+            th = math.radians(8 + 40 * f ** 1.5)
+            ln = 0.38 + 0.2 * f
+            wd = 0.1 if det else 0.2
+            r0 = (lead - 0.02, hy + side * f * SPAN)
+            dx, dy = -math.cos(th), side * math.sin(th)
+            cx, cy = r0[0] + dx * ln / 2, r0[1] + dy * ln / 2
+            z = zf + 0.004 * (k % 2)
+            b.obox((t(cx), t(cy), t(z)), (t(dx * ln / 2), t(dy * ln / 2), 0.0), (t(-dy * wd / 2), t(dx * wd / 2), 0.0),
+                   (0.0, 0.0, t(0.002)), "linen", stage=0.96, tint=0.55 + 0.08 * (k % 2))
+            for px, py in ((r0[0], r0[1]), (r0[0] + dx * ln, r0[1] + dy * ln)):
+                for i, v in enumerate((px, py)):
+                    lo[i], hi[i] = min(lo[i], v), max(hi[i], v)
+            if det and k % 2 == 0:
+                b.tube_path(_T([(r0[0], r0[1], z + 0.006), (r0[0] + dx * ln * 0.9, r0[1] + dy * ln * 0.9, z + 0.006)]), t(0.006),
+                            "wood", sides=4, stage=0.96, tint=0.4)
+        b.loop = None
+        y0, y1 = (min(lo[1], tip) - 0.06, RIG_Y[0]) if side < 0 else (RIG_Y[1], max(hi[1], tip) + 0.06)
+        b.prop("north wing" if side < 0 else "south wing", t(lo[0] - 0.06), t(y0), t(HINGE_Z - 0.03), t(lead + 0.03), t(y1),
+               t(HINGE_Z + 0.04))
+
+
+def _wire_at(u):
+    return tuple(WIRE_A[k] + (WIRE_B[k] - WIRE_A[k]) * u for k in range(3))
+
+
+def dove(b, rng):
+    """Archytas' dove: a bronze arm from the tower, a bronze wire to an oak mast with a bronze ring; a bronze dove
+    hanging from the wire by a ring flies to the mast and back (group 7)."""
+    det = b.detail
+    ax, ay, az = WIRE_A
+    tx = TOWER[0] + 0.12
+    b.tube_path(_T([(tx, TOWER[1] + TOWER[3] + 0.01, az), (ax, ay - 0.15, az), (ax, ay, az)]), t(0.02), "bronze",
+                sides=6 if det else 4, stage=0.88)
+    bx, by, bz = WIRE_B
+    b.prop("dove mast", t(bx - 0.08), t(by - 0.08), 0, t(bx + 0.08), t(by + 0.08), t(bz + 0.1))
+    b.tube_path(_T([(bx, by, 0.0), (bx, by, bz + 0.06)]), t(0.04), "wood", sides=8 if det else 5, stage=0.8, tint=0.45)
+    b.lathe(t(bx), t(by), t(bz + 0.04), [(t(0.05), 0), (t(0.05), t(0.04)), (t(0.0), t(0.05))], "bronze", sides=8, stage=0.85)
+    b.tube_path(_T([WIRE_A, WIRE_B]), t(0.008), "bronze", sides=4, stage=0.9)
+    d = [WIRE_B[k] - WIRE_A[k] for k in range(3)]
+    hl = math.hypot(d[0], d[1])
+    fx, fy = d[0] / hl, d[1] / hl  # its heading on the ground
+    px, py = -fy, fx
+    fx, fy, px, py = -fx, -fy, -px, -py  # at rest by the mast, facing the tower
+    c = _wire_at(DOVE_U[1])
+    b.prop("dove", t(bx + 0.08), t(c[1] - 0.25), t(c[2] - 0.4), t(c[0] + 0.4), t(by + 0.08), t(c[2] + 0.06))
+    b.loop = 7 if det else None
+    cz = c[2] - 0.17
+    if det:
+        LA._x_ring(b, c[0], c[1], c[2], 0.02, 0.004, "bronze", 8, 0.95)
+    b.tube_path(_T([(c[0], c[1], c[2] - 0.02), (c[0], c[1], cz + 0.03)]), t(0.004), "bronze", sides=4, stage=0.95)
+    import bo_sculpt as K
+
+    def body(x, y, z):
+        return 1.0 / math.sqrt((x / 0.065) ** 2 + (y / 0.07) ** 2 + (z / (0.16 if z > 0 else 0.2)) ** 2)
+    K.blob(b, (c[0], c[1], cz), (px, py, 0.0), (0.0, 0.0, 1.0), (fx, fy, 0.0), body, "bronze", rings=8 if det else 4,
+           segs=10 if det else 5, stage=0.95, tint=0.6)
+    K.blob(b, (c[0] + fx * 0.17, c[1] + fy * 0.17, cz + 0.06), (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda u, v, w: 0.05, "bronze",
+           rings=6 if det else 3, segs=8 if det else 4, stage=0.95, tint=0.62)
+    for s in (-1, 1):  # its wings, spread and lifted
+        wc = (c[0] + px * s * 0.22, c[1] + py * s * 0.22, cz + 0.07)
+        b.obox((t(wc[0]), t(wc[1]), t(wc[2])), (t(px * s * 0.19), t(py * s * 0.19), t(0.07)), (t(fx * 0.08), t(fy * 0.08), 0.0),
+               (0.0, 0.0, t(0.004)), "bronze", stage=0.95, tint=0.55)
+    b.obox((t(c[0] - fx * 0.24), t(c[1] - fy * 0.24), t(cz)), (t(-fx * 0.08), t(-fy * 0.08), 0.0), (t(px * 0.07), t(py * 0.07), 0.0),
+           (0.0, 0.0, t(0.004)), "bronze", stage=0.95, tint=0.5)  # the tail
+    b.loop = None
+
+
+def _ease(x):
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def pose(time):
+    from mathutils import Matrix, Vector
+    f = time % PERIOD
+    out = {}
+
+    def about(px, py, pz, axis, a):
+        p = Vector((t(px), -t(py), t(pz)))
+        return Matrix.Translation(p) @ Matrix.Rotation(a, 4, axis) @ Matrix.Translation(-p)
+    a1 = 2 * math.pi * f / PERIOD  # the wheel: once round
+    hub, h = _hub()
+    pv = Vector((t(hub[0]), -t(hub[1]), t(hub[2])))
+    out[1] = Matrix.Translation(pv) @ Matrix.Rotation(-a1, 4, Vector((h[0], -h[1], 0.0))) @ Matrix.Translation(-pv)
+    out[2] = about(AX, SHAFT_Y, 0.0, "Z", 2.5 * a1)  # the tower shaft
+    out[8] = about(GEAR_BIG[0], 0.0, GEAR_BIG[1], "Y", a1)  # the wall gears
+    out[9] = about(GEAR_SMALL[0], 0.0, GEAR_SMALL[1], "Y", -2 * a1)
+    a3 = 4 * a1  # the line shaft: four times round, four beats of the wings
+    out[3] = about(AX, 0.0, LINE_Z, "Y", a3)
+    lift = CRANK * math.sin(a3)
+    out[4] = Matrix.Translation(Vector((0.0, 0.0, t(lift))))
+    phi = math.asin(lift / STUB)
+    out[5] = about(0.0, HINGES[0], HINGE_Z, "X", -phi)
+    out[6] = about(0.0, HINGES[1], HINGE_Z, "X", phi)
+    # The dove: from the mast to the tower in 3.5 s, turns round in 0.5 s, back in 3.5 s, turns again.
+    u0, u1 = DOVE_U
+    if f < 3.5:
+        u, turn = u1 - (u1 - u0) * _ease(f / 3.5), 0.0
+    elif f < 4.0:
+        u, turn = u0, math.pi * _ease((f - 3.5) / 0.5)
+    elif f < 7.5:
+        u, turn = u0 + (u1 - u0) * _ease((f - 4.0) / 3.5), math.pi
+    else:
+        u, turn = u1, math.pi * (1 + _ease((f - 7.5) / 0.5))
+    c0, c = _wire_at(u1), _wire_at(u)
+    out[7] = (Matrix.Translation(Vector((t(c[0] - c0[0]), -t(c[1] - c0[1]), t(c[2] - c0[2])))) @
+              about(c0[0], c0[1], 0.0, "Z", turn))
+    return out
 
 
 def shed(b, rng):
@@ -178,96 +498,10 @@ def court(b, rng):
         yy += 0.33
 
 
-def _leg_at(foot, z):
-    """The point of a leg from `foot` to the apex at height z."""
-    f = (z - PAVE) / (APEX_Z - PAVE)
-    return (foot[0] + (CRANE[0] - foot[0]) * f, foot[1] + (CRANE[1] - foot[1]) * f, z)
-
-
-def crane(b, rng):
-    """The shear legs: two oak legs from the paving north of the block meeting over it, lashed at the apex, a stay
-    of rope back to a bronze ring on a stake; a bronze pulley at the apex; a windlass drum between the legs with
-    handspikes at both ends winds the rope that runs up over the pulley and down to a bronze lewis in a marble
-    block. Groups 1 (the drum), 2 (the block), 3 (the hanging rope, shortening as the block rises)."""
-    cx, cy = CRANE
-    b.prop("crane", t(4.02), t(2.62), t(PAVE), t(5.38), t(4.02), t(APEX_Z + 0.16))
-    apex = (cx, cy, APEX_Z)
-    for f in FEET:
-        b.tube_path(_T([(f[0], f[1], PAVE + 0.04), apex]), t(0.05), "wood", sides=8 if b.detail else 5, stage=0.8, tint=0.45)
-        b.box(t(f[0] - 0.08), t(f[1] - 0.08), t(PAVE), t(0.16), t(0.16), t(0.07), "wood", stage=0.78, tint=0.35)  # its pad
-    tz = 1.25  # a tie between the legs
-    a, c = _leg_at(FEET[0], tz), _leg_at(FEET[1], tz)
-    b.tube_path(_T([a, c]), t(0.03), "wood", sides=6 if b.detail else 4, stage=0.8, tint=0.5)
-    b.tube_path(_T([(cx, cy, APEX_Z + 0.02), (cx, 2.75, PAVE + 0.3)]), t(0.012), "rope", sides=5 if b.detail else 4, stage=0.85)
-    b.tube_path(_T([(cx, 2.75, PAVE), (cx, 2.75, PAVE + 0.32)]), t(0.035), "wood", sides=6 if b.detail else 4, stage=0.8)  # the stake
-    if b.detail:
-        b.lathe(t(cx), t(cy), t(APEX_Z - 0.04), [(t(0.07), 0), (t(0.07), t(0.1)), (t(0.0), t(0.1))], "rope", sides=10, stage=0.85)
-    LA._x_disc(b, cx - 0.03, cx + 0.03, cy, APEX_Z - 0.12, 0.08, "bronze", 16 if b.detail else 6, 0.86)  # the pulley
-    LA._x_disc(b, cx - 0.06, cx + 0.06, cy, APEX_Z - 0.12, 0.015, "iron", 6, 0.86)
-    ya = _leg_at(FEET[0], DRUM_Z)
-    yb = _leg_at(FEET[1], DRUM_Z)
-    dy = ya[1]
-    b.loop = 1 if b.detail else None
-    LA._x_disc(b, ya[0] - 0.07, yb[0] + 0.07, dy, DRUM_Z, DRUM_R, "wood", 12 if b.detail else 6, 0.86, tint=0.55)
-    LA._x_disc(b, (ya[0] + yb[0]) / 2 - 0.15, (ya[0] + yb[0]) / 2 + 0.15, dy, DRUM_Z, DRUM_R + 0.025, "rope",
-               12 if b.detail else 6, 0.87)  # the rope wound on it
-    for ex in (ya[0] - 0.05, yb[0] + 0.05):  # handspikes through each end
-        for k in range(2):
-            a_ = math.pi / 4 + k * math.pi / 2
-            b.tube_path(_T([(ex, dy - 0.28 * math.cos(a_), DRUM_Z - 0.28 * math.sin(a_)),
-                            (ex, dy + 0.28 * math.cos(a_), DRUM_Z + 0.28 * math.sin(a_))]), t(0.016), "wood",
-                        sides=5 if b.detail else 4, stage=0.88, tint=0.5)
-    b.loop = None
-    b.tube_path(_T([(cx, dy, DRUM_Z + DRUM_R + 0.02), (cx, cy - 0.085, APEX_Z - 0.12)]), t(0.01), "rope", sides=5 if b.detail else 4,
-                stage=0.88)  # from the drum up over the pulley
-    bw, bd, bh = BLOCK
-    b.loop = 3 if b.detail else None
-    b.tube_path(_T([(cx, cy + 0.085, APEX_Z - 0.12), (cx, cy + 0.085, PAVE + bh + 0.14)]), t(0.01), "rope",
-                sides=5 if b.detail else 4, stage=0.88)
-    b.loop = 2 if b.detail else None
-    b.cbox(t(cx - bw / 2), t(cy + 0.085 - bd / 2), t(PAVE), t(bw), t(bd), t(bh), t(0.015), "marble", stage=0.88, tint=0.6)
-    b.lathe(t(cx), t(cy + 0.085), t(PAVE + bh), [(t(0.04), 0), (t(0.04), t(0.03)), (t(0.0), t(0.03))], "bronze", sides=8, stage=0.9)
-    if b.detail:  # the ring of the lewis and the hook
-        LA._x_ring(b, cx, cy + 0.085, PAVE + bh + 0.08, 0.045, 0.008, "bronze", 12, 0.9)
-    b.loop = None
-
-
-def _lift(time):
-    """The block's height over the paving: up in 3 s, held 1.5 s, down in 3 s, resting 0.5 s; smooth starts and
-    stops (R-020)."""
-    f = time % PERIOD
-
-    def ease(x):
-        return x * x * (3 - 2 * x)
-    if f < 3.0:
-        return LIFT * ease(f / 3.0)
-    if f < 4.5:
-        return LIFT
-    if f < 7.5:
-        return LIFT * (1 - ease((f - 4.5) / 3.0))
-    return 0.0
-
-
-def pose(time):
-    from mathutils import Matrix, Vector
-    cx, cy = CRANE
-    h = _lift(time)
-    dy = _leg_at(FEET[0], DRUM_Z)[1]
-    pivot = Vector((0.0, -t(dy), t(DRUM_Z)))
-    out = {1: Matrix.Translation(pivot) @ Matrix.Rotation(-h / DRUM_R, 4, "X") @ Matrix.Translation(-pivot),
-           2: Matrix.Translation(Vector((0.0, 0.0, t(h))))}
-    top = APEX_Z - 0.12
-    length = top - (PAVE + BLOCK[2] + 0.14)
-    p = Vector((0.0, 0.0, t(top)))
-    s = Matrix.Diagonal((1.0, 1.0, (length - h) / length, 1.0))
-    out[3] = Matrix.Translation(p) @ s @ Matrix.Translation(-p)
-    return out
-
-
 @makes("plant")
 def green(b, rng):
     P.cypress(b, rng, 0.55, 5.45, z=0.02, h=2.6)
-    for px in (2.4, 3.6):
+    for px in (3.6,):
         D.potted_plant(b, px, 5.45, scale=0.5, rng=rng, z=0.0, name="laurel %.1f" % px, bloom=None)
     D.potted_plant(b, 3.86, HY + 0.18, scale=0.45, rng=rng, z=PAVE, name="door flowers", bloom="flower_red")
     if b.detail:
@@ -413,16 +647,20 @@ def hodometer(b, rng):
 
 def build(b, rng, story_name, room):
     hall(b, rng, room)
-    TL.tool_rack(b, 1.15, HY + 0.06, 0.0, "x", 1, "builder", width=0.5)
+    tower(b, rng, room)
+    TL.tool_rack(b, 1.7, HY + 0.06, 0.0, "x", 1, "builder", width=0.5)
     shed(b, rng)
     bench(b, rng)
     court(b, rng)
-    crane(b, rng)
+    wind_works(b, rng)
+    wall_gears(b, rng)
+    wings(b, rng)
+    dove(b, rng)
     green(b, rng)
     story(b, rng, story_name)
     D.grass(b, rng, 25)
-    b.scaffold(height=t(4.0))
+    b.scaffold(height=t(7.2))
     if not b.detail:
         return
     b.loop_anim = (PERIOD, pose)
-    b.loop_allow = ("crane",)
+    b.loop_allow = ("wind wheel", "wheel head", "wall gears", "tower drive", "line shaft", "wing rig", "north wing", "south wing", "dove", "dove mast")
