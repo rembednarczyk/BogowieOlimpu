@@ -806,6 +806,15 @@ func _process(_d: float) -> bool:
 			"inventors' workshop model, far view and ruin: " + iwname)
 		check(game._model_material(iwname).get_shader_parameter("loop_len") == 192, "the block rises in 192 frames: " + iwname)
 	check("inventors_workshop" in game.DOOR_TO_ROAD, "the inventors' workshop's door looks at the road")
+	# The museum (ch. 65): three stories, each with its far view and ruin; the dial turns in 288 frames (12 s); its
+	# door to the road.
+	check(game.BUILDING_STORIES["museum"] == ["ketos", "wreck", "trophy"], "the museum's three stories")
+	for story in game.BUILDING_STORIES["museum"]:
+		var muname: String = "museum_" + story
+		check(game._model(muname) != null and game._model(muname + "_lod1") != null and game._model(muname + "_ruin") != null,
+			"museum model, far view and ruin: " + muname)
+		check(game._model_material(muname).get_shader_parameter("loop_len") == 288, "the dial turns in 288 frames: " + muname)
+	check("museum" in game.DOOR_TO_ROAD, "the museum's door looks at the road")
 	# The podium (ch. 56): three stories, each with its far view and ruin; the water clock runs in 192 frames; its
 	# front (the speaker's side) to the road.
 	check(game.BUILDING_STORIES["podium"] == ["olive", "teacher", "tripod"], "the podium's three stories")
@@ -1080,7 +1089,7 @@ func _process(_d: float) -> bool:
 			want |= (1 << g) if b["house_goods"][g] > 0 else 0
 		goods_ok = goods_ok and int((node.get_node("Model") as MeshInstance3D).get_instance_shader_parameter("goods")) == want
 	check(goods_ok, "every house shows the goods it holds")
-	check(game._model("granary") != null and game._model("museum") == null, "a granary has a model, the museum keeps its box")
+	check(game._model("granary") != null and game._model("hippodrome") == null, "a granary has a model, the hippodrome keeps its box")
 	# Two views of a house: the far one at the start, brick by brick once the camera comes close.
 	var house_node: Node3D = null
 	for id in game.building_nodes:

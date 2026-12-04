@@ -511,6 +511,24 @@ func _build_view() -> void:
 			node.cam_target = Vector3(7.0, 0, 46.0)
 			node.cam.size = 14.0
 			node._place_camera()
+	elif build_view == 64:  # museums (tools/blender/bo_museum.py, docs/STYL-BUDOWLI.md ch. 65): the three stories with the
+		# dial at three moments of its turn, their far views and ruins
+		node.ui.visible = false
+		var mstories := ["ketos", "wreck", "trophy"]
+		for i in mstories.size():
+			for row in 3:
+				var mname: String = "museum_" + mstories[i] + ["", "_lod1", "_ruin"][row]
+				var mm := MeshInstance3D.new()
+				mm.mesh = node._model(mname)
+				mm.material_override = node._ruin_material(mname) if row == 2 else node._model_material("museum_" + mstories[i])
+				mm.position = Vector3(1 + i * 7.0, 0, 35 + row * 7.0)
+				node.add_child(mm)
+				node._set_look(mm, {"age_days": 40, "type": "museum", "workers": 50})
+				mm.set_instance_shader_parameter("loop_at", [0.5, 4.0, 8.0][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(11.0, 0, 45.0)
+			node.cam.size = 22.0
+			node._place_camera()
 	elif build_view == 63:  # inventors' workshops (tools/blender/bo_inventors.py, docs/STYL-BUDOWLI.md ch. 64): the three
 		# stories at work (the wheel, the wings and the dove at three moments; the pump's pistons, the automaton's doors
 		# open and its figure turning, the hodometer rolled east), their far views and ruins

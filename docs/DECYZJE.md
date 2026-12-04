@@ -727,3 +727,7 @@ Właściciel: „popraw model tego latającego ptaka”, „animuj dodatkowo tł
 ### 2026-12-04: Warsztat wynalazców, posążek automatu
 
 Właściciel: „popraw figurkę z orychalku”. Figurka w świątynce automatu (dwie kule na krążku z cienkim ramieniem) zastąpiona posążkiem: postać w szacie z fałdami, z wieńcem, kantarosem w uniesionej prawej ręce i laską z szyszką w lewej, na schodkowej podstawie. Mieści się w świątynce przy obrocie (promień 12 cm), reszta budynku i pętla bez zmian. STYL-BUDOWLI rozdz. 64 pkt 7.
+
+### 2026-12-04: Muzeum
+
+Właściciel: „Ok, następny budynek” (po warsztacie wynalazców). Muzeum 6×6 (Atlantyda, jedno na miasto) jako znak orientacyjny ok. 5 postaci: okrągła sala pod kopułą z turkusowej dachówki z latarnią, dwa skrzydła galerii, dziedziniec z dwoma posągami z orichalku (posążek z automatu warsztatu w skali 5:1), tarcza z morza na wzór mechanizmu z Antykithiry w pętli pracy (korba, zębnik, koło, wskazówki Słońca i Księżyca) i basen. Historie: kości potwora morskiego, znaleziska z morza, trofeum. `ring_roof` dostał tryb kopuły (`dome=True`), obserwatorium bez zmian. Kontrola „budynek bez modelu” używa teraz hipodromu. STYL-BUDOWLI rozdz. 65.

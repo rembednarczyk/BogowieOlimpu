@@ -241,12 +241,14 @@ def drum(b, rng):
 
 
 @D._roof_faces
-def ring_roof(b, rng, cx, cy, r_out, z_out, r_in, z_in, tiles="roof_turquoise", stage=(0.66, 0.9), bow=0.06):
+def ring_roof(b, rng, cx, cy, r_out, z_out, r_in, z_in, tiles="roof_turquoise", stage=(0.66, 0.9), bow=0.06, dome=False):
     """A ring roof of tiles round a drum (owner 2026-12-01: the observatory; STYL-BUDOWLI ch. 41): from its eaves
     (r_out, z_out) up to (r_in, z_in), short of the drum's wall (its samples' reach). Its slope bows down a little
     (`bow`, m). Pan tiles laid radially in rows from the eaves, each as wide as its circle's share there, cover tiles
     over the joints, a bed 14 cm under it, a flashing ring from its top to the drum, shell antefixes of orichalc on
-    the eaves, the rafters' ends under them. Its samples are registered as the roof (roof_points)."""
+    the eaves, the rafters' ends under them. Its samples are registered as the roof (roof_points). `dome` (the
+    museum, a negative bow swelling up): the bed follows the curve and each row of tiles lies along it, not along
+    the cone (the cone's bed showed between the tiles)."""
     s0, s1 = stage
     dr, dz = r_out - r_in, z_in - z_out
     slope = math.hypot(dr, dz)
@@ -257,8 +259,16 @@ def ring_roof(b, rng, cx, cy, r_out, z_out, r_in, z_in, tiles="roof_turquoise", 
         z = z_out + dz * f - bow * math.sin(math.pi * f)
         return (cx + (r + nrm_r * out) * math.cos(a), cy + (r + nrm_r * out) * math.sin(a), z + nrm_z * out)
 
-    def nrm(a):
-        return (nrm_r * math.cos(a), nrm_r * math.sin(a), nrm_z)
+    def nrm_f(f):
+        if not dome:
+            return nrm_r, nrm_z
+        tz = dz - bow * math.pi * math.cos(math.pi * f)
+        ln = math.hypot(tz, dr)
+        return tz / ln, dr / ln
+
+    def nrm(a, f=0.5):
+        nr, nz = nrm_f(f)
+        return (nr * math.cos(a), nr * math.sin(a), nz)
     na, nf = (160, 9) if b.detail else (120, 4)  # the far view as dense round: its reach short of the drum
     pts = [tuple(t(v) for v in pt(2 * math.pi * i / na, j / (nf - 1))) for i in range(na) for j in range(nf)]
     b.roof_points("main", pts, depth=0.11 * 0.5 if b.detail else 0.0)
@@ -272,8 +282,15 @@ def ring_roof(b, rng, cx, cy, r_out, z_out, r_in, z_in, tiles="roof_turquoise", 
     exposed, tile_len = 0.3, 0.4
     rows = max(2, int(math.ceil(slope / exposed)))
     n = int(round(2 * math.pi * r_out / 0.3))
-    band(b, t(cx), t(cy), 0, [(t(r_out - 0.02), t(z_out - 0.14)), (t(r_in - 0.02), t(z_in - 0.14))], tiles, sides=n,
-         stage=s0, tint=__import__("bo_asset").FILL_TINT)  # the bed
+    if dome:
+        bed = []
+        for i in range(13):
+            f = i / 12
+            nr, nz = nrm_f(f)
+            bed.append((t(r_out - dr * f - 0.14 * nr), t(z_out + dz * f - bow * math.sin(math.pi * f) - 0.14 * nz)))
+    else:
+        bed = [(t(r_out - 0.02), t(z_out - 0.14)), (t(r_in - 0.02), t(z_in - 0.14))]
+    band(b, t(cx), t(cy), 0, bed, tiles, sides=n, stage=s0, tint=__import__("bo_asset").FILL_TINT)  # the bed
     for r in range(rows):
         f0 = r * exposed / slope
         f1 = min(1.0, (r * exposed + tile_len) / slope) if r < rows - 1 else 1.0
@@ -284,7 +301,7 @@ def ring_roof(b, rng, cx, cy, r_out, z_out, r_in, z_in, tiles="roof_turquoise", 
         lift = 0.022 * 1.2 if r else 0.0
         for c in range(n):
             a = 2 * math.pi * (c + 0.5) / n
-            nv = nrm(a)
+            nv = nrm(a, (f0 + f1) / 2)
             lo, hi = pt(a, f0), pt(a, f1)
             low = tuple(t(lo[i] + nv[i] * (lift + rad * 0.55)) for i in range(3))
             high = tuple(t(hi[i] + nv[i] * (rad * 0.55)) for i in range(3))
@@ -292,7 +309,7 @@ def ring_roof(b, rng, cx, cy, r_out, z_out, r_in, z_in, tiles="roof_turquoise", 
         cr = min(0.07, arc * 0.3)
         for c in range(n):
             a = 2 * math.pi * c / n
-            nv = nrm(a)
+            nv = nrm(a, (f0 + f1) / 2)
             lo, hi = pt(a, f0), pt(a, f1)
             lift_c = 0.022 * 1.2 + cr * 0.55
             b.shell(tuple(t(lo[i] + nv[i] * lift_c) for i in range(3)), tuple(t(hi[i] + nv[i] * lift_c) for i in range(3)),
@@ -304,7 +321,7 @@ def ring_roof(b, rng, cx, cy, r_out, z_out, r_in, z_in, tiles="roof_turquoise", 
     # Shell antefixes on every second cover tile at the eaves, and the rafters' ends under them.
     for c in range(0, n, 2):
         a = 2 * math.pi * c / n
-        nv = nrm(a)
+        nv = nrm(a, 0.0)
         base = pt(a, 0.0, out=0.05)
         tx, ty = -math.sin(a), math.cos(a)
         for k in range(5):  # the shell's ribs, fanned up from its hinge
