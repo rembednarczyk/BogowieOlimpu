@@ -600,7 +600,7 @@ def trophy(b, rng):
         IW._y_disc(b, sx, ty + 0.1, ty + 0.115, sz, 0.08, "orichalc", 14, 0.94, tint=0.75)
     b.box(t(sx - 0.02), t(ty + 0.0), t(sz + 0.25), t(0.04), t(0.05), t(0.07), "dark_wood", stage=0.93)  # its strap to the bar
     # The spear leaning on the east arm: an ash shaft, a bronze head.
-    sp0, sp1 = (tx + 0.66, ty + 0.25, 0.0), (tx + 0.56, ty + 0.0, 2.15)
+    sp0, sp1 = (tx + 0.66, ty + 0.25, 0.02), (tx + 0.56, ty + 0.0, 2.15)
     C.limb(b, [sp0, sp1], [0.018, 0.016], "wood", tint=0.55, fine=det)
     d = [sp1[i] - sp0[i] for i in range(3)]
     n = math.sqrt(sum(v * v for v in d))
@@ -609,6 +609,8 @@ def trophy(b, rng):
 
 
 def build(b, rng, story_name, room):
+    b.wonk = 0.33  # the hand-made swell grows with the distance from the middle (bo_asset._wonk): 6 tiles wide, a
+    # third of it bends the wings' ends as far as a 2-tile building's (some 5 cm), not 15 cm (the far view's eaves)
     step(b, rng)
     drum(b, rng)
     dome(b, rng)
