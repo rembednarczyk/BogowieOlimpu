@@ -4,65 +4,69 @@ Mechanics unchanged (data/buildings.json, data/building_stats.json): an Atlantea
 city, 50 workers, a risk of fire (M 8 to O 10) and of falling down (B 8 to O 20), a good neighbour (appeal +12, -3
 every 2 tiles within 4); curators trained at the university come to it, and while it works the whole city gains
 culture; Apollo sanctifies it. Pattern (S-008, eZeus, analysis only): one image of the building and a work overlay;
-in the reference it is one of the tallest buildings of the science group (ch. 4: 171 px, 5.2 figures). Our own
-(common knowledge, no shapes taken): the Museion of Alexandria, a house of the Muses where the learned kept their
-collections; the round halls (tholoi) of Greek sanctuaries; the treasuries of Delphi and Olympia full of offerings
-and spoils; the bones of sea monsters and "giants" kept in temples (whale bones shown as the beast of Joppa's,
-Pliny; Pausanias); bronzes raised from wrecks at sea; the geared calendar raised from the wreck off Antikythera, a bronze
-dial whose hands showed the Sun and the Moon in the zodiac, turned by a crank. Atlantis (ch. 6): marble, sea
-turquoise tiles, a dome, orichalc on the door, the statues and the dome's top, waves, water by the building.
+in the reference it is one of the tallest buildings of the science group (ch. 4: 171 px, 5.2 figures). Owner
+2026-12-04: a row of massive, ornamented columns round the building, wide stairs up to the main door, a gable roof
+with a rich cornice and the geometric ornament of Atlantis; no orichalc statues. Our own (common knowledge, no
+shapes taken): the peripteral temples and treasuries of Greek sanctuaries (a cella in a ring of columns on a
+three-stepped base, the stairs in front of the Temple of Zeus at Olympia and of the Parthenon's ramp), the Museion
+of Alexandria; Plato's Atlantis of three rings of water round its island (the rings as its emblem in the frieze
+and the pediment); the geared calendar raised from the wreck off Antikythera, a bronze dial whose hands showed the
+Sun and the Moon in the zodiac, turned by a crank. Atlantis (ch. 6): marble, sea turquoise tiles, orichalc on the
+door, waves and rings, water by the building.
 
-The museum (12 x 12 m, x east, y south, the camera from the south-east): a round hall of marble ashlar on a round
-step at the back, under a dome of turquoise tiles with a little lantern and an orichalc finial; two gallery wings
-beside it, their gables to the court, each with an orichalc shell. In the court: two orichalc statues on
-pedestals by the path to the door; west of them the great dial of the sea (the work loop: the crank turns the
-pinion, the great wheel and the Sun's hand go round once, the Moon's hand four times); east a long basin with two
-shells. The story in the south-east corner on the grass, a cypress in the south-west.
+The museum (12 x 12 m, x east, y south, the camera from the south-east): on a base of three steps a peristyle of
+7 x 5 Ionic columns of marble with a painted band of sea blue, round a cella of marble ashlar with an orichalc door;
+the entablature round all four sides (an architrave of three fasciae, a frieze of ring roundels between grooved
+bars, a blue band with a white meander, dentils, a cornice); a gable roof of turquoise tiles with antefixes, its
+pediment to the south painted blue with the rings of Atlantis, marble acroteria. Wide marble stairs with cheeks
+down to the forecourt. In front: the great dial of the sea on the west (the work loop: the crank turns the pinion,
+the great wheel and the Sun's hand go round once, the Moon's hand four times), a basin between it and the path,
+the story in the south-east corner on the grass.
 """
 import math
 import random
 
 import bo_detail as D
-import bo_observatory as OB
 import bo_palace as P
-import bo_refinery as RF
 import bo_university as UN
 from bo_asset import makes
 from bo_detail import t
 
-RC = (6.0, 2.9)  # the round hall's middle
-BASE = 0.3  # its floor: the top of the round step
-POD_R = 2.75
-DRUM_R, DRUM_T, DRUM_TOP = 2.3, 0.4, 5.6
-DOOR_W, DOOR_H = 1.3, 2.8
-EAVE = (2.62, 5.35)  # the dome's eaves (radius, height)
-CROWN = (0.62, 8.0)  # its top edge round the lantern
-BOW = -0.5  # the dome swells up from the cone between them
-LANTERN_R, LANTERN_H = 0.36, 0.62
-WINGS = {"w": (0.3, 0.6, 2.65, 4.3), "e": (9.05, 0.6, 2.65, 4.3)}  # x, y, w, d
-WING_H = 3.4
-WING_TOP = BASE + WING_H
-WING_RISE = 0.95
-FRONT = 4.9  # the wings' front faces
-PAVE = 0.14
-COURT = (1.0, 5.7, 10.9, 8.8)  # x0, y0, x1, y1
-STRIPS = ((1.0, 4.1), (7.9, 10.9))  # the paving in front of the wings, beside the round step
-PATH = (5.6, 6.4)
-STATUES = ((4.3, 6.55), (7.7, 6.55))
-PED = (0.5, 1.15)  # the pedestals' half width and top
-STATUE_SCALE = 5.0
-DIAL = (2.6, 7.6, 1.75)  # the dial's middle: x, its front face's y, z
+STEP = 0.3  # each of the base's three steps
+BASE = 3 * STEP  # the stylobate's top
+PLAT = (1.4, 1.2, 10.6, 7.8)  # the stylobate (the top step): x0, y0, x1, y1
+COLS_X = (1.85, 10.15)  # the columns' lines
+COLS_Y = (1.65, 7.35)
+N_FRONT, N_SIDE = 7, 5
+COL_R = 0.32  # massive: 4.5 m high, 7 diameters
+COL_TOP = 5.4
+ARCH_TOP = 5.85  # the architrave's top
+FRIEZE_TOP = 6.22
+TOP = 6.5  # the entablature's and the cella's top: the roof's walls
+HALF = 0.35  # the entablature's half width over the column lines
+ENT = (COLS_X[0] - HALF, COLS_Y[0] - HALF, COLS_X[1] + HALF, COLS_Y[1] + HALF)  # its outer faces
+OUT = 0.22  # how far the cornice stands out
+RISE = 1.5
+CELLA = (3.1, 2.7, 5.8, 3.5)  # x, y, w, d of its walls
+DOOR = (1.8, 3.6)
+STAIR = (3.5, 8.5)  # the stairs' sides
+N_STAIR, RISER, TREAD = 6, 0.15, 0.35
+STAIR_END = PLAT[3] + N_STAIR * TREAD  # their foot
+APRON = (STAIR[0], STAIR_END, STAIR[1], 10.4)
+PATH = (5.0, 7.0)
+GROUND = 0.0
+DIAL = (1.95, 10.95, 1.75)  # the dial's middle: x, its front face's y, z
 DIAL_R = 0.5
 GEAR_R, PINION_R = 0.62, 0.62 / 3
-GEAR_Y = (7.46, 7.51)
+GEAR_Y = (DIAL[1] - 0.14, DIAL[1] - 0.09)
 PINION_A = math.radians(-35)
 PINION = (DIAL[0] + (GEAR_R + PINION_R) * math.cos(PINION_A), DIAL[2] + (GEAR_R + PINION_R) * math.sin(PINION_A))
 CRANK_R = 0.16
-PIER = (2.3, 7.25, 2.9, 7.65, 1.0)
-POOL = (8.4, 6.2, 10.6, 8.1)
+PIER = (DIAL[0] - 0.3, DIAL[1] - 0.35, DIAL[0] + 0.3, DIAL[1] + 0.05, 1.0)
+POOL = (3.2, 10.65, 4.75, 11.85)
 PERIOD = 12.0
 STORIES = {"ketos": "kości potwora morskiego: łuk z dwóch kości szczęki nad marmurową podstawą z czterema kręgami i napisem ΚΗΤΟΣ",
-           "wreck": "znaleziska z morza: brązowa głowa boga na kozłach, kamienna kotwica i amfory z pąklami",
+           "vases": "kolekcja waz: dwustopniowa marmurowa ława z malowanymi amforami, hydrią, kraterem, czarą i lekytem",
            "trophy": "trofeum: dębowy słup w zbroi, z hełmem z grzebieniem, tarczą i włócznią, na kamiennej podstawie"}
 
 
@@ -70,238 +74,294 @@ def _T(pts):
     return [(t(x), t(y), t(z)) for x, y, z in pts]
 
 
-def _ring_solids(b, name, cx, cy, r0, r1, z0, z1, n=16, block="main"):
-    """A ring as n boxes round its arcs (OB.ring_solids about any middle)."""
-    for k in range(n):
-        a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
-        xs = [r * math.cos(a) for r in (r0, r1) for a in (a0, a1, (a0 + a1) / 2)]
-        ys = [r * math.sin(a) for r in (r0, r1) for a in (a0, a1, (a0 + a1) / 2)]
-        b.solid(name, t(cx + min(xs)), t(cy + min(ys)), t(z0), t(cx + max(xs)), t(cy + max(ys)), t(z1), block=block)
+def _xs(n, a, c):
+    return [a + (c - a) * k / (n - 1) for k in range(n)]
 
 
-def _disc_solids(b, name, cx, cy, r, z0, z1, block="main"):
-    h = r * 0.7
-    b.solid(name, t(cx - h), t(cy - h), t(z0), t(cx + h), t(cy + h), t(z1), block=block)
-    _ring_solids(b, name, cx, cy, h * 0.95, r, z0, z1, block=block)
-
-
-def step(b, rng):
-    """The round step under the hall: a ring of slabs of blue-grey stone on a core."""
-    cx, cy = RC
-    _disc_solids(b, "round step", cx, cy, POD_R, 0.0, BASE)
+def base(b, rng):
+    """Three steps of blue-grey dressed stone round the stylobate, each a course of slabs with joints (the palace's
+    base, ch. 49); the stylobate paved in marble with turquoise slabs, nothing paved under the cella."""
+    x0, y0, x1, y1 = PLAT
+    for k in range(3):
+        ex = (2 - k) * 0.4
+        ax0, ay0, ax1, ay1 = x0 - ex, y0 - ex, x1 + ex, y1 + ex
+        z0, z1 = k * STEP, (k + 1) * STEP
+        b.solid("base", t(ax0), t(ay0), t(z0 if k == 0 else 0.0), t(ax1), t(ay1), t(z1))
+        if not b.detail:
+            b.box(t(ax0), t(ay0), t(z0), t(ax1 - ax0), t(ay1 - ay0), t(STEP), "stone_cool", stage=0.05 + 0.02 * k, tint=0.5)
+            continue
+        b.box(t(ax0 + 0.3), t(ay0 + 0.3), t(z0), t(ax1 - ax0 - 0.6), t(ay1 - ay0 - 0.6), t(STEP - 0.01), "mortar",
+              stage=0.05 + 0.02 * k, tint=0.4)
+        g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " step %d" % k)
+        for side in range(4):
+            along_x = side in (0, 2)
+            a0, a1 = (ax0, ax1) if along_x else (ay0 + 0.42, ay1 - 0.42)
+            s = a0
+            while s < a1 - 1e-6:
+                ln = min(g.uniform(0.7, 1.1), a1 - s)
+                if a1 - s - ln < 0.3:
+                    ln = a1 - s
+                if along_x:
+                    yy = ay1 - 0.42 if side == 0 else ay0
+                    b.cbox(t(s + 0.004), t(yy + 0.004), t(z0), t(ln - 0.008), t(0.412), t(STEP - 0.004), t(0.012), "stone_cool",
+                           stage=0.05 + 0.02 * k, tint=g.uniform(0.38, 0.62))
+                else:
+                    xx = ax1 - 0.42 if side == 1 else ax0
+                    b.cbox(t(xx + 0.004), t(s + 0.004), t(z0), t(0.412), t(ln - 0.008), t(STEP - 0.004), t(0.012), "stone_cool",
+                           stage=0.05 + 0.02 * k, tint=g.uniform(0.38, 0.62))
+                s += ln
     if not b.detail:
-        b.lathe(t(cx), t(cy), 0, [(t(POD_R), 0), (t(POD_R), t(BASE)), (t(0.0), t(BASE))], "stone_cool", sides=24, stage=0.05)
         return
-    b.lathe(t(cx), t(cy), 0, [(t(POD_R - 0.45), 0), (t(POD_R - 0.45), t(BASE - 0.004)), (t(0.0), t(BASE - 0.004))], "stone_cool",
-            sides=48, stage=0.05, tint=0.4)
-    n = int(2 * math.pi * POD_R / 0.85)
+    cx, cy, cw, cd = CELLA
+    g = random.Random(b.name.replace("_lod1", "") + " paving")
+    n, m = 15, 11
+    sx, sy = (x1 - x0) / n, (y1 - y0) / m
     for i in range(n):
-        a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
-        gap = 0.006 / POD_R
-        _sector(b, cx, cy, POD_R - 0.45, POD_R, a0 + gap, a1 - gap, 0.0, BASE, "stone_cool", 0.06, rng.uniform(0.35, 0.65))
+        for j in range(m):
+            px, py = x0 + i * sx, y0 + j * sy
+            if cx + 0.1 <= px and px + sx <= cx + cw - 0.1 and cy + 0.1 <= py and py + sy <= cy + cd - 0.1:
+                continue
+            b.cbox(t(px + 0.005), t(py + 0.005), t(BASE - 0.004), t(sx - 0.01), t(sy - 0.01), t(0.016), t(0.006),
+                   "teal_stone" if (i + j) % 4 == 0 else "marble", stage=0.12, tint=g.uniform(0.4, 0.7))
 
 
-def _sector(b, cx, cy, r0, r1, a0, a1, z0, z1, part, stage, tint, segs=2):
-    saved = OB.C
-    OB.C = (cx, cy)
-    try:
-        OB.sector(b, r0, r1, a0, a1, z0, z1, part, stage=stage, tint=tint, segs=segs)
-    finally:
-        OB.C = saved
+def stairs(b, rng):
+    """Wide marble stairs from the forecourt up to the stylobate in front of the door: six steps, each a row of
+    slabs, between two cheeks stepping down with them."""
+    xa, xc = STAIR
+    for k in range(N_STAIR):  # k = 0 the top step
+        ya, yb = PLAT[3], PLAT[3] + (k + 1) * TREAD
+        z1 = BASE - k * RISER
+        b.solid("stairs", t(xa), t(ya), 0, t(xc), t(yb), t(z1))
+        if not b.detail:
+            b.box(t(xa), t(yb - TREAD), 0, t(xc - xa), t(TREAD), t(z1), "marble", stage=0.1, tint=0.6)
+            continue
+        b.box(t(xa + 0.02), t(yb - TREAD), 0, t(xc - xa - 0.04), t(TREAD - 0.02), t(z1 - 0.06), "mortar", stage=0.1, tint=0.4)
+        nx = 6
+        w = (xc - xa) / nx
+        for i in range(nx):
+            b.cbox(t(xa + i * w + 0.003), t(yb - TREAD + 0.003), t(z1 - 0.07), t(w - 0.006), t(TREAD - 0.006), t(0.07), t(0.008),
+                   "marble", stage=0.1 + 0.01 * k, tint=rng.uniform(0.5, 0.75))
+    for cx0 in (xa - 0.3, xc):  # the cheeks: a marble block beside each step, 25 cm over its tread
+        for k in range(N_STAIR):
+            ya, yb = PLAT[3] + k * TREAD, PLAT[3] + (k + 1) * TREAD
+            z1 = BASE - k * RISER + 0.25
+            b.solid("stair cheek", t(cx0), t(ya), 0, t(cx0 + 0.3), t(yb), t(z1))
+            b.cbox(t(cx0), t(ya + 0.002), 0, t(0.3), t(TREAD - 0.004), t(z1), t(0.012 if b.detail else 0.0), "marble", stage=0.11,
+                   tint=0.6 + 0.02 * k)
 
 
-def drum(b, rng):
-    """The round hall: marble ashlar course on course with the joints offset, a mortar core behind; the door to the
-    south with marble jambs and lintel and two orichalc leaves with panels; a wreath over it; under the dome a band
-    of painted waves and an orichalc coping."""
-    cx, cy = RC
-    _disc_solids(b, "round hall", cx, cy, DRUM_R, BASE, DRUM_TOP)
-    r_out, r_in = DRUM_R, DRUM_R - DRUM_T
-    door_half = (DOOR_W / 2) / r_out
-    if not b.detail:
-        b.lathe(t(cx), t(cy), t(BASE), [(t(r_out), 0), (t(r_out), t(DRUM_TOP - BASE)), (t(0.0), t(DRUM_TOP - BASE))], "marble",
-                sides=24, stage=0.3, tint=0.55)
-    else:
-        b.lathe(t(cx), t(cy), t(BASE), [(t(r_in + 0.03), 0), (t(r_in + 0.03), t(DRUM_TOP - BASE)), (t(0.0), t(DRUM_TOP - BASE))],
-                "mortar", sides=48, stage=0.3, tint=0.45)
-        courses = 18
-        ch = (DRUM_TOP - BASE) / courses
-        n = 26
-        for k in range(courses):
-            z0 = BASE + k * ch
-            for i in range(n):
-                a0 = 2 * math.pi * (i + 0.5 * (k % 2)) / n + math.pi / 2
-                a1 = a0 + 2 * math.pi / n
-                am = (a0 + a1) / 2
-                da = math.atan2(math.sin(am - math.pi / 2), math.cos(am - math.pi / 2))
-                if z0 < BASE + DOOR_H + 0.26 and abs(da) < door_half + math.pi / n:
-                    continue  # the door's opening and its lintel
-                half = r_out * math.sin((a1 - a0) / 2) - 0.005
-                rm = r_out - DRUM_T / 2
-                bx, by = cx + math.cos(am) * rm, cy + math.sin(am) * rm
-                b.obox((t(bx), t(by), t(z0 + ch / 2)), (t(-math.sin(am) * half), t(math.cos(am) * half), 0),
-                       (t(math.cos(am) * DRUM_T / 2), t(math.sin(am) * DRUM_T / 2), 0), (0, 0, t(ch / 2 - 0.004)),
-                       "marble", stage=0.2 + 0.4 * k / courses, tint=rng.uniform(0.45, 0.75))
-    jw = 0.16
-    for s in (-1, 1):  # the jambs
-        b.box(t(cx + s * (DOOR_W / 2 + jw / 2) - jw / 2), t(cy + r_in - 0.02), t(BASE), t(jw), t(DRUM_T + 0.07), t(DOOR_H), "marble",
-              stage=0.3, tint=0.7)
-    b.box(t(cx - DOOR_W / 2 - jw), t(cy + r_in - 0.02), t(BASE + DOOR_H), t(DOOR_W + 2 * jw), t(DRUM_T + 0.07), t(0.3), "marble",
-          stage=0.4, tint=0.7)  # the lintel
-    for s in (-1, 1):  # the two orichalc leaves, set back in the wall
-        b.box(t(cx + (s - 1) * DOOR_W / 4 + 0.006), t(cy + r_in + 0.1), t(BASE + 0.03), t(DOOR_W / 2 - 0.012), t(0.05),
-              t(DOOR_H - 0.03), "orichalc", stage=0.85, tint=0.5)
-        if b.detail:
-            for zz, hh in ((0.45, 0.85), (1.45, 0.75), (2.35, 0.3)):
-                b.box(t(cx + (s - 1) * DOOR_W / 4 + 0.09), t(cy + r_in + 0.15), t(BASE + zz), t(DOOR_W / 2 - 0.18), t(0.015), t(hh),
-                      "orichalc", stage=0.86, tint=0.75)
-            b.lathe(t(cx + s * 0.07), t(cy + r_in + 0.165), t(BASE + 1.3), [(t(0.03), 0), (t(0.03), t(0.02)), (t(0.0), t(0.02))],
-                    "orichalc", sides=10, stage=0.87, tint=0.9)  # a knob
-    b.box(t(cx - DOOR_W / 2), t(cy + r_in - 0.02), t(BASE), t(DOOR_W), t(DRUM_T + 0.07), t(0.03), "marble", stage=0.3)
-    if b.detail:
-        b.prop("door wreath", t(cx - 0.22), t(cy + r_out - 0.1 + 0.1), t(BASE + DOOR_H + 0.4), t(cx + 0.22), t(cy + r_out + 0.14),
-               t(BASE + DOOR_H + 0.86))
-        D.wreath(b, D.Wall(cx - 1.0, cy + r_out + 0.06, 2.0, "x", BASE, DRUM_TOP - BASE, 0.1, outward=-1), 1.0,
-                 DOOR_H + 0.62, radius=0.17, rng=rng)
-    # Under the dome: a sea-blue band with waves curling on it, the orichalc coping over it.
-    zb = DRUM_TOP - 0.5
-    sides = 96 if b.detail else 24
-    if b.detail:
-        OB.band(b, t(cx), t(cy), t(zb), [(t(r_out + 0.003), 0), (t(r_out + 0.003), t(0.18))], "blue_paint", sides=sides, stage=0.62,
-                tint=0.55)
-        n = 64
-        for i in range(n):
-            a = 2 * math.pi * i / n
-            pts = []
-            for j in range(9):
-                f = j / 8
-                ang = a + (2 * math.pi / n) * (0.1 + 0.7 * f)
-                zz = zb + 0.03 + 0.1 * math.sin(math.pi * min(1.0, f * 1.25))
-                if f > 0.8:
-                    zz -= 0.05 * (f - 0.8) / 0.2
-                rr = r_out + 0.008
-                pts.append((t(cx + rr * math.cos(ang)), t(cy + rr * math.sin(ang)), t(zz)))
-            b.tube_path(pts, t(0.008), "white_paint", sides=4, stage=0.63, caps=False)
-    OB.band(b, t(cx), t(cy), t(DRUM_TOP - 0.08), [(t(r_out - 0.02), 0), (t(r_out + 0.06), 0), (t(r_out + 0.07), t(0.08)),
-                                                  (t(r_out - 0.02), t(0.08)), (t(r_out - 0.02), 0)], "orichalc", sides=sides,
-            stage=0.64, tint=0.6)
-
-
-def dome(b, rng):
-    """The dome of turquoise tiles (OB.ring_roof swelling up), a marble lantern on its top with round windows
-    under an orichalc cap, an orichalc ball and spike on that."""
-    cx, cy = RC
-    OB.ring_roof(b, rng, cx, cy, EAVE[0], EAVE[1], CROWN[0], CROWN[1], bow=BOW, dome=True)
-    z0, z1 = CROWN[1] - 0.15, CROWN[1] + LANTERN_H
-    b.solid("lantern", t(cx - LANTERN_R), t(cy - LANTERN_R), t(DRUM_TOP), t(cx + LANTERN_R), t(cy + LANTERN_R), t(z1 + 0.97))
-    sides = 24 if b.detail else 10
-    b.lathe(t(cx), t(cy), t(z0), [(t(LANTERN_R), 0), (t(LANTERN_R), t(z1 - z0)), (t(0.0), t(z1 - z0))], "marble", sides=sides,
-            stage=0.9, tint=0.65)
-    if b.detail:
-        for k in range(6):  # round windows, dark glass of the lantern's shadow (dark wood shutters behind)
-            a = 2 * math.pi * (k + 0.5) / 6
-            p = (cx + (LANTERN_R + 0.004) * math.cos(a), cy + (LANTERN_R + 0.004) * math.sin(a), CROWN[1] + 0.3)
-            q = (cx + (LANTERN_R + 0.02) * math.cos(a), cy + (LANTERN_R + 0.02) * math.sin(a), CROWN[1] + 0.3)
-            b.tube_path(_T([p, q]), t(0.1), "orichalc", sides=12, stage=0.91, tint=0.55)
-            q2 = (cx + (LANTERN_R + 0.024) * math.cos(a), cy + (LANTERN_R + 0.024) * math.sin(a), CROWN[1] + 0.3)
-            b.tube_path(_T([q, q2]), t(0.075), "dark_wood", sides=12, stage=0.91, tint=0.2)
-    b.lathe(t(cx), t(cy), t(z1), [(t(LANTERN_R + 0.08), 0), (t(LANTERN_R + 0.08), t(0.05)), (t(LANTERN_R - 0.02), t(0.12)),
-                                  (t(0.24), t(0.26)), (t(0.1), t(0.36)), (t(0.0), t(0.38))], "orichalc", sides=sides, stage=0.92,
-            tint=0.6, smooth=b.detail)  # the cap
-    import bo_sculpt as K
-    K.blob(b, (cx, cy, z1 + 0.47), (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda u, v, w: 0.1, "orichalc",
-           rings=8 if b.detail else 4, segs=10 if b.detail else 6, stage=0.93, tint=0.75)
-    b.lathe(t(cx), t(cy), t(z1 + 0.55), [(t(0.035), 0), (t(0.0), t(0.42))], "orichalc", sides=8 if b.detail else 4, stage=0.93,
-            tint=0.8)  # the spike
-
-
-def wing(b, rng, room, side):
-    """A gallery wing: marble ashlar on a footing, a door to the court with a wreath, a window in each end wall's
-    middle; a gable roof of turquoise tiles along y, its gable to the court with an orichalc shell and a band of
-    waves under it."""
-    x, y, w, d = WINGS[side]
-    D.footing(b, x - 0.05, y - 0.05, w + 0.1, d + 0.1, h=BASE, rng=rng, group="wing " + side)
-    room(b, rng, x, y, w, d, BASE, WING_H, thick=0.34, part="marble", block=(0.5, 0.28),
-         doors=[("s", (w - 0.9) / 2, 0.9, 2.0)], windows=[("e", "mid", 0.45, 1.3, 0.75), ("w", "mid", 0.45, 1.3, 0.75)],
-         wreath=True, ornate=True, group="wing " + side)
-    dx0 = x + (w - 0.9) / 2
-    for jx in (dx0 - 0.06, dx0 + 0.9):  # the door's orichalc frame
-        b.cbox(t(jx), t(y + d), t(BASE), t(0.06), t(0.03), t(2.0), t(0.006), "orichalc", stage=0.85, tint=0.55)
-    b.cbox(t(dx0 - 0.09), t(y + d), t(BASE + 2.0), t(1.08), t(0.035), t(0.07), t(0.006), "orichalc", stage=0.85, tint=0.6)
-    D.tiled_roof(b, x, y, w, d, WING_TOP, WING_RISE, rng, along_x=False, overhang=0.3, antefix=True, tiles="roof_turquoise",
-                 gable="marble", group="wing " + side)
-    RF.shell_fan(b, x + w / 2, y + d, WING_TOP + 0.1, 0.36, normal=(0, 1), stage=0.88, ribs=9 if b.detail else 5)
-    UN.waves(b, (x + 0.15, y + d), w - 0.3, "x", (0, 1), BASE + 2.95)
-
-
-def court(b, rng):
-    """The court's paving of marble slabs, every third a turquoise stone; strips in front of the wings beside the
-    round step; the path of slabs to the road."""
-    x0, y0, x1, y1 = COURT
+def forecourt(b, rng):
+    """At the stairs' foot an apron of marble slabs, from it a path of blue-grey and turquoise slabs to the road."""
+    x0, y0, x1, y1 = APRON
     g = random.Random(b.name.replace("_lod1", "") + " court")
-    b.solid("court paving", t(x0), t(y0), 0, t(x1), t(y1), t(PAVE), block="court")
-    for sx0, sx1 in STRIPS:
-        b.solid("court paving", t(sx0), t(FRONT + 0.05), 0, t(sx1), t(y0), t(PAVE), block="court")
+    b.solid("apron", t(x0), t(y0), 0, t(x1), t(y1), t(0.06), block="court")
     if b.detail:
-        rows = [(y0, y1, x0, x1)] + [(FRONT + 0.05, y0, sx0, sx1) for sx0, sx1 in STRIPS]
-        for ya, yb, xa, xb in rows:
-            nx = max(1, int(round((xb - xa) / 0.62)))
-            sx = (xb - xa) / nx
-            yy, row = ya, 0
-            while yy < yb - 0.01:
-                dy = min(0.45, yb - yy)
-                for i in range(nx):
-                    part = "teal_stone" if (i + row) % 3 == 0 else "marble"
-                    b.cbox(t(xa + i * sx + 0.004), t(yy + 0.004), 0, t(sx - 0.008), t(dy - 0.008), t(PAVE), t(0.008), part,
-                           stage=0.07, tint=g.uniform(0.4, 0.7))
-                yy += 0.45
-                row += 1
+        nx = 8
+        w = (x1 - x0) / nx
+        for i in range(nx):
+            b.cbox(t(x0 + i * w + 0.004), t(y0 + 0.004), 0, t(w - 0.008), t(y1 - y0 - 0.008), t(0.06), t(0.008),
+                   "teal_stone" if i % 3 == 1 else "marble", stage=0.07, tint=g.uniform(0.4, 0.7))
     else:
-        b.box(t(x0), t(y0), 0, t(x1 - x0), t(y1 - y0), t(PAVE), "marble", stage=0.07, tint=0.55)
-        for sx0, sx1 in STRIPS:
-            b.box(t(sx0), t(FRONT + 0.05), 0, t(sx1 - sx0), t(y0 - FRONT - 0.05), t(PAVE), "marble", stage=0.07, tint=0.55)
-    b.solid("path", t(PATH[0]), t(y1), 0, t(PATH[1]), t(11.98), t(PAVE), block="path")
+        b.box(t(x0), t(y0), 0, t(x1 - x0), t(y1 - y0), t(0.06), "marble", stage=0.07, tint=0.55)
+    b.solid("path", t(PATH[0]), t(y1), 0, t(PATH[1]), t(11.98), t(0.06), block="path")
     yy = y1 + 0.02
     while yy < 11.9:
-        for k, px in enumerate((PATH[0] + g.uniform(0.0, 0.02), PATH[0] + 0.4 + g.uniform(0.0, 0.01))):
-            b.cbox(t(px), t(yy), 0, t(0.38), t(min(0.36, 11.97 - yy)), t(PAVE), t(0.015), "teal_stone" if k == 1 else "stone_cool",
-                   stage=0.1, tint=g.uniform(0.35, 0.65))
+        for k in range(4):
+            px = PATH[0] + 0.02 + k * 0.49 + g.uniform(0.0, 0.01)
+            b.cbox(t(px), t(yy), 0, t(0.47), t(min(0.36, 11.97 - yy)), t(0.06), t(0.015),
+                   "teal_stone" if (k + int(yy / 0.39)) % 3 == 0 else "stone_cool", stage=0.1, tint=g.uniform(0.35, 0.65))
         yy += 0.39
 
 
-def statues(b, rng):
-    """Two orichalc statues on marble pedestals by the path (ch. 6: orichalc on statues): the reveller with the
-    raised cup and the staff of the automaton's shrine (bo_inventors), five times its size, on a pedestal with a
-    band of waves; the west one looks east, the east one west, both toward the path."""
-    import bo_inventors as IW
+def column(b, x, y, rng):
+    """A massive Ionic column (the palace's, ch. 49) with a band of sea blue between two white rings a quarter up its
+    shaft, painted on the marble (Atlantis, ch. 6)."""
+    P.ionic(b, x, y, BASE, COL_TOP - BASE, COL_R, rng, group="peristyle")
+    k = COL_R / 0.28
+    zb = BASE + 0.26 * k + 0.95
+    r = COL_R * 1.035
+    sides = 32 if b.detail else 12
+    b.lathe(t(x), t(y), t(zb), [(t(r - 0.03), 0), (t(r), 0), (t(r), t(0.22)), (t(r - 0.03), t(0.22))], "blue_paint", sides=sides,
+            stage=0.45, tint=0.5)
+    if b.detail:
+        for zz in (-0.035, 0.22):
+            b.lathe(t(x), t(y), t(zb + zz), [(t(r - 0.03), 0), (t(r + 0.008), 0), (t(r + 0.008), t(0.035)), (t(r - 0.03), t(0.035))],
+                    "white_paint", sides=sides, stage=0.46)
+
+
+def peristyle(b, rng):
+    xs = _xs(N_FRONT, *COLS_X)
+    ys = _xs(N_SIDE, *COLS_Y)
+    for x in xs:
+        for y in COLS_Y:
+            column(b, x, y, rng)
+    for y in ys[1:-1]:
+        for x in COLS_X:
+            column(b, x, y, rng)
+
+
+def _faces():
+    """The entablature's four faces: (name, the face's line, its run start, end, along x, the outward sign)."""
+    x0, y0, x1, y1 = ENT
+    return [("s", y1, x0, x1, True, 1), ("n", y0, x0, x1, True, -1), ("e", x1, y0, y1, False, 1), ("w", x0, y0, y1, False, -1)]
+
+
+def _band(b, face, z0, z1, out, part, stage, tint=0.55):
+    """A course of the entablature along one face, the beam's width deep, `out` before the face. The south and north
+    courses run the whole width; the east and west ones only between them (no faces of two courses on one plane at
+    the corners)."""
+    _n, f, a, c, along_x, s = face
+    back = 2 * HALF
+    lo, hi = (f - back, f + out) if s > 0 else (f - out, f + back)
+    if along_x:
+        b.box(t(a - out), t(lo), t(z0), t(c - a + 2 * out), t(hi - lo), t(z1 - z0), part, stage=stage, tint=tint)
+    else:
+        b.box(t(lo), t(a + back), t(z0), t(hi - lo), t(c - a - 2 * back), t(z1 - z0), part, stage=stage, tint=tint)
+
+
+def _on_face(face, along, out, z):
+    """A point `out` before a face, `along` its run, at z; and the face's outward normal."""
+    _n, f, _a, _c, along_x, s = face
+    if along_x:
+        return (along, f + s * out, z), (0.0, float(s), 0.0)
+    return (f + s * out, along, z), (float(s), 0.0, 0.0)
+
+
+def _ring(b, c, nrm, r, tube, part, stage, tint=0.6, sides=5, n=28):
+    """A ring of tube in the plane of a face (normal `nrm`) round the point c."""
+    u = (1.0, 0.0, 0.0) if abs(nrm[0]) < 0.5 else (0.0, 1.0, 0.0)
+    pts = [tuple(c[i] + r * (math.cos(2 * math.pi * j / n) * u[i] + math.sin(2 * math.pi * j / n) * (1.0 if i == 2 else 0.0))
+                 for i in range(3)) for j in range(n + 1)]
+    b.tube_path(_T(pts), t(tube), part, sides=sides, stage=stage, tint=tint, caps=False)
+
+
+def rings(b, c, nrm, r, stage=0.56):
+    """The rings of Atlantis (Plato: three rings of water round the island): a turquoise disc, two orichalc rings on
+    it and an orichalc boss, set on a face."""
     import bo_sculpt as K
-    hw, top = PED
-    for k, (sx, sy) in enumerate(STATUES):
-        b.solid("pedestal", t(sx - hw), t(sy - hw), t(PAVE), t(sx + hw), t(sy + hw), t(top))
-        b.cbox(t(sx - hw), t(sy - hw), t(PAVE), t(2 * hw), t(2 * hw), t(0.14), t(0.012), "marble", stage=0.3, tint=0.5)
-        b.cbox(t(sx - hw + 0.06), t(sy - hw + 0.06), t(PAVE + 0.14), t(2 * hw - 0.12), t(2 * hw - 0.12), t(top - PAVE - 0.26),
-               t(0.01), "marble", stage=0.32, tint=0.65)
-        b.cbox(t(sx - hw), t(sy - hw), t(top - 0.12), t(2 * hw), t(2 * hw), t(0.12), t(0.012), "marble", stage=0.34, tint=0.55)
-        UN.waves(b, (sx - hw + 0.1, sy + hw - 0.06), 2 * hw - 0.2, "x", (0, 1), top - 0.48)
-        UN.waves(b, (sx + hw - 0.06, sy - hw + 0.1), 2 * hw - 0.2, "y", (1, 0), top - 0.48)
-        m = b.mark()
-        IW._statuette(b, 0.0, 0.0, 0.0, K)
-        turn = math.pi / 2 if k == 0 else -math.pi / 2  # the figure faced south (+y); now east or west
-        c, s = math.cos(turn), math.sin(turn)
-        b.bm.faces.ensure_lookup_table()
-        b.bm.verts.index_update()
-        seen = set()
-        for i in range(m, len(b.bm.faces)):
-            for v in b.bm.faces[i].verts:
-                if v.index in seen:
-                    continue
-                seen.add(v.index)
-                px, py, pz = v.co.x, -v.co.y, v.co.z  # tiles, plot y
-                rx, ry = px * c - py * s, px * s + py * c
-                v.co.x = t(sx) + rx * STATUE_SCALE
-                v.co.y = -(t(sy) + ry * STATUE_SCALE)
-                v.co.z = t(top) + pz * STATUE_SCALE
-        b.solid_since("statue", m)
+    K.revolve(b, c, nrm, [(0.0, 0.0), (r, 0.0), (r, 0.012), (0.0, 0.012)], "teal_stone", sides=24, stage=stage, tint=0.5)
+    for f in (1.0, 0.62):
+        cc = tuple(c[i] + nrm[i] * 0.014 for i in range(3))
+        _ring(b, cc, nrm, r * f, r * 0.09, "orichalc", stage + 0.01, tint=0.6)
+    K.revolve(b, tuple(c[i] + nrm[i] * 0.01 for i in range(3)), nrm, [(0.0, 0.0), (r * 0.26, 0.0), (r * 0.24, r * 0.12), (0.0, r * 0.14)],
+              "orichalc", sides=14, stage=stage + 0.02, tint=0.7)
+
+
+def entablature(b, rng):
+    """Round all four sides over the columns: the architrave in three fasciae, the frieze with a roundel of the rings
+    of Atlantis in each bay and three grooved turquoise bars over each column, a band of sea blue with a white
+    meander, a row of dentils and the cornice standing out under the eaves; under it a ceiling of dark boards over
+    the walk between the columns and the cella."""
+    x0, y0, x1, y1 = ENT
+    for face in _faces():  # the solids: the beam and its mouldings out to the cornice's lip
+        _n, f, a, c, along_x, s = face
+        lo, hi = (f - 2 * HALF, f + OUT) if s > 0 else (f - OUT, f + 2 * HALF)
+        if along_x:
+            b.solid("entablature", t(a - OUT), t(lo), t(COL_TOP), t(c + OUT), t(hi), t(TOP), block="peristyle")
+        else:
+            b.solid("entablature", t(lo), t(a), t(COL_TOP), t(hi), t(c), t(TOP), block="peristyle")
+    b.solid("ceiling", t(x0 + 2 * HALF), t(y0 + 2 * HALF), t(TOP - 0.14), t(x1 - 2 * HALF), t(y1 - 2 * HALF), t(TOP - 0.02),
+            block="peristyle")
+    b.box(t(x0 + 2 * HALF), t(y0 + 2 * HALF), t(TOP - 0.14), t(x1 - x0 - 4 * HALF), t(y1 - y0 - 4 * HALF), t(0.12), "dark_wood",
+          stage=0.55, tint=0.4)
+    if not b.detail:
+        for face in _faces():
+            _band(b, face, COL_TOP, FRIEZE_TOP, 0.0, "marble", 0.5, 0.6)
+            _band(b, face, FRIEZE_TOP, TOP, OUT, "marble", 0.54, 0.7)
+        return
+    for face in _faces():
+        for k, (za, zb, out) in enumerate(((COL_TOP, COL_TOP + 0.15, 0.0), (COL_TOP + 0.15, COL_TOP + 0.3, 0.02),
+                                           (COL_TOP + 0.3, ARCH_TOP, 0.04))):  # the fasciae
+            _band(b, face, za, zb, out, "marble", 0.5, 0.55 + 0.05 * k)
+        _band(b, face, ARCH_TOP, FRIEZE_TOP, 0.0, "marble", 0.51, 0.62)  # the frieze
+        _band(b, face, FRIEZE_TOP, FRIEZE_TOP + 0.14, 0.05, "blue_paint", 0.52, 0.5)
+        _band(b, face, FRIEZE_TOP + 0.14, TOP - 0.13, 0.06, "marble", 0.53, 0.7)
+        _band(b, face, TOP - 0.13, TOP - 0.1, OUT - 0.04, "marble", 0.54, 0.6)
+        _band(b, face, TOP - 0.1, TOP, OUT, "marble", 0.54, 0.72)  # the cornice
+        _n, f, a, c, along_x, s = face
+        # The meander, white on the blue band.
+        if along_x:
+            D.meander(b, a + 0.05, f + s * 0.05 + (0.0 if s > 0 else 0.012), c - a - 0.1, FRIEZE_TOP + 0.02, True, s, unit=0.1,
+                      part="white_paint", stage=0.53)
+        else:
+            D.meander(b, f + s * 0.05 + (0.0 if s > 0 else 0.012), a + 0.05, c - a - 0.1, FRIEZE_TOP + 0.02, False, s, unit=0.1,
+                      part="white_paint", stage=0.53)
+        # The dentils under the cornice.
+        n = int((c - a) / 0.13)
+        for i in range(n):
+            al = a + (i + 0.5) * (c - a) / n
+            lo = f if s > 0 else f - 0.11
+            if along_x:
+                b.box(t(al - 0.03), t(lo), t(TOP - 0.19), t(0.06), t(0.11), t(0.06), "marble", stage=0.54, tint=0.65)
+            else:
+                b.box(t(lo), t(al - 0.03), t(TOP - 0.19), t(0.11), t(0.06), t(0.06), "marble", stage=0.54, tint=0.65)
+        # The frieze: three grooved bars over each column, a roundel of rings in each bay.
+        cols = _xs(N_FRONT, *COLS_X) if along_x else _xs(N_SIDE, *COLS_Y)
+        zm = (ARCH_TOP + FRIEZE_TOP) / 2
+        for ci in cols:
+            for j in (-1, 0, 1):
+                al = ci + j * 0.075
+                if along_x:
+                    b.box(t(al - 0.022), t(f if s > 0 else f - 0.015), t(ARCH_TOP + 0.04), t(0.044), t(0.015), t(FRIEZE_TOP - ARCH_TOP - 0.08),
+                          "teal_stone", stage=0.55, tint=0.45)
+                else:
+                    b.box(t(f if s > 0 else f - 0.015), t(al - 0.022), t(ARCH_TOP + 0.04), t(0.015), t(0.044), t(FRIEZE_TOP - ARCH_TOP - 0.08),
+                          "teal_stone", stage=0.55, tint=0.45)
+        for ca, cb in zip(cols, cols[1:]):
+            p, nrm = _on_face(face, (ca + cb) / 2, 0.001, zm)
+            rings(b, p, nrm, 0.15)
+
+
+@D._on_roof
+def acroterion(b, p, size, side=1):
+    """A marble acroterion: a palmette on the roof's apex or corner, faced south (or north)."""
+    D.palmette(b, p, True, side, size, part="marble")
+
+
+def cella(b, rng, room):
+    """The cella of marble ashlar up to the roof, its door south between the columns: two orichalc leaves in panels
+    with knobs, a wreath over it; flowers in pots either side of it on the stylobate."""
+    x, y, w, d = CELLA
+    dw, dh = DOOR
+    room(b, rng, x, y, w, d, BASE, TOP - BASE, thick=0.45, part="marble", block=(0.62, 0.31),
+         doors=[("s", (w - dw) / 2, dw, dh)], wreath=True, ornate=True, group="cella")
+    dx0 = x + (w - dw) / 2
+    for s in range(2):
+        b.box(t(dx0 + dw / 2 * s + 0.01), t(y + d - 0.32), t(BASE + 0.02), t(dw / 2 - 0.02), t(0.06), t(dh - 0.04), "orichalc", stage=0.85,
+              tint=0.5)
+        if b.detail:
+            for zz, hh in ((0.5, 1.1), (1.8, 1.0), (3.0, 0.4)):
+                b.box(t(dx0 + dw / 2 * s + 0.12), t(y + d - 0.265), t(BASE + zz), t(dw / 2 - 0.24), t(0.015), t(hh), "orichalc",
+                      stage=0.86, tint=0.75)
+            b.lathe(t(dx0 + dw / 2 + (s - 0.5) * 0.16), t(y + d - 0.25), t(BASE + 1.6), [(t(0.0), 0), (t(0.035), t(0.0)), (t(0.0), t(0.03))],
+                    "orichalc", sides=8, stage=0.87, tint=0.9)
+
+
+def roof(b, rng):
+    """The gable roof of turquoise tiles over the whole peristyle, ridge north-south, antefixes on its eaves; the
+    south pediment painted sea blue with the rings of Atlantis, a raking cornice; marble acroteria."""
+    x0, y0, x1, y1 = ENT
+    w, d = x1 - x0, y1 - y0
+    ridge = D.tiled_roof(b, x0, y0, w, d, TOP, RISE, rng, along_x=False, overhang=P.OVERHANG, antefix=True, tiles="roof_turquoise",
+                         gable="marble", group="main")
+    cx = (x0 + x1) / 2
+    if b.detail:
+        field = P.pediment_field(b, cx, w, TOP, RISE, y1)
+        span, rr, curve = P.roof_shape(w, RISE)  # the raking cornice along both edges of the pediment (the palace's,
+        for s in (-1, 1):  # ch. 49, without its horizontal cornice: the entablature's cornice is under it)
+            pts = []
+            for k in range(15):
+                dist = (w / 2 - 0.05) * (1 - k / 14)
+                pts.append((cx + s * dist, y1 + 0.04, P._gable_z(span, rr, curve, TOP + D.ROOF_BED, dist) - 0.15))
+            b.tube_path(_T(pts), t(0.05), "marble", sides=6, stage=0.6, tint=0.7, caps=True)
+        zb = field[0][1]
+        top = max(pz for _px, pz in field)
+        rings(b, (cx, y1 + 0.02, zb + (top - zb) * 0.42), (0.0, 1.0, 0.0), 0.5, stage=0.89)
+    acroterion(b, (cx, y1 + P.OVERHANG + 0.02, ridge(y1 + P.OVERHANG) - 0.02), 0.9)
+    acroterion(b, (cx, y0 - P.OVERHANG - 0.02, ridge(y0 - P.OVERHANG) - 0.02), 0.6, side=-1)
+    for cxp in (x0 - P.OVERHANG + 0.12, x1 + P.OVERHANG - 0.12):
+        acroterion(b, (cxp, y1 + P.OVERHANG + 0.02, TOP + D.ROOF_BED + 0.02), 0.38)
 
 
 def dial(b, rng):
@@ -314,15 +374,15 @@ def dial(b, rng):
     dx, dy, dz = DIAL
     det = b.detail
     x0, y0, x1, y1, ztop = PIER
-    b.solid("dial pier", t(x0), t(y0), t(PAVE), t(x1), t(y1), t(ztop))
-    b.cbox(t(x0), t(y0), t(PAVE), t(x1 - x0), t(y1 - y0), t(ztop - PAVE - 0.08), t(0.012), "marble", stage=0.3, tint=0.6)
+    b.solid("dial pier", t(x0), t(y0), t(GROUND), t(x1), t(y1), t(ztop))
+    b.cbox(t(x0), t(y0), t(GROUND), t(x1 - x0), t(y1 - y0), t(ztop - GROUND - 0.08), t(0.012), "marble", stage=0.3, tint=0.6)
     b.cbox(t(x0 - 0.04), t(y0 - 0.04), t(ztop - 0.08), t(x1 - x0 + 0.08), t(y1 - y0 + 0.08), t(0.08), t(0.01), "marble",
            stage=0.32, tint=0.7)
     UN.waves(b, (x0 + 0.06, y1), x1 - x0 - 0.12, "x", (0, 1), ztop - 0.4)
     px, pz = PINION
     b.prop("dial", t(dx - GEAR_R - 0.05), t(GEAR_Y[0] - 0.22), t(ztop), t(px + PINION_R + 0.05), t(dy + 0.29),
            t(dz + GEAR_R + 0.05))
-    b.prop("dial post", t(px - 0.04), t(GEAR_Y[0] - 0.22), t(PAVE), t(px + 0.04), t(GEAR_Y[0] - 0.1), t(ztop))
+    b.prop("dial post", t(px - 0.04), t(GEAR_Y[0] - 0.22), t(GROUND), t(px + 0.04), t(GEAR_Y[0] - 0.1), t(ztop))
     sides = 40 if det else 14
     # The fixed axle from the hands to its upright behind the wheel; the upright on the pier.
     IW._y_disc(b, dx, GEAR_Y[0] - 0.18, dy + 0.12, dz, 0.022, "bronze", 8 if det else 4, 0.9)
@@ -381,7 +441,7 @@ def dial(b, rng):
     IW._y_disc(b, px, dy + 0.13, dy + 0.26, pz - CRANK_R, 0.022, "dark_wood", 8 if det else 4, 0.93, tint=0.5)  # its handle
     b.loop = None
     # The pinion's post from the paving to its axle, behind the wheels.
-    b.box(t(px - 0.035), t(GEAR_Y[0] - 0.18), t(PAVE), t(0.07), t(0.07), t(pz - PAVE + 0.04), "bronze", stage=0.9, tint=0.45)
+    b.box(t(px - 0.035), t(GEAR_Y[0] - 0.18), t(GROUND), t(0.07), t(0.07), t(pz - GROUND + 0.04), "bronze", stage=0.9, tint=0.45)
 
 
 def dial_pose(time):
@@ -404,44 +464,62 @@ def pool(b, rng):
     import bo_sculpt as K
     x0, y0, x1, y1 = POOL
     h, wall = 0.42, 0.12
-    b.solid("basin", t(x0), t(y0), t(PAVE), t(x1), t(y1), t(PAVE + h))
-    b.cbox(t(x0), t(y0), t(PAVE), t(x1 - x0), t(y1 - y0), t(0.1), t(0.01), "stone_cool", stage=0.3, tint=0.45)
+    b.solid("basin", t(x0), t(y0), t(GROUND), t(x1), t(y1), t(GROUND + h))
+    b.cbox(t(x0), t(y0), t(GROUND), t(x1 - x0), t(y1 - y0), t(0.1), t(0.01), "stone_cool", stage=0.3, tint=0.45)
     for (ax, ay, w, d) in ((x0, y0, x1 - x0, wall), (x0, y1 - wall, x1 - x0, wall), (x0, y0 + wall, wall, y1 - y0 - 2 * wall),
                            (x1 - wall, y0 + wall, wall, y1 - y0 - 2 * wall)):
-        b.cbox(t(ax), t(ay), t(PAVE + 0.1), t(w), t(d), t(h - 0.1), t(0.012), "stone_cool", stage=0.31, tint=0.55)
-    b.box(t(x0 + wall), t(y0 + wall), t(PAVE + 0.1), t(x1 - x0 - 2 * wall), t(y1 - y0 - 2 * wall), t(0.24), "water", stage=0.95)
-    for k, sx in enumerate((x0 + 0.65, x1 - 0.65)):
-        b.prop("shell spout %d" % k, t(sx - 0.13), t(y0 + 0.02), t(PAVE + h), t(sx + 0.13), t(y0 + 0.26), t(PAVE + h + 0.56))
-        b.lathe(t(sx), t(y0 + 0.07), t(PAVE + h), [(t(0.05), 0), (t(0.05), t(0.36)), (t(0.0), t(0.36))], "marble",
+        b.cbox(t(ax), t(ay), t(GROUND + 0.1), t(w), t(d), t(h - 0.1), t(0.012), "stone_cool", stage=0.31, tint=0.55)
+    b.box(t(x0 + wall), t(y0 + wall), t(GROUND + 0.1), t(x1 - x0 - 2 * wall), t(y1 - y0 - 2 * wall), t(0.24), "water", stage=0.95)
+    for k, sx in enumerate((x0 + 0.36, x1 - 0.36)):
+        b.prop("shell spout %d" % k, t(sx - 0.13), t(y0 + 0.02), t(GROUND + h), t(sx + 0.13), t(y0 + 0.26), t(GROUND + h + 0.56))
+        b.lathe(t(sx), t(y0 + 0.07), t(GROUND + h), [(t(0.05), 0), (t(0.05), t(0.36)), (t(0.0), t(0.36))], "marble",
                 sides=10 if b.detail else 5, stage=0.9)
-        K.revolve(b, (sx, y0 + 0.11, PAVE + h + 0.42), (0.0, 1.0, -0.5), [(0.0, 0.0), (0.1, 0.02), (0.11, 0.05), (0.0, 0.06)],
+        K.revolve(b, (sx, y0 + 0.11, GROUND + h + 0.42), (0.0, 1.0, -0.5), [(0.0, 0.0), (0.1, 0.02), (0.11, 0.05), (0.0, 0.06)],
                   "orichalc", sides=12 if b.detail else 6, stage=0.92, tint=0.6)
 
 
 @makes("plant")
 def green(b, rng):
-    """A cypress in the south-west corner and one east of the court, laurels in pots by the path's south end,
-    flowers in pots by the hall's door, ivy on the west wing's west wall."""
-    P.cypress(b, rng, 0.8, 11.1, z=0.02, h=3.0)
-    P.cypress(b, rng, 11.45, 6.6, z=0.02, h=2.8)
-    for px in (5.05, 6.95):
-        D.potted_plant(b, px, 11.35, scale=0.55, rng=rng, z=0.0, name="laurel %.1f" % px, bloom=None)
-    for px in (5.05, 6.95):
-        D.potted_plant(b, px, 5.86, scale=0.45, rng=rng, z=PAVE, name="flowers %.1f" % px)
-    if b.detail:
-        D.ivy(b, WINGS["w"][0], 1.4, 0.5, BASE, BASE + 2.4, rng, along_x=False, out=-1)
+    """A cypress in the south-west corner and one east of the stairs, laurels in pots either side of the stairs'
+    foot, flowers in pots either side of the door on the stylobate."""
+    P.cypress(b, rng, 0.6, 11.5, z=0.02, h=3.0)
+    P.cypress(b, rng, 11.5, 9.1, z=0.02, h=2.8)
+    for px in (STAIR[0] - 0.55, STAIR[1] + 0.55):
+        D.potted_plant(b, px, 9.3, scale=0.55, rng=rng, z=0.0, name="laurel %.1f" % px, bloom=None)
+    x, y, w, d = CELLA
+    for px in (x + (w - DOOR[0]) / 2 - 0.45, x + (w + DOOR[0]) / 2 + 0.45):
+        D.potted_plant(b, px, y + d + 0.4, scale=0.45, rng=rng, z=BASE, name="flowers %.1f" % px)
 
 
 @D.finishing  # the story comes last when it is built (STYL-BUDOWLI ch. 3 point 13)
 @makes("cloth")
 def story(b, rng, name):
-    """In the south-east corner (x 8.7-11.2, y 9.3-11.7), on the grass, in sight of the camera."""
+    """In the south-east corner (x 8.7-11.2, y 9.6-11.7), on the grass, in sight of the camera."""
     if name == "ketos":
         ketos(b, rng)
-    elif name == "wreck":
-        wreck(b, rng)
+    elif name == "vases":
+        vases(b, rng)
     else:
         trophy(b, rng)
+
+
+def _pot(b, x, y, z, prof, body, tint, bands=(), handles=(), sides=16):
+    """A painted vase: its profile (radius, height, metres) turned in `body`, a painted band (z0, z1, part) laid a hair
+    over it, handles as (from, to) points relative to its foot."""
+    b.lathe(t(x), t(y), t(z), [(t(r), t(h)) for r, h in prof], body, sides=sides, stage=0.92, tint=tint)
+    def r_at(h):
+        for (ra, ha), (rb, hb) in zip(prof, prof[1:]):
+            if ha <= h <= hb and hb > ha:
+                return ra + (rb - ra) * (h - ha) / (hb - ha)
+        return prof[0][0]
+    for z0, z1, part in bands:  # each painted band a hair over the body, in both views (B-042: the far view's outline)
+        pts = [(t(r_at(z0 + (z1 - z0) * k / 4) + 0.003), t(z0 + (z1 - z0) * k / 4)) for k in range(5)]
+        b.lathe(t(x), t(y), t(z), [(pts[0][0] - t(0.01), pts[0][1])] + pts + [(pts[-1][0] - t(0.01), pts[-1][1])], part,
+                sides=sides, stage=0.93, tint=0.5)
+    if b.detail:
+        for p0, p1, p2 in handles:
+            b.tube_path(_T([(x + p0[0], y + p0[1], z + p0[2]), (x + p1[0], y + p1[1], z + p1[2]), (x + p2[0], y + p2[1], z + p2[2])]),
+                        t(0.012), body, sides=5, stage=0.93)
 
 
 def _ellipsoid(a, h, d):
@@ -491,67 +569,51 @@ def ketos(b, rng):
                    stage=0.9, tint=0.6)
 
 
-def wreck(b, rng):
-    """Finds from the sea: a colossal bronze head of a god with a curly beard and inlaid stone eyes on an oak cradle;
-    a stone anchor with its rope hole; two amphorae with barnacles on them."""
-    import bo_sculpt as K
+def vases(b, rng):
+    """A collection of painted vases on a stepped marble bench: on its back step two amphorae and a hydria, orange
+    with black bands (black-figure), on its front step a black bell krater with an orange band of figures, a black
+    drinking cup on its stem and a slim black lekythos."""
     det = b.detail
-    up, side, fwd = (0, 0, 1), (1, 0, 0), (0, 1, 0)
-    cx0, cy0, cx1, cy1, ch = 9.1, 9.85, 10.1, 10.5, 0.36  # the cradle: two trestles and boards
-    b.solid("cradle", t(cx0), t(cy0), 0, t(cx1), t(cy1), t(ch))
-    for tx in (cx0 + 0.06, cx1 - 0.14):
-        b.box(t(tx), t(cy0 + 0.04), 0, t(0.08), t(cy1 - cy0 - 0.08), t(ch - 0.07), "wood", stage=0.88, tint=0.45)
-    b.box(t(cx0), t(cy0), t(ch - 0.07), t(cx1 - cx0), t(cy1 - cy0), t(0.07), "wood", stage=0.88, tint=0.6)
-    hx, hy, hz = 9.6, 10.15, ch + 0.5
-    b.prop("bronze head", t(hx - 0.34), t(hy - 0.33), t(ch), t(hx + 0.34), t(hy + 0.36), t(hz + 0.48))
-    b.lathe(t(hx), t(hy), t(ch), [(t(0.17), 0), (t(0.16), t(0.18)), (t(0.0), t(0.18))], "bronze", sides=16 if det else 6,
-            stage=0.9, tint=0.35)  # the broken neck it stands on
-    K.blob(b, (hx, hy, hz), side, up, fwd, _ellipsoid(0.27, 0.37, 0.29), "bronze", rings=12 if det else 5, segs=16 if det else 7,
-           stage=0.9, tint=0.4)
-    K.blob(b, (hx, hy + 0.13, hz - 0.25), side, up, fwd, _ellipsoid(0.23, 0.2, 0.16), "bronze", rings=8 if det else 4,
-           segs=12 if det else 6, stage=0.9, tint=0.33)  # the beard
-    K.blob(b, (hx, hy + 0.28, hz - 0.01), side, up, fwd, _ellipsoid(0.045, 0.09, 0.06), "bronze", rings=5 if det else 3,
-           segs=6 if det else 4, stage=0.91, tint=0.45)  # the nose
-    if det:
-        K.blob(b, (hx, hy + 0.23, hz + 0.13), side, up, fwd, _ellipsoid(0.21, 0.035, 0.05), "bronze", rings=5, segs=10, stage=0.91,
-               tint=0.45)  # the brows
-        K.blob(b, (hx, hy + 0.255, hz - 0.13), side, up, fwd, _ellipsoid(0.1, 0.025, 0.035), "bronze", rings=4, segs=8, stage=0.91,
-               tint=0.5)  # the moustache over the mouth
-        for s in (-1, 1):  # the inlaid eyes of white stone, dark pupils
-            K.blob(b, (hx + s * 0.1, hy + 0.235, hz + 0.065), side, up, fwd, _ellipsoid(0.055, 0.03, 0.025), "marble",
-                   rings=5, segs=8, stage=0.92, tint=0.85)
-            K.blob(b, (hx + s * 0.1, hy + 0.258, hz + 0.065), side, up, fwd, _ellipsoid(0.018, 0.018, 0.006), "black_paint",
-                   rings=4, segs=6, stage=0.93)
-        g = random.Random(b.name + " curls")
-        for i in range(15):  # curls of hair round the crown and of the beard
-            a = math.pi * (0.0 + i / 14)
-            p = (hx + 0.25 * math.cos(a), hy - 0.02 + 0.14 * math.sin(a), hz + 0.2 + 0.1 * math.sin(a))
-            K.blob(b, p, side, up, fwd, _ellipsoid(0.05, 0.05, 0.05), "bronze", rings=4, segs=6, stage=0.92, tint=g.uniform(0.3, 0.5))
-        for i in range(7):
-            a = math.pi * (0.15 + 0.7 * i / 6)
-            p = (hx + 0.17 * math.cos(a), hy + 0.24, hz - 0.33 + 0.07 * math.sin(a * 2))
-            K.blob(b, p, side, up, fwd, _ellipsoid(0.045, 0.045, 0.045), "bronze", rings=4, segs=6, stage=0.92, tint=g.uniform(0.25, 0.45))
-    ax, ay = 10.55, 10.1  # the stone anchor standing: a flat stone with a hole near its top
-    b.prop("anchor", t(ax - 0.24), t(ay - 0.07), 0, t(ax + 0.24), t(ay + 0.07), t(0.72))
-    b.cbox(t(ax - 0.22), t(ay - 0.06), 0, t(0.44), t(0.12), t(0.42), t(0.02), "stone", stage=0.9, tint=0.45)
-    for s in (-1, 1):
-        b.cbox(t(ax + s * 0.105 - 0.065), t(ay - 0.06), t(0.42), t(0.13), t(0.12), t(0.18), t(0.02), "stone", stage=0.9, tint=0.5)
-    b.cbox(t(ax - 0.17), t(ay - 0.06), t(0.6), t(0.34), t(0.12), t(0.12), t(0.02), "stone", stage=0.9, tint=0.5)
-    for k, (px, py) in enumerate(((10.95, 10.35), (10.6, 10.75))):  # the amphorae, barnacles on their bellies
-        b.prop("sea amphora %d" % k, t(px - 0.16), t(py - 0.16), 0, t(px + 0.16), t(py + 0.16), t(0.66))
-        b.lathe(t(px), t(py), 0, [(t(0.06), 0), (t(0.07), t(0.04)), (t(0.13), t(0.16)), (t(0.14), t(0.34)), (t(0.11), t(0.46)),
-                                  (t(0.05), t(0.54)), (t(0.04), t(0.64)), (t(0.05), t(0.65)), (t(0.0), t(0.65))], "orange_clay",
-                sides=16 if det else 6, stage=0.92, tint=0.4 + 0.15 * k)
-        if det:
-            for s in (-1, 1):
-                b.tube_path(_T([(px + s * 0.04, py, 0.6), (px + s * 0.1, py, 0.58), (px + s * 0.11, py, 0.47)]), t(0.012), "orange_clay",
-                            sides=5, stage=0.93)
-            g = random.Random(b.name + " barnacles %d" % k)
-            for i in range(9):
-                a, z = g.uniform(0, 2 * math.pi), g.uniform(0.12, 0.4)
-                r = 0.14 if 0.16 < z < 0.34 else 0.12
-                K.blob(b, (px + r * math.cos(a), py + r * math.sin(a), z), side, up, fwd, _ellipsoid(0.02, 0.016, 0.02), "marble",
-                       rings=4, segs=6, stage=0.94, tint=g.uniform(0.5, 0.8))
+    sd = 16 if det else 6
+    x0, x1, ya, ym, yb = 9.0, 11.0, 10.0, 10.3, 10.65
+    h1, h2 = 0.32, 0.64
+    b.solid("vase bench", t(x0), t(ya), 0, t(x1), t(yb), t(h1))
+    b.solid("vase bench", t(x0), t(ya), t(h1), t(x1), t(ym), t(h2))
+    b.cbox(t(x0), t(ya), 0, t(x1 - x0), t(yb - ya), t(h1), t(0.012), "marble", stage=0.6, tint=0.55)
+    b.cbox(t(x0 + 0.03), t(ya + 0.02), t(h1), t(x1 - x0 - 0.06), t(ym - ya - 0.02), t(h2 - h1), t(0.012), "marble", stage=0.62, tint=0.65)
+    amph = [(0.06, 0), (0.07, 0.04), (0.13, 0.16), (0.14, 0.34), (0.11, 0.46), (0.05, 0.54), (0.04, 0.64), (0.055, 0.66), (0.0, 0.66)]
+    yc = (ya + ym) / 2
+    for k, ax in enumerate((x0 + 0.35, x1 - 0.35)):
+        b.prop("amphora %d" % k, t(ax - 0.16), t(yc - 0.15), t(h2), t(ax + 0.16), t(yc + 0.15), t(h2 + 0.67))
+        _pot(b, ax, yc, h2, amph, "orange_clay", 0.45 + 0.15 * k, bands=[(0.2, 0.36, "black_glaze"), (0.55, 0.64, "black_glaze")],
+             handles=[((s * 0.04, 0, 0.6), (s * 0.11, 0, 0.59), (s * 0.12, 0, 0.47)) for s in (-1, 1)], sides=sd)
+    hx = (x0 + x1) / 2
+    hyd = [(0.07, 0), (0.08, 0.03), (0.15, 0.14), (0.16, 0.24), (0.12, 0.34), (0.05, 0.4), (0.045, 0.48), (0.07, 0.5), (0.0, 0.49)]
+    b.prop("hydria", t(hx - 0.2), t(yc - 0.15), t(h2), t(hx + 0.2), t(yc + 0.15), t(h2 + 0.51))
+    _pot(b, hx, yc, h2, hyd, "orange_clay", 0.55, bands=[(0.24, 0.34, "black_glaze")],
+         handles=[((s * 0.14, 0, 0.18), (s * 0.19, 0, 0.22), (s * 0.15, 0, 0.27)) for s in (-1, 1)]
+         + [((0, -0.05, 0.45), (0, -0.13, 0.4), (0, -0.13, 0.3))], sides=sd)
+    yf = (ym + yb) / 2
+    krat = [(0.07, 0), (0.08, 0.03), (0.055, 0.06), (0.1, 0.1), (0.15, 0.2), (0.19, 0.33), (0.2, 0.36), (0.18, 0.36), (0.0, 0.32)]
+    b.prop("krater", t(hx - 0.22), t(yf - 0.17), t(h1), t(hx + 0.22), t(yf + 0.17), t(h1 + 0.37))
+    _pot(b, hx, yf, h1, krat, "orange_clay", 0.5, bands=[(0.06, 0.16, "black_glaze"), (0.27, 0.36, "black_glaze")],
+         handles=[((s * 0.14, 0, 0.18), (s * 0.2, 0, 0.2), (s * 0.17, 0, 0.25)) for s in (-1, 1)], sides=sd)
+    if det:  # the figures on its band: black dancers as small strokes
+        for i in range(10):
+            a = 2 * math.pi * i / 10
+            r = 0.155
+            b.obox(_T([(hx + r * math.cos(a), yf + r * math.sin(a), h1 + 0.215)])[0], (t(-0.012 * math.sin(a)), t(0.012 * math.cos(a)), 0),
+                   (t(0.006 * math.cos(a)), t(0.006 * math.sin(a)), 0), (0, 0, t(0.04)), "black_glaze", stage=0.94)
+    cx = x0 + 0.4
+    cup = [(0.04, 0), (0.04, 0.008), (0.012, 0.02), (0.012, 0.07), (0.07, 0.09), (0.13, 0.13), (0.12, 0.13), (0.0, 0.1)]
+    b.prop("cup", t(cx - 0.17), t(yf - 0.14), t(h1), t(cx + 0.17), t(yf + 0.14), t(h1 + 0.14))
+    _pot(b, cx, yf, h1, cup, "orange_clay", 0.45, bands=[(0.09, 0.13, "black_glaze")],
+         handles=[((s * 0.11, 0, 0.12), (s * 0.16, 0, 0.125), (s * 0.13, 0, 0.115)) for s in (-1, 1)], sides=sd)
+    lx = x1 - 0.4
+    lek = [(0.04, 0), (0.045, 0.02), (0.05, 0.05), (0.055, 0.2), (0.05, 0.22), (0.02, 0.25), (0.015, 0.29), (0.03, 0.31), (0.0, 0.3)]
+    b.prop("lekythos", t(lx - 0.08), t(yf - 0.08), t(h1), t(lx + 0.08), t(yf + 0.08), t(h1 + 0.32))
+    _pot(b, lx, yf, h1, lek, "orange_clay", 0.4, bands=[(0.02, 0.2, "black_glaze")],
+         handles=[((0.0, 0.0, 0.28), (0.035, 0.0, 0.27), (0.04, 0.0, 0.225))], sides=sd)
 
 
 def trophy(b, rng):
@@ -610,20 +672,20 @@ def trophy(b, rng):
 
 def build(b, rng, story_name, room):
     b.wonk = 0.33  # the hand-made swell grows with the distance from the middle (bo_asset._wonk): 6 tiles wide, a
-    # third of it bends the wings' ends as far as a 2-tile building's (some 5 cm), not 15 cm (the far view's eaves)
-    step(b, rng)
-    drum(b, rng)
-    dome(b, rng)
-    wing(b, rng, room, "w")
-    wing(b, rng, room, "e")
-    court(b, rng)
-    statues(b, rng)
+    # third of it bends the ends as far as a 2-tile building's (some 5 cm), not 15 cm (the far view's eaves)
+    base(b, rng)
+    stairs(b, rng)
+    peristyle(b, rng)
+    cella(b, rng, room)
+    entablature(b, rng)
+    roof(b, rng)
+    forecourt(b, rng)
     dial(b, rng)
     pool(b, rng)
     green(b, rng)
     story(b, rng, story_name)
     D.grass(b, rng, 40)
-    b.scaffold(height=t(9.9))
+    b.scaffold(height=t(10.0))
     if not b.detail:
         return
     b.loop_anim = (PERIOD, dial_pose)

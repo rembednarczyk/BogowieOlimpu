@@ -514,7 +514,7 @@ func _build_view() -> void:
 	elif build_view == 64:  # museums (tools/blender/bo_museum.py, docs/STYL-BUDOWLI.md ch. 65): the three stories with the
 		# dial at three moments of its turn, their far views and ruins
 		node.ui.visible = false
-		var mstories := ["ketos", "wreck", "trophy"]
+		var mstories := ["ketos", "vases", "trophy"]
 		for i in mstories.size():
 			for row in 3:
 				var mname: String = "museum_" + mstories[i] + ["", "_lod1", "_ruin"][row]

@@ -808,7 +808,7 @@ func _process(_d: float) -> bool:
 	check("inventors_workshop" in game.DOOR_TO_ROAD, "the inventors' workshop's door looks at the road")
 	# The museum (ch. 65): three stories, each with its far view and ruin; the dial turns in 288 frames (12 s); its
 	# door to the road.
-	check(game.BUILDING_STORIES["museum"] == ["ketos", "wreck", "trophy"], "the museum's three stories")
+	check(game.BUILDING_STORIES["museum"] == ["ketos", "vases", "trophy"], "the museum's three stories")
 	for story in game.BUILDING_STORIES["museum"]:
 		var muname: String = "museum_" + story
 		check(game._model(muname) != null and game._model(muname + "_lod1") != null and game._model(muname + "_ruin") != null,

@@ -1755,7 +1755,7 @@ for _story, _note in _IW.STORIES.items():
 import bo_museum as _MU
 
 
-@model("museum", "museum", "muzeum (Atlantyda): okrągła sala z marmurowych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal pod kopułą; po bokach dwa skrzydła galerii ze szczytami do dziedzińca i muszlami z orichalku; na dziedzińcu dwa posągi z orichalku na postumentach przy ścieżce, wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i długi basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach, bluszcz")
+@model("museum", "museum", "muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach")
 def museum(b, rng, story=None):
     _MU.build(b, rng, story or "ketos", _room)
 
