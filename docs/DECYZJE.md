@@ -126,6 +126,10 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 
 Właściciel: „daj temu stadionowi więcej kolorów jak na grafice referencyjnej, ale zgodnie z naszym przewodnikiem”. Barwy wyłącznie z palety przewodnika (STYL-BUDOWLI rozdz. 2): malowane tło fryzu (`blue_paint`) i czerwony pas architrawu, meander `ochre` na niebieskim pasie murku areny, czerwony pas pod koroną muru tylnego, szachownica `teal_stone`/`rose_stone` na tarasie i `porphyry` na ścieżce, proporce purpurowe i szafranowe na kolumnadzie, poduszki na tronach, donice z kwiatami. Z grafiki referencyjnej tylko pomysł barwnych pasów (R-002). Szczegóły: STYL-BUDOWLI rozdz. 60 pkt 15a.
 
+### 2026-12-04: Uniwersytet
+
+Uniwersytet Atlantydy (3×3) jako sala uczonych pod turkusową dachówką z krużgankami po bokach dziedzińca, wzorzec Muzejonu aleksandryjskiego. Praca w pętli: model nieba (wzorzec sfery Archimedesa), w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi, każde we własnym tempie (12 s). Wschodni krużganek otwarty z obu stron, bo mur zasłaniał kamerze dziedziniec. Historie: dioptra, kolekcja, ogród roślin. Szczegóły: STYL-BUDOWLI rozdz. 62.
+
 ### 2026-12-04: Biblioteka
 
 Biblioteka Atlantydy (2×2) jako marmurowa sala pod turkusową dachówką ze szczytem do drogi, portyk z dwiema kolumnami atlantydzkimi, fale na belce, muszla z orichalku w szczycie. Praca w pętli: drążki rozwiniętego zwoju na pulpicie obracają się i przewijają go. Uwagi właściciela przy pierwszej wersji: zwoje za kolumnami (pulpit przeniesiony przed portyk, bo zasłaniała go kolumna), basen w narożniku zamieniony na ławę czytelników ze stelą katalogu (wybór z czterech propozycji), brązowa mapa czytała się jako czerwona tarcza (teraz malowana deska), paski zamiast pisma zastąpione prawdziwym tekstem. Właściciel zaproponował hasła z gry referencyjnej; użyliśmy własnych tekstów greckich (początki Odysei i Iliady, imiona autorów), bo teksty z gry referencyjnej wyklucza R-002. Szczegóły: STYL-BUDOWLI rozdz. 61.

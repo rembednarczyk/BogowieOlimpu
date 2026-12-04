@@ -8198,6 +8198,154 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, stocznia trier: nabrzeże z kamienia, brukowana pochylnia schodząca do wody, triera na klockach w etapach (stępka, wręgi, poszycie, gotowa smołowana z taranem, oczami, wysięgnikiem wioseł i rufą), brama z bloczkiem podnosząca deskę w pętli pracy, sterty desek i zbroje według zapasu, stojak wioseł, szopa cieśli; historia: żagiel: złożony żagiel na kozłach, maszt i reja na klockach"
  },
+ "university.glb": {
+  "building": "university",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz"
+ },
+ "university_collection.glb": {
+  "building": "university",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz; historia: kolekcja: marmurowy stół z wielką muszlą, amfora i kamień, który spadł z nieba"
+ },
+ "university_collection_lod1.glb": {
+  "building": "university",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz; historia: kolekcja: marmurowy stół z wielką muszlą, amfora i kamień, który spadł z nieba"
+ },
+ "university_collection_ruin.glb": {
+  "building": "university",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz; historia: kolekcja: marmurowy stół z wielką muszlą, amfora i kamień, który spadł z nieba"
+ },
+ "university_dioptra.glb": {
+  "building": "university",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz; historia: dioptra: przyrząd do celowania w gwiazdy na trójnogu, z półkolem stopni i listwą z przeziernikami"
+ },
+ "university_dioptra_lod1.glb": {
+  "building": "university",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz; historia: dioptra: przyrząd do celowania w gwiazdy na trójnogu, z półkolem stopni i listwą z przeziernikami"
+ },
+ "university_dioptra_ruin.glb": {
+  "building": "university",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz; historia: dioptra: przyrząd do celowania w gwiazdy na trójnogu, z półkolem stopni i listwą z przeziernikami"
+ },
+ "university_herbs.glb": {
+  "building": "university",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz; historia: ogród roślin: dwie podniesione grzędy z ziołami i krzewami, tabliczki z nazwami"
+ },
+ "university_herbs_lod1.glb": {
+  "building": "university",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz; historia: ogród roślin: dwie podniesione grzędy z ziołami i krzewami, tabliczki z nazwami"
+ },
+ "university_herbs_ruin.glb": {
+  "building": "university",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz; historia: ogród roślin: dwie podniesione grzędy z ziołami i krzewami, tabliczki z nazwami"
+ },
+ "university_lod1.glb": {
+  "building": "university",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz"
+ },
+ "university_ruin.glb": {
+  "building": "university",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz"
+ },
  "urchin_quay.glb": {
   "building": "urchin_quay",
   "footprint": [

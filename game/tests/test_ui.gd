@@ -779,6 +779,15 @@ func _process(_d: float) -> bool:
 			"library model, far view and ruin: " + lbname)
 		check(game._model_material(lbname).get_shader_parameter("loop_len") == 192, "the roll winds in 192 frames: " + lbname)
 	check("bibliotheke" in game.DOOR_TO_ROAD, "the library's door looks at the road")
+	# The university (ch. 62): three stories, each with its far view and ruin; the model of the heavens turns in 288
+	# frames (12 s); its door to the road.
+	check(game.BUILDING_STORIES["university"] == ["dioptra", "collection", "herbs"], "the university's three stories")
+	for story in game.BUILDING_STORIES["university"]:
+		var unname: String = "university_" + story
+		check(game._model(unname) != null and game._model(unname + "_lod1") != null and game._model(unname + "_ruin") != null,
+			"university model, far view and ruin: " + unname)
+		check(game._model_material(unname).get_shader_parameter("loop_len") == 288, "the heavens turn in 288 frames: " + unname)
+	check("university" in game.DOOR_TO_ROAD, "the university's door looks at the road")
 	# The podium (ch. 56): three stories, each with its far view and ruin; the water clock runs in 192 frames; its
 	# front (the speaker's side) to the road.
 	check(game.BUILDING_STORIES["podium"] == ["olive", "teacher", "tripod"], "the podium's three stories")
