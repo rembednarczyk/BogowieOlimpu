@@ -5081,6 +5081,154 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem; historia: wotywny: półki z glinianymi wotami uzdrowionych, marmurowa stela, stół ofiarny i kadzielnica"
  },
+ "inventors_workshop.glb": {
+  "building": "inventors_workshop",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie, stojak narzędzi na froncie; na zachód od dziedzińca otwarta szopa na czterech kolumnach atlantydzkich z ławą uczniów (koła zębate, świder łukowy, młotek); na wschód od ścieżki kozioł z dwóch dębowych nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy blok (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz"
+ },
+ "inventors_workshop_automaton.glb": {
+  "building": "inventors_workshop",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie, stojak narzędzi na froncie; na zachód od dziedzińca otwarta szopa na czterech kolumnach atlantydzkich z ławą uczniów (koła zębate, świder łukowy, młotek); na wschód od ścieżki kozioł z dwóch dębowych nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy blok (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: automat: świątynka z otwartymi drzwiami na marmurowym postumencie, figurka z orichalku, ołtarzyk"
+ },
+ "inventors_workshop_automaton_lod1.glb": {
+  "building": "inventors_workshop",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie, stojak narzędzi na froncie; na zachód od dziedzińca otwarta szopa na czterech kolumnach atlantydzkich z ławą uczniów (koła zębate, świder łukowy, młotek); na wschód od ścieżki kozioł z dwóch dębowych nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy blok (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: automat: świątynka z otwartymi drzwiami na marmurowym postumencie, figurka z orichalku, ołtarzyk"
+ },
+ "inventors_workshop_automaton_ruin.glb": {
+  "building": "inventors_workshop",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie, stojak narzędzi na froncie; na zachód od dziedzińca otwarta szopa na czterech kolumnach atlantydzkich z ławą uczniów (koła zębate, świder łukowy, młotek); na wschód od ścieżki kozioł z dwóch dębowych nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy blok (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: automat: świątynka z otwartymi drzwiami na marmurowym postumencie, figurka z orichalku, ołtarzyk"
+ },
+ "inventors_workshop_hodometer.glb": {
+  "building": "inventors_workshop",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie, stojak narzędzi na froncie; na zachód od dziedzińca otwarta szopa na czterech kolumnach atlantydzkich z ławą uczniów (koła zębate, świder łukowy, młotek); na wschód od ścieżki kozioł z dwóch dębowych nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy blok (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: drogomierz: dwukołowy wózek z kołem zębatym na skrzyni i misą kamyków liczących mile"
+ },
+ "inventors_workshop_hodometer_lod1.glb": {
+  "building": "inventors_workshop",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie, stojak narzędzi na froncie; na zachód od dziedzińca otwarta szopa na czterech kolumnach atlantydzkich z ławą uczniów (koła zębate, świder łukowy, młotek); na wschód od ścieżki kozioł z dwóch dębowych nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy blok (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: drogomierz: dwukołowy wózek z kołem zębatym na skrzyni i misą kamyków liczących mile"
+ },
+ "inventors_workshop_hodometer_ruin.glb": {
+  "building": "inventors_workshop",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie, stojak narzędzi na froncie; na zachód od dziedzińca otwarta szopa na czterech kolumnach atlantydzkich z ławą uczniów (koła zębate, świder łukowy, młotek); na wschód od ścieżki kozioł z dwóch dębowych nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy blok (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: drogomierz: dwukołowy wózek z kołem zębatym na skrzyni i misą kamyków liczących mile"
+ },
+ "inventors_workshop_lod1.glb": {
+  "building": "inventors_workshop",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie, stojak narzędzi na froncie; na zachód od dziedzińca otwarta szopa na czterech kolumnach atlantydzkich z ławą uczniów (koła zębate, świder łukowy, młotek); na wschód od ścieżki kozioł z dwóch dębowych nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy blok (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz"
+ },
+ "inventors_workshop_pump.glb": {
+  "building": "inventors_workshop",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie, stojak narzędzi na froncie; na zachód od dziedzińca otwarta szopa na czterech kolumnach atlantydzkich z ławą uczniów (koła zębate, świder łukowy, młotek); na wschód od ścieżki kozioł z dwóch dębowych nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy blok (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: pompa: tłocznia Ktesibiosa, dwa brązowe cylindry, wahacz i dysza, strumień wody do kadzi"
+ },
+ "inventors_workshop_pump_lod1.glb": {
+  "building": "inventors_workshop",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie, stojak narzędzi na froncie; na zachód od dziedzińca otwarta szopa na czterech kolumnach atlantydzkich z ławą uczniów (koła zębate, świder łukowy, młotek); na wschód od ścieżki kozioł z dwóch dębowych nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy blok (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: pompa: tłocznia Ktesibiosa, dwa brązowe cylindry, wahacz i dysza, strumień wody do kadzi"
+ },
+ "inventors_workshop_pump_ruin.glb": {
+  "building": "inventors_workshop",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie, stojak narzędzi na froncie; na zachód od dziedzińca otwarta szopa na czterech kolumnach atlantydzkich z ławą uczniów (koła zębate, świder łukowy, młotek); na wschód od ścieżki kozioł z dwóch dębowych nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy blok (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: pompa: tłocznia Ktesibiosa, dwa brązowe cylindry, wahacz i dysza, strumień wody do kadzi"
+ },
+ "inventors_workshop_ruin.glb": {
+  "building": "inventors_workshop",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie, stojak narzędzi na froncie; na zachód od dziedzińca otwarta szopa na czterech kolumnach atlantydzkich z ławą uczniów (koła zębate, świder łukowy, młotek); na wschód od ścieżki kozioł z dwóch dębowych nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy blok (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz"
+ },
  "laboratory.glb": {
   "building": "laboratory",
   "footprint": [

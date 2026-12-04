@@ -511,6 +511,24 @@ func _build_view() -> void:
 			node.cam_target = Vector3(7.0, 0, 46.0)
 			node.cam.size = 14.0
 			node._place_camera()
+	elif build_view == 63:  # inventors' workshops (tools/blender/bo_inventors.py, docs/STYL-BUDOWLI.md ch. 64): the three
+		# stories at work (the block on the ground, rising and held high), their far views and ruins
+		node.ui.visible = false
+		var istories := ["pump", "automaton", "hodometer"]
+		for i in istories.size():
+			for row in 3:
+				var iname: String = "inventors_workshop_" + istories[i] + ["", "_lod1", "_ruin"][row]
+				var im := MeshInstance3D.new()
+				im.mesh = node._model(iname)
+				im.material_override = node._ruin_material(iname) if row == 2 else node._model_material("inventors_workshop_" + istories[i])
+				im.position = Vector3(1 + i * 5.0, 0, 35 + row * 5.0)
+				node.add_child(im)
+				node._set_look(im, {"age_days": 40, "type": "inventors_workshop", "workers": 9})
+				im.set_instance_shader_parameter("loop_at", [0.2, 1.8, 4.0][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(8.0, 0, 43.0)
+			node.cam.size = 16.0
+			node._place_camera()
 	elif build_view == 62:  # laboratories (tools/blender/bo_laboratory.py, docs/STYL-BUDOWLI.md ch. 63): the three stories
 		# at work (the wheel, the gears and the ball at three moments), their far views and ruins
 		node.ui.visible = false

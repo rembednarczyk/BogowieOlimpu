@@ -797,6 +797,15 @@ func _process(_d: float) -> bool:
 			"laboratory model, far view and ruin: " + laname)
 		check(game._model_material(laname).get_shader_parameter("loop_len") == 192, "the wheel turns in 192 frames: " + laname)
 	check("laboratory" in game.DOOR_TO_ROAD, "the laboratory's door looks at the road")
+	# The inventors' workshop (ch. 64): three stories, each with its far view and ruin; the shear legs lift the block
+	# in 192 frames (8 s); its door to the road.
+	check(game.BUILDING_STORIES["inventors_workshop"] == ["pump", "automaton", "hodometer"], "the inventors' workshop's three stories")
+	for story in game.BUILDING_STORIES["inventors_workshop"]:
+		var iwname: String = "inventors_workshop_" + story
+		check(game._model(iwname) != null and game._model(iwname + "_lod1") != null and game._model(iwname + "_ruin") != null,
+			"inventors' workshop model, far view and ruin: " + iwname)
+		check(game._model_material(iwname).get_shader_parameter("loop_len") == 192, "the block rises in 192 frames: " + iwname)
+	check("inventors_workshop" in game.DOOR_TO_ROAD, "the inventors' workshop's door looks at the road")
 	# The podium (ch. 56): three stories, each with its far view and ruin; the water clock runs in 192 frames; its
 	# front (the speaker's side) to the road.
 	check(game.BUILDING_STORIES["podium"] == ["olive", "teacher", "tripod"], "the podium's three stories")
@@ -1071,7 +1080,7 @@ func _process(_d: float) -> bool:
 			want |= (1 << g) if b["house_goods"][g] > 0 else 0
 		goods_ok = goods_ok and int((node.get_node("Model") as MeshInstance3D).get_instance_shader_parameter("goods")) == want
 	check(goods_ok, "every house shows the goods it holds")
-	check(game._model("granary") != null and game._model("inventors_workshop") == null, "a granary has a model, the inventors' workshop keeps its box")
+	check(game._model("granary") != null and game._model("museum") == null, "a granary has a model, the museum keeps its box")
 	# Two views of a house: the far one at the start, brick by brick once the camera comes close.
 	var house_node: Node3D = null
 	for id in game.building_nodes:
