@@ -122,6 +122,12 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Odrzucone: bieżnia (dromos ma ok. 180 m, na 6 m nie ma czytelnej skali); herma Hermesa lub Heraklesa (głowa wymaga osobnej rzeźby).
 - Nie sprawdzono: gimnazjon postawiony przez gracza w mieście demo; wygląd na telefonie.
 
+### 2026-12-04: Widok z daleka porównywany z wykończeniem (B-042)
+- Polecenie właściciela: „Zrób: B-042 ... Rekomenduję naprawę w osobnej gałęzi: włączyć wykończenie do check_lod_fit i poprawić modele po kolei.”
+- Decyzja: `check_lod_fit.py` pomija tylko rusztowanie (faza od 0,999), dziką trawę i dobra warunkowe; historie i rekwizyty (wykończenie) są porównywane. Dzika trawa i kwiaty (`D.grass`) dostają własną fazę `GROUND_COVER` 0,997: są tylko z bliska, jak dotąd, bo kępka ma 10-18 cm i z kamery dalekiej to piksel. Zapadka `lod_fit_baseline.json` na widoki ponad limitem (po poprawce pusta). Gałąź `claude/b042-lod-fit-finishing`.
+- Odrzucone: dodanie trawy do widoku z daleka (150 kępek na budynek w modelu dalekim, bez widocznego zysku); wyłączenie trawy po materiale `grass` (ten sam materiał mają nacie, trzcina w historii i liście).
+- Nie sprawdzono: wygląd przełączenia widoku w grze na telefonie.
+
 ### 2026-12-04: Maski teatralne w szkole dramatu i teatrze
 - Polecenie właściciela: „Popraw jeszcze maski na typowo teatralne dla szkoły i teatru”, potem zdjęcie klasycznych masek: „maski popraw na któreś z tych”.
 - Decyzja: wspólna funkcja `bo_drama.mask` rysuje maski w stylu zdjęcia: jeden kolor kości słoniowej, rysy w reliefie, otwarte oczy i usta, loki z kulek. Trzy rodzaje: tragiczna (młoda twarz pod czapą loków, smutna), komiczna (brodaty starzec ze śmiechem), satyr (łysy sylen z wieńcem, uszami i brodą). Kolizja z `mask_box` (STYL-BUDOWLI rozdz. 58 pkt 13).

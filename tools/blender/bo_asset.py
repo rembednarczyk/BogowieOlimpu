@@ -220,6 +220,8 @@ FILL_TINT = 0.0123  # the tint of hidden filling (a mortar bed under tiles): no 
 PALETTE_SIZE = 128  # UV0.x = (index + 0.5) / PALETTE_SIZE; 64 until 2026-11-29 (full with the materials of the R-019 audit)
 
 FOUNDATION, WALLS, ROOF, SCAFFOLD = 0.0, 1.0 / 3.0, 2.0 / 3.0, 1.0
+GROUND_COVER = 0.997  # the phase of wild grass and flowers (bo_detail.grass): after the finishing, close view only;
+# the far-view check leaves it out like the scaffold (B-042)
 STILL, LOOP, FLOW, ROTATE = 0.0, 0.25, 0.5, 1.0  # kinds of animated part (alpha); LOOP: a work loop's group
 LOOP_FLOW = 0.375  # water carried by a work loop (a bucket's pour, its splash): moved as LOOP, drawn as FLOW
 SPRAY = 0.625  # a drop of spray: flies in a loop from where water falls (Builder.spray)
@@ -541,7 +543,7 @@ class Builder:
     finishing = 0
 
     def _tag(self, faces, part, stage, plaster, loose, anim, pivot, tint=0.5):
-        if self.finishing and stage < 0.999:
+        if self.finishing and stage < 0.999 and stage != GROUND_COVER:  # wild grass keeps its own phase (B-042)
             stage = 0.975 + 0.02 * min(max((stage - 0.8) / 0.2, 0.0), 1.0)
         if self.good is not None and pivot == (0, 0):
             pivot = (-1.0 - self.GOODS[self.good], 0.0)
