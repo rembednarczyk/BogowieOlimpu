@@ -3,7 +3,7 @@ camera sees, so nothing goes missing, floats or moves when the view switches (ow
 buildings fit in the far view, nothing missing, nothing out of place"; docs/STYL-BUDOWLI.md ch. 4). Each model's
 silhouettes are drawn at 4 cm a pixel; what the close view covers and the far one does not (missing) and the
 reverse (excess), beyond 8 cm of give, is summed per view. A view over LIMIT m² fails.
-Conditional props (goods, a granary's bins) and the scaffold (build phase 1.0) are left out of both; the
+Conditional props (goods, a granary's bins), wild grass (phase 0.997) and the scaffold (phase 1.0) are left out of both; the
 finishing (a story's things, phase 0.975-0.995, bo_asset.Builder.finishing) is compared like the rest (B-042).
 The ratchet (B-042): views over LIMIT on 2026-12-04 are listed in lod_fit_baseline.json with their area; such a
 view may not grow beyond it, a view fixed must leave the list, and a view not on it may not go over LIMIT.
@@ -22,6 +22,7 @@ from PIL import Image, ImageDraw
 RES = 0.04  # m a pixel
 LIMIT = 0.45  # m² missing or excess in one view (the ratchet: 0.31 the worst on 2026-11-28)
 SCAFFOLD_PHASE = 0.999  # build phase (R of the vertex colour) from which a vertex is the scaffold (phase 1.0)
+GROUND_COVER = (0.996, 0.998)  # wild grass and flowers (bo_asset.GROUND_COVER 0.997): the close view only
 BASELINE = pathlib.Path(__file__).with_name("lod_fit_baseline.json")
 
 
@@ -57,9 +58,10 @@ def load(path):
     tri_ok = keep[I].all(axis=1)
     return P, I[tri_ok]
 def kept(C, U2):
-    """The vertices compared: not the scaffold, not a conditional prop (UV1 x below -0.5: goods, bins). The
-    finishing (phase up to 0.995) stays in (B-042: the old 0.99 cut it out of both views)."""
-    return (C[:, 0] < SCAFFOLD_PHASE) & (U2[:, 0] > -0.5)
+    """The vertices compared: not the scaffold, not wild grass, not a conditional prop (UV1 x below -0.5: goods,
+    bins). The finishing (phase up to 0.995) stays in (B-042: the old 0.99 cut it out of both views)."""
+    ground = (C[:, 0] > GROUND_COVER[0]) & (C[:, 0] < GROUND_COVER[1])
+    return (C[:, 0] < SCAFFOLD_PHASE) & ~ground & (U2[:, 0] > -0.5)
 
 
 VIEWS = {"top": np.array([0, -1, 0.0]), "front": np.array([-1, -0.9, -1.0]), "back": np.array([1, -0.9, 1.0])}

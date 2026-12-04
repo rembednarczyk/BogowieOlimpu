@@ -1258,7 +1258,9 @@ def laundry_line(b, p0, p1, height, rng, name="laundry"):
 def grass(b, rng, n=40, name="grass"):
     """Tufts of grass and wild flowers where the ground is free: round the footing, along the walls, at the
     plot's edge. A tuft goes only where nothing stands within its reach (rays up from the ground hit nothing
-    below knee height), so it never grows through a wall or a prop. Call last."""
+    below knee height), so it never grows through a wall or a prop. Call last. Its phase is GROUND_COVER: the
+    close view only, which the far-view check knows (B-042)."""
+    from bo_asset import GROUND_COVER
     import mathutils
     from mathutils.bvhtree import BVHTree
     if not b.detail:
@@ -1290,11 +1292,11 @@ def grass(b, rng, n=40, name="grass"):
             rr = r * rng.uniform(0.2, 0.9)
             tip = (x + rr * 1.2 * math.cos(a), y + rr * 1.2 * math.sin(a), rng.uniform(0.1, 0.24))
             b.strand((t(x + rr * 0.3 * math.cos(a)), t(y + rr * 0.3 * math.sin(a)), 0), tuple(t(v) for v in tip),
-                     t(rng.uniform(0.02, 0.035)), "grass" if rng.random() < 0.7 else "leaves", stage=0.95,
+                     t(rng.uniform(0.02, 0.035)), "grass" if rng.random() < 0.7 else "leaves", stage=GROUND_COVER,
                      tint=rng.uniform(0.2, 0.9))
         if rng.random() < 0.35:
             blossom(b, (x, y, rng.uniform(0.16, 0.24)), 0.025, rng.choice(["flower_white", "flower_yellow", "flower_red"]),
-                    tint=rng.uniform(0.4, 0.8))
+                    stage=GROUND_COVER, tint=rng.uniform(0.4, 0.8))
         placed += 1
 
 
