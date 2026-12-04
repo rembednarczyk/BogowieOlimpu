@@ -6988,7 +6988,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: ołtarzyk Apolla na trawniku na wschód od bramy: ołtarz z lirą i wieńcem laurowym"
+  "note": "stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: ołtarzyk Apolla w południowo-wschodnim narożniku: ołtarz z lirą i wieńcem laurowym"
  },
  "stadium_apollo_lod1.glb": {
   "building": "stadium",
@@ -7000,7 +7000,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: ołtarzyk Apolla na trawniku na wschód od bramy: ołtarz z lirą i wieńcem laurowym"
+  "note": "stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: ołtarzyk Apolla w południowo-wschodnim narożniku: ołtarz z lirą i wieńcem laurowym"
  },
  "stadium_apollo_ruin.glb": {
   "building": "stadium",
@@ -7013,7 +7013,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: ołtarzyk Apolla na trawniku na wschód od bramy: ołtarz z lirą i wieńcem laurowym"
+  "note": "ruina po zawaleniu, stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: ołtarzyk Apolla w południowo-wschodnim narożniku: ołtarz z lirą i wieńcem laurowym"
  },
  "stadium_judges.glb": {
   "building": "stadium",
@@ -7074,7 +7074,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: stół nagród: marmurowy stół z wieńcami oliwnymi i gałązkami palmy, obok dwie amfory z oliwą dla zwycięzców"
+  "note": "stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: stół nagród w południowo-wschodnim narożniku: marmurowy stół z wieńcami oliwnymi i gałązkami palmy, obok dwie amfory z oliwą dla zwycięzców"
  },
  "stadium_prizes_lod1.glb": {
   "building": "stadium",
@@ -7086,7 +7086,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: stół nagród: marmurowy stół z wieńcami oliwnymi i gałązkami palmy, obok dwie amfory z oliwą dla zwycięzców"
+  "note": "stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: stół nagród w południowo-wschodnim narożniku: marmurowy stół z wieńcami oliwnymi i gałązkami palmy, obok dwie amfory z oliwą dla zwycięzców"
  },
  "stadium_prizes_ruin.glb": {
   "building": "stadium",
@@ -7099,7 +7099,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: stół nagród: marmurowy stół z wieńcami oliwnymi i gałązkami palmy, obok dwie amfory z oliwą dla zwycięzców"
+  "note": "ruina po zawaleniu, stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: stół nagród w południowo-wschodnim narożniku: marmurowy stół z wieńcami oliwnymi i gałązkami palmy, obok dwie amfory z oliwą dla zwycięzców"
  },
  "stadium_ruin.glb": {
   "building": "stadium",

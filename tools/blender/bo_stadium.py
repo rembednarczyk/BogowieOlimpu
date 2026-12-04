@@ -3,21 +3,22 @@
 Mechanics unchanged (data/buildings.json, data/building_stats.json): 10x5 by a road, one in the city, the player may
 turn it (two orientations, as the palace), 45 workers, no risk of fire, a risk of falling down from the medium
 level; it sends its competitors (random), takes the competitors trained in the gymnasium, holds the games; Apollo
-sanctifies it. Pattern (S-008, eZeus, analysis only): one image a orientation and a work overlay. Our own (common
-knowledge, no shapes taken): the running track (dromos) of packed sand, a stade long; a stone starting sill
-(balbis) across each end with two grooves for the runners' toes; at the start the hysplex, a gate of posts between
-the lanes with a wooden bar across each lane, all bars dropped at once by the starter (Isthmia, Nemea); a stone
-channel along the track carrying water to basins for the runners and the crowd (Olympia); the spectators on an
-embankment along one side, stone seats in front, the judges (hellanodikai) on a raised stand of their own; the
-way in through a gate.
+sanctifies it. Pattern (S-008, eZeus, analysis only; the owner's screenshot of the reference, 2026-12-04: "przerób
+stadion na taki"): the layout only, an arena of sand closed by stands all round, a colonnade on a half circle at one
+end; shapes, colours and details our own (R-002). Our own (common knowledge): the running track (dromos) of packed
+sand with a stone starting sill (balbis) at each end of its straight, grooved for the runners' toes; at the start
+the hysplex, a gate of posts between the lanes with a wooden bar across each lane, all bars dropped at once by the
+starter (Isthmia, Nemea); the stands of stone, the front row of marble, the judges (hellanodikai) on a raised stand
+of their own; the way in through a vaulted passage (Olympia's krypte) under the stands.
 
-The stadium (20 x 10 m, x east, y south, the camera from the south-east): along the middle the track of sand with a
-sill at each end, the hysplex of six posts and five bars at the east one; north of it the seats in five rows of
-blue-grey stone (culture, ch. 2) against a back wall, the front row of marble, two stepped aisles, the judges' stand
-of marble with four thrones in the middle; along both long sides a stone water channel, basins on its south side;
-to the south a lawn, low, so the camera sees the track and the seats over it, the gate of two marble pillars and a
-lintel with ΣΤΑΔΙΟΝ on it, a path of slabs to the track, cypresses in the corners, laurels by the gate. The stories
-on the lawn east of the gate or (the judges) over their stand.
+The stadium (20 x 10 m, x east, y south, the camera from the south-east): the arena, a straight of 8 m between two
+half circles of 2.4 m (12.8 x 4.8 m), its sand in five lanes with a marble sill at each end of the straight, the
+hysplex at the west one; round it a wall 0.5 m high with a marble coping; on it the stands, four rows of blue-grey
+stone (culture, ch. 2) along both straights and round the west end against a back wall of ashlar, the judges' stand
+of marble with four thrones in the middle of the north straight; at the east end a paved terrace with a half circle
+of seven Doric columns under a curved beam; the way in through the south stands, a passage between two walls behind
+a gate of two marble pillars and a lintel with ΣΤΑΔΙΟΝ on it, facing the camera. Cypresses, box shrubs and laurels
+in the plot's corners; the stories in its south-east corner (the altar, the prizes) or over the judges' stand.
 """
 import math
 import random
@@ -25,30 +26,38 @@ import random
 import bo_detail as D
 from bo_asset import makes
 from bo_detail import t
+from bo_gymnasium import arc_solids, sector
 
 W, H = 20.0, 10.0
-TRACK = (1.0, 3.65, 19.0, 6.35)  # the sand (x0, y0, x1, y1)
+C = (10.0, 5.0)  # the arena's middle
+XW, XE = 6.0, 14.0  # the straight's ends: the half circles' centres (x)
+ARENA_R = 2.4  # the sand's half width, the half circles' radius
 SAND = 0.03
-SILLS = ((1.5, 1.82), (18.18, 18.5))  # the starting sills across the track (x0, x1)
+SILLS = ((6.0, 6.32), (13.68, 14.0))  # the starting sills across the straight (x0, x1)
 SILL_TOP = 0.036
 LANES = 5
-LANE = (TRACK[3] - TRACK[1]) / LANES
-GUTTERS = ((3.35, 3.65), (6.35, 6.65))  # the water channels along the track (y0, y1)
-BASINS = (4.0, 8.0, 12.0, 16.0)  # x of the basins south of the south channel
-ROW_D, RISER, ROWS = 0.5, 0.3, 5  # the seats: depth, rise, rows (the front row's front at GUTTERS[0][0])
-SEATS = (0.8, 19.2)  # their ends
-AISLES = (4.6, 15.4)
+LANE = 2 * ARENA_R / LANES
+WALL_R, WALL_Z = 2.6, 0.5  # the arena's wall from ARENA_R to WALL_R, its top
+ROW_D, RISER, ROWS = 0.42, 0.22, 4  # the stands: depth, rise, rows (the first from WALL_R)
+BACK = (WALL_R + ROWS * ROW_D, 4.6)  # the back wall's radii
+BACK_TOP = WALL_Z + RISER * ROWS + 0.14
+ROW_END = 13.8  # the rows on the straights end at an end wall here (to ROW_END + 0.2 = XE)
+AISLES = (7.4, 12.6)  # on the straights (x)
+RING_AISLES = (0.75 * math.pi, 1.25 * math.pi)  # on the west half circle (angles about (XW, C[1]))
 AISLE_W = 0.5
-STAND = (8.6, 11.4)  # the judges' stand (x0, x1), in place of the two front rows
-STAND_TOP = 0.45
-BACK = (0.4, 0.85, 1.85)  # the back wall: y0, y1, top
-GATE = (9.2, 10.8, 9.1, 9.4, 2.3)  # the gate's pillars from x 9.2 and to 10.8, y 9.1-9.4, their height
-POST_X = (18.305, 18.375)  # the hysplex's posts on the east sill
-ARM_X = (18.24, 18.29)  # its bars, on the posts' west faces
-ARM_Z = 0.92  # their pivots
+STAND = (8.6, 11.4)  # the judges' stand on the north straight (x0, x1), in place of the two front rows
+STAND_TOP = 1.0
+GATE = (9.2, 10.8, 9.3, 9.6, 2.3)  # the gate's pillars from x 9.2 and to 10.8, y 9.3-9.6, their height
+PASSAGE = (9.35, 10.65)  # the passage between its side walls (x)
+COL_R, COL_N, COL_RAD = 3.9, 7, 0.13  # the east colonnade's circle, its columns, their radius
+BEAM = (3.7, 4.1, 2.75, 3.03)  # its beam: radii, bottom, top
+POST_X = (6.125, 6.195)  # the hysplex's posts on the west sill
+ARM_X = (6.2, 6.25)  # its bars, on the posts' east faces (to the camera)
+ARM_Z = 1.0  # their pivots: a bar of 0.86 m hangs clear of the sill
+POST_TOP = 1.1
 PERIOD = 8.0
-STORIES = {"apollo": "ołtarzyk Apolla na trawniku na wschód od bramy: ołtarz z lirą i wieńcem laurowym",
-           "prizes": "stół nagród: marmurowy stół z wieńcami oliwnymi i gałązkami palmy, obok dwie amfory z oliwą dla zwycięzców",
+STORIES = {"apollo": "ołtarzyk Apolla w południowo-wschodnim narożniku: ołtarz z lirą i wieńcem laurowym",
+           "prizes": "stół nagród w południowo-wschodnim narożniku: marmurowy stół z wieńcami oliwnymi i gałązkami palmy, obok dwie amfory z oliwą dla zwycięzców",
            "judges": "trybuna sędziów pod purpurowym baldachimem na czterech słupach z frędzlami"}
 
 
@@ -57,30 +66,89 @@ def _T(pts):
 
 
 def _row(i):
-    """The i-th row of seats from the front: y0, y1, its seat's top."""
-    y1 = GUTTERS[0][0] - ROW_D * i
-    return y1 - ROW_D, y1, RISER * (i + 1)
+    """The i-th row of the stands from the arena: its radii and its seat's top."""
+    r0 = WALL_R + ROW_D * i
+    return r0, r0 + ROW_D, WALL_Z + RISER * (i + 1)
 
 
-def track(b, rng):
-    """The track of sand between the channels, the two starting sills of marble across it with two grooves each
-    (where the runners set their toes), the sand cut at them."""
-    x0, y0, x1, y1 = TRACK
-    g = random.Random(b.name.replace("_lod1", "") + " track")
-    b.solid("track", t(x0), t(y0), 0, t(x1), t(y1), t(SAND), block="track")
-    edges = [x0] + [v for s in SILLS for v in s] + [x1]
-    for k in range(0, len(edges), 2):
-        b.box(t(edges[k]), t(y0), 0, t(edges[k + 1] - edges[k]), t(y1 - y0), t(SAND), "sand", stage=0.3, tint=0.55)
-    if b.detail:  # the lanes' lines scratched in the sand, a little darker
+def _ys(side, r0, r1):
+    """The band r0-r1 on a straight (side -1 north, +1 south) as y0, y1."""
+    return (C[1] - r1, C[1] - r0) if side < 0 else (C[1] + r0, C[1] + r1)
+
+
+def _cuts(lo, hi, gaps):
+    """The pieces of lo-hi outside the gaps (each (a, b))."""
+    out, x = [], lo
+    for a, c in sorted(gaps):
+        if c <= lo or a >= hi:
+            continue
+        if a > x:
+            out.append((x, a))
+        x = max(x, c)
+    if x < hi:
+        out.append((x, hi))
+    return out
+
+
+def _band(b, g, side, xa, xb, r0, r1, zt, part, seat=True, piece=0.6, stage=0.1):
+    """Stone along a straight between xa and xb, r0-r1 from the arena's axis, up to zt: in blocks about `piece` long,
+    each blue-grey stone with a slab of `part` on top (a seat reaching 3 cm toward the arena, or flush)."""
+    y0, y1 = _ys(side, r0, r1)
+    if not b.detail:
+        b.box(t(xa), t(y0), 0, t(xb - xa), t(y1 - y0), t(zt), "stone", stage=stage, tint=0.5)
+        return
+    m = max(1, round((xb - xa) / piece))
+    over = 0.03 if seat else 0.0
+    sy0, sy1 = (y0, y1 + over) if side < 0 else (y0 - over, y1)
+    for j in range(m):
+        s0 = xa + (xb - xa) * j / m + (0.003 if j else 0.0)
+        s1 = xa + (xb - xa) * (j + 1) / m - (0.003 if j < m - 1 else 0.0)
+        b.box(t(s0), t(y0), 0, t(s1 - s0), t(y1 - y0), t(zt - 0.05), "stone_cool", stage=stage, tint=g.uniform(0.4, 0.6))
+        b.cbox(t(s0), t(sy0), t(zt - 0.05), t(s1 - s0), t(sy1 - sy0), t(0.05), t(0.006), part, stage=stage + 0.04,
+               tint=g.uniform(0.45, 0.7))
+
+
+def _arc(b, g, c, r0, r1, a0, a1, zt, part, seat=True, piece=0.55, stage=0.1):
+    """The same on a half circle about c, between angles a0 and a1 (the theatre's wedges, ch. 59)."""
+    rm = (r0 + r1) / 2
+    if not b.detail:
+        sector(b, c, r0, r1, a0, a1, 0.0, zt, zt, "stone", stage=stage, tint=0.5, segs=max(2, math.ceil((a1 - a0) * r1 / 0.35)))
+        return
+    m = max(1, round((a1 - a0) * rm / piece))
+    for j in range(m):
+        s0, s1 = a0 + (a1 - a0) * j / m, a0 + (a1 - a0) * (j + 1) / m
+        gap = 0.003 / rm
+        s0, s1 = s0 + (gap if j else 0.0), s1 - (gap if j < m - 1 else 0.0)
+        sector(b, c, r0, r1, s0, s1, 0.0, zt - 0.05, zt - 0.05, "stone_cool", stage=stage, tint=g.uniform(0.4, 0.6), segs=2)
+        sector(b, c, r0 - (0.03 if seat else 0.0), r1, s0, s1, zt - 0.05, zt, zt, part, stage=stage + 0.04,
+               tint=g.uniform(0.45, 0.7), segs=2)
+
+
+WEST = (0.5 * math.pi, 1.5 * math.pi)  # the west half circle's angles about (XW, C[1]): south, west, north
+EAST = (-0.5 * math.pi, 0.5 * math.pi)
+
+
+def arena(b, rng):
+    """The sand: the straight between the two sills and the two half circles, five lanes scratched along the
+    straight; the two sills of marble across it, three strips each with two grooves between them."""
+    g = random.Random(b.name.replace("_lod1", "") + " arena")
+    det = b.detail
+    y0, y1 = C[1] - ARENA_R, C[1] + ARENA_R
+    b.solid("arena", t(XW), t(y0), 0, t(XE), t(y1), t(SAND), block="arena")
+    for cx, (a0, a1) in ((XW, WEST), (XE, EAST)):
+        arc_solids(b, "arena", (cx, C[1]), 0.0, ARENA_R, a0, a1, 0.0, SAND, 8, block="arena")
+        sector(b, (cx, C[1]), 0.05, ARENA_R, a0, a1, 0.0, SAND, SAND, "sand", stage=0.3, tint=0.55, segs=24 if det else 12)
+    b.box(t(SILLS[0][1]), t(y0), 0, t(SILLS[1][0] - SILLS[0][1]), t(y1 - y0), t(SAND), "sand", stage=0.3, tint=0.55)
+    if det:  # the lanes' lines scratched in the sand, a little darker
         for k in range(1, LANES):
             yy = y0 + LANE * k
             b.box(t(SILLS[0][1] + 0.05), t(yy - 0.006), t(SAND), t(SILLS[1][0] - SILLS[0][1] - 0.1), t(0.012), t(0.004),
                   "sand", stage=0.31, tint=0.25)
     for s0, s1 in SILLS:
-        b.solid("sill", t(s0), t(y0), 0, t(s1), t(y1), t(SILL_TOP), block="track")
+        b.solid("sill", t(s0), t(y0), 0, t(s1), t(y1), t(SILL_TOP), block="arena")
         w = s1 - s0
         strips = [(0.0, 0.3), (0.36, 0.64), (0.7, 1.0)]  # three strips, a groove of 6 % between each
-        if not b.detail:  # the strips without their chamfers (one slab 32 cm wide, 3.6 cm thin, would grow to 12 cm)
+        if not det:  # without their chamfers (one slab 32 cm wide, 3.6 cm thin, would grow to 12 cm)
             for a, c in strips + [(0.3, 0.7)]:
                 b.box(t(s0 + w * a), t(y0), 0, t(w * (c - a)), t(y1 - y0), t(SILL_TOP if c - a < 0.4 else 0.018),
                       "marble", stage=0.25, tint=0.6)
@@ -92,122 +160,188 @@ def track(b, rng):
             b.box(t(s0 + w * a), t(y0), 0, t(w * (c - a)), t(y1 - y0), t(0.018), "marble", stage=0.25, tint=0.4)
 
 
-@makes("water")
-def channels(b, rng):
-    """A water channel of stone along each long side of the track: two kerbs, water between them; basins of stone
-    on the south channel's lawn side, each with water."""
-    det = b.detail
-    for y0, y1 in GUTTERS:
-        b.solid("channel", t(TRACK[0]), t(y0), 0, t(TRACK[2]), t(y1), t(0.12), block="channel")
-        if det:
-            n = 12
-            for k in range(n):  # kerbs in lengths, a hair apart
-                xa = TRACK[0] + (TRACK[2] - TRACK[0]) * k / n + 0.003
-                xb = TRACK[0] + (TRACK[2] - TRACK[0]) * (k + 1) / n - 0.003
-                for ya, yb in ((y0, y0 + 0.07), (y1 - 0.07, y1)):
-                    b.cbox(t(xa), t(ya), 0, t(xb - xa), t(yb - ya), t(0.12), t(0.008), "stone", stage=0.21, tint=0.55)
-            # the water from the ground up (a floor of stone 4 cm thin would grow to its 14 cm slab, half under the ground)
-            b.box(t(TRACK[0] + 0.01), t(y0 + 0.07), 0, t(TRACK[2] - TRACK[0] - 0.02), t(y1 - y0 - 0.14), t(0.09), "water",
-                  stage=0.9)
-        else:
-            b.box(t(TRACK[0]), t(y0), 0, t(TRACK[2] - TRACK[0]), t(y1 - y0), t(0.12), "stone", stage=0.2, tint=0.5)
-    y = GUTTERS[1][1]
-    for x in BASINS:
-        b.solid("basin", t(x - 0.28), t(y), 0, t(x + 0.28), t(y + 0.5), t(0.32), block="channel")
-        b.cbox(t(x - 0.28), t(y), 0, t(0.56), t(0.5), t(0.32), t(0.015), "stone", stage=0.22, tint=0.5)
-        b.box(t(x - 0.22), t(y + 0.06), t(0.28), t(0.44), t(0.38), t(0.02), "water", stage=0.9)
+def arena_wall(b, rng):
+    """The wall round the arena, 0.5 m, of blue-grey blocks under a marble coping, open at the passage."""
+    g = random.Random(b.name.replace("_lod1", "") + " wall")
+    for side in (-1, 1):
+        for xa, xb in _cuts(XW, XE, [PASSAGE] if side > 0 else []):
+            y0, y1 = _ys(side, ARENA_R, WALL_R)
+            b.solid("arena wall", t(xa), t(y0), 0, t(xb), t(y1), t(WALL_Z), block="wall")
+            _band(b, g, side, xa, xb, ARENA_R, WALL_R, WALL_Z, "marble", seat=False, piece=0.7, stage=0.08)
+    for cx, (a0, a1) in ((XW, WEST), (XE, EAST)):
+        arc_solids(b, "arena wall", (cx, C[1]), ARENA_R, WALL_R, a0, a1, 0.0, WALL_Z, 10, block="wall")
+        _arc(b, g, (cx, C[1]), ARENA_R, WALL_R, a0, a1, WALL_Z, "marble", seat=False, piece=0.65, stage=0.08)
 
 
-def _block_row(b, g, xa, xb, y0, y1, zt, part):
-    """Seats between xa and xb in one row: blocks about 0.6 m long of blue-grey stone, a seat slab on each reaching
-    3 cm over the row in front."""
-    if not b.detail:
-        b.box(t(xa), t(y0), 0, t(xb - xa), t(y1 - y0), t(zt), "stone", stage=0.1, tint=0.5)
+def _steps(b, side_or_c, r0, r1, zt, at):
+    """Two half steps of an aisle through a row: on a straight at x `at` (side_or_c -1 or 1), or on a half circle
+    about side_or_c at the angle `at`."""
+    rm = (r0 + r1) / 2
+    if isinstance(side_or_c, tuple):
+        hw = AISLE_W / 2 / rm
+        sector(b, side_or_c, r0, rm, at - hw, at + hw, 0.0, zt - RISER / 2, zt - RISER / 2, "stone", stage=0.12, tint=0.62, segs=1)
+        sector(b, side_or_c, rm, r1, at - hw, at + hw, 0.0, zt, zt, "stone", stage=0.12, tint=0.62, segs=1)
         return
-    m = max(1, round((xb - xa) / 0.6))
-    for j in range(m):
-        s0 = xa + (xb - xa) * j / m + (0.003 if j else 0.0)
-        s1 = xa + (xb - xa) * (j + 1) / m - (0.003 if j < m - 1 else 0.0)
-        b.box(t(s0), t(y0), 0, t(s1 - s0), t(y1 - y0), t(zt - 0.05), "stone_cool", stage=0.1, tint=g.uniform(0.4, 0.6))
-        b.cbox(t(s0), t(y0), t(zt - 0.05), t(s1 - s0), t(y1 - y0 + 0.03), t(0.05), t(0.006), part, stage=0.14,
-               tint=g.uniform(0.45, 0.7))
+    for (ra, rb), z in (((r0, rm), zt - RISER / 2), ((rm, r1), zt)):
+        y0, y1 = _ys(side_or_c, ra, rb)
+        b.box(t(at - AISLE_W / 2), t(y0), 0, t(AISLE_W), t(y1 - y0), t(z), "stone", stage=0.12, tint=0.62)
 
 
-def seats(b, rng):
-    """The seats north of the track: five rows against a back wall of ashlar with a coping, the front row of marble
-    (seats of honour), two aisles of half steps, the judges' stand of marble in the middle in place of the two front
-    rows with four thrones on it, an end wall at each end, its top stepping down with the rows."""
-    g = random.Random(b.name.replace("_lod1", "") + " seats")
-    det = b.detail
-    x0, x1 = SEATS
-    for i in range(ROWS):
-        y0, y1, zt = _row(i)
-        b.solid("seat row", t(x0), t(y0), 0, t(x1), t(y1), t(zt), block="seats")
-        cuts = [x0]
-        for a in AISLES:
-            cuts += [a - AISLE_W / 2, a + AISLE_W / 2]
-        if i < 2:
-            cuts += [STAND[0], STAND[1]]
-        cuts = sorted(cuts) + [x1]
-        for k in range(0, len(cuts), 2):
-            xa, xb = cuts[k], cuts[k + 1]
-            if i < 2 and xa >= STAND[0] - 1e-6 and xb <= STAND[1] + 1e-6:
+def _ashlar_straight(b, g, side, xa, xb, r0, r1, top):
+    y0, y1 = _ys(side, r0, r1)
+    if not b.detail:
+        b.box(t(xa), t(y0), 0, t(xb - xa), t(y1 - y0), t(top), "stone_cool", stage=0.1, tint=0.5)
+        return
+    z, row = 0.0, 0
+    while z < top - 0.01:
+        z1 = min(z + 0.31, top)
+        xs = [xa] + [xa + 0.62 * (k + 0.5 * (row % 2)) for k in range(1, 40) if xa + 0.62 * (k + 0.5 * (row % 2)) < xb - 0.1] + [xb]
+        for s0, s1 in zip(xs, xs[1:]):
+            b.box(t(s0 + 0.002), t(y0), t(z), t(s1 - s0 - 0.004), t(y1 - y0), t(z1 - z - 0.004), "stone_cool", stage=0.1,
+                  tint=g.uniform(0.4, 0.6))
+        z, row = z1, row + 1
+
+
+def _ashlar_arc(b, g, c, r0, r1, a0, a1, top):
+    if not b.detail:
+        sector(b, c, r0, r1, a0, a1, 0.0, top, top, "stone_cool", stage=0.1, tint=0.5, segs=24)
+        return
+    z, row = 0.0, 0
+    n = 22
+    while z < top - 0.01:
+        z1 = min(z + 0.31, top)
+        for i in range(n + 1):
+            a = a0 + max(0.0, (i - 0.5 * (row % 2)) / n) * (a1 - a0)
+            c1 = a0 + min(1.0, (i + 1 - 0.5 * (row % 2)) / n) * (a1 - a0)
+            if c1 - a < 1e-3:
                 continue
-            _block_row(b, g, xa, xb, y0, y1, zt, "marble" if i == 0 else "stone")
-        for a in AISLES:  # two half steps a row
-            ym = (y0 + y1) / 2
-            b.box(t(a - AISLE_W / 2), t(ym), 0, t(AISLE_W), t(y1 - ym), t(zt - RISER / 2), "stone", stage=0.12, tint=0.62)
-            b.box(t(a - AISLE_W / 2), t(y0), 0, t(AISLE_W), t(ym - y0), t(zt), "stone", stage=0.12, tint=0.62)
-    # The judges' stand: a marble block over the two front rows, four thrones with backs on it.
-    sy0, sy1 = _row(1)[0], _row(0)[1]
-    b.solid("judges' stand", t(STAND[0]), t(sy0), 0, t(STAND[1]), t(sy1), t(STAND_TOP), block="seats")
+            gap = 0.002 / r1
+            sector(b, c, r0, r1, a + (gap if a > a0 else 0), c1 - (gap if c1 < a1 else 0), z, z1 - 0.004, z1 - 0.004,
+                   "stone_cool", stage=0.1, tint=g.uniform(0.4, 0.6), segs=3)
+        z, row = z1, row + 1
+
+
+def _sloped_wall(b, name, xa, xb, ya, yb, z_low_at_ya, z_low, z_high):
+    """A wall from ya to yb whose top falls from z_high to z_low toward the arena (z_low at ya if z_low_at_ya)."""
+    b.solid(name, t(xa), t(min(ya, yb)), 0, t(xb), t(max(ya, yb)), t(z_high), block="stands")
+    b.hexa(_T([(xx, yy, ((z_low if (yy == ya) == z_low_at_ya else z_high) if up else 0.0)) for up in (False, True)
+               for yy in (min(ya, yb), max(ya, yb)) for xx in (xa, xb)]), "stone_cool", stage=0.1, tint=0.55)
+
+
+def stands(b, rng):
+    """The stands: four rows along both straights and round the west half circle, the front row of marble (the
+    seats of honour), aisles of half steps, the judges' stand of marble with four thrones in place of the two front
+    rows in the middle of the north straight; a back wall of ashlar with a coping; an end wall where the rows stop
+    at the east terrace; the passage's two side walls through the south rows."""
+    g = random.Random(b.name.replace("_lod1", "") + " stands")
+    det = b.detail
+    wc = (XW, C[1])
+    for i in range(ROWS):
+        r0, r1, zt = _row(i)
+        part = "marble" if i == 0 else "stone"
+        for side in (-1, 1):
+            gaps = [(a - AISLE_W / 2, a + AISLE_W / 2) for a in AISLES]
+            if side > 0:
+                gaps.append((GATE[0], GATE[1]))
+            elif i < 2:
+                gaps.append(STAND)
+            y0, y1 = _ys(side, r0, r1)
+            for xa, xb in _cuts(XW, ROW_END, gaps):
+                b.solid("seat row", t(xa), t(y0), 0, t(xb), t(y1), t(zt), block="stands")
+                _band(b, g, side, xa, xb, r0, r1, zt, part)
+            for a in AISLES:
+                _steps(b, side, r0, r1, zt, a)
+        arc_solids(b, "seat row", wc, r0, r1, WEST[0], WEST[1], 0.0, zt, 10 + 2 * i, block="stands")
+        hw = AISLE_W / 2 / ((r0 + r1) / 2)
+        cuts = [WEST[0]] + [a + s * hw for a in RING_AISLES for s in (-1, 1)] + [WEST[1]]
+        for k in range(0, len(cuts), 2):
+            _arc(b, g, wc, r0, r1, cuts[k], cuts[k + 1], zt, part)
+        for a in RING_AISLES:
+            _steps(b, wc, r0, r1, zt, a)
+    # The judges' stand: a marble block over the two front rows, four thrones with backs on it, facing the arena.
+    sy0, sy1 = _ys(-1, WALL_R, _row(1)[1])
+    b.solid("judges' stand", t(STAND[0]), t(sy0), 0, t(STAND[1]), t(sy1), t(STAND_TOP), block="stands")
     b.cbox(t(STAND[0]), t(sy0), 0, t(STAND[1] - STAND[0]), t(sy1 - sy0), t(STAND_TOP), t(0.015), "marble", stage=0.15, tint=0.6)
     for k in range(4):
         cx = STAND[0] + 0.45 + (STAND[1] - STAND[0] - 0.9) * k / 3
-        cy = sy1 - 0.45
-        b.solid("throne", t(cx - 0.27), t(cy - 0.25), t(STAND_TOP), t(cx + 0.27), t(cy + 0.25), t(STAND_TOP + 0.95), block="seats")
+        cy = sy1 - 0.4
+        b.solid("throne", t(cx - 0.27), t(cy - 0.25), t(STAND_TOP), t(cx + 0.27), t(cy + 0.25), t(STAND_TOP + 0.95), block="stands")
         b.cbox(t(cx - 0.26), t(cy - 0.22), t(STAND_TOP), t(0.52), t(0.46), t(0.42), t(0.012), "marble", stage=0.16, tint=0.65)
         b.cbox(t(cx - 0.27), t(cy - 0.25), t(STAND_TOP + 0.42), t(0.54), t(0.12), t(0.53), t(0.012), "marble", stage=0.17, tint=0.6)
         if det:
             for s in (-1, 1):  # its arms
                 b.cbox(t(cx + s * 0.22 - 0.04), t(cy - 0.13), t(STAND_TOP + 0.42), t(0.08), t(0.33), t(0.2), t(0.01), "marble",
                        stage=0.17, tint=0.66)
-    # The back wall, in courses of ashlar, a coping on it.
-    wy0, wy1, top = BACK
-    b.solid("seat back wall", t(x0 - 0.2), t(wy0), 0, t(x1 + 0.2), t(wy1), t(top + 0.05), block="seats")
-    if det:
-        z, row = 0.0, 0
-        while z < top - 0.01:
-            z1 = min(z + 0.31, top)
-            step = 0.62
-            xs = [x0 - 0.2] + [x0 - 0.2 + step * (k + 0.5 * (row % 2)) for k in range(1, 40)
-                              if x0 - 0.2 + step * (k + 0.5 * (row % 2)) < x1 + 0.2 - 0.1] + [x1 + 0.2]
-            for xa, xb in zip(xs, xs[1:]):
-                b.box(t(xa + 0.002), t(wy0), t(z), t(xb - xa - 0.004), t(wy1 - wy0), t(z1 - z - 0.004), "stone_cool", stage=0.1,
-                      tint=g.uniform(0.4, 0.6))
-            z, row = z1, row + 1
-    else:
-        b.box(t(x0 - 0.2), t(wy0), 0, t(x1 - x0 + 0.4), t(wy1 - wy0), t(top), "stone_cool", stage=0.1, tint=0.5)
-    b.cbox(t(x0 - 0.22), t(wy0 - 0.02), t(top), t(x1 - x0 + 0.44), t(wy1 - wy0 + 0.04), t(0.05), t(0.01), "stone_cool",
-           stage=0.16, tint=0.7)
-    # The end walls: from the back wall to the channel, their top falling with the rows.
-    for xa, xb in ((x0 - 0.2, x0), (x1, x1 + 0.2)):
-        b.solid("seat end wall", t(xa), t(wy1), 0, t(xb), t(GUTTERS[0][0]), t(top), block="seats")
-        b.hexa(_T([(xx, yy, (top if yy == wy1 else RISER + 0.08) if up else 0.0) for up in (False, True)
-                   for yy in (wy1, GUTTERS[0][0]) for xx in (xa, xb)]), "stone_cool", stage=0.1, tint=0.55)
+    # The back wall, in courses of ashlar, a coping on it: along both straights to the terrace, round the west end.
+    w0, w1 = BACK
+    for side in (-1, 1):
+        for xa, xb in _cuts(XW, XE, [(GATE[0], GATE[1])] if side > 0 else []):
+            y0, y1 = _ys(side, w0, w1)
+            b.solid("back wall", t(xa), t(y0), 0, t(xb), t(y1), t(BACK_TOP + 0.04), block="stands")
+            _ashlar_straight(b, g, side, xa, xb, w0, w1, BACK_TOP)
+            cy0, cy1 = _ys(side, w0 - 0.02, w1 + 0.02)
+            b.cbox(t(xa), t(cy0), t(BACK_TOP), t(xb - xa), t(cy1 - cy0), t(0.04), t(0.008), "stone_cool", stage=0.16, tint=0.7)
+    arc_solids(b, "back wall", wc, w0, w1, WEST[0], WEST[1], 0.0, BACK_TOP + 0.04, 24, block="stands")
+    _ashlar_arc(b, g, wc, w0, w1, WEST[0], WEST[1], BACK_TOP)
+    sector(b, wc, w0 - 0.02, w1 + 0.02, WEST[0], WEST[1], BACK_TOP, BACK_TOP + 0.04, BACK_TOP + 0.04, "stone_cool", stage=0.16,
+           tint=0.7, segs=32)
+    # The end walls at the east terrace, their top falling with the rows; the passage's side walls.
+    for side in (-1, 1):
+        y_in, y_out = C[1] + side * WALL_R, C[1] + side * w0
+        _sloped_wall(b, "stand end wall", ROW_END, XE, y_in, y_out, True, _row(0)[2] + 0.08, BACK_TOP)
+    for xa, xb in ((GATE[0], PASSAGE[0]), (PASSAGE[1], GATE[1])):
+        _sloped_wall(b, "passage wall", xa, xb, C[1] + WALL_R, C[1] + w0, True, _row(0)[2] + 0.08, BACK_TOP)
+
+
+def terrace(b, rng):
+    """The east end: a paved terrace on the half circle at the wall's height, a half circle of seven Doric columns on
+    it under a curved beam of blue-grey stone with a marble moulding."""
+    g = random.Random(b.name.replace("_lod1", "") + " terrace")
+    det = b.detail
+    ec = (XE, C[1])
+    r0, r1 = WALL_R, BACK[1]
+    arc_solids(b, "terrace", ec, r0, r1, EAST[0], EAST[1], 0.0, WALL_Z, 14, block="terrace")
+    sector(b, ec, r0, r1, EAST[0], EAST[1], 0.0, WALL_Z - 0.05, WALL_Z - 0.05, "stone_cool", stage=0.1, tint=0.5, segs=24)
+    n = 12 if det else 1  # the paving: slabs in a ring
+    for i in range(n):
+        a0, a1 = EAST[0] + (EAST[1] - EAST[0]) * i / n, EAST[0] + (EAST[1] - EAST[0]) * (i + 1) / n
+        for ra, rb in (((r0, (r0 + r1) / 2), ((r0 + r1) / 2, r1)) if det else ((r0, r1),)):
+            gap = 0.003 / rb if det else 0.0
+            sector(b, ec, ra + (0.002 if det and ra > r0 else 0), rb, a0 + (gap if i else 0), a1 - (gap if i < n - 1 else 0),
+                   WALL_Z - 0.05, WALL_Z, WALL_Z, "stone", stage=0.14, tint=g.uniform(0.45, 0.65), segs=2)
+    span = math.pi / COL_N
+    for k in range(COL_N):
+        a = EAST[0] + span * (k + 0.5)
+        D.doric_column(b, ec[0] + COL_R * math.cos(a), ec[1] + COL_R * math.sin(a), WALL_Z, BEAM[2] - WALL_Z, radius=COL_RAD,
+                       stage=0.45, group="colonnade")
+    lo, hi = EAST[0] + span * 0.5 - 0.3 / COL_R, EAST[1] - span * 0.5 + 0.3 / COL_R  # the beam: 0.3 m past the end columns
+    b0, b1, z0, z1 = BEAM
+    arc_solids(b, "colonnade beam", ec, b0, b1, lo, hi, z0, z1 + 0.05, 16, block="colonnade")
+    m = 14 if det else 6
+    for i in range(m):
+        a0, a1 = lo + (hi - lo) * i / m, lo + (hi - lo) * (i + 1) / m
+        gap = 0.003 / b1 if det else 0.0
+        sector(b, ec, b0, b1, a0 + (gap if i else 0), a1 - (gap if i < m - 1 else 0), z0, z1, z1, "stone_cool", stage=0.5,
+               tint=g.uniform(0.45, 0.6), segs=3)
+    sector(b, ec, b0 - 0.03, b1 + 0.03, lo - 0.01, hi + 0.01, z1, z1 + 0.05, z1 + 0.05, "marble", stage=0.52, tint=0.7,
+           segs=28 if det else 10)
+    if det:  # a band of marble discs along the beam's face to the arena
+        for i in range(10):
+            a = lo + (hi - lo) * (i + 0.5) / 10
+            da = 0.06 / b0
+            sector(b, ec, b0 - 0.012, b0 + 0.001, a - da, a + da, z0 + 0.08, z0 + 0.2, z0 + 0.2, "marble", stage=0.52, segs=2,
+                   tint=0.75)
 
 
 def gate(b, rng):
-    """The way in from the south: two marble pillars on a stone step, a lintel over them with ΣΤΑΔΙΟΝ cut and
-    painted in it; a path of slabs from the plot's edge through the gate to the track, a slab over the channel."""
+    """The way in from the south: two marble pillars at the stands' back, a lintel over them with ΣΤΑΔΙΟΝ cut and
+    painted in it; a path of slabs from the plot's edge through the passage to the sand."""
     import bo_watch as WT
     xa, xb, y0, y1, h = GATE
     det = b.detail
-    b.solid("gate step", t(xa - 0.1), t(y0 - 0.1), 0, t(xb + 0.1), t(y1 + 0.1), t(0.12), block="gate")
-    b.cbox(t(xa - 0.1), t(y0 - 0.1), 0, t(xb - xa + 0.2), t(y1 - y0 + 0.2), t(0.12), t(0.015), "stone", stage=0.2, tint=0.5)
     for px in (xa, xb - 0.3):
-        b.solid("gate pillar", t(px), t(y0), t(0.12), t(px + 0.3), t(y1), t(h), block="gate")
-        b.cbox(t(px), t(y0), t(0.12), t(0.3), t(y1 - y0), t(h - 0.12), t(0.015), "marble", stage=0.3, tint=0.6)
+        b.solid("gate pillar", t(px), t(y0), 0, t(px + 0.3), t(y1), t(h), block="gate")
+        b.cbox(t(px), t(y0), 0, t(0.3), t(y1 - y0), t(h), t(0.015), "marble", stage=0.3, tint=0.6)
         if det:  # a capital: a wider slab
             b.cbox(t(px - 0.03), t(y0 - 0.03), t(h - 0.1), t(0.36), t(y1 - y0 + 0.06), t(0.1), t(0.012), "marble", stage=0.32,
                    tint=0.68)
@@ -217,21 +351,16 @@ def gate(b, rng):
            tint=0.7)
     if det:
         WT.inscription(b, xa, xb, y1 + 0.03, h + 0.24, ["ΣΤΑΔΙΟΝ"], height=0.13, stroke=0.009)
-    # The path: slabs from the plot's south edge to the channel, a long slab over it.
     g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " path")
     k, y = 0, H - 0.02
-    while y > GUTTERS[1][1] + 0.2:
+    while y > C[1] + ARENA_R + 0.1:
         sw = g.uniform(0.36, 0.42)
-        yy = max(GUTTERS[1][1] + 0.02, y - sw)
-        if yy > y1 + 0.1 or y < y0 - 0.1:  # not where the gate's step lies
-            for xx in (9.62, 10.02):
-                b.solid("path %d" % k, t(xx), t(yy), 0, t(xx + 0.36), t(y), t(0.11), block="path")
-                b.cbox(t(xx), t(yy), 0, t(0.36), t(y - yy), t(0.11), t(0.02), "stone", stage=0.1, tint=g.uniform(0.35, 0.65))
-                k += 1
+        yy = max(C[1] + ARENA_R + 0.02, y - sw)
+        for xx in (9.62, 10.02):
+            b.solid("path %d" % k, t(xx), t(yy), 0, t(xx + 0.36), t(y), t(0.11), block="path")
+            b.cbox(t(xx), t(yy), 0, t(0.36), t(y - yy), t(0.11), t(0.02), "stone", stage=0.1, tint=g.uniform(0.35, 0.65))
+            k += 1
         y = yy - 0.02
-    b.solid("channel slab", t(9.6), t(GUTTERS[1][0] - 0.02), t(0.12), t(10.4), t(GUTTERS[1][1] + 0.02), t(0.2), block="path")
-    b.cbox(t(9.6), t(GUTTERS[1][0] - 0.02), t(0.12), t(0.8), t(GUTTERS[1][1] - GUTTERS[1][0] + 0.04), t(0.08), t(0.012), "stone",
-           stage=0.25, tint=0.55)
 
 
 def drop_angle(time):
@@ -255,31 +384,35 @@ def drop_angle(time):
 
 
 def hysplex(b, rng):
-    """The starting gate on the east sill: six posts at the lanes' edges, socketed in the sill, a bar across each
-    lane pivoted on a bronze pin in the post on its north, a cord from each bar's pin along the posts' tops to the
-    starter at the south end. The bars are the work loop's groups 1-5."""
+    """The starting gate on the west sill: six posts at the lanes' edges, socketed in the sill, a bar across each
+    lane pivoted on a bronze pin in the post on its north, on the posts' east faces (to the camera); a cord from each
+    bar's pin along the posts' tops to the starter's peg on the arena's wall. The bars are the work loop's groups
+    1-5."""
     det = b.detail
-    py = [TRACK[1] + LANE * k for k in range(LANES + 1)]
+    y_lo, y_hi = C[1] - ARENA_R, C[1] + ARENA_R
+    py = [y_lo + LANE * k for k in range(LANES + 1)]
     for k, y in enumerate(py):
-        ya, yb = max(TRACK[1], y - 0.035), min(TRACK[3], y + 0.035)
-        b.solid("hysplex post %d" % k, t(POST_X[0]), t(ya), 0, t(POST_X[1]), t(yb), t(1.02))
-        b.box(t(POST_X[0]), t(ya), t(SILL_TOP - 0.02), t(POST_X[1] - POST_X[0]), t(yb - ya), t(1.02 - SILL_TOP + 0.02), "wood",
+        ya, yb = max(y_lo, y - 0.035), min(y_hi, y + 0.035)
+        b.solid("hysplex post %d" % k, t(POST_X[0]), t(ya), 0, t(POST_X[1]), t(yb), t(POST_TOP))
+        b.box(t(POST_X[0]), t(ya), t(SILL_TOP - 0.02), t(POST_X[1] - POST_X[0]), t(yb - ya), t(POST_TOP - SILL_TOP + 0.02), "wood",
               stage=0.6, tint=0.5)
         if det:  # a bronze cap
-            b.cbox(t(POST_X[0] - 0.005), t(ya - 0.005), t(1.0), t(POST_X[1] - POST_X[0] + 0.01), t(yb - ya + 0.01), t(0.03),
-                   t(0.004), "bronze", stage=0.62, tint=0.5)
-    if det:  # the cord over the posts' tops to the starter's peg south of the track
-        b.prop("hysplex cord", t(POST_X[0]), t(TRACK[1]), t(1.032), t(POST_X[1]), t(GUTTERS[1][1] + 0.4), t(1.052))
-        b.tube_path(_T([(sum(POST_X) / 2, y, 1.04) for y in py] + [(sum(POST_X) / 2, GUTTERS[1][1] + 0.35, 1.04)]), t(0.006),
-                    "rope", sides=4, stage=0.7)
-    b.solid("starter's peg", t(18.28), t(GUTTERS[1][1] + 0.3), 0, t(18.4), t(GUTTERS[1][1] + 0.42), t(1.03))
-    b.box(t(18.30), t(GUTTERS[1][1] + 0.32), 0, t(0.08), t(0.08), t(1.03), "wood", stage=0.6, tint=0.45)
+            b.cbox(t(POST_X[0] - 0.005), t(ya - 0.005), t(POST_TOP - 0.02), t(POST_X[1] - POST_X[0] + 0.01), t(yb - ya + 0.01),
+                   t(0.03), t(0.004), "bronze", stage=0.62, tint=0.5)
+    peg = (C[1] + ARENA_R + 0.04, C[1] + ARENA_R + 0.16)  # on the wall's coping
+    if det:  # the cord over the posts' tops to the peg
+        b.prop("hysplex cord", t(POST_X[0]), t(y_lo), t(POST_TOP + 0.012), t(POST_X[1]), t(peg[1]), t(POST_TOP + 0.032))
+        b.tube_path(_T([(sum(POST_X) / 2, y, POST_TOP + 0.02) for y in py] + [(sum(POST_X) / 2, sum(peg) / 2, POST_TOP + 0.02)]),
+                    t(0.006), "rope", sides=4, stage=0.7)
+    b.solid("starter's peg", t(POST_X[0] - 0.02), t(peg[0]), t(WALL_Z), t(POST_X[1] + 0.02), t(peg[1]), t(POST_TOP + 0.01))
+    b.box(t(POST_X[0] - 0.005), t(peg[0] + 0.02), t(WALL_Z), t(0.08), t(0.08), t(POST_TOP + 0.01 - WALL_Z), "wood", stage=0.6,
+          tint=0.45)
     for k in range(LANES):  # the bars
         y0, y1 = py[k] + 0.035, py[k + 1] - 0.045
         b.loop = k + 1 if det else None
         b.box(t(ARM_X[0]), t(y0), t(ARM_Z - 0.025), t(ARM_X[1] - ARM_X[0]), t(y1 - y0), t(0.05), "wood", stage=0.65, tint=0.55)
         if det:
-            b.log((t(ARM_X[0] + 0.01), t(y0 + 0.025), t(ARM_Z)), (t(POST_X[0] + 0.03), t(y0 + 0.025), t(ARM_Z)), t(0.01), sides=6,
+            b.log((t(ARM_X[1] - 0.01), t(y0 + 0.025), t(ARM_Z)), (t(POST_X[1] - 0.03), t(y0 + 0.025), t(ARM_Z)), t(0.01), sides=6,
                   stage=0.66, tint=0.5)
         b.loop = None
     b.loop_allow = tuple("hysplex post %d" % k for k in range(LANES + 1))
@@ -287,17 +420,18 @@ def hysplex(b, rng):
 
 @makes("plant")
 def court(b, rng):
-    """Cypresses in the lawn's two south corners, laurels in pots either side of the gate, clipped box shrubs
-    along the lawn."""
+    """Cypresses in three of the plot's corners (the fourth holds the stories), clipped box shrubs by them, laurels
+    in pots either side of the gate."""
     import bo_palace as P
-    P.cypress(b, rng, 0.85, 9.05, z=0.02, h=3.0)
-    P.cypress(b, rng, 19.15, 9.05, z=0.02, h=2.8)
-    D.potted_plant(b, GATE[0] - 0.55, GATE[3] - 0.1, scale=0.6, rng=rng, name="laurel west", bloom=None)
-    D.potted_plant(b, GATE[1] + 0.55, GATE[3] - 0.1, scale=0.6, rng=rng, name="laurel east", bloom=None)
-    import bo_garden as G  # clipped box shrubs along the lawn, clear of the stories' place (x 12.6-15.9): one ball each,
-    # the same in both views (the far view of a myrtle or an oleander has fewer balls)
-    for k, (x, y, size) in enumerate(((2.6, 8.7, 0.9), (4.7, 8.9, 0.7), (6.6, 8.6, 0.9), (17.0, 8.7, 0.9), (11.9, 9.3, 0.6))):
-        name = "lawn shrub %d" % (k + 1)
+    import bo_garden as G
+    P.cypress(b, rng, 0.85, 0.9, z=0.02, h=3.0)
+    P.cypress(b, rng, 0.85, 9.1, z=0.02, h=2.8)
+    P.cypress(b, rng, 19.15, 0.9, z=0.02, h=3.0)
+    D.potted_plant(b, GATE[0] - 0.45, 9.8, scale=0.5, rng=rng, name="laurel west", bloom=None)
+    D.potted_plant(b, GATE[1] + 0.45, 9.8, scale=0.5, rng=rng, name="laurel east", bloom=None)
+    # box shrubs: one ball each, the same in both views (the far view of a myrtle or an oleander has fewer balls)
+    for k, (x, y, size) in enumerate(((2.2, 9.35, 0.7), (2.2, 0.65, 0.7), (17.8, 0.65, 0.7), (1.0, 7.6, 0.6), (1.0, 2.4, 0.6))):
+        name = "corner shrub %d" % (k + 1)
         G.shrub(b, x, y, 0.0, size, "box", random.Random(b.name.replace("_lod1", "") + name), name=name)
 
 
@@ -351,7 +485,7 @@ def _canopy(b, rng):
     """The judges' canopy: four posts on the stand's corners, a purple cloth over them sagging between them, a
     valance along its front and sides with a saffron fringe. The cloth is the stand's roof (STYL-BUDOWLI 3.4a)."""
     det = b.detail
-    sy0, sy1 = _row(1)[0], _row(0)[1]
+    sy0, sy1 = _ys(-1, WALL_R, _row(1)[1])
     xa, xb, ya, yb = STAND[0] + 0.08, STAND[1] - 0.08, sy0 + 0.08, sy1 - 0.08
     top = STAND_TOP + 2.05
     for px in (xa, xb):
@@ -369,8 +503,7 @@ def _canopy(b, rng):
     first, before = b.mark(), len(b.roofs)
     b.surface(lambda u, v: (t(cx0 + (cx1 - cx0) * u), t(cy0 + (cy1 - cy0) * v), t(z_at(u, v))), 14 if det else 4,
               6 if det else 2, "purple_cloth", stage=0.94, tint=0.5)
-    # The valance: hanging from the cloth's front and side edges.
-    for side in range(3):
+    for side in range(3):  # the valance: hanging from the cloth's front and side edges
         n = 18 if (det and side == 0) else (8 if det else 2)
 
         def val(u, v, side=side):
@@ -393,11 +526,11 @@ def _canopy(b, rng):
 @makes("plant", "cloth")
 @D.finishing  # the story comes last when it is built (STYL-BUDOWLI ch. 3 point 13)
 def story(b, rng, name):
-    """The altar or the prize table on the lawn east of the gate, or the judges' canopy over their stand."""
+    """The altar or the prize table in the plot's south-east corner, or the judges' canopy over their stand."""
     if name == "apollo":
-        _apollo(b, rng, 13.6, 8.1)
+        _apollo(b, rng, 18.5, 9.0)
     elif name == "prizes":
-        _prizes(b, rng, 13.6, 8.0)
+        _prizes(b, rng, 17.95, 9.2)
     else:
         _canopy(b, rng)
 
@@ -405,15 +538,16 @@ def story(b, rng, name):
 def build(b, rng, story_name):
     b.wonk = 0.25  # the hand-made swell grows with the distance from the middle (bo_asset._wonk): 10 tiles long,
     # as the palace
-    track(b, rng)
-    channels(b, rng)
-    seats(b, rng)
+    arena(b, rng)
+    arena_wall(b, rng)
+    stands(b, rng)
+    terrace(b, rng)
     gate(b, rng)
     hysplex(b, rng)
     court(b, rng)
     story(b, rng, story_name)
     D.grass(b, rng, 60)
-    b.scaffold(height=t(3.2))
+    b.scaffold(height=t(3.4))
     if not b.detail:
         return
     from mathutils import Matrix, Vector
@@ -423,7 +557,7 @@ def build(b, rng, story_name):
         a = drop_angle(time)
         out = {}
         for k in range(LANES):
-            pivot = Vector((t(ARM_X[0]), -t(TRACK[1] + LANE * k + 0.035 + 0.025), t(ARM_Z)))
+            pivot = Vector((t(ARM_X[0]), -t(C[1] - ARENA_R + LANE * k + 0.035 + 0.025), t(ARM_Z)))
             out[k + 1] = Matrix.Translation(pivot) @ Matrix.Rotation(a, 4, "X") @ Matrix.Translation(-pivot)
         return out
     b.loop_anim = (PERIOD, pose)
