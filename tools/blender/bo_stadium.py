@@ -40,14 +40,14 @@ LANE = 2 * ARENA_R / LANES
 WALL_R, WALL_Z = 2.6, 0.5  # the arena's wall from ARENA_R to WALL_R, its top
 ROW_D, RISER, ROWS = 0.42, 0.22, 4  # the stands: depth, rise, rows (the first from WALL_R)
 BACK = (WALL_R + ROWS * ROW_D, 4.6)  # the back wall's radii
-BACK_TOP = WALL_Z + RISER * ROWS + 0.14
+BACK_TOP = 2.43  # the back wall rises over the top row (1.38 m) as a parapet, to the facade's cornice (FAC)
 ROW_END = 13.8  # the rows on the straights end at an end wall here (to ROW_END + 0.2 = XE)
 AISLES = (7.4, 12.6)  # on the straights (x)
 RING_AISLES = (0.75 * math.pi, 1.25 * math.pi)  # on the west half circle (angles about (XW, C[1]))
 AISLE_W = 0.5
 STAND = (8.6, 11.4)  # the judges' stand on the north straight (x0, x1), in place of the two front rows
 STAND_TOP = 1.0
-GATE = (9.2, 10.8, 9.3, 9.6, 2.3)  # the gate's pillars from x 9.2 and to 10.8, y 9.3-9.6, their height
+GATE = (9.2, 10.8, 9.3, 9.6, 2.75)  # the gate's pillars from x 9.2 and to 10.8, y 9.3-9.6, their height
 PASSAGE = (9.35, 10.65)  # the passage between its side walls (x)
 COL_R, COL_N, COL_RAD = 3.9, 7, 0.13  # the east colonnade's circle, its columns, their radius
 BEAM = (3.7, 4.1, 2.75, 3.03)  # its beam: radii, bottom, top
@@ -363,6 +363,190 @@ def gate(b, rng):
         y = yy - 0.02
 
 
+# The facade outside the back wall (owner 2026-12-04, with the reference's screenshot: "dodaj efektowne zdobienia na
+# brzegach stadionu ... tam jedną z fasady podtrzymywały wyżłobione rzeźby - możesz dodać siłaczy, filozofów,
+# rydwany, kolumny"): on the south straight and round the west half circle (the faces the camera sees in both
+# orientations) a plinth, telamons (strongmen, arms up) carrying the architrave turn about with engaged Doric
+# columns, a frieze of blue-grey stone with a chariot race carved in marble, a cornice, philosophers in marble
+# standing on it over the telamons; the north straight (never toward the camera) with the plinth, the columns and
+# the entablature only. Radii from the arena's axis (m) and heights:
+FAC = dict(face=BACK[1], plinth=(0.15, 0.3), arch=(0.26, 1.75, 1.85), frieze=(0.2, 1.85, 2.37), cornice=(0.32, 2.37, 2.47),
+           step=0.8, relief=1.1)
+RELIEF_S = 0.26  # the chariots carved at 0.26 of life: a horse 0.43 m, the charioteer's head 0.49 m over the frieze's foot
+TEL_H = 1.27  # a telamon from the plinth's top: its palms (1.92 h / 1.7) under the architrave at 1.75 m
+SAGE_H = 0.95
+
+
+def _m(v):
+    return v / t(1.0)
+
+
+def _place(b, build, at, normal, scale=(1.0, 1.0, 1.0), name=None, retag=None, stage=0.55, tint=0.6, detail=None):
+    """Build `build(b)` about the origin (m: x along the facade, y out of it, z up), then scale it, turn its +y to
+    `normal` (a unit vector in the plan, x east, y south) and move its origin to `at` (x, y, z in m); what it
+    registered goes (it was at the origin), a solid `name` round it instead. `retag`: every face of it in that
+    material (a carving). `detail`: built as that view (a relief small enough to carve plainly)."""
+    import bo_asset as A
+    b.bm.verts.ensure_lookup_table()
+    b.bm.faces.ensure_lookup_table()
+    nv, nf, ns, npr = len(b.bm.verts), len(b.bm.faces), len(b.solids), len(b.props)
+    keep = b.detail
+    b.detail = keep if detail is None else detail
+    build(b)
+    b.detail = keep
+    b.bm.verts.ensure_lookup_table()
+    b.bm.faces.ensure_lookup_table()
+    del b.solids[ns:]
+    del b.props[npr:]
+    nx, ny = normal
+    tx, ty = ny, -nx
+    sx, sy, sz = scale
+    lo, hi = [1e9] * 3, [-1e9] * 3
+    for v in b.bm.verts[nv:]:
+        lx, ly, lz = _m(v.co.x) * sx, -_m(v.co.y) * sy, _m(v.co.z) * sz
+        p = (at[0] + lx * tx + ly * nx, at[1] + lx * ty + ly * ny, at[2] + lz)
+        v.co = (t(p[0]), -t(p[1]), t(p[2]))
+        for i in range(3):
+            lo[i], hi[i] = min(lo[i], p[i]), max(hi[i], p[i])
+    if retag:
+        b._tag(list(b.bm.faces[nf:]), retag, stage, False, False, A.STILL, (0, 0), tint)
+    if name:
+        b.solid(name, t(lo[0]), t(lo[1]), t(lo[2]), t(hi[0]), t(hi[1]), t(hi[2]), block="facade")
+
+
+def _telamon(b):
+    import bo_sculptor as SC
+    SC.figure(b, 0.0, 0.0, 0.0, TEL_H, part="marble", tint=0.62, lift=True)
+
+
+def _sage(b, k):
+    """A philosopher in a long robe on a small plinth, a beard, a scroll in his right hand (or a staff, by k)."""
+    import bo_sculptor as SC
+    import bo_sculpt as K
+    b.cbox(t(-0.14), t(-0.14), 0, t(0.28), t(0.28), t(0.1), t(0.01), "marble", stage=0.6, tint=0.7)
+    SC.figure(b, 0.0, 0.0, 0.1, SAGE_H, part="marble", robed=True, tint=0.6)
+    s = SAGE_H / 1.7
+    K.blob(b, (0.0, 0.075 * s, 0.1 + 1.55 * s), (1, 0, 0), (0, 0, 1), (0, 1, 0),
+           lambda u, v, w: 0.06 * s / math.sqrt(u * u + (v / 1.4) ** 2 + (w / 0.8) ** 2), "marble",
+           rings=5 if b.detail else 3, segs=8 if b.detail else 4, tint=0.5)  # the beard
+    hx, hy, hz = 0.245 * s, 0.05 * s, 0.1 + 0.9 * s
+    if k % 2:  # a staff from the ground to over the shoulder
+        b.tube_path([(t(hx + 0.02), t(hy), t(0.1)), (t(hx + 0.02), t(hy), t(0.1 + 1.6 * s))], t(0.012), "marble",
+                    sides=6 if b.detail else 3, stage=0.6, tint=0.6)
+    else:  # a scroll held across
+        b.tube_path([(t(hx - 0.07), t(hy + 0.02), t(hz)), (t(hx + 0.07), t(hy + 0.02), t(hz))], t(0.02), "marble",
+                    sides=8 if b.detail else 4, stage=0.6, tint=0.7)
+
+
+@makes("hide")  # the chariot's floor of thongs: carved in marble with the rest (`retag`)
+def _race(b):
+    """A two-horse chariot racing east with its charioteer, life size about the origin (carved small by _place)."""
+    import bo_ranch as RA
+    import bo_sculptor as SC
+    RA.chariot(b, 0.0, 0.0, trestle=False, props=False)
+    SC.figure(b, 0.05, 0.0, 0.57, 1.3, part="marble", robed=True, tint=0.6)  # the charioteer on the car's floor
+    for k, hy in enumerate((-0.36, 0.36)):
+        RA._horse(b, 2.0, hy, 0.0, 0.0, 1.0, "marble", "marble", 0.0, None, None, None)
+
+
+def _straight_facade(b, g, side, xa, xb, figures=True):
+    """The facade on a straight from xa to xb (side -1 north, 1 south)."""
+    f = FAC
+    face = C[1] + side * f["face"]
+
+    def band(d, z0, z1, part, tint, pieces=1):
+        y0, y1 = sorted((face, face + side * d))
+        for j in range(pieces):
+            s0, s1 = xa + (xb - xa) * j / pieces, xa + (xb - xa) * (j + 1) / pieces
+            gap = 0.002 if (b.detail and pieces > 1) else 0.0
+            b.box(t(s0 + (gap if j else 0)), t(y0), t(z0), t(s1 - s0 - (gap if j else 0) - (gap if j < pieces - 1 else 0)),
+                  t(y1 - y0), t(z1 - z0), part, stage=0.5, tint=g.uniform(0.5, 0.65) if pieces > 1 else tint)
+        b.solid("facade band", t(xa), t(y0), t(z0), t(xb), t(y1), t(z1), block="facade")
+    n = max(1, round((xb - xa) / 0.8))
+    band(f["plinth"][0], 0.0, f["plinth"][1], "stone", 0.5, n if b.detail else 1)
+    band(f["arch"][0], f["arch"][1], f["arch"][2], "marble", 0.62, n if b.detail else 1)
+    band(f["frieze"][0], f["frieze"][1], f["frieze"][2], "stone_cool", 0.55, n if b.detail else 1)
+    band(f["cornice"][0], f["cornice"][1], f["cornice"][2], "marble", 0.7)
+    sup = [xa + f["step"] * (k + 0.5) for k in range(int((xb - xa) / f["step"] + 1e-6))]
+    _supports(b, [((x, face), (0.0, side)) for x in sup], figures)
+    if figures:
+        rel = [xa + f["relief"] * (k + 0.5) + ((xb - xa) % f["relief"]) / 2 for k in range(int((xb - xa) / f["relief"] + 1e-6))]
+        _reliefs(b, [((x, face), (0.0, side)) for x in rel])
+
+
+def _arc_facade(b, g, c, a0, a1):
+    """The facade round a half circle about c from angle a0 to a1."""
+    f = FAC
+    r0 = f["face"]
+    det = b.detail
+    for key, part, tint, z in (("plinth", "stone", 0.5, (0.0, f["plinth"][1])), ("arch", "marble", 0.62, f["arch"][1:]),
+                               ("frieze", "stone_cool", 0.55, f["frieze"][1:]), ("cornice", "marble", 0.7, f["cornice"][1:])):
+        d = f[key][0]
+        arc_solids(b, "facade band", c, r0, r0 + d, a0, a1, z[0], z[1], 14, block="facade")
+        n = 18 if (det and key != "cornice") else 1
+        for i in range(n):
+            s0, s1 = a0 + (a1 - a0) * i / n, a0 + (a1 - a0) * (i + 1) / n
+            gap = 0.002 / r0 if n > 1 else 0.0
+            sector(b, c, r0, r0 + d, s0 + (gap if i else 0), s1 - (gap if i < n - 1 else 0), z[0], z[1], z[1], part, stage=0.5,
+                   tint=g.uniform(0.5, 0.65) if n > 1 else tint, segs=3 if n > 1 else 36)
+    rm = r0 + 0.14
+    ns = int((a1 - a0) * rm / f["step"])
+    da = (a1 - a0) / ns
+    pts = [a0 + da * (k + 0.5) for k in range(ns)]
+    _supports(b, [((c[0] + r0 * math.cos(a), c[1] + r0 * math.sin(a)), (math.cos(a), math.sin(a))) for a in pts], True)
+    nr = int((a1 - a0) * (r0 + 0.23) / f["relief"])
+    dr = (a1 - a0) / nr
+    _reliefs(b, [((c[0] + r0 * math.cos(a), c[1] + r0 * math.sin(a)), (math.cos(a), math.sin(a)))
+                 for a in (a0 + dr * (k + 0.5) for k in range(nr))])
+
+
+def _supports(b, spots, figures):
+    """Along the facade, at each spot ((x, y) on the wall's face, its outward normal): telamons and engaged Doric
+    columns by turns (columns only without figures), a philosopher on the cornice over each telamon."""
+    f = FAC
+    z0, z1 = f["plinth"][1], f["arch"][1]
+    for k, ((x, y), n) in enumerate(spots):
+        at = (x + n[0] * 0.14, y + n[1] * 0.14, z0)
+        if figures and k % 2 == 0:
+            _place(b, _telamon, at, n, scale=(1.18, 1.1, 1.0), name="telamon")
+            _place(b, lambda bb, k=k: _sage(bb, k // 2), (x + n[0] * 0.0, y + n[1] * 0.0, f["cornice"][2]), n, name="philosopher")
+        else:
+            _place(b, lambda bb: D.doric_column(bb, 0.0, 0.0, 0.0, z1 - z0, radius=0.1, stage=0.45, group="facade"), at, n,
+                   name="facade column")
+
+
+def _reliefs(b, spots):
+    """The chariot race on the frieze: each chariot carved at RELIEF_S of life, 6 cm deep, before the frieze's face,
+    in the plain forms of the far view (the horses' full anatomy would triple the stadium's triangles for a carving
+    0.43 m high); the far view a plain marble panel in its place."""
+    f = FAC
+    S = RELIEF_S
+    d = f["frieze"][0] + 0.035
+    for k, ((x, y), n) in enumerate(spots):
+        tx, ty = n[1], -n[0]
+        if not b.detail:  # the panel: 0.92 x 0.4 m, 3 cm before the frieze
+            cx, cy = x + n[0] * (f["frieze"][0] + 0.015), y + n[1] * (f["frieze"][0] + 0.015)
+            xs = [cx + tx * u + n[0] * v for u in (-0.46, 0.46) for v in (-0.015, 0.015)]
+            ys = [cy + ty * u + n[1] * v for u in (-0.46, 0.46) for v in (-0.015, 0.015)]
+            z0, z1 = f["frieze"][1], f["frieze"][1] + 0.46  # on the architrave
+            b.hexa(_T([(xs[i], ys[i], z) for z in (z0, z1) for i in (0, 2, 1, 3)]), "marble", stage=0.55, tint=0.72)
+            b.solid("chariot relief", t(min(xs)), t(min(ys)), t(z0), t(max(xs)), t(max(ys)), t(z1), block="facade")
+            continue
+        # the unit runs from about -0.6 to 3.1 m along its heading: its middle onto the spot
+        at = (x + n[0] * d - tx * 1.25 * S, y + n[1] * d - ty * 1.25 * S, f["frieze"][1] + 0.025)
+        _place(b, _race, at, n, scale=(S, 0.06 / 1.5, S), name="chariot relief", retag="marble", tint=0.72, detail=False)
+
+
+def facade(b, rng):
+    g = random.Random(b.name.replace("_lod1", "") + " facade")
+    for xa, xb in ((XW, GATE[0]), (GATE[1], XE)):
+        _straight_facade(b, g, 1, xa, xb)
+    _straight_facade(b, g, -1, XW, XE, figures=False)
+    _arc_facade(b, g, (XW, C[1]), WEST[0], WEST[1])
+    for k, px in enumerate((GATE[0] + 0.15, GATE[1] - 0.15)):  # two philosophers on the gate's lintel
+        _place(b, lambda bb, k=k: _sage(bb, k + 1), (px, (GATE[2] + GATE[3]) / 2, GATE[4] + 0.35), (0.0, 1.0), name="gate philosopher")
+
+
 def drop_angle(time):
     """The hysplex's bars (radians down from level) at `time`: shut until 2.5 s; let go, each falls about its pivot
     in 0.45 s (gravity: the angle grows with the time squared), checks at the post's foot and settles with a small
@@ -420,15 +604,12 @@ def hysplex(b, rng):
 
 @makes("plant")
 def court(b, rng):
-    """Cypresses in three of the plot's corners (the fourth holds the stories), clipped box shrubs by them, laurels
-    in pots either side of the gate."""
+    """Cypresses in three of the plot's corners (the fourth holds the stories), clipped box shrubs by them."""
     import bo_palace as P
     import bo_garden as G
     P.cypress(b, rng, 0.85, 0.9, z=0.02, h=3.0)
     P.cypress(b, rng, 0.85, 9.1, z=0.02, h=2.8)
     P.cypress(b, rng, 19.15, 0.9, z=0.02, h=3.0)
-    D.potted_plant(b, GATE[0] - 0.45, 9.8, scale=0.5, rng=rng, name="laurel west", bloom=None)
-    D.potted_plant(b, GATE[1] + 0.45, 9.8, scale=0.5, rng=rng, name="laurel east", bloom=None)
     # box shrubs: one ball each, the same in both views (the far view of a myrtle or an oleander has fewer balls)
     for k, (x, y, size) in enumerate(((2.2, 9.35, 0.7), (2.2, 0.65, 0.7), (17.8, 0.65, 0.7), (1.0, 7.6, 0.6), (1.0, 2.4, 0.6))):
         name = "corner shrub %d" % (k + 1)
@@ -543,11 +724,12 @@ def build(b, rng, story_name):
     stands(b, rng)
     terrace(b, rng)
     gate(b, rng)
+    facade(b, rng)
     hysplex(b, rng)
     court(b, rng)
     story(b, rng, story_name)
     D.grass(b, rng, 60)
-    b.scaffold(height=t(3.4))
+    b.scaffold(height=t(4.2))
     if not b.detail:
         return
     from mathutils import Matrix, Vector
