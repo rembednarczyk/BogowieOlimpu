@@ -122,6 +122,11 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Odrzucone: bieżnia (dromos ma ok. 180 m, na 6 m nie ma czytelnej skali); herma Hermesa lub Heraklesa (głowa wymaga osobnej rzeźby).
 - Nie sprawdzono: gimnazjon postawiony przez gracza w mieście demo; wygląd na telefonie.
 
+### 2026-12-03: Maski teatralne w szkole dramatu i teatrze
+- Polecenie właściciela: „Popraw jeszcze maski na typowo teatralne dla szkoły i teatru”.
+- Decyzja: wspólna funkcja `bo_drama.mask` rysuje trzy klasyczne maski: tragiczną (otwarte usta w dół, brwi w górę nad nosem, onkos z lokami), komiczną (otwarty uśmiech w górę, oczy w łuk, rumieńce, loki) i satyra (zadarty nos, szpiczaste uszy, broda); usta i oczy jako ciemne otwory z czerwonymi wargami; kolizja z `mask_box` (STYL-BUDOWLI rozdz. 58 pkt 13).
+- Nie sprawdzono: wygląd na telefonie (maska ma 0,26 × 0,41 m, z kamery gry to kilka pikseli).
+
 ### 2026-12-03: Gimnazjon jako arena z eksedrą
 - Polecenie właściciela: „Chciałbym, żebyś go przerobił bardziej na arenę walk w okręgu a obok właśnie budynek w półokręgu i wszelkie akcesoria które już utworzyłeś”.
 - Decyzja: okrągła arena z piasku w kamiennym krawężniku pośrodku działki, od północy eksedra (półpierścień z kolumnadą dorycką, ławą wzdłuż łukowej ściany i dachem z łupka) współśrodkowa z areną i otwarta na nią; worek treningowy, kilof, cyprys, laury, bluszcz i trzy historie przeniesione (STYL-BUDOWLI rozdz. 57).

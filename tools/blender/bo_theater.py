@@ -27,7 +27,7 @@ import bo_detail as D
 import bo_sculpt as K
 from bo_asset import makes
 from bo_detail import t
-from bo_drama import mask
+from bo_drama import mask, mask_box
 from bo_gymnasium import arc_solids, sector
 
 BASE = 1.0  # the skene's floor and the logeion's
@@ -108,7 +108,7 @@ def skene(b, rng, room):
     for k, kind in enumerate(("tragic", "comic")):
         mx = x + w / 2 + (k - 0.5) * 0.46
         zm = BASE + DOOR_H + 0.24
-        b.prop("skene mask %d" % k, t(mx - 0.11), t(fy), t(zm - 0.16), t(mx + 0.11), t(fy + 0.06), t(zm + 0.16))
+        b.prop("skene mask %d" % k, *(t(v) for v in mask_box(mx, fy + 0.005, zm, 0.95)))
         mask(b, mx, fy + 0.005, zm, kind, s=0.95, stage=0.85)
     if b.detail:
         mid = x + w / 2
