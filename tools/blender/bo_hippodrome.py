@@ -227,7 +227,7 @@ def corner(b, rng):
 def _cypress(b, rng):
     """A cypress in the plot's far corner, outside the rows."""
     import bo_palace as P
-    P.cypress(b, rng, 6.9, 1.1, z=0.0, h=2.8)
+    P.cypress(b, rng, 6.9, 1.1, z=0.02, h=2.8)  # its stem from the ground (it starts 2 cm under z)
 
 
 def turning_post(b, rng):

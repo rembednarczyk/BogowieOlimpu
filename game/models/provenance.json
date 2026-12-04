@@ -4502,6 +4502,174 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, gimnazjon: okrągła arena z rozluźnionego piasku grabionego w kręgi w kamiennym krawężniku z kilofem; od północy eksedra w półpierścieniu: łukowa ściana z niebieskoszarych ciosów z pilastrami, marmurowa ława, sześć kolumn doryckich pod łukową belką z tryglifami, dach z łupkowej dachówki; drewniana rama z workiem treningowym ze skóry, który w pętli pracy waha się jak wahadło tłumione (okres 2 s); cyprys, laury w donicach, bluszcz"
  },
+ "hippodrome_corner.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: łuk toru o ćwierć obrotu: piasek i murki po łuku, rzędy siedzisk na zewnętrznym łuku, w środku słup nawrotu z marmuru z pierścieniami z orichalku"
+ },
+ "hippodrome_corner_lod1.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: łuk toru o ćwierć obrotu: piasek i murki po łuku, rzędy siedzisk na zewnętrznym łuku, w środku słup nawrotu z marmuru z pierścieniami z orichalku"
+ },
+ "hippodrome_crosswalk_0.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z przejściem przez tor w 1. rzędzie kafli: pas płyt w poprzek piasku, przerwy w murkach i siedziskach, po obu stronach słupki bramy z kulami z orichalku"
+ },
+ "hippodrome_crosswalk_0_lod1.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z przejściem przez tor w 1. rzędzie kafli: pas płyt w poprzek piasku, przerwy w murkach i siedziskach, po obu stronach słupki bramy z kulami z orichalku"
+ },
+ "hippodrome_crosswalk_1.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z przejściem przez tor w 2. rzędzie kafli: pas płyt w poprzek piasku, przerwy w murkach i siedziskach, po obu stronach słupki bramy z kulami z orichalku"
+ },
+ "hippodrome_crosswalk_1_lod1.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z przejściem przez tor w 2. rzędzie kafli: pas płyt w poprzek piasku, przerwy w murkach i siedziskach, po obu stronach słupki bramy z kulami z orichalku"
+ },
+ "hippodrome_crosswalk_2.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z przejściem przez tor w 3. rzędzie kafli: pas płyt w poprzek piasku, przerwy w murkach i siedziskach, po obu stronach słupki bramy z kulami z orichalku"
+ },
+ "hippodrome_crosswalk_2_lod1.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z przejściem przez tor w 3. rzędzie kafli: pas płyt w poprzek piasku, przerwy w murkach i siedziskach, po obu stronach słupki bramy z kulami z orichalku"
+ },
+ "hippodrome_crosswalk_3.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z przejściem przez tor w 4. rzędzie kafli: pas płyt w poprzek piasku, przerwy w murkach i siedziskach, po obu stronach słupki bramy z kulami z orichalku"
+ },
+ "hippodrome_crosswalk_3_lod1.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z przejściem przez tor w 4. rzędzie kafli: pas płyt w poprzek piasku, przerwy w murkach i siedziskach, po obu stronach słupki bramy z kulami z orichalku"
+ },
+ "hippodrome_finish.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z metą: biała linia w poprzek piasku i słup sędziów z trzema pierścieniami Atlantydy po wewnętrznej stronie"
+ },
+ "hippodrome_finish_lod1.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z metą: biała linia w poprzek piasku i słup sędziów z trzema pierścieniami Atlantydy po wewnętrznej stronie"
+ },
+ "hippodrome_straight.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek: piasek toru między niskimi marmurowymi murkami z turkusowym gzymsem, na zewnątrz trzy rzędy siedzisk z niebieskoszarego kamienia z marmurowym przednim rzędem pod murem tylnym, wewnątrz murawa z bukszpanem"
+ },
+ "hippodrome_straight_lod1.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek: piasek toru między niskimi marmurowymi murkami z turkusowym gzymsem, na zewnątrz trzy rzędy siedzisk z niebieskoszarego kamienia z marmurowym przednim rzędem pod murem tylnym, wewnątrz murawa z bukszpanem"
+ },
  "horse_ranch.glb": {
   "building": "horse_ranch",
   "footprint": [

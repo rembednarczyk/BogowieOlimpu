@@ -511,6 +511,31 @@ func _build_view() -> void:
 			node.cam_target = Vector3(7.0, 0, 46.0)
 			node.cam.size = 14.0
 			node._place_camera()
+	elif build_view == 65:  # the hippodrome (tools/blender/bo_hippodrome.py, docs/STYL-BUDOWLI.md ch. 66): a loop of 8 stades
+		# with a crosswalk on its north side, each piece and its turn as the game picks them (boot.gd hippodrome_pieces);
+		# the same loop in the far view beside it
+		node.ui.visible = false
+		var ring := [Vector2i(0, 0), Vector2i(4, 0), Vector2i(8, 0), Vector2i(8, 4), Vector2i(8, 8), Vector2i(4, 8),
+			Vector2i(0, 8), Vector2i(0, 4)]
+		var roads := {}
+		for k in 4:
+			roads[Vector2i(5, k)] = true
+		var pieces: Dictionary = node.hippodrome_pieces(ring, roads)
+		for far in 2:
+			for at in ring:
+				var hname: String = "hippodrome_" + str(pieces[at][0])
+				var hm := MeshInstance3D.new()
+				hm.mesh = node._model(hname + ("_lod1" if far else ""))
+				hm.material_override = node._model_material(hname)
+				var basis := Basis(Vector3.UP, int(pieces[at][1]) * PI / 2.0)
+				var centre := Vector3(1 + far * 14 + at.x + 2.0, 0, 30 + at.y + 2.0)
+				hm.transform = Transform3D(basis, centre - basis * Vector3(2, 0, 2))
+				node.add_child(hm)
+				node._set_look(hm, {"age_days": 40, "type": "hippodrome"})
+		if zoom == 0.0:
+			node.cam_target = Vector3(14.0, 0, 36.0)
+			node.cam.size = 30.0
+			node._place_camera()
 	elif build_view == 64:  # museums (tools/blender/bo_museum.py, docs/STYL-BUDOWLI.md ch. 65): the two stories with the
 		# dial at two moments of its turn, their far views and ruins
 		node.ui.visible = false

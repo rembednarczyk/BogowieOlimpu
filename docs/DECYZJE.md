@@ -743,3 +743,7 @@ Właściciel: „Popraw lub zmień historię trofeum”. Poprawione zamiast zmie
 ### 2026-12-04: Muzeum bez trofeum
 
 Właściciel: „Pozbywamy się wariantu trofeum i robimy kolejny budynek”. Historia `trophy` usunięta (kod, modele, gra, testy, zrzut, podgląd); muzeum ma dwie historie: kości potwora morskiego i kolekcję waz. STYL-BUDOWLI rozdz. 65 pkt 9.
+
+### 2026-12-04: Hipodrom z kawałków
+
+Właściciel: „Pozbywamy się wariantu trofeum i robimy kolejny budynek”. Następny w wierszu kultury Atlantydy w ASSETY: hipodrom. Model składa się z kawałków 4 × 4 jak stadiony w rdzeniu (L-127 (czym jest stadion toru)): prosty, łuk, meta i kładka w czterech kolumnach (`tools/blender/bo_hippodrome.py`); gra wybiera kawałek i obrót każdego stadionu według sąsiadów (`boot.gd` `hippodrome_pieces`), trybuny na zewnątrz pętli, meta na pierwszym prostym. Wzorzec: przeprawa (model według geometrii, rozdz. 51). Konie zostają pudełkami. STYL-BUDOWLI rozdz. 66.

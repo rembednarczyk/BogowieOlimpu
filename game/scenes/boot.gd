@@ -375,11 +375,15 @@ func _update_label() -> void:
 
 func _handle_events(events: Array) -> void:
 	var tiles_dirty := false
+	var track_dirty := false  # a stade came, went or got a crosswalk: every stade's piece is picked again
 	for e in events:
 		match e["type"]:
 			"building_placed":
 				_add_building(e)
+				track_dirty = track_dirty or e["building_type"] == "hippodrome"
 			"building_removed":
+				if building_nodes.has(e["id"]):
+					track_dirty = track_dirty or building_nodes[e["id"]].get_meta("placed", {}).get("building_type", "") == "hippodrome"
 				for at in crossing_tiles.keys():
 					if crossing_tiles[at][0] == int(e["id"]):
 						crossing_tiles.erase(at)
@@ -389,7 +393,7 @@ func _handle_events(events: Array) -> void:
 				tiles_dirty = true
 			"tile_changed":
 				tiles_dirty = true
-				_redraw_track_at(e["x"], e["y"])
+				track_dirty = track_dirty or _redraw_track_at(e["x"], e["y"])
 			"walker_spawned":
 				_add_walker(e["id"], e["walker_type"])
 			"walker_removed":
@@ -424,6 +428,8 @@ func _handle_events(events: Array) -> void:
 			"disaster":
 				if e["kind"] == "fire_started" and building_nodes.has(e["building"]):
 					_tint(building_nodes[e["building"]], Color(0.9, 0.25, 0.1))  # placeholder for fire effects (E)
+	if track_dirty:
+		_redraw_hippodrome()
 	if tiles_dirty:
 		_rebuild_tiles()
 
@@ -687,7 +693,7 @@ func _add_building(e: Dictionary) -> void:
 	mat.albedo_color = BUILDING_COLORS.get(e["building_type"], Color(0.8, 0.8, 0.8))
 	var parts: Array = []
 	var bridges: Array = []  # crosswalk tiles over a hippodrome stade (P:14)
-	if e["building_type"] == "hippodrome":
+	if e["building_type"] == "hippodrome" and _model("hippodrome_straight") == null:  # boxes without the models
 		for y in range(e["y"], e["y"] + e["height"]):
 			for x in range(e["x"], e["x"] + e["width"]):
 				(bridges if sim.get_tile(x, y)["road"] else parts).append(Rect2(x, y, 1, 1))
@@ -1011,6 +1017,9 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 		basis = Basis(Vector3.UP, turn * PI / 2.0)
 	elif e["building_type"] in CROSSINGS:  # built north-south; a quarter turn when it runs east-west
 		turn = 1 if w > h else 0
+		basis = Basis(Vector3.UP, turn * PI / 2.0)
+	elif e["building_type"] == "hippodrome":  # its piece's turn by its neighbours (hippodrome_pieces)
+		turn = int(_hippodrome_pick(e["id"])[1])
 		basis = Basis(Vector3.UP, turn * PI / 2.0)
 	mi.set_meta("turn", turn)
 	if e["building_type"] in ["sheep", "goat", "cattle"]:  # it strolls about its tile (_process, sheep_pose)
@@ -1404,6 +1413,8 @@ static func building_story(type: String, id: int) -> String:
 func _model_name(type: String, house_level: int, id: int = 0, bull := false) -> String:
 	if bull and type == "cattle" and _model("cattle_bull") != null:  # the corral's bull (gdext `bull`, ch. 34)
 		return "cattle_bull"
+	if type == "hippodrome":  # a piece of the track by its neighbours (hippodrome_pieces)
+		return "hippodrome_" + str(_hippodrome_pick(id)[0])
 	if type in CROSSINGS:  # one model per length (tools/blender/bo_crossing.py)
 		for c in crossing_tiles.values():
 			if c[0] == id:
@@ -1727,17 +1738,116 @@ func _run_race(delta: float) -> void:
 		var b: Vector3 = race_loop[(int(p) + 1) % m]
 		race_horses[i].position = a.lerp(b, p - floorf(p)) + Vector3(0, 0, 0.6 if i % 2 else -0.6)
 
-# A crosswalk was built (P:14): its stade is drawn again with the walkway.
-func _redraw_track_at(x: int, y: int) -> void:
+# A crosswalk was built (P:14): true when the tile lies on a stade, whose piece then changes (_redraw_hippodrome).
+func _redraw_track_at(x: int, y: int) -> bool:
 	var id: int = sim.get_tile(x, y)["building"]
 	if id == 0 or not building_nodes.has(id):
-		return
-	var e: Dictionary = building_nodes[id].get_meta("placed", {})
-	if e.get("building_type", "") != "hippodrome":
-		return
-	building_nodes[id].queue_free()
-	building_nodes.erase(id)
-	_add_building(e)
+		return false
+	return building_nodes[id].get_meta("placed", {}).get("building_type", "") == "hippodrome"
+
+# Every stade drawn again: a stade placed or removed changes its neighbours' pieces, a crosswalk its own.
+func _redraw_hippodrome() -> void:
+	hippodrome_cache.clear()
+	for id in building_nodes.keys():
+		var e: Dictionary = building_nodes[id].get_meta("placed", {})
+		if e.get("building_type", "") == "hippodrome":
+			building_nodes[id].queue_free()
+			building_nodes.erase(id)
+			_add_building(e)
+
+# The hippodrome's pieces (tools/blender/bo_hippodrome.py, docs/STYL-BUDOWLI.md ch. 66; P:13-14, L-127). Each stade is a
+# 4 x 4 piece; its model by its neighbours (edge to edge, as core hippodrome.cpp `joined`): two side by side make a
+# corner (its arc's centre between them), else a straight. A model's own layout: the straight runs west-east with its
+# stands south, the corner has its neighbours west and south (its stands north-east); a turn by k quarters (CCW from
+# above, as _place_model) takes a direction d (0 N, 1 E, 2 S, 3 W) to d - k. A straight turns its stands away from the
+# loop's inside (a probe beside it tested against the polygon of the stades' middles; without a closed loop, away from
+# their mean). The first straight by id carries the finish line; a straight with road tiles (core crosswalk.cpp: a
+# column across an east-west stade, a row across a north-south one) shows `crosswalk_<k>`, k the model's column.
+# `stades` the stades' first tiles in id order, `roads` the road tiles on them (Vector2i -> true).
+# Returns Vector2i stade -> [piece, turn]. A corner whose loop bends inward keeps its stands outside its arc.
+const HIPPODROME_DIRS := [Vector2i(0, -4), Vector2i(4, 0), Vector2i(0, 4), Vector2i(-4, 0)]
+var hippodrome_cache := {}  # building id -> [piece, turn], emptied by _redraw_hippodrome
+
+static func hippodrome_pieces(stades: Array, roads: Dictionary) -> Dictionary:
+	var out := {}
+	var loop := hippodrome_loop(stades)
+	var poly: Array = loop.map(func(s): return Vector2(s.x + 2.0, s.y + 2.0))
+	var mean := Vector2.ZERO
+	for s in stades:
+		mean += Vector2(s.x + 2.0, s.y + 2.0) / float(stades.size())
+	var finish := true
+	for s in stades:
+		var near: Array = []
+		for d in 4:
+			if stades.has(s + HIPPODROME_DIRS[d]):
+				near.append(d)
+		if near.size() == 2 and (near[1] - near[0]) % 2 == 1:
+			var a: int = near[0] if near[1] == near[0] + 1 else near[1]  # the pair's first, clockwise
+			out[s] = ["corner", posmod(2 - a, 4)]
+			continue
+		var along_x: bool = near.is_empty() or near.has(1) or near.has(3)
+		var side := 2 if along_x else 1  # the stands: south or east, else north or west
+		var mid := Vector2(s.x + 2.0, s.y + 2.0)
+		var probe := mid + (Vector2(0.017, 1.0) if along_x else Vector2(1.0, 0.013))
+		var inside: bool = _inside(probe, poly) if poly.size() >= 4 else (probe - mean).length() < (mid - mean).length()
+		if inside:
+			side = (side + 2) % 4
+		var turn := posmod(2 - side, 4)
+		var cross := -1
+		for c in 4:
+			if roads.has(s + (Vector2i(c, 0) if along_x else Vector2i(0, c))):
+				cross = c
+		if cross >= 0:
+			out[s] = ["crosswalk_%d" % (cross if turn == 0 or turn == 3 else 3 - cross), turn]
+		else:
+			out[s] = ["finish" if finish else "straight", turn]
+			finish = false
+	return out
+
+# The stades in order along the track from the first, or [] when they do not make one closed loop.
+static func hippodrome_loop(stades: Array) -> Array:
+	if stades.size() < 4:
+		return []
+	var order: Array = [stades[0]]
+	while order.size() < stades.size():
+		var last: Vector2i = order[-1]
+		var next: Array = stades.filter(func(s): return not order.has(s) and HIPPODROME_DIRS.has(s - last))
+		if next.is_empty():
+			return []
+		order.append(next[0])
+	return order if HIPPODROME_DIRS.has(order[0] - order[-1]) else []
+
+static func _inside(p: Vector2, poly: Array) -> bool:  # even-odd
+	var inside := false
+	var j := poly.size() - 1
+	for i in poly.size():
+		var a: Vector2 = poly[i]
+		var b: Vector2 = poly[j]
+		if (a.y > p.y) != (b.y > p.y) and p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x:
+			inside = not inside
+		j = i
+	return inside
+
+# [piece, turn] of the stade `id` in the city now.
+func _hippodrome_pick(id: int) -> Array:
+	if hippodrome_cache.has(id):
+		return hippodrome_cache[id]
+	var stades: Array = []
+	var ids: Array = []
+	for b in sim.get_buildings():  # id order (the core's)
+		if b["type"] == "hippodrome":
+			stades.append(Vector2i(b["x"], b["y"]))
+			ids.append(int(b["id"]))
+	var roads := {}
+	for s in stades:
+		for y in 4:
+			for x in 4:
+				if sim.get_tile(s.x + x, s.y + y)["road"]:
+					roads[s + Vector2i(x, y)] = true
+	var pieces := hippodrome_pieces(stades, roads)
+	for i in ids.size():
+		hippodrome_cache[ids[i]] = pieces[stades[i]]
+	return hippodrome_cache.get(id, ["straight", 0])
 
 # The fisherman sails his boat (tools/blender/bo_fishery.py fishing_boat, docs/STYL-BUDOWLI.md ch. 25): her model
 # instead of a walker's capsule, her bow along her heading; her sail unfurls strip by strip as her build rises from

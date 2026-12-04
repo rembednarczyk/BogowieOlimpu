@@ -815,6 +815,34 @@ func _process(_d: float) -> bool:
 			"museum model, far view and ruin: " + muname)
 		check(game._model_material(muname).get_shader_parameter("loop_len") == 288, "the dial turns in 288 frames: " + muname)
 	check("museum" in game.DOOR_TO_ROAD, "the museum's door looks at the road")
+	# The hippodrome (ch. 66): a piece per stade, each with its far view, no ruin (no risks); the piece and its turn
+	# by the neighbours (boot.gd hippodrome_pieces).
+	for piece in ["straight", "corner", "finish", "crosswalk_0", "crosswalk_1", "crosswalk_2", "crosswalk_3"]:
+		var hiname: String = "hippodrome_" + piece
+		check(game._model(hiname) != null and game._model(hiname + "_lod1") != null and game._model(hiname + "_ruin") == null,
+			"hippodrome piece and far view, no ruin: " + hiname)
+	var small: Dictionary = game.hippodrome_pieces([Vector2i(4, 4), Vector2i(0, 0), Vector2i(4, 0), Vector2i(8, 0), Vector2i(0, 4),
+		Vector2i(8, 4)], {})
+	check(small[Vector2i(0, 0)] == ["corner", 1] and small[Vector2i(8, 0)] == ["corner", 0]
+		and small[Vector2i(0, 4)] == ["corner", 2] and small[Vector2i(8, 4)] == ["corner", 3],
+		"the hippodrome's corners turn their arcs round the loop")
+	check(small[Vector2i(4, 4)] == ["finish", 0] and small[Vector2i(4, 0)] == ["straight", 2],
+		"the first straight carries the finish; the straights' stands face away from the loop")
+	var ring: Array = []
+	for at in [Vector2i(0, 0), Vector2i(4, 0), Vector2i(8, 0), Vector2i(8, 4), Vector2i(8, 8), Vector2i(4, 8), Vector2i(0, 8),
+			Vector2i(0, 4)]:
+		ring.append(at)
+	var roads := {}
+	for k in 4:
+		roads[Vector2i(5, k)] = true  # a crosswalk across the north stade, its second column
+		roads[Vector2i(8 + k, 4)] = true  # and across the east stade, its first row
+	var big: Dictionary = game.hippodrome_pieces(ring, roads)
+	check(big[Vector2i(4, 0)] == ["crosswalk_2", 2] and big[Vector2i(8, 4)] == ["crosswalk_3", 1],
+		"a crosswalk's model by its column after the stade's turn")
+	check(big[Vector2i(4, 8)] == ["finish", 0] and big[Vector2i(0, 4)] == ["straight", 3],
+		"the west straight's stands west, the south one's south")
+	check(game.hippodrome_loop(ring).size() == 8 and game.hippodrome_loop([Vector2i(0, 0), Vector2i(4, 0), Vector2i(8, 0),
+		Vector2i(12, 0)]).is_empty(), "a closed loop is ordered, a line is not a loop")
 	# The podium (ch. 56): three stories, each with its far view and ruin; the water clock runs in 192 frames; its
 	# front (the speaker's side) to the road.
 	check(game.BUILDING_STORIES["podium"] == ["olive", "teacher", "tripod"], "the podium's three stories")
@@ -1205,22 +1233,24 @@ func _process(_d: float) -> bool:
 	check(atl.ui.buildings_by_tab["science"].has("bibliotheke"), "the science tab in place of culture (P:10-13)")
 	check(not atl.ui.buildings_by_tab.values().any(func(ids): return ids.has("theater")), "no Greek-only theater there")
 	check(not game.ui.buildings_by_tab.values().any(func(ids): return ids.has("bibliotheke")), "no Atlantean ones in Greece")
-	# A crosswalk over a straight stade (P:14) is drawn as a walkway above the track.
+	# A crosswalk over a straight stade (P:14): the stade is drawn again with the crosswalk piece (ch. 66).
 	for p in [Vector2i(13, 23), Vector2i(17, 23), Vector2i(21, 23), Vector2i(21, 27), Vector2i(21, 31), Vector2i(17, 31),
 			Vector2i(13, 31), Vector2i(13, 27)]:  # where the demo's autopilot puts its ring
 		atl.sim.place_building("hippodrome", p.x, p.y, 0)
 	atl.sim.step(1)
 	atl._handle_events(atl.sim.drain_events())
 	var stade: int = atl.sim.get_tile(17, 23)["building"]
-	var raised := func(id) -> int:  # parts above the track: the walkway
-		return atl.building_nodes[id].get_children().filter(func(c): return c.position.y > 0.2).size() \
-			if atl.building_nodes.has(id) else -1
-	var plain: int = raised.call(stade)
+	var piece := func(id) -> String:
+		return str(atl.building_nodes[id].get_meta("model", "")) if atl.building_nodes.has(id) else ""
+	var plain: String = piece.call(stade)
+	var corner: String = piece.call(atl.sim.get_tile(13, 23)["building"])
 	atl.sim.place_building("crosswalk", 18, 23, 0)
 	atl.sim.step(1)
 	atl._handle_events(atl.sim.drain_events())
 	check(atl.sim.get_tile(18, 25)["road"], "the crosswalk's tiles are road")
-	check(plain == 0 and raised.call(stade) == 4, "the stade is drawn again with a 4-tile walkway above the track")
+	check(plain == "hippodrome_finish" and corner == "hippodrome_corner", "the ring's first straight carries the finish: " + plain)
+	check(piece.call(stade) == "hippodrome_crosswalk_2", "the stade is drawn again with the crosswalk: " + piece.call(stade))
+	check(int(atl.building_nodes[stade].get_node("Model").get_meta("turn")) == 2, "the north stade's stands face north")
 
 	# The gods' demo (DECYZJE.md 2026-11-27): an adventure, the parent city's autopilot first, then the colony's.
 	var gods = (load("res://scenes/boot.tscn") as PackedScene).instantiate()
