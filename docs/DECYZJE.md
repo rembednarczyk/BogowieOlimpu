@@ -723,3 +723,7 @@ Właściciel: „proponuję przerobić warsztat wynalazców na coś bardziej sza
 ### 2026-12-04: Warsztat wynalazców, gołąb i ruch w historiach
 
 Właściciel: „popraw model tego latającego ptaka”, „animuj dodatkowo tłoki pompy, automat i drogomierz dodane w historiach”, „reszta zostaje jak jest, jest doskonała”. Gołąb ma kształt ptaka (ciało, głowa z dziobem i oczami, ogon, skrzydła z piór) i macha skrzydłami w locie. W pompie kołysze się wahacz i chodzą tłoki, w automacie ogień na ołtarzu otwiera drzwi, a figurka się obraca, drogomierz toczy się tam i z powrotem i wrzuca kamyk do dzbanka. Reszta budynku bez zmian. STYL-BUDOWLI rozdz. 64 pkt 5-7.
+
+### 2026-12-04: Warsztat wynalazców, posążek automatu
+
+Właściciel: „popraw figurkę z orychalku”. Figurka w świątynce automatu (dwie kule na krążku z cienkim ramieniem) zastąpiona posążkiem: postać w szacie z fałdami, z wieńcem, kantarosem w uniesionej prawej ręce i laską z szyszką w lewej, na schodkowej podstawie. Mieści się w świątynce przy obrocie (promień 12 cm), reszta budynku i pętla bez zmian. STYL-BUDOWLI rozdz. 64 pkt 7.

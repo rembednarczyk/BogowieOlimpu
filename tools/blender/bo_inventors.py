@@ -710,6 +710,71 @@ def pump(b, rng):
     LA._round_sheet(b, tx, ty, tr - 0.05, wz - 0.004, ((tx, ty), 1, 0.05, math.pi), sides)
 
 
+def _ellipsoid(a, h, d):
+    """rfn for K.blob: an ellipsoid of half-width a, half-height h and half-depth d (m)."""
+    return lambda x, y, z: 1.0 / math.sqrt((x / a) ** 2 + (y / h) ** 2 + (z / d) ** 2)
+
+
+def _statuette(b, cx, cy, z, K):
+    """The automaton's orichalc figure on its round plinth (axis cx, cy; plinth foot z, m): a robed reveller facing
+    south, a wreath on the head, the right hand raising a two-handled cup and the left holding a staff with a cone
+    tip. All within 0.12 m of the axis, so it turns inside the shrine."""
+    import bo_corral as C
+    fine = b.detail
+    up, side, fwd = (0, 0, 1), (1, 0, 0), (0, 1, 0)
+    kw = dict(stage=0.95)
+    b.lathe(t(cx), t(cy), t(z), [(t(0.09), 0), (t(0.09), t(0.012)), (t(0.08), t(0.017)), (t(0.08), t(0.024)),
+                                 (t(0.086), t(0.03)), (t(0.0), t(0.03))], "orichalc", sides=18 if fine else 8, tint=0.45, **kw)
+    f = z + 0.03  # the plinth's top: the hem stands on it
+    b.lathe(t(cx), t(cy), t(f), [(t(0.05), 0), (t(0.047), t(0.02)), (t(0.039), t(0.07)), (t(0.034), t(0.105)),
+                                 (t(0.0), t(0.105))], "orichalc", sides=16 if fine else 6, tint=0.55, **kw)
+    b.lathe(t(cx), t(cy), t(f + 0.1), [(t(0.034), 0), (t(0.036), t(0.03)), (t(0.042), t(0.06)), (t(0.043), t(0.075)),
+                                       (t(0.034), t(0.088)), (t(0.016), t(0.094)), (t(0.0), t(0.095))], "orichalc",
+            sides=16 if fine else 6, tint=0.6, smooth=fine, **kw)  # the chest, the shoulders rounding to the neck
+    K.blob(b, (cx, cy + 0.003, f + 0.226), side, up, fwd, _ellipsoid(0.021, 0.027, 0.023), "orichalc",
+           rings=8 if fine else 4, segs=10 if fine else 5, tint=0.65, **kw)  # the head
+    if not fine:
+        return
+    b.lathe(t(cx), t(cy), t(f + 0.1), [(t(0.0375), 0), (t(0.0375), t(0.012)), (t(0.0), t(0.012))], "orichalc",
+            sides=16, tint=0.75, **kw)  # the belt
+    for k in range(7):  # the robe's folds, round the front and sides
+        a = math.radians(-10 + 33 * k)
+        c, s_ = math.cos(a), math.sin(a)
+        b.tube_path(_T([(cx + 0.049 * c, cy + 0.049 * s_, f + 0.004), (cx + 0.041 * c, cy + 0.041 * s_, f + 0.055),
+                        (cx + 0.035 * c, cy + 0.035 * s_, f + 0.098)]), t(0.0045), "orichalc", sides=5, tint=0.5, **kw)
+    C.limb(b, [(cx, cy, f + 0.185), (cx, cy + 0.002, f + 0.208)], [0.012, 0.011], "orichalc", tint=0.6)  # the neck
+    K.blob(b, (cx, cy + 0.025, f + 0.222), side, up, fwd, _ellipsoid(0.005, 0.009, 0.006), "orichalc",
+           rings=4, segs=6, tint=0.7, **kw)  # the nose
+    K.blob(b, (cx, cy - 0.018, f + 0.232), side, up, fwd, _ellipsoid(0.014, 0.013, 0.012), "orichalc",
+           rings=5, segs=8, tint=0.55, **kw)  # the hair knotted behind
+    ring = [(cx + 0.0215 * math.cos(math.radians(30 * i)), cy + 0.003 + 0.0235 * math.sin(math.radians(30 * i)),
+             f + 0.236 - 0.004 * math.sin(math.radians(30 * i))) for i in range(13)]
+    b.tube_path(_T(ring), t(0.0038), "orichalc", sides=5, tint=0.85, **kw)  # the wreath, lower over the brow
+    for i in range(12):  # its leaves, lying out from the band
+        a = math.radians(30 * i + 15)
+        lx, ly = cx + 0.024 * math.cos(a), cy + 0.003 + 0.026 * math.sin(a)
+        K.blob(b, (lx, ly, f + 0.236 - 0.004 * math.sin(a)), (-math.sin(a), math.cos(a), 0), up, (math.cos(a), math.sin(a), 0),
+               _ellipsoid(0.0065, 0.0035, 0.004), "orichalc", rings=3, segs=5, tint=0.9, **kw)
+    hand = (cx + 0.082, cy + 0.035, f + 0.255)  # the right arm raised, the cup held up to the sky
+    C.limb(b, [(cx + 0.038, cy, f + 0.165), (cx + 0.074, cy + 0.016, f + 0.2), hand], [0.013, 0.011, 0.009],
+           "orichalc", tint=0.6)
+    hx, hy, hz = hand
+    b.lathe(t(hx), t(hy), t(hz + 0.004), [(t(0.011), 0), (t(0.004), t(0.008)), (t(0.004), t(0.014)), (t(0.019), t(0.02)),
+                                          (t(0.023), t(0.04)), (t(0.0), t(0.04))], "orichalc", sides=12, tint=0.9, **kw)
+    for s in (-1, 1):  # the cup's two tall handles
+        b.tube_path(_T([(hx + s * 0.019, hy, hz + 0.024), (hx + s * 0.032, hy, hz + 0.034), (hx + s * 0.03, hy, hz + 0.046),
+                        (hx + s * 0.021, hy, hz + 0.04)]), t(0.003), "orichalc", sides=4, tint=0.9, **kw)
+    sx_, sy_ = cx - 0.07, cy + 0.03  # the staff, its foot on the plinth, the left hand round it
+    C.limb(b, [(cx - 0.038, cy, f + 0.165), (cx - 0.066, cy + 0.012, f + 0.12), (sx_ + 0.006, sy_, f + 0.13)],
+           [0.013, 0.011, 0.009], "orichalc", tint=0.6)
+    C.limb(b, [(sx_, sy_, f), (sx_, sy_, f + 0.3)], [0.0065, 0.0055], "orichalc", tint=0.7)
+    b.lathe(t(sx_), t(sy_), t(f + 0.295), [(t(0.006), 0), (t(0.012), t(0.008)), (t(0.013), t(0.016)), (t(0.009), t(0.028)),
+                                            (t(0.0), t(0.038))], "orichalc", sides=10, tint=0.85, smooth=True, **kw)  # the cone tip
+    for k in range(4):  # its scales
+        b.lathe(t(sx_), t(sy_), t(f + 0.299 + 0.007 * k), [(t(0.0125 - 0.0008 * k * k), 0), (t(0.0135 - 0.0009 * k * k), t(0.003)),
+                                                           (t(0.0), t(0.003))], "orichalc", sides=10, tint=0.9, **kw)
+
+
 def automaton(b, rng):
     """Hero's little temple of automata on a marble pedestal: an oak shrine with two columns and a gable, its two
     doors standing open, an orichalc figure inside; a small bronze altar before it on the ground."""
@@ -744,17 +809,7 @@ def automaton(b, rng):
         b.obox((t(c[0]), t(c[1]), t(c[2])), (t(dx * ln / 2), t(dy * ln / 2), 0.0), (t(-dy * 0.008), t(dx * 0.008), 0.0), (0.0, 0.0, t(0.19)),
                "wood", stage=0.94, tint=0.6)
     b.loop = 17 if b.detail else None  # the figure: it turns round while the doors stand open
-    b.lathe(t(sx), t(sy + 0.02), t(z0 + 0.07), [(t(0.06), 0), (t(0.06), t(0.03)), (t(0.0), t(0.03))], "orichalc",
-            sides=12 if b.detail else 6, stage=0.95, tint=0.5)
-    K.blob(b, (sx, sy + 0.02, z0 + 0.2), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.05 + 0.012 * w, "orichalc",
-           rings=8 if b.detail else 4, segs=10 if b.detail else 6, stage=0.95, tint=0.6)
-    K.blob(b, (sx, sy + 0.02, z0 + 0.33), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.032, "orichalc",
-           rings=6 if b.detail else 4, segs=8 if b.detail else 5, stage=0.95, tint=0.65)
-    if b.detail:  # an arm raised with a cup, so its turning shows
-        b.tube_path(_T([(sx + 0.04, sy + 0.04, z0 + 0.26), (sx + 0.09, sy + 0.07, z0 + 0.36), (sx + 0.1, sy + 0.08, z0 + 0.4)]),
-                    t(0.012), "orichalc", sides=5, stage=0.95, tint=0.6)
-        b.lathe(t(sx + 0.1), t(sy + 0.08), t(z0 + 0.4), [(t(0.012), 0), (t(0.025), t(0.03)), (t(0.0), t(0.03))], "orichalc",
-                sides=8, stage=0.95, tint=0.7)
+    _statuette(b, sx, sy + 0.02, z0 + 0.07, K)
     b.loop = None
     ax, ay = 5.62, 5.7  # the altar, by the pedestal's south-east corner
     b.lathe(t(ax), t(ay), 0, [(t(0.18), 0), (t(0.18), t(0.06)), (t(0.12), t(0.1)), (t(0.12), t(0.42)), (t(0.17), t(0.46)),
