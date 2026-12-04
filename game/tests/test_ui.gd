@@ -815,6 +815,21 @@ func _process(_d: float) -> bool:
 			"museum model, far view and ruin: " + muname)
 		check(game._model_material(muname).get_shader_parameter("loop_len") == 288, "the dial turns in 288 frames: " + muname)
 	check("museum" in game.DOOR_TO_ROAD, "the museum's door looks at the road")
+	# The elite house (ch. 67): the vacant plot, four levels with three stories each, their far views and ruins; the
+	# model by the core's level (0-3), population and abandonment.
+	check(game._model("elite_housing_0") != null and game._model("elite_housing_0_lod1") != null, "the elite house's vacant plot")
+	for lv in range(1, 5):
+		for st in game.ELITE_STORIES:
+			var elname := "elite_housing_%d_%s" % [lv, st]
+			check(game._model(elname) != null and game._model(elname + "_lod1") != null and game._model(elname + "_ruin") != null
+				and game._ruin_material(elname + "_ruin") != null, "elite house model, far view and ruin: " + elname)
+	var est: String = game.elite_story(7)
+	check(game.elite_model(0, 0, false, 7) == "elite_housing_0" and game.elite_model(0, 6, false, 7) == "elite_housing_1_" + est
+		and game.elite_model(3, 20, false, 7) == "elite_housing_4_" + est
+		and game.elite_model(1, 0, true, 7) == "elite_housing_2_" + est + "_ruin", "the elite house's model by its state")
+	check(game._model_material("elite_housing_2_" + est + "_ruin") == game._ruin_material("elite_housing_2_" + est + "_ruin"),
+		"an abandoned elite house lies as its ruin")
+	check("elite_housing" in game.DOOR_TO_ROAD, "the elite house's gate looks at the road")
 	# The hippodrome (ch. 66): a piece per stade, each with its far view, no ruin (no risks); the piece and its turn
 	# by the neighbours (boot.gd hippodrome_pieces).
 	for piece in ["straight", "corner", "finish", "crosswalk_0", "crosswalk_1", "crosswalk_2", "crosswalk_3"]:
@@ -1117,10 +1132,20 @@ func _process(_d: float) -> bool:
 		if node == null or not node.has_meta("model") or not b.has("house_goods"):
 			continue
 		var want := 0
-		for g in 4:
+		for g in 6:  # an elite house's armour and horses too
 			want |= (1 << g) if b["house_goods"][g] > 0 else 0
 		goods_ok = goods_ok and int((node.get_node("Model") as MeshInstance3D).get_instance_shader_parameter("goods")) == want
 	check(goods_ok, "every house shows the goods it holds")
+	var elite_ok := true  # an elite house's model by its state (boot.gd elite_model)
+	var elite_n := 0
+	for b in game.sim.get_buildings():
+		var enode: Node3D = game.building_nodes.get(b["id"])
+		if b["type"] != "elite_housing" or enode == null or not enode.has_meta("model"):
+			continue
+		elite_n += 1
+		elite_ok = elite_ok and String(enode.get_meta("model")) == game.elite_model(b["house_level"], b["population"],
+			b.get("abandoned", false), b["id"])
+	check(elite_ok, "every elite house shows its plot, level or ruin (%d)" % elite_n)
 	check(game._model("granary") != null and game._model("hippodrome") == null, "a granary has a model, the hippodrome keeps its box")
 	# Two views of a house: the far one at the start, brick by brick once the camera comes close.
 	var house_node: Node3D = null

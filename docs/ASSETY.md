@@ -126,7 +126,7 @@ Części ruchome sterowane `working` (kanał A): obserwatorium atlantydzkie obra
 |---|---|
 | Dom ludu grecki | 7 poziomów × 2 warianty + pusta działka |
 | Dom ludu atlantydzki | 5 poziomów (Hovel-Townhouse) × 2; Hut i Shack wspólne z greckimi |
-| Dom elity grecki i atlantydzki | po 6 stanów (pusty, 4 poziomy, opuszczony), 4×4 |
+| Dom elity grecki i atlantydzki | po 6 stanów (pusty, 4 poziomy, opuszczony), 4×4; grecki zrobiony 2026-12-04 (`elite_housing_0`, `elite_housing_<poziom>_<historia>`, `tools/blender/bo_elite.py`, `docs/STYL-BUDOWLI.md` rozdz. 67): balustrada z bramą, cyprysy, dom z ciosów `stone_cool`, portyk dorycki od poziomu 2, piętro od 3, stajnia z koniem na 4; historie atleta, kupiec morski, kapłani; opuszczony to ruina poziomu. Do zrobienia: wygląd atlantydzki, więcej koni przy majątku |
 | Konie przy Estate | 4 warianty (liczba koni w stajni) |
 | Ikony potrzeb domu | 6 par (ma / brak): żywność, wełna, oliwa, wino, broń, konie |
 

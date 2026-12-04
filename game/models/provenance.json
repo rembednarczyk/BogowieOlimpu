@@ -3111,6 +3111,474 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, szkoła dramatu: sala z niebieskoszarych ciosów pod dachówką łupkową na cokole wysokości sceny, drzwi na scenę, nad nimi maska tragiczna i komiczna, malowane tablice morza i świątyni; przed salą scena z kamienia z podłogą z desek i stopniami; na jej końcach dwa periakty, trójgraniaste graniastosłupy z malowanymi scenami (morze ze statkiem, gaj, miasto ze świątynią), które w pętli pracy obracają się razem o jedną trzecią obrotu trzy razy; ława nauczyciela ze zwojem roli, laury, cyprys, bluszcz"
  },
+ "elite_housing_0.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity, pusta działka: biała balustrada z bramą, cyprysy, cokół domu i stos ciosów"
+ },
+ "elite_housing_0_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity, pusta działka: biała balustrada z bramą, cyprysy, cokół domu i stos ciosów"
+ },
+ "elite_housing_1_athlete.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 1 (rezydencja): parter z niebiesko-szarego kamienia pod dachem z terakoty, czerwony fryz z meandrem pod okapem, akroteria; dobra na ziemi przed domem; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_1_athlete_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 1 (rezydencja): parter z niebiesko-szarego kamienia pod dachem z terakoty, czerwony fryz z meandrem pod okapem, akroteria; dobra na ziemi przed domem; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_1_athlete_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 1 (rezydencja): parter z niebiesko-szarego kamienia pod dachem z terakoty, czerwony fryz z meandrem pod okapem, akroteria; dobra na ziemi przed domem; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_1_merchant.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 1 (rezydencja): parter z niebiesko-szarego kamienia pod dachem z terakoty, czerwony fryz z meandrem pod okapem, akroteria; dobra na ziemi przed domem; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_1_merchant_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 1 (rezydencja): parter z niebiesko-szarego kamienia pod dachem z terakoty, czerwony fryz z meandrem pod okapem, akroteria; dobra na ziemi przed domem; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_1_merchant_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 1 (rezydencja): parter z niebiesko-szarego kamienia pod dachem z terakoty, czerwony fryz z meandrem pod okapem, akroteria; dobra na ziemi przed domem; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_1_priest.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 1 (rezydencja): parter z niebiesko-szarego kamienia pod dachem z terakoty, czerwony fryz z meandrem pod okapem, akroteria; dobra na ziemi przed domem; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_1_priest_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 1 (rezydencja): parter z niebiesko-szarego kamienia pod dachem z terakoty, czerwony fryz z meandrem pod okapem, akroteria; dobra na ziemi przed domem; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_1_priest_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 1 (rezydencja): parter z niebiesko-szarego kamienia pod dachem z terakoty, czerwony fryz z meandrem pod okapem, akroteria; dobra na ziemi przed domem; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_2_athlete.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 2 (dwór): parter i portyk z czterema kolumnami doryckimi pod jednym dachem z frontonem do drogi, fryz z tryglifami; dobra i zbroja hoplity na stojaku w portyku; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_2_athlete_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 2 (dwór): parter i portyk z czterema kolumnami doryckimi pod jednym dachem z frontonem do drogi, fryz z tryglifami; dobra i zbroja hoplity na stojaku w portyku; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_2_athlete_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 2 (dwór): parter i portyk z czterema kolumnami doryckimi pod jednym dachem z frontonem do drogi, fryz z tryglifami; dobra i zbroja hoplity na stojaku w portyku; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_2_merchant.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 2 (dwór): parter i portyk z czterema kolumnami doryckimi pod jednym dachem z frontonem do drogi, fryz z tryglifami; dobra i zbroja hoplity na stojaku w portyku; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_2_merchant_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 2 (dwór): parter i portyk z czterema kolumnami doryckimi pod jednym dachem z frontonem do drogi, fryz z tryglifami; dobra i zbroja hoplity na stojaku w portyku; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_2_merchant_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 2 (dwór): parter i portyk z czterema kolumnami doryckimi pod jednym dachem z frontonem do drogi, fryz z tryglifami; dobra i zbroja hoplity na stojaku w portyku; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_2_priest.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 2 (dwór): parter i portyk z czterema kolumnami doryckimi pod jednym dachem z frontonem do drogi, fryz z tryglifami; dobra i zbroja hoplity na stojaku w portyku; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_2_priest_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 2 (dwór): parter i portyk z czterema kolumnami doryckimi pod jednym dachem z frontonem do drogi, fryz z tryglifami; dobra i zbroja hoplity na stojaku w portyku; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_2_priest_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 2 (dwór): parter i portyk z czterema kolumnami doryckimi pod jednym dachem z frontonem do drogi, fryz z tryglifami; dobra i zbroja hoplity na stojaku w portyku; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_3_athlete.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 3 (posiadłość): piętro nad czerwonym fryzem z meandrem, portyk pod dachem pulpitowym, gzyms, skrzynki z kwiatami; winorośl na pergoli nad ścieżką, amfory wina w portyku; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_3_athlete_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 3 (posiadłość): piętro nad czerwonym fryzem z meandrem, portyk pod dachem pulpitowym, gzyms, skrzynki z kwiatami; winorośl na pergoli nad ścieżką, amfory wina w portyku; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_3_athlete_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 3 (posiadłość): piętro nad czerwonym fryzem z meandrem, portyk pod dachem pulpitowym, gzyms, skrzynki z kwiatami; winorośl na pergoli nad ścieżką, amfory wina w portyku; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_3_merchant.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 3 (posiadłość): piętro nad czerwonym fryzem z meandrem, portyk pod dachem pulpitowym, gzyms, skrzynki z kwiatami; winorośl na pergoli nad ścieżką, amfory wina w portyku; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_3_merchant_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 3 (posiadłość): piętro nad czerwonym fryzem z meandrem, portyk pod dachem pulpitowym, gzyms, skrzynki z kwiatami; winorośl na pergoli nad ścieżką, amfory wina w portyku; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_3_merchant_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 3 (posiadłość): piętro nad czerwonym fryzem z meandrem, portyk pod dachem pulpitowym, gzyms, skrzynki z kwiatami; winorośl na pergoli nad ścieżką, amfory wina w portyku; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_3_priest.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 3 (posiadłość): piętro nad czerwonym fryzem z meandrem, portyk pod dachem pulpitowym, gzyms, skrzynki z kwiatami; winorośl na pergoli nad ścieżką, amfory wina w portyku; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_3_priest_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 3 (posiadłość): piętro nad czerwonym fryzem z meandrem, portyk pod dachem pulpitowym, gzyms, skrzynki z kwiatami; winorośl na pergoli nad ścieżką, amfory wina w portyku; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_3_priest_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 3 (posiadłość): piętro nad czerwonym fryzem z meandrem, portyk pod dachem pulpitowym, gzyms, skrzynki z kwiatami; winorośl na pergoli nad ścieżką, amfory wina w portyku; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_4_athlete.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_4_athlete_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_4_athlete_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_4_merchant.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_4_merchant_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_4_merchant_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_4_priest.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_4_priest_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_4_priest_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
  "fishery.glb": {
   "building": "fishery",
   "footprint": [

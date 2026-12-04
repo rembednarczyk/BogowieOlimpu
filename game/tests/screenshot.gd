@@ -536,6 +536,26 @@ func _build_view() -> void:
 			node.cam_target = Vector3(7.0, 0, 34.0)
 			node.cam.size = 18.0
 			node._place_camera()
+	elif build_view == 66:  # elite houses (tools/blender/bo_elite.py, docs/STYL-BUDOWLI.md ch. 67): the vacant plot and the
+		# four levels (stories athlete, merchant, priest, athlete) with all their goods, their far views, the ruins
+		node.ui.visible = false
+		var enames := ["elite_housing_0", "elite_housing_1_athlete", "elite_housing_2_merchant", "elite_housing_3_priest",
+			"elite_housing_4_athlete"]
+		for i in enames.size():
+			for row in 3:
+				if row == 2 and i == 0:
+					continue  # the vacant plot has no ruin
+				var ename: String = enames[i] + ["", "_lod1", "_ruin"][row]
+				var em := MeshInstance3D.new()
+				em.mesh = node._model(ename)
+				em.material_override = node._ruin_material(ename) if row == 2 else node._model_material(enames[i])
+				em.position = Vector3(1 + i * 5.0, 0, 33 + row * 5.0)
+				node.add_child(em)
+				node._set_look(em, {"age_days": 40, "type": "elite_housing", "house_goods": [1, 1, 1, 1, 1, 1]})
+		if zoom == 0.0:
+			node.cam_target = Vector3(13.0, 0, 40.0)
+			node.cam.size = 22.0
+			node._place_camera()
 	elif build_view == 64:  # museums (tools/blender/bo_museum.py, docs/STYL-BUDOWLI.md ch. 65): the two stories with the
 		# dial at two moments of its turn, their far views and ruins
 		node.ui.visible = false

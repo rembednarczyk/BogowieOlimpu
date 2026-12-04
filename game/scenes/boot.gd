@@ -235,7 +235,8 @@ func _restore_buildings() -> void:
 		_add_building({"id": b["id"], "building_type": b["type"], "x": b["x"], "y": b["y"], "width": b["width"],
 			"height": b["height"], "parent": b["parent"], "age_days": b.get("age_days", 0),
 			"placed_day": float(b.get("placed_day", 0)),
-			"house_level": b.get("house_level", 0)})
+			"house_level": b.get("house_level", 0), "population": b.get("population", 0),
+			"abandoned": b.get("abandoned", false)})
 
 # Demo script: the autopilot's commands for the days that passed; a line of progress for the overlay.
 func _demo_day() -> void:
@@ -707,14 +708,14 @@ func _add_building(e: Dictionary) -> void:
 		_add_layers(node, e, mat)
 	elif e["building_type"] == "ruins" and _add_ruin(node, e):
 		pass
-	elif _model(_model_name(e["building_type"], e.get("house_level", 0), e["id"], e.get("bull", false))) != null:  # stalls too (their slot)
+	elif _model(_model_name(e["building_type"], e.get("house_level", 0), e["id"], e.get("bull", false), e)) != null:  # stalls too (their slot)
 		var mi := MeshInstance3D.new()  # the building's model, its state set by _update_looks
 		mi.name = "Model"
-		mi.mesh = _view_mesh(_model_name(e["building_type"], e.get("house_level", 0), e["id"], e.get("bull", false)))
-		mi.material_override = _model_material(_model_name(e["building_type"], e.get("house_level", 0), e["id"], e.get("bull", false)))
+		mi.mesh = _view_mesh(_model_name(e["building_type"], e.get("house_level", 0), e["id"], e.get("bull", false), e))
+		mi.material_override = _model_material(_model_name(e["building_type"], e.get("house_level", 0), e["id"], e.get("bull", false), e))
 		_place_model(mi, e)
 		node.add_child(mi)
-		node.set_meta("model", _model_name(e["building_type"], e.get("house_level", 0), e["id"], e.get("bull", false)))
+		node.set_meta("model", _model_name(e["building_type"], e.get("house_level", 0), e["id"], e.get("bull", false), e))
 		var placed: float = e.get("placed_day", sim.get_tick() / float(TICKS_PER_DAY))
 		_set_look(mi, {"age_days": e.get("age_days", 0)})
 		if e["building_type"] == "horse_ranch" and _model("horse_ranch_enclosure") != null:  # its own model beside it
@@ -774,13 +775,15 @@ func _add_ruin(node: Node3D, e: Dictionary) -> bool:
 			model = String(old.get_meta("model"))
 			if p.get("building_type", "") == "common_housing":
 				level = int(model.split("_")[2])
-			elif _model(model + "_ruin") == null:
+			elif _model(model + "_ruin") == null and not model.ends_with("_ruin"):
 				return false  # no ruin of its own yet: the plain box
 	if house == null and (e["width"] != 2 or e["height"] != 2):
 		return false
 	var name := ""
 	# The house's own ruin where its look has one (a shelter's tents differ), else its level's.
 	var own := (model if model != "" else "common_housing_%d_%s" % [level, house_story(e["id"])]) + "_ruin"
+	if model.ends_with("_ruin"):  # an abandoned elite house falls as the ruin it already is
+		own = model
 	if _model(own) != null and _ruin_material(own) != null:
 		name = own
 	for l in range(level, 0, -1):
@@ -918,6 +921,8 @@ func _baked_material(path: String, kind: String) -> ShaderMaterial:
 var loop_materials := {}
 
 func _model_material(name: String) -> ShaderMaterial:
+	if name.ends_with("_ruin"):  # an abandoned elite house: its ruin at rest (`collapse` -1: the last frame)
+		return _ruin_material(name)
 	if not loop_materials.has(name):
 		loop_materials[name] = _baked_material(models_dir + name + "_loop.bin", "loop")
 	return loop_materials[name] if loop_materials[name] != null else _building_material()
@@ -955,6 +960,20 @@ static func _house_bits(id: int) -> int:
 
 static func house_story(id: int) -> String:
 	return HOUSE_STORIES[(_house_bits(id) >> 5) % HOUSE_STORIES.size()]
+
+# The elite house (docs/STYL-BUDOWLI.md ch. 67): the vacant plot until a family moves in (population 0), then its
+# level (the core's 0-3: residence to estate) with the story its id picks; a house its family left (abandoned,
+# Z:34) stands as the ruin of its level, at rest.
+const ELITE_STORIES := ["athlete", "merchant", "priest"]
+
+static func elite_story(id: int) -> String:
+	return ELITE_STORIES[(_house_bits(id) >> 5) % ELITE_STORIES.size()]
+
+static func elite_model(level: int, population: int, abandoned: bool, id: int) -> String:
+	var name := "elite_housing_%d_%s" % [clampi(level + 1, 1, 4), elite_story(id)]
+	if abandoned:
+		return name + "_ruin"
+	return name if population > 0 else "elite_housing_0"
 
 # Turned a quarter at a time and a little smaller or not, house after house: the street gets its rhythm
 # (R-018, point 8). Inside the footprint always: the turn is about its centre, the scale at most 1. The door
@@ -1331,7 +1350,7 @@ static func tree_slots(ripeness: float) -> Vector4:
 # Buildings whose door (the model's south) looks at the nearest road, as a house's: of the turns that do, the id
 # picks one (docs/STYL-BUDOWLI.md ch. 21: the works office's path runs from its door to the road).
 const DOOR_TO_ROAD := ["maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge",
-	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "chariot_factory", "tax_office", "college", "podium", "gymnasium", "drama_school", "theater", "bibliotheke", "university", "laboratory", "inventors_workshop", "museum"]  # and the watch post (ch. 22), the infirmary (ch. 23)
+	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "chariot_factory", "tax_office", "college", "podium", "gymnasium", "drama_school", "theater", "bibliotheke", "university", "laboratory", "inventors_workshop", "museum", "elite_housing"]  # and the watch post (ch. 22), the infirmary (ch. 23)
 
 # The agora and its stalls (docs/STYL-BUDOWLI.md ch. 18). An agora's model has its lanes along x and its road lane
 # at x 4-6 m (the third lane); a turn by k quarters counter-clockwise from above takes the model's +x to east,
@@ -1413,7 +1432,10 @@ static func building_story(type: String, id: int) -> String:
 	var stories: Array = BUILDING_STORIES.get(type, [])
 	return "" if stories.is_empty() else stories[(_house_bits(id) >> 5) % stories.size()]
 
-func _model_name(type: String, house_level: int, id: int = 0, bull := false) -> String:
+func _model_name(type: String, house_level: int, id: int = 0, bull := false, house: Dictionary = {}) -> String:
+	if type == "elite_housing":  # its plot, level and story, or the ruin its family left (elite_model)
+		var elite := elite_model(house_level, int(house.get("population", 0)), bool(house.get("abandoned", false)), id)
+		return elite if _model(elite) != null else type
 	if bull and type == "cattle" and _model("cattle_bull") != null:  # the corral's bull (gdext `bull`, ch. 34)
 		return "cattle_bull"
 	if type == "hippodrome":  # a piece of the track by its neighbours (hippodrome_pieces)
@@ -1502,10 +1524,10 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 	mi.set_instance_shader_parameter("working", 1.0 if b.get("workers", 0) > 0 or b.get("type", "") == "palace" else 0.0)  # the palace has no
 	# workers: its pennants fly while the city lives (STYL-BUDOWLI ch. 49)
 	var held := 15  # not a house: every prop shows
-	if b.has("house_goods"):  # food, fleece, olive oil, wine (data.h HouseGood): the props of the goods it holds
+	if b.has("house_goods"):  # food, fleece, olive oil, wine, armour, horses (data.h HouseGood): the props it holds
 		held = 0
 		var stock: Array = b["house_goods"]
-		for g in mini(stock.size(), 4):
+		for g in mini(stock.size(), 6):  # and armour, horses (an elite house's)
 			held |= (1 << g) if stock[g] > 0 else 0
 	if b.has("growth"):  # a farm: its plots sown and the crop's stage (docs/STYL-BUDOWLI.md ch. 19)
 		mi.set_instance_shader_parameter("store", farm_slots(b["growth"], b.get("staffing", 0)))
@@ -1638,7 +1660,7 @@ func _update_looks() -> void:
 		if node == null or not node.has_meta("model"):
 			continue
 		var mi: MeshInstance3D = node.get_node("Model")
-		var name := _model_name(b["type"], b.get("house_level", 0), b["id"], b.get("bull", false))
+		var name := _model_name(b["type"], b.get("house_level", 0), b["id"], b.get("bull", false), b)
 		if name != node.get_meta("model") and _model(name) != null:
 			mi.mesh = _view_mesh(name)
 			mi.material_override = _model_material(name)

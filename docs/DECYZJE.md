@@ -751,3 +751,7 @@ Właściciel: „Pozbywamy się wariantu trofeum i robimy kolejny budynek”. Na
 ### 2026-12-04: Kładka hipodromu jako mostek
 
 Właściciel: „Kładkę proponuję jako pomost nad Hippodrome. Pod spodem tor pozostaje nietknięty i nieprzerwany”. Kładka to kamienny mostek nad kolumną kafla: piasek, murki i murawa pod nim ciągłe, schody z murawy i przez przerwę w trybunach, pomost na 2,15 m (prześwit 1,97 m). Mechanika bez zmian: cztery kafle w poprzek dalej są drogą (`core/src/crosswalk.cpp`); piesi w grze idą po schodach i pomoście (`boot.gd` `crosswalk_deck`). Schody mają ok. 55°, bo murawa ma 1,6 m. STYL-BUDOWLI rozdz. 66 pkt 6.
+
+### 2026-12-04: Dom elity
+
+Właściciel: „Ok, następny budynek”. Wybrany dom elity, najważniejszy budynek bez modelu (mieszkania, ASSETY). Pusta działka, cztery poziomy w trzech historiach z rozdz. 5 (rodzina atlety, kupiec morski, kapłańska rodzina), opuszczony dom jako ruina swojego poziomu (`tools/blender/bo_elite.py`, STYL-BUDOWLI rozdz. 67). Gra wybiera model ze stanu rdzenia: populacja, poziom i nowe pole `abandoned` w `gdext`; maska dóbr domu ma 6 bitów (zbroja, konie). Mechanika bez zmian. Założenia do decyzji: jeden koń przy majątku (rdzeń trzyma do 4) i jeden wygląd dla miast greckich i Atlantydy.
