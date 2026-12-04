@@ -154,22 +154,24 @@ def stairs(b, rng):
 def forecourt(b, rng):
     """At the stairs' foot an apron of marble slabs, from it a path of blue-grey and turquoise slabs to the road."""
     x0, y0, x1, y1 = APRON
+    h = 0.14  # a stone slab as thick as its material (bo_asset._board would thicken a thinner one about its middle,
+    # down into the ground)
     g = random.Random(b.name.replace("_lod1", "") + " court")
-    b.solid("apron", t(x0), t(y0), 0, t(x1), t(y1), t(0.06), block="court")
+    b.solid("apron", t(x0), t(y0), 0, t(x1), t(y1), t(h), block="court")
     if b.detail:
         nx = 8
         w = (x1 - x0) / nx
         for i in range(nx):
-            b.cbox(t(x0 + i * w + 0.004), t(y0 + 0.004), 0, t(w - 0.008), t(y1 - y0 - 0.008), t(0.06), t(0.008),
+            b.cbox(t(x0 + i * w + 0.004), t(y0 + 0.004), 0, t(w - 0.008), t(y1 - y0 - 0.008), t(h), t(0.008),
                    "teal_stone" if i % 3 == 1 else "marble", stage=0.07, tint=g.uniform(0.4, 0.7))
     else:
-        b.box(t(x0), t(y0), 0, t(x1 - x0), t(y1 - y0), t(0.06), "marble", stage=0.07, tint=0.55)
-    b.solid("path", t(PATH[0]), t(y1), 0, t(PATH[1]), t(11.98), t(0.06), block="path")
+        b.box(t(x0), t(y0), 0, t(x1 - x0), t(y1 - y0), t(h), "marble", stage=0.07, tint=0.55)
+    b.solid("path", t(PATH[0]), t(y1), 0, t(PATH[1]), t(11.98), t(h), block="path")
     yy = y1 + 0.02
     while yy < 11.9:
         for k in range(4):
             px = PATH[0] + 0.02 + k * 0.49 + g.uniform(0.0, 0.01)
-            b.cbox(t(px), t(yy), 0, t(0.47), t(min(0.36, 11.97 - yy)), t(0.06), t(0.015),
+            b.cbox(t(px), t(yy), 0, t(0.47), t(min(0.36, 11.97 - yy)), t(h), t(0.015),
                    "teal_stone" if (k + int(yy / 0.39)) % 3 == 0 else "stone_cool", stage=0.1, tint=g.uniform(0.35, 0.65))
         yy += 0.39
 
@@ -459,17 +461,17 @@ def dial_pose(time):
 
 @makes("water")
 def pool(b, rng):
-    """East of the path: a long basin of blue-grey stone with water in it, two orichalc shells on marble posts at
+    """West of the path: a basin of blue-grey stone with water in it, two orichalc shells on marble posts at
     its north rim (ch. 6: water by the building)."""
     import bo_sculpt as K
     x0, y0, x1, y1 = POOL
-    h, wall = 0.42, 0.12
+    h, wall, fl = 0.42, 0.12, 0.14  # its floor as thick as the stone (a thinner one grows down into the ground)
     b.solid("basin", t(x0), t(y0), t(GROUND), t(x1), t(y1), t(GROUND + h))
-    b.cbox(t(x0), t(y0), t(GROUND), t(x1 - x0), t(y1 - y0), t(0.1), t(0.01), "stone_cool", stage=0.3, tint=0.45)
+    b.cbox(t(x0), t(y0), t(GROUND), t(x1 - x0), t(y1 - y0), t(fl), t(0.01), "stone_cool", stage=0.3, tint=0.45)
     for (ax, ay, w, d) in ((x0, y0, x1 - x0, wall), (x0, y1 - wall, x1 - x0, wall), (x0, y0 + wall, wall, y1 - y0 - 2 * wall),
                            (x1 - wall, y0 + wall, wall, y1 - y0 - 2 * wall)):
-        b.cbox(t(ax), t(ay), t(GROUND + 0.1), t(w), t(d), t(h - 0.1), t(0.012), "stone_cool", stage=0.31, tint=0.55)
-    b.box(t(x0 + wall), t(y0 + wall), t(GROUND + 0.1), t(x1 - x0 - 2 * wall), t(y1 - y0 - 2 * wall), t(0.24), "water", stage=0.95)
+        b.cbox(t(ax), t(ay), t(GROUND + fl), t(w), t(d), t(h - fl), t(0.012), "stone_cool", stage=0.31, tint=0.55)
+    b.box(t(x0 + wall), t(y0 + wall), t(GROUND + fl), t(x1 - x0 - 2 * wall), t(y1 - y0 - 2 * wall), t(0.24), "water", stage=0.95)
     for k, sx in enumerate((x0 + 0.36, x1 - 0.36)):
         b.prop("shell spout %d" % k, t(sx - 0.13), t(y0 + 0.02), t(GROUND + h), t(sx + 0.13), t(y0 + 0.26), t(GROUND + h + 0.56))
         b.lathe(t(sx), t(y0 + 0.07), t(GROUND + h), [(t(0.05), 0), (t(0.05), t(0.36)), (t(0.0), t(0.36))], "marble",
