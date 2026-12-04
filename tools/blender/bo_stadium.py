@@ -171,6 +171,35 @@ def arena_wall(b, rng):
     for cx, (a0, a1) in ((XW, WEST), (XE, EAST)):
         arc_solids(b, "arena wall", (cx, C[1]), ARENA_R, WALL_R, a0, a1, 0.0, WALL_Z, 10, block="wall")
         _arc(b, g, (cx, C[1]), ARENA_R, WALL_R, a0, a1, WALL_Z, "marble", seat=False, piece=0.65, stage=0.08)
+    wall_paint(b)
+
+
+PAINT = (0.18, 0.4)  # the painted band on the arena wall's face to the sand (m above the sand's foot)
+
+
+def wall_paint(b):
+    """A band of blue paint along the wall's face to the sand, an ochre meander on it on the straights between the
+    sills, two ochre lines on it round the half circles (STYL-BUDOWLI ch. 2: painted bands and meanders)."""
+    det = b.detail
+    z0, z1 = PAINT
+    xa, xb = SILLS[0][1] + 0.03, SILLS[1][0] - 0.03
+    for side in (-1, 1):
+        face = C[1] + side * ARENA_R
+        for sa, sb in _cuts(xa, xb, [PASSAGE] if side > 0 else []):
+            y0, y1 = sorted((face, face - side * 0.006))
+            b.box(t(sa), t(y0), t(z0), t(sb - sa), t(y1 - y0), t(z1 - z0), "blue_paint", stage=0.1, tint=0.5)
+            if det:  # the key's strokes 1.2 cm proud of the band; D.meander's offset: outward +1 from y0, -1 from y0 + 2.4 cm
+                n = int((sb - sa - 0.04) / 0.2)
+                x0 = sa + (sb - sa - n * 0.2) / 2
+                D.meander(b, x0, face - side * 0.006 + (0.024 if side > 0 else 0.0), n * 0.2, z0 + 0.045, along_x=True,
+                          outward=-side, unit=0.1, part="ochre", stage=0.11)
+    for cx, (a0, a1) in ((XW, WEST), (XE, EAST)):
+        sector(b, (cx, C[1]), ARENA_R - 0.006, ARENA_R, a0, a1, z0, z1, z1, "blue_paint", stage=0.1, tint=0.5,
+               segs=24 if det else 10)
+        if det:
+            for zl in (z0 + 0.03, z0 + 0.03 + 0.115 + 0.1):
+                sector(b, (cx, C[1]), ARENA_R - 0.018, ARENA_R - 0.006, a0, a1, zl, zl + 0.018, zl + 0.018, "ochre",
+                       stage=0.11, tint=0.5, segs=24)
 
 
 def _steps(b, side_or_c, r0, r1, zt, at):
@@ -285,6 +314,13 @@ def stands(b, rng):
     _ashlar_arc(b, g, wc, w0, w1, WEST[0], WEST[1], BACK_TOP)
     sector(b, wc, w0 - 0.02, w1 + 0.02, WEST[0], WEST[1], BACK_TOP, BACK_TOP + 0.04, BACK_TOP + 0.04, "stone_cool", stage=0.16,
            tint=0.7, segs=32)
+    # A red band painted along the back wall's face to the arena under its coping, seen across the sand.
+    pz = (BACK_TOP - 0.3, BACK_TOP - 0.1)
+    for side in (-1, 1):
+        for xa, xb in _cuts(XW, ROW_END, [(GATE[0], GATE[1])] if side > 0 else []):
+            y0, y1 = sorted((C[1] + side * w0, C[1] + side * (w0 - 0.006)))
+            b.box(t(xa), t(y0), t(pz[0]), t(xb - xa), t(y1 - y0), t(pz[1] - pz[0]), "red_paint", stage=0.16, tint=0.5)
+    sector(b, wc, w0 - 0.006, w0, WEST[0], WEST[1], pz[0], pz[1], pz[1], "red_paint", stage=0.16, tint=0.5, segs=32 if det else 12)
     # The end walls at the east terrace, their top falling with the rows; the passage's side walls.
     for side in (-1, 1):
         y_in, y_out = C[1] + side * WALL_R, C[1] + side * w0
@@ -302,13 +338,14 @@ def terrace(b, rng):
     r0, r1 = WALL_R, BACK[1]
     arc_solids(b, "terrace", ec, r0, r1, EAST[0], EAST[1], 0.0, WALL_Z, 14, block="terrace")
     sector(b, ec, r0, r1, EAST[0], EAST[1], 0.0, WALL_Z - 0.05, WALL_Z - 0.05, "stone_cool", stage=0.1, tint=0.5, segs=24)
-    n = 12 if det else 1  # the paving: slabs in a ring
+    n = 12  # the paving: slabs in two rings, a teal and a rose slab by turns in a light stone (STYL-BUDOWLI ch. 2)
     for i in range(n):
         a0, a1 = EAST[0] + (EAST[1] - EAST[0]) * i / n, EAST[0] + (EAST[1] - EAST[0]) * (i + 1) / n
-        for ra, rb in (((r0, (r0 + r1) / 2), ((r0 + r1) / 2, r1)) if det else ((r0, r1),)):
+        for j, (ra, rb) in enumerate(((r0, (r0 + r1) / 2), ((r0 + r1) / 2, r1))):
             gap = 0.003 / rb if det else 0.0
+            part = "stone" if (i + j) % 2 else ("teal_stone" if j == 0 else "rose_stone")
             sector(b, ec, ra + (0.002 if det and ra > r0 else 0), rb, a0 + (gap if i else 0), a1 - (gap if i < n - 1 else 0),
-                   WALL_Z - 0.05, WALL_Z, WALL_Z, "stone", stage=0.14, tint=g.uniform(0.45, 0.65), segs=2)
+                   WALL_Z - 0.05, WALL_Z, WALL_Z, part, stage=0.14, tint=g.uniform(0.45, 0.65), segs=2)
     span = math.pi / COL_N
     for k in range(COL_N):
         a = EAST[0] + span * (k + 0.5)
@@ -331,6 +368,47 @@ def terrace(b, rng):
             da = 0.06 / b0
             sector(b, ec, b0 - 0.012, b0 + 0.001, a - da, a + da, z0 + 0.08, z0 + 0.2, z0 + 0.2, "marble", stage=0.52, segs=2,
                    tint=0.75)
+
+
+@makes("cloth")
+def cushions(b, rng):
+    """A purple cushion with a saffron edge on each of the judges' thrones."""
+    sy0, sy1 = _ys(-1, WALL_R, _row(1)[1])
+    for k in range(4):
+        cx = STAND[0] + 0.45 + (STAND[1] - STAND[0] - 0.9) * k / 3
+        cy = sy1 - 0.4
+        b.cbox(t(cx - 0.17), t(cy - 0.12), t(STAND_TOP + 0.42), t(0.34), t(0.31), t(0.05), t(0.015), "purple_cloth", stage=0.6,
+               tint=0.5)  # before the throne's back (from cy - 0.13), between its arms
+        if b.detail:  # the edge along its front, to the arena
+            b.box(t(cx - 0.175), t(cy + 0.19), t(STAND_TOP + 0.42), t(0.35), t(0.012), t(0.03), "saffron_cloth", stage=0.6, tint=0.5)
+
+
+@makes("cloth")
+def banners(b, rng):
+    """Six banners hung under the colonnade's beam between its columns, to the sand: purple and saffron by turns,
+    each cut to a point at its foot, on a bronze rod."""
+    det = b.detail
+    ec = (XE, C[1])
+    span = math.pi / COL_N
+    r, top, w, L = BEAM[0] - 0.02, BEAM[2] - 0.01, 0.34, 0.62  # under the beam's inner edge, on its rod
+    for k in range(COL_N - 1):
+        a = EAST[0] + span * (k + 1)
+        da = w / 2 / r
+        xs = [ec[0] + rr * math.cos(a + s_ * da) for rr in (r - 0.06, r) for s_ in (-1, 1)]
+        ys = [ec[1] + rr * math.sin(a + s_ * da) for rr in (r - 0.06, r) for s_ in (-1, 1)]
+        b.prop("banner %d" % (k + 1), t(min(xs)), t(min(ys)), t(top - L * 1.18), t(max(xs)), t(max(ys)), t(top + 0.005))
+
+        def cloth(u, v, a=a, da=da):
+            aa = a + (u - 0.5) * 2 * da
+            rr = r - 0.012 - 0.025 * math.sin(math.pi * v) * (math.sin(3 * math.pi * u) if det else 0.0)
+            z = top - L * v * (1.0 + 0.16 * (1.0 - abs(2 * u - 1)))
+            return t(ec[0] + rr * math.cos(aa)), t(ec[1] + rr * math.sin(aa)), t(z)
+        b.surface(cloth, 6 if det else 2, 6 if det else 1, "purple_cloth" if k % 2 == 0 else "saffron_cloth", stage=0.6,
+                  tint=0.5)
+        if det:
+            p0 = (ec[0] + (r - 0.012) * math.cos(a - da * 1.1), ec[1] + (r - 0.012) * math.sin(a - da * 1.1), top)
+            p1 = (ec[0] + (r - 0.012) * math.cos(a + da * 1.1), ec[1] + (r - 0.012) * math.sin(a + da * 1.1), top)
+            b.tube_path(_T([p0, p1]), t(0.008), "bronze", sides=6, stage=0.6)
 
 
 def gate(b, rng):
@@ -356,9 +434,10 @@ def gate(b, rng):
     while y > C[1] + ARENA_R + 0.1:
         sw = g.uniform(0.36, 0.42)
         yy = max(C[1] + ARENA_R + 0.02, y - sw)
-        for xx in (9.62, 10.02):
+        for c_, xx in enumerate((9.62, 10.02)):  # a chequer of porphyry and light stone
             b.solid("path %d" % k, t(xx), t(yy), 0, t(xx + 0.36), t(y), t(0.11), block="path")
-            b.cbox(t(xx), t(yy), 0, t(0.36), t(y - yy), t(0.11), t(0.02), "stone", stage=0.1, tint=g.uniform(0.35, 0.65))
+            b.cbox(t(xx), t(yy), 0, t(0.36), t(y - yy), t(0.11), t(0.02), "porphyry" if (k // 2 + c_) % 2 else "stone",
+                   stage=0.1, tint=g.uniform(0.35, 0.65))
             k += 1
         y = yy - 0.02
 
@@ -467,6 +546,9 @@ def _straight_facade(b, g, side, xa, xb, figures=True):
     band(f["arch"][0], f["arch"][1], f["arch"][2], "marble", 0.62, n if b.detail else 1)
     band(f["frieze"][0], f["frieze"][1], f["frieze"][2], "stone_cool", 0.55, n if b.detail else 1)
     band(f["cornice"][0], f["cornice"][1], f["cornice"][2], "marble", 0.7)
+    for d, z0, z1, part in _coats():  # the paint on the frieze's ground and the architrave's fillet
+        y0, y1 = sorted((face + side * f[d][0], face + side * (f[d][0] + 0.006)))
+        b.box(t(xa), t(y0), t(z0), t(xb - xa), t(y1 - y0), t(z1 - z0), part, stage=0.52, tint=0.5)
     sup = [xa + f["step"] * (k + 0.5) for k in range(int((xb - xa) / f["step"] + 1e-6))]
     _supports(b, [((x, face), (0.0, side)) for x in sup], figures)
     if figures:
@@ -489,6 +571,8 @@ def _arc_facade(b, g, c, a0, a1):
             gap = 0.002 / r0 if n > 1 else 0.0
             sector(b, c, r0, r0 + d, s0 + (gap if i else 0), s1 - (gap if i < n - 1 else 0), z[0], z[1], z[1], part, stage=0.5,
                    tint=g.uniform(0.5, 0.65) if n > 1 else tint, segs=3 if n > 1 else 36)
+    for d, z0, z1, part in _coats():
+        sector(b, c, r0 + f[d][0], r0 + f[d][0] + 0.006, a0, a1, z0, z1, z1, part, stage=0.52, tint=0.5, segs=36 if det else 18)
     rm = r0 + 0.14
     ns = int((a1 - a0) * rm / f["step"])
     da = (a1 - a0) / ns
@@ -498,6 +582,13 @@ def _arc_facade(b, g, c, a0, a1):
     dr = (a1 - a0) / nr
     _reliefs(b, [((c[0] + r0 * math.cos(a), c[1] + r0 * math.sin(a)), (math.cos(a), math.sin(a)))
                  for a in (a0 + dr * (k + 0.5) for k in range(nr))])
+
+
+def _coats():
+    """The facade's paint: the frieze's ground blue behind the marble chariots (carvings on a painted ground, as the
+    Greeks painted theirs), a red fillet along the architrave's top."""
+    f = FAC
+    return (("frieze", f["frieze"][1], f["frieze"][2], "blue_paint"), ("arch", f["arch"][2] - 0.035, f["arch"][2], "red_paint"))
 
 
 def _supports(b, spots, figures):
@@ -610,6 +701,16 @@ def court(b, rng):
     P.cypress(b, rng, 0.85, 0.9, z=0.02, h=3.0)
     P.cypress(b, rng, 0.85, 9.1, z=0.02, h=2.8)
     P.cypress(b, rng, 19.15, 0.9, z=0.02, h=3.0)
+    # flowers in pots (STYL-BUDOWLI ch. 2): on the terrace behind the colonnade between its columns, and along the
+    # plot's west edge
+    colours = ("flower_red", "flower_yellow", "flower_white")
+    span = math.pi / COL_N
+    for k in range(COL_N - 1):
+        a = EAST[0] + span * (k + 1)
+        D.potted_plant(b, XE + 4.3 * math.cos(a), C[1] + 4.3 * math.sin(a), scale=0.6, rng=rng, name="terrace pot %d" % (k + 1),
+                       z=WALL_Z, bloom=colours[k % 3])
+    for k in range(5):
+        D.potted_plant(b, 0.5, 3.4 + 0.8 * k, scale=0.6, rng=rng, name="west pot %d" % (k + 1), bloom=colours[(k + 1) % 3])
     # box shrubs: one ball each, the same in both views (the far view of a myrtle or an oleander has fewer balls)
     for k, (x, y, size) in enumerate(((2.2, 9.35, 0.7), (2.2, 0.65, 0.7), (17.8, 0.65, 0.7), (1.0, 7.6, 0.6), (1.0, 2.4, 0.6))):
         name = "corner shrub %d" % (k + 1)
@@ -723,6 +824,8 @@ def build(b, rng, story_name):
     arena_wall(b, rng)
     stands(b, rng)
     terrace(b, rng)
+    banners(b, rng)
+    cushions(b, rng)
     gate(b, rng)
     facade(b, rng)
     hysplex(b, rng)

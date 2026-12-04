@@ -122,6 +122,10 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Odrzucone: płaskorzeźby z pełną anatomią koni (578 tys. trójkątów z bliska zamiast 175 tys.); figury na północnej prostej (kamera jej nie widzi w żadnej z dwóch orientacji); kariatydy (właściciel wskazał siłaczy).
 - Nie sprawdzono: wyglądu na telefonie i wydajności przy 175 tys. trójkątów (stadion jest jeden w mieście, pałac ma 388 tys.).
 
+### 2026-12-04: Kolory stadionu
+
+Właściciel: „daj temu stadionowi więcej kolorów jak na grafice referencyjnej, ale zgodnie z naszym przewodnikiem”. Barwy wyłącznie z palety przewodnika (STYL-BUDOWLI rozdz. 2): malowane tło fryzu (`blue_paint`) i czerwony pas architrawu, meander `ochre` na niebieskim pasie murku areny, czerwony pas pod koroną muru tylnego, szachownica `teal_stone`/`rose_stone` na tarasie i `porphyry` na ścieżce, proporce purpurowe i szafranowe na kolumnadzie, poduszki na tronach, donice z kwiatami. Z grafiki referencyjnej tylko pomysł barwnych pasów (R-002). Szczegóły: STYL-BUDOWLI rozdz. 60 pkt 15a.
+
 ### 2026-12-04: Stadion jako owalna arena
 - Polecenie właściciela (ze zrzutem stadionu z gry referencyjnej): „przerób stadion na taki”, z pytaniem „chyba, że źle zrozumiałem i ten stadion który zbudowałeś to część hipodromu?”. Odpowiedź: nie, model to stadion (Z:108-109); hipodrom Atlantydy to osobny budynek, zamknięta pętla z odcinków 4×4 na rydwany (P:13-15).
 - Decyzja: arena w kształcie stadionu (prosta 8 m, półkola 2,4 m) zamknięta murem 0,5 m, cztery rzędy trybun wokół obu prostych i zachodniego półkola, trybuna sędziów na północnej prostej, na wschodzie taras z półkolem siedmiu kolumn doryckich pod łukową belką, brama z napisem jako przejście przez południową trybunę (od kamery), hysplex na zachodnim progu, historie w południowo-wschodnim narożniku (STYL-BUDOWLI rozdz. 60). Ze zrzutu tylko układ (R-002): kolory, kształty kolumnady i detale nasze.
