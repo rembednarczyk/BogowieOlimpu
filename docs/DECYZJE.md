@@ -708,3 +708,7 @@ Właściciel: „mapa w bibliotece: popraw na mapę grecji / basen morza, tam b�
 
 Właściciel: „Ok, następny budynek”. Następny w wierszu nauki `ASSETY.md` jest Laboratory (Atlantyda, 4×4). Model według rozdz. 63 STYL-BUDOWLI: sala wynalazców, otwarta pracownia z kulą Herona, koło wodne w korycie z przekładnią zębatą w pętli pracy (8 s), historie śruba wodna, zegar wodny, organy wodne. Wzorzec: inżynierowie Aleksandrii (Ktesibios, Heron, Archimedes, Witruwiusz), wiedza ogólna; kształty nasze (R-002).
 
+### 2026-12-04: Laboratorium, woda w pracy
+
+Właściciel: „popraw osadzenie śruby wodnej w wiadrze”, „animuj wodę wylatującą ze śruby wodnej do koryta”, „popraw koryto, niech ma wnętrze wypełnione wodą”, „wodę animuj również w młynie dla każdej historii, popraw orychalkową baterię zlewu na taki właśnie kształt, zwiększ strumień i dodaj efekty pracy wody jak w poprzednich budynkach”. Kadź szersza i płytsza, śruba wchodzi nad brzegiem, stopa na klocku pod wodą, śruba obraca się w pętli; koryto puste w środku, wypełnione wodą; bateria z orichalku wygięta nad korytem młyna, struga 4 cm; strugi płyną jak w fontannie, bryzgi i kręgi na wodzie przy strugach i przy kole. STYL-BUDOWLI rozdz. 63 pkt 5, 6, 6a i 7.
+

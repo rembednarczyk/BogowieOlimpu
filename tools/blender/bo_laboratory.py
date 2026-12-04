@@ -158,8 +158,9 @@ def court(b, rng):
 @makes("water")
 def flume(b, rng):
     """East of the court a flume of blue-grey stone (walls 12 cm, 55 cm high) running south from the hall, water in
-    it; at its north end an orichalc shell on a marble post pours into it; bearing blocks on its walls carry the
-    wheel's axle."""
+    it; at its north end an orichalc spout bent over the flume's end on a marble post pours a strong stream into it
+    (running while the laboratory works, spray where it falls, ripples spreading); the water ripples and sprays at
+    the wheel too; bearing blocks on its walls carry the wheel's axle."""
     x0, x1, y0, y1 = FLUME
     k = FL_WALL
     for name, box in (("flume floor", (x0, y0, 0, x1, y1, FL_FLOOR)), ("flume wall w", (x0, y0, FL_FLOOR, x0 + k, y1, FL_TOP)),
@@ -169,21 +170,41 @@ def flume(b, rng):
         b.solid(name, *(t(v) for v in box), block="flume")
         b.cbox(t(box[0]), t(box[1]), t(box[2]), t(box[3] - box[0]), t(box[4] - box[1]), t(box[5] - box[2]), t(0.012),
                "stone_cool", stage=0.2, tint=0.5 if "wall" in name else 0.42)
-    b.box(t(x0 + k), t(y0 + k), t(FL_FLOOR), t(x1 - x0 - 2 * k), t(y1 - y0 - 2 * k), t(FL_WATER - FL_FLOOR), "water", stage=0.95)
+    b.box(t(x0 + k), t(y0 + k), t(FL_FLOOR), t(x1 - x0 - 2 * k), t(y1 - y0 - 2 * k), t(FL_WATER - FL_FLOOR - 0.004), "water",
+          stage=0.95)
     for wx in (x0, x1 - k):  # the bearings: a marble block on each wall, the axle in a bronze collar
         b.prop("wheel bearing %.1f" % wx, t(wx), t(AXLE[0] - 0.09), t(FL_TOP), t(wx + k), t(AXLE[0] + 0.09), t(AXLE[1] + 0.06))
         b.cbox(t(wx), t(AXLE[0] - 0.09), t(FL_TOP), t(k), t(0.18), t(AXLE[1] - FL_TOP - 0.04), t(0.01), "marble", stage=0.6, tint=0.6)
         b.cbox(t(wx + 0.01), t(AXLE[0] - 0.06), t(AXLE[1] - 0.05), t(k - 0.02), t(0.12), t(0.11), t(0.01), "bronze", stage=0.62)
-    sx, sy = (x0 + x1) / 2, y0 - 0.16  # the shell on its post, pouring into the north end
-    b.prop("shell spout", t(sx - 0.12), t(sy - 0.1), 0, t(sx + 0.12), t(y0), t(1.02))
+    sx, sy = (x0 + x1) / 2, y0 - 0.16  # the spout: a marble post, an orichalc pipe bent over the flume's end
+    b.prop("spout post", t(sx - 0.1), t(sy - 0.1), 0, t(sx + 0.1), t(y0), t(0.84))
     b.lathe(t(sx), t(sy), 0, [(t(0.09), 0), (t(0.09), t(0.08)), (t(0.06), t(0.12)), (t(0.06), t(0.8)), (t(0.08), t(0.84)),
                               (t(0.0), t(0.84))], "marble", sides=12 if b.detail else 5, stage=0.6, tint=0.6)
+    mouth = (sx, y0 + 0.24, 0.95)
+    b.prop("spout pipe", t(sx - 0.08), t(sy - 0.08), t(0.84), t(sx + 0.08), t(mouth[1] + 0.06), t(1.26))
+    b.lathe(t(sx), t(sy), t(0.84), [(t(0.06), 0), (t(0.06), t(0.03)), (t(0.045), t(0.06)), (t(0.0), t(0.06))], "orichalc",
+            sides=12 if b.detail else 6, stage=0.9, tint=0.55)  # its collar on the post
+    arc = [(sx, sy, 0.88), (sx, sy, 1.05)]
+    for i_ in range(1, 9):  # the gooseneck: up, over and down towards the water
+        a_ = math.pi * i_ / 8
+        arc.append((sx, sy + 0.2 - 0.2 * math.cos(a_), 1.05 + 0.15 * math.sin(a_)))
+    arc.append((sx, mouth[1] - 0.005, mouth[2] + 0.03))
+    b.tube_path(_T(arc), t(0.03), "orichalc", sides=10 if b.detail else 5, stage=0.92, tint=0.6)
     import bo_sculpt as K
-    K.revolve(b, (sx, sy + 0.02, 0.84), (0.0, 0.7, 0.7), [(0.0, 0.0), (0.1, 0.02), (0.11, 0.05), (0.0, 0.06)], "orichalc",
-              sides=12 if b.detail else 6, stage=0.92, tint=0.6)
-    if b.detail:  # the stream from the shell's lip into the flume
-        b.tube_path(_T([(sx, sy + 0.1, 0.9), (sx, y0 + 0.08, 0.86), (sx, y0 + 0.2, 0.7), (sx, y0 + 0.24, FL_WATER)]), t(0.018),
-                    "water", sides=6, stage=0.96, caps=False)
+    K.revolve(b, (sx, mouth[1] - 0.01, mouth[2] + 0.04), (0.0, 0.25, -0.97), [(0.03, 0.0), (0.04, 0.03), (0.055, 0.06), (0.05, 0.065)],
+              "orichalc", sides=12 if b.detail else 6, stage=0.93, tint=0.65)  # its flared mouth
+    if b.detail:  # a little shell over the bend (ch. 6)
+        RF.shell_fan(b, sx, sy + 0.2, 1.17, 0.09, normal=(1, 0), stage=0.94, ribs=7)
+    land = _pour(b, (sx, mouth[1] + 0.005, mouth[2] - 0.03), (0.0, 0.55, -0.15), FL_WATER, 0.04, spray=20)
+    # The water's face: rippling where the spout falls in, and at the wheel where its paddles strike it.
+    ay = AXLE[0]
+    wx = (WHEEL_X[0] + WHEEL_X[1]) / 2
+    _sheet(b, x0 + k, y0 + k, x1 - k, ay - 0.7, FL_WATER, ((land[0], land[1]), 1, 0.0, 0.0))
+    _sheet(b, x0 + k, ay - 0.7, x1 - k, y1 - k, FL_WATER, ((wx, ay), 2, 0.3, math.pi / 2))
+    if b.detail:  # spray thrown up where the paddles dip in and come out
+        for dy in (-0.32, 0.32):
+            b.spray((t(wx), t(ay + dy), t(FL_WATER + 0.004)), random.Random(b.name + " wheel %.2f" % dy), n=16, size=0.012,
+                    up=(0.6, 1.2), out=(0.1, 0.3))
 
 
 def _x_ring(b, x, cy, cz, r, tube, part, n, stage, tint=0.5):
@@ -367,57 +388,118 @@ def story(b, rng, name):
         organ(b, rng)
 
 
+def _sheet(b, x0, y0, x1, y1, z, pool):
+    """A flat face of water (x, y plot metres) rippling from `pool` (building.gdshader: centre in metres, the number of
+    points the ripples start from round it, their radius, the first one's angle): a flume's or a trough's face."""
+    (cx, cy), n, r, a = pool
+    pts = [(t(x1), t(y0), t(z)), (t(x1), t(y1), t(z)), (t(x0), t(y1), t(z)), (t(x0), t(y0), t(z))]
+    faces = b.poly(list(reversed(pts)), "water", stage=0.99)
+    b.two_sided.update(faces)
+    b.water(faces, pool=((t(cx), t(cy)), n, r, a))
+    return faces
+
+
+def _round_sheet(b, cx, cy, r, z, pool, sides):
+    pts = [(t(cx + r * math.cos(2 * math.pi * i / sides)), t(cy + r * math.sin(2 * math.pi * i / sides)), t(z)) for i in range(sides)]
+    faces = b.poly(list(reversed(pts)), "water", stage=0.99)
+    b.two_sided.update(faces)
+    (px, py), n, rr, a = pool
+    b.water(faces, pool=((t(px), t(py)), n, rr, a))
+
+
+def _pour(b, p0, v0, z_end, r, spray=0):
+    """Running water from p0 (m) at v0 (m/s) falling free to z_end (FLOW: it runs while the building works,
+    bo_fountain.flight); light spray where it falls in. Returns where it lands."""
+    import bo_fountain as F
+    pts, times, speeds, T = F.flight(p0, v0, z_end, 8)
+    if b.detail:
+        v_0 = max(speeds[0], 0.05)
+        radii = [r * min(1.5, max(0.5, math.sqrt(v_0 / max(v, 1e-3)))) for v in speeds]
+        faces = []
+        for k in range(len(pts) - 1):  # thinner as it speeds up (the same water through a smaller section)
+            faces += b.tube_path(_T([pts[k], pts[k + 1]]), t((radii[k] + radii[k + 1]) / 2), "water", sides=8, stage=0.99,
+                                 caps=False)
+        b.water(faces, along=F._along_time(pts, times), total=T)
+        b.smooth.update(faces)
+        if spray:
+            b.spray((t(pts[-1][0]), t(pts[-1][1]), t(z_end + 0.004)), random.Random(b.name + " spray %.2f" % p0[0]), n=spray,
+                    size=0.012)
+    return pts[-1]
+
+
+# Archimedes' screw (the story "screw"): a wide shallow tub, the screw's foot on a block in it under the water, the
+# screw over the tub's rim at 28 degrees up to a trestle, its mouth over a trough.
+TUB = (5.5, 7.3, 0.45, 0.32, 0.27)  # x, y, radius, rim, water's face
+SCREW_ANG = math.radians(28)
+SCREW_P0 = (TUB[0] - 0.15, TUB[1], 0.17)
+SCREW_LEN = 1.65
+SCREW_U = (math.cos(SCREW_ANG), 0.0, math.sin(SCREW_ANG))
+SCREW_E2 = (-math.sin(SCREW_ANG), 0.0, math.cos(SCREW_ANG))  # up, square to the shaft
+SCREW_R = 0.13
+TROUGH = (6.76, 7.85, 0.22, 0.42, 0.66)  # x0, x1, half width, floor, rim
+
+
 def screw(b, rng):
-    """Archimedes' screw: from a wooden tub of water a shaft rises east at 28 degrees, a helix of oak round it, a
-    crank at its upper end on a trestle; the water it lifts runs into a trough on legs."""
+    """Archimedes' screw: in a wide shallow tub of water its foot turns on a wooden block under the water; a shaft
+    rises east at 28 degrees over the tub's rim, a helix of oak round it, a crank at its upper end on a trestle.
+    The screw turns (group 4) and the water it lifts pours out of its mouth into a hollow trough on legs, full of
+    water, rippling where it falls in."""
     import bo_sculpt as K
     b.prop("water screw", t(5.02), t(6.95), 0, t(7.88), t(7.65), t(1.32))
-    tx, ty = 5.35, 7.3  # the tub
-    b.lathe(t(tx), t(ty), 0, [(t(0.28), 0), (t(0.3), t(0.4)), (t(0.27), t(0.4)), (t(0.25), t(0.05)), (t(0.0), t(0.05))], "wood",
-            sides=20 if b.detail else 8, stage=0.9, tint=0.5)
-    b.lathe(t(tx), t(ty), t(0.05), [(t(0.255), 0), (t(0.265), t(0.29)), (t(0.0), t(0.29))], "water", sides=20 if b.detail else 8,
-            stage=0.95)
+    tx, ty, tr, rim, wz = TUB
+    sides = 24 if b.detail else 8
+    b.lathe(t(tx), t(ty), 0, [(t(tr - 0.03), 0), (t(tr), t(rim)), (t(tr - 0.04), t(rim)), (t(tr - 0.06), t(0.05)), (t(0.0), t(0.05))],
+            "wood", sides=sides, stage=0.9, tint=0.5)
     if b.detail:
-        for hz in (0.08, 0.32):  # its hoops
-            b.lathe(t(tx), t(ty), t(hz), [(t(0.285 + hz * 0.05), 0), (t(0.29 + hz * 0.05), t(0.03)), (t(0.0), t(0.03))], "iron",
-                    sides=20, stage=0.91)
-    p0 = (tx + 0.05, ty, 0.2)
-    p1 = (6.95, ty, 1.0)
-    d = tuple(p1[i] - p0[i] for i in range(3))
-    ln = math.sqrt(sum(v * v for v in d))
-    u = tuple(v / ln for v in d)
+        for hz in (0.06, 0.24):  # its hoops
+            rr = tr - 0.03 + 0.03 * hz / rim
+            b.lathe(t(tx), t(ty), t(hz), [(t(rr + 0.008), 0), (t(rr + 0.01), t(0.03)), (t(0.0), t(0.03))], "iron", sides=24,
+                    stage=0.91)
+    p0, u, e2 = SCREW_P0, SCREW_U, SCREW_E2
+    b.box(t(p0[0] - 0.09), t(ty - 0.08), t(0.05), t(0.18), t(0.16), t(p0[2] - 0.05 - 0.03), "wood", stage=0.9, tint=0.4)  # its foot
+    b.lathe(t(tx), t(ty), t(0.05), [(t(tr - 0.06), 0), (t(tr - 0.05), t(wz - 0.055)), (t(0.0), t(wz - 0.055))], "water",
+            sides=sides, stage=0.95)
+    enter = (wz - p0[2]) / u[2]  # where the shaft meets the water's face: the ripples spread from there
+    ex = p0[0] + u[0] * enter
+    _round_sheet(b, tx, ty, tr - 0.05, wz - 0.004, ((tx, ty), 1, ex - tx, 0.0), sides)
+    b.loop = 4 if b.detail else None
+    K.revolve(b, p0, u, [(0.0, 0.0), (0.04, 0.0), (0.04, SCREW_LEN + 0.1), (0.0, SCREW_LEN + 0.1)], "wood",
+              sides=10 if b.detail else 5, stage=0.92, tint=0.45)
     e1 = (0.0, 1.0, 0.0)
-    e2 = (-u[2], 0.0, u[0])  # up, square to the shaft
-    K.revolve(b, p0, u, [(0.0, 0.0), (0.04, 0.0), (0.04, ln + 0.1), (0.0, ln + 0.1)], "wood", sides=10 if b.detail else 5,
-              stage=0.92, tint=0.45)
-    turns = 7 if b.detail else 0
-    if turns:
+    if b.detail:
+        turns = 7
         pts = []
         for i in range(turns * 16 + 1):
-            s = 0.08 + (ln - 0.16) * i / (turns * 16)
+            s_ = 0.06 + (SCREW_LEN - 0.14) * i / (turns * 16)
             ph = 2 * math.pi * i / 16
-            pts.append(tuple(p0[j] + u[j] * s + 0.13 * (math.cos(ph) * e1[j] + math.sin(ph) * e2[j]) for j in range(3)))
+            pts.append(tuple(p0[j] + u[j] * s_ + SCREW_R * (math.cos(ph) * e1[j] + math.sin(ph) * e2[j]) for j in range(3)))
         b.tube_path(_T(pts), t(0.022), "wood", sides=5, stage=0.93, tint=0.6)
     else:
-        K.revolve(b, tuple(p0[j] + u[j] * 0.08 for j in range(3)), u, [(0.0, 0.0), (0.15, 0.0), (0.15, ln - 0.16), (0.0, ln - 0.16)],
-                  "wood", sides=8, stage=0.93, tint=0.6)
-    top = tuple(p0[j] + u[j] * (ln + 0.1) for j in range(3))
+        K.revolve(b, tuple(p0[j] + u[j] * 0.06 for j in range(3)), u, [(0.0, 0.0), (0.15, 0.0), (0.15, SCREW_LEN - 0.14),
+                                                                    (0.0, SCREW_LEN - 0.14)], "wood", sides=8, stage=0.93, tint=0.6)
+    top = tuple(p0[j] + u[j] * (SCREW_LEN + 0.1) for j in range(3))
+    b.tube_path(_T([top, (top[0] + 0.03, ty, top[2] + 0.015), (top[0] + 0.03, ty + 0.18, top[2] + 0.015),
+                    (top[0] + 0.03, ty + 0.18, top[2] + 0.14)]), t(0.012), "iron", sides=6 if b.detail else 4, stage=0.94)
+    b.loop = None
     for sy in (-1, 1):  # the trestle under the upper end
         b.tube_path(_T([(top[0] - 0.12, ty + sy * 0.3, 0.02), (top[0] - 0.12, ty + sy * 0.05, top[2] - 0.05)]), t(0.025), "wood",
                     sides=6 if b.detail else 4, stage=0.9, tint=0.4)
     b.box(t(top[0] - 0.16), t(ty - 0.08), t(top[2] - 0.08), t(0.08), t(0.16), t(0.05), "wood", stage=0.91, tint=0.5)
-    b.tube_path(_T([top, (top[0] + 0.03, ty, top[2] + 0.02), (top[0] + 0.03, ty + 0.18, top[2] + 0.02),
-                    (top[0] + 0.03, ty + 0.18, top[2] + 0.14)]), t(0.012), "iron", sides=6 if b.detail else 4, stage=0.94)
-    gx0, gx1 = 7.1, 7.85  # the trough the water runs into, on two pairs of legs
-    b.box(t(gx0), t(ty - 0.2), t(0.5), t(gx1 - gx0), t(0.4), t(0.2), "wood", stage=0.9, tint=0.5)
-    b.box(t(gx0 + 0.04), t(ty - 0.16), t(0.6), t(gx1 - gx0 - 0.08), t(0.32), t(0.06), "water", stage=0.95)
+    gx0, gx1, hw, fz, rz = TROUGH  # the trough: a floor and four walls of oak (7 cm), water filling it
+    k = 0.07
+    for x_, y_, w_, d_, z_, h_ in ((gx0, ty - hw, gx1 - gx0, 2 * hw, fz, k), (gx0, ty - hw, gx1 - gx0, k, fz + k, rz - fz - k),
+                                   (gx0, ty + hw - k, gx1 - gx0, k, fz + k, rz - fz - k), (gx0, ty - hw + k, k, 2 * hw - 2 * k, fz + k, rz - fz - k),
+                                   (gx1 - k, ty - hw + k, k, 2 * hw - 2 * k, fz + k, rz - fz - k)):
+        b.box(t(x_), t(y_), t(z_), t(w_), t(d_), t(h_), "wood", stage=0.9, tint=0.5)
     for lx in (gx0 + 0.05, gx1 - 0.11):
-        for ly in (ty - 0.18, ty + 0.12):
-            b.box(t(lx), t(ly), 0, t(0.06), t(0.06), t(0.5), "wood", stage=0.88, tint=0.42)
-    if b.detail:  # the water spilling out of the screw's mouth
-        m = tuple(p0[j] + u[j] * (ln - 0.06) for j in range(3))
-        b.tube_path(_T([(m[0], ty + 0.13, m[2] - 0.05), (m[0] + 0.12, ty + 0.1, m[2] - 0.12), (gx0 + 0.15, ty + 0.05, 0.66)]),
-                    t(0.02), "water", sides=6, stage=0.96, caps=False)
+        for ly in (ty - hw + 0.02, ty + hw - 0.08):
+            b.box(t(lx), t(ly), 0, t(0.06), t(0.06), t(fz), "wood", stage=0.88, tint=0.42)
+    water_z = rz - 0.03
+    b.box(t(gx0 + k), t(ty - hw + k), t(fz + k), t(gx1 - gx0 - 2 * k), t(2 * hw - 2 * k), t(water_z - fz - k - 0.004), "water",
+          stage=0.95)
+    mouth = tuple(p0[j] + u[j] * (SCREW_LEN - 0.04) - e2[j] * 0.1 for j in range(3))  # out of the screw's mouth
+    land = _pour(b, mouth, (0.45, 0.0, 0.24), water_z, 0.028, spray=14)
+    _sheet(b, gx0 + k, ty - hw + k, gx1 - k, ty + hw - k, water_z, ((land[0], land[1]), 1, 0.0, 0.0))
 
 
 def clock(b, rng):
@@ -508,6 +590,9 @@ def pose(time):
                              3: (AEOL[1], AEOL_Z + 0.03 + D.FLOOR, 4.0)}.items():
         pivot = Vector((0.0, -t(y), t(z)))
         out[g] = Matrix.Translation(pivot) @ Matrix.Rotation(a * turns, 4, "X") @ Matrix.Translation(-pivot)
+    p0 = Vector((t(SCREW_P0[0]), -t(SCREW_P0[1]), t(SCREW_P0[2])))  # the screw (story "screw") twice about its shaft
+    axis = Vector((SCREW_U[0], -SCREW_U[1], SCREW_U[2]))
+    out[4] = Matrix.Translation(p0) @ Matrix.Rotation(-2 * a, 4, axis) @ Matrix.Translation(-p0)
     return out
 
 
@@ -526,4 +611,4 @@ def build(b, rng, story_name, room):
     if not b.detail:
         return
     b.loop_anim = (PERIOD, pose)
-    b.loop_allow = ("water wheel", "gear train", "aeolipile", "wheel bearing 6.3", "wheel bearing 7.2")
+    b.loop_allow = ("water wheel", "gear train", "aeolipile", "wheel bearing 6.3", "wheel bearing 7.2", "water screw")
