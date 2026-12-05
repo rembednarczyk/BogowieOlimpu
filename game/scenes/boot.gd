@@ -766,7 +766,9 @@ func _add_building(e: Dictionary) -> void:
 			enc.transform = Transform3D(basis, centre - basis * Vector3(1.5, 0, 1.5))
 			node.add_child(enc)
 			_set_look(enc, {"age_days": e.get("age_days", 0)})
-		if e.get("age_days", 0) < BUILD_VISUAL_DAYS:
+		if e["building_type"].begins_with("sanctuary_"):  # it goes up with its loads, not its age (sanctuary_build)
+			mi.set_instance_shader_parameter("build", SANCTUARY_FOUNDATION)
+		elif e.get("age_days", 0) < BUILD_VISUAL_DAYS:
 			young[e["id"]] = placed
 			_grow(mi, placed)
 	else:
@@ -1068,7 +1070,8 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 	elif e["building_type"] in COAST_MODELS:
 		turn = water_turn(int(e.get("rotation", 0)))
 		basis = Basis(Vector3.UP, turn * PI / 2.0)
-	elif e["building_type"] in ["palace", "stadium"]:  # the stadium as the palace: its gate toward the camera
+	elif e["building_type"] in ["palace", "stadium"] or e["building_type"].begins_with("sanctuary_"):  # the stadium
+		# and the sanctuaries as the palace: the gate, the temple's front toward the camera
 		turn = palace_turn(int(e.get("rotation", 0)))
 		basis = Basis(Vector3.UP, turn * PI / 2.0)
 	elif e["building_type"] in CROSSINGS:  # built north-south; a quarter turn when it runs east-west
@@ -1095,6 +1098,18 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 # player may turn it (core city.cpp: an odd rotation swaps its footprint to 6x9). Two orientations, as the reference
 # (docs/ASSETY.md): the front always toward the camera, south when it lies 9x6, east (a quarter turn) when 6x9.
 # The stadium (tools/blender/bo_stadium.py, ch. 60) the same: built 10x5 with its gate south, 5x10 turned a quarter.
+# A sanctuary's building phase (tools/blender/bo_sanctuary.py, docs/STYL-BUDOWLI.md ch. 78): the foundation, the
+# paving and the temple's steps are laid at once (Z:116); the rest goes up with the share of the loads of marble,
+# wood and sculptures built in (gdext `sanctuary_loads_total`, `sanctuary_loads_needed`); done when complete.
+const SANCTUARY_FOUNDATION := 0.18  # every stage up to the krepis (its steps' stages 0.08-0.12)
+
+static func sanctuary_build(b: Dictionary) -> float:
+	if b.get("sanctuary_complete", false):
+		return 1.0
+	var total := maxi(int(b.get("sanctuary_loads_total", 0)), 1)
+	var done := clampf(float(total - int(b.get("sanctuary_loads_needed", total))) / total, 0.0, 1.0)
+	return minf(SANCTUARY_FOUNDATION + (1.0 - SANCTUARY_FOUNDATION) * done, 0.99)
+
 static func palace_turn(rotation: int) -> int:
 	return rotation % 2
 
@@ -1610,6 +1625,8 @@ func _building_material() -> ShaderMaterial:
 func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 	var days: float = b.get("age_days", 0)
 	mi.set_instance_shader_parameter("build", clampf(days / BUILD_VISUAL_DAYS, 0.0, 1.0))
+	if b.has("sanctuary_loads_total"):  # a sanctuary: its building phase from the loads built in (sanctuary_build)
+		mi.set_instance_shader_parameter("build", sanctuary_build(b))
 	mi.set_instance_shader_parameter("age", clampf(days / AGE_FULL_DAYS, 0.0, 1.0))
 	var risk: float = b.get("damage_risk", 0) / 960.0  # of the threshold (data/risks.json)
 	mi.set_instance_shader_parameter("damage", 3.0 if risk >= 0.9 else (2.0 if risk >= 0.7 else (1.0 if risk >= 0.4 else 0.0)))

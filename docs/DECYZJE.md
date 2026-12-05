@@ -815,3 +815,7 @@ Właściciel: „Ok następny budynek”. Kolumny obok siebie łączą się łuk
 ### 2026-12-05: Dom herosa, posąg według herosa w sali
 
 Właściciel: „Ok następny budynek”. Wybrany dom herosa (`heros_hall`), jedyny brakujący budynek zakładki mitologii poza sanktuariami. W referencji każdy heros ma własny obraz sali, a rdzeń wie, który heros mieszka w której sali (`HeroState::hall`, już w zapisie), więc model wybieramy według herosa: gdext podaje `hero` w `get_buildings`, `boot.gd` `heros_hall_model` stawia `heros_hall_<heros>` (posąg z atrybutami) albo `heros_hall` (sala czekająca z trójnogiem). Bez zmiany formatu zapisu. Wariant atlantydzki odłożony (sala ta sama w obu kulturach), STYL-BUDOWLI rozdz. 77.
+
+### 2026-12-05: Sanktuaria jako jeden model w fazach budowy, pierwszy Gaj Dionizosa
+
+Właściciel: „Ok następny budynek”. Z budynków bez modelu zostały sanktuaria i piramidy (kładka to kawałek toru hipodromu, opuszczona rezydencja to opuszczony dom elity; oba już mają modele). Sanktuarium jest jednym modelem na całą działkę, a jego budowę gra pokazuje fazą budowy z udziału wbudowanych ładunków (`boot.gd` `sanctuary_build`), nie z wieku: fundament, posadzka i stopnie od razu (Z:116), potem mury, kolumny, dach, posągi; rusztowanie do ukończenia. Zestaw części w `tools/blender/bo_sanctuary.py` służy następnym bogom. Pierwszy najmniejszy, Gaj Dionizosa (10 × 6), STYL-BUDOWLI rozdz. 78.

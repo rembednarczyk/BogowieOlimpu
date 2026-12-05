@@ -142,6 +142,8 @@ func _process(_d: float) -> bool:
 		var mi: MeshInstance3D = node.get_node("Model")
 		var phase: float = mi.get_instance_shader_parameter("build")  # going up: the exact share; else done
 		var phase_ok: bool = phase >= 0.999 if b["age_days"] >= game.BUILD_VISUAL_DAYS else (phase > 0.0 and phase <= 1.0)
+		if b.has("sanctuary_loads_total"):  # a sanctuary goes up with its loads (sanctuary_build), not its age
+			phase_ok = absf(phase - game.sanctuary_build(b)) < 0.001
 		looks_ok = looks_ok and phase_ok \
 			and node.get_meta("model") == game._model_name(b["type"], b.get("house_level", 0), b["id"], b.get("bull", false), b)
 	check(modelled > 20 and looks_ok, "modelled buildings follow their age and level: %d" % modelled)
@@ -896,6 +898,16 @@ func _process(_d: float) -> bool:
 		"the games' monument is the rotunda")
 	check(game._model_name("commemorative_monument", 0, 7, false, {}) == "commemorative_monument_" + game.building_story("commemorative_monument", 7),
 		"a monument with no kind: its story by id")
+	# The sanctuaries (ch. 78): the foundation and the steps at once, the rest with the loads built in, whole when
+	# complete; the Grove of Dionysus has its model and far view, its front toward the camera as the palace's.
+	check(game._model("sanctuary_dionysus") != null and game._model("sanctuary_dionysus_lod1") != null, "the Grove of Dionysus has a model")
+	check(game._model_name("sanctuary_dionysus", 0, 7) == "sanctuary_dionysus", "the grove's model is its type's")
+	check(is_equal_approx(game.sanctuary_build({"sanctuary_loads_total": 49, "sanctuary_loads_needed": 49}), game.SANCTUARY_FOUNDATION)
+		and game.sanctuary_build({"sanctuary_loads_total": 50, "sanctuary_loads_needed": 25}) > 0.55
+		and game.sanctuary_build({"sanctuary_loads_total": 50, "sanctuary_loads_needed": 25}) < 0.65
+		and game.sanctuary_build({"sanctuary_loads_total": 50, "sanctuary_loads_needed": 0}) < 1.0
+		and game.sanctuary_build({"sanctuary_loads_total": 50, "sanctuary_loads_needed": 0, "sanctuary_complete": true}) == 1.0,
+		"a sanctuary goes up with its loads")
 	# The Hero's Hall (ch. 77): a statue for every hero of data/heroes.json, the hall's model by the hero living in it
 	# (gdext `hero`), the waiting hall with its tripod while there is none; every model with its far view.
 	for h in JSON.parse_string(FileAccess.get_file_as_string("res://data/heroes.json")):
