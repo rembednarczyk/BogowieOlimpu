@@ -41,8 +41,12 @@ WINDOWS_Z = (RING_TOP[1] + DRUM_TOP - 0.45) / 2  # the round windows of the uppe
 CAP = (DRUM_R + 0.27, DRUM_TOP + 0.1)  # the conical roof over the drum: its eaves
 CROWN = (0.45, DRUM_TOP + 1.05)  # its top edge round the lantern
 LANTERN_R, LANTERN_H = 0.3, 0.5
-FURNACE = (0.12, 2.0, 1.12, 3.9)  # x0, y0, x1, y1: west of the podium, its mouth to the south
+FURNACE = (0.15, 2.1, 1.3, 3.7)  # x0, y0, x1, y1: against the podium's west side, its mouth to the south
 FURNACE_H = 1.15
+FLUE = (2.78, 3.22, 1.55)  # the flue from its east cheek into the podium: y0, y1, its east end (x)
+BOILER = (0.82, 2.95)  # the bronze boiler on its slab
+PIPE_END = (2.62, 2.62, PAVE + FURNACE_H + 0.3)  # the boiler's pipe into the hall's wall (between two columns)
+CHIMNEY = (0.42, 2.38)  # the chimney at its north-west corner
 CHIMNEY_TOP = PAVE + FURNACE_H + 1.25
 SMOKE_PUFFS, PERIOD = 6, 6.0  # pale wood smoke over the chimney (owner 2026-12-05: "ma iść dym, jaśniejszy")
 POOL = (0.7, 5.9, 4.9, 7.8)  # x0, y0, x1, y1
@@ -174,7 +178,7 @@ def drum(b, rng):
     marble jambs and lintel and two orichalc leaves with panels; a wreath over it; under the cap a band of painted
     waves and an orichalc coping."""
     cx, cy = RC
-    _disc_solids(b, "round hall", cx, cy, DRUM_R, BASE, DRUM_TOP)
+    _disc_solids(b, "round hall", cx, cy, DRUM_R, BASE, DRUM_TOP, n=48)
     r_out, r_in = DRUM_R, DRUM_R - DRUM_T
     door_half = (DOOR_W / 2) / r_out
     if not b.detail:
@@ -273,40 +277,80 @@ def roofs(b, rng):
 
 @makes("fire")
 def furnace(b, rng):
-    """The furnace that heats the hall (a Roman praefurnium, fed from outside): two brick cheeks and a back under a
-    stone slab, its mouth to the south with embers and flames in it, a terracotta chimney with a cap on the slab;
-    firewood stacked before it."""
+    """The furnace that heats the baths (a Roman praefurnium, fed from outside; owner 2026-12-05: "Powinien być
+    połączony z budowlą?"): built against the podium's west side, its fire drawn east through a brick flue under
+    the hall's floor (the hypocaust: the floor and the walls warm); a bronze boiler on its slab heats the water,
+    a bronze pipe takes it into the hall. Brick cheeks and back under a stone slab, its mouth to the south (the
+    stoker's side) with logs burning on a bed of embers, three rows of flames licking up (owner 2026-12-05: "narazie
+    to jedna warstewka ognistych języków"); a terracotta chimney at its back corner, firewood stacked before it."""
+    import bo_foundry as FO
+    import bo_sculpt as K
     x0, y0, x1, y1 = FURNACE
     h = FURNACE_H
-    mx0, mx1 = x0 + 0.32, x1 - 0.32  # the mouth
+    cheek = 0.28
+    mx0, mx1 = x0 + cheek, x1 - cheek  # the mouth
     for nm, (ax0, ay0, ax1, ay1, az0) in (("furnace west", (x0, y0, mx0, y1, PAVE)), ("furnace east", (mx1, y0, x1, y1, PAVE)),
-                                          ("furnace back", (mx0, y0, mx1, y0 + 0.3, PAVE)),
-                                          ("furnace slab", (x0, y0, x1, y1, PAVE + h - 0.16)), ("hearth", (mx0, y0 + 0.3, mx1, y1, PAVE))):
-        b.solid(nm, t(ax0), t(ay0), t(az0), t(ax1), t(ay1), t(az0 + 0.14 if nm == "hearth" else PAVE + h))
-    for ax, w in ((x0, mx0 - x0), (mx1, x1 - mx1)):  # the cheeks
+                                          ("furnace back", (mx0, y0, mx1, y0 + 0.25, PAVE)),
+                                          ("furnace slab", (x0, y0, x1, y1, PAVE + h - 0.16)), ("hearth", (mx0, y0 + 0.25, mx1, y1, PAVE))):
+        b.solid(nm, t(ax0), t(ay0), t(az0), t(ax1), t(ay1), t(az0 + 0.12 if nm == "hearth" else PAVE + h))
+    for ax, w in ((x0, cheek), (mx1, cheek)):  # the cheeks
         b.cbox(t(ax), t(y0), t(PAVE), t(w), t(y1 - y0), t(h - 0.16), t(0.015), "brick", stage=0.2, tint=rng.uniform(0.4, 0.6))
-    b.cbox(t(mx0), t(y0), t(PAVE), t(mx1 - mx0), t(0.3), t(h - 0.16), t(0.015), "brick", stage=0.2, tint=0.5)  # the back
+    b.cbox(t(mx0), t(y0), t(PAVE), t(mx1 - mx0), t(0.25), t(h - 0.16), t(0.015), "brick", stage=0.2, tint=0.5)  # the back
     b.cbox(t(x0 - 0.03), t(y0 - 0.03), t(PAVE + h - 0.16), t(x1 - x0 + 0.06), t(y1 - y0 + 0.06), t(0.16), t(0.015), "stone",
            stage=0.3, tint=0.5)  # the slab
-    b.cbox(t(mx0), t(y0 + 0.3), t(PAVE), t(mx1 - mx0), t(y1 - y0 - 0.3), t(0.14), t(0.01), "stone", stage=0.2, tint=0.35)  # hearth
-    # The fire: embers heaped on the hearth, tongues of flame over them (they show while the baths are open).
-    cxm, cym = (mx0 + mx1) / 2, y1 - 0.45
-    zh = PAVE + 0.14
-    b.prop("fire", t(mx0 + 0.02), t(y0 + 0.32), t(zh), t(mx1 - 0.02), t(y1 - 0.02), t(zh + 0.5))
-    b.lathe(t(cxm), t(cym), t(zh), [(t(0.17), 0), (t(0.12), t(0.05)), (t(0.0), t(0.07))], "embers", sides=12 if b.detail else 6,
-            stage=0.96, tint=0.5)
-    for k in range(3 if b.detail else 1):
-        fx = cxm + (k - 1) * 0.08
-        b.lathe(t(fx), t(cym), t(zh + 0.04), [(t(0.05), 0), (t(0.045), t(0.12)), (t(0.02), t(0.28 - 0.06 * abs(k - 1))),
-                                             (t(0.0), t(0.34 - 0.08 * abs(k - 1)))], "flame", sides=8 if b.detail else 5,
-                stage=0.97, tint=0.6)
-    # The chimney: a terracotta pipe on the slab at the back, a cap over its mouth.
-    px, py = (x0 + x1) / 2, y0 + 0.3
-    ztop = PAVE + h + 1.25
+    b.cbox(t(mx0), t(y0 + 0.25), t(PAVE), t(mx1 - mx0), t(y1 - y0 - 0.25), t(0.12), t(0.01), "stone", stage=0.2, tint=0.35)  # hearth
+    # The flue: a brick channel from the furnace's east cheek into the podium under the hall, a stone lintel on it.
+    fy = (FLUE[0] + FLUE[1]) / 2
+    b.cbox(t(x1 - 0.02), t(FLUE[0]), t(PAVE), t(FLUE[2] - x1 + 0.02), t(FLUE[1] - FLUE[0]), t(0.3), t(0.012), "brick", stage=0.2,
+           tint=0.55)
+    b.cbox(t(x1 - 0.02), t(FLUE[0] - 0.03), t(PAVE + 0.3), t(FLUE[2] - x1 + 0.02), t(FLUE[1] - FLUE[0] + 0.06), t(0.12), t(0.012),
+           "stone", stage=0.22, tint=0.45)
+    # The fire: a bed of embers, three logs burning across it, three rows of flames (groups 7-8 of the work loop).
+    zh = PAVE + 0.12
+    cxm = (mx0 + mx1) / 2
+    hw = (mx1 - mx0) / 2 - 0.05
+    b.prop("fire", t(mx0 + 0.02), t(y0 + 0.27), t(zh), t(mx1 - 0.02), t(y1 - 0.02), t(zh + 0.7))
+    for k, yy in enumerate((y1 - 0.3, y1 - 0.65, y1 - 1.0)):
+        b.lathe(t(cxm), t(yy), t(zh), [(t(hw + 0.02), 0), (t(hw - 0.06), t(0.04)), (t(0.0), t(0.06))], "embers",
+                sides=14 if b.detail else 6, stage=0.96, tint=0.5)
+    g = random.Random(b.name.replace("_lod1", "") + " logs")
+    for k in range(3 if b.detail else 1):  # the logs, charred, crossing a little
+        yy = y1 - 0.35 - 0.3 * k
+        tilt = g.uniform(-0.25, 0.25)
+        ln = 2 * hw - 0.04
+        p = (cxm - ln / 2 * math.cos(tilt), yy - ln / 2 * math.sin(tilt), zh + 0.07)
+        q = (cxm + ln / 2 * math.cos(tilt), yy + ln / 2 * math.sin(tilt), zh + 0.07)
+        b.tube_path(_T([p, q]), t(0.045), "charcoal", sides=8 if b.detail else 4, stage=0.96, tint=g.uniform(0.3, 0.6))
+    for k, (yy, hg) in enumerate(((y1 - 0.3, (0.3, 0.55)), (y1 - 0.62, (0.25, 0.5)), (y1 - 0.95, (0.2, 0.42)))):
+        FO.flames(b, cxm, yy, zh + 0.06, hw, 0.08, hg, 6, (7, 8), "row %d" % k)
+    # The boiler: a bronze drum on the slab with hoops and a domed lid; its pipe east into the hall's wall.
+    bx, by = BOILER
+    zs = PAVE + h
+    b.solid("boiler", t(bx - 0.28), t(by - 0.28), t(zs), t(bx + 0.28), t(by + 0.28), t(zs + 0.72))
+    sides = 20 if b.detail else 8
+    b.lathe(t(bx), t(by), t(zs), [(t(0.24), 0), (t(0.26), t(0.04)), (t(0.26), t(0.5)), (t(0.22), t(0.56)), (t(0.12), t(0.62)),
+                                  (t(0.05), t(0.64)), (t(0.05), t(0.69)), (t(0.0), t(0.7))], "bronze", sides=sides, stage=0.8, tint=0.5,
+            smooth=b.detail)
+    if b.detail:
+        for zz in (0.1, 0.42):  # the hoops
+            OB.band(b, t(bx), t(by), t(zs + zz), [(t(0.262), 0), (t(0.275), t(0.01)), (t(0.275), t(0.04)), (t(0.262), t(0.05))],
+                    "bronze", sides=sides, stage=0.81, tint=0.3)
+    pa = (bx + 0.29, by - 0.05, zs + 0.3)
+    pb = PIPE_END
+    n = 12
+    for k in range(n):  # its collision: a box round each short length of it
+        q0 = [pa[i] + (pb[i] - pa[i]) * k / n for i in range(3)]
+        q1 = [pa[i] + (pb[i] - pa[i]) * (k + 1) / n for i in range(3)]
+        b.prop("boiler pipe", t(min(q0[0], q1[0])), t(min(q0[1], q1[1]) - 0.035), t(q0[2] - 0.035), t(max(q0[0], q1[0])),
+               t(max(q0[1], q1[1]) + 0.035), t(q0[2] + 0.035))
+    b.tube_path(_T([(bx + 0.2, pa[1], pa[2]), pb]), t(0.03), "bronze", sides=8 if b.detail else 4, stage=0.82, tint=0.45)
+    # The chimney: a terracotta pipe on the slab at the back corner, a cap over its mouth.
+    px, py = CHIMNEY
+    ztop = CHIMNEY_TOP
     b.solid("chimney", t(px - 0.14), t(py - 0.14), t(PAVE + h), t(px + 0.14), t(py + 0.14), t(ztop + 0.12))
-    b.lathe(t(px), t(py), t(PAVE + h), [(t(0.13), 0), (t(0.13), t(0.08)), (t(0.1), t(0.12)), (t(0.1), t(1.25)), (t(0.07), t(1.25)),
-                                        (t(0.07), t(0.2)), (t(0.0), t(0.2))], "roof_tile", sides=14 if b.detail else 6, stage=0.6,
-            tint=0.5)
+    b.lathe(t(px), t(py), t(PAVE + h), [(t(0.13), 0), (t(0.13), t(0.08)), (t(0.1), t(0.12)), (t(0.1), t(ztop - PAVE - h)),
+                                        (t(0.07), t(ztop - PAVE - h)), (t(0.07), t(0.2)), (t(0.0), t(0.2))], "roof_tile",
+            sides=14 if b.detail else 6, stage=0.6, tint=0.5)
     for k in range(4):  # the cap on four little posts
         a = math.pi / 4 + k * math.pi / 2
         b.box(t(px + 0.07 * math.cos(a) - 0.015), t(py + 0.07 * math.sin(a) - 0.015), t(ztop), t(0.03), t(0.03), t(0.07), "roof_tile",
@@ -314,7 +358,6 @@ def furnace(b, rng):
     b.lathe(t(px), t(py), t(ztop + 0.07), [(t(0.16), 0), (t(0.0), t(0.05))], "roof_tile", sides=14 if b.detail else 6, stage=0.62,
             tint=0.55)
     if b.detail:  # pale wood smoke over the chimney (groups 1-6 of the work loop): the shader thins it as it rises
-        import bo_sculpt as K
         for k in range(SMOKE_PUFFS):
             b.loop = 1 + k
             K.blob(b, (px, py, ztop + 0.38), (1, 0, 0), (0, 0, 1), (0, 1, 0),
@@ -493,6 +536,20 @@ def shell(b, rng):
         for j in range(nf):
             q = [grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]]
             faces += b.poly(_T(q), "orichalc", stage=0.92, tint=0.6)
+    th = 0.014  # its back (owner 2026-12-05: "Muszla od tyłu jest przezroczysta"): the same face 14 mm behind, turned
+    back = [[(p[0], p[1] - th, p[2]) for p in col] for col in grid]
+    for i in range(na):
+        for j in range(nf):
+            q = [back[i][j], back[i][j + 1], back[i + 1][j + 1], back[i + 1][j]]
+            faces += b.poly(_T(q), "orichalc", stage=0.92, tint=0.5)
+    for i, s_ in ((0, 1), (na, -1)):  # its two straight edges closed
+        for j in range(nf):
+            q = [grid[i][j], grid[i][j + 1], back[i][j + 1], back[i][j]]
+            faces += b.poly(_T(q if s_ > 0 else list(reversed(q))), "orichalc", stage=0.92, tint=0.6)
+    if not b.detail:  # the far view: its rim closed too (the close view's rim tube covers it)
+        for i in range(na):
+            q = [grid[i][nf], grid[i + 1][nf], back[i + 1][nf], back[i][nf]]
+            faces += b.poly(_T(q), "orichalc", stage=0.92, tint=0.6)
     b.two_sided.update(faces)
     if b.detail:  # the rim, rolled
         b.tube_path(_T([grid[i][nf] for i in range(na + 1)]), t(0.014), "orichalc", sides=6, stage=0.92, tint=0.7)
@@ -585,8 +642,9 @@ def smoke_loop(b):
     if not b.detail:
         return
     from mathutils import Matrix, Vector
-    px, py = (FURNACE[0] + FURNACE[2]) / 2, FURNACE[1] + 0.3
+    px, py = CHIMNEY
     z = CHIMNEY_TOP + 0.38
+    fx, fy = (FURNACE[0] + FURNACE[2]) / 2, FURNACE[3] - 0.6
 
     def pose(time):
         tt = time % PERIOD
@@ -597,6 +655,11 @@ def smoke_loop(b):
             p = Vector((t(px), -t(py), t(z)))
             about = Matrix.Translation(p) @ Matrix.Diagonal((grow, grow, grow, 1.0)) @ Matrix.Translation(-p)
             out[1 + k] = Matrix.Translation(Vector((t(0.5 * u * u), 0.0, t(2.2 * u)))) @ about
+        for grp, k in ((7, 9), (8, 13)):  # the flames flicker by turns, licking up and falling back
+            c = 0.5 + 0.5 * math.sin(2 * math.pi * k * tt / PERIOD + grp)
+            p = Vector((t(fx), -t(fy), t(PAVE + 0.18)))
+            out[grp] = Matrix.Translation(p) @ Matrix.Diagonal((0.92 + 0.12 * c, 0.92 + 0.12 * c, 0.75 + 0.5 * c, 1.0)) @ \
+                Matrix.Translation(-p)
         return out
     b.loop_anim = (PERIOD, pose)
-    b.loop_allow = ()
+    b.loop_allow = ("fire",)

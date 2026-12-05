@@ -767,3 +767,7 @@ Właściciel: „Ok następny budynek”, wybór „Łaźnie (Rekomendacja)”. 
 ### 2026-12-05: Łaźnie w stylu obserwatorium, jasny dym, delfin
 
 Właściciel: „Tak, ma iść dym, jaśniejszy”, „Delfinią”, „Popraw budynek łaźni - pójdź bardziej w styl okrągłego budynku z dachem jak w obserwatorium”. Rotunda pod kopułą zastąpiona okrągłą budowlą jak obserwatorium: stopnie, kolumnada, pierścieniowy dach z turkusowej dachówki, bęben z oknami nad nim i stożkowy dach z latarnią. Z komina pieca idzie jasny dym w pętli (nowy materiał `light_smoke`, w shaderze jak `smoke`). W historii z muszlą woda płynie z pyska delfina z brązu. STYL-BUDOWLI rozdz. 68.
+
+### 2026-12-05: Łaźnie, piec połączony z budowlą, ogień, muszla
+
+Właściciel: „Muszla od tyłu jest przezroczysta, popraw”, „Piecyk stoi całkowicie obok budowli i po prostu pali drewno - jaki jest zamysł? Powinien być połączony z budowlą?”, „Popraw ognie w piecu jeśli zostaje bo narazie to jedna warstewka ognistych języków”. Piec zostaje jako praefurnium dosunięte do stopni: kanał pod posadzkę (ogrzewanie podłogi), kocioł z brązu na piecu i rura do sali (ciepła woda). Ogień: żar, trzy polana i trzy rzędy migoczących płomieni. Muszla ma grubość i tylną ściankę. STYL-BUDOWLI rozdz. 68 pkt 5 i 8.
