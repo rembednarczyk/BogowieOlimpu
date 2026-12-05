@@ -478,6 +478,78 @@
   "license": "własny (R-017)",
   "note": "łaźnie (Atlantyda, ozdoba 4 × 4): działka wyłożona nieregularnymi płytami; z tyłu okrągła sala z niebiesko-szarych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią, okrągłymi okienkami i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal i obramienie z orichalku pod kopułą; na zachód od niej piec z cegły z ogniem w palenisku i terakotowym kominem, drwa przed nim; z przodu basen pod gołym niebem z kamienia pod marmurowym obramieniem, na dnie pod wodą trzy pierścienie Atlantydy, woda z muszli z orichalku na marmurowym słupku; cyprysy w donicach w tylnych narożnikach, laur i kwiaty w donicach; historia: kąpiący się: ręczniki na sznurze między dwoma słupkami, marmurowa ława ze złożonymi ręcznikami, kosz gąbek, flaszka oliwy i strigile"
  },
+ "bench_cypress.glb": {
+  "building": "bench",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ławka 1 × 1: marmurowa ława z oparciem i lwimi łapami na bruku, zieleń za nią; historia: z cyprysami: ława, za nią dwa cyprysy"
+ },
+ "bench_cypress_lod1.glb": {
+  "building": "bench",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ławka 1 × 1: marmurowa ława z oparciem i lwimi łapami na bruku, zieleń za nią; historia: z cyprysami: ława, za nią dwa cyprysy"
+ },
+ "bench_laurel.glb": {
+  "building": "bench",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ławka 1 × 1: marmurowa ława z oparciem i lwimi łapami na bruku, zieleń za nią; historia: pod drzewem: marmurowa ława w cieniu korony drzewa oliwnego"
+ },
+ "bench_laurel_lod1.glb": {
+  "building": "bench",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ławka 1 × 1: marmurowa ława z oparciem i lwimi łapami na bruku, zieleń za nią; historia: pod drzewem: marmurowa ława w cieniu korony drzewa oliwnego"
+ },
+ "bench_pots.glb": {
+  "building": "bench",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ławka 1 × 1: marmurowa ława z oparciem i lwimi łapami na bruku, zieleń za nią; historia: z donicami: ława, po bokach dwie amfory i donica z kwiatami"
+ },
+ "bench_pots_lod1.glb": {
+  "building": "bench",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ławka 1 × 1: marmurowa ława z oparciem i lwimi łapami na bruku, zieleń za nią; historia: z donicami: ława, po bokach dwie amfory i donica z kwiatami"
+ },
  "bibliotheke.glb": {
   "building": "bibliotheke",
   "footprint": [
@@ -1899,6 +1971,78 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, kolegium: sala z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami jońskimi między antami, belka z meandrem; na dziedzińcu kamienna eksedra z marmurowym siedziskiem i taca z piaskiem na kozłach, w której brązowy cyrkiel kreśli okrąg w pętli pracy; cyprys i laury w donicach; historia: zwoje: marmurowa ława z trzema okrągłymi skrzynkami zwojów papirusu i rozwiniętym zwojem"
+ },
+ "column_corinthian.glb": {
+  "building": "column",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kolumna ozdobna 1 × 1: marmurowe stopnie na bruku, cokół z meandrem, kolumna z marmuru i ofiara na szczycie, donice w narożnikach; historia: koryncka: głowica z liśćmi akantu, na szczycie złocona szyszka"
+ },
+ "column_corinthian_lod1.glb": {
+  "building": "column",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kolumna ozdobna 1 × 1: marmurowe stopnie na bruku, cokół z meandrem, kolumna z marmuru i ofiara na szczycie, donice w narożnikach; historia: koryncka: głowica z liśćmi akantu, na szczycie złocona szyszka"
+ },
+ "column_doric.glb": {
+  "building": "column",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kolumna ozdobna 1 × 1: marmurowe stopnie na bruku, cokół z meandrem, kolumna z marmuru i ofiara na szczycie, donice w narożnikach; historia: dorycka: kolumna z kanelurami i echinusem, na szczycie brązowa sowa"
+ },
+ "column_doric_lod1.glb": {
+  "building": "column",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kolumna ozdobna 1 × 1: marmurowe stopnie na bruku, cokół z meandrem, kolumna z marmuru i ofiara na szczycie, donice w narożnikach; historia: dorycka: kolumna z kanelurami i echinusem, na szczycie brązowa sowa"
+ },
+ "column_ionic.glb": {
+  "building": "column",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kolumna ozdobna 1 × 1: marmurowe stopnie na bruku, cokół z meandrem, kolumna z marmuru i ofiara na szczycie, donice w narożnikach; historia: jońska: kolumna z wolutami, na szczycie marmurowa urna"
+ },
+ "column_ionic_lod1.glb": {
+  "building": "column",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kolumna ozdobna 1 × 1: marmurowe stopnie na bruku, cokół z meandrem, kolumna z marmuru i ofiara na szczycie, donice w narożnikach; historia: jońska: kolumna z wolutami, na szczycie marmurowa urna"
  },
  "common_agora.glb": {
   "building": "common_agora",
@@ -3651,6 +3795,78 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem, dwuskrzydłowa brama dla konia w balustradzie przed stajnią; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
  },
+ "fish_pond_bridge.glb": {
+  "building": "fish_pond",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "staw z rybami 4 × 4: woda o falistym brzegu w obrzeżu z kamieni, ryby pod taflą, trzciny, cyprysy i ława; historia: mostek: drewniany łukowy mostek nad przewężeniem stawu"
+ },
+ "fish_pond_bridge_lod1.glb": {
+  "building": "fish_pond",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "staw z rybami 4 × 4: woda o falistym brzegu w obrzeżu z kamieni, ryby pod taflą, trzciny, cyprysy i ława; historia: mostek: drewniany łukowy mostek nad przewężeniem stawu"
+ },
+ "fish_pond_island.glb": {
+  "building": "fish_pond",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "staw z rybami 4 × 4: woda o falistym brzegu w obrzeżu z kamieni, ryby pod taflą, trzciny, cyprysy i ława; historia: wyspa: kamienna wysepka z drzewem oliwnym pośrodku stawu"
+ },
+ "fish_pond_island_lod1.glb": {
+  "building": "fish_pond",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "staw z rybami 4 × 4: woda o falistym brzegu w obrzeżu z kamieni, ryby pod taflą, trzciny, cyprysy i ława; historia: wyspa: kamienna wysepka z drzewem oliwnym pośrodku stawu"
+ },
+ "fish_pond_lilies.glb": {
+  "building": "fish_pond",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "staw z rybami 4 × 4: woda o falistym brzegu w obrzeżu z kamieni, ryby pod taflą, trzciny, cyprysy i ława; historia: lilie wodne: liście i kwiaty grzybieni na tafli"
+ },
+ "fish_pond_lilies_lod1.glb": {
+  "building": "fish_pond",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "staw z rybami 4 × 4: woda o falistym brzegu w obrzeżu z kamieni, ryby pod taflą, trzciny, cyprysy i ława; historia: lilie wodne: liście i kwiaty grzybieni na tafli"
+ },
  "fishery.glb": {
   "building": "fishery",
   "footprint": [
@@ -3933,6 +4149,78 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, stoisko (fleece); historia: kupiec z daleka: dywany zawieszone z tyłu, proporzec na tyczce"
+ },
+ "flower_garden_cypress.glb": {
+  "building": "flower_garden",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ogród kwiatowy 2 × 2: cztery rabaty kwiatów w obrzeżu z kamieni, bukszpan w narożnikach, ścieżki z bruku; historia: z cyprysem: rabaty żółci i czerwieni, pośrodku strzyżony cyprys w donicy"
+ },
+ "flower_garden_cypress_lod1.glb": {
+  "building": "flower_garden",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ogród kwiatowy 2 × 2: cztery rabaty kwiatów w obrzeżu z kamieni, bukszpan w narożnikach, ścieżki z bruku; historia: z cyprysem: rabaty żółci i czerwieni, pośrodku strzyżony cyprys w donicy"
+ },
+ "flower_garden_urn.glb": {
+  "building": "flower_garden",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ogród kwiatowy 2 × 2: cztery rabaty kwiatów w obrzeżu z kamieni, bukszpan w narożnikach, ścieżki z bruku; historia: z urną: cztery rabaty czerwieni i bieli, pośrodku marmurowa urna"
+ },
+ "flower_garden_urn_lod1.glb": {
+  "building": "flower_garden",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ogród kwiatowy 2 × 2: cztery rabaty kwiatów w obrzeżu z kamieni, bukszpan w narożnikach, ścieżki z bruku; historia: z urną: cztery rabaty czerwieni i bieli, pośrodku marmurowa urna"
+ },
+ "flower_garden_well.glb": {
+  "building": "flower_garden",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ogród kwiatowy 2 × 2: cztery rabaty kwiatów w obrzeżu z kamieni, bukszpan w narożnikach, ścieżki z bruku; historia: ze studnią: rabaty bieli i żółci, pośrodku marmurowa cembrowina z brązowym wiadrem"
+ },
+ "flower_garden_well_lod1.glb": {
+  "building": "flower_garden",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ogród kwiatowy 2 × 2: cztery rabaty kwiatów w obrzeżu z kamieni, bukszpan w narożnikach, ścieżki z bruku; historia: ze studnią: rabaty bieli i żółci, pośrodku marmurowa cembrowina z brązowym wiadrem"
  },
  "food_vendor_stall_family.glb": {
   "building": "food_vendor_stall",
@@ -4657,6 +4945,78 @@
   "license": "własny (R-017)",
   "note": "brama 5 × 3: dwie wieże z ciosów po bokach drogi pod dachami dwuspadowymi, przejazd pod łukiem z klinów z marmurowym zwornikiem i sklepieniem, chodnik z przedpiersiami nad nim, otwarte dębowe skrzydła okute żelazem; historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
  },
+ "gazebo_ivy.glb": {
+  "building": "gazebo",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "altana 2 × 2: stylobat z dwoma stopniami, cztery kolumny doryckie, belki pergoli pod rośliną, ławy pod nią; historia: bluszcz: gęsty bluszcz z białymi kwiatami powoju"
+ },
+ "gazebo_ivy_lod1.glb": {
+  "building": "gazebo",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "altana 2 × 2: stylobat z dwoma stopniami, cztery kolumny doryckie, belki pergoli pod rośliną, ławy pod nią; historia: bluszcz: gęsty bluszcz z białymi kwiatami powoju"
+ },
+ "gazebo_roses.glb": {
+  "building": "gazebo",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "altana 2 × 2: stylobat z dwoma stopniami, cztery kolumny doryckie, belki pergoli pod rośliną, ławy pod nią; historia: róże: pnące czerwone róże na belkach"
+ },
+ "gazebo_roses_lod1.glb": {
+  "building": "gazebo",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "altana 2 × 2: stylobat z dwoma stopniami, cztery kolumny doryckie, belki pergoli pod rośliną, ławy pod nią; historia: róże: pnące czerwone róże na belkach"
+ },
+ "gazebo_vine.glb": {
+  "building": "gazebo",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "altana 2 × 2: stylobat z dwoma stopniami, cztery kolumny doryckie, belki pergoli pod rośliną, ławy pod nią; historia: winorośl: liście i kiście winogron na belkach"
+ },
+ "gazebo_vine_lod1.glb": {
+  "building": "gazebo",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "altana 2 × 2: stylobat z dwoma stopniami, cztery kolumny doryckie, belki pergoli pod rośliną, ławy pod nią; historia: winorośl: liście i kiście winogron na belkach"
+ },
  "goat.glb": {
   "building": "goat",
   "footprint": [
@@ -5185,6 +5545,78 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, gimnazjon: okrągła arena z rozluźnionego piasku grabionego w kręgi w kamiennym krawężniku z kilofem; od północy eksedra w półpierścieniu: łukowa ściana z niebieskoszarych ciosów z pilastrami, marmurowa ława, sześć kolumn doryckich pod łukową belką z tryglifami, dach z łupkowej dachówki; drewniana rama z workiem treningowym ze skóry, który w pętli pracy waha się jak wahadło tłumione (okres 2 s); cyprys, laury w donicach, bluszcz"
+ },
+ "hedge_maze_cypress.glb": {
+  "building": "hedge_maze",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "labirynt 3 × 3: strzyżony bukszpan w trzech pierścieniach z przejściami, ścieżki z piasku, wejście od południa; historia: wysoki cyprys pośrodku labiryntu"
+ },
+ "hedge_maze_cypress_lod1.glb": {
+  "building": "hedge_maze",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "labirynt 3 × 3: strzyżony bukszpan w trzech pierścieniach z przejściami, ścieżki z piasku, wejście od południa; historia: wysoki cyprys pośrodku labiryntu"
+ },
+ "hedge_maze_herm.glb": {
+  "building": "hedge_maze",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "labirynt 3 × 3: strzyżony bukszpan w trzech pierścieniach z przejściami, ścieżki z piasku, wejście od południa; historia: herma pośrodku labiryntu"
+ },
+ "hedge_maze_herm_lod1.glb": {
+  "building": "hedge_maze",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "labirynt 3 × 3: strzyżony bukszpan w trzech pierścieniach z przejściami, ścieżki z piasku, wejście od południa; historia: herma pośrodku labiryntu"
+ },
+ "hedge_maze_urn.glb": {
+  "building": "hedge_maze",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "labirynt 3 × 3: strzyżony bukszpan w trzech pierścieniach z przejściami, ścieżki z piasku, wejście od południa; historia: marmurowa urna z kwiatami pośrodku labiryntu"
+ },
+ "hedge_maze_urn_lod1.glb": {
+  "building": "hedge_maze",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "labirynt 3 × 3: strzyżony bukszpan w trzech pierścieniach z przejściami, ścieżki z piasku, wejście od południa; historia: marmurowa urna z kwiatami pośrodku labiryntu"
  },
  "hippodrome_corner.glb": {
   "building": "hippodrome",
@@ -7645,6 +8077,78 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, pałac: sala z niebiesko-szarych ciosów na podium z trzech stopni, olbrzymi portyk jońskich kolumn pod frontonem z błękitnym polem i dachem ze złotej dachówki, dwa pawilony z własnymi frontonami, loggie z tarasem i balustradą, złocone akroteria; dziedziniec z rozetą z barwnych kamieni, cztery maszty z proporcami powiewającymi w pętli pracy, latarnie ze złoconymi kulami, cyprysy"
+ },
+ "park_cypress.glb": {
+  "building": "park",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "park 1 × 1: trawnik w krawężniku z kamieni, drzewo albo krzewy, kępy kwiatów; historia: cyprysowy: dwa cyprysy z tyłu, rozmaryn z przodu"
+ },
+ "park_cypress_lod1.glb": {
+  "building": "park",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "park 1 × 1: trawnik w krawężniku z kamieni, drzewo albo krzewy, kępy kwiatów; historia: cyprysowy: dwa cyprysy z tyłu, rozmaryn z przodu"
+ },
+ "park_oleander.glb": {
+  "building": "park",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "park 1 × 1: trawnik w krawężniku z kamieni, drzewo albo krzewy, kępy kwiatów; historia: oleandrowy: kwitnący oleander i mirty wokół marmurowej hermy"
+ },
+ "park_oleander_lod1.glb": {
+  "building": "park",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "park 1 × 1: trawnik w krawężniku z kamieni, drzewo albo krzewy, kępy kwiatów; historia: oleandrowy: kwitnący oleander i mirty wokół marmurowej hermy"
+ },
+ "park_olive.glb": {
+  "building": "park",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "park 1 × 1: trawnik w krawężniku z kamieni, drzewo albo krzewy, kępy kwiatów; historia: oliwny: stare drzewo oliwne na trawniku, bukszpan i kwiaty"
+ },
+ "park_olive_lod1.glb": {
+  "building": "park",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "park 1 × 1: trawnik w krawężniku z kamieni, drzewo albo krzewy, kępy kwiatów; historia: oliwny: stare drzewo oliwne na trawniku, bukszpan i kwiaty"
  },
  "pier.glb": {
   "building": "pier",

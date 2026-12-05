@@ -66,7 +66,7 @@ func _init() -> void:
 # The showcases of models stand on the demo's far shore (tools/make_demo.py: rows 60-99 south of the strait, open
 # meadow), off the city and off the water (owner, 2026-11-29): each view lays them out as before, in rows
 # 28-57, and they are moved this far with the camera; `at=` is given in those same coordinates.
-const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 68]
+const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 68, 69]
 const SHOWCASE_SHIFT := Vector3(8, 0, 33)  # 8 tiles off the map's west edge
 
 func _process(_delta: float) -> bool:
@@ -607,6 +607,30 @@ func _build_view() -> void:
 		if zoom == 0.0:
 			node.cam_target = Vector3(9.5, 0, 37.0)
 			node.cam.size = 22.0
+			node._place_camera()
+	elif build_view == 69:  # Greek decorations (tools/blender/bo_aesthetics.py, docs/STYL-BUDOWLI.md ch. 70): a row per
+		# building, its three stories and the first one's far view; the pond's water moving
+		node.ui.visible = false
+		var drows := [["column", 1, ["doric", "ionic", "corinthian"]], ["park", 1, ["olive", "cypress", "oleander"]],
+			["bench", 1, ["laurel", "cypress", "pots"]], ["flower_garden", 2, ["urn", "cypress", "well"]],
+			["gazebo", 2, ["vine", "roses", "ivy"]], ["hedge_maze", 3, ["herm", "cypress", "urn"]],
+			["fish_pond", 4, ["lilies", "bridge", "island"]]]
+		var dz := 29.0
+		for r in drows:
+			var size: int = r[1]
+			for i in 4:
+				var story: String = r[2][min(i, 2)]
+				var dname: String = r[0] + "_" + story + ("_lod1" if i == 3 else "")
+				var dm := MeshInstance3D.new()
+				dm.mesh = node._model(dname)
+				dm.material_override = node._model_material(r[0] + "_" + story)
+				dm.position = Vector3(1 + i * (size + 1.0), 0, dz)
+				node.add_child(dm)
+				node._set_look(dm, {"age_days": 40, "type": r[0], "workers": 0})
+			dz += size + 1.0
+		if zoom == 0.0:
+			node.cam_target = Vector3(9.0, 0, 40.0)
+			node.cam.size = 19.0
 			node._place_camera()
 	elif build_view == 67:  # baths (tools/blender/bo_baths.py, docs/STYL-BUDOWLI.md ch. 68): the three stories with their
 		# water running, their far views

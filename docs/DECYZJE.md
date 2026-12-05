@@ -783,3 +783,7 @@ Właściciel: „Chyba brakuje jeszcze bramy z Atlantydy?”. Brama ma teraz wer
 ### 2026-12-05: Wejście na mury
 
 Właściciel: „Którędy wchodzi się na mury?”, potem „Robimy 1 i 2”. Wieża ma drzwi na parterze od południa modelu i gra obraca ją drzwiami do najbliższej drogi (`DOOR_TO_ROAD`); na każdym boku drzwi na chodnik muru. Wieża urosła do 8 m (pas między kondygnacjami na 6 m, nad drzwiami na chodnik). Brama ma drzwi z przejazdu do obu wież i drzwi na chodnik nad przejazdem i na dochodzące mury. Schodów przy murze nie ma: na mur wchodzi się z wież i bram, jak wartownicy w mechanice (Z:146). Patrol po murach w rdzeniu to luka L-136 (patrol po murach), poza tą zmianą (STYL-BUDOWLI rozdz. 69 pkt 3a).
+
+### 2026-12-05: Ozdoby greckie, partia 1
+
+Właściciel: „Ok teraz budynki ozdobne”. Pierwsza partia: siedem ozdób greckich bez modeli (kolumna, park, ławka, ogród kwiatowy, altana, labirynt, staw z rybami) w nowym module `tools/blender/bo_aesthetics.py`, każda w trzech historiach z widokiem z daleka, bez ruiny i bez pętli pracy (STYL-BUDOWLI rozdz. 70). Kolumna dostaje trzy porządki jako historie (dorycka z sową, jońska z urną, koryncka ze złoconą szyszką), zgodnie z `docs/ASSETY.md` („3 porządki kolumn”). Altana ma pergolę z rośliną zamiast dachu (rozdz. 2: ozdoby bez dachu). Woda stawu porusza się bez pracowników (`ALWAYS_WORKING`). Następne partie: aleja i bulwar (kafelki ozdobne między drogą), pomnik pamiątkowy, ozdoby Atlantydy.

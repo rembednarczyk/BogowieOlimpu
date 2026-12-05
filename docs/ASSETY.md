@@ -159,7 +159,7 @@ Części ruchome sterowane `working` (kanał A): obserwatorium atlantydzkie obra
 | Wieża, brama (2 orientacje), wieża atlantydzka z orichalkiem | zrobione 2026-12-05: `tower_<historia>`, `tower_atlantean_<historia>` (turkusowy dach, syfony ognia z orichalku), `gatehouse_<historia>` (dwie wieże, przejazd pod łukiem, otwarte skrzydła; obrót według orientacji), `gatehouse_atlantean_<historia>` (turkusowe dachy, łuk z marmuru i turkusowego kamienia, zwornik i okucia z orichalku), po 3 historie, rozdz. 69 |
 | Blokada drogi | zrobione 2026-11-29: `roadblock_<historia>` (szlaban, kozły; herma usunięta 2026-11-29), z bliska i z daleka, obrót w poprzek drogi (`docs/STYL-BUDOWLI.md` rozdz. 17) |
 | Sztandary kompanii | drzewce, flagi, zwieńczenia (grecki, atlantydzki) |
-| Ozdoby greckie | park (3 rozmiary), ławka, ogród, altana, labirynt, staw z rybami, 3 porządki kolumn + łuk łączący, aleja i bulwar (zestawy elementów), 9 pomników pamiątkowych |
+| Ozdoby greckie | park (3 rozmiary), ławka, ogród, altana, labirynt, staw z rybami, 3 porządki kolumn + łuk łączący, aleja i bulwar (zestawy elementów), 9 pomników pamiątkowych; zrobione 2026-12-05 (`tools/blender/bo_aesthetics.py`, STYL-BUDOWLI rozdz. 70): kolumna w 3 porządkach, park, ławka, ogród kwiatowy, altana, labirynt, staw z rybami, każde w 3 historiach; zostają aleja, bulwar, łuk łączący i pomnik pamiątkowy |
 | Ozdoby atlantydzkie | 12: park wodny (8 wariantów), poidełko, 2 obeliski, ogród z muszli, zegar słoneczny, delfiny, planetarium, źródło, ogród topiarny, łaźnie (zrobione 2026-12-05: `baths_<historia>`, `tools/blender/bo_baths.py`, okrągła budowla z kolumnadą i dwoma dachami jak obserwatorium, piec z jasnym dymem, basen, 3 historie, rozdz. 68), krąg kamienny |
 
 ### Sanktuaria, herosi, piramidy

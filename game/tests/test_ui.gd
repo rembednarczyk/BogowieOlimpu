@@ -828,6 +828,19 @@ func _process(_d: float) -> bool:
 	game._set_look(bath_mi, {"age_days": 10, "type": "baths", "workers": 0})
 	check(bath_mi.get_instance_shader_parameter("working") == 1.0, "the baths' water runs with no workers")
 	bath_mi.queue_free()
+	# The Greek decorations (ch. 70): three stories each, every one with its far view and no ruin (no risk of fire
+	# or of falling); the fish pond's water moves with no workers.
+	var decor := {"column": ["doric", "ionic", "corinthian"], "park": ["olive", "cypress", "oleander"],
+		"bench": ["laurel", "cypress", "pots"], "flower_garden": ["urn", "cypress", "well"], "gazebo": ["vine", "roses", "ivy"],
+		"hedge_maze": ["herm", "cypress", "urn"], "fish_pond": ["lilies", "bridge", "island"]}
+	for dtype in decor:
+		check(game.BUILDING_STORIES[dtype] == decor[dtype], "the decoration's three stories: " + dtype)
+		for story in decor[dtype]:
+			var dname: String = dtype + "_" + story
+			check(game._model(dname) != null and game._model(dname + "_lod1") != null and game._model(dname + "_ruin") == null,
+				"decoration model and far view, no ruin: " + dname)
+		check(game._model_name(dtype, 0, 7).begins_with(dtype + "_"), "a decoration takes a story's model: " + dtype)
+	check("fish_pond" in game.ALWAYS_WORKING and not "park" in game.ALWAYS_WORKING, "the pond's water moves; a park has none")
 	# Walls, towers, gates (ch. 69): a wall's piece and turn by its neighbours (N E S W), a turn by k quarters taking
 	# the model's direction d to d - k; every piece and story has its model and far view, no ruin; Atlantis's tower;
 	# the gate a quarter turn when 3x5.
