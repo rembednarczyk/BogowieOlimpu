@@ -1424,7 +1424,11 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"chariot_factory": ["prize", "wheels", "yokes"], "trireme_wharf": ["anchors", "altar", "sail"], "frigate_wharf": ["beacon", "shrine", "figurehead"], "palace": ["founder", "city", "patron"],
 	"tax_office": ["abacus", "boards", "plouton"], "pier": ["hermes", "amphorae", "measures"],
 	"trading_post": ["horse", "rugs", "kerykeion"], "college": ["athena", "scrolls", "klepsydra"], "podium": ["olive", "teacher", "tripod"], "gymnasium": ["loutron", "discus", "oil"], "drama_school": ["dionysus", "masks", "choregic"], "theater": ["dionysus", "masks", "mechane"], "stadium": ["apollo", "prizes", "judges"], "bibliotheke": ["scribe", "papyrus", "map"], "university": ["dioptra", "collection", "herbs"], "laboratory": ["screw", "clock", "organ"], "inventors_workshop": ["pump", "automaton", "hodometer"], "museum": ["ketos", "vases"],
+	"baths": ["labrum", "shell", "towels"],
 	"cattle": ["brown", "black", "fawn"]}  # cattle: a cow's coat by its id; the bull its own model (_model_name)
+# Buildings with no workers whose moving parts run while they stand: the palace's pennants fly while the city lives
+# (STYL-BUDOWLI ch. 49), the baths' water runs (ch. 68).
+const ALWAYS_WORKING := ["palace", "baths"]
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
 
@@ -1521,8 +1525,7 @@ func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 	var burning: int = b.get("burning_days", 0)
 	var phase := 0.0 if burning == 0 else (1.0 if burning > 21 else (2.0 if burning > 10 else 3.0))  # 32 days a fire
 	mi.set_instance_shader_parameter("fire", phase)
-	mi.set_instance_shader_parameter("working", 1.0 if b.get("workers", 0) > 0 or b.get("type", "") == "palace" else 0.0)  # the palace has no
-	# workers: its pennants fly while the city lives (STYL-BUDOWLI ch. 49)
+	mi.set_instance_shader_parameter("working", 1.0 if b.get("workers", 0) > 0 or b.get("type", "") in ALWAYS_WORKING else 0.0)
 	var held := 15  # not a house: every prop shows
 	if b.has("house_goods"):  # food, fleece, olive oil, wine, armour, horses (data.h HouseGood): the props it holds
 		held = 0

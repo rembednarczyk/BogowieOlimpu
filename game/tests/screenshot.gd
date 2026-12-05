@@ -556,6 +556,23 @@ func _build_view() -> void:
 			node.cam_target = Vector3(13.0, 0, 40.0)
 			node.cam.size = 22.0
 			node._place_camera()
+	elif build_view == 67:  # baths (tools/blender/bo_baths.py, docs/STYL-BUDOWLI.md ch. 68): the three stories with their
+		# water running, their far views
+		node.ui.visible = false
+		var bstories := ["labrum", "shell", "towels"]
+		for i in bstories.size():
+			for row in 2:
+				var bname: String = "baths_" + bstories[i] + ["", "_lod1"][row]
+				var bm := MeshInstance3D.new()
+				bm.mesh = node._model(bname)
+				bm.material_override = node._model_material("baths_" + bstories[i])
+				bm.position = Vector3(1 + i * 5, 0, 31 + row * 5)
+				node.add_child(bm)
+				node._set_look(bm, {"age_days": 40, "type": "baths", "workers": 0})
+		if zoom == 0.0:
+			node.cam_target = Vector3(8.0, 0, 35.0)
+			node.cam.size = 16.0
+			node._place_camera()
 	elif build_view == 64:  # museums (tools/blender/bo_museum.py, docs/STYL-BUDOWLI.md ch. 65): the two stories with the
 		# dial at two moments of its turn, their far views and ruins
 		node.ui.visible = false

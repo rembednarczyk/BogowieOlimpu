@@ -815,6 +815,19 @@ func _process(_d: float) -> bool:
 			"museum model, far view and ruin: " + muname)
 		check(game._model_material(muname).get_shader_parameter("loop_len") == 288, "the dial turns in 288 frames: " + muname)
 	check("museum" in game.DOOR_TO_ROAD, "the museum's door looks at the road")
+	# The baths (ch. 68): three stories, each with its far view, no ruin (no risk of fire or of falling); no workers, the
+	# water runs while they stand.
+	check(game.BUILDING_STORIES["baths"] == ["labrum", "shell", "towels"], "the baths' three stories")
+	for story in game.BUILDING_STORIES["baths"]:
+		var baname: String = "baths_" + story
+		check(game._model(baname) != null and game._model(baname + "_lod1") != null and game._model(baname + "_ruin") == null,
+			"baths model and far view, no ruin: " + baname)
+	var bath_mi := MeshInstance3D.new()
+	bath_mi.mesh = game._model("baths_labrum")
+	game.add_child(bath_mi)
+	game._set_look(bath_mi, {"age_days": 10, "type": "baths", "workers": 0})
+	check(bath_mi.get_instance_shader_parameter("working") == 1.0, "the baths' water runs with no workers")
+	bath_mi.queue_free()
 	# The elite house (ch. 67): the vacant plot, four levels with three stories each, their far views and ruins; the
 	# model by the core's level (0-3), population and abandonment.
 	check(game._model("elite_housing_0") != null and game._model("elite_housing_0_lod1") != null, "the elite house's vacant plot")

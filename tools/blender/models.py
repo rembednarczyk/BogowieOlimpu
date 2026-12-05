@@ -1764,6 +1764,18 @@ for _story, _note in _MU.STORIES.items():
     MODELS["museum_" + _story] = ((lambda b, rng, story=_story: museum(b, rng, story)),
                                   "museum", MODELS["museum"][2] + "; historia: " + _note)
 
+import bo_baths as _BA
+
+
+@model("baths", "baths", "łaźnie (Atlantyda, ozdoba 4 × 4): działka wyłożona nieregularnymi płytami; z tyłu okrągła sala z niebiesko-szarych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią, okrągłymi okienkami i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal i obramienie z orichalku pod kopułą; na zachód od niej piec z cegły z ogniem w palenisku i terakotowym kominem, drwa przed nim; z przodu basen pod gołym niebem z kamienia pod marmurowym obramieniem, na dnie pod wodą trzy pierścienie Atlantydy, woda z muszli z orichalku na marmurowym słupku; cyprysy w donicach w tylnych narożnikach, laur i kwiaty w donicach")
+def baths(b, rng, story=None):
+    _BA.build(b, rng, story or "labrum", _room)
+
+
+for _story, _note in _BA.STORIES.items():
+    MODELS["baths_" + _story] = ((lambda b, rng, story=_story: baths(b, rng, story)),
+                                 "baths", MODELS["baths"][2] + "; historia: " + _note)
+
 import bo_college as _CL
 
 
@@ -1953,7 +1965,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = (1, int(name.rsplit("_", 1)[1])) if building in ("water_crossing", "bridge") else A.footprint(building)  # 1 x its length
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "podium", "gymnasium", "drama_school", "theater", "stadium", "bibliotheke", "university", "laboratory", "inventors_workshop", "museum", "hippodrome", "elite_housing", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "podium", "gymnasium", "drama_school", "theater", "stadium", "bibliotheke", "university", "laboratory", "inventors_workshop", "museum", "baths", "hippodrome", "elite_housing", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             try:  # BO_KEEP_GOING=1: a violation is printed (FAIL) and the run goes on (the audit of all models)
                 A.reset()

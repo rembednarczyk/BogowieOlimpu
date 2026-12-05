@@ -759,3 +759,7 @@ Właściciel: „Ok, następny budynek”. Wybrany dom elity, najważniejszy bud
 ### 2026-12-05: Dom elity, brama dla konia i herma
 
 Właściciel: „koń w stajni nie ma jak wyjść z działki. Proponuję w murku dać drzwi do otwierania dla konia przy stajni”, „popraw połączenie szyi z popiersiem na bloku marmuru”, „wystają mu kwadraty które wyglądają jak parodia rąk. Proponuję zastąpić cały blok takim jakiego używaliśmy do ołtarzy”. Majątek (poziom 4) ma dwuskrzydłową bramę w południowej balustradzie przed przęsłem stajni. Herma stoi na cokole zbudowanym jak ołtarz (`bo_growers._altar`), szyja ze stopą wchodzi w głowę. `docs/STYL-BUDOWLI.md` rozdz. 67 pkt 6, 7 i 10.
+
+### 2026-12-05: Łaźnie
+
+Właściciel: „Ok następny budynek”, wybór „Łaźnie (Rekomendacja)”. Ozdoba Atlantydy 4×4: rotunda z kopułą z turkusowej dachówki, piec z drewnem, basen zimnej wody z muszlą, zieleń; trzy historie (labrum, muszla, kąpiący się) (`tools/blender/bo_baths.py`, STYL-BUDOWLI rozdz. 68). Woda płynie bez pracowników (`ALWAYS_WORKING` w `boot.gd`). Mechanika bez zmian.
