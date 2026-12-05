@@ -1826,13 +1826,14 @@ static func wall_pick(near: Array) -> Array:
 	return ["post", 0]
 
 # A wall's story by a run of six (ids follow the drag, so a stretch keeps its look); a tower's and a gate's by its id.
-# Atlantis's towers have their own model (blue-grey stone, turquoise roof, the fire's siphons; P:18).
+# Atlantis's towers and gates have their own models (blue-grey stone, turquoise roofs, orichalc; the tower's fire
+# siphons, P:18).
 static func fort_model(type: String, id: int, piece: String, atlantean: bool) -> String:
 	var story: String = FORT_STORIES[(_house_bits(floori(id / 6.0) if type == "wall" else id) >> 5) % FORT_STORIES.size()]
 	if type == "wall":
 		return "wall_%s_%s" % [piece, story]
-	if type == "tower" and atlantean:
-		return "tower_atlantean_" + story
+	if atlantean:  # a tower or a gate of Atlantis
+		return type + "_atlantean_" + story
 	return type + "_" + story
 
 # The gatehouse is built 5 x 3 with its road north-south through its middle (core fortifications.cpp place_gatehouse,

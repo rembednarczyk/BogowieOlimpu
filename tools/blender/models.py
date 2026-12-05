@@ -1870,6 +1870,11 @@ for _story, _note in _WA.STORIES.items():
                                      "brama 5 × 3: dwie wieże z ciosów po bokach drogi pod dachami dwuspadowymi, przejazd pod łukiem z klinów "
                                      "z marmurowym zwornikiem i sklepieniem, chodnik z przedpiersiami nad nim, otwarte dębowe skrzydła okute żelazem; "
                                      "historia: " + _note)
+    MODELS["gatehouse_atlantean_" + _story] = ((lambda b, rng, story=_story: _WA.build_gate(b, rng, story, True)), "gatehouse",
+                                               "brama Atlantydy 5 × 3: dwie wieże z niebiesko-szarych ciosów z pasem z orichalku i marmurowymi "
+                                               "gzymsami pod turkusowymi dachami z antefiksami, niebieskie okiennice, łuk przejazdu z klinów na "
+                                               "przemian z marmuru i turkusowego kamienia ze zwornikiem z orichalku, skrzydła okute orichalkiem; "
+                                               "historia: " + _note)
 import bo_elite as _EL
 
 # The elite house (STYL-BUDOWLI ch. 67): the vacant plot and four levels, each with three stories.

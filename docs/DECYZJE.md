@@ -775,3 +775,7 @@ Właściciel: „Muszla od tyłu jest przezroczysta, popraw”, „Piecyk stoi c
 ### 2026-12-05: Mur, wieża, brama
 
 Właściciel: „PR i merge. Następnie kolejny budynek”, wybór „Mur, wieża, brama (Rekomendacja)”. Mur z sześciu kawałków na płytkę 2 × 2 m (słupek, koniec, prosty, narożnik, trójnik, krzyż) w trzech historiach; gra dobiera kawałek i obrót po sąsiadach (mur, wieża, brama) i przerysowuje sąsiednie mury po każdej zmianie (`boot.gd` `wall_pick`, `_redraw_walls`). Wieża w dwóch wersjach według kultury miasta (Atlantyda: turkusowy dach i syfony ognia z orichalku). Brama z dwiema wieżami i przejazdem pod łukiem, obrót według orientacji (`gate_turn`). Historia muru według bloku sześciu kolejnych id, żeby odcinek ciągnięty jednym ruchem miał jeden wygląd [ZAŁOŻENIE]. `_restore_buildings` przekazuje teraz `rotation` (brama po wczytaniu zapisu). Mechanika bez zmian (`tools/blender/bo_walls.py`, STYL-BUDOWLI rozdz. 69).
+
+### 2026-12-05: Brama Atlantydy
+
+Właściciel: „Chyba brakuje jeszcze bramy z Atlantydy?”. Brama ma teraz wersję Atlantydy jak wieża (`gatehouse_atlantean_<historia>`): niebiesko-szare ciosy, pas z orichalku, turkusowe dachy z antefiksami, łuk z klinów marmurowych i turkusowych ze zwornikiem z orichalku (wzorzec mostu Atlantydy), skrzydła okute orichalkiem. Gra wybiera ją według kultury miasta (`fort_model`). Mechanika bez zmian (STYL-BUDOWLI rozdz. 69 pkt 5a).

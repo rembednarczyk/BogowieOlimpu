@@ -325,29 +325,37 @@ def tower(b, rng, story, atlantean=False):
     b.scaffold(height=t(TOWER_H + 2.0))
 
 
-def gatehouse(b, rng, story):
+def gatehouse(b, rng, story, atlantean=False):
     """The gate (5 x 3 tiles, 10 x 6 m): two towers either side of the road, the passage between them under a round
     arch at both faces and a vault, a walk with parapets over it; the two oak leaves, iron-shod, stand open against
-    the passage's sides. Walls join its west and east ends."""
+    the passage's sides. Walls join its west and east ends. In Atlantis (ch. 6, as its tower and bridge): blue-grey
+    stone, an orichalc band, marble cornices, turquoise roofs with antefixes, blue shutters, the arch's stones in turns
+    of marble and turquoise round an orichalc keystone, the leaves shod with orichalc."""
     W, Dp = GATE
+    part = "stone_cool" if atlantean else "stone"
+    trim = "marble" if atlantean else "stone"
     px0, px1 = PASSAGE
     y0, y1 = 0.12, Dp - 0.12
     for tx0, tx1, free in ((0.0, px0, "nsew"), (px1, W, "nsew")):
-        block(b, rng, tx0, y0, tx1, y1, GATE_TOWER_H, free, story, name="gate tower", walk=False)
+        block(b, rng, tx0, y0, tx1, y1, GATE_TOWER_H, free, story, name="gate tower", part=part, walk=False)
         _slits(b, tx0, y0, tx1, y1, 1.8, "ns")
-        _windows(b, rng, tx0, y0, tx1, y1, 4.7, 0.5, 0.75, "s", False)
+        _windows(b, rng, tx0, y0, tx1, y1, 4.7, 0.5, 0.75, "s", atlantean)
+        if atlantean and b.detail:  # the orichalc band at the walk's height, on the faces to north and south
+            for fy, o in ((y0, -1), (y1, 1)):
+                b.box(t(tx0 + 0.02), t(fy if o > 0 else fy - 0.03), t(WALL_H + 0.1), t(tx1 - tx0 - 0.04), t(0.03), t(0.12), "orichalc",
+                      stage=0.9, tint=0.6)
         b.cbox(t(tx0 - (0.0 if tx0 == 0.0 else 0.08)), t(y0 - 0.08), t(GATE_TOWER_H - 0.02), t(tx1 - tx0 + 0.08), t(y1 - y0 + 0.16), t(0.14),
-               t(0.02), "stone", stage=0.62, tint=0.6)
+               t(0.02), trim, stage=0.62, tint=0.6)
         D.tiled_roof(b, tx0 + (0.0 if tx0 == 0.0 else -0.08), y0 - 0.08, tx1 - tx0 + 0.08, y1 - y0 + 0.16, GATE_TOWER_H + 0.12, 1.25, rng,
-                     along_x=False, overhang=0.25, gable="stone")
+                     along_x=False, overhang=0.25, gable=part, antefix=atlantean, tiles="roof_turquoise" if atlantean else "roof_tile")
     # The passage's top: from the arch's crown to the walk, the walk and its parapets (north and south).
     zc = ARCH_Z + (px1 - px0) / 2
     b.solid("gate bridge", t(px0 - 0.04), t(y0), t(zc), t(px1 + 0.04), t(y1), t(WALL_H))  # its ends in the towers
     if b.detail:
         b.box(t(px0), t(y0 + FACING), t(zc + 0.15), t(px1 - px0), t(y1 - y0 - 2 * FACING), t(WALL_H - zc - 0.16), "mortar", stage=0.5)
     for fy, out in ((y0, 1), (y1, -1)):
-        _arch_face(b, rng, px0, px1, fy, out, story)
-    _walk(b, rng, px0, y0, px1, y1, WALL_H, "ns", story, "stone", True)
+        _arch_face(b, rng, px0, px1, fy, out, story, part, atlantean)
+    _walk(b, rng, px0, y0, px1, y1, WALL_H, "ns", story, part, True)
     # The vault: a half barrel of stone under the bridge.
     r = (px1 - px0) / 2
     cx = (px0 + px1) / 2
@@ -356,7 +364,7 @@ def gatehouse(b, rng, story):
         a0, a1 = math.pi * k / n, math.pi * (k + 1) / n
         p = [(cx + r * math.cos(a0), y0 + FACING, ARCH_Z + r * math.sin(a0)), (cx + r * math.cos(a1), y0 + FACING, ARCH_Z + r * math.sin(a1)),
              (cx + r * math.cos(a1), y1 - FACING, ARCH_Z + r * math.sin(a1)), (cx + r * math.cos(a0), y1 - FACING, ARCH_Z + r * math.sin(a0))]
-        b.poly([tuple(t(v) for v in q) for q in p], "stone", stage=0.45, tint=0.35)
+        b.poly([tuple(t(v) for v in q) for q in p], part, stage=0.45, tint=0.35)
     # The leaves: oak boards on a frame, iron straps and studs, open flat against the passage's sides at mid depth.
     ym = Dp / 2
     for side in (-1, 1):
@@ -366,17 +374,17 @@ def gatehouse(b, rng, story):
         if b.detail:
             fx = lx + 0.1 if side < 0 else lx - 0.006
             for zz in (0.35, 1.2, 2.05):
-                b.box(t(fx), t(ym + 0.03), t(zz), t(0.006), t(0.92), t(0.08), "iron", stage=0.97, tint=0.4)
+                b.box(t(fx), t(ym + 0.03), t(zz), t(0.006), t(0.92), t(0.08), "orichalc" if atlantean else "iron", stage=0.97, tint=0.4)
                 for k in range(5):
-                    b.box(t(fx + (0.004 if side < 0 else -0.004)), t(ym + 0.1 + 0.19 * k), t(zz + 0.02), t(0.008), t(0.04), t(0.04), "iron",
-                          stage=0.97, tint=0.6)
+                    b.box(t(fx + (0.004 if side < 0 else -0.004)), t(ym + 0.1 + 0.19 * k), t(zz + 0.02), t(0.008), t(0.04), t(0.04),
+                          "orichalc" if atlantean else "iron", stage=0.97, tint=0.6)
     if story == "ivy" and b.detail:
         _ivy(b, rng, 0.0, y0, px0, y1, "s", GATE_TOWER_H - 1.0, name="gate ivy west")
         _ivy(b, rng, px1, y0, W, y1, "s", GATE_TOWER_H - 1.0, name="gate ivy east")
     b.scaffold(height=t(GATE_TOWER_H + 1.9))
 
 
-def _arch_face(b, rng, px0, px1, fy, out, story):
+def _arch_face(b, rng, px0, px1, fy, out, story, body="stone", atlantean=False):
     """One face of the passage's top: the arch's voussoirs round the opening, ashlar from them up to the walk."""
     r = (px1 - px0) / 2
     cx = (px0 + px1) / 2
@@ -387,7 +395,10 @@ def _arch_face(b, rng, px0, px1, fy, out, story):
         pts = [(cx + ri * math.cos(a0), ARCH_Z + ri * math.sin(a0)), (cx + ro * math.cos(a0), ARCH_Z + ro * math.sin(a0)),
                (cx + ro * math.cos(a1), ARCH_Z + ro * math.sin(a1)), (cx + ri * math.cos(a1), ARCH_Z + ri * math.sin(a1))]
         ya, yb = (fy, fy + FACING) if out > 0 else (fy - FACING, fy)
-        part = "marble" if k == n // 2 and b.detail else "stone"
+        if atlantean:  # marble and turquoise in turns, the keystone orichalc (as Atlantis's bridge, ch. 58)
+            part = "orichalc" if k == n // 2 and b.detail else ("marble", "teal_stone")[k % 2] if b.detail else "marble"
+        else:
+            part = "marble" if k == n // 2 and b.detail else "stone"
         _prism(b, pts, ya - (0.03 if out > 0 else 0), yb + (0.03 if out < 0 else 0), part, 0.5, rng.uniform(0.45, 0.7))
     # The spandrels: blocks from the arch up to the walk, both sides of it.
     zc = ARCH_Z + r
@@ -398,17 +409,17 @@ def _arch_face(b, rng, px0, px1, fy, out, story):
             zm = (z0 + z1) / 2
             dx = math.sqrt(max(0.0, (r + 0.42) ** 2 - (min(zm, zc + 0.42) - ARCH_Z) ** 2)) if zm < zc + 0.42 else -1
             if dx < 0:
-                b.cbox(t(px0), t(ya), t(z0 + 0.004), t(px1 - px0), t(FACING), t(z1 - z0 - 0.008), t(0.018), "stone", stage=0.55,
+                b.cbox(t(px0), t(ya), t(z0 + 0.004), t(px1 - px0), t(FACING), t(z1 - z0 - 0.008), t(0.018), body, stage=0.55,
                        tint=rng.uniform(0.4, 0.65))
             else:
                 for s0, s1 in ((px0, cx - dx), (cx + dx, px1)):
                     if s1 - s0 > 0.05:
-                        b.cbox(t(s0), t(ya), t(z0 + 0.004), t(s1 - s0), t(FACING), t(z1 - z0 - 0.008), t(0.018), "stone", stage=0.55,
+                        b.cbox(t(s0), t(ya), t(z0 + 0.004), t(s1 - s0), t(FACING), t(z1 - z0 - 0.008), t(0.018), body, stage=0.55,
                                tint=rng.uniform(0.4, 0.65))
     else:
-        b.box(t(px0), t(ya), t(zc + 0.3), t(px1 - px0), t(FACING), t(zt - zc - 0.3), "stone", stage=0.55)
+        b.box(t(px0), t(ya), t(zc + 0.3), t(px1 - px0), t(FACING), t(zt - zc - 0.3), body, stage=0.55)
         for s0, s1 in ((px0, px0 + 0.2), (px1 - 0.2, px1)):
-            b.box(t(s0), t(ya), t(ARCH_Z), t(s1 - s0), t(FACING), t(zc + 0.3 - ARCH_Z), "stone", stage=0.55)
+            b.box(t(s0), t(ya), t(ARCH_Z), t(s1 - s0), t(FACING), t(zc + 0.3 - ARCH_Z), body, stage=0.55)
 
 
 def _prism(b, pts, y0, y1, part, stage, tint):
@@ -431,5 +442,5 @@ def build_tower(b, rng, story, atlantean):
     tower(b, rng, story, atlantean)
 
 
-def build_gate(b, rng, story):
-    gatehouse(b, rng, story)
+def build_gate(b, rng, story, atlantean=False):
+    gatehouse(b, rng, story, atlantean)

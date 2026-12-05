@@ -558,7 +558,7 @@ func _build_view() -> void:
 			node._place_camera()
 	elif build_view == 68:  # walls, towers, gates (tools/blender/bo_walls.py, docs/STYL-BUDOWLI.md ch. 69): an enclosure of
 		# wall with a gate on its north side, a tower at each northern corner, a stretch two thick in the south; each
-		# wall's piece, turn and story as the game picks them (boot.gd wall_pick, fort_model); below, Atlantis's towers
+		# wall's piece, turn and story as the game picks them (boot.gd wall_pick, fort_model); below, Atlantis's towers and gate
 		node.ui.visible = false
 		var forts := {}  # tile -> [type, id, size]
 		var fid := [1]  # a lambda captures by value: the count in an array
@@ -602,6 +602,8 @@ func _build_view() -> void:
 			var tname: String = "tower_atlantean_" + ["new", "patched", "ivy"][i]
 			place.call(tname, tname, Vector2i(1 + i * 4, 11), Vector2i(2, 2), 0)
 			place.call(tname + "_lod1", tname, Vector2i(1 + i * 4, 14), Vector2i(2, 2), 0)
+		place.call("gatehouse_atlantean_patched", "gatehouse_atlantean_patched", Vector2i(13, 11), Vector2i(5, 3), 0)
+		place.call("gatehouse_atlantean_patched_lod1", "gatehouse_atlantean_patched", Vector2i(13, 15), Vector2i(5, 3), 0)
 		if zoom == 0.0:
 			node.cam_target = Vector3(9.5, 0, 37.0)
 			node.cam.size = 22.0

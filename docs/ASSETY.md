@@ -156,7 +156,7 @@ Części ruchome sterowane `working` (kanał A): obserwatorium atlantydzkie obra
 | Asset | Zawartość |
 |---|---|
 | Mur | elementy łączące się automatycznie; zrobione 2026-12-05: 6 kawałków (`wall_<kawałek>_<historia>`: słupek, koniec, prosty, narożnik, trójnik, krzyż) × 3 historie, gra dobiera kawałek i obrót po sąsiadach (`tools/blender/bo_walls.py`, `docs/STYL-BUDOWLI.md` rozdz. 69) |
-| Wieża, brama (2 orientacje), wieża atlantydzka z orichalkiem | zrobione 2026-12-05: `tower_<historia>`, `tower_atlantean_<historia>` (turkusowy dach, syfony ognia z orichalku), `gatehouse_<historia>` (dwie wieże, przejazd pod łukiem, otwarte skrzydła; obrót według orientacji), po 3 historie, rozdz. 69 |
+| Wieża, brama (2 orientacje), wieża atlantydzka z orichalkiem | zrobione 2026-12-05: `tower_<historia>`, `tower_atlantean_<historia>` (turkusowy dach, syfony ognia z orichalku), `gatehouse_<historia>` (dwie wieże, przejazd pod łukiem, otwarte skrzydła; obrót według orientacji), `gatehouse_atlantean_<historia>` (turkusowe dachy, łuk z marmuru i turkusowego kamienia, zwornik i okucia z orichalku), po 3 historie, rozdz. 69 |
 | Blokada drogi | zrobione 2026-11-29: `roadblock_<historia>` (szlaban, kozły; herma usunięta 2026-11-29), z bliska i z daleka, obrót w poprzek drogi (`docs/STYL-BUDOWLI.md` rozdz. 17) |
 | Sztandary kompanii | drzewce, flagi, zwieńczenia (grecki, atlantydzki) |
 | Ozdoby greckie | park (3 rozmiary), ławka, ogród, altana, labirynt, staw z rybami, 3 porządki kolumn + łuk łączący, aleja i bulwar (zestawy elementów), 9 pomników pamiątkowych |

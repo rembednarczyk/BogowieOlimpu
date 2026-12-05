@@ -4513,6 +4513,78 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, stocznia fregat (Atlantyda): pochylnia i nabrzeże jak w stoczni trier, fregata w etapach (stępka, wręgi, poszycie, gotowa w perłowej bieli i błękicie z orichalkiem, spiralą rufy i syfonem ognia Atlantydy, gdy jest orichalk), szopa z bielonej cegły z błękitnym cokołem i muszlą z orichalku, sztaby orichalku na palecie; historia: ołtarz Posejdona: trójząb z orichalku, muszla z orichalku, amfora oliwy"
  },
+ "gatehouse_atlantean_ivy.glb": {
+  "building": "gatehouse",
+  "footprint": [
+   5,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "brama Atlantydy 5 × 3: dwie wieże z niebiesko-szarych ciosów z pasem z orichalku i marmurowymi gzymsami pod turkusowymi dachami z antefiksami, niebieskie okiennice, łuk przejazdu z klinów na przemian z marmuru i turkusowego kamienia ze zwornikiem z orichalku, skrzydła okute orichalkiem; historia: porośnięty: bluszcz na licach, trawa na chodniku"
+ },
+ "gatehouse_atlantean_ivy_lod1.glb": {
+  "building": "gatehouse",
+  "footprint": [
+   5,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "brama Atlantydy 5 × 3: dwie wieże z niebiesko-szarych ciosów z pasem z orichalku i marmurowymi gzymsami pod turkusowymi dachami z antefiksami, niebieskie okiennice, łuk przejazdu z klinów na przemian z marmuru i turkusowego kamienia ze zwornikiem z orichalku, skrzydła okute orichalkiem; historia: porośnięty: bluszcz na licach, trawa na chodniku"
+ },
+ "gatehouse_atlantean_new.glb": {
+  "building": "gatehouse",
+  "footprint": [
+   5,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "brama Atlantydy 5 × 3: dwie wieże z niebiesko-szarych ciosów z pasem z orichalku i marmurowymi gzymsami pod turkusowymi dachami z antefiksami, niebieskie okiennice, łuk przejazdu z klinów na przemian z marmuru i turkusowego kamienia ze zwornikiem z orichalku, skrzydła okute orichalkiem; historia: nowy: czyste ciosy, ostre blanki"
+ },
+ "gatehouse_atlantean_new_lod1.glb": {
+  "building": "gatehouse",
+  "footprint": [
+   5,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "brama Atlantydy 5 × 3: dwie wieże z niebiesko-szarych ciosów z pasem z orichalku i marmurowymi gzymsami pod turkusowymi dachami z antefiksami, niebieskie okiennice, łuk przejazdu z klinów na przemian z marmuru i turkusowego kamienia ze zwornikiem z orichalku, skrzydła okute orichalkiem; historia: nowy: czyste ciosy, ostre blanki"
+ },
+ "gatehouse_atlantean_patched.glb": {
+  "building": "gatehouse",
+  "footprint": [
+   5,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "brama Atlantydy 5 × 3: dwie wieże z niebiesko-szarych ciosów z pasem z orichalku i marmurowymi gzymsami pod turkusowymi dachami z antefiksami, niebieskie okiennice, łuk przejazdu z klinów na przemian z marmuru i turkusowego kamienia ze zwornikiem z orichalku, skrzydła okute orichalkiem; historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
+ },
+ "gatehouse_atlantean_patched_lod1.glb": {
+  "building": "gatehouse",
+  "footprint": [
+   5,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "brama Atlantydy 5 × 3: dwie wieże z niebiesko-szarych ciosów z pasem z orichalku i marmurowymi gzymsami pod turkusowymi dachami z antefiksami, niebieskie okiennice, łuk przejazdu z klinów na przemian z marmuru i turkusowego kamienia ze zwornikiem z orichalku, skrzydła okute orichalkiem; historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
+ },
  "gatehouse_ivy.glb": {
   "building": "gatehouse",
   "footprint": [

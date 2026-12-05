@@ -851,11 +851,13 @@ func _process(_d: float) -> bool:
 			check(game._model(wname) != null and game._model(wname + "_lod1") != null and game._model(wname + "_ruin") == null,
 				"wall model and far view, no ruin: " + wname)
 	for story in game.FORT_STORIES:
-		for fname in ["tower_" + story, "tower_atlantean_" + story, "gatehouse_" + story]:
+		for fname in ["tower_" + story, "tower_atlantean_" + story, "gatehouse_" + story, "gatehouse_atlantean_" + story]:
 			check(game._model(fname) != null and game._model(fname + "_lod1") != null and game._model(fname + "_ruin") == null,
 				"fortification model and far view, no ruin: " + fname)
 	check(game.fort_model("tower", 7, "", true).begins_with("tower_atlantean_") and
 		not game.fort_model("tower", 7, "", false).begins_with("tower_atlantean_"), "Atlantis's towers have their own model")
+	check(game.fort_model("gatehouse", 7, "", true).begins_with("gatehouse_atlantean_") and
+		not game.fort_model("gatehouse", 7, "", false).begins_with("gatehouse_atlantean_"), "Atlantis's gates have their own model")
 	check(game.fort_model("wall", 12, "tee", false) == game.fort_model("wall", 17, "tee", false), "six walls in a row share a story")
 	check(game.gate_turn(0) == 0 and game.gate_turn(1) == 1 and game.gate_turn(2) == 0 and game.gate_turn(3) == 1,
 		"the gate turns a quarter when 3x5")
