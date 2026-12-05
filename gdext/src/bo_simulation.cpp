@@ -1091,6 +1091,15 @@ Array BoSimulation::get_buildings() const {
         d["burning_days"] = b.burning_days;  // the fire's phase (O-005)
         d["placed_day"] = b.placed_day;      // the building's age for its look (docs/ASSETY.md, since v51)
         d["monument"] = String(b.monument.c_str());  // what a commemorative monument was earned for (since v52)
+        if (b.type == "heros_hall") {  // the hero living in the hall, for its statue (docs/STYL-BUDOWLI.md ch. 77)
+            String hero;
+            for (const auto& h : sim_->state().heroes) {
+                if (h.hall == id) {
+                    hero = String(h.id.c_str());
+                }
+            }
+            d["hero"] = hero;
+        }
         d["age_days"] = static_cast<int64_t>(sim_->state().time.total_days()) - static_cast<int64_t>(b.placed_day);
         d["fire_risk"] = static_cast<int64_t>(b.fire_counter);      // of 960 (data/risks.json)
         d["damage_risk"] = static_cast<int64_t>(b.damage_counter);

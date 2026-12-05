@@ -1496,6 +1496,13 @@ static func ornament_piece(type: String, at: Vector2i, road: Vector2i) -> Array:
 	var stories: Array = STREET_STORIES[type]
 	return [type + "_" + stories[posmod(along, stories.size())], posmod(1 - w, 4)]
 
+# The Hero's Hall's model by the hero living in it (gdext `hero`, data/heroes.json ids; docs/STYL-BUDOWLI.md ch. 77):
+# his statue on the pedestal; none yet, or one we have no statue for, the hall waiting with its tripod.
+const HERO_STATUES := ["hercules", "achilles", "odysseus", "jason", "theseus", "perseus", "atalanta", "bellerophon"]
+
+static func heros_hall_model(hero: String) -> String:
+	return "heros_hall_" + hero if hero in HERO_STATUES else "heros_hall"
+
 # The commemorative monument's story by what it was earned for (gdext `monument`, data/monuments.json ids; save v52;
 # docs/STYL-BUDOWLI.md ch. 75). A monument from an older save has none: its story by its id, as before.
 const MONUMENT_STORY := {"population": "sphere", "happiness": "exedra", "scholar": "lyre", "athlete": "column",
@@ -1523,6 +1530,9 @@ func _model_name(type: String, house_level: int, id: int = 0, bull := false, hou
 			if c[0] == id:
 				return "%s_%d" % [type, c[2]]
 		return type + "_1"
+	if type == "heros_hall":  # the statue of the hero living in it, a tripod while it waits for one (gdext `hero`, ch. 77)
+		var hall := heros_hall_model(String(house.get("hero", "")))
+		return hall if _model(hall) != null else type
 	if type == "commemorative_monument" and MONUMENT_STORY.has(String(house.get("monument", ""))):
 		var mon: String = type + "_" + MONUMENT_STORY[String(house["monument"])]
 		if _model(mon) != null:

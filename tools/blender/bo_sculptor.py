@@ -69,7 +69,7 @@ def shed(b, rng):
                 gable="mortar")
 
 
-def figure(b, x, y, z, h, part="bronze", right_arm=True, raised=False, robed=False, tint=0.35, lift=False):
+def figure(b, x, y, z, h, part="bronze", right_arm=True, raised=False, robed=False, tint=0.35, lift=False, spear=True):
     """A standing figure in bronze, `h` tall from its soles, facing south, the weight on the right leg (the left hip
     a little lower, contrapposto): one smooth torso widening from the waist to the shoulders, the neck, the head
     with its cap of hair; the legs from the hips, or a long robe falling in folds; the arms down, or the right one
@@ -135,7 +135,8 @@ def figure(b, x, y, z, h, part="bronze", right_arm=True, raised=False, robed=Fal
         else:
             el, wr = (x + side * 0.235 * s, y + 0.02 * s, z + 1.13 * s), (x + side * 0.245 * s, y + 0.05 * s, z + 0.9 * s)
         CO.limb(b, [sh, el, wr], [0.06 * s, 0.045 * s, 0.034 * s], part, tint=tint, fine=fine)
-    if raised:  # the spear's shaft in the raised hand, its butt on the base
+    if raised and spear:  # the spear's shaft in the raised hand, its butt on the base (`spear` False: the hand holds
+        # something else, the caller's)
         b.tube_path([(t(x + 0.33 * s), t(y), t(z + 0.02)), (t(x + 0.33 * s), t(y), t(z + 2.0 * s))], t(0.012 * s), part,
                     sides=6 if fine else 3, stage=0.9, tint=tint)
 

@@ -66,7 +66,7 @@ func _init() -> void:
 # The showcases of models stand on the demo's far shore (tools/make_demo.py: rows 60-99 south of the strait, open
 # meadow), off the city and off the water (owner, 2026-11-29): each view lays them out as before, in rows
 # 28-57, and they are moved this far with the camera; `at=` is given in those same coordinates.
-const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 68, 69, 70, 71, 72, 73]
+const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 68, 69, 70, 71, 72, 73, 74]
 const SHOWCASE_SHIFT := Vector3(8, 0, 33)  # 8 tiles off the map's west edge
 
 func _process(_delta: float) -> bool:
@@ -707,6 +707,24 @@ func _build_view() -> void:
 		if zoom == 0.0:
 			node.cam_target = Vector3(6.0, 0, 33.0)
 			node.cam.size = 12.0
+			node._place_camera()
+	elif build_view == 74:  # the Hero's Hall (docs/STYL-BUDOWLI.md ch. 77): the waiting hall and the eight heroes' halls in
+		# front, their far views behind
+		node.ui.visible = false
+		var halls: Array = ["heros_hall"]
+		for h in node.HERO_STATUES:
+			halls.append("heros_hall_" + h)
+		for i in halls.size():
+			for row in 2:
+				var hm := MeshInstance3D.new()
+				hm.mesh = node._model(halls[i] + ["", "_lod1"][row])
+				hm.material_override = node._model_material(halls[i])
+				hm.position = Vector3(i * 5, 0, 33 - row * 5)
+				node.add_child(hm)
+				node._set_look(hm, {"age_days": 40, "type": "heros_hall"})
+		if zoom == 0.0:
+			node.cam_target = Vector3(22.0, 0, 33.0)
+			node.cam.size = 26.0
 			node._place_camera()
 	elif build_view == 72:  # the commemorative monument's nine stories (docs/STYL-BUDOWLI.md ch. 72, 75): the detailed
 		# models in the front row, their far views behind

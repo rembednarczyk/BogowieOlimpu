@@ -6098,6 +6098,339 @@
   "license": "własny (R-017)",
   "note": "labirynt 3 × 3: strzyżony bukszpan w trzech pierścieniach z przejściami, ścieżki z piasku, wejście od południa; historia: marmurowa urna z kwiatami pośrodku labiryntu"
  },
+ "heros_hall.glb": {
+  "building": "heros_hall",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz"
+ },
+ "heros_hall_achilles.glb": {
+  "building": "heros_hall",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Achilles: podniesiona włócznia, okrągła tarcza na lewym ramieniu, hełm koryncki z grzebieniem"
+ },
+ "heros_hall_achilles_lod1.glb": {
+  "building": "heros_hall",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Achilles: podniesiona włócznia, okrągła tarcza na lewym ramieniu, hełm koryncki z grzebieniem"
+ },
+ "heros_hall_achilles_ruin.glb": {
+  "building": "heros_hall",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Achilles: podniesiona włócznia, okrągła tarcza na lewym ramieniu, hełm koryncki z grzebieniem"
+ },
+ "heros_hall_atalanta.glb": {
+  "building": "heros_hall",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Atalanta: łowczyni w długiej szacie, łuk w lewej dłoni, kołczan na plecach, trzy złote jabłka u stóp"
+ },
+ "heros_hall_atalanta_lod1.glb": {
+  "building": "heros_hall",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Atalanta: łowczyni w długiej szacie, łuk w lewej dłoni, kołczan na plecach, trzy złote jabłka u stóp"
+ },
+ "heros_hall_atalanta_ruin.glb": {
+  "building": "heros_hall",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Atalanta: łowczyni w długiej szacie, łuk w lewej dłoni, kołczan na plecach, trzy złote jabłka u stóp"
+ },
+ "heros_hall_bellerophon.glb": {
+  "building": "heros_hall",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Bellerofont: podniesiona włócznia, złota uzda w lewej dłoni, złote skrzydła Pegaza na cokole"
+ },
+ "heros_hall_bellerophon_lod1.glb": {
+  "building": "heros_hall",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Bellerofont: podniesiona włócznia, złota uzda w lewej dłoni, złote skrzydła Pegaza na cokole"
+ },
+ "heros_hall_bellerophon_ruin.glb": {
+  "building": "heros_hall",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Bellerofont: podniesiona włócznia, złota uzda w lewej dłoni, złote skrzydła Pegaza na cokole"
+ },
+ "heros_hall_hercules.glb": {
+  "building": "heros_hall",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Herakles: maczuga oparta o cokół, lwia skóra na lewym ramieniu i przedramieniu"
+ },
+ "heros_hall_hercules_lod1.glb": {
+  "building": "heros_hall",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Herakles: maczuga oparta o cokół, lwia skóra na lewym ramieniu i przedramieniu"
+ },
+ "heros_hall_hercules_ruin.glb": {
+  "building": "heros_hall",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Herakles: maczuga oparta o cokół, lwia skóra na lewym ramieniu i przedramieniu"
+ },
+ "heros_hall_jason.glb": {
+  "building": "heros_hall",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Jazon: złote runo zwisające z podniesionej prawej dłoni"
+ },
+ "heros_hall_jason_lod1.glb": {
+  "building": "heros_hall",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Jazon: złote runo zwisające z podniesionej prawej dłoni"
+ },
+ "heros_hall_jason_ruin.glb": {
+  "building": "heros_hall",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Jazon: złote runo zwisające z podniesionej prawej dłoni"
+ },
+ "heros_hall_lod1.glb": {
+  "building": "heros_hall",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz"
+ },
+ "heros_hall_odysseus.glb": {
+  "building": "heros_hall",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Odyseusz: filcowa czapka pilos, wiosło piórem w górę przy prawej dłoni"
+ },
+ "heros_hall_odysseus_lod1.glb": {
+  "building": "heros_hall",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Odyseusz: filcowa czapka pilos, wiosło piórem w górę przy prawej dłoni"
+ },
+ "heros_hall_odysseus_ruin.glb": {
+  "building": "heros_hall",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Odyseusz: filcowa czapka pilos, wiosło piórem w górę przy prawej dłoni"
+ },
+ "heros_hall_perseus.glb": {
+  "building": "heros_hall",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Perseusz: głowa Gorgony z wężami w podniesionej dłoni, harpe w lewej, skrzydełka przy czapce"
+ },
+ "heros_hall_perseus_lod1.glb": {
+  "building": "heros_hall",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Perseusz: głowa Gorgony z wężami w podniesionej dłoni, harpe w lewej, skrzydełka przy czapce"
+ },
+ "heros_hall_perseus_ruin.glb": {
+  "building": "heros_hall",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Perseusz: głowa Gorgony z wężami w podniesionej dłoni, harpe w lewej, skrzydełka przy czapce"
+ },
+ "heros_hall_ruin.glb": {
+  "building": "heros_hall",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz"
+ },
+ "heros_hall_theseus.glb": {
+  "building": "heros_hall",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Tezeusz: miecz w podniesionej dłoni, kłębek nici w lewej, nić do stóp, labirynt na cokole"
+ },
+ "heros_hall_theseus_lod1.glb": {
+  "building": "heros_hall",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Tezeusz: miecz w podniesionej dłoni, kłębek nici w lewej, nić do stóp, labirynt na cokole"
+ },
+ "heros_hall_theseus_ruin.glb": {
+  "building": "heros_hall",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz; historia: Tezeusz: miecz w podniesionej dłoni, kłębek nici w lewej, nić do stóp, labirynt na cokole"
+ },
  "hippodrome_corner.glb": {
   "building": "hippodrome",
   "footprint": [

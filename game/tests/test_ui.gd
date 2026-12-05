@@ -153,6 +153,11 @@ func _process(_d: float) -> bool:
 			mon_ok = mon_ok and String(b["monument"]) != "" and String(game.building_nodes[b["id"]].get_meta("model", "")) \
 				== "commemorative_monument_" + game.MONUMENT_STORY[String(b["monument"])]
 	print("demo commemorative monuments: %d" % mon_seen)
+	for b in game.sim.get_buildings():  # the demo's Hero's Halls: the statue of the hero living there (ch. 77)
+		if b["type"] == "heros_hall" and game.building_nodes.has(b["id"]):
+			print("demo hero's hall %d: hero '%s', model %s" % [b["id"], b["hero"], game.building_nodes[b["id"]].get_meta("model", "")])
+			check(b.has("hero") and String(game.building_nodes[b["id"]].get_meta("model", "")) == game.heros_hall_model(String(b["hero"])),
+				"a Hero's Hall shows the hero living in it")
 	check(mon_ok, "the demo's monuments show what they were earned for")
 	# Houses tell their family's story (R-018): the id picks it, the same at every level; the three stories,
 	# the four turns and several sizes all occur; a turned and scaled house stays on its plot.
@@ -891,6 +896,16 @@ func _process(_d: float) -> bool:
 		"the games' monument is the rotunda")
 	check(game._model_name("commemorative_monument", 0, 7, false, {}) == "commemorative_monument_" + game.building_story("commemorative_monument", 7),
 		"a monument with no kind: its story by id")
+	# The Hero's Hall (ch. 77): a statue for every hero of data/heroes.json, the hall's model by the hero living in it
+	# (gdext `hero`), the waiting hall with its tripod while there is none; every model with its far view.
+	for h in JSON.parse_string(FileAccess.get_file_as_string("res://data/heroes.json")):
+		var hid := String(h["id"])
+		check(hid in game.HERO_STATUES and game._model("heros_hall_" + hid) != null and game._model("heros_hall_" + hid + "_lod1") != null,
+			"a statue in the Hero's Hall for " + hid)
+	check(game._model("heros_hall") != null and game._model("heros_hall_lod1") != null, "the waiting Hero's Hall has a model")
+	check(game._model_name("heros_hall", 0, 7, false, {"hero": "jason"}) == "heros_hall_jason", "Jason's hall shows Jason")
+	check(game._model_name("heros_hall", 0, 7, false, {"hero": ""}) == "heros_hall" and game._model_name("heros_hall", 0, 7) == "heros_hall",
+		"a hall with no hero yet waits with its tripod")
 	# The Atlantean decorations (ch. 73-74): three stories each, every one with its far view and no ruin; the bird basin's
 	# and the water garden's water moves with no workers.
 	var adecor := {"bird_bath": ["doves", "shells", "flowers"], "short_obelisk": ["waves", "sun", "coral"],

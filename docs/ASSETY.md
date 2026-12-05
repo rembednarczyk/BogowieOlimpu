@@ -169,7 +169,7 @@ Części ruchome sterowane `working` (kanał A): obserwatorium atlantydzkie obra
 | Posągi bogów | 14 bogów × 4 orientacje; posąg nagrody za zadanie: 14 |
 | Ofiary | animacje ofiary z byka, owcy, towarów |
 | Układy sanktuariów | 14 planów (płytki, posąg, świątynia, ołtarz, pola specjalne: miedź, srebro, drzewa) |
-| Hero's Hall | grecki, atlantydzki + 8 posągów herosów |
+| Hero's Hall | grecki, atlantydzki + 8 posągów herosów; zrobione 2026-12-05 (grecki): `heros_hall` (sala czekająca ze złotym trójnogiem) i `heros_hall_<heros>` (8 posągów z brązu z atrybutami), `tools/blender/bo_heros_hall.py`, gra wybiera posąg według herosa mieszkającego w sali, ruiny, rozdz. 77; wariant atlantydzki do zrobienia |
 | Piramidy | elementy ścian, szczytów, płytek w białym i czarnym marmurze na każdy poziom; świątynia, ołtarz, obserwatorium, muzeum; 1-3 fazy budowy |
 
 W oryginale zwykłe budynki nie mają faz budowy ani stanów uszkodzenia; zawalony budynek to ogólny gruz. **U nas (O-005, decyzja właściciela):**

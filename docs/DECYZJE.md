@@ -812,3 +812,6 @@ Właściciel przyjął rekomendację z pytania 27: „zapisać rodzaj pomnika w 
 
 Właściciel: „Ok następny budynek”. Kolumny obok siebie łączą się łukiem (Z:154). Rdzeń nie ma łuku jako budynku i go nie potrzebuje (łuk nie zmienia atrakcyjności ani mapy), więc łuk jest oprawą gry: osobny model `column_arch` na dwa pola, stawiany przez `boot.gd` między każdą parą kolumn na sąsiednich polach, obrócony dla pary północ-południe (STYL-BUDOWLI rozdz. 76). Model łuku ma działkę 2 × 1 (wyjątek w `models.py`), bo przycinanie do działki kolumny ucinało jego połowę.
 
+### 2026-12-05: Dom herosa, posąg według herosa w sali
+
+Właściciel: „Ok następny budynek”. Wybrany dom herosa (`heros_hall`), jedyny brakujący budynek zakładki mitologii poza sanktuariami. W referencji każdy heros ma własny obraz sali, a rdzeń wie, który heros mieszka w której sali (`HeroState::hall`, już w zapisie), więc model wybieramy według herosa: gdext podaje `hero` w `get_buildings`, `boot.gd` `heros_hall_model` stawia `heros_hall_<heros>` (posąg z atrybutami) albo `heros_hall` (sala czekająca z trójnogiem). Bez zmiany formatu zapisu. Wariant atlantydzki odłożony (sala ta sama w obu kulturach), STYL-BUDOWLI rozdz. 77.
