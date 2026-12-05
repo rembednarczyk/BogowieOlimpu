@@ -856,6 +856,19 @@ func _process(_d: float) -> bool:
 		check(game._model(sname) != null and game._model(sname + "_lod1") != null and game._model(sname + "_ruin") == null,
 			"street piece or monument: model and far view, no ruin: " + sname)
 	check(game.BUILDING_STORIES["commemorative_monument"] == ["statue", "column", "trophy"], "the monument's three stories")
+	# The Atlantean decorations (ch. 73): three stories each, every one with its far view and no ruin; the bird basin's
+	# and the water garden's water moves with no workers.
+	var adecor := {"bird_bath": ["doves", "shells", "flowers"], "short_obelisk": ["waves", "sun", "coral"],
+		"tall_obelisk": ["marble", "teal", "spiral"], "water_park": ["jets", "cascade", "lilies"],
+		"shell_garden": ["scallop", "conch", "pearl"], "sundial": ["bowl", "floor", "ring"]}
+	for atype in adecor:
+		check(game.BUILDING_STORIES[atype] == adecor[atype], "the Atlantean decoration's three stories: " + atype)
+		for story in adecor[atype]:
+			var aname: String = atype + "_" + story
+			check(game._model(aname) != null and game._model(aname + "_lod1") != null and game._model(aname + "_ruin") == null,
+				"Atlantean decoration model and far view, no ruin: " + aname)
+	check("water_park" in game.ALWAYS_WORKING and "bird_bath" in game.ALWAYS_WORKING and not "sundial" in game.ALWAYS_WORKING,
+		"the water garden's and the bird basin's water moves; a sundial has none")
 	# Walls, towers, gates (ch. 69): a wall's piece and turn by its neighbours (N E S W), a turn by k quarters taking
 	# the model's direction d to d - k; every piece and story has its model and far view, no ruin; Atlantis's tower;
 	# the gate a quarter turn when 3x5.

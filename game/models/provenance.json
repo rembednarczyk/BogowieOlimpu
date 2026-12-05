@@ -746,6 +746,78 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz; historia: pisarz: stół kopisty z rozwiniętym zwojem, kałamarzem i rylcami, stołek"
  },
+ "bird_bath_doves.glb": {
+  "building": "bird_bath",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "poidełko dla ptaków 1 × 1: płytka czasza z wodą na smukłej nóżce, bruk Atlantydy; historia: gołębie: dwa marmurowe gołębie na brzegu czaszy na turkusowej nóżce"
+ },
+ "bird_bath_doves_lod1.glb": {
+  "building": "bird_bath",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "poidełko dla ptaków 1 × 1: płytka czasza z wodą na smukłej nóżce, bruk Atlantydy; historia: gołębie: dwa marmurowe gołębie na brzegu czaszy na turkusowej nóżce"
+ },
+ "bird_bath_flowers.glb": {
+  "building": "bird_bath",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "poidełko dla ptaków 1 × 1: płytka czasza z wodą na smukłej nóżce, bruk Atlantydy; historia: kwiaty: czasza w okrągłej rabacie kwiatów"
+ },
+ "bird_bath_flowers_lod1.glb": {
+  "building": "bird_bath",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "poidełko dla ptaków 1 × 1: płytka czasza z wodą na smukłej nóżce, bruk Atlantydy; historia: kwiaty: czasza w okrągłej rabacie kwiatów"
+ },
+ "bird_bath_shells.glb": {
+  "building": "bird_bath",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "poidełko dla ptaków 1 × 1: płytka czasza z wodą na smukłej nóżce, bruk Atlantydy; historia: muszle: trzy muszle z orichalku u stóp nóżki"
+ },
+ "bird_bath_shells_lod1.glb": {
+  "building": "bird_bath",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "poidełko dla ptaków 1 × 1: płytka czasza z wodą na smukłej nóżce, bruk Atlantydy; historia: muszle: trzy muszle z orichalku u stóp nóżki"
+ },
  "black_marble_workshop.glb": {
   "building": "black_marble_workshop",
   "footprint": [
@@ -9045,6 +9117,150 @@
   "license": "własny (R-017)",
   "note": "owca na łące: runo w trzech stanach (ostrzyżona, podrośnięta, pełna), skubie trawę w pętli"
  },
+ "shell_garden_conch.glb": {
+  "building": "shell_garden",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ogród z muszli 2 × 2: piasek w marmurowym obrzeżu, muszle i korale, ścieżka z płyt; historia: trąbiki: dwie wielkie muszle trąbiki leżące w piasku wśród korali"
+ },
+ "shell_garden_conch_lod1.glb": {
+  "building": "shell_garden",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ogród z muszli 2 × 2: piasek w marmurowym obrzeżu, muszle i korale, ścieżka z płyt; historia: trąbiki: dwie wielkie muszle trąbiki leżące w piasku wśród korali"
+ },
+ "shell_garden_pearl.glb": {
+  "building": "shell_garden",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ogród z muszli 2 × 2: piasek w marmurowym obrzeżu, muszle i korale, ścieżka z płyt; historia: perła: otwarta wielka małża z perłą pośrodku"
+ },
+ "shell_garden_pearl_lod1.glb": {
+  "building": "shell_garden",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ogród z muszli 2 × 2: piasek w marmurowym obrzeżu, muszle i korale, ścieżka z płyt; historia: perła: otwarta wielka małża z perłą pośrodku"
+ },
+ "shell_garden_scallop.glb": {
+  "building": "shell_garden",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ogród z muszli 2 × 2: piasek w marmurowym obrzeżu, muszle i korale, ścieżka z płyt; historia: przegrzebek: wielka muszla z orichalku na cokole pośrodku piasku"
+ },
+ "shell_garden_scallop_lod1.glb": {
+  "building": "shell_garden",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ogród z muszli 2 × 2: piasek w marmurowym obrzeżu, muszle i korale, ścieżka z płyt; historia: przegrzebek: wielka muszla z orichalku na cokole pośrodku piasku"
+ },
+ "short_obelisk_coral.glb": {
+  "building": "short_obelisk",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "niski obelisk 1 × 1: obelisk ok. 2 m na cokole ze stopniami, piramidion z orichalku; historia: koral: obelisk z czarnego marmuru, u stóp krzaki korali"
+ },
+ "short_obelisk_coral_lod1.glb": {
+  "building": "short_obelisk",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "niski obelisk 1 × 1: obelisk ok. 2 m na cokole ze stopniami, piramidion z orichalku; historia: koral: obelisk z czarnego marmuru, u stóp krzaki korali"
+ },
+ "short_obelisk_sun.glb": {
+  "building": "short_obelisk",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "niski obelisk 1 × 1: obelisk ok. 2 m na cokole ze stopniami, piramidion z orichalku; historia: słońce: turkusowy obelisk z tarczą słońca z orichalku"
+ },
+ "short_obelisk_sun_lod1.glb": {
+  "building": "short_obelisk",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "niski obelisk 1 × 1: obelisk ok. 2 m na cokole ze stopniami, piramidion z orichalku; historia: słońce: turkusowy obelisk z tarczą słońca z orichalku"
+ },
+ "short_obelisk_waves.glb": {
+  "building": "short_obelisk",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "niski obelisk 1 × 1: obelisk ok. 2 m na cokole ze stopniami, piramidion z orichalku; historia: fale: biały obelisk z pasem malowanych fal, szczyt z orichalku"
+ },
+ "short_obelisk_waves_lod1.glb": {
+  "building": "short_obelisk",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "niski obelisk 1 × 1: obelisk ok. 2 m na cokole ze stopniami, piramidion z orichalku; historia: fale: biały obelisk z pasem malowanych fal, szczyt z orichalku"
+ },
  "stadium.glb": {
   "building": "stadium",
   "footprint": [
@@ -9340,6 +9556,150 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, magazyn: osiem otwartych przegród z towarem widocznym z góry, kantor z dachem z patyny w tylnym narożniku; historia: drewniany: kantor z desek, płoty między przegrodami, waga przy drzwiach"
+ },
+ "sundial_bowl.glb": {
+  "building": "sundial",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zegar słoneczny 2 × 2: okrągła platforma z dwóch stopni, zegar pośrodku, donice w narożnikach; historia: czasza: marmurowy blok z wydrążoną półkulą i godzinami, gnomon z orichalku"
+ },
+ "sundial_bowl_lod1.glb": {
+  "building": "sundial",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zegar słoneczny 2 × 2: okrągła platforma z dwóch stopni, zegar pośrodku, donice w narożnikach; historia: czasza: marmurowy blok z wydrążoną półkulą i godzinami, gnomon z orichalku"
+ },
+ "sundial_floor.glb": {
+  "building": "sundial",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zegar słoneczny 2 × 2: okrągła platforma z dwóch stopni, zegar pośrodku, donice w narożnikach; historia: posadzka: wielka tarcza w posadzce z liniami godzin z orichalku i pochyłym gnomonem"
+ },
+ "sundial_floor_lod1.glb": {
+  "building": "sundial",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zegar słoneczny 2 × 2: okrągła platforma z dwóch stopni, zegar pośrodku, donice w narożnikach; historia: posadzka: wielka tarcza w posadzce z liniami godzin z orichalku i pochyłym gnomonem"
+ },
+ "sundial_ring.glb": {
+  "building": "sundial",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zegar słoneczny 2 × 2: okrągła platforma z dwóch stopni, zegar pośrodku, donice w narożnikach; historia: pierścień: pierścień z orichalku na cokole, przez środek pręt równoległy do osi nieba"
+ },
+ "sundial_ring_lod1.glb": {
+  "building": "sundial",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "zegar słoneczny 2 × 2: okrągła platforma z dwóch stopni, zegar pośrodku, donice w narożnikach; historia: pierścień: pierścień z orichalku na cokole, przez środek pręt równoległy do osi nieba"
+ },
+ "tall_obelisk_marble.glb": {
+  "building": "tall_obelisk",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wysoki obelisk 1 × 1: obelisk ok. 3,6 m na cokole ze stopniami, piramidion z orichalku; historia: marmurowy: wysoki biały obelisk w pierścieniach z orichalku"
+ },
+ "tall_obelisk_marble_lod1.glb": {
+  "building": "tall_obelisk",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wysoki obelisk 1 × 1: obelisk ok. 3,6 m na cokole ze stopniami, piramidion z orichalku; historia: marmurowy: wysoki biały obelisk w pierścieniach z orichalku"
+ },
+ "tall_obelisk_spiral.glb": {
+  "building": "tall_obelisk",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wysoki obelisk 1 × 1: obelisk ok. 3,6 m na cokole ze stopniami, piramidion z orichalku; historia: spirala: biały obelisk owinięty spiralą z orichalku"
+ },
+ "tall_obelisk_spiral_lod1.glb": {
+  "building": "tall_obelisk",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wysoki obelisk 1 × 1: obelisk ok. 3,6 m na cokole ze stopniami, piramidion z orichalku; historia: spirala: biały obelisk owinięty spiralą z orichalku"
+ },
+ "tall_obelisk_teal.glb": {
+  "building": "tall_obelisk",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wysoki obelisk 1 × 1: obelisk ok. 3,6 m na cokole ze stopniami, piramidion z orichalku; historia: turkusowy: obelisk z turkusowego kamienia, krawędzie z orichalku"
+ },
+ "tall_obelisk_teal_lod1.glb": {
+  "building": "tall_obelisk",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wysoki obelisk 1 × 1: obelisk ok. 3,6 m na cokole ze stopniami, piramidion z orichalku; historia: turkusowy: obelisk z turkusowego kamienia, krawędzie z orichalku"
  },
  "tax_office.glb": {
   "building": "tax_office",
@@ -11340,6 +11700,78 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "przeprawa przez 8 kafli wody, duża: kamienny most z 4 łukami na filarach z cokołem, pomost wznoszący się garbem nad środek, bruk, attyki z gzymsem, słupki na końcach"
+ },
+ "water_park_cascade.glb": {
+  "building": "water_park",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "park wodny 2 × 2: basen z wodą w marmurowym obrzeżu z turkusowym pasem, zieleń w narożnikach; historia: kaskada: trzy okrągłe misy jedna nad drugą, woda spływa z misy do misy"
+ },
+ "water_park_cascade_lod1.glb": {
+  "building": "water_park",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "park wodny 2 × 2: basen z wodą w marmurowym obrzeżu z turkusowym pasem, zieleń w narożnikach; historia: kaskada: trzy okrągłe misy jedna nad drugą, woda spływa z misy do misy"
+ },
+ "water_park_jets.glb": {
+  "building": "water_park",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "park wodny 2 × 2: basen z wodą w marmurowym obrzeżu z turkusowym pasem, zieleń w narożnikach; historia: strugi: prostokątny basen, w którym trzy pary strug przeskakują nad wodą"
+ },
+ "water_park_jets_lod1.glb": {
+  "building": "water_park",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "park wodny 2 × 2: basen z wodą w marmurowym obrzeżu z turkusowym pasem, zieleń w narożnikach; historia: strugi: prostokątny basen, w którym trzy pary strug przeskakują nad wodą"
+ },
+ "water_park_lilies.glb": {
+  "building": "water_park",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "park wodny 2 × 2: basen z wodą w marmurowym obrzeżu z turkusowym pasem, zieleń w narożnikach; historia: lilie: okrągły basen z grzybieniami, woda leje się z muszli z orichalku"
+ },
+ "water_park_lilies_lod1.glb": {
+  "building": "water_park",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "park wodny 2 × 2: basen z wodą w marmurowym obrzeżu z turkusowym pasem, zieleń w narożnikach; historia: lilie: okrągły basen z grzybieniami, woda leje się z muszli z orichalku"
  },
  "wheat_farm_old.glb": {
   "building": "wheat_farm",

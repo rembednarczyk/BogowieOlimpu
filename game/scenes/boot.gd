@@ -1463,13 +1463,17 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"tax_office": ["abacus", "boards", "plouton"], "pier": ["hermes", "amphorae", "measures"],
 	"trading_post": ["horse", "rugs", "kerykeion"], "college": ["athena", "scrolls", "klepsydra"], "podium": ["olive", "teacher", "tripod"], "gymnasium": ["loutron", "discus", "oil"], "drama_school": ["dionysus", "masks", "choregic"], "theater": ["dionysus", "masks", "mechane"], "stadium": ["apollo", "prizes", "judges"], "bibliotheke": ["scribe", "papyrus", "map"], "university": ["dioptra", "collection", "herbs"], "laboratory": ["screw", "clock", "organ"], "inventors_workshop": ["pump", "automaton", "hodometer"], "museum": ["ketos", "vases"],
 	"baths": ["labrum", "shell", "towels"], "commemorative_monument": ["statue", "column", "trophy"],
+	"bird_bath": ["doves", "shells", "flowers"], "short_obelisk": ["waves", "sun", "coral"],
+	"tall_obelisk": ["marble", "teal", "spiral"], "water_park": ["jets", "cascade", "lilies"],
+	"shell_garden": ["scallop", "conch", "pearl"], "sundial": ["bowl", "floor", "ring"],
 	"column": ["doric", "ionic", "corinthian"], "park": ["olive", "cypress", "oleander"], "bench": ["laurel", "cypress", "pots"],
 	"flower_garden": ["urn", "cypress", "well"], "gazebo": ["vine", "roses", "ivy"], "hedge_maze": ["herm", "cypress", "urn"],
 	"fish_pond": ["lilies", "bridge", "island"],
 	"cattle": ["brown", "black", "fawn"]}  # cattle: a cow's coat by its id; the bull its own model (_model_name)
 # Buildings with no workers whose moving parts run while they stand: the palace's pennants fly while the city lives
-# (STYL-BUDOWLI ch. 49), the baths' water runs (ch. 68), the fish pond's face ripples (ch. 70).
-const ALWAYS_WORKING := ["palace", "baths", "fish_pond"]
+# (STYL-BUDOWLI ch. 49), the baths' water runs (ch. 68), the fish pond's face ripples (ch. 70), the Atlantean bird basin
+# and water garden run theirs (ch. 73).
+const ALWAYS_WORKING := ["palace", "baths", "fish_pond", "bird_bath", "water_park"]
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
 
