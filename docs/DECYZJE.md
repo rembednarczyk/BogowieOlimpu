@@ -824,6 +824,10 @@ Właściciel: „Ok następny budynek”. Z budynków bez modelu zostały sanktu
 
 Właściciel: „Lecimy dalej”. Drugie sanktuarium według wielkości, Schronienie Hermesa (12 × 6), z tego samego zestawu (`bo_sanctuary.py`, świątynia przesunięta parametrem `dx`). Kolos to istniejący latający Hermes (`bo_hermes.py`) w skali 1,8. Rusztowanie sanktuariów stoi tylko wokół świątyni (nowy parametr `area` w `Builder.scaffold`), bo na całej działce 20 × 12 m wyglądało jak płot (rekomendacja z raportu Gaju Dionizosa). STYL-BUDOWLI rozdz. 78 pkt 8-9.
 
+### 2026-12-05: Sanktuarium Artemidy
+
+Właściciel: „Zgodnie z rekomendacją” (rekomendacja: Artemida, 16 × 10, z gajem, łukiem i kołczanem). Gaj cyprysów od zachodu, mur z trofeami myśliwych od wschodu, pochodnie przy ołtarzu, sześć łowczyń jako rzeźby (6 z danych). Łania przy posągu odłożona: brak modelu całego jelenia, sylwetka z generatora bydła byłaby krową. STYL-BUDOWLI rozdz. 78 pkt 13.
+
 ### 2026-12-05: Sanktuarium Hefajstosa; PR gałęzi roboczej
 
 Właściciel: „PR i merge. Kolejny budynek”. PR z modelami od mur do Aresa; Hefajstos (13 × 8, drugi z pary) w układzie Aresa: kuźnia w portyku od zachodu, trzy złocone trójnogi od wschodu, sześć złotych służebnic jako rzeźby (6 z danych), ogień na ołtarzu. STYL-BUDOWLI rozdz. 78 pkt 12.

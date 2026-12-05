@@ -1152,5 +1152,183 @@ def build_hephaestus(b, rng, room):
                   ((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + GOD_H + 0.8)])
 
 
+# --- The sanctuary of Artemis (16 x 10 tiles, 32 x 20 m) --------------------------------------------------------------
+# Artemis (common knowledge): the huntress, the goddess of the wild and of the moon; her bow and quiver, the
+# crescent on her brow, the torches she carries by night; her sacred groves; the hunters' offerings of antlers and
+# boars' heads hung in her sanctuaries. The plot: the temple of the Grove moved to the middle (TX east, TY south); on
+# the west her sacred grove of cypresses and myrtle in a bed with a marble kerb; on the east a marble wall hung with
+# the hunters' trophies, stags' heads and boars' heads on their plaques, cypresses behind it; the altar between two
+# bronze torches burning; six sculptures (data/gods.json `sculptures`): marble huntresses with bronze bows, two by
+# the steps, two before the grove, two before the trophies; the bronze Artemis with bow and quiver on the great
+# pedestal at the entrance in the south-west; cypresses at the front corners.
+
+TX, TY = 6.0, 4.0
+ARTEMIS_GOD = (GOD[0] + 0.6, GOD[1] + TY + 2.5)
+HUNTRESSES = ((MAENADS[0] + TX, MAENAD_Y + TY), (MAENADS[1] + TX, MAENAD_Y + TY), (2.6, 11.0), (8.4, 11.0), (24.0, 8.2),
+              (30.0, 8.2))
+GROVE = (1.0, 1.0, 9.8, 9.2)  # the sacred grove's bed: x0, y0, x1, y1
+GROVE_KERB = 0.22
+TROPHY_WALL = (22.4, 4.2, 31.2, 4.65)  # x0, y0, x1, y1
+TROPHY_WALL_H = 2.6
+
+
+@D.finishing
+def crescent_relief(b, c):
+    """A gilt crescent moon, its horns up, on the pediment's face."""
+    x, y, z = c
+    b.prop("pediment crescent", t(x - 0.4), t(y), t(z - 0.36), t(x + 0.4), t(y + 0.1), t(z + 0.3))
+    if not b.detail:
+        b.box(t(x - 0.26), t(y), t(z - 0.3), t(0.52), t(0.06), t(0.5), "gilt_bronze", stage=0.9)
+        return
+    n = 16
+    pts = [(x + 0.32 * math.cos(math.radians(200 + 140 * k / n)), y + 0.03, z - 0.02 + 0.32 * math.sin(math.radians(200 + 140 * k / n)))
+           for k in range(n + 1)]
+    b.tube_path(_T(pts), lambda f: t(0.075 * math.sin(math.pi * f) + 0.008), "gilt_bronze", sides=10, stage=0.9, tint=0.6)
+
+
+@makes("fire")
+def torches(b, rng, x0, y0, x1, y1, top):
+    """Artemis's: two bronze torches burning either side of the altar, on tall stands, a bowl of coals on each."""
+    cy = (y0 + y1) / 2
+    for k, cx in enumerate((x0 - 0.75, x1 + 0.75)):
+        h = 1.55
+        b.solid("torch %d" % (k + 1), t(cx - 0.2), t(cy - 0.2), t(PAVE), t(cx + 0.2), t(cy + 0.2), t(PAVE + h))
+        b.lathe(t(cx), t(cy), t(PAVE), [(t(0.2), 0), (t(0.18), t(0.05)), (t(0.06), t(0.12)), (t(0.04), t(0.3)), (t(0.035), t(h - 0.25)),
+                                        (t(0.06), t(h - 0.2)), (t(0.17), t(h - 0.05)), (t(0.18), t(h)), (t(0.15), t(h))], "bronze",
+                sides=16 if b.detail else 6, stage=0.6, tint=0.45, smooth=2 if b.detail else 0)
+        b.lathe(t(cx), t(cy), t(PAVE + h - 0.06), [(t(0.15), 0), (t(0.1), t(0.05)), (t(0.0), t(0.07))], "embers",
+                sides=12 if b.detail else 6, stage=0.95, tint=0.7)
+        b.prop("torch flame %d" % (k + 1), t(cx - 0.15), t(cy - 0.15), t(PAVE + h), t(cx + 0.15), t(cy + 0.15), t(PAVE + h + 0.5))
+        _fire(b, cx, cy, PAVE + h - 0.01, 0.1, 0.06, (0.25, 0.45), 6, "torch %d" % k)
+
+
+def _huntress(b, x, y, z, s, part="bronze", tint=0.42, crescent=False):
+    """A bow held down in the left hand, its string to the body; a quiver of arrows slung on the back; a crescent on
+    the brow (`crescent`, the goddess); on a standing robed figure (bo_sculptor.figure, arms down; `s` its height
+    / 1.7)."""
+    fine = b.detail
+    wx, wy, wz = x - 0.25 * s, y + 0.06 * s, z + 0.9 * s  # the left hand
+    n = 10 if fine else 4
+    bow = [(wx - 0.09 * s * math.sin(math.pi * k / n), wy, wz - 0.5 * s + 1.0 * s * k / n) for k in range(n + 1)]
+    b.tube_path(_T(bow), lambda f: t((0.016 - 0.008 * abs(2 * f - 1)) * s), part, sides=6 if fine else 3, stage=0.92, tint=tint + 0.08)
+    if fine:
+        b.tube_path(_T([bow[0], bow[-1]]), t(0.003 * s), part, sides=3, stage=0.92, tint=tint)  # the string
+    q0, q1 = (x + 0.1 * s, y - 0.15 * s, z + 0.98 * s), (x - 0.07 * s, y - 0.15 * s, z + 1.58 * s)  # the quiver, its mouth up left
+    b.tube_path(_T([q0, q1]), t(0.055 * s), part, sides=10 if fine else 4, stage=0.92, tint=tint - 0.05)
+    if fine:
+        for k in range(4):  # the arrows' feathered ends out of its mouth
+            a = 2 * math.pi * k / 4
+            r0 = (q1[0] + 0.025 * s * math.cos(a), q1[1] + 0.025 * s * math.sin(a), q1[2])
+            b.tube_path(_T([r0, (r0[0] - 0.05 * s, r0[1], r0[2] + 0.14 * s)]), t(0.008 * s), part, sides=4, stage=0.92, tint=tint + 0.1)
+    if crescent:
+        m = 8 if fine else 3
+        pts = [(x + 0.09 * s * math.cos(math.radians(200 + 140 * k / m)), y + 0.11 * s, z + 1.76 * s + 0.09 * s * math.sin(math.radians(200 + 140 * k / m)))
+               for k in range(m + 1)]
+        b.tube_path(_T(pts), lambda f: t((0.02 * math.sin(math.pi * f) + 0.004) * s), "gilt_bronze", sides=6 if fine else 3, stage=0.93,
+                    tint=0.6)
+
+
+def artemis_colossus(b, rng):
+    """The great Artemis in bronze at the entrance: on a tall pedestal with a wreath in relief, in a short robe, her
+    bow in her left hand, her quiver on her back, the gilt crescent on her brow."""
+    cx, cy = ARTEMIS_GOD
+    dw, dh = GOD_DIE
+    z = MO.die(b, cx, cy, PAVE, dw, dh)
+    if b.detail:
+        MO.wreath(b, (cx, cy + dw, PAVE + dh * 0.5), (0, 1), 0.24, part="bronze", leaves=18)
+    m = b.mark()
+    SC.figure(b, cx, cy, z, GOD_H, robed=True, raised=False, spear=False, tint=0.4)
+    _huntress(b, cx, cy, z, GOD_H / 1.7, tint=0.4, crescent=True)
+    b.solid_since("colossus", m)
+
+
+def huntresses(b, rng):
+    """The six sculptures (data/gods.json `sculptures`): marble huntresses, the goddess's companions, robed, a bronze
+    bow and quiver each, on pedestals."""
+    for k, (x, y) in enumerate(HUNTRESSES):
+        z = MO.die(b, x, y, PAVE, 0.36, 0.9, meander=b.detail)
+        m = b.mark()
+        SC.figure(b, x, y, z, 1.8, part="marble", robed=True, raised=False, spear=False, tint=0.62)
+        _huntress(b, x, y, z, 1.8 / 1.7, tint=0.45)
+        b.solid_since("huntress %d" % (k + 1), m)
+
+
+@makes("plant", "soil")
+def sacred_grove(b, rng):
+    """On the west the sacred grove: a bed of earth in a marble kerb, cypresses in rows in it, myrtles between them."""
+    x0, y0, x1, y1 = GROVE
+    z = PAVE + GROVE_KERB
+    b.solid("grove bed", t(x0), t(y0), t(PAVE), t(x1), t(y1), t(z), block="grove")
+    for sx, sy, sw, sd in ((x0, y0, x1 - x0, 0.25), (x0, y1 - 0.25, x1 - x0, 0.25), (x0, y0 + 0.25, 0.25, y1 - y0 - 0.5),
+                           (x1 - 0.25, y0 + 0.25, 0.25, y1 - y0 - 0.5)):
+        b.cbox(t(sx), t(sy), t(PAVE), t(sw), t(sd), t(GROVE_KERB + 0.04), t(0.015), "marble", stage=0.3, tint=0.6)
+    b.box(t(x0 + 0.25), t(y0 + 0.25), t(PAVE), t(x1 - x0 - 0.5), t(y1 - y0 - 0.5), t(GROVE_KERB - 0.02), "soil", stage=0.35, tint=0.4)
+    crng = random.Random(17)
+    for i in range(4):
+        for j in range(3):
+            cx = x0 + 1.1 + (x1 - x0 - 2.2) * i / 3 + (0.5 if j % 2 else 0.0) * (1 if i < 3 else -1)
+            cy = y0 + 1.1 + (y1 - y0 - 2.2) * j / 2
+            P.cypress(b, crng, cx, cy, z=z, h=4.0 + crng.uniform(-0.5, 0.6))
+    for k, (sx, sy) in enumerate(((x0 + 2.4, y0 + 2.6), (x0 + 6.0, y0 + 2.6), (x0 + 4.2, y1 - 2.6), (x0 + 6.6, y1 - 2.3))):
+        G.shrub(b, sx, sy, z, 0.9, "myrtle", rng, name="grove myrtle %d" % (k + 1))
+
+
+def trophy_wall(b, rng):
+    """On the east a marble wall under a coping hung on its south face with the hunters' offerings: stags' and
+    boars' heads on wooden plaques; cypresses behind it."""
+    import bo_hunt as HU
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " trophy wall")
+    x0, y0, x1, y1 = TROPHY_WALL
+    h = TROPHY_WALL_H - 0.16
+    _ashlar(b, g, x0, y0, x1 - x0, y1 - y0, PAVE, h, (0.2, 0.45), True, block="trophy wall")
+    b.solid("trophy wall coping", t(x0 - 0.06), t(y0 - 0.06), t(PAVE + h), t(x1 + 0.06), t(y1 + 0.06), t(PAVE + TROPHY_WALL_H),
+            block="trophy wall")
+    b.cbox(t(x0 - 0.06), t(y0 - 0.06), t(PAVE + h), t(x1 - x0 + 0.12), t(y1 - y0 + 0.12), t(0.16), t(0.015), "marble", stage=0.55,
+           tint=0.65)
+    n = 7
+    for k in range(n):
+        sx = x0 + 0.7 + (x1 - x0 - 1.4) * k / (n - 1)
+        stag = k % 2 == 0
+        sz = PAVE + (1.55 if stag else 1.6)
+        b.prop("trophy %d" % (k + 1), t(sx - 0.42), t(y1), t(sz - 0.3), t(sx + 0.42), t(y1 + 0.6), t(sz + (0.75 if stag else 0.6)))
+        HU._plaque(b, sx, y1, sz, "s")
+        if stag:
+            HU.deer_head(b, sx, y1 + 0.04, sz, "s", scale=0.85, rng=rng)
+        else:
+            HU.boar_head(b, sx, y1 + 0.04, sz, "s", scale=0.85, rng=rng)
+    crng = random.Random(19)
+    for k in range(5):  # the cypresses behind it
+        with b.making("plant"):
+                P.cypress(b, crng, x0 + 0.8 + (x1 - x0 - 1.6) * k / 4, y0 - 1.6, z=PAVE, h=3.8 + crng.uniform(-0.3, 0.5))
+
+
+@makes("plant")
+def artemis_greens(b, rng):
+    """Laurels in pots by the porch's steps, cypresses at the plot's front corners."""
+    for px in (5.2 + TX, 14.8 + TX):
+        D.potted_plant(b, px, 10.9 + TY, scale=0.75, rng=rng, z=PAVE, name="laurel %.1f" % px, bloom=None)
+    crng = random.Random(23)
+    for x in (0.9, 31.1):
+        P.cypress(b, crng, x, 19.1, z=PAVE, h=3.6 + crng.uniform(-0.2, 0.3))
+
+
+def build_artemis(b, rng, room):
+    b.wonk = 0.16  # 16 tiles wide
+    paving(b, 32.0, 20.0, rng)
+    krepis(b, rng, dx=TX, dy=TY)
+    temple(b, rng, room, lambda bb, c: crescent_relief(bb, c), dx=TX, dy=TY)
+    altar(b, rng, dx=TX, dy=TY, offering=torches, ivy=False)
+    artemis_colossus(b, rng)
+    huntresses(b, rng)
+    sacred_grove(b, rng)
+    trophy_wall(b, rng)
+    artemis_greens(b, rng)
+    x0, y0, x1, y1 = TEMPLE
+    gx, gy = ARTEMIS_GOD
+    scaffolds(b, [((x0 + TX, y0 + TY, x1 + TX, y1 + TY), 5.6), (TROPHY_WALL, TROPHY_WALL_H + 0.6),
+                  ((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + GOD_H + 0.6)])
+
+
 BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes, "sanctuary_aphrodite": build_aphrodite, "sanctuary_ares": build_ares,
-         "sanctuary_hephaestus": build_hephaestus}
+         "sanctuary_hephaestus": build_hephaestus,
+         "sanctuary_artemis": build_artemis}
