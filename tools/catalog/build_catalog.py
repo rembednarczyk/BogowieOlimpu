@@ -140,7 +140,10 @@ for k, p in enumerate(parts):
     for e in mine:
         for f in files_of(e): shutil.copyfile(os.path.join(STAGE, f), os.path.join(d, "models", f))
     data = json.dumps({"tabs": TABS, "entries": mine, "part": k, "parts": links}, ensure_ascii=False).replace("</", "<\\/")
-    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(template.replace("/*CATALOG*/", data))
+    page = template.replace("/*CATALOG*/", data)
+    if len(parts) > 1:
+        page = page.replace("<title>Katalog budynków</title>", "<title>Katalog budynków %d</title>" % (k + 1), 1)
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
     b, n = load(k)
     if b > 256e6 or n + 1 > 511:
         print("WARNING part%d is over one artifact version (256 MB, 511 files): move its newest buildings to a new volume in parts.json" % (k + 1))
