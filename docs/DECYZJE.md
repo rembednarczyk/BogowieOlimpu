@@ -779,3 +779,7 @@ Właściciel: „PR i merge. Następnie kolejny budynek”, wybór „Mur, wież
 ### 2026-12-05: Brama Atlantydy
 
 Właściciel: „Chyba brakuje jeszcze bramy z Atlantydy?”. Brama ma teraz wersję Atlantydy jak wieża (`gatehouse_atlantean_<historia>`): niebiesko-szare ciosy, pas z orichalku, turkusowe dachy z antefiksami, łuk z klinów marmurowych i turkusowych ze zwornikiem z orichalku (wzorzec mostu Atlantydy), skrzydła okute orichalkiem. Gra wybiera ją według kultury miasta (`fort_model`). Mechanika bez zmian (STYL-BUDOWLI rozdz. 69 pkt 5a).
+
+### 2026-12-05: Wejście na mury
+
+Właściciel: „Którędy wchodzi się na mury?”, potem „Robimy 1 i 2”. Wieża ma drzwi na parterze od południa modelu i gra obraca ją drzwiami do najbliższej drogi (`DOOR_TO_ROAD`); na każdym boku drzwi na chodnik muru. Wieża urosła do 8 m (pas między kondygnacjami na 6 m, nad drzwiami na chodnik). Brama ma drzwi z przejazdu do obu wież i drzwi na chodnik nad przejazdem i na dochodzące mury. Schodów przy murze nie ma: na mur wchodzi się z wież i bram, jak wartownicy w mechanice (Z:146). Patrol po murach w rdzeniu to luka L-136 (patrol po murach), poza tą zmianą (STYL-BUDOWLI rozdz. 69 pkt 3a).

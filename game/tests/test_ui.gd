@@ -859,6 +859,7 @@ func _process(_d: float) -> bool:
 	check(game.fort_model("gatehouse", 7, "", true).begins_with("gatehouse_atlantean_") and
 		not game.fort_model("gatehouse", 7, "", false).begins_with("gatehouse_atlantean_"), "Atlantis's gates have their own model")
 	check(game.fort_model("wall", 12, "tee", false) == game.fort_model("wall", 17, "tee", false), "six walls in a row share a story")
+	check("tower" in game.DOOR_TO_ROAD, "the tower's door (the model's south) looks at the road its sentries come by")
 	check(game.gate_turn(0) == 0 and game.gate_turn(1) == 1 and game.gate_turn(2) == 0 and game.gate_turn(3) == 1,
 		"the gate turns a quarter when 3x5")
 	var saved_forts: Dictionary = game.fort_tiles.duplicate()

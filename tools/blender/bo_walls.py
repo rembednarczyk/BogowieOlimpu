@@ -40,7 +40,8 @@ STORIES = {"new": "nowy: czyste ciosy, ostre blanki",
 NOTES = {"post": "słupek bez sąsiadów", "end": "koniec muru", "straight": "prosty odcinek", "corner": "narożnik",
          "tee": "trójnik", "cross": "krzyż (środek grubego muru)"}
 TOWER = 4.0  # the tower's side (2 x 2 tiles)
-TOWER_H = 7.2  # its walls' top under the roof
+TOWER_H = 8.0  # its walls' top under the roof
+TOWER_BAND = WALL_H + 2.0  # the band between its storeys, over the doors onto the walk
 UPPER = 0.14  # the upper storey's faces from the tile's edge
 GATE = (10.0, 6.0)  # the gatehouse: 5 x 3 tiles, the road north-south through its middle tile
 GATE_TOWER_H = 6.6
@@ -271,6 +272,46 @@ def _windows(b, rng, x0, y0, x1, y1, z, w, h, faces, atlantean):
                           "painted_wood_blue" if atlantean else "wood", stage=0.96, tint=0.5)
 
 
+def _door(b, side, x0, y0, x1, y1, c, z, w, h, atlantean, name):
+    """A door in a face of the block (x0, y0)-(x1, y1) on its `side` ("n", "e", "s", "w"), centred on c along the face,
+    its sill at z: a leaf of boards with two straps (iron; orichalc in Atlantis) in a frame of stone (marble) jambs
+    and a lintel standing 1.5 cm off the face, so a face at the plot's edge needs 2 cm."""
+    frame = "marble" if atlantean else "stone"
+    strap = "orichalc" if atlantean else "iron"
+    leaf = "painted_wood_blue" if atlantean else "dark_wood"
+    jamb, lint, off = 0.1, 0.16, 0.015
+
+    def put(a0, a1, z0, z1, d0, d1, part, tint, cham=0.0):  # a box from a0 to a1 along the face, d0 to d1 out of it
+        if side in "ns":
+            fy, o = (y0, -1) if side == "n" else (y1, 1)
+            ya, yb = sorted((fy + o * d0, fy + o * d1))
+            args = (t(a0), t(ya), t(z0), t(a1 - a0), t(yb - ya), t(z1 - z0))
+        else:
+            fx, o = (x0, -1) if side == "w" else (x1, 1)
+            xa, xb = sorted((fx + o * d0, fx + o * d1))
+            args = (t(xa), t(a0), t(z0), t(xb - xa), t(a1 - a0), t(z1 - z0))
+        if cham:
+            b.cbox(*args, t(cham), part, stage=0.6, tint=tint)
+        else:
+            b.box(*args, part, stage=0.6, tint=tint)
+
+    lo, hi = c - w / 2 - jamb, c + w / 2 + jamb
+    if side in "ns":
+        fy, o = (y0, -1) if side == "n" else (y1, 1)
+        b.prop(name, t(lo), t(min(fy, fy + o * off)), t(z), t(hi), t(max(fy, fy + o * off)), t(z + h + lint))
+    else:
+        fx, o = (x0, -1) if side == "w" else (x1, 1)
+        b.prop(name, t(min(fx, fx + o * off)), t(lo), t(z), t(max(fx, fx + o * off)), t(hi), t(z + h + lint))
+    put(c - w / 2, c + w / 2, z, z + h, -0.004, 0.003, leaf, 0.35)  # the leaf
+    put(lo, c - w / 2, z, z + h, 0.0, off, frame, 0.7, 0.008)  # the jambs and the lintel
+    put(c + w / 2, hi, z, z + h, 0.0, off, frame, 0.7, 0.008)
+    put(lo, hi, z + h, z + h + lint, 0.0, off, frame, 0.7, 0.008)
+    if b.detail:
+        for zz in (z + 0.3, z + h - 0.4):
+            put(c - w / 2 + 0.03, c + w / 2 - 0.03, zz, zz + 0.07, 0.003, 0.009, strap, 0.5)
+        put(c + w / 4 - 0.03, c + w / 4 + 0.03, z + h * 0.48, z + h * 0.48 + 0.06, 0.003, 0.012, strap, 0.6)  # the ring
+
+
 def _slits(b, x0, y0, x1, y1, z, faces):
     """Arrow slits in the lower storey: a dark slot with a stone frame."""
     for s in faces:
@@ -291,21 +332,28 @@ def tower(b, rng, story, atlantean=False):
     windows with shutters above, a gable roof (terracotta; in Atlantis turquoise with orichalc on its eaves and a
     siphon of orichalc for the Atlantean Fire out of its south and east windows)."""
     part = "stone_cool" if atlantean else "stone"
-    zb = WALL_H + PARAPET_H + 0.15  # the band over the walk's parapets
-    block(b, rng, 0.02, 0.02, TOWER - 0.02, TOWER - 0.02, zb, "nesw", story, name="tower", part=part, walk=False)
-    _slits(b, 0.02, 0.02, TOWER - 0.02, TOWER - 0.02, 1.8, "nesw")
+    zb = TOWER_BAND
+    e0, e1 = 0.02, TOWER - 0.02
+    block(b, rng, e0, e0, e1, e1, zb, "nesw", story, name="tower", part=part, walk=False)
+    _slits(b, e0, e0, e1, e1, 1.8, "new")
+    # The way up: a door to the road on the south (the game turns the tower so it looks at the road, boot.gd
+    # DOOR_TO_ROAD), the stairs inside, a door onto the walk on every side (the model does not know which sides a wall
+    # joins; on a side without one the door stays shut).
+    _door(b, "s", e0, e0, e1, e1, TOWER / 2, 0.0, 1.0, 2.1, atlantean, "tower door")
+    for side in "nesw":
+        _door(b, side, e0, e0, e1, e1, TOWER / 2, WALL_H, 0.8, 1.8, atlantean, "walk door " + side)
     x0, y0, x1, y1 = UPPER, UPPER, TOWER - UPPER, TOWER - UPPER  # the upper storey steps in over the band
     block(b, rng, x0, y0, x1, y1, TOWER_H, "nesw", story, name="tower top", part=part, walk=False, base=zb)
     b.cbox(t(0.02), t(0.02), t(zb - 0.02), t(TOWER - 0.04), t(TOWER - 0.04), t(0.16), t(0.02),
            "orichalc" if atlantean else part, stage=0.6, tint=0.6)
-    _windows(b, rng, x0, y0, x1, y1, zb + 0.55, 0.55, 0.8, "nesw", atlantean)
+    _windows(b, rng, x0, y0, x1, y1, zb + 0.45, 0.55, 0.8, "nesw", atlantean)
     # The cornice and the roof, its gables south and north (ridge along y: a gable toward the camera).
     b.cbox(t(x0 - 0.08), t(y0 - 0.08), t(TOWER_H - 0.02), t(x1 - x0 + 0.16), t(y1 - y0 + 0.16), t(0.14), t(0.02),
            "marble" if atlantean else part, stage=0.62, tint=0.6)
     D.tiled_roof(b, x0 - 0.08, y0 - 0.08, x1 - x0 + 0.16, y1 - y0 + 0.16, TOWER_H + 0.12, 1.3, rng, along_x=False, overhang=0.25,
                  gable=part, antefix=atlantean, tiles="roof_turquoise" if atlantean else "roof_tile")
     if atlantean and b.detail:  # the fire siphon: an orichalc nozzle on a swivel out of the south and east windows
-        zs = zb + 0.55 + 0.25
+        zs = zb + 0.45 + 0.25
         for s in ("s", "e"):
             c = (x0 + x1) / 2  # between the two windows, out of a round port
             if s == "s":
@@ -319,7 +367,7 @@ def tower(b, rng, story, atlantean=False):
             tip = tuple(p1[i] + (p1[i] - p0[i]) * 0.15 for i in range(3))
             b.tube_path([tuple(t(v) for v in p1), tuple(t(v) for v in tip)], t(0.07), "orichalc", sides=10, stage=0.97, tint=0.8)
     if story == "ivy" and b.detail:
-        zi = WALL_H + PARAPET_H + 0.31  # up the south-east corner of the upper storey, clear of the windows
+        zi = zb + 0.16  # up the south-east corner of the upper storey, clear of the windows
         D.ivy(b, TOWER - UPPER - 0.46, TOWER - UPPER - 0.02, 0.42, zi, TOWER_H - 0.5, rng, along_x=True, out=1, name="tower ivy s")
         D.ivy(b, TOWER - UPPER - 0.02, TOWER - UPPER - 0.46, 0.42, zi, TOWER_H - 0.9, rng, along_x=False, out=1, name="tower ivy e")
     b.scaffold(height=t(TOWER_H + 2.0))
@@ -336,17 +384,24 @@ def gatehouse(b, rng, story, atlantean=False):
     trim = "marble" if atlantean else "stone"
     px0, px1 = PASSAGE
     y0, y1 = 0.12, Dp - 0.12
-    for tx0, tx1, free in ((0.0, px0, "nsew"), (px1, W, "nsew")):
+    gx0, gx1 = 0.02, W - 0.02  # the outer faces 2 cm in: room for the doors' frames in the plot
+    for tx0, tx1, free in ((gx0, px0, "nsew"), (px1, gx1, "nsew")):
         block(b, rng, tx0, y0, tx1, y1, GATE_TOWER_H, free, story, name="gate tower", part=part, walk=False)
+        # The way up: a door from the passage (south of the open leaves), the stairs inside, doors onto the walk over
+        # the passage and onto the wall joining the gate's end.
+        inner, outer = ("e", "w") if tx0 == gx0 else ("w", "e")
+        _door(b, inner, tx0, y0, tx1, y1, 4.85, 0.0, 0.8, 2.0, atlantean, "gate door " + inner)
+        _door(b, inner, tx0, y0, tx1, y1, Dp / 2, WALL_H, 0.8, 1.8, atlantean, "gate walk door " + inner)
+        _door(b, outer, tx0, y0, tx1, y1, Dp / 2, WALL_H, 0.8, 1.8, atlantean, "gate walk door " + outer)
         _slits(b, tx0, y0, tx1, y1, 1.8, "ns")
         _windows(b, rng, tx0, y0, tx1, y1, 4.7, 0.5, 0.75, "s", atlantean)
         if atlantean and b.detail:  # the orichalc band at the walk's height, on the faces to north and south
             for fy, o in ((y0, -1), (y1, 1)):
                 b.box(t(tx0 + 0.02), t(fy if o > 0 else fy - 0.03), t(WALL_H + 0.1), t(tx1 - tx0 - 0.04), t(0.03), t(0.12), "orichalc",
                       stage=0.9, tint=0.6)
-        b.cbox(t(tx0 - (0.0 if tx0 == 0.0 else 0.08)), t(y0 - 0.08), t(GATE_TOWER_H - 0.02), t(tx1 - tx0 + 0.08), t(y1 - y0 + 0.16), t(0.14),
+        b.cbox(t(tx0 - (0.0 if tx0 == gx0 else 0.08)), t(y0 - 0.08), t(GATE_TOWER_H - 0.02), t(tx1 - tx0 + 0.08), t(y1 - y0 + 0.16), t(0.14),
                t(0.02), trim, stage=0.62, tint=0.6)
-        D.tiled_roof(b, tx0 + (0.0 if tx0 == 0.0 else -0.08), y0 - 0.08, tx1 - tx0 + 0.08, y1 - y0 + 0.16, GATE_TOWER_H + 0.12, 1.25, rng,
+        D.tiled_roof(b, tx0 + (0.0 if tx0 == gx0 else -0.08), y0 - 0.08, tx1 - tx0 + 0.08, y1 - y0 + 0.16, GATE_TOWER_H + 0.12, 1.25, rng,
                      along_x=False, overhang=0.25, gable=part, antefix=atlantean, tiles="roof_turquoise" if atlantean else "roof_tile")
     # The passage's top: from the arch's crown to the walk, the walk and its parapets (north and south).
     zc = ARCH_Z + (px1 - px0) / 2
@@ -379,8 +434,8 @@ def gatehouse(b, rng, story, atlantean=False):
                     b.box(t(fx + (0.004 if side < 0 else -0.004)), t(ym + 0.1 + 0.19 * k), t(zz + 0.02), t(0.008), t(0.04), t(0.04),
                           "orichalc" if atlantean else "iron", stage=0.97, tint=0.6)
     if story == "ivy" and b.detail:
-        _ivy(b, rng, 0.0, y0, px0, y1, "s", GATE_TOWER_H - 1.0, name="gate ivy west")
-        _ivy(b, rng, px1, y0, W, y1, "s", GATE_TOWER_H - 1.0, name="gate ivy east")
+        _ivy(b, rng, gx0, y0, px0, y1, "s", 4.5, name="gate ivy west")  # under the windows
+        _ivy(b, rng, px1, y0, gx1, y1, "s", 4.5, name="gate ivy east")
     b.scaffold(height=t(GATE_TOWER_H + 1.9))
 
 
