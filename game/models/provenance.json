@@ -406,6 +406,54 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, gildia rzemieślników: dom cechu z kamienia łamanego pod brązową dachówką z wieńcem nad drzwiami, żuraw z dwóch nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy bęben kolumny w pętli pracy; dachówki na palecie, belki, leżące bębny, stojak z narzędziami; historia: narzędzia: stojak z młotami i dłutami, kosz klinów, blok z wilkiem do podnoszenia"
  },
+ "avenue_beds.glb": {
+  "building": "avenue",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pole ozdoby alei 1 × 1 (droga od wschodu modelu, gra obraca pole do drogi, wzory na przemian wzdłuż drogi): chodnik z bruku przy drodze; historia: rabata: rabata kwiatów z oleandrem i bukszpanem"
+ },
+ "avenue_beds_lod1.glb": {
+  "building": "avenue",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pole ozdoby alei 1 × 1 (droga od wschodu modelu, gra obraca pole do drogi, wzory na przemian wzdłuż drogi): chodnik z bruku przy drodze; historia: rabata: rabata kwiatów z oleandrem i bukszpanem"
+ },
+ "avenue_olive.glb": {
+  "building": "avenue",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pole ozdoby alei 1 × 1 (droga od wschodu modelu, gra obraca pole do drogi, wzory na przemian wzdłuż drogi): chodnik z bruku przy drodze; historia: oliwka: drzewo oliwne na trawniku"
+ },
+ "avenue_olive_lod1.glb": {
+  "building": "avenue",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pole ozdoby alei 1 × 1 (droga od wschodu modelu, gra obraca pole do drogi, wzory na przemian wzdłuż drogi): chodnik z bruku przy drodze; historia: oliwka: drzewo oliwne na trawniku"
+ },
  "baths_labrum.glb": {
   "building": "baths",
   "footprint": [
@@ -993,6 +1041,54 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, chata myśliwych: chata z desek na kamiennym cokole pod strzechą, rzeźnia z dzikiem na szubienicy, tasak w pętli pracy, czaszka dzika; historia: trofea: tablica z czaszkami dzików i skrzyżowanymi oszczepami, sieć na dziki"
+ },
+ "boulevard_column.glb": {
+  "building": "boulevard",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pole ozdoby bulwaru 1 × 1 (droga od wschodu modelu, gra obraca pole do drogi, wzory na przemian wzdłuż drogi): chodnik z bruku przy drodze; historia: kolumna: jońska kolumna na cokole z brązową czarą ognia, bruk"
+ },
+ "boulevard_column_lod1.glb": {
+  "building": "boulevard",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pole ozdoby bulwaru 1 × 1 (droga od wschodu modelu, gra obraca pole do drogi, wzory na przemian wzdłuż drogi): chodnik z bruku przy drodze; historia: kolumna: jońska kolumna na cokole z brązową czarą ognia, bruk"
+ },
+ "boulevard_cypress.glb": {
+  "building": "boulevard",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pole ozdoby bulwaru 1 × 1 (droga od wschodu modelu, gra obraca pole do drogi, wzory na przemian wzdłuż drogi): chodnik z bruku przy drodze; historia: cyprys: cyprys na trawniku między dwiema kulami bukszpanu"
+ },
+ "boulevard_cypress_lod1.glb": {
+  "building": "boulevard",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pole ozdoby bulwaru 1 × 1 (droga od wschodu modelu, gra obraca pole do drogi, wzory na przemian wzdłuż drogi): chodnik z bruku przy drodze; historia: cyprys: cyprys na trawniku między dwiema kulami bukszpanu"
  },
  "bridge_1.glb": {
   "building": "bridge",
@@ -2043,6 +2139,78 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "kolumna ozdobna 1 × 1: marmurowe stopnie na bruku, cokół z meandrem, kolumna z marmuru i ofiara na szczycie, donice w narożnikach; historia: jońska: kolumna z wolutami, na szczycie marmurowa urna"
+ },
+ "commemorative_monument_column.glb": {
+  "building": "commemorative_monument",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pomnik pamiątkowy 3 × 3: marmurowa platforma z trzech stopni na bruku, cokół z kamienia z meandrem, cyprysy w tylnych narożnikach; historia: kolumna zwycięstwa: koryncka kolumna ze złotym trójnogiem na szczycie"
+ },
+ "commemorative_monument_column_lod1.glb": {
+  "building": "commemorative_monument",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pomnik pamiątkowy 3 × 3: marmurowa platforma z trzech stopni na bruku, cokół z kamienia z meandrem, cyprysy w tylnych narożnikach; historia: kolumna zwycięstwa: koryncka kolumna ze złotym trójnogiem na szczycie"
+ },
+ "commemorative_monument_statue.glb": {
+  "building": "commemorative_monument",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pomnik pamiątkowy 3 × 3: marmurowa platforma z trzech stopni na bruku, cokół z kamienia z meandrem, cyprysy w tylnych narożnikach; historia: posąg: brązowy posąg założyciela z wieńcem na wysokim cokole"
+ },
+ "commemorative_monument_statue_lod1.glb": {
+  "building": "commemorative_monument",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pomnik pamiątkowy 3 × 3: marmurowa platforma z trzech stopni na bruku, cokół z kamienia z meandrem, cyprysy w tylnych narożnikach; historia: posąg: brązowy posąg założyciela z wieńcem na wysokim cokole"
+ },
+ "commemorative_monument_trophy.glb": {
+  "building": "commemorative_monument",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pomnik pamiątkowy 3 × 3: marmurowa platforma z trzech stopni na bruku, cokół z kamienia z meandrem, cyprysy w tylnych narożnikach; historia: tropajon: pień dębu z brązowym pancerzem, hełmem, tarczą i włóczniami"
+ },
+ "commemorative_monument_trophy_lod1.glb": {
+  "building": "commemorative_monument",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pomnik pamiątkowy 3 × 3: marmurowa platforma z trzech stopni na bruku, cokół z kamienia z meandrem, cyprysy w tylnych narożnikach; historia: tropajon: pień dębu z brązowym pancerzem, hełmem, tarczą i włóczniami"
  },
  "common_agora.glb": {
   "building": "common_agora",

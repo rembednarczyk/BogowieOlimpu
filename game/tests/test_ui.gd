@@ -841,6 +841,21 @@ func _process(_d: float) -> bool:
 				"decoration model and far view, no ruin: " + dname)
 		check(game._model_name(dtype, 0, 7).begins_with(dtype + "_"), "a decoration takes a story's model: " + dtype)
 	check("fish_pond" in game.ALWAYS_WORKING and not "park" in game.ALWAYS_WORKING, "the pond's water moves; a park has none")
+	# Boulevards and avenues (ch. 71): each ornament tile turned to its road (the model's road east), the pieces taking
+	# turns along the road, the same on both sides; the commemorative monument's three stories (ch. 72).
+	var op: Array = game.ornament_piece("boulevard", Vector2i(4, 10), Vector2i(5, 10))  # road east: no turn
+	check(op[1] == 0 and op[0] == "boulevard_column", "a boulevard tile west of its road: no turn, even row a column")
+	op = game.ornament_piece("boulevard", Vector2i(6, 11), Vector2i(5, 11))  # road west: half a turn; odd row
+	check(op[1] == 2 and op[0] == "boulevard_cypress", "a tile east of its road: half a turn, odd row a cypress")
+	op = game.ornament_piece("avenue", Vector2i(7, 3), Vector2i(7, 4))  # road south: d 1 -> 2 needs k = 3
+	check(op[1] == 3 and op[0] == "avenue_beds", "an avenue tile north of its road: three quarters, odd column a bed")
+	op = game.ornament_piece("avenue", Vector2i(8, 5), Vector2i(8, 4))  # road north: k = 1
+	check(op[1] == 1 and op[0] == "avenue_olive", "a tile south of its road: a quarter turn, even column an olive")
+	for sname in ["boulevard_column", "boulevard_cypress", "avenue_olive", "avenue_beds", "commemorative_monument_statue",
+			"commemorative_monument_column", "commemorative_monument_trophy"]:
+		check(game._model(sname) != null and game._model(sname + "_lod1") != null and game._model(sname + "_ruin") == null,
+			"street piece or monument: model and far view, no ruin: " + sname)
+	check(game.BUILDING_STORIES["commemorative_monument"] == ["statue", "column", "trophy"], "the monument's three stories")
 	# Walls, towers, gates (ch. 69): a wall's piece and turn by its neighbours (N E S W), a turn by k quarters taking
 	# the model's direction d to d - k; every piece and story has its model and far view, no ruin; Atlantis's tower;
 	# the gate a quarter turn when 3x5.

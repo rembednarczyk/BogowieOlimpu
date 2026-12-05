@@ -235,6 +235,8 @@ def footprint(building_id):
     if building_id == "horse_ranch_enclosure":  # the ranch's 3x3 enclosure, its own model (bo_ranch.py)
         return 3, 3
     stats = {o["id"]: o for o in json.loads((REPO / "data" / "building_stats.json").read_text())}
+    if stats[building_id]["size"].endswith("xn r"):  # boulevard, avenue: one model an ornament tile (bo_aesthetics.py)
+        return 1, 1
     if stats[building_id]["size"] == "1xn":  # the wall: one model a tile, laid one by one (bo_walls.py)
         return 1, 1
     if stats[building_id]["size"] == "m":  # sheep, goats: on one meadow tile (city.h AnimalState: no tiles of their own)

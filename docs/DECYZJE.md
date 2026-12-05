@@ -787,3 +787,8 @@ Właściciel: „Którędy wchodzi się na mury?”, potem „Robimy 1 i 2”. W
 ### 2026-12-05: Ozdoby greckie, partia 1
 
 Właściciel: „Ok teraz budynki ozdobne”. Pierwsza partia: siedem ozdób greckich bez modeli (kolumna, park, ławka, ogród kwiatowy, altana, labirynt, staw z rybami) w nowym module `tools/blender/bo_aesthetics.py`, każda w trzech historiach z widokiem z daleka, bez ruiny i bez pętli pracy (STYL-BUDOWLI rozdz. 70). Kolumna dostaje trzy porządki jako historie (dorycka z sową, jońska z urną, koryncka ze złoconą szyszką), zgodnie z `docs/ASSETY.md` („3 porządki kolumn”). Altana ma pergolę z rośliną zamiast dachu (rozdz. 2: ozdoby bez dachu). Woda stawu porusza się bez pracowników (`ALWAYS_WORKING`). Następne partie: aleja i bulwar (kafelki ozdobne między drogą), pomnik pamiątkowy, ozdoby Atlantydy.
+
+### 2026-12-05: Aleja, bulwar, pomnik pamiątkowy
+
+Właściciel: „Tak kontynuuj partię”. Bulwar i aleja dostają model jednego pola ozdoby z chodnikiem od strony drogi; gra obraca każde pole do pola drogi i przeplata dwa wzory wzdłuż drogi (bulwar: kolumna jońska z czarą i cyprys; aleja: oliwka i rabata), więc ciąg bulwarów tworzy kolumnadę wzdłuż ulicy (STYL-BUDOWLI rozdz. 8 pkt 6, rozdz. 71). Wzór wynika z położenia, nie z id, żeby rytm nie rwał się między kolejnymi budynkami. Pomnik pamiątkowy w trzech historiach na wspólnej marmurowej platformie (rozdz. 72); kolumna z trójnogiem ma wysokość z referencji (ok. 8 m).
+

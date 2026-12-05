@@ -66,7 +66,7 @@ func _init() -> void:
 # The showcases of models stand on the demo's far shore (tools/make_demo.py: rows 60-99 south of the strait, open
 # meadow), off the city and off the water (owner, 2026-11-29): each view lays them out as before, in rows
 # 28-57, and they are moved this far with the camera; `at=` is given in those same coordinates.
-const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 68, 69]
+const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 68, 69, 70]
 const SHOWCASE_SHIFT := Vector3(8, 0, 33)  # 8 tiles off the map's west edge
 
 func _process(_delta: float) -> bool:
@@ -631,6 +631,49 @@ func _build_view() -> void:
 		if zoom == 0.0:
 			node.cam_target = Vector3(9.0, 0, 40.0)
 			node.cam.size = 19.0
+			node._place_camera()
+	elif build_view == 70:  # boulevards, avenues, commemorative monuments (tools/blender/bo_aesthetics.py, docs/STYL-BUDOWLI.md
+		# ch. 71-72): a boulevard along a north-south road, an avenue along an east-west road (its pieces and turns as
+		# boot.gd ornament_piece picks them; the road a flat strip), the monument's three stories and their far views
+		node.ui.visible = false
+		var road_mat := StandardMaterial3D.new()
+		road_mat.albedo_color = Color(0.72, 0.66, 0.55)
+		var strip := func(at: Vector2i, size: Vector2i) -> void:
+			var rm := MeshInstance3D.new()
+			var box := BoxMesh.new()
+			box.size = Vector3(size.x, 0.02, size.y)
+			box.material = road_mat
+			rm.mesh = box
+			rm.position = Vector3(at.x + size.x / 2.0, 0.01, at.y + size.y / 2.0)
+			node.add_child(rm)
+		var piece := func(type: String, at: Vector2i, road: Vector2i) -> void:
+			var op: Array = node.ornament_piece(type, at, road)
+			var pm := MeshInstance3D.new()
+			pm.mesh = node._model(op[0])
+			pm.material_override = node._model_material(op[0])
+			var pb := Basis(Vector3.UP, int(op[1]) * PI / 2.0)
+			pm.transform = Transform3D(pb, Vector3(at.x + 0.5, 0, at.y + 0.5) - pb * Vector3(0.5, 0, 0.5))
+			node.add_child(pm)
+			node._set_look(pm, {"age_days": 40, "type": type})
+		strip.call(Vector2i(3, 29), Vector2i(1, 8))
+		for y in range(29, 37):
+			piece.call("boulevard", Vector2i(2, y), Vector2i(3, y))
+			piece.call("boulevard", Vector2i(4, y), Vector2i(3, y))
+		strip.call(Vector2i(6, 31), Vector2i(8, 1))
+		for x in range(6, 14):
+			piece.call("avenue", Vector2i(x, 30), Vector2i(x, 31))
+		for i in 3:
+			var story: String = ["statue", "column", "trophy"][i]
+			for row in 2:
+				var mm := MeshInstance3D.new()
+				mm.mesh = node._model("commemorative_monument_" + story + ["", "_lod1"][row])
+				mm.material_override = node._model_material("commemorative_monument_" + story)
+				mm.position = Vector3(6 + i * 4, 0, 33 + row * 4)
+				node.add_child(mm)
+				node._set_look(mm, {"age_days": 40, "type": "commemorative_monument"})
+		if zoom == 0.0:
+			node.cam_target = Vector3(9.0, 0, 35.0)
+			node.cam.size = 15.0
 			node._place_camera()
 	elif build_view == 67:  # baths (tools/blender/bo_baths.py, docs/STYL-BUDOWLI.md ch. 68): the three stories with their
 		# water running, their far views

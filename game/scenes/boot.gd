@@ -714,10 +714,27 @@ func _add_building(e: Dictionary) -> void:
 			for x in range(e["x"], e["x"] + e["width"]):
 				(bridges if sim.get_tile(x, y)["road"] else parts).append(Rect2(x, y, 1, 1))
 	elif e["building_type"] in ["boulevard", "avenue"]:
+		var road := Vector2i(-1, -1)  # the road tile under it: the one of its rectangle it does not own
+		var own: Array = []
 		for y in range(e["y"], e["y"] + e["height"]):
 			for x in range(e["x"], e["x"] + e["width"]):
 				if sim.get_tile(x, y)["building"] == e["id"]:
-					parts.append(Rect2(x, y, 1, 1))
+					own.append(Vector2i(x, y))
+				else:
+					road = Vector2i(x, y)
+		for at in own:  # each ornament tile its piece, turned to the road (STYL-BUDOWLI ch. 71)
+			var piece := ornament_piece(e["building_type"], at, road)
+			if road.x < 0 or _model(piece[0]) == null:
+				parts.append(Rect2(at.x, at.y, 1, 1))
+				continue
+			var pm := MeshInstance3D.new()
+			pm.mesh = _view_mesh(piece[0])
+			pm.material_override = _model_material(piece[0])
+			var pb := Basis(Vector3.UP, int(piece[1]) * PI / 2.0)
+			pm.transform = Transform3D(pb, Vector3(at.x + 0.5, 0, at.y + 0.5) - pb * Vector3(0.5, 0, 0.5))
+			pm.set_meta("piece_model", piece[0])
+			node.add_child(pm)
+			_set_look(pm, {"age_days": e.get("age_days", 0)})
 	elif e.has("levels"):  # a monument going up layer by layer (P:26-28, L-128)
 		mat.albedo_color = BUILDING_COLORS.get(e["building_type"], Color(0.86, 0.82, 0.70))  # stone
 		_add_layers(node, e, mat)
@@ -1445,7 +1462,7 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"chariot_factory": ["prize", "wheels", "yokes"], "trireme_wharf": ["anchors", "altar", "sail"], "frigate_wharf": ["beacon", "shrine", "figurehead"], "palace": ["founder", "city", "patron"],
 	"tax_office": ["abacus", "boards", "plouton"], "pier": ["hermes", "amphorae", "measures"],
 	"trading_post": ["horse", "rugs", "kerykeion"], "college": ["athena", "scrolls", "klepsydra"], "podium": ["olive", "teacher", "tripod"], "gymnasium": ["loutron", "discus", "oil"], "drama_school": ["dionysus", "masks", "choregic"], "theater": ["dionysus", "masks", "mechane"], "stadium": ["apollo", "prizes", "judges"], "bibliotheke": ["scribe", "papyrus", "map"], "university": ["dioptra", "collection", "herbs"], "laboratory": ["screw", "clock", "organ"], "inventors_workshop": ["pump", "automaton", "hodometer"], "museum": ["ketos", "vases"],
-	"baths": ["labrum", "shell", "towels"],
+	"baths": ["labrum", "shell", "towels"], "commemorative_monument": ["statue", "column", "trophy"],
 	"column": ["doric", "ionic", "corinthian"], "park": ["olive", "cypress", "oleander"], "bench": ["laurel", "cypress", "pots"],
 	"flower_garden": ["urn", "cypress", "well"], "gazebo": ["vine", "roses", "ivy"], "hedge_maze": ["herm", "cypress", "urn"],
 	"fish_pond": ["lilies", "bridge", "island"],
@@ -1455,6 +1472,18 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 const ALWAYS_WORKING := ["palace", "baths", "fish_pond"]
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
+
+# A boulevard's or an avenue's ornament tile (STYL-BUDOWLI ch. 71): its model built with the road to its east, turned
+# to the road beside it (a turn by k quarters takes the model's direction d (0 N, 1 E, 2 S, 3 W) to d - k); along a
+# road the two pieces take turns tile by tile, the same on both sides.
+const STREET_STORIES := {"boulevard": ["column", "cypress"], "avenue": ["olive", "beds"]}
+
+static func ornament_piece(type: String, at: Vector2i, road: Vector2i) -> Array:
+	var d := road - at
+	var w := 1 if d.x > 0 else (3 if d.x < 0 else (2 if d.y > 0 else 0))
+	var along := at.y if w % 2 == 1 else at.x
+	var stories: Array = STREET_STORIES[type]
+	return [type + "_" + stories[posmod(along, stories.size())], posmod(1 - w, 4)]
 
 static func building_story(type: String, id: int) -> String:
 	var stories: Array = BUILDING_STORIES.get(type, [])
@@ -1517,6 +1546,9 @@ func _apply_lod() -> void:
 		var node: Node3D = building_nodes[id]
 		if node.has_meta("model"):
 			(node.get_node("Model") as MeshInstance3D).mesh = _view_mesh(node.get_meta("model"))
+		for c in node.get_children():  # a boulevard's or an avenue's pieces
+			if c.has_meta("piece_model"):
+				(c as MeshInstance3D).mesh = _view_mesh(c.get_meta("piece_model"))
 	for i in roadblock_nodes:
 		var mi: MeshInstance3D = roadblock_nodes[i]
 		mi.mesh = _view_mesh(mi.get_meta("model"))
@@ -1688,6 +1720,10 @@ static func store_slots(loads: Dictionary, order: Array = FOOD_ORDER) -> Vector4
 func _update_looks() -> void:
 	for b in sim.get_buildings():
 		var node: Node3D = building_nodes.get(b["id"])
+		if node != null and b["type"] in STREET_STORIES:  # a boulevard's or an avenue's pieces age with it
+			for c in node.get_children():
+				if c.has_meta("piece_model"):
+					_set_look(c, b)
 		if node == null or not node.has_meta("model"):
 			continue
 		var mi: MeshInstance3D = node.get_node("Model")

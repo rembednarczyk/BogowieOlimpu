@@ -46,6 +46,13 @@ STORIES = {
     "hedge_maze": {"herm": "herma pośrodku labiryntu",
                    "cypress": "wysoki cyprys pośrodku labiryntu",
                    "urn": "marmurowa urna z kwiatami pośrodku labiryntu"},
+    "boulevard": {"column": "kolumna: jońska kolumna na cokole z brązową czarą ognia, bruk",
+                  "cypress": "cyprys: cyprys na trawniku między dwiema kulami bukszpanu"},
+    "avenue": {"olive": "oliwka: drzewo oliwne na trawniku",
+               "beds": "rabata: rabata kwiatów z oleandrem i bukszpanem"},
+    "commemorative_monument": {"statue": "posąg: brązowy posąg założyciela z wieńcem na wysokim cokole",
+                               "column": "kolumna zwycięstwa: koryncka kolumna ze złotym trójnogiem na szczycie",
+                               "trophy": "tropajon: pień dębu z brązowym pancerzem, hełmem, tarczą i włóczniami"},
     "fish_pond": {"lilies": "lilie wodne: liście i kwiaty grzybieni na tafli",
                   "bridge": "mostek: drewniany łukowy mostek nad przewężeniem stawu",
                   "island": "wyspa: kamienna wysepka z drzewem oliwnym pośrodku stawu"},
@@ -57,6 +64,9 @@ NOTES = {
     "flower_garden": "ogród kwiatowy 2 × 2: cztery rabaty kwiatów w obrzeżu z kamieni, bukszpan w narożnikach, ścieżki z bruku",
     "gazebo": "altana 2 × 2: stylobat z dwoma stopniami, cztery kolumny doryckie, belki pergoli pod rośliną, ławy pod nią",
     "hedge_maze": "labirynt 3 × 3: strzyżony bukszpan w trzech pierścieniach z przejściami, ścieżki z piasku, wejście od południa",
+    "boulevard": "pole ozdoby bulwaru 1 × 1 (droga od wschodu modelu, gra obraca pole do drogi, wzory na przemian wzdłuż drogi): chodnik z bruku przy drodze",
+    "avenue": "pole ozdoby alei 1 × 1 (droga od wschodu modelu, gra obraca pole do drogi, wzory na przemian wzdłuż drogi): chodnik z bruku przy drodze",
+    "commemorative_monument": "pomnik pamiątkowy 3 × 3: marmurowa platforma z trzech stopni na bruku, cokół z kamienia z meandrem, cyprysy w tylnych narożnikach",
     "fish_pond": "staw z rybami 4 × 4: woda o falistym brzegu w obrzeżu z kamieni, ryby pod taflą, trzciny, cyprysy i ława",
 }
 
@@ -692,11 +702,137 @@ def _bridge(b, rng):
                (0, 0, t(0.025)), "wood", stage=0.62, tint=rng.uniform(0.35, 0.65))
 
 
+# --- the boulevard's and the avenue's ornament tiles -------------------------------------------------------------
+
+WALK = 1.35  # the sidewalk's west edge: the road is east of the tile (x 2), the game turns the tile toward it
+
+
+@makes("plant", "soil")
+def build_street(b, rng, kind, story):
+    """One ornament tile beside a road (2 x 2 m, the road east): a sidewalk of fine paving along the road, the
+    story's piece west of it. A run of tiles along a road alternates two pieces (boot.gd ornament_piece)."""
+    import bo_palace as P
+    import bo_podium as PO
+    if story == "column":
+        G.irregular_paving(b, 0.0, 0.0, 2.0, 2.0, PAVE, rng)
+        x, y = 0.72, 1.0
+        b.solid("plinth", t(x - 0.36), t(y - 0.36), t(PAVE), t(x + 0.36), t(y + 0.36), t(PAVE + 0.55))
+        b.cbox(t(x - 0.36), t(y - 0.36), t(PAVE), t(0.72), t(0.72), t(0.1), t(0.01), "marble", stage=0.3, tint=0.6)
+        b.cbox(t(x - 0.31), t(y - 0.31), t(PAVE + 0.1), t(0.62), t(0.62), t(0.37), t(0.01), "stone_cool", stage=0.32, tint=0.55)
+        b.cbox(t(x - 0.35), t(y - 0.35), t(PAVE + 0.47), t(0.7), t(0.7), t(0.08), t(0.01), "marble", stage=0.34, tint=0.62)
+        P.ionic(b, x, y, PAVE + 0.55, 2.5, 0.16, rng, group="column")
+        zt = PAVE + 0.55 + 2.5
+        m = b.mark()  # a bronze bowl of fire on the abacus: lit on feast days, here cold
+        b.lathe(t(x), t(y), t(zt), [(t(0.06), 0), (t(0.08), t(0.06)), (t(0.05), t(0.09)), (t(0.17), t(0.16)), (t(0.21), t(0.24)),
+                                    (t(0.19), t(0.24)), (t(0.0), t(0.2))], "bronze", sides=20 if b.detail else 6, stage=0.95, tint=0.4)
+        b.solid_since("bowl", m)
+        for k, py in enumerate((0.22, 1.78)):
+            D.potted_plant(b, 0.3, py, scale=0.5, rng=rng, name="pot %d" % (k + 1), z=PAVE)
+        return
+    G.irregular_paving(b, WALK, 0.0, 2.0, 2.0, PAVE, rng)
+    if story == "cypress":
+        keep = ((0.68, 1.0, 0.45), (0.68, 0.28, 0.2), (0.68, 1.72, 0.2))
+        lawn(b, 0.02, 0.02, WALK - 0.02, 1.98, rng, keep=keep, clumps=2, flowers=("flower_white", "flower_red"))
+        P.cypress(b, rng, 0.68, 1.0, z=LAWN, h=3.0 + rng.uniform(-0.15, 0.2))
+        for k, (x, y, _r) in enumerate(keep[1:]):
+            G.shrub(b, x, y, LAWN, 0.36, "box", rng, name="box %d" % (k + 1))
+    elif story == "olive":
+        lawn(b, 0.02, 0.02, WALK - 0.02, 1.98, rng, keep=((0.82, 1.0, 0.3),), clumps=3, flowers=("flower_yellow", "flower_red"))
+        PO._olive(b, 0.82, 1.0, 0.95)
+    else:  # beds
+        rim = [(0.12, 0.12), (WALK - 0.1, 0.12), (WALK - 0.1, 1.88), (0.12, 1.88)]
+        G.flower_bed(b, [rim], rim, PAVE, rng, ("flower_red", "flower_white", "flower_yellow"),
+                     shrubs=((0.66, 1.0, 0.6, "oleander"), (0.66, 0.38, 0.36, "box"), (0.66, 1.62, 0.36, "box")), name="bed")
+
+
+# --- the commemorative monument ----------------------------------------------------------------------------------
+
+MON_C = (3.0, 3.0)
+
+
+@makes("plant", "soil", "cloth", "hide")
+def build_monument(b, rng, story):
+    """A marble platform of three steps on fine paving, a die of blue-grey stone with marble mouldings and a painted
+    meander, the story's monument on it; cypresses in the back corners, laurel bushes in the front ones."""
+    import bo_palace as P
+    import bo_market as MK
+    cx, cy = MON_C
+    G.irregular_paving(b, 0.0, 0.0, 6.0, 6.0, PAVE, rng)
+    z = PAVE
+    for k, half in enumerate((2.05, 1.8, 1.55)):
+        b.solid("step %d" % (k + 1), t(cx - half), t(cy - half), t(z), t(cx + half), t(cy + half), t(z + 0.18))
+        b.cbox(t(cx - half), t(cy - half), t(z), t(2 * half), t(2 * half), t(0.18), t(0.012), "marble", stage=0.2 + 0.04 * k,
+               tint=0.52 + 0.04 * k)
+        z += 0.18
+    dh = {"statue": 2.2, "column": 1.3, "trophy": 1.9}[story]  # the die's height
+    dw = {"statue": 1.5, "column": 1.4, "trophy": 1.5}[story] / 2
+    b.solid("die", t(cx - dw - 0.06), t(cy - dw - 0.06), t(z), t(cx + dw + 0.06), t(cy + dw + 0.06), t(z + dh))
+    b.cbox(t(cx - dw - 0.06), t(cy - dw - 0.06), t(z), t(2 * dw + 0.12), t(2 * dw + 0.12), t(0.16), t(0.012), "marble", stage=0.3,
+           tint=0.6)
+    b.cbox(t(cx - dw), t(cy - dw), t(z + 0.16), t(2 * dw), t(2 * dw), t(dh - 0.3), t(0.012), "stone_cool", stage=0.32, tint=0.55)
+    b.cbox(t(cx - dw - 0.06), t(cy - dw - 0.06), t(z + dh - 0.14), t(2 * dw + 0.12), t(2 * dw + 0.12), t(0.14), t(0.012), "marble",
+           stage=0.34, tint=0.62)
+    if b.detail:  # a painted meander under the cornice, south and east (toward the camera)
+        D.meander(b, cx - dw + 0.06, cy + dw, 2 * dw - 0.12, z + dh - 0.3, along_x=True, outward=1, unit=0.07, part="red_paint", stage=0.35)
+        D.meander(b, cx + dw, cy - dw + 0.06, 2 * dw - 0.12, z + dh - 0.3, along_x=False, outward=1, unit=0.07, part="red_paint", stage=0.35)
+    z += dh
+    m = b.mark()
+    if story == "statue":
+        if b.detail:
+            P.statue(b, cx, cy, z, height=2.7, yaw=0.6)
+        else:  # the plain masses at the detailed figure's scale (statue models a 1.75 m man, figure a 1.95 m one)
+            P.figure(b, cx, cy, z, None, 2.7 * 1.95 / 1.75)
+        b.solid_since("statue", m)
+    elif story == "column":
+        corinthian(b, cx, cy, z, 4.8, 0.3, rng, group="column")
+        zt = z + 4.8
+        m = b.mark()
+        P.tripod(b, cx, cy, zt)
+        b.solid_since("tripod", m)
+    else:
+        _trophy(b, cx, cy, z, rng)
+    crng = random.Random(7)  # the cypresses' own draws, the same in the detailed and the far view
+    for x in (0.48, 5.52):  # cypresses in the back corners, laurel in the front ones
+        P.cypress(b, crng, x, 0.48, z=PAVE, h=3.6 + crng.uniform(-0.2, 0.3))
+    for k, x in enumerate((0.5, 5.5)):
+        G.shrub(b, x, 5.5, PAVE, 0.75, "myrtle", rng, name="laurel %d" % (k + 1))
+
+
+def _trophy(b, x, y, z, rng):
+    """A tropaion, the victors' sign on the field (common knowledge): an oak trunk cut to a cross, a bronze cuirass
+    on it, a crested helmet on its top, a shield hung on its arm toward the camera, two spears leaning on it."""
+    import bo_market as MK
+    m = b.mark()
+    bar = z + 1.95  # the cross arm: the cuirass's shoulders on it, the helmet just over it
+    top = bar + 0.6
+    b.log((t(x), t(y), t(z)), (t(x), t(y), t(bar + 0.2)), t(0.11), sides=10 if b.detail else 5, stage=0.6, tint=0.4)
+    b.log((t(x - 0.75), t(y - 0.02), t(bar)), (t(x + 0.75), t(y - 0.02), t(bar)), t(0.07), sides=8 if b.detail else 4, stage=0.62,
+          tint=0.45)
+    MK._cuirass(b, x, y + 0.03, bar - 0.5, 0.45)
+    MK._helmet(b, x, y + 0.02, bar + 0.12, 0.5, crest="scarlet_cloth")
+    MK._shield(b, (x + 0.62, y + 0.12, bar - 0.25), (0.25, 1.0, 0.0), 0.5, deco=b.detail)
+    for k, sx in enumerate((-0.4, -0.55)):  # two spears leaning on the arm's west end
+        foot = (x + sx - 0.25, y + 0.3 + 0.1 * k, z)
+        tip = (x + sx + 0.1, y - 0.05 - 0.05 * k, top + 0.25)
+        b.log(tuple(t(v) for v in foot), tuple(t(v) for v in tip), t(0.018), sides=6 if b.detail else 4, stage=0.64, tint=0.55)
+        ux, uy, uz = (tip[0] - foot[0], tip[1] - foot[1], tip[2] - foot[2])
+        L = math.sqrt(ux * ux + uy * uy + uz * uz)
+        head = (tip[0] + ux / L * 0.25, tip[1] + uy / L * 0.25, tip[2] + uz / L * 0.25)
+        b.tube_path([tuple(t(v) for v in tip), tuple(t(v) for v in head)], t(0.03), "bronze", sides=4, stage=0.65)
+    b.solid_since("trophy", m)
+
+
 BUILD = {"column": build_column, "park": build_park, "bench": build_bench, "flower_garden": build_flower_garden,
          "gazebo": build_gazebo, "hedge_maze": build_hedge_maze, "fish_pond": build_fish_pond}
 
 
 def build(b, rng, kind, story):
+    if kind in ("boulevard", "avenue"):
+        build_street(b, rng, kind, story)
+        return
+    if kind == "commemorative_monument":
+        build_monument(b, rng, story)
+        return
     BUILD[kind](b, rng, story)
     if kind in ("column", "gazebo"):
         D.grass(b, rng, n=8)
