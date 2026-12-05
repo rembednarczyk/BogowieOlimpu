@@ -9627,6 +9627,43 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, gaj Dionizosa (sanktuarium 10 × 6): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; z tyłu na trzech marmurowych stopniach świątynia: marmurowa cella pod złotą dachówką, szczytem na południe, portyk z czterema kolumnami jońskimi, belka z meandrem, złote grono w tympanonie, akroteria; po bokach pergole na dębowych słupach z winoroślą i gronami; przed stopniami długi ołtarz z kantarosem i gronami, po bokach stopni brązowe menady na cokołach; przy wejściu kolosalny brązowy Dionizos z tyrsem i kantarosem; brązowy krater wina i amfory, laury w donicach, bluszcz"
  },
+ "sanctuary_hermes.glb": {
+  "building": "sanctuary_hermes",
+  "footprint": [
+   12,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "schronienie Hermesa (sanktuarium 12 × 6): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku z tyłu na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty kaduceusz w tympanonie; po bokach portyki dla podróżnych z marmurowych ciosów, otwarte na południe na trzech kolumnach doryckich, z ławą, tobołkiem, amforą i laską; przed stopniami ołtarz z czarą do libacji i kadzielnicą, po bokach stopni dwie marmurowe hermy; przy wejściu brązowy Hermes w locie na wysokim cokole; kopiec kamieni podróżnych, laury w donicach"
+ },
+ "sanctuary_hermes_lod1.glb": {
+  "building": "sanctuary_hermes",
+  "footprint": [
+   12,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "schronienie Hermesa (sanktuarium 12 × 6): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku z tyłu na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty kaduceusz w tympanonie; po bokach portyki dla podróżnych z marmurowych ciosów, otwarte na południe na trzech kolumnach doryckich, z ławą, tobołkiem, amforą i laską; przed stopniami ołtarz z czarą do libacji i kadzielnicą, po bokach stopni dwie marmurowe hermy; przy wejściu brązowy Hermes w locie na wysokim cokole; kopiec kamieni podróżnych, laury w donicach"
+ },
+ "sanctuary_hermes_ruin.glb": {
+  "building": "sanctuary_hermes",
+  "ruin": true,
+  "footprint": [
+   12,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, schronienie Hermesa (sanktuarium 12 × 6): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku z tyłu na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty kaduceusz w tympanonie; po bokach portyki dla podróżnych z marmurowych ciosów, otwarte na południe na trzech kolumnach doryckich, z ławą, tobołkiem, amforą i laską; przed stopniami ołtarz z czarą do libacji i kadzielnicą, po bokach stopni dwie marmurowe hermy; przy wejściu brązowy Hermes w locie na wysokim cokole; kopiec kamieni podróżnych, laury w donicach"
+ },
  "sculpture_studio.glb": {
   "building": "sculpture_studio",
   "footprint": [
