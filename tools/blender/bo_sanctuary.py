@@ -935,4 +935,222 @@ def build_ares(b, rng, room):
                   ((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + GOD_H + 0.6)])
 
 
-BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes, "sanctuary_aphrodite": build_aphrodite, "sanctuary_ares": build_ares}
+# --- The sanctuary of Hephaestus (13 x 8 tiles, 26 x 16 m) -----------------------------------------------------------
+# Hephaestus (common knowledge): the smith of the gods, lame, in a smith's short tunic and a felt cap (pilos), with
+# hammer and tongs; his forge and anvil, the bellows; his works: the tripods he made for the gods' hall, the golden
+# maidens who served him. The plot as the sanctuary of Ares (RX east, RY south): on the west his forge under a
+# portico, a hearth of glowing coals with flames, the bellows, the anvil with hammer and tongs, bronze ingots; on the
+# east three gilt tripods of his making on a long pedestal; the altar with a fire burning on it and a bronze ingot;
+# six sculptures (data/gods.json `sculptures`): golden maidens of gilt bronze, two by the steps, two before the forge,
+# two before the tripods; the bronze Hephaestus with his hammer raised on the great pedestal at the entrance in the
+# south-west; cypresses at the front corners.
+
+FORGE = (0.8, 1.2, 7.4, 6.0)  # x0, y0, x1, y1: walls north, west and east, open to the south
+FORGE_H = 3.0
+F_HEARTH = (1.4, 1.8, 3.0, 2.8)  # against the back wall, west
+F_ANVIL = (4.4, 4.0)
+MAIDENS = (HOPLITES[0], HOPLITES[1], (1.7, 7.9), (6.5, 7.9), (19.9, 7.9), (24.3, 7.9))
+TRIPODS = (19.4, 3.8, 24.8, 5.8)  # their pedestal: x0, y0, x1, y1
+TRIPODS_H = 0.6
+HEPH_GOD = ARES_GOD
+
+
+@D.finishing
+def tools_relief(b, c):
+    """A gilt smith's hammer and tongs crossed on the pediment's face."""
+    import bo_tools as TL
+    x, y, z = c
+    b.prop("pediment tools", t(x - 0.4), t(y), t(z - 0.36), t(x + 0.4), t(y + 0.1), t(z + 0.3))
+    if not b.detail:
+        b.box(t(x - 0.26), t(y), t(z - 0.3), t(0.52), t(0.06), t(0.5), "gilt_bronze", stage=0.9)
+        return
+    TL.smith_hammer(b, (x + 0.2, y + 0.04, z + 0.2), (0.0, 1.0, 0.0), (-0.55, 0.0, -0.83), scale=1.4, haft_len=0.36,
+                    part="gilt_bronze", stage=0.9, tint=0.6)
+    for sd in (-1, 1):  # the tongs: two reins from the lower right up to the jaws at the upper left
+        b.tube_path(_T([(x + 0.3 + 0.02 * sd, y + 0.015, z - 0.3), (x - 0.18 + 0.012 * sd, y + 0.015, z + 0.12),
+                        (x - 0.26 - 0.03 * sd, y + 0.015, z + 0.24)]), t(0.012), "gilt_bronze", sides=6, stage=0.9, tint=0.55)
+
+
+def _fire(b, x, y, z, hw, hd, heights, n, seed):
+    """Coals and tongues of flame, still (no work loop: the shader runs the colour in them)."""
+    import bo_foundry as FO
+    FO.flames(b, x, y, z, hw, hd, heights, n, (None, None), seed)
+
+
+@makes("fire")
+def fire_offering(b, rng, x0, y0, x1, y1, top):
+    """Hephaestus's: a fire burning on the altar, a bronze ingot laid by it."""
+    import bo_foundry as FO
+    cx, cy = (x0 + x1) / 2 - 0.25, (y0 + y1) / 2
+    b.prop("altar fire", t(cx - 0.32), t(cy - 0.24), t(top), t(cx + 0.32), t(cy + 0.24), t(top + 0.5))
+    b.lathe(t(cx), t(cy), t(top), [(t(0.3), 0), (t(0.22), t(0.04)), (t(0.0), t(0.06))], "embers", sides=16 if b.detail else 6,
+            stage=0.95, tint=0.7, shape=lambda a: 1.0 - 0.25 * abs(math.sin(a)))
+    _fire(b, cx, cy, top + 0.03, 0.2, 0.08, (0.22, 0.42), 7, "altar")
+    ix = x1 - 0.4
+    b.prop("altar ingot", t(ix - 0.13), t(cy - 0.2), t(top), t(ix + 0.13), t(cy + 0.2), t(top + 0.06))
+    FO.ingot(b, ix, cy, top, False, 0.55)
+
+
+def _smith(b, x, y, z, s, tint=0.42, part="bronze"):
+    """A smith's felt cap (pilos), the hammer raised in the right hand, the tongs hanging from the left, on a standing
+    figure (bo_sculptor.figure, `raised`, `spear` False; `s` its height / 1.7)."""
+    import bo_tools as TL
+    fine = b.detail
+    b.lathe(t(x), t(y + 0.01 * s), t(z + 1.64 * s), [(t(0.108 * s), 0), (t(0.1 * s), t(0.06 * s)), (t(0.07 * s), t(0.14 * s)),
+                                                     (t(0.03 * s), t(0.2 * s)), (t(0.0), t(0.215 * s))], part,
+            sides=14 if fine else 6, stage=0.92, tint=tint - 0.05)
+    hx, hy, hz = x + 0.33 * s, y, z + 1.84 * s  # the raised hand
+    sc = 0.9 * s
+    TL.smith_hammer(b, (hx + 0.08 * sc, hy, hz + 0.42 * sc), (1.0, 0.0, 0.0), (0.0, 0.0, -1.0), scale=sc, haft_len=0.42, part=part,
+                    stage=0.92, tint=tint + 0.05)
+    wx, wy, wz = x - 0.245 * s, y + 0.05 * s, z + 0.9 * s  # the left hand down: the tongs
+    for sd in (-1, 1):
+        b.tube_path(_T([(wx + 0.01 * sd * s, wy, wz), (wx + 0.004 * sd * s, wy + 0.02 * s, wz - 0.28 * s),
+                        (wx - 0.008 * sd * s, wy + 0.03 * s, wz - 0.36 * s)]), t(0.008 * s), part, sides=5 if fine else 3, stage=0.92,
+                    tint=tint)
+
+
+def heph_colossus(b, rng):
+    """The great Hephaestus in bronze at the entrance: on a tall pedestal with a wreath in relief, in his felt cap,
+    the hammer raised in his right hand, the tongs in his left."""
+    cx, cy = HEPH_GOD
+    dw, dh = GOD_DIE
+    z = MO.die(b, cx, cy, PAVE, dw, dh)
+    if b.detail:
+        MO.wreath(b, (cx, cy + dw, PAVE + dh * 0.5), (0, 1), 0.24, part="bronze", leaves=18)
+    m = b.mark()
+    SC.figure(b, cx, cy, z, GOD_H, raised=True, spear=False, tint=0.4)
+    _smith(b, cx, cy, z, GOD_H / 1.7, tint=0.4)
+    b.solid_since("colossus", m)
+
+
+def maidens(b, rng):
+    """The six sculptures (data/gods.json `sculptures`): the god's golden maidens, gilt bronze, robed, on pedestals."""
+    for k, (x, y) in enumerate(MAIDENS):
+        z = MO.die(b, x, y, PAVE, 0.36, 0.9, meander=b.detail)
+        m = b.mark()
+        SC.figure(b, x, y, z, 1.8, part="gilt_bronze", robed=True, raised=False, spear=False, tint=0.55)
+        b.solid_since("golden maiden %d" % (k + 1), m)
+
+
+@makes("fire", "hide")
+def forge(b, rng):
+    """On the west the god's forge: a portico of marble blocks open to the south on three Doric columns under a tiled
+    roof; in it a hearth of stone against the back wall, glowing coals and flames on it, the goatskin bellows by
+    it; the anvil on its oak block, a hammer and tongs on it; bronze ingots stacked by the wall."""
+    import bo_armory as AR
+    import bo_foundry as FO
+    import bo_tools as TL
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " forge")
+    x0, y0, x1, y1 = FORGE
+    w, d, th = x1 - x0, y1 - y0, 0.4
+    z1 = PAVE + FORGE_H
+    _ashlar(b, g, x0, y0, w, th, PAVE, FORGE_H, (0.2, 0.45), True, block="forge")
+    for sx in (x0, x1 - th):
+        _ashlar(b, g, sx, y0 + th, th, d - th, PAVE, FORGE_H, (0.2, 0.45), False, block="forge")
+    for k in (1, 2, 3):
+        D.doric_column(b, x0 + w * k / 4, y1 - 0.25, PAVE, FORGE_H - 0.35, radius=0.17, stage=0.5, group="forge")
+    b.solid("forge beam", t(x0), t(y1 - 0.5), t(z1 - 0.35), t(x1), t(y1), t(z1), block="forge")
+    b.cbox(t(x0), t(y1 - 0.5), t(z1 - 0.35), t(w), t(0.5), t(0.35), t(0.012), "marble", stage=0.6, tint=0.6)
+    b.solid("forge ceiling", t(x0), t(y0), t(z1 - 0.1), t(x1), t(y1 - 0.5), t(z1), block="forge")
+    b.box(t(x0 + th), t(y0 + th), t(z1 - 0.1), t(w - 2 * th), t(d - th - 0.5), t(0.1), "dark_wood", stage=0.62, tint=0.4)
+    if b.detail:
+        D.meander(b, x0 + 0.1, y1 + 0.005, w - 0.2, z1 - 0.28, along_x=True, outward=1, unit=0.07, part="red_paint", stage=0.62)
+    D.tiled_roof(b, x0, y0, w, d, z1, 0.6, rng, along_x=True, overhang=0.3, antefix=True, gable="marble", stage=(0.7, 0.95))
+    # The hearth: a block of stone at working height, a kerb round its top, coals heaped on it, flames.
+    hx0, hy0, hx1, hy1 = F_HEARTH
+    hz = PAVE + 0.72
+    b.solid("forge hearth", t(hx0), t(hy0), t(PAVE), t(hx1), t(hy1), t(hz))
+    b.cbox(t(hx0), t(hy0), t(PAVE), t(hx1 - hx0), t(hy1 - hy0), t(hz - PAVE), t(0.02), "stone", stage=0.4, tint=0.45)
+    k = 0.05
+    for sx, sy, sw, sd in ((hx0, hy0, hx1 - hx0, k), (hx0, hy1 - k, hx1 - hx0, k), (hx0, hy0 + k, k, hy1 - hy0 - 2 * k),
+                           (hx1 - k, hy0 + k, k, hy1 - hy0 - 2 * k)):
+        b.cbox(t(sx), t(sy), t(hz), t(sw), t(sd), t(0.07), t(0.01), "stone", stage=0.42, tint=0.5)
+    cx, cy = (hx0 + hx1) / 2, (hy0 + hy1) / 2
+    b.prop("forge coals", t(hx0 + k), t(hy0 + k), t(hz), t(hx1 - k), t(hy1 - k), t(hz + 0.5))
+    b.box(t(hx0 + k), t(hy0 + k), t(hz), t(hx1 - hx0 - 2 * k), t(hy1 - hy0 - 2 * k), t(0.02), "embers", stage=0.95, tint=0.5)
+    if b.detail:
+        FO.heap(b, cx, cy, 0.4, 0.1, hz + 0.02, 180, (0.035, 0.07), AR.ember_lump, "forge", core=0.0)
+    else:
+        b.lathe(t(cx), t(cy), t(hz + 0.02), [(t(0.42), 0), (t(0.0), t(0.1))], "embers", sides=6, stage=0.95)
+    _fire(b, cx, cy, hz + 0.06, 0.35, 0.15, (0.2, 0.36), 9, "forge")
+    bx, by = hx1 + 0.35, (hy0 + hy1) / 2  # the bellows east of the hearth, its nozzle into the coals
+    b.prop("forge bellows", t(bx - 0.25), t(by - 0.25), t(PAVE), t(bx + 0.25), t(by + 0.25), t(PAVE + 0.36))
+    b.lathe(t(bx), t(by), t(PAVE), [(t(0.2), 0), (t(0.23), t(0.1)), (t(0.2), t(0.26)), (t(0.15), t(0.32))], "hide",
+            sides=14 if b.detail else 6, stage=0.9, tint=0.45, shape=lambda a: 1.0 + 0.05 * math.sin(4 * a))
+    b.lathe(t(bx), t(by), t(PAVE + 0.32), [(t(0.13), 0), (t(0.13), t(0.04)), (t(0.0), t(0.04))], "wood", sides=12 if b.detail else 5,
+            stage=0.92, tint=0.5)
+    b.log((t(bx - 0.18), t(by), t(PAVE + 0.14)), (t(hx1 + 0.005), t(by), t(PAVE + 0.5)), t(0.03), sides=6, stage=0.92, tint=0.4)
+    # The anvil on its block of oak, its horn east; a hammer and tongs on its face.
+    ax, ay = F_ANVIL
+    fz = PAVE + 0.8
+    b.prop("forge anvil", t(ax - 0.3), t(ay - 0.3), t(PAVE), t(ax + 0.4), t(ay + 0.3), t(fz + 0.07))
+    b.log((t(ax), t(ay), t(PAVE)), (t(ax), t(ay), t(PAVE + 0.5)), t(0.25), sides=16 if b.detail else 6, stage=0.6, tint=0.45)
+    b.cbox(t(ax - 0.17), t(ay - 0.1), t(PAVE + 0.5), t(0.34), t(0.2), t(0.07), t(0.01), "iron", stage=0.9, tint=0.35)
+    b.cbox(t(ax - 0.11), t(ay - 0.07), t(PAVE + 0.57), t(0.22), t(0.14), t(0.13), t(0.01), "iron", stage=0.9, tint=0.35)
+    b.cbox(t(ax - 0.2), t(ay - 0.085), t(PAVE + 0.7), t(0.4), t(0.17), t(fz - PAVE - 0.7), t(0.012), "iron", stage=0.9, tint=0.45)
+    K.revolve(b, (ax + 0.2, ay, PAVE + 0.75), (1.0, 0.0, 0.0), [(0.055, 0.0), (0.04, 0.09), (0.014, 0.17), (0.0, 0.18)], "iron",
+              sides=10 if b.detail else 4, stage=0.9, tint=0.45)
+    if b.detail:
+        TL.smith_hammer(b, (ax - 0.1, ay - 0.02, fz + 0.025), (0.0, 0.0, -1.0), (0.3, 1.0, 0.0), haft_len=0.38)
+        for sd in (-1, 1):  # the tongs lying across the face, their reins over its south edge
+            b.tube_path(_T([(ax + 0.08, ay - 0.06 + 0.012 * sd, fz + 0.008), (ax + 0.02, ay + 0.08 + 0.01 * sd, fz + 0.008),
+                            (ax - 0.06, ay + 0.3 + 0.02 * sd, fz - 0.06)]), t(0.007), "iron", sides=5, stage=0.95, tint=0.3)
+    # Bronze ingots stacked by the east wall, crosswise in courses.
+    sx, sy = x1 - th - 0.4, y0 + th + 0.5
+    b.prop("ingot stack", t(sx - 0.22), t(sy - 0.22), t(PAVE), t(sx + 0.22), t(sy + 0.22), t(PAVE + 0.3))
+    for c in range(5):
+        for e in (-1, 1):
+            along = c % 2 == 0
+            FO.ingot(b, sx + (0 if along else e * 0.1), sy + (e * 0.1 if along else 0), PAVE + c * 0.055, along, 0.45 + 0.05 * c,
+                     th=0.05)
+
+
+def tripods(b, rng):
+    """On the east three gilt tripod cauldrons of the god's making on a long pedestal of marble and blue-grey stone."""
+    x0, y0, x1, y1 = TRIPODS
+    b.solid("tripods pedestal", t(x0), t(y0), t(PAVE), t(x1), t(y1), t(PAVE + TRIPODS_H))
+    b.cbox(t(x0), t(y0), t(PAVE), t(x1 - x0), t(y1 - y0), t(0.14), t(0.012), "marble", stage=0.3, tint=0.6)
+    b.cbox(t(x0 + 0.06), t(y0 + 0.06), t(PAVE + 0.14), t(x1 - x0 - 0.12), t(y1 - y0 - 0.12), t(TRIPODS_H - 0.26), t(0.012),
+           "stone_cool", stage=0.32, tint=0.55)
+    b.cbox(t(x0), t(y0), t(PAVE + TRIPODS_H - 0.12), t(x1 - x0), t(y1 - y0), t(0.12), t(0.012), "marble", stage=0.34, tint=0.65)
+    if b.detail:
+        D.meander(b, x0 + 0.15, y1 - 0.06 + 0.005, x1 - x0 - 0.3, PAVE + 0.2, along_x=True, outward=1, unit=0.07, part="red_paint",
+                  stage=0.36)
+    cy = (y0 + y1) / 2
+    for k in range(3):
+        cx = x0 + (x1 - x0) * (k + 0.5) / 3
+        m = b.mark()
+        P.tripod(b, cx, cy, PAVE + TRIPODS_H)
+        b.solid_since("tripod %d" % (k + 1), m)
+
+
+@makes("plant")
+def heph_greens(b, rng):
+    """Laurels in pots by the porch's steps, cypresses at the plot's front corners."""
+    for px in (5.2 + RX, 14.8 + RX):
+        D.potted_plant(b, px, 10.9 + RY, scale=0.75, rng=rng, z=PAVE, name="laurel %.1f" % px, bloom=None)
+    crng = random.Random(13)
+    for x in (0.9, 25.1):
+        P.cypress(b, crng, x, 15.1, z=PAVE, h=3.6 + crng.uniform(-0.2, 0.3))
+
+
+def build_hephaestus(b, rng, room):
+    b.wonk = 0.2  # 13 tiles wide, as Ares's
+    paving(b, 26.0, 16.0, rng)
+    krepis(b, rng, dx=RX, dy=RY)
+    temple(b, rng, room, lambda bb, c: tools_relief(bb, c), dx=RX, dy=RY)
+    altar(b, rng, dx=RX, dy=RY, offering=fire_offering, ivy=False)
+    heph_colossus(b, rng)
+    maidens(b, rng)
+    forge(b, rng)
+    tripods(b, rng)
+    heph_greens(b, rng)
+    x0, y0, x1, y1 = TEMPLE
+    gx, gy = HEPH_GOD
+    scaffolds(b, [((x0 + RX, y0 + RY, x1 + RX, y1 + RY), 5.6), (FORGE, FORGE_H + 1.2), (TRIPODS, TRIPODS_H + 1.8),
+                  ((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + GOD_H + 0.8)])
+
+
+BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes, "sanctuary_aphrodite": build_aphrodite, "sanctuary_ares": build_ares,
+         "sanctuary_hephaestus": build_hephaestus}
