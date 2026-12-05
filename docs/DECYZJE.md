@@ -819,3 +819,7 @@ Właściciel: „Ok następny budynek”. Wybrany dom herosa (`heros_hall`), jed
 ### 2026-12-05: Sanktuaria jako jeden model w fazach budowy, pierwszy Gaj Dionizosa
 
 Właściciel: „Ok następny budynek”. Z budynków bez modelu zostały sanktuaria i piramidy (kładka to kawałek toru hipodromu, opuszczona rezydencja to opuszczony dom elity; oba już mają modele). Sanktuarium jest jednym modelem na całą działkę, a jego budowę gra pokazuje fazą budowy z udziału wbudowanych ładunków (`boot.gd` `sanctuary_build`), nie z wieku: fundament, posadzka i stopnie od razu (Z:116), potem mury, kolumny, dach, posągi; rusztowanie do ukończenia. Zestaw części w `tools/blender/bo_sanctuary.py` służy następnym bogom. Pierwszy najmniejszy, Gaj Dionizosa (10 × 6), STYL-BUDOWLI rozdz. 78.
+
+### 2026-12-05: Schronienie Hermesa; rusztowanie sanktuarium tylko wokół świątyni
+
+Właściciel: „Lecimy dalej”. Drugie sanktuarium według wielkości, Schronienie Hermesa (12 × 6), z tego samego zestawu (`bo_sanctuary.py`, świątynia przesunięta parametrem `dx`). Kolos to istniejący latający Hermes (`bo_hermes.py`) w skali 1,8. Rusztowanie sanktuariów stoi tylko wokół świątyni (nowy parametr `area` w `Builder.scaffold`), bo na całej działce 20 × 12 m wyglądało jak płot (rekomendacja z raportu Gaju Dionizosa). STYL-BUDOWLI rozdz. 78 pkt 8-9.

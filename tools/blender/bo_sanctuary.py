@@ -26,7 +26,9 @@ import math
 import random
 
 import bo_detail as D
+import bo_elite as EL
 import bo_growers as GR
+import bo_hermes as HE
 import bo_monuments as MO
 import bo_palace as P
 import bo_sculpt as K
@@ -92,9 +94,11 @@ def paving(b, w, d, rng):
                    part, stage=0.05, tint=g.uniform(0.45, 0.68))
 
 
-def krepis(b, rng):
-    """The temple's three steps of marble, each a course of slabs with joints; the stylobate's top paved."""
+def krepis(b, rng, dx=0.0):
+    """The temple's three steps of marble, each a course of slabs with joints; the stylobate's top paved. `dx` moves
+    the temple east from its place in the Grove of Dionysus (a wider plot)."""
     x0, y0, x1, y1 = TEMPLE
+    x0, x1 = x0 + dx, x1 + dx
     g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " krepis")
     for k in range(STEPS):
         ex = k * 0.35
@@ -122,11 +126,12 @@ def krepis(b, rng):
                 s += ln
 
 
-def temple(b, rng, room, pediment):
+def temple(b, rng, room, pediment, dx=0.0):
     """The prostyle temple on the krepis: a marble cella with its door south, a porch of four Ionic columns before
     it under a beam with a painted meander, the gold-tiled roof with its gable south, acroteria, the god's emblem in
     the pediment (`pediment(b, centre)`, gilt)."""
     x, y, w, d = CELLA
+    x += dx
     hy = y + d
     room(b, rng, x, y, w, d, STYL, WALL_H, thick=THICK, part="marble", block=(0.6, 0.3),
          doors=[("s", (w - DOOR_W) / 2, DOOR_W, DOOR_H)], windows=[], wreath=True, ornate=True, stage=(0.2, 0.5))
@@ -169,11 +174,12 @@ def grapes_relief(b, c):
                 (x - 0.12, y + 0.02, z + 0.27), (x - 0.24, y + 0.02, z + 0.22)], (0, 1, 0), 0.012, "gilt_bronze", stage=0.9, tint=0.6)
 
 
-@makes("wine")  # a libation: the god's wine in the cups
-def altar(b, rng):
-    """The long altar on the axis in front of the steps: a marble foot, a body of blue-grey stone with a frieze of
-    painted ivy, a marble top with its rolled ends; grapes and a kantharos on it."""
+def altar(b, rng, dx=0.0, offering=None, ivy=True):
+    """The long altar on the axis in front of the steps: a marble foot, a body of blue-grey stone (with a frieze of
+    painted ivy for Dionysus), a marble top with its rolled ends; the god's offering on it (`offering(b, rng, x0,
+    y0, x1, y1, top)`)."""
     x0, y0, x1, y1 = ALTAR
+    x0, x1 = x0 + dx, x1 + dx
     z = PAVE
     b.solid("altar", t(x0), t(y0), t(z), t(x1), t(y1), t(z + ALTAR_H))
     b.cbox(t(x0 - 0.06), t(y0 - 0.06), t(z), t(x1 - x0 + 0.12), t(y1 - y0 + 0.12), t(0.16), t(0.012), "marble", stage=0.55, tint=0.6)
@@ -184,13 +190,20 @@ def altar(b, rng):
         for sx in (x0 - 0.02, x1 + 0.02):  # its rolled ends (bolsters)
             b.tube_path(_T([(sx, y0 - 0.02, z + ALTAR_H + 0.06), (sx, y1 + 0.02, z + ALTAR_H + 0.06)]), t(0.08), "marble", sides=12,
                         stage=0.59)
+    if b.detail and ivy:
         pts = [(x0 + 0.1 + (x1 - x0 - 0.2) * k / 20, y1 + 0.004, z + 0.55 + 0.06 * math.sin(k * 1.1)) for k in range(21)]
         b.tube_path(_T(pts), t(0.012), "black_paint", sides=4, stage=0.6)  # the ivy painted in black
         for k in range(0, 21, 2):
             p = pts[k]
             K.plate(b, [(p[0], p[1] + 0.002, p[2]), (p[0] + 0.04, p[1] + 0.002, p[2] + 0.05), (p[0], p[1] + 0.002, p[2] + 0.08),
                         (p[0] - 0.04, p[1] + 0.002, p[2] + 0.05)], (0, 1, 0), 0.003, "black_paint", stage=0.6)
-    top = z + ALTAR_H
+    if offering:
+        offering(b, rng, x0, y0, x1, y1, z + ALTAR_H)
+
+
+@makes("wine")  # a libation: the god's wine in the cup
+def wine_offering(b, rng, x0, y0, x1, y1, top):
+    """Dionysus's: a kantharos of wine and bunches of grapes."""
     b.prop("altar kantharos", t(x0 + 0.45), t(y0 + 0.25), t(top), t(x0 + 0.75), t(y0 + 0.55), t(top + 0.25))
     GR.kantharos(b, x0 + 0.6, y0 + 0.4, top, s=1.4)
     _grapes_on(b, rng, x1 - 0.6, (y0 + y1) / 2, top)
@@ -358,13 +371,196 @@ def build_dionysus(b, rng, room):
     paving(b, 20.0, 12.0, rng)
     krepis(b, rng)
     temple(b, rng, room, lambda bb, c: grapes_relief(bb, c))
-    altar(b, rng)
+    altar(b, rng, offering=wine_offering)
     colossus(b, rng)
     maenads(b, rng)
     pergolas(b, rng)
     krater(b, rng)
     greens(b, rng)
-    b.scaffold(height=t(5.6))
+    temple_scaffold(b)
 
 
-BUILD = {"sanctuary_dionysus": build_dionysus}
+def temple_scaffold(b, dx=0.0):
+    """The scaffold round the temple only (STYL-BUDOWLI ch. 78 point 3): the rest of the plot is laid at once."""
+    x0, y0, x1, y1 = TEMPLE
+    b.scaffold(height=t(5.6), area=(t(x0 + dx - 0.2), t(y0 - 0.2), t(x1 + dx + 0.2), t(y1 + 0.2)))
+
+
+
+# --- Hermes' Refuge (12 x 6 tiles, 24 x 12 m) --------------------------------------------------------------------
+# Hermes (common knowledge): the messenger, the god of roads, travellers, merchants and herdsmen; the caduceus
+# (a herald's staff with two snakes and wings), the winged cap and sandals; the herms (square pillars with his
+# bearded head) at doors and crossroads; the heaps of stones travellers added by the road (hermaion). The plot: the
+# temple of the Grove moved to the middle (HX east), a stoa for travellers either side of it, the altar with a
+# libation bowl and a censer, two marble herms by the steps (the two sculptures), the bronze Hermes in flight
+# (bo_hermes.py) on the great pedestal at the entrance in the south-west, the travellers' cairn in the south-east.
+
+HX = 2.0  # the temple, the altar, the steps' herms east of their places in the Grove (24 m wide, the middle at 12)
+STOAS = ((0.6, 0.8, 6.6, 5.6), (17.4, 0.8, 23.4, 5.6))  # x0, y0, x1, y1
+STOA_H = 3.0  # the stoa's walls over the paving, under the roof
+CAIRN = (21.4, 9.6)
+
+
+@D.finishing
+def caduceus_relief(b, c):
+    """A gilt caduceus on the pediment's face: the staff, two snakes wound round it face to face, wings at its top."""
+    x, y, z = c
+    b.prop("pediment caduceus", t(x - 0.3), t(y), t(z - 0.36), t(x + 0.3), t(y + 0.1), t(z + 0.3))
+    if not b.detail:
+        b.box(t(x - 0.12), t(y), t(z - 0.33), t(0.24), t(0.06), t(0.58), "gilt_bronze", stage=0.9)
+        return
+    yy = y + 0.03
+    b.tube_path(_T([(x, yy, z - 0.33), (x, yy, z + 0.22)]), t(0.018), "gilt_bronze", sides=8, stage=0.9)
+    b.lathe(t(x), t(yy - 0.03), t(z + 0.2), [(t(0.0), 0), (t(0.035), t(0.02)), (t(0.03), t(0.06)), (t(0.0), t(0.07))], "gilt_bronze",
+            sides=10, stage=0.9)
+    for sd in (-1, 1):  # the two snakes
+        pts = [(x + sd * 0.07 * math.sin(math.pi * k / 4) * (1.0 - 0.3 * k / 12), yy + 0.01, z - 0.3 + 0.042 * k) for k in range(13)]
+        pts.append((x + sd * 0.06, yy + 0.01, z + 0.25))
+        b.tube_path(_T(pts), t(0.013), "gilt_bronze", sides=6, stage=0.9)
+        K.plate(b, [(x + sd * 0.03, yy + 0.01, z + 0.16), (x + sd * 0.28, yy + 0.01, z + 0.27), (x + sd * 0.24, yy + 0.01, z + 0.2),
+                    (x + sd * 0.2, yy + 0.01, z + 0.15), (x + sd * 0.05, yy + 0.01, z + 0.12)], (0, 1, 0), 0.012, "gilt_bronze",
+                stage=0.9, tint=0.6)  # a wing
+
+
+def libation_offering(b, rng, x0, y0, x1, y1, top):
+    """Hermes's: a bronze libation bowl (phiale) and a bronze censer (thymiaterion) on its stand."""
+    px, py = x0 + 0.6, (y0 + y1) / 2
+    b.prop("altar phiale", t(px - 0.16), t(py - 0.16), t(top), t(px + 0.16), t(py + 0.16), t(top + 0.05))
+    b.lathe(t(px), t(py), t(top), [(t(0.04), 0), (t(0.12), t(0.02)), (t(0.15), t(0.04)), (t(0.14), t(0.045))], "bronze",
+            sides=20 if b.detail else 8, stage=0.95, tint=0.5)
+    cx = x1 - 0.6
+    b.prop("altar censer", t(cx - 0.13), t(py - 0.13), t(top), t(cx + 0.13), t(py + 0.13), t(top + 0.55))
+    b.lathe(t(cx), t(py), t(top), [(t(0.12), 0), (t(0.1), t(0.03)), (t(0.025), t(0.06)), (t(0.02), t(0.42)), (t(0.05), t(0.44)),
+                                   (t(0.11), t(0.5)), (t(0.1), t(0.55)), (t(0.0), t(0.55))], "bronze",
+            sides=16 if b.detail else 6, stage=0.95, tint=0.45)
+
+
+def hermes_colossus(b, rng):
+    """The great Hermes in flight in bronze (bo_hermes.py, twice life size) on the tall pedestal at the entrance."""
+    cx, cy = GOD[0] + 0.3, GOD[1]
+    dw, dh = GOD_DIE
+    z = MO.die(b, cx, cy, PAVE, dw, dh)
+    if b.detail:
+        MO.wreath(b, (cx, cy + dw, PAVE + dh * 0.5), (0, 1), 0.24, part="bronze", leaves=18)
+    m = b.mark()
+    HE.hermes(b, cx, cy, z, s=1.8, yaw=0.5)
+    b.solid_since("colossus", m)
+
+
+def herms(b, rng):
+    """The two sculptures (data/gods.json `sculptures`): marble herms either side of the steps, facing the way in."""
+    for x in MAENADS:
+        EL.herm(b, x + HX, MAENAD_Y, z=PAVE, yaw=0.0)
+
+
+def _ashlar(b, g, x, y, w, d, z, h, stage, along_x, block=None):
+    """A wall of marble blocks in courses, the joints of each course over the middles of the one under it."""
+    b.solid("stoa wall", t(x), t(y), t(z), t(x + w), t(y + d), t(z + h), block=block)
+    if not b.detail:
+        b.box(t(x), t(y), t(z), t(w), t(d), t(h), "marble", stage=stage[0], tint=0.55)
+        return
+    length = w if along_x else d
+    rows = max(1, round(h / 0.4))
+    ch = h / rows
+    st = stage
+    for r in range(rows):
+        stage = st[0] + (st[1] - st[0]) * r / max(rows - 1, 1)  # course by course
+        s = 0.0 if r % 2 == 0 else -0.4
+        while s < length - 1e-6:
+            a, e = max(s, 0.0), min(s + g.uniform(0.7, 0.95), length)
+            if length - e < 0.25:
+                e = length
+            if along_x:
+                b.cbox(t(x + a + 0.004), t(y), t(z + r * ch + 0.004), t(e - a - 0.008), t(d), t(ch - 0.008), t(0.012), "marble",
+                       stage=stage, tint=g.uniform(0.5, 0.68))
+            else:
+                b.cbox(t(x), t(y + a + 0.004), t(z + r * ch + 0.004), t(w), t(e - a - 0.008), t(ch - 0.008), t(0.012), "marble",
+                       stage=stage, tint=g.uniform(0.5, 0.68))
+            s = e
+
+
+def stoas(b, rng):
+    """A stoa for travellers either side of the temple: marble walls north, west and east, open to the south on
+    three Doric columns under a beam, a tiled roof with its ridge along x, a boarded ceiling; a marble bench along
+    the back wall."""
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " stoas")
+    for n, (x0, y0, x1, y1) in enumerate(STOAS):
+        w, d, th = x1 - x0, y1 - y0, 0.4
+        z1 = PAVE + STOA_H
+        _ashlar(b, g, x0, y0, w, th, PAVE, STOA_H, (0.2, 0.45), True, block="stoa %d" % n)
+        for sx in (x0, x1 - th):
+            _ashlar(b, g, sx, y0 + th, th, d - th, PAVE, STOA_H, (0.2, 0.45), False, block="stoa %d" % n)
+        for k in (1, 2, 3):
+            D.doric_column(b, x0 + w * k / 4, y1 - 0.25, PAVE, STOA_H - 0.35, radius=0.17, stage=0.5, group="stoa %d" % n)
+        b.solid("stoa beam", t(x0), t(y1 - 0.5), t(z1 - 0.35), t(x1), t(y1), t(z1), block="stoa %d" % n)
+        b.cbox(t(x0), t(y1 - 0.5), t(z1 - 0.35), t(w), t(0.5), t(0.35), t(0.012), "marble", stage=0.6, tint=0.6)
+        b.solid("stoa ceiling", t(x0), t(y0), t(z1 - 0.1), t(x1), t(y1 - 0.5), t(z1), block="stoa %d" % n)  # it bears on the walls
+        b.box(t(x0 + th), t(y0 + th), t(z1 - 0.1), t(w - 2 * th), t(d - th - 0.5), t(0.1), "dark_wood", stage=0.62, tint=0.45)
+        if b.detail:
+            D.meander(b, x0 + 0.1, y1 + 0.005, w - 0.2, z1 - 0.28, along_x=True, outward=1, unit=0.07, part="red_paint", stage=0.62)
+        D.tiled_roof(b, x0, y0, w, d, z1, 0.6, rng, along_x=True, overhang=0.3, antefix=True, gable="marble", stage=(0.7, 0.95))
+        b.solid("stoa bench", t(x0 + 0.6), t(y0 + th), t(PAVE), t(x1 - 0.6), t(y0 + th + 0.45), t(PAVE + 0.45))
+        b.cbox(t(x0 + 0.6), t(y0 + th), t(PAVE + 0.33), t(w - 1.2), t(0.45), t(0.12), t(0.012), "marble", stage=0.65, tint=0.62)
+        for lx in (x0 + 0.75, (x0 + x1) / 2, x1 - 0.95):
+            b.cbox(t(lx), t(y0 + th + 0.05), t(PAVE), t(0.2), t(0.35), t(0.33), t(0.01), "marble", stage=0.65, tint=0.55)
+        travellers(b, rng, x0, y0 + th, x1, n)
+
+
+@makes("cloth")
+@D.finishing
+def travellers(b, rng, x0, y0, x1, n):
+    """What travellers left in the stoa: a bundle on the bench, an amphora by it, a staff leant on the wall."""
+    bx = x0 + 1.4 if n == 0 else x1 - 1.6
+    D.sack(b, bx, y0 + 0.22, scale=0.5, rng=rng, name="bundle %d" % n, z=PAVE + 0.45)
+    D.amphora(b, x0 + 3.6, y0 + 0.75, scale=0.7, rng=rng, name="stoa amphora %d" % n, z=PAVE)
+    sx = x0 + 2.4
+    b.prop("staff %d" % n, t(sx - 0.03), t(y0 + 0.02), t(PAVE + 0.45), t(sx + 0.03), t(y0 + 0.5), t(PAVE + 1.85))
+    b.tube_path(_T([(sx, y0 + 0.46, PAVE + 0.45), (sx, y0 + 0.05, PAVE + 1.82)]), t(0.02), "wood", sides=6 if b.detail else 4,
+                stage=0.96, tint=0.4)
+
+
+def cairn(b, rng):
+    """The travellers' heap of stones (hermaion) by the way in, each passer-by adding one."""
+    cx, cy = CAIRN
+    r, h = 0.95, 0.75
+    b.solid("cairn", t(cx - r * 0.7), t(cy - r * 0.7), t(PAVE), t(cx + r * 0.7), t(cy + r * 0.7), t(PAVE + h * 0.6))
+    if not b.detail:
+        b.lathe(t(cx), t(cy), t(PAVE), [(t(r), 0), (t(r * 0.7), t(h * 0.45)), (t(r * 0.25), t(h * 0.9)), (t(0.0), t(h))], "stone_cool",
+                sides=8, stage=0.96, tint=0.4)
+        return
+    b.lathe(t(cx), t(cy), t(PAVE), [(t(r * 0.85), 0), (t(r * 0.55), t(h * 0.45)), (t(r * 0.15), t(h * 0.85)), (t(0.0), t(h * 0.88))],
+            "stone_cool", sides=16, stage=0.96, tint=0.3)  # the heap's core, under the stones
+    g = random.Random(b.name.replace("_ruin", "") + " cairn")
+    for k in range(70):
+        a, f = g.uniform(0, 2 * math.pi), math.sqrt(g.random())
+        d = r * 0.92 * f
+        top = h * max(0.0, 1.0 - d / r) * 0.95
+        sz = g.uniform(0.08, 0.14)
+        sx, sy = cx + d * math.cos(a), cy + d * math.sin(a)
+        K.blob(b, (sx, sy, PAVE + max(top - sz * 0.3, sz * 0.5)), (math.cos(a), math.sin(a), 0), (0, 0, 1), (-math.sin(a), math.cos(a), 0),
+               lambda u, v, w, sz=sz: sz * (1.0 - 0.25 * abs(v)), "stone_cool" if k % 3 else "stone", rings=4, segs=6, stage=0.96,
+               tint=g.uniform(0.2, 0.6))  # fieldstones, grey and pale
+
+
+@makes("plant")
+def hermes_greens(b, rng):
+    """Laurels in pots by the porch's steps."""
+    for px in (5.2 + HX, 14.8 + HX):
+        D.potted_plant(b, px, 10.9, scale=0.75, rng=rng, z=PAVE, name="laurel %.1f" % px, bloom=None)
+
+
+def build_hermes(b, rng, room):
+    b.wonk = 0.25  # the hand-made swell grows with the distance from the middle (bo_asset._wonk): 12 tiles wide
+    paving(b, 24.0, 12.0, rng)
+    krepis(b, rng, dx=HX)
+    temple(b, rng, room, lambda bb, c: caduceus_relief(bb, c), dx=HX)
+    altar(b, rng, dx=HX, offering=libation_offering, ivy=False)
+    hermes_colossus(b, rng)
+    herms(b, rng)
+    stoas(b, rng)
+    cairn(b, rng)
+    hermes_greens(b, rng)
+    temple_scaffold(b, dx=HX)
+
+
+BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes}

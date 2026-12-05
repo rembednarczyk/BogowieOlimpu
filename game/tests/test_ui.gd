@@ -902,6 +902,8 @@ func _process(_d: float) -> bool:
 	# complete; the Grove of Dionysus has its model and far view, its front toward the camera as the palace's.
 	check(game._model("sanctuary_dionysus") != null and game._model("sanctuary_dionysus_lod1") != null, "the Grove of Dionysus has a model")
 	check(game._model_name("sanctuary_dionysus", 0, 7) == "sanctuary_dionysus", "the grove's model is its type's")
+	check(game._model("sanctuary_hermes") != null and game._model("sanctuary_hermes_lod1") != null
+		and game._model_name("sanctuary_hermes", 0, 7) == "sanctuary_hermes", "Hermes' Refuge has a model")
 	check(is_equal_approx(game.sanctuary_build({"sanctuary_loads_total": 49, "sanctuary_loads_needed": 49}), game.SANCTUARY_FOUNDATION)
 		and game.sanctuary_build({"sanctuary_loads_total": 50, "sanctuary_loads_needed": 25}) > 0.55
 		and game.sanctuary_build({"sanctuary_loads_total": 50, "sanctuary_loads_needed": 25}) < 0.65

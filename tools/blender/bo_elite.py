@@ -626,18 +626,17 @@ def shrine(b, rng):
     herm(b, 2.72, 7.28)
 
 
-def herm(b, x, y):
+def herm(b, x, y, z=0.0, yaw=0.55):
     """A bearded head of marble (common knowledge: the herms at the doors and crossroads of Athens) on a pedestal
     built as the altars are (bo_growers._altar; owner 2026-12-05: "zastąpić cały blok takim jakiego używaliśmy do
     ołtarzy"): a stone base, a die of blue-grey stone, a marble top; on it a round foot and the neck rising into the
     head (owner 2026-12-05: "popraw połączenie szyi z popiersiem"), the head facing the road."""
-    zt = 1.02  # the pedestal's top
-    yaw = 0.55
+    zt = z + 1.02  # the pedestal's top
     c, s = math.cos(yaw), math.sin(yaw)
     hz = zt + 0.24  # the head's middle
-    b.prop("herm", t(x - 0.25), t(y - 0.25), 0, t(x + 0.25), t(y + 0.25), t(hz + 0.18))
-    b.cbox(t(x - 0.24), t(y - 0.24), 0, t(0.48), t(0.48), t(0.14), t(0.015), "stone", stage=0.88, tint=0.5)
-    b.cbox(t(x - 0.2), t(y - 0.2), t(0.14), t(0.4), t(0.4), t(zt - 0.22), t(0.015), "stone_cool", stage=0.89, tint=0.55)
+    b.prop("herm", t(x - 0.25), t(y - 0.25), t(z), t(x + 0.25), t(y + 0.25), t(hz + 0.18))
+    b.cbox(t(x - 0.24), t(y - 0.24), t(z), t(0.48), t(0.48), t(0.14), t(0.015), "stone", stage=0.88, tint=0.5)
+    b.cbox(t(x - 0.2), t(y - 0.2), t(z + 0.14), t(0.4), t(0.4), t(zt - z - 0.22), t(0.015), "stone_cool", stage=0.89, tint=0.55)
     b.cbox(t(x - 0.23), t(y - 0.23), t(zt - 0.08), t(0.46), t(0.46), t(0.08), t(0.012), "marble", stage=0.9, tint=0.6)
     nx, ny = x - 0.02 * s, y - 0.02 * c  # the neck a little behind the head's middle, clear of the beard
     b.lathe(t(nx), t(ny), t(zt), [(t(0.085), 0), (t(0.085), t(0.025)), (t(0.068), t(0.04)), (t(0.056), t(0.07)),
