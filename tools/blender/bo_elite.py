@@ -50,6 +50,7 @@ GATE = (3.35, 4.65)
 STORY = (0.5, 5.9, 2.9, 7.55)  # the story's corner (x0, y0, x1, y1)
 STABLE = (4.95, 5.75, 7.6, 7.6)  # the estate's stable (x0, y0, x1, y1), its walls north and west
 PERGOLA = (3.3, 6.0, 4.7, 7.45)
+HORSE_GATE = (6.4, 8 - RAIL - PIER / 2)  # the horse's gate (x0, x1) in the south balustrade, before the stable's bay
 STORIES = {"athlete": "rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem",
            "merchant": "kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica",
            "priest": "kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"}
@@ -57,7 +58,7 @@ LEVELS = {1: "rezydencja", 2: "dwór", 3: "posiadłość", 4: "majątek"}
 LEVEL_NOTES = {1: "parter z niebiesko-szarego kamienia pod dachem z terakoty, czerwony fryz z meandrem pod okapem, akroteria; dobra na ziemi przed domem",
                2: "parter i portyk z czterema kolumnami doryckimi pod jednym dachem z frontonem do drogi, fryz z tryglifami; dobra i zbroja hoplity na stojaku w portyku",
                3: "piętro nad czerwonym fryzem z meandrem, portyk pod dachem pulpitowym, gzyms, skrzynki z kwiatami; winorośl na pergoli nad ścieżką, amfory wina w portyku",
-               4: "jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem"}
+               4: "jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem, dwuskrzydłowa brama dla konia w balustradzie przed stajnią"}
 
 
 def _T(pts):
@@ -124,14 +125,54 @@ def pier(b, x, y):
             shape=(lambda a: 1.0 + 0.06 * abs(math.sin(4 * a))) if b.detail else None)
 
 
-def enclosure(b, rng):
-    """The balustrade round the plot, its piers, the threshold of the gate."""
-    for a, c in RUNS:
+def enclosure(b, rng, horse_gate=False):
+    """The balustrade round the plot, its piers, the threshold of the gate; with `horse_gate` (the estate's stable)
+    a second gate in the south run, before the stable's bay, the corner pier its east post."""
+    runs, piers = RUNS, PIERS
+    if horse_gate:
+        runs = RUNS[:-1] + (((GATE[1] + PIER / 2, 8 - RAIL), (HORSE_GATE[0] - PIER / 2, 8 - RAIL)),)
+        piers = PIERS + ((HORSE_GATE[0] - PIER / 2, 8 - RAIL),)
+        horse_gate_leaves(b)
+    for a, c in runs:
         rail(b, a, c)
-    for x, y in PIERS:
+    for x, y in piers:
         pier(b, x, y)
     b.solid("threshold", t(GATE[0]), t(8 - RAIL - 0.12), 0, t(GATE[1]), t(8 - RAIL + 0.12), t(0.1), block="path")
     b.cbox(t(GATE[0]), t(8 - RAIL - 0.12), 0, t(GATE[1] - GATE[0]), t(0.24), t(0.1), t(0.01), "marble", stage=0.31, tint=0.5)
+
+
+def horse_gate_leaves(b):
+    """The gate the horse goes out by (owner 2026-12-05: "koń w stajni nie ma jak wyjść z działki"): a marble
+    threshold, two leaves of boards in a frame meeting in the middle, iron strap hinges toward the piers, a latch
+    bar across the meeting stiles."""
+    x0, x1 = HORSE_GATE
+    q = 8 - RAIL
+    b.solid("horse threshold", t(x0), t(q - 0.12), 0, t(x1), t(q + 0.12), t(0.1), block="path")
+    b.cbox(t(x0), t(q - 0.12), 0, t(x1 - x0), t(0.24), t(0.1), t(0.01), "marble", stage=0.31, tint=0.5)
+    a0, a1 = x0 + 0.04, x1 - 0.04  # clear of the piers' caps
+    z0, z1 = 0.12, 0.88
+    b.prop("horse gate", t(a0), t(q - 0.04), t(z0), t(a1), t(q + 0.04), t(z1))
+    w = (a1 - a0 - 0.02) / 2
+    for k, lx in enumerate((a0, a0 + w + 0.02)):
+        if not b.detail:
+            b.box(t(lx), t(q - 0.025), t(z0), t(w), t(0.05), t(z1 - z0), "dark_wood", stage=0.36, tint=0.5)
+            continue
+        for sx in (lx, lx + w - 0.06):  # the stiles
+            b.box(t(sx), t(q - 0.025), t(z0), t(0.06), t(0.05), t(z1 - z0), "dark_wood", stage=0.36, tint=0.45)
+        for rz in (z0, (z0 + z1) / 2 - 0.035, z1 - 0.07):  # the rails
+            b.box(t(lx + 0.06), t(q - 0.025), t(rz), t(w - 0.12), t(0.05), t(0.07), "dark_wood", stage=0.36, tint=0.5)
+        n = 4
+        bw = (w - 0.12) / n
+        for j in range(n):  # the boards between, set back from the frame's faces
+            for bz0, bz1 in ((z0 + 0.07, (z0 + z1) / 2 - 0.035), ((z0 + z1) / 2 + 0.035, z1 - 0.07)):
+                b.box(t(lx + 0.06 + j * bw + 0.004), t(q - 0.015), t(bz0), t(bw - 0.008), t(0.03), t(bz1 - bz0), "wood",
+                      stage=0.37, tint=0.4 + 0.07 * j)
+        hx = lx if k == 0 else lx + w - 0.3  # the strap hinges from the hinge side
+        for hz in (z0 + 0.12, z1 - 0.16):
+            b.box(t(hx), t(q + 0.025), t(hz), t(0.3), t(0.008), t(0.04), "iron", stage=0.38, tint=0.4)
+    if b.detail:  # the latch bar across the meeting stiles
+        b.box(t(a0 + w - 0.12), t(q + 0.025), t((z0 + z1) / 2 - 0.02), t(0.26), t(0.012), t(0.035), "iron", stage=0.38,
+              tint=0.5)
 
 
 def path(b, y0):
@@ -586,28 +627,22 @@ def shrine(b, rng):
 
 
 def herm(b, x, y):
-    """A herm (common knowledge: the pillars of Hermes at the doors and crossroads of Athens): a square marble
-    pillar narrowing to its foot, stubs for arms at its shoulders, a bearded head on it facing the road."""
-    zb, ph = 0.1, 1.1  # the base's top, the pillar's height
+    """A bearded head of marble (common knowledge: the herms at the doors and crossroads of Athens) on a pedestal
+    built as the altars are (bo_growers._altar; owner 2026-12-05: "zastąpić cały blok takim jakiego używaliśmy do
+    ołtarzy"): a stone base, a die of blue-grey stone, a marble top; on it a round foot and the neck rising into the
+    head (owner 2026-12-05: "popraw połączenie szyi z popiersiem"), the head facing the road."""
+    zt = 1.02  # the pedestal's top
     yaw = 0.55
-    b.prop("herm", t(x - 0.22), t(y - 0.2), 0, t(x + 0.22), t(y + 0.2), t(zb + ph + 0.42))
-    b.cbox(t(x - 0.19), t(y - 0.17), 0, t(0.38), t(0.34), t(zb), t(0.01), "marble", stage=0.9, tint=0.45)
     c, s = math.cos(yaw), math.sin(yaw)
-
-    def rot(dx, dy):  # the pillar's frame turned to face the road (its face +y turned by yaw toward the east)
-        return (x + dx * c + dy * s, y - dx * s + dy * c)
-    bot, top = (0.1, 0.085), (0.13, 0.11)
-    corners = []
-    for zz, (hx, hy) in ((zb, bot), (zb + ph, top)):
-        corners += [(*rot(sx * hx, sy * hy), zz) for sy in (-1, 1) for sx in (-1, 1)]
-    b.hexa([tuple(t(v) for v in p) for p in corners], "marble", stage=0.9, tint=0.6)
-    for side in (-1, 1):  # the arm stubs
-        sx, sy = rot(side * 0.16, 0.0)
-        b.obox((t(sx), t(sy), t(zb + ph - 0.18)), (t(0.05 * c), t(-0.05 * s), 0), (t(0.045 * s), t(0.045 * c), 0),
-               (0, 0, t(0.06)), "marble", stage=0.9, tint=0.55)
-    b.lathe(t(x), t(y), t(zb + ph), [(t(0.05), 0), (t(0.05), t(0.08)), (t(0.0), t(0.1))], "marble", sides=12 if b.detail else 5,
-            stage=0.9, tint=0.6)  # the neck
-    hz = zb + ph + 0.2
+    hz = zt + 0.24  # the head's middle
+    b.prop("herm", t(x - 0.25), t(y - 0.25), 0, t(x + 0.25), t(y + 0.25), t(hz + 0.18))
+    b.cbox(t(x - 0.24), t(y - 0.24), 0, t(0.48), t(0.48), t(0.14), t(0.015), "stone", stage=0.88, tint=0.5)
+    b.cbox(t(x - 0.2), t(y - 0.2), t(0.14), t(0.4), t(0.4), t(zt - 0.22), t(0.015), "stone_cool", stage=0.89, tint=0.55)
+    b.cbox(t(x - 0.23), t(y - 0.23), t(zt - 0.08), t(0.46), t(0.46), t(0.08), t(0.012), "marble", stage=0.9, tint=0.6)
+    nx, ny = x - 0.02 * s, y - 0.02 * c  # the neck a little behind the head's middle, clear of the beard
+    b.lathe(t(nx), t(ny), t(zt), [(t(0.085), 0), (t(0.085), t(0.025)), (t(0.068), t(0.04)), (t(0.056), t(0.07)),
+                                  (t(0.052), t(hz - zt - 0.04)), (t(0.0), t(hz - zt - 0.03))], "marble",
+            sides=16 if b.detail else 6, stage=0.9, tint=0.6)
     if not b.detail:
         b.lathe(t(x), t(y), t(hz - 0.13), [(t(0.05), 0), (t(0.1), t(0.06)), (t(0.11), t(0.15)), (t(0.08), t(0.24)),
                                             (t(0.0), t(0.27))], "marble", sides=8, stage=0.9, tint=0.6)
@@ -651,7 +686,7 @@ def vacant(b, rng):
 # --- the whole ----------------------------------------------------------------------------------------------
 
 def build(b, rng, level, story_name, room):
-    enclosure(b, rng)
+    enclosure(b, rng, horse_gate=level == 4)
     cypresses(b, rng)
     if level == 0:
         vacant(b, rng)

@@ -755,3 +755,7 @@ Właściciel: „Kładkę proponuję jako pomost nad Hippodrome. Pod spodem tor 
 ### 2026-12-04: Dom elity
 
 Właściciel: „Ok, następny budynek”. Wybrany dom elity, najważniejszy budynek bez modelu (mieszkania, ASSETY). Pusta działka, cztery poziomy w trzech historiach z rozdz. 5 (rodzina atlety, kupiec morski, kapłańska rodzina), opuszczony dom jako ruina swojego poziomu (`tools/blender/bo_elite.py`, STYL-BUDOWLI rozdz. 67). Gra wybiera model ze stanu rdzenia: populacja, poziom i nowe pole `abandoned` w `gdext`; maska dóbr domu ma 6 bitów (zbroja, konie). Mechanika bez zmian. Założenia do decyzji: jeden koń przy majątku (rdzeń trzyma do 4) i jeden wygląd dla miast greckich i Atlantydy.
+
+### 2026-12-05: Dom elity, brama dla konia i herma
+
+Właściciel: „koń w stajni nie ma jak wyjść z działki. Proponuję w murku dać drzwi do otwierania dla konia przy stajni”, „popraw połączenie szyi z popiersiem na bloku marmuru”, „wystają mu kwadraty które wyglądają jak parodia rąk. Proponuję zastąpić cały blok takim jakiego używaliśmy do ołtarzy”. Majątek (poziom 4) ma dwuskrzydłową bramę w południowej balustradzie przed przęsłem stajni. Herma stoi na cokole zbudowanym jak ołtarz (`bo_growers._altar`), szyja ze stopą wchodzi w głowę. `docs/STYL-BUDOWLI.md` rozdz. 67 pkt 6, 7 i 10.

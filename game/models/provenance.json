@@ -3478,7 +3478,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem, dwuskrzydłowa brama dla konia w balustradzie przed stajnią; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
  },
  "elite_housing_4_athlete_lod1.glb": {
   "building": "elite_housing",
@@ -3490,7 +3490,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem, dwuskrzydłowa brama dla konia w balustradzie przed stajnią; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
  },
  "elite_housing_4_athlete_ruin.glb": {
   "building": "elite_housing",
@@ -3503,7 +3503,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+  "note": "ruina po zawaleniu, dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem, dwuskrzydłowa brama dla konia w balustradzie przed stajnią; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
  },
  "elite_housing_4_merchant.glb": {
   "building": "elite_housing",
@@ -3515,7 +3515,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem, dwuskrzydłowa brama dla konia w balustradzie przed stajnią; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
  },
  "elite_housing_4_merchant_lod1.glb": {
   "building": "elite_housing",
@@ -3527,7 +3527,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem, dwuskrzydłowa brama dla konia w balustradzie przed stajnią; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
  },
  "elite_housing_4_merchant_ruin.glb": {
   "building": "elite_housing",
@@ -3540,7 +3540,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+  "note": "ruina po zawaleniu, dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem, dwuskrzydłowa brama dla konia w balustradzie przed stajnią; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
  },
  "elite_housing_4_priest.glb": {
   "building": "elite_housing",
@@ -3552,7 +3552,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem, dwuskrzydłowa brama dla konia w balustradzie przed stajnią; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
  },
  "elite_housing_4_priest_lod1.glb": {
   "building": "elite_housing",
@@ -3564,7 +3564,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem, dwuskrzydłowa brama dla konia w balustradzie przed stajnią; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
  },
  "elite_housing_4_priest_ruin.glb": {
   "building": "elite_housing",
@@ -3577,7 +3577,7 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+  "note": "ruina po zawaleniu, dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem, dwuskrzydłowa brama dla konia w balustradzie przed stajnią; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
  },
  "fishery.glb": {
   "building": "fishery",
