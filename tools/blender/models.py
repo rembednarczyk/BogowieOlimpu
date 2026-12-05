@@ -1851,6 +1851,25 @@ import bo_hippodrome as _HI
 for _piece in _HI.PIECES:  # the hippodrome's stades (STYL-BUDOWLI ch. 66): the game picks one by its neighbours
     MODELS["hippodrome_" + _piece] = ((lambda b, rng, piece=_piece: _HI.build(b, rng, piece)), "hippodrome",
                                       "hipodrom (Atlantyda), kawałek toru 4 × 4: " + _HI.NOTES[_piece])
+import bo_walls as _WA
+
+for _piece in _WA.PIECES:  # the city wall (STYL-BUDOWLI ch. 69): the game picks a piece by its neighbours and turns it
+    for _story, _note in _WA.STORIES.items():
+        MODELS["wall_%s_%s" % (_piece, _story)] = (
+            (lambda b, rng, piece=_piece, story=_story: _WA.build_wall(b, rng, piece, story)), "wall",
+            "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; "
+            "kawałek: %s; historia: %s" % (_WA.NOTES[_piece], _note))
+for _story, _note in _WA.STORIES.items():
+    MODELS["tower_" + _story] = ((lambda b, rng, story=_story: _WA.build_tower(b, rng, story, False)), "tower",
+                                 "wieża 2 × 2 na murze: ciosy do 7,2 m, gzyms między kondygnacjami, strzelnice w dole, okna z okiennicami "
+                                 "w górze, dach dwuspadowy z dachówki z kamiennymi szczytami; historia: " + _note)
+    MODELS["tower_atlantean_" + _story] = ((lambda b, rng, story=_story: _WA.build_tower(b, rng, story, True)), "tower",
+                                           "wieża Atlantydy 2 × 2: niebiesko-szare ciosy, pas z orichalku, turkusowy dach z antefiksami, "
+                                           "syfony ognia Atlantydy z orichalku w oknach od południa i wschodu; historia: " + _note)
+    MODELS["gatehouse_" + _story] = ((lambda b, rng, story=_story: _WA.build_gate(b, rng, story)), "gatehouse",
+                                     "brama 5 × 3: dwie wieże z ciosów po bokach drogi pod dachami dwuspadowymi, przejazd pod łukiem z klinów "
+                                     "z marmurowym zwornikiem i sklepieniem, chodnik z przedpiersiami nad nim, otwarte dębowe skrzydła okute żelazem; "
+                                     "historia: " + _note)
 import bo_elite as _EL
 
 # The elite house (STYL-BUDOWLI ch. 67): the vacant plot and four levels, each with three stories.
@@ -1965,7 +1984,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = (1, int(name.rsplit("_", 1)[1])) if building in ("water_crossing", "bridge") else A.footprint(building)  # 1 x its length
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "podium", "gymnasium", "drama_school", "theater", "stadium", "bibliotheke", "university", "laboratory", "inventors_workshop", "museum", "baths", "hippodrome", "elite_housing", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "podium", "gymnasium", "drama_school", "theater", "stadium", "bibliotheke", "university", "laboratory", "inventors_workshop", "museum", "baths", "hippodrome", "elite_housing", "wall", "tower", "gatehouse", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             try:  # BO_KEEP_GOING=1: a violation is printed (FAIL) and the run goes on (the audit of all models)
                 A.reset()

@@ -66,7 +66,7 @@ func _init() -> void:
 # The showcases of models stand on the demo's far shore (tools/make_demo.py: rows 60-99 south of the strait, open
 # meadow), off the city and off the water (owner, 2026-11-29): each view lays them out as before, in rows
 # 28-57, and they are moved this far with the camera; `at=` is given in those same coordinates.
-const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]
+const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 68]
 const SHOWCASE_SHIFT := Vector3(8, 0, 33)  # 8 tiles off the map's west edge
 
 func _process(_delta: float) -> bool:
@@ -554,6 +554,56 @@ func _build_view() -> void:
 				node._set_look(em, {"age_days": 40, "type": "elite_housing", "house_goods": [1, 1, 1, 1, 1, 1]})
 		if zoom == 0.0:
 			node.cam_target = Vector3(13.0, 0, 40.0)
+			node.cam.size = 22.0
+			node._place_camera()
+	elif build_view == 68:  # walls, towers, gates (tools/blender/bo_walls.py, docs/STYL-BUDOWLI.md ch. 69): an enclosure of
+		# wall with a gate on its north side, a tower at each northern corner, a stretch two thick in the south; each
+		# wall's piece, turn and story as the game picks them (boot.gd wall_pick, fort_model); below, Atlantis's towers
+		node.ui.visible = false
+		var forts := {}  # tile -> [type, id, size]
+		var fid := [1]  # a lambda captures by value: the count in an array
+		var lay := func(type: String, at: Vector2i, size: Vector2i) -> void:
+			forts[at] = [type, fid[0], size]
+			fid[0] += 1
+		lay.call("gatehouse", Vector2i(6, 0), Vector2i(5, 3))
+		lay.call("tower", Vector2i(0, 1), Vector2i(2, 2))
+		lay.call("tower", Vector2i(15, 1), Vector2i(2, 2))
+		for x in [2, 3, 4, 5, 11, 12, 13, 14]:
+			lay.call("wall", Vector2i(x, 1), Vector2i.ONE)
+		for y in range(3, 9):
+			lay.call("wall", Vector2i(0, y), Vector2i.ONE)
+			lay.call("wall", Vector2i(16, y), Vector2i.ONE)
+		for x in range(1, 16):
+			lay.call("wall", Vector2i(x, 8), Vector2i.ONE)
+		for x in range(5, 10):
+			lay.call("wall", Vector2i(x, 7), Vector2i.ONE)
+		node.fort_tiles.clear()
+		for at in forts:
+			for dy in forts[at][2].y:
+				for dx in forts[at][2].x:
+					node.fort_tiles[at + Vector2i(dx, dy)] = forts[at][1]
+		var place := func(mname: String, look: String, at: Vector2i, size: Vector2i, turn: int) -> void:
+			var fm := MeshInstance3D.new()
+			fm.mesh = node._model(mname)
+			fm.material_override = node._model_material(look)
+			var mw := size.x if turn % 2 == 0 else size.y
+			var mh := size.y if turn % 2 == 0 else size.x
+			var basis := Basis(Vector3.UP, turn * PI / 2.0)
+			var centre := Vector3(1 + at.x + size.x / 2.0, 0, 29 + at.y + size.y / 2.0)
+			fm.transform = Transform3D(basis, centre - basis * Vector3(mw / 2.0, 0, mh / 2.0))
+			node.add_child(fm)
+			node._set_look(fm, {"age_days": 40, "type": look.split("_")[0]})
+		for at in forts:
+			var type: String = forts[at][0]
+			var pick: Array = node.wall_pick(node._wall_near(at)) if type == "wall" else ["", 0]
+			var mname: String = node.fort_model(type, forts[at][1], pick[0], false)
+			place.call(mname, mname, at, forts[at][2], int(pick[1]))
+		for i in 3:
+			var tname: String = "tower_atlantean_" + ["new", "patched", "ivy"][i]
+			place.call(tname, tname, Vector2i(1 + i * 4, 11), Vector2i(2, 2), 0)
+			place.call(tname + "_lod1", tname, Vector2i(1 + i * 4, 14), Vector2i(2, 2), 0)
+		if zoom == 0.0:
+			node.cam_target = Vector3(9.5, 0, 37.0)
 			node.cam.size = 22.0
 			node._place_camera()
 	elif build_view == 67:  # baths (tools/blender/bo_baths.py, docs/STYL-BUDOWLI.md ch. 68): the three stories with their

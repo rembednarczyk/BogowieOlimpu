@@ -63,6 +63,8 @@ var touches := {}  # finger index -> position, for the pinch zoom
 var tick_accumulator := 0.0
 var tiles := MultiMeshInstance3D.new()
 var building_nodes := {}  # id -> Node3D
+var fort_tiles := {}  # Vector2i -> the id of the wall, tower or gatehouse on that tile (wall_pick)
+var atlantean_city := false  # the city's culture (gdext get_scenario `atlantean`, P:16-17): its towers' model
 var crossing_tiles := {}  # Vector2i -> the crossing (or bridge) with a model over it: [id, its first tile, its length, along x, bridge]
 var sheep_models := {}  # a sheep's id -> its model (MeshInstance3D): it strolls and grazes about its tile (sheep_pose)
 var stroll_time := 0.0  # seconds of the sheep's strolling (presentation only, not the simulation's time)
@@ -142,6 +144,7 @@ func _ready() -> void:
 	if not restored:
 		sim.apply_build_order()  # day 0 of the build order
 	_build_environment()
+	atlantean_city = bool(sim.get_scenario().get("atlantean", false))
 	add_child(tiles)
 	label.add_theme_font_size_override("font_size", 13)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -157,6 +160,7 @@ func _ready() -> void:
 	add_child(ghost)
 	if restored:
 		_restore_buildings()
+		_redraw_walls(fort_tiles.duplicate())  # each wall once all its neighbours are back
 	sim.step(1)
 	_handle_events(sim.drain_events())
 	_rebuild_tiles()
@@ -234,7 +238,7 @@ func _restore_buildings() -> void:
 	for b in sim.get_buildings():
 		_add_building({"id": b["id"], "building_type": b["type"], "x": b["x"], "y": b["y"], "width": b["width"],
 			"height": b["height"], "parent": b["parent"], "age_days": b.get("age_days", 0),
-			"placed_day": float(b.get("placed_day", 0)),
+			"placed_day": float(b.get("placed_day", 0)), "rotation": b.get("rotation", 0),
 			"house_level": b.get("house_level", 0), "population": b.get("population", 0),
 			"abandoned": b.get("abandoned", false)})
 
@@ -377,14 +381,19 @@ func _update_label() -> void:
 func _handle_events(events: Array) -> void:
 	var tiles_dirty := false
 	var track_dirty := false  # a stade came, went or got a crosswalk: every stade's piece is picked again
+	var fort_dirty := {}  # tiles beside a wall, tower or gate that came or went: their walls' pieces are picked again
 	for e in events:
 		match e["type"]:
 			"building_placed":
 				_add_building(e)
 				track_dirty = track_dirty or e["building_type"] == "hippodrome"
+				if e["building_type"] in FORTS:
+					_fort_changed(e, fort_dirty)
 			"building_removed":
 				if building_nodes.has(e["id"]):
 					track_dirty = track_dirty or building_nodes[e["id"]].get_meta("placed", {}).get("building_type", "") == "hippodrome"
+					if building_nodes[e["id"]].get_meta("placed", {}).get("building_type", "") in FORTS:
+						_fort_changed(building_nodes[e["id"]].get_meta("placed", {}), fort_dirty, true)
 				for at in crossing_tiles.keys():
 					if crossing_tiles[at][0] == int(e["id"]):
 						crossing_tiles.erase(at)
@@ -431,6 +440,8 @@ func _handle_events(events: Array) -> void:
 					_tint(building_nodes[e["building"]], Color(0.9, 0.25, 0.1))  # placeholder for fire effects (E)
 	if track_dirty:
 		_redraw_hippodrome()
+	if not fort_dirty.is_empty():
+		_redraw_walls(fort_dirty)
 	if tiles_dirty:
 		_rebuild_tiles()
 
@@ -679,6 +690,10 @@ var roadblock_falls := {}  # tile index -> seconds since its roadblock fell
 func _add_building(e: Dictionary) -> void:
 	# One box per building; boulevards and avenues get a box per ornament tile (the road between stays visible).
 	var node := Node3D.new()
+	if e["building_type"] in FORTS:
+		for y in range(e["y"], e["y"] + e["height"]):
+			for x in range(e["x"], e["x"] + e["width"]):
+				fort_tiles[Vector2i(x, y)] = int(e["id"])
 	if e["building_type"] in CROSSINGS and _model(e["building_type"] + "_1") != null:  # its model by its length
 		var along_x: bool = int(e["width"]) > int(e["height"])
 		var span: int = maxi(int(e["width"]), int(e["height"]))
@@ -1039,6 +1054,12 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 		basis = Basis(Vector3.UP, turn * PI / 2.0)
 	elif e["building_type"] == "hippodrome":  # its piece's turn by its neighbours (hippodrome_pieces)
 		turn = int(_hippodrome_pick(e["id"])[1])
+		basis = Basis(Vector3.UP, turn * PI / 2.0)
+	elif e["building_type"] == "wall":  # its piece's turn by its neighbours (wall_pick)
+		turn = int(wall_pick(_wall_near(Vector2i(int(e["x"]), int(e["y"]))))[1])
+		basis = Basis(Vector3.UP, turn * PI / 2.0)
+	elif e["building_type"] == "gatehouse":  # built 5x3 with its road north-south; a quarter turn when 3x5
+		turn = gate_turn(int(e.get("rotation", 0)))
 		basis = Basis(Vector3.UP, turn * PI / 2.0)
 	mi.set_meta("turn", turn)
 	if e["building_type"] in ["sheep", "goat", "cattle"]:  # it strolls about its tile (_process, sheep_pose)
@@ -1444,6 +1465,10 @@ func _model_name(type: String, house_level: int, id: int = 0, bull := false, hou
 		return "cattle_bull"
 	if type == "hippodrome":  # a piece of the track by its neighbours (hippodrome_pieces)
 		return "hippodrome_" + str(_hippodrome_pick(id)[0])
+	if type in FORTS:  # a wall's piece by its neighbours; a tower of the city's culture; a story by a run of walls
+		var at := Vector2i(int(house["x"]), int(house["y"])) if house.has("x") else fort_at(id)
+		var fort := fort_model(type, id, wall_pick(_wall_near(at))[0] if type == "wall" else "", atlantean_city)
+		return fort if _model(fort) != null else type
 	if type in CROSSINGS:  # one model per length (tools/blender/bo_crossing.py)
 		for c in crossing_tiles.values():
 			if c[0] == id:
@@ -1772,6 +1797,88 @@ func _redraw_track_at(x: int, y: int) -> bool:
 	if id == 0 or not building_nodes.has(id):
 		return false
 	return building_nodes[id].get_meta("placed", {}).get("building_type", "") == "hippodrome"
+
+# The city's fortifications (tools/blender/bo_walls.py, docs/STYL-BUDOWLI.md ch. 69; Z:145-147, L-117). A wall is a
+# 2 x 2 m piece on one tile, picked by which of its four neighbours hold a wall, tower or gatehouse (they join it edge
+# to edge). A model's own layout (bo_walls.PIECES): "post" none, "end" west, "straight" west and east, "corner" south
+# and west, "tee" east, south and west, "cross" all four; a turn by k quarters (CCW from above, as _place_model)
+# takes the model's direction d (0 N, 1 E, 2 S, 3 W) to d - k. `near` the four directions' flags, N E S W.
+# Returns [piece, turn].
+const FORTS := ["wall", "tower", "gatehouse"]
+const WALL_PIECES := {"post": [], "end": [3], "straight": [1, 3], "corner": [2, 3], "tee": [1, 2, 3], "cross": [0, 1, 2, 3]}
+const WALL_DIRS := [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]
+const FORT_STORIES := ["new", "patched", "ivy"]
+
+static func wall_pick(near: Array) -> Array:
+	var n := 0
+	for d in 4:
+		n += 1 if near[d] else 0
+	for piece in WALL_PIECES:
+		var dirs: Array = WALL_PIECES[piece]
+		if dirs.size() != n:
+			continue
+		for k in 4:
+			var ok := true
+			for d in dirs:
+				ok = ok and near[(d - k + 4) % 4]
+			if ok:
+				return [piece, k]
+	return ["post", 0]
+
+# A wall's story by a run of six (ids follow the drag, so a stretch keeps its look); a tower's and a gate's by its id.
+# Atlantis's towers have their own model (blue-grey stone, turquoise roof, the fire's siphons; P:18).
+static func fort_model(type: String, id: int, piece: String, atlantean: bool) -> String:
+	var story: String = FORT_STORIES[(_house_bits(floori(id / 6.0) if type == "wall" else id) >> 5) % FORT_STORIES.size()]
+	if type == "wall":
+		return "wall_%s_%s" % [piece, story]
+	if type == "tower" and atlantean:
+		return "tower_atlantean_" + story
+	return type + "_" + story
+
+# The gatehouse is built 5 x 3 with its road north-south through its middle (core fortifications.cpp place_gatehouse,
+# rotation 0/2); turned 3 x 5 its road runs west-east, the model a quarter turn.
+static func gate_turn(rotation: int) -> int:
+	return rotation % 2
+
+func _wall_near(at: Vector2i) -> Array:
+	var near: Array = []
+	for d in WALL_DIRS:
+		near.append(fort_tiles.has(at + d))
+	return near
+
+func fort_at(id: int) -> Vector2i:
+	for at in fort_tiles:
+		if fort_tiles[at] == id:
+			return at
+	return Vector2i(-99, -99)
+
+# A wall, tower or gate came or went: its tiles leave the map of forts (`gone`) and the walls beside them are noted.
+func _fort_changed(e: Dictionary, dirty: Dictionary, gone := false) -> void:
+	for y in range(e["y"] - 1, e["y"] + e["height"] + 1):
+		for x in range(e["x"] - 1, e["x"] + e["width"] + 1):
+			dirty[Vector2i(x, y)] = true
+	if gone:
+		for y in range(e["y"], e["y"] + e["height"]):
+			for x in range(e["x"], e["x"] + e["width"]):
+				if fort_tiles.get(Vector2i(x, y), -1) == int(e["id"]):
+					fort_tiles.erase(Vector2i(x, y))
+
+# The walls on the noted tiles drawn again with their new pieces.
+func _redraw_walls(tiles: Dictionary) -> void:
+	var ids := {}
+	for at in tiles:
+		var id: int = fort_tiles.get(at, -1)
+		if id >= 0 and building_nodes.has(id) and building_nodes[id].get_meta("placed", {}).get("building_type", "") == "wall":
+			ids[id] = true
+	for id in ids:
+		var e: Dictionary = building_nodes[id].get_meta("placed", {})
+		if building_nodes[id].get_meta("model", "") == _model_name("wall", 0, id, false, e):
+			if building_nodes[id].has_node("Model"):
+				_place_model(building_nodes[id].get_node("Model"), e)
+			continue
+		building_nodes[id].queue_free()
+		building_nodes.erase(id)
+		_add_building(e)
 
 # Every stade drawn again: a stade placed or removed changes its neighbours' pieces, a crosswalk its own.
 func _redraw_hippodrome() -> void:

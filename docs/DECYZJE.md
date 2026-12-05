@@ -771,3 +771,7 @@ Właściciel: „Tak, ma iść dym, jaśniejszy”, „Delfinią”, „Popraw b
 ### 2026-12-05: Łaźnie, piec połączony z budowlą, ogień, muszla
 
 Właściciel: „Muszla od tyłu jest przezroczysta, popraw”, „Piecyk stoi całkowicie obok budowli i po prostu pali drewno - jaki jest zamysł? Powinien być połączony z budowlą?”, „Popraw ognie w piecu jeśli zostaje bo narazie to jedna warstewka ognistych języków”. Piec zostaje jako praefurnium dosunięte do stopni: kanał pod posadzkę (ogrzewanie podłogi), kocioł z brązu na piecu i rura do sali (ciepła woda). Ogień: żar, trzy polana i trzy rzędy migoczących płomieni. Muszla ma grubość i tylną ściankę. STYL-BUDOWLI rozdz. 68 pkt 5 i 8.
+
+### 2026-12-05: Mur, wieża, brama
+
+Właściciel: „PR i merge. Następnie kolejny budynek”, wybór „Mur, wieża, brama (Rekomendacja)”. Mur z sześciu kawałków na płytkę 2 × 2 m (słupek, koniec, prosty, narożnik, trójnik, krzyż) w trzech historiach; gra dobiera kawałek i obrót po sąsiadach (mur, wieża, brama) i przerysowuje sąsiednie mury po każdej zmianie (`boot.gd` `wall_pick`, `_redraw_walls`). Wieża w dwóch wersjach według kultury miasta (Atlantyda: turkusowy dach i syfony ognia z orichalku). Brama z dwiema wieżami i przejazdem pod łukiem, obrót według orientacji (`gate_turn`). Historia muru według bloku sześciu kolejnych id, żeby odcinek ciągnięty jednym ruchem miał jeden wygląd [ZAŁOŻENIE]. `_restore_buildings` przekazuje teraz `rotation` (brama po wczytaniu zapisu). Mechanika bez zmian (`tools/blender/bo_walls.py`, STYL-BUDOWLI rozdz. 69).

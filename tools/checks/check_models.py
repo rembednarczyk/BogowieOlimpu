@@ -68,6 +68,8 @@ def footprint(root, building, entry=None):
     if building == "horse_ranch_enclosure":  # the ranch's 3x3 enclosure, its own model (tools/blender/bo_ranch.py)
         return 3, 3
     stats = {o["id"]: o for o in json.loads((root / "data" / "building_stats.json").read_text())}
+    if stats[building]["size"] == "1xn":  # the wall: one model a tile (tools/blender/bo_walls.py)
+        return 1, 1
     if stats[building]["size"] == "m":  # sheep, goats: one meadow tile (tools/blender/bo_asset.footprint)
         return 1, 1
     w, h = re.match(r"\s*(\d+)\s*x\s*(\d+)", stats[building]["size"].replace("×", "x")).groups()

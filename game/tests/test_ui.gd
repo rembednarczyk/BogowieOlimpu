@@ -828,6 +828,41 @@ func _process(_d: float) -> bool:
 	game._set_look(bath_mi, {"age_days": 10, "type": "baths", "workers": 0})
 	check(bath_mi.get_instance_shader_parameter("working") == 1.0, "the baths' water runs with no workers")
 	bath_mi.queue_free()
+	# Walls, towers, gates (ch. 69): a wall's piece and turn by its neighbours (N E S W), a turn by k quarters taking
+	# the model's direction d to d - k; every piece and story has its model and far view, no ruin; Atlantis's tower;
+	# the gate a quarter turn when 3x5.
+	var picks := [[[false, false, false, false], ["post", 0]], [[false, false, false, true], ["end", 0]],
+		[[true, false, false, false], ["end", 3]], [[false, true, false, false], ["end", 2]],
+		[[true, false, true, false], ["straight", 1]], [[false, true, false, true], ["straight", 0]],
+		[[false, false, true, true], ["corner", 0]], [[true, true, false, false], ["corner", 2]],
+		[[true, false, false, true], ["corner", 3]], [[true, true, true, false], ["tee", 1]],
+		[[false, true, true, true], ["tee", 0]], [[true, true, true, true], ["cross", 0]]]
+	for pk in picks:
+		check(game.wall_pick(pk[0]) == pk[1], "wall piece by its neighbours %s: %s" % [str(pk[0]), str(game.wall_pick(pk[0]))])
+	for piece in game.WALL_PIECES:
+		for d in game.WALL_PIECES[piece]:
+			for k in 4:  # the model's joins, turned, are the neighbours that picked it
+				var near := [false, false, false, false]
+				for dd in game.WALL_PIECES[piece]:
+					near[(dd - k + 4) % 4] = true
+				check(game.wall_pick(near)[0] == piece, "wall piece %s turned %d picked back" % [piece, k])
+		for story in game.FORT_STORIES:
+			var wname: String = "wall_%s_%s" % [piece, story]
+			check(game._model(wname) != null and game._model(wname + "_lod1") != null and game._model(wname + "_ruin") == null,
+				"wall model and far view, no ruin: " + wname)
+	for story in game.FORT_STORIES:
+		for fname in ["tower_" + story, "tower_atlantean_" + story, "gatehouse_" + story]:
+			check(game._model(fname) != null and game._model(fname + "_lod1") != null and game._model(fname + "_ruin") == null,
+				"fortification model and far view, no ruin: " + fname)
+	check(game.fort_model("tower", 7, "", true).begins_with("tower_atlantean_") and
+		not game.fort_model("tower", 7, "", false).begins_with("tower_atlantean_"), "Atlantis's towers have their own model")
+	check(game.fort_model("wall", 12, "tee", false) == game.fort_model("wall", 17, "tee", false), "six walls in a row share a story")
+	check(game.gate_turn(0) == 0 and game.gate_turn(1) == 1 and game.gate_turn(2) == 0 and game.gate_turn(3) == 1,
+		"the gate turns a quarter when 3x5")
+	var saved_forts: Dictionary = game.fort_tiles.duplicate()
+	game.fort_tiles = {Vector2i(50, 50): 1, Vector2i(49, 50): 2, Vector2i(50, 51): 3}
+	check(game.wall_pick(game._wall_near(Vector2i(50, 50))) == ["corner", 0], "a wall with walls west and south is a corner")
+	game.fort_tiles = saved_forts
 	# The elite house (ch. 67): the vacant plot, four levels with three stories each, their far views and ruins; the
 	# model by the core's level (0-3), population and abandonment.
 	check(game._model("elite_housing_0") != null and game._model("elite_housing_0_lod1") != null, "the elite house's vacant plot")

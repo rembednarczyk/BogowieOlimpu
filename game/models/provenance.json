@@ -4513,6 +4513,78 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, stocznia fregat (Atlantyda): pochylnia i nabrzeże jak w stoczni trier, fregata w etapach (stępka, wręgi, poszycie, gotowa w perłowej bieli i błękicie z orichalkiem, spiralą rufy i syfonem ognia Atlantydy, gdy jest orichalk), szopa z bielonej cegły z błękitnym cokołem i muszlą z orichalku, sztaby orichalku na palecie; historia: ołtarz Posejdona: trójząb z orichalku, muszla z orichalku, amfora oliwy"
  },
+ "gatehouse_ivy.glb": {
+  "building": "gatehouse",
+  "footprint": [
+   5,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "brama 5 × 3: dwie wieże z ciosów po bokach drogi pod dachami dwuspadowymi, przejazd pod łukiem z klinów z marmurowym zwornikiem i sklepieniem, chodnik z przedpiersiami nad nim, otwarte dębowe skrzydła okute żelazem; historia: porośnięty: bluszcz na licach, trawa na chodniku"
+ },
+ "gatehouse_ivy_lod1.glb": {
+  "building": "gatehouse",
+  "footprint": [
+   5,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "brama 5 × 3: dwie wieże z ciosów po bokach drogi pod dachami dwuspadowymi, przejazd pod łukiem z klinów z marmurowym zwornikiem i sklepieniem, chodnik z przedpiersiami nad nim, otwarte dębowe skrzydła okute żelazem; historia: porośnięty: bluszcz na licach, trawa na chodniku"
+ },
+ "gatehouse_new.glb": {
+  "building": "gatehouse",
+  "footprint": [
+   5,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "brama 5 × 3: dwie wieże z ciosów po bokach drogi pod dachami dwuspadowymi, przejazd pod łukiem z klinów z marmurowym zwornikiem i sklepieniem, chodnik z przedpiersiami nad nim, otwarte dębowe skrzydła okute żelazem; historia: nowy: czyste ciosy, ostre blanki"
+ },
+ "gatehouse_new_lod1.glb": {
+  "building": "gatehouse",
+  "footprint": [
+   5,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "brama 5 × 3: dwie wieże z ciosów po bokach drogi pod dachami dwuspadowymi, przejazd pod łukiem z klinów z marmurowym zwornikiem i sklepieniem, chodnik z przedpiersiami nad nim, otwarte dębowe skrzydła okute żelazem; historia: nowy: czyste ciosy, ostre blanki"
+ },
+ "gatehouse_patched.glb": {
+  "building": "gatehouse",
+  "footprint": [
+   5,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "brama 5 × 3: dwie wieże z ciosów po bokach drogi pod dachami dwuspadowymi, przejazd pod łukiem z klinów z marmurowym zwornikiem i sklepieniem, chodnik z przedpiersiami nad nim, otwarte dębowe skrzydła okute żelazem; historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
+ },
+ "gatehouse_patched_lod1.glb": {
+  "building": "gatehouse",
+  "footprint": [
+   5,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "brama 5 × 3: dwie wieże z ciosów po bokach drogi pod dachami dwuspadowymi, przejazd pod łukiem z klinów z marmurowym zwornikiem i sklepieniem, chodnik z przedpiersiami nad nim, otwarte dębowe skrzydła okute żelazem; historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
+ },
  "goat.glb": {
   "building": "goat",
   "footprint": [
@@ -8969,6 +9041,150 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, tartak: chata z tynkowanej cegły pod brązową dachówką, kłody od drwali na legarach (dwie na kurs, do trzech kursów), kłoda na wysokich kozłach rozpiłowywana na deski piłą ramową w pętli pracy, wióry i trociny pod nią; tarcica na wóz w stosach na krzyż według zapasu, drewno opałowe i pieniek z siekierą; historia: koło: koło wozu złożone na pniu u kołodzieja, zapasowe szprychy obok"
  },
+ "tower_atlantean_ivy.glb": {
+  "building": "tower",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wieża Atlantydy 2 × 2: niebiesko-szare ciosy, pas z orichalku, turkusowy dach z antefiksami, syfony ognia Atlantydy z orichalku w oknach od południa i wschodu; historia: porośnięty: bluszcz na licach, trawa na chodniku"
+ },
+ "tower_atlantean_ivy_lod1.glb": {
+  "building": "tower",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wieża Atlantydy 2 × 2: niebiesko-szare ciosy, pas z orichalku, turkusowy dach z antefiksami, syfony ognia Atlantydy z orichalku w oknach od południa i wschodu; historia: porośnięty: bluszcz na licach, trawa na chodniku"
+ },
+ "tower_atlantean_new.glb": {
+  "building": "tower",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wieża Atlantydy 2 × 2: niebiesko-szare ciosy, pas z orichalku, turkusowy dach z antefiksami, syfony ognia Atlantydy z orichalku w oknach od południa i wschodu; historia: nowy: czyste ciosy, ostre blanki"
+ },
+ "tower_atlantean_new_lod1.glb": {
+  "building": "tower",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wieża Atlantydy 2 × 2: niebiesko-szare ciosy, pas z orichalku, turkusowy dach z antefiksami, syfony ognia Atlantydy z orichalku w oknach od południa i wschodu; historia: nowy: czyste ciosy, ostre blanki"
+ },
+ "tower_atlantean_patched.glb": {
+  "building": "tower",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wieża Atlantydy 2 × 2: niebiesko-szare ciosy, pas z orichalku, turkusowy dach z antefiksami, syfony ognia Atlantydy z orichalku w oknach od południa i wschodu; historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
+ },
+ "tower_atlantean_patched_lod1.glb": {
+  "building": "tower",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wieża Atlantydy 2 × 2: niebiesko-szare ciosy, pas z orichalku, turkusowy dach z antefiksami, syfony ognia Atlantydy z orichalku w oknach od południa i wschodu; historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
+ },
+ "tower_ivy.glb": {
+  "building": "tower",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wieża 2 × 2 na murze: ciosy do 7,2 m, gzyms między kondygnacjami, strzelnice w dole, okna z okiennicami w górze, dach dwuspadowy z dachówki z kamiennymi szczytami; historia: porośnięty: bluszcz na licach, trawa na chodniku"
+ },
+ "tower_ivy_lod1.glb": {
+  "building": "tower",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wieża 2 × 2 na murze: ciosy do 7,2 m, gzyms między kondygnacjami, strzelnice w dole, okna z okiennicami w górze, dach dwuspadowy z dachówki z kamiennymi szczytami; historia: porośnięty: bluszcz na licach, trawa na chodniku"
+ },
+ "tower_new.glb": {
+  "building": "tower",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wieża 2 × 2 na murze: ciosy do 7,2 m, gzyms między kondygnacjami, strzelnice w dole, okna z okiennicami w górze, dach dwuspadowy z dachówki z kamiennymi szczytami; historia: nowy: czyste ciosy, ostre blanki"
+ },
+ "tower_new_lod1.glb": {
+  "building": "tower",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wieża 2 × 2 na murze: ciosy do 7,2 m, gzyms między kondygnacjami, strzelnice w dole, okna z okiennicami w górze, dach dwuspadowy z dachówki z kamiennymi szczytami; historia: nowy: czyste ciosy, ostre blanki"
+ },
+ "tower_patched.glb": {
+  "building": "tower",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wieża 2 × 2 na murze: ciosy do 7,2 m, gzyms między kondygnacjami, strzelnice w dole, okna z okiennicami w górze, dach dwuspadowy z dachówki z kamiennymi szczytami; historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
+ },
+ "tower_patched_lod1.glb": {
+  "building": "tower",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wieża 2 × 2 na murze: ciosy do 7,2 m, gzyms między kondygnacjami, strzelnice w dole, okna z okiennicami w górze, dach dwuspadowy z dachówki z kamiennymi szczytami; historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
+ },
  "trade_ship.glb": {
   "building": "pier",
   "footprint": [
@@ -9608,6 +9824,438 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, nabrzeże jeżowców: chata pod strzechą, nabrzeże ze schodami do wody, kosze jeżowców według zapasu, stół do oczyszczania, kosz płukany w morzu w pętli pracy; historia: gąbki: gąbki suszone na sznurze, kosz gąbek"
+ },
+ "wall_corner_ivy.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: narożnik; historia: porośnięty: bluszcz na licach, trawa na chodniku"
+ },
+ "wall_corner_ivy_lod1.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: narożnik; historia: porośnięty: bluszcz na licach, trawa na chodniku"
+ },
+ "wall_corner_new.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: narożnik; historia: nowy: czyste ciosy, ostre blanki"
+ },
+ "wall_corner_new_lod1.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: narożnik; historia: nowy: czyste ciosy, ostre blanki"
+ },
+ "wall_corner_patched.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: narożnik; historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
+ },
+ "wall_corner_patched_lod1.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: narożnik; historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
+ },
+ "wall_cross_ivy.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: krzyż (środek grubego muru); historia: porośnięty: bluszcz na licach, trawa na chodniku"
+ },
+ "wall_cross_ivy_lod1.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: krzyż (środek grubego muru); historia: porośnięty: bluszcz na licach, trawa na chodniku"
+ },
+ "wall_cross_new.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: krzyż (środek grubego muru); historia: nowy: czyste ciosy, ostre blanki"
+ },
+ "wall_cross_new_lod1.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: krzyż (środek grubego muru); historia: nowy: czyste ciosy, ostre blanki"
+ },
+ "wall_cross_patched.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: krzyż (środek grubego muru); historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
+ },
+ "wall_cross_patched_lod1.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: krzyż (środek grubego muru); historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
+ },
+ "wall_end_ivy.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: koniec muru; historia: porośnięty: bluszcz na licach, trawa na chodniku"
+ },
+ "wall_end_ivy_lod1.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: koniec muru; historia: porośnięty: bluszcz na licach, trawa na chodniku"
+ },
+ "wall_end_new.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: koniec muru; historia: nowy: czyste ciosy, ostre blanki"
+ },
+ "wall_end_new_lod1.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: koniec muru; historia: nowy: czyste ciosy, ostre blanki"
+ },
+ "wall_end_patched.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: koniec muru; historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
+ },
+ "wall_end_patched_lod1.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: koniec muru; historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
+ },
+ "wall_post_ivy.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: słupek bez sąsiadów; historia: porośnięty: bluszcz na licach, trawa na chodniku"
+ },
+ "wall_post_ivy_lod1.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: słupek bez sąsiadów; historia: porośnięty: bluszcz na licach, trawa na chodniku"
+ },
+ "wall_post_new.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: słupek bez sąsiadów; historia: nowy: czyste ciosy, ostre blanki"
+ },
+ "wall_post_new_lod1.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: słupek bez sąsiadów; historia: nowy: czyste ciosy, ostre blanki"
+ },
+ "wall_post_patched.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: słupek bez sąsiadów; historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
+ },
+ "wall_post_patched_lod1.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: słupek bez sąsiadów; historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
+ },
+ "wall_straight_ivy.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: prosty odcinek; historia: porośnięty: bluszcz na licach, trawa na chodniku"
+ },
+ "wall_straight_ivy_lod1.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: prosty odcinek; historia: porośnięty: bluszcz na licach, trawa na chodniku"
+ },
+ "wall_straight_new.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: prosty odcinek; historia: nowy: czyste ciosy, ostre blanki"
+ },
+ "wall_straight_new_lod1.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: prosty odcinek; historia: nowy: czyste ciosy, ostre blanki"
+ },
+ "wall_straight_patched.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: prosty odcinek; historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
+ },
+ "wall_straight_patched_lod1.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: prosty odcinek; historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
+ },
+ "wall_tee_ivy.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: trójnik; historia: porośnięty: bluszcz na licach, trawa na chodniku"
+ },
+ "wall_tee_ivy_lod1.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: trójnik; historia: porośnięty: bluszcz na licach, trawa na chodniku"
+ },
+ "wall_tee_new.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: trójnik; historia: nowy: czyste ciosy, ostre blanki"
+ },
+ "wall_tee_new_lod1.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: trójnik; historia: nowy: czyste ciosy, ostre blanki"
+ },
+ "wall_tee_patched.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: trójnik; historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
+ },
+ "wall_tee_patched_lod1.glb": {
+  "building": "wall",
+  "footprint": [
+   1,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; kawałek: trójnik; historia: połatany: ciosy z innego kamienia wstawione w mur, blank odbudowany z cegły"
  },
  "watchpost.glb": {
   "building": "watchpost",
