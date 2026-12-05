@@ -377,13 +377,16 @@ def build_dionysus(b, rng, room):
     pergolas(b, rng)
     krater(b, rng)
     greens(b, rng)
-    temple_scaffold(b)
+    scaffolds(b, [(TEMPLE, 5.6)] + [(pg, PERGOLA_H + 0.6) for pg in PERGOLAS]
+              + [((GOD[0] - 0.9, GOD[1] - 0.9, GOD[0] + 0.9, GOD[1] + 0.9), GOD_DIE[1] + GOD_H + 0.4)])
 
 
-def temple_scaffold(b, dx=0.0):
-    """The scaffold round the temple only (STYL-BUDOWLI ch. 78 point 3): the rest of the plot is laid at once."""
-    x0, y0, x1, y1 = TEMPLE
-    b.scaffold(height=t(5.6), area=(t(x0 + dx - 0.2), t(y0 - 0.2), t(x1 + dx + 0.2), t(y1 + 0.2)))
+def scaffolds(b, parts, dx=0.0):
+    """A scaffold round each building of the sanctuary (owner 2026-12-05: "każdy budynek w danej świątyni powinien
+    dostać swoje rusztowanie"): the temple, the stoas or pergolas, the colossus on its pedestal; `parts` the
+    (x0, y0, x1, y1) of each and its height (m). The paving, the altar and the small statues go up without one."""
+    for (x0, y0, x1, y1), h in parts:
+        b.scaffold(height=t(h), area=(t(x0 - 0.2), t(y0 - 0.2), t(x1 + 0.2), t(y1 + 0.2)))
 
 
 
@@ -560,7 +563,10 @@ def build_hermes(b, rng, room):
     stoas(b, rng)
     cairn(b, rng)
     hermes_greens(b, rng)
-    temple_scaffold(b, dx=HX)
+    gx, gy = GOD[0] + 0.3, GOD[1]
+    x0, y0, x1, y1 = TEMPLE
+    scaffolds(b, [((x0 + HX, y0, x1 + HX, y1), 5.6)] + [(st, STOA_H + 1.0) for st in STOAS]
+              + [((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + 4.7)])
 
 
 BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes}
