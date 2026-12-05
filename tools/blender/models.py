@@ -1764,6 +1764,40 @@ for _story, _note in _MU.STORIES.items():
     MODELS["museum_" + _story] = ((lambda b, rng, story=_story: museum(b, rng, story)),
                                   "museum", MODELS["museum"][2] + "; historia: " + _note)
 
+import bo_sanctuary as _SA
+
+
+@model("sanctuary_dionysus", "sanctuary_dionysus", "gaj Dionizosa (sanktuarium 10 × 6): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; z tyłu na trzech marmurowych stopniach świątynia: marmurowa cella pod złotą dachówką, szczytem na południe, portyk z czterema kolumnami jońskimi, belka z meandrem, złote grono w tympanonie, akroteria; po bokach pergole na dębowych słupach z winoroślą i gronami; przed stopniami długi ołtarz z kantarosem i gronami, po bokach stopni brązowe menady na cokołach; przy wejściu kolosalny brązowy Dionizos z tyrsem i kantarosem; brązowy krater wina i amfory, laury w donicach, bluszcz")
+def sanctuary_dionysus(b, rng):
+    _SA.build_dionysus(b, rng, _room)
+
+
+@model("sanctuary_hermes", "sanctuary_hermes", "schronienie Hermesa (sanktuarium 12 × 6): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku z tyłu na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty kaduceusz w tympanonie; po bokach portyki dla podróżnych z marmurowych ciosów, otwarte na południe na trzech kolumnach doryckich, z ławą, tobołkiem, amforą i laską; przed stopniami ołtarz z czarą do libacji i kadzielnicą, po bokach stopni dwie marmurowe hermy; przy wejściu brązowy Hermes w locie na wysokim cokole; kopiec kamieni podróżnych, laury w donicach")
+def sanctuary_hermes(b, rng):
+    _SA.build_hermes(b, rng, _room)
+
+
+@model("sanctuary_aphrodite", "sanctuary_aphrodite", "sanktuarium Afrodyty (14 × 6): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku z tyłu na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złota muszla w tympanonie; od zachodu ogród różany w czterech podniesionych grządkach z mirtem i marmurowa czasza z gołębiami na skrzyżowaniu ścieżek; od wschodu okrągły basen z wodą i wielką marmurową muszlą przegrzebka, gołębie na brzegu; przed stopniami ołtarz z czarą płatków róż i kadzielnicą; sześć marmurowych Charyt na cokołach; przy wejściu brązowa Afrodyta ze złotym jabłkiem na wysokim cokole; marmurowa ława pod mirtami z gołębiami, mirty w donicach")
+def sanctuary_aphrodite(b, rng):
+    _SA.build_aphrodite(b, rng, _room)
+
+
+@model("sanctuary_ares", "sanctuary_ares", "sanktuarium Aresa (13 × 8): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złota tarcza na skrzyżowanych włóczniach w tympanonie; od zachodu marmurowy mur z sześcioma brązowymi tarczami wotywnymi i przed nim tropajon ze zbroją, hełmem, tarczą i włóczniami; od wschodu na długim cokole brązowy zaprzęg boga: dwa konie przed rydwanem; przed stopniami ołtarz z hełmem z czerwonym grzebieniem i czarą do libacji; po bokach stopni dwaj brązowi hoplici z włócznią i tarczą; przy wejściu brązowy Ares w hełmie z włócznią i tarczą na wysokim cokole; laury w donicach, cyprysy w przednich narożnikach")
+def sanctuary_ares(b, rng):
+    _SA.build_ares(b, rng, _room)
+
+import bo_heros_hall as _HH
+
+
+@model("heros_hall", "heros_hall", "dom herosa: cella z niebieskoszarych ciosów pod złotą dachówką, szczytem na południe, portyk z dwiema kolumnami doryckimi między antami, belka z meandrem, złoty wieniec laurowy w tympanonie, akroteria, dwa marmurowe stopnie; dziedziniec z nieregularnych płyt, na osi cokół z posągiem herosa z brązu (historia: heros, który w sali zamieszkał) albo złoty trójnóg, gdy sala czeka na herosa; marmurowy stół ofiarny z kantarosem i fialą, amfora wina; cyprysy, laur, laury w donicach w portyku, bluszcz")
+def heros_hall(b, rng, story=None):
+    _HH.build(b, rng, story, _room)
+
+
+for _story, _note in _HH.STORIES.items():
+    MODELS["heros_hall_" + _story] = ((lambda b, rng, story=_story: heros_hall(b, rng, story)),
+                                      "heros_hall", MODELS["heros_hall"][2] + "; historia: " + _note)
+
 import bo_baths as _BA
 
 
@@ -1851,6 +1885,45 @@ import bo_hippodrome as _HI
 for _piece in _HI.PIECES:  # the hippodrome's stades (STYL-BUDOWLI ch. 66): the game picks one by its neighbours
     MODELS["hippodrome_" + _piece] = ((lambda b, rng, piece=_piece: _HI.build(b, rng, piece)), "hippodrome",
                                       "hipodrom (Atlantyda), kawałek toru 4 × 4: " + _HI.NOTES[_piece])
+import bo_walls as _WA
+
+for _piece in _WA.PIECES:  # the city wall (STYL-BUDOWLI ch. 69): the game picks a piece by its neighbours and turns it
+    for _story, _note in _WA.STORIES.items():
+        MODELS["wall_%s_%s" % (_piece, _story)] = (
+            (lambda b, rng, piece=_piece, story=_story: _WA.build_wall(b, rng, piece, story)), "wall",
+            "mur, płytka 2 × 2 m: blok z ciosów z szarego wapienia 4 m wysokości, chodnik z płyt, przedpiersie z blankami po stronach bez sąsiada; "
+            "kawałek: %s; historia: %s" % (_WA.NOTES[_piece], _note))
+for _story, _note in _WA.STORIES.items():
+    MODELS["tower_" + _story] = ((lambda b, rng, story=_story: _WA.build_tower(b, rng, story, False)), "tower",
+                                 "wieża 2 × 2 na murze: ciosy do 7,2 m, gzyms między kondygnacjami, strzelnice w dole, okna z okiennicami "
+                                 "w górze, dach dwuspadowy z dachówki z kamiennymi szczytami; historia: " + _note)
+    MODELS["tower_atlantean_" + _story] = ((lambda b, rng, story=_story: _WA.build_tower(b, rng, story, True)), "tower",
+                                           "wieża Atlantydy 2 × 2: niebiesko-szare ciosy, pas z orichalku, turkusowy dach z antefiksami, "
+                                           "syfony ognia Atlantydy z orichalku w oknach od południa i wschodu; historia: " + _note)
+    MODELS["gatehouse_" + _story] = ((lambda b, rng, story=_story: _WA.build_gate(b, rng, story)), "gatehouse",
+                                     "brama 5 × 3: dwie wieże z ciosów po bokach drogi pod dachami dwuspadowymi, przejazd pod łukiem z klinów "
+                                     "z marmurowym zwornikiem i sklepieniem, chodnik z przedpiersiami nad nim, otwarte dębowe skrzydła okute żelazem; "
+                                     "historia: " + _note)
+    MODELS["gatehouse_atlantean_" + _story] = ((lambda b, rng, story=_story: _WA.build_gate(b, rng, story, True)), "gatehouse",
+                                               "brama Atlantydy 5 × 3: dwie wieże z niebiesko-szarych ciosów z pasem z orichalku i marmurowymi "
+                                               "gzymsami pod turkusowymi dachami z antefiksami, niebieskie okiennice, łuk przejazdu z klinów na "
+                                               "przemian z marmuru i turkusowego kamienia ze zwornikiem z orichalku, skrzydła okute orichalkiem; "
+                                               "historia: " + _note)
+import bo_aesthetics as _AE
+
+for _kind, _stories in _AE.STORIES.items():  # the Greek decorations (STYL-BUDOWLI ch. 70): a story by the building's id
+    for _story, _note in _stories.items():
+        MODELS["%s_%s" % (_kind, _story)] = ((lambda b, rng, kind=_kind, story=_story: _AE.build(b, rng, kind, story)), _kind,
+                                             _AE.NOTES[_kind] + "; historia: " + _note)
+MODELS["column_arch"] = ((lambda b, rng: _AE.build_arch(b, rng)), "column",
+                         "łuk łączący dwie sąsiednie kolumny (Z:154): półkolisty marmurowy łuk od abakusa do abakusa, zwornik "
+                         "ze złotą rozetą, girlanda laurowa z czerwonymi wstążkami; gra stawia go między każdą parą kolumn obok siebie")
+import bo_atlantis_ae as _AA
+
+for _kind, _stories in _AA.STORIES.items():  # the Atlantean decorations (STYL-BUDOWLI ch. 73)
+    for _story, _note in _stories.items():
+        MODELS["%s_%s" % (_kind, _story)] = ((lambda b, rng, kind=_kind, story=_story: _AA.build(b, rng, kind, story)), _kind,
+                                             _AA.NOTES[_kind] + "; historia: " + _note)
 import bo_elite as _EL
 
 # The elite house (STYL-BUDOWLI ch. 67): the vacant plot and four levels, each with three stories.
@@ -1952,7 +2025,7 @@ RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_cra
     "horse_ranch_" + st for st in _RA.STORIES) + ("chariot_factory",) + tuple("chariot_factory_" + st for st in _CH.STORIES) + (
     "trireme_wharf",) + tuple("trireme_wharf_" + st for st in _WH.STORIES) + ("frigate_wharf",) + tuple(
     "frigate_wharf_" + st for st in _WH.FRIGATE_STORIES) + ("palace",) + tuple("palace_" + st for st in _PA.STORIES) + (
-    "tax_office",) + tuple("tax_office_" + st for st in _TX.STORIES) + ("pier",) + tuple("pier_" + st for st in _PI.STORIES) + ("trading_post",) + tuple("trading_post_" + st for st in _TP.STORIES) + ("college",) + tuple("college_" + st for st in _CL.STORIES) + ("podium",) + tuple("podium_" + st for st in _PD.STORIES) + ("gymnasium",) + tuple("gymnasium_" + st for st in _GY.STORIES) + ("drama_school",) + tuple("drama_school_" + st for st in _DR.STORIES) + ("theater",) + tuple("theater_" + st for st in _TH.STORIES) + ("stadium",) + tuple("stadium_" + st for st in _SD.STORIES) + ("bibliotheke",) + tuple("bibliotheke_" + st for st in _LB.STORIES) + ("university",) + tuple("university_" + st for st in _UN.STORIES) + ("laboratory",) + tuple("laboratory_" + st for st in _LA.STORIES) + ("inventors_workshop",) + tuple("inventors_workshop_" + st for st in _IW.STORIES) + ("museum",) + tuple("museum_" + st for st in _MU.STORIES) + tuple(
+    "tax_office",) + tuple("tax_office_" + st for st in _TX.STORIES) + ("pier",) + tuple("pier_" + st for st in _PI.STORIES) + ("trading_post",) + tuple("trading_post_" + st for st in _TP.STORIES) + ("college",) + tuple("college_" + st for st in _CL.STORIES) + ("podium",) + tuple("podium_" + st for st in _PD.STORIES) + ("gymnasium",) + tuple("gymnasium_" + st for st in _GY.STORIES) + ("drama_school",) + tuple("drama_school_" + st for st in _DR.STORIES) + ("theater",) + tuple("theater_" + st for st in _TH.STORIES) + ("stadium",) + tuple("stadium_" + st for st in _SD.STORIES) + ("bibliotheke",) + tuple("bibliotheke_" + st for st in _LB.STORIES) + ("university",) + tuple("university_" + st for st in _UN.STORIES) + ("laboratory",) + tuple("laboratory_" + st for st in _LA.STORIES) + ("inventors_workshop",) + tuple("inventors_workshop_" + st for st in _IW.STORIES) + ("museum",) + tuple("museum_" + st for st in _MU.STORIES) + ("heros_hall",) + tuple("heros_hall_" + st for st in _HH.STORIES) + ("sanctuary_dionysus", "sanctuary_hermes", "sanctuary_aphrodite", "sanctuary_ares") + tuple(
     "elite_housing_%d_%s" % (lv, st) for lv in _EL.LEVELS for st in _EL.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
@@ -1965,7 +2038,9 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = (1, int(name.rsplit("_", 1)[1])) if building in ("water_crossing", "bridge") else A.footprint(building)  # 1 x its length
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "podium", "gymnasium", "drama_school", "theater", "stadium", "bibliotheke", "university", "laboratory", "inventors_workshop", "museum", "baths", "hippodrome", "elite_housing", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        if name == "column_arch":  # from the west column's middle to the east one's: over two plots
+            w, h = 2, 1
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "podium", "gymnasium", "drama_school", "theater", "stadium", "bibliotheke", "university", "laboratory", "inventors_workshop", "museum", "baths", "heros_hall", "sanctuary_dionysus", "sanctuary_hermes", "sanctuary_aphrodite", "sanctuary_ares", "hippodrome", "elite_housing", "wall", "tower", "gatehouse", "column", "park", "bench", "flower_garden", "gazebo", "hedge_maze", "fish_pond", "boulevard", "avenue", "commemorative_monument", "bird_bath", "short_obelisk", "tall_obelisk", "water_park", "shell_garden", "sundial", "dolphin_sculpture", "orrery", "spring", "topiary", "stone_circle", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             try:  # BO_KEEP_GOING=1: a violation is printed (FAIL) and the run goes on (the audit of all models)
                 A.reset()

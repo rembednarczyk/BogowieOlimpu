@@ -88,7 +88,9 @@ TEST_CASE("golden hash") {
     // cities' history of interactions Z:171.
     // 2026-11-27: save format v51 (version field; the count of placing days, no buildings here), the
     // buildings' age for the presentation O-005.
-    const std::uint64_t kGolden = 0x119ccd9e9c17e787ULL;
+    // 2026-12-05: save format v52 (the count of monument kinds, no buildings here), the commemorative monument's
+    // model by what it was earned for (STYL-BUDOWLI ch. 75); no change of play.
+    const std::uint64_t kGolden = 0x6c9a9c9262643574ULL;
     if (h.value() != kGolden) {
         std::printf("golden hash is 0x%016llx\n", static_cast<unsigned long long>(h.value()));
     }
@@ -252,7 +254,9 @@ TEST_CASE("golden hash: city with buildings and walkers") {
     // 2026-11-28: save format v49 (a monument held or not; no monument here), P:26-28.
     // 2026-11-27: save format v50 (world map places and histories of interactions; no partners here), L-135, Z:171.
     // 2026-11-27: save format v51 (the day each building was placed), the buildings' age O-005; no change of play.
-    const std::uint64_t kGolden = 0x670a51b5d41b46f8ULL;
+    // 2026-12-05: save format v52 (what each commemorative monument was earned for; none here), STYL-BUDOWLI
+    // ch. 75; no change of play.
+    const std::uint64_t kGolden = 0xd2b5c8b81f5cc74bULL;
     if (h.value() != kGolden) {
         std::printf("golden city hash is 0x%016llx\n", static_cast<unsigned long long>(h.value()));
     }

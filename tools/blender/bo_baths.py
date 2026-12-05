@@ -455,13 +455,13 @@ def labrum(b, rng):
     LA._round_sheet(b, sx, sy, R - 0.06, zw, ((land[0], land[1]), 1, 0.0, 0.0), sides + 8)
 
 
-def dolphin(b, p0, p1, p2):
+def dolphin(b, p0, p1, p2, sc=0.55, part="bronze", prop=True):
     """A small bronze dolphin (the fountain's, bo_fountain.dolphin, at 0.55 of its size): its body lofted along an
     arched spine from the flukes at p0 over p1 to the beak's tip at p2, a hooked dorsal fin, two flippers, the
-    flukes notched, inlaid eyes. Returns its mouth and the way the beak points."""
+    flukes notched, inlaid eyes. Returns its mouth and the way the beak points. `sc` its size (0.55 the baths'),
+    `part` its material, `prop` False when the caller boxes it (bo_atlantis_ae.py)."""
     import bo_sculpt as K
     from bo_fountain import _table, _norm3, _cross3
-    sc = 0.55
     n = 22 if b.detail else 8
     spine = [tuple((1 - f) ** 2 * p0[i] + 2 * f * (1 - f) * p1[i] + f * f * p2[i] for i in range(3))
              for f in (k / (n - 1) for k in range(n))]
@@ -472,8 +472,12 @@ def dolphin(b, p0, p1, p2):
 
     def lift(f):
         return sc * (0.028 * math.exp(-((f - 0.83) / 0.045) ** 2) - 0.018 * max(0.0, min(1.0, (f - 0.88) / 0.05)))
-    b.prop("dolphin", t(p0[0] - 0.14), t(p0[1] - 0.04), t(p2[2] - 0.08), t(p0[0] + 0.14), t(p2[1] + 0.06), t(p1[2] + 0.06))
-    _, fr = K.loft(b, spine, (1.0, 0.0, 0.0), lambda f: _table(W, f), lambda f: _table(H, f), lift, "bronze",
+    if prop:
+        b.prop("dolphin", t(p0[0] - 0.14), t(p0[1] - 0.04), t(p2[2] - 0.08), t(p0[0] + 0.14), t(p2[1] + 0.06), t(p1[2] + 0.06))
+    dx, dy = p2[0] - p0[0], p2[1] - p0[1]
+    dl = math.hypot(dx, dy)
+    side = (dy / dl, -dx / dl, 0.0) if dl > 1e-6 else (1.0, 0.0, 0.0)  # square to its run (the baths': (1, 0, 0))
+    _, fr = K.loft(b, spine, side, lambda f: _table(W, f), lambda f: _table(H, f), lift, part,
                    sides=16 if b.detail else 7, tint=0.5)
 
     def at_f(f):
@@ -483,25 +487,25 @@ def dolphin(b, p0, p1, p2):
     p, (tg, d, sd) = at_f(0.5)
     top = tuple(p[i] + d[i] * (_table(H, 0.5) - 0.004) for i in range(3))
     fin = [(-0.08, 0.0), (0.07, 0.0), (0.03, 0.04), (-0.04, 0.1), (-0.1, 0.125), (-0.075, 0.07)]
-    K.plate(b, [tuple(top[i] + (tg[i] * a + d[i] * e) * sc for i in range(3)) for a, e in fin], sd, 0.01, "bronze", tint=0.45)
+    K.plate(b, [tuple(top[i] + (tg[i] * a + d[i] * e) * sc for i in range(3)) for a, e in fin], sd, 0.01, part, tint=0.45)
     p, (tg, d, sd) = at_f(0.72)
     for s_ in (-1, 1):
         root = tuple(p[i] + sd[i] * s_ * _table(W, 0.72) * 0.85 - d[i] * _table(H, 0.72) * 0.45 for i in range(3))
         out = _norm3(tuple(sd[i] * s_ * 0.6 - d[i] * 0.8 for i in range(3)))
         nrm = _norm3(_cross3(out, tg))
         shape = [(0.0, 0.0), (0.06, 0.0), (0.02, 0.06), (-0.06, 0.11), (-0.04, 0.05)]
-        K.plate(b, [tuple(root[i] + (tg[i] * a + out[i] * e) * sc for i in range(3)) for a, e in shape], nrm, 0.008, "bronze",
+        K.plate(b, [tuple(root[i] + (tg[i] * a + out[i] * e) * sc for i in range(3)) for a, e in shape], nrm, 0.008, part,
                 tint=0.45)
     p, (tg, d, sd) = at_f(0.02)
     half = [(0.0, -0.02), (0.05, 0.0), (0.12, 0.05), (0.15, 0.09), (0.11, 0.085), (0.04, 0.055), (0.0, 0.07)]
     outline = [(a, e) for a, e in half] + [(-a, e) for a, e in reversed(half[1:-1])]
-    K.plate(b, [tuple(p[i] + (sd[i] * a - tg[i] * e) * sc for i in range(3)) for a, e in outline], d, 0.012, "bronze", tint=0.45)
+    K.plate(b, [tuple(p[i] + (sd[i] * a - tg[i] * e) * sc for i in range(3)) for a, e in outline], d, 0.012, part, tint=0.45)
     if b.detail:
         p, (tg, d, sd) = at_f(0.855)
         for s_ in (-1, 1):
             e = tuple(p[i] + sd[i] * s_ * _table(W, 0.855) * 0.97 - d[i] * 0.007 for i in range(3))
             look = _norm3(tuple(sd[i] * s_ + tg[i] * 0.35 for i in range(3)))
-            K.eye(b, e, look, d, 0.011, iris="ochre", lid="bronze")
+            K.eye(b, e, look, d, 0.011 if sc == 0.55 else 0.02 * sc, iris="ochre", lid=part)
     tip, (tg, d, sd) = at_f(1.0)
     return tuple(tip[i] - tg[i] * 0.004 for i in range(3)), tg
 

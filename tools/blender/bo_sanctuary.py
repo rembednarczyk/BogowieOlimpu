@@ -1,0 +1,938 @@
+"""The sanctuaries of the gods (Z:116-124, P:21-28; docs/gameplay/10-mitologia.md, 21-mitologia-liczby.md;
+docs/STYL-BUDOWLI.md ch. 78). The first: the Grove of Dionysus.
+
+Mechanics unchanged (data/gods.json `sanctuary_data`, data/building_stats.json): the foundation and stairs are laid
+at once from marble in the storehouses and drachmas; the rest goes up as artisans of the Artisans' Guild build in
+the marble, wood and sculptures carted to the site (gdext `sanctuary_loads_total`, `sanctuary_loads_needed`); the
+game shows that share as the model's building phase (boot.gd `sanctuary_build`). The player may turn it (an odd
+rotation swaps its footprint); the front faces the camera, south when it lies wide, east when it lies deep.
+Pattern (S-008, eZeus, analysis only; STYL-BUDOWLI ch. 8 point 9): a stepped platform of white marble with coloured
+slabs, a temple with a colonnade on it, bronze statues on pedestals along the stairs and a great statue of the god
+at the entrance; the temple in 3 building phases (docs/ASSETY.md). Our own (common knowledge, public-domain
+antiquities as patterns, no shapes taken): the small prostyle temples of the Greek sanctuaries on their three-step
+base (krepis), the long altar in front of the temple, the bronze cult statues with their attributes, the votive
+statues on pedestals; for Dionysus his vine and ivy, the thyrsus (a fennel staff tipped with a pine cone), the
+kantharos, the maenads with thyrsus and tambourine, the mixing bowl (krater) of wine.
+
+The Grove of Dionysus (10 x 6 tiles, 20 x 12 m, x east, y south, the camera from the south-east): the whole plot
+paved in marble with a pattern of coloured slabs (rhombs of porphyry and rose stone round the axis, a teal border);
+in the back middle the temple on its three steps: a marble cella under gold tiles, its gable south, a porch of
+four Ionic columns, a gilt bunch of grapes in the pediment, acroteria; vine pergolas on oak posts either side of
+it, heavy with grapes; in front of the steps the long altar with grapes and a kantharos on it, a maenad in bronze
+on a pedestal either side of the steps (the two sculptures, data/gods.json); the colossal bronze Dionysus with his
+thyrsus and kantharos at the entrance in the south-west, the krater of wine and amphorae in the south-east.
+"""
+import math
+import random
+
+import bo_atlantis_ae as A
+import bo_detail as D
+import bo_aesthetics as AE
+import bo_garden as G
+import bo_elite as EL
+import bo_growers as GR
+import bo_hermes as HE
+import bo_monuments as MO
+import bo_palace as P
+import bo_sculpt as K
+import bo_sculptor as SC
+from bo_asset import makes
+from bo_detail import t
+
+PAVE = 0.12  # the paving's top
+SLAB = 1.0  # the paving's slabs
+STEP_H = 0.3
+STEPS = 3
+TEMPLE = (5.6, 0.6, 14.4, 7.4)  # the krepis's lowest step: x0, y0, x1, y1
+STYL = PAVE + STEPS * STEP_H  # the stylobate's top, the temple's floor
+CELLA = (7.0, 1.6, 6.0, 3.3)  # x, y, w, d
+THICK = 0.4
+WALL_H = 3.4
+TOP = STYL + WALL_H
+BEAM = 0.42
+FRONT = 6.6  # the porch beam's face, the south gable
+COL_Y, COL_R = 6.2, 0.22
+_COL_Y, _FRONT = COL_Y, FRONT  # the temple's own, moved by its `dy`
+RISE = 0.75
+OVER = 0.36
+DOOR_W, DOOR_H = 1.4, 2.6
+ALTAR = (8.9, 8.5, 11.1, 9.3)  # x0, y0, x1, y1
+ALTAR_H = 1.0
+GOD = (2.7, 9.3)  # the colossus's pedestal's middle
+GOD_DIE = (0.62, 1.4)  # its half width, its height
+GOD_H = 3.4
+MAENADS = (6.1, 13.9)  # x of their pedestals either side of the steps
+MAENAD_Y = 8.3
+PERGOLAS = ((0.7, 1.0, 4.9, 7.0), (15.1, 1.0, 19.3, 7.0))  # x0, y0, x1, y1
+PERGOLA_H = 2.7
+KRATER = (17.2, 9.4)
+
+
+def _T(pts):
+    return [(t(x), t(y), t(z)) for x, y, z in pts]
+
+
+def paving(b, w, d, rng):
+    """The plot paved with marble slabs a metre square in rows; round the axis rhombs of porphyry and rose stone,
+    a border of teal slabs along the plot's edge (STYL-BUDOWLI ch. 2, sanctuary floors). The far view: one slab."""
+    b.solid("paving", 0, 0, 0, t(w), t(d), t(PAVE), block="paving")
+    if not b.detail:
+        b.box(0, 0, 0, t(w), t(d), t(PAVE), "marble", stage=0.04, tint=0.55)
+        return
+    b.box(0, 0, 0, t(w), t(d), t(PAVE - 0.02), "mortar", stage=0.03, tint=0.45)
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " paving")
+    nx, ny = round(w / SLAB), round(d / SLAB)
+    cx = (nx - 1) / 2
+    for i in range(nx):
+        for j in range(ny):
+            ring = abs(i - cx) + abs(j - (ny - 1) / 2)  # rhombs round the plot's middle
+            if i in (0, nx - 1) or j in (0, ny - 1):
+                part = "teal_stone"
+            elif round(ring) in (2, 7):  # two rhomb outlines of porphyry, one of rose stone between them
+                part = "porphyry"
+            elif round(ring) == 5:
+                part = "rose_stone"
+            else:
+                part = "marble"
+            b.cbox(t(i * SLAB + 0.006), t(j * SLAB + 0.006), t(PAVE - 0.02), t(SLAB - 0.012), t(SLAB - 0.012), t(0.02), t(0.005),
+                   part, stage=0.05, tint=g.uniform(0.45, 0.68))
+
+
+def krepis(b, rng, dx=0.0, dy=0.0):
+    """The temple's three steps of marble, each a course of slabs with joints; the stylobate's top paved. `dx` moves
+    the temple east from its place in the Grove of Dionysus (a wider plot), `dy` south (a deeper one)."""
+    x0, y0, x1, y1 = TEMPLE
+    x0, x1, y0, y1 = x0 + dx, x1 + dx, y0 + dy, y1 + dy
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " krepis")
+    for k in range(STEPS):
+        ex = k * 0.35
+        ax0, ay0, ax1, ay1 = x0 + ex, y0 + ex, x1 - ex, y1 - ex
+        z0, z1 = PAVE + k * STEP_H, PAVE + (k + 1) * STEP_H
+        b.solid("krepis", t(ax0), t(ay0), t(PAVE), t(ax1), t(ay1), t(z1), block="temple")
+        if not b.detail:
+            b.box(t(ax0), t(ay0), t(z0), t(ax1 - ax0), t(ay1 - ay0), t(STEP_H), "marble", stage=0.08 + 0.02 * k, tint=0.6)
+            continue
+        b.box(t(ax0 + 0.3), t(ay0 + 0.3), t(z0), t(ax1 - ax0 - 0.6), t(ay1 - ay0 - 0.6), t(STEP_H - 0.01), "mortar",
+              stage=0.08 + 0.02 * k, tint=0.4)
+        for along_x, a0, a1, fixed in ((True, ax0, ax1, ay1 - 0.36), (True, ax0, ax1, ay0), (False, ay0 + 0.36, ay1 - 0.36, ax0),
+                                       (False, ay0 + 0.36, ay1 - 0.36, ax1 - 0.36)):
+            s = a0
+            while s < a1 - 1e-6:
+                ln = min(g.uniform(0.8, 1.2), a1 - s)
+                if a1 - s - ln < 0.3:
+                    ln = a1 - s
+                if along_x:
+                    b.cbox(t(s + 0.004), t(fixed + 0.004), t(z0), t(ln - 0.008), t(0.352), t(STEP_H - 0.004), t(0.01), "marble",
+                           stage=0.08 + 0.02 * k, tint=g.uniform(0.5, 0.7))
+                else:
+                    b.cbox(t(fixed + 0.004), t(s + 0.004), t(z0), t(0.352), t(ln - 0.008), t(STEP_H - 0.004), t(0.01), "marble",
+                           stage=0.08 + 0.02 * k, tint=g.uniform(0.5, 0.7))
+                s += ln
+
+
+def temple(b, rng, room, pediment, dx=0.0, dy=0.0):
+    """The prostyle temple on the krepis: a marble cella with its door south, a porch of four Ionic columns before
+    it under a beam with a painted meander, the gold-tiled roof with its gable south, acroteria, the god's emblem in
+    the pediment (`pediment(b, centre)`, gilt)."""
+    x, y, w, d = CELLA
+    x += dx
+    y += dy
+    COL_Y, FRONT = _COL_Y + dy, _FRONT + dy
+    hy = y + d
+    room(b, rng, x, y, w, d, STYL, WALL_H, thick=THICK, part="marble", block=(0.6, 0.3),
+         doors=[("s", (w - DOOR_W) / 2, DOOR_W, DOOR_H)], windows=[], wreath=True, ornate=True, stage=(0.2, 0.5))
+    for k in range(4):
+        P.ionic(b, x + 0.3 + k * (w - 0.6) / 3, COL_Y, STYL, TOP - BEAM - STYL, COL_R, rng)
+    b.solid("porch beam", t(x), t(COL_Y - 0.3), t(TOP - BEAM), t(x + w), t(FRONT), t(TOP), block="porch")
+    b.cbox(t(x), t(COL_Y - 0.3), t(TOP - BEAM), t(w), t(FRONT - COL_Y + 0.3), t(BEAM), t(0.015), "marble", stage=0.6, tint=0.6)
+    for sx in (x, x + w - THICK):  # the side beams back to the cella's front
+        b.solid("porch side beam", t(sx), t(hy), t(TOP - BEAM), t(sx + THICK), t(COL_Y - 0.3), t(TOP), block="porch")
+        b.box(t(sx), t(hy), t(TOP - BEAM), t(THICK), t(COL_Y - 0.3 - hy), t(BEAM), "marble", stage=0.6, tint=0.55)
+    b.solid("porch ceiling", t(x + THICK), t(hy), t(TOP - 0.1), t(x + w - THICK), t(COL_Y - 0.3), t(TOP), block="porch")
+    b.box(t(x + THICK), t(hy), t(TOP - 0.1), t(w - 2 * THICK), t(COL_Y - 0.3 - hy), t(0.1), "dark_wood", stage=0.62, tint=0.45)
+    if b.detail:
+        D.meander(b, x + 0.1, FRONT + 0.005, w - 0.2, TOP - BEAM + 0.1, along_x=True, outward=1, unit=0.08, part="red_paint",
+                  stage=0.62)
+    D.tiled_roof(b, x, y, w, FRONT - y, TOP, RISE, rng, along_x=False, overhang=OVER, antefix=True, tiles="roof_gold",
+                 gable="marble", stage=(0.7, 0.95))
+    if b.detail:
+        D.acroteria(b, x, y, w, FRONT - y, TOP, RISE * D.ROOF_STEEP, OVER, size=0.4, along_x=False)
+    pz = TOP + 0.48
+    b.solid("tympanum", t(x + w / 2 - 0.45), t(FRONT - 0.2), t(TOP), t(x + w / 2 + 0.45), t(FRONT), t(TOP + 0.85), block="porch")
+    pediment(b, (x + w / 2, FRONT, pz))
+
+
+@makes("food")
+def grapes_relief(b, c):
+    """A gilt bunch of grapes with its vine leaf on the pediment's face."""
+    x, y, z = c
+    b.prop("pediment grapes", t(x - 0.3), t(y), t(z - 0.36), t(x + 0.3), t(y + 0.1), t(z + 0.3))
+    if not b.detail:
+        b.box(t(x - 0.14), t(y), t(z - 0.3), t(0.28), t(0.06), t(0.5), "gilt_bronze", stage=0.9)
+        return
+    for row in range(5):
+        n = 5 - row
+        for k in range(n):
+            bx = x + (k - (n - 1) / 2) * 0.07
+            K.blob(b, (bx, y + 0.035, z - 0.05 * row + 0.08), (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda u, v, w: 0.036, "gilt_bronze",
+                   rings=4, segs=6, stage=0.9, tint=0.55)
+    K.plate(b, [(x, y + 0.02, z + 0.12), (x + 0.24, y + 0.02, z + 0.22), (x + 0.12, y + 0.02, z + 0.27), (x + 0.02, y + 0.02, z + 0.25),
+                (x - 0.12, y + 0.02, z + 0.27), (x - 0.24, y + 0.02, z + 0.22)], (0, 1, 0), 0.012, "gilt_bronze", stage=0.9, tint=0.6)
+
+
+def altar(b, rng, dx=0.0, offering=None, ivy=True, dy=0.0):
+    """The long altar on the axis in front of the steps: a marble foot, a body of blue-grey stone (with a frieze of
+    painted ivy for Dionysus), a marble top with its rolled ends; the god's offering on it (`offering(b, rng, x0,
+    y0, x1, y1, top)`)."""
+    x0, y0, x1, y1 = ALTAR
+    x0, x1, y0, y1 = x0 + dx, x1 + dx, y0 + dy, y1 + dy
+    z = PAVE
+    b.solid("altar", t(x0), t(y0), t(z), t(x1), t(y1), t(z + ALTAR_H))
+    b.cbox(t(x0 - 0.06), t(y0 - 0.06), t(z), t(x1 - x0 + 0.12), t(y1 - y0 + 0.12), t(0.16), t(0.012), "marble", stage=0.55, tint=0.6)
+    b.cbox(t(x0), t(y0), t(z + 0.16), t(x1 - x0), t(y1 - y0), t(ALTAR_H - 0.3), t(0.012), "stone_cool", stage=0.56, tint=0.55)
+    b.cbox(t(x0 - 0.06), t(y0 - 0.06), t(z + ALTAR_H - 0.14), t(x1 - x0 + 0.12), t(y1 - y0 + 0.12), t(0.14), t(0.012), "marble",
+           stage=0.58, tint=0.65)
+    if b.detail:
+        for sx in (x0 - 0.02, x1 + 0.02):  # its rolled ends (bolsters)
+            b.tube_path(_T([(sx, y0 - 0.02, z + ALTAR_H + 0.06), (sx, y1 + 0.02, z + ALTAR_H + 0.06)]), t(0.08), "marble", sides=12,
+                        stage=0.59)
+    if b.detail and ivy:
+        pts = [(x0 + 0.1 + (x1 - x0 - 0.2) * k / 20, y1 + 0.004, z + 0.55 + 0.06 * math.sin(k * 1.1)) for k in range(21)]
+        b.tube_path(_T(pts), t(0.012), "black_paint", sides=4, stage=0.6)  # the ivy painted in black
+        for k in range(0, 21, 2):
+            p = pts[k]
+            K.plate(b, [(p[0], p[1] + 0.002, p[2]), (p[0] + 0.04, p[1] + 0.002, p[2] + 0.05), (p[0], p[1] + 0.002, p[2] + 0.08),
+                        (p[0] - 0.04, p[1] + 0.002, p[2] + 0.05)], (0, 1, 0), 0.003, "black_paint", stage=0.6)
+    if offering:
+        offering(b, rng, x0, y0, x1, y1, z + ALTAR_H)
+
+
+@makes("wine")  # a libation: the god's wine in the cup
+def wine_offering(b, rng, x0, y0, x1, y1, top):
+    """Dionysus's: a kantharos of wine and bunches of grapes."""
+    b.prop("altar kantharos", t(x0 + 0.45), t(y0 + 0.25), t(top), t(x0 + 0.75), t(y0 + 0.55), t(top + 0.25))
+    GR.kantharos(b, x0 + 0.6, y0 + 0.4, top, s=1.4)
+    _grapes_on(b, rng, x1 - 0.6, (y0 + y1) / 2, top)
+
+
+@makes("food")
+@D.finishing
+def _grapes_on(b, rng, x, y, z):
+    """Bunches of grapes laid on a stone (an offering)."""
+    b.prop("offered grapes", t(x - 0.25), t(y - 0.2), t(z), t(x + 0.25), t(y + 0.2), t(z + 0.14))
+    for k, (dx, dy) in enumerate(((-0.12, -0.05), (0.08, 0.06), (0.1, -0.08))):
+        b.lathe(t(x + dx), t(y + dy), t(z), [(t(0.012), 0), (t(0.06), t(0.03)), (t(0.055), t(0.08)), (t(0.01), t(0.12))], "grape",
+                sides=10 if b.detail else 5, stage=0.95, tint=0.3 + 0.1 * k, smooth=2 if b.detail else 0,
+                shape=(lambda a: 1.0 + 0.15 * abs(math.sin(3 * a))) if b.detail else None)
+
+
+@makes("wine")  # a libation: the god's wine in the cups
+def colossus(b, rng):
+    """The great Dionysus in bronze at the entrance: on a tall pedestal, in a long robe, his right hand raised on
+    the thyrsus (a fennel staff with a gilt pine cone and ribbons), the kantharos held out in his left; an ivy
+    wreath on his hair."""
+    cx, cy = GOD
+    dw, dh = GOD_DIE
+    z = MO.die(b, cx, cy, PAVE, dw, dh)
+    if b.detail:
+        MO.wreath(b, (cx, cy + dw, PAVE + dh * 0.5), (0, 1), 0.24, part="bronze", leaves=18)
+    s = GOD_H / 1.7
+    m = b.mark()
+    SC.figure(b, cx, cy, z, GOD_H, robed=True, raised=True, spear=False, tint=0.4)
+    hx, hy, hz = cx + 0.33 * s, cy, z + 1.84 * s  # the raised hand
+    b.tube_path(_T([(hx, hy + 0.02, z + 0.02), (hx, hy + 0.02, hz + 0.75)]), t(0.035), "bronze", sides=8 if b.detail else 4,
+                stage=0.92, tint=0.45)
+    K.blob(b, (hx, hy + 0.02, hz + 0.86), (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda u, v, w: 0.11 * (1.0 + 0.35 * v), "gilt_bronze",
+           rings=6 if b.detail else 3, segs=8 if b.detail else 4, stage=0.92, tint=0.55)  # the pine cone
+    lx, ly, lz = cx - 0.245 * s, cy + 0.05 * s + 0.08, z + 0.9 * s + 0.1  # the left hand held out, the cup in it
+    b.tube_path(_T([(cx - 0.2 * s, cy + 0.02 * s, z + 1.12 * s), (lx, ly, lz)]), t(0.05 * s), "bronze", sides=8 if b.detail else 4,
+                stage=0.92, tint=0.4)
+    GR.kantharos(b, lx, ly + 0.02, lz, s=2.2) if b.detail else b.lathe(
+        t(lx), t(ly + 0.02), t(lz), [(t(0.06), 0), (t(0.14), t(0.2)), (t(0.0), t(0.25))], "bronze", sides=6, stage=0.92)
+    if b.detail:
+        for k in range(14):  # the ivy wreath on his hair
+            a = 2 * math.pi * k / 14
+            p0 = (cx + 0.1 * s * math.cos(a), cy + 0.1 * s * math.sin(a), z + 1.69 * s)
+            p1 = (cx + 0.13 * s * math.cos(a + 0.3), cy + 0.13 * s * math.sin(a + 0.3), z + 1.72 * s)
+            K.plate(b, [p0, (p1[0], p1[1], p1[2] + 0.03), p1, (p1[0], p1[1], p1[2] - 0.03)], (0, 0, 1), 0.006, "bronze", stage=0.93,
+                    tint=0.35)
+    b.solid_since("colossus", m)
+
+
+def maenads(b, rng):
+    """The two sculptures (data/gods.json `sculptures`): bronze maenads on pedestals either side of the steps, one
+    with her thyrsus, one beating her tambourine over her head."""
+    for k, x in enumerate(MAENADS):
+        z = MO.die(b, x, MAENAD_Y, PAVE, 0.36, 0.9, meander=b.detail)
+        h = 1.85
+        s = h / 1.7
+        m = b.mark()
+        SC.figure(b, x, MAENAD_Y, z, h, robed=True, raised=True, spear=False, tint=0.42)
+        hx, hz = x + 0.33 * s, z + 1.84 * s
+        if k == 0:
+            b.tube_path(_T([(hx, MAENAD_Y + 0.02, z + 0.02), (hx, MAENAD_Y + 0.02, hz + 0.4)]), t(0.02), "bronze",
+                        sides=6 if b.detail else 4, stage=0.92)
+            K.blob(b, (hx, MAENAD_Y + 0.02, hz + 0.46), (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda u, v, w: 0.06 * (1.0 + 0.35 * v),
+                   "gilt_bronze", rings=5 if b.detail else 3, segs=6 if b.detail else 4, stage=0.92)
+        else:
+            K.revolve(b, (hx, MAENAD_Y - 0.03, hz + 0.08), (0.0, 1.0, 0.0), [(0.0, 0.0), (0.17, 0.0), (0.17, 0.05), (0.0, 0.05)],
+                      "bronze", sides=16 if b.detail else 6, stage=0.92, tint=0.5)  # the tambourine
+        b.solid_since("maenad %d" % (k + 1), m)
+
+
+@makes("plant", "food")
+def pergolas(b, rng):
+    """The god's vines: two pergolas on oak posts either side of the temple, their beams along y, rafters across;
+    the vines climbing the posts, leaves over the rafters and hanging at the edges, bunches of grapes under them."""
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " vines")
+    for n, (x0, y0, x1, y1) in enumerate(PERGOLAS):
+        ys = [y0 + 0.15 + (y1 - y0 - 0.3) * k / 3 for k in range(4)]
+        for px in (x0 + 0.15, x1 - 0.15):
+            for py in ys:
+                b.prop("pergola post", t(px - 0.1), t(py - 0.1), t(PAVE), t(px + 0.1), t(py + 0.1), t(PERGOLA_H))
+                if b.detail:
+                    b.log((t(px), t(py), t(PAVE)), (t(px), t(py), t(PERGOLA_H)), t(0.08), sides=8, stage=0.45, tint=0.45)
+                else:  # a square post as wide as the round one and, where a vine climbs it, as the vine's spiral
+                    h = 0.1 if (px, py) in ((x0 + 0.15, ys[-1]), (x1 - 0.15, ys[-1]), (x1 - 0.15, ys[0])) else 0.08
+                    b.box(t(px - h), t(py - h), t(PAVE), t(2 * h), t(2 * h), t(PERGOLA_H - PAVE), "wood", stage=0.45, tint=0.45)
+            b.prop("pergola beam", t(px - 0.08), t(y0), t(PERGOLA_H), t(px + 0.08), t(y1), t(PERGOLA_H + 0.16))
+            b.box(t(px - 0.07), t(y0), t(PERGOLA_H), t(0.14), t(y1 - y0), t(0.16), "wood", stage=0.5, tint=0.5)
+        zr = PERGOLA_H + 0.16
+        b.prop("pergola rafters", t(x0), t(y0), t(zr), t(x1), t(y1), t(zr + 0.08))
+        if b.detail:
+            yy = y0 + 0.2
+            while yy < y1 - 0.1:
+                b.box(t(x0), t(yy - 0.03), t(zr), t(x1 - x0), t(0.06), t(0.08), "wood", stage=0.52, tint=0.55)
+                yy += 0.5
+        else:
+            b.box(t(x0), t(y0), t(zr), t(x1 - x0), t(y1 - y0), t(0.06), "wood", stage=0.52, tint=0.55)
+        canopy(b, g, x0, y0, x1, y1, zr + 0.08)
+        for px, py in ((x0 + 0.15, ys[-1]), (x1 - 0.15, ys[-1]), (x1 - 0.15, ys[0])):  # the stems up the posts
+            pts = [(px + 0.11 * math.cos(1.3 * k + n), py + 0.11 * math.sin(1.3 * k + n), PAVE + (zr - PAVE) * k / 10) for k in range(11)]
+            if b.detail:  # the far view: the post's box takes the stem in
+                b.tube_path(_T(pts), t(0.025), "bark", sides=6, stage=0.85)
+
+
+def canopy(b, g, x0, y0, x1, y1, z):
+    """The vine's leaves over a pergola's rafters, hanging down at its south and east edges; grapes under them."""
+    b.prop("vine canopy", t(x0), t(y0), t(z), t(x1), t(y1), t(z + 0.16))
+    if not b.detail:
+        o = 0.03  # the close view's leaves reach a little past the rafters
+        b.box(t(x0 - o), t(y0 - o), t(z), t(x1 - x0 + 2 * o), t(y1 - y0 + 2 * o), t(0.12), "leaves", stage=0.9, tint=0.55)
+        b.box(t(x0), t(y1 - 0.08), t(z - 0.16), t(x1 - x0), t(0.08), t(0.16), "leaves", stage=0.9, tint=0.55)
+        b.box(t(x1 - 0.08), t(y0), t(z - 0.16), t(0.08), t(y1 - y0 - 0.08), t(0.16), "leaves", stage=0.9, tint=0.55)
+        return
+    area = (x1 - x0) * (y1 - y0)
+    for _ in range(int(area * 60)):
+        lx, ly = g.uniform(x0 + 0.03, x1 - 0.03), g.uniform(y0 + 0.03, y1 - 0.03)
+        lz = z + g.uniform(-0.02, 0.1)
+        tip = (lx + g.uniform(-0.14, 0.14), ly + g.uniform(-0.14, 0.14), lz + g.uniform(-0.03, 0.06))
+        b.strand((t(lx), t(ly), t(lz)), tuple(t(v) for v in tip), t(g.uniform(0.1, 0.14)), "leaves", stage=0.9,
+                 tint=0.45 + g.uniform(-0.15, 0.3))
+    for _ in range(int((x1 - x0 + y1 - y0) * 14)):  # hanging at the south and east edges, toward the camera
+        if g.random() < (x1 - x0) / (x1 - x0 + y1 - y0):
+            lx, ly = g.uniform(x0 + 0.05, x1 - 0.05), y1 - g.uniform(0.0, 0.12)
+        else:
+            lx, ly = x1 - g.uniform(0.0, 0.12), g.uniform(y0 + 0.05, y1 - 0.05)
+        b.strand((t(lx), t(ly), t(z)), (t(lx), t(ly), t(z - g.uniform(0.12, 0.4))), t(0.07), "leaves", stage=0.9,
+                 tint=0.5 + g.uniform(0, 0.3))
+    for _ in range(int(area * 0.8)):
+        gx, gy = g.uniform(x0 + 0.4, x1 - 0.4), g.uniform(y0 + 0.4, y1 - 0.4)
+        b.lathe(t(gx), t(gy), t(z - 0.2), [(t(0.005), 0), (t(0.045), t(0.05)), (t(0.055), t(0.12)), (t(0.012), t(0.2))], "grape",
+                sides=8, stage=0.92, tint=0.3, smooth=2, shape=lambda a: 1.0 + 0.15 * abs(math.sin(3 * a)))
+
+
+@makes("wine")  # the god's wine in the krater
+@D.finishing
+def krater(b, rng):
+    """In the south-east a great bronze krater of wine on a marble pedestal, amphorae by it."""
+    kx, ky = KRATER
+    b.solid("krater pedestal", t(kx - 0.4), t(ky - 0.4), t(PAVE), t(kx + 0.4), t(ky + 0.4), t(PAVE + 0.5))
+    b.cbox(t(kx - 0.4), t(ky - 0.4), t(PAVE), t(0.8), t(0.8), t(0.5), t(0.012), "marble", stage=0.9, tint=0.6)
+    z = PAVE + 0.5
+    m = b.mark()
+    b.lathe(t(kx), t(ky), t(z), [(t(0.2), 0), (t(0.12), t(0.08)), (t(0.11), t(0.2)), (t(0.3), t(0.35)), (t(0.4), t(0.62)),
+                                 (t(0.44), t(0.78)), (t(0.42), t(0.8))], "bronze", sides=24 if b.detail else 8, stage=0.92, tint=0.45,
+            top="wine")
+    if b.detail:
+        for sd in (-1, 1):  # its volute handles
+            b.tube_path(_T([(kx + sd * 0.36, ky, z + 0.5), (kx + sd * 0.5, ky, z + 0.62), (kx + sd * 0.47, ky, z + 0.86),
+                            (kx + sd * 0.4, ky, z + 0.8)]), t(0.025), "bronze", sides=6, stage=0.92)
+    b.solid_since("krater", m)
+    for k, (ax, ay) in enumerate(((18.5, 9.0), (18.75, 9.6), (16.0, 10.6))):
+        D.amphora(b, ax, ay, scale=0.8, rng=rng, name="wine amphora %d" % (k + 1), z=PAVE)
+
+
+@makes("plant")
+def greens(b, rng):
+    """Ivy on the cella's east wall, laurels in pots by the porch's steps."""
+    if b.detail:
+        D.ivy(b, CELLA[0] + CELLA[2], CELLA[1] + 0.3, CELLA[3] - 0.6, STYL, STYL + 2.6, rng, along_x=False, out=1)
+    for px in (5.2, 14.8):
+        D.potted_plant(b, px, 10.9, scale=0.75, rng=rng, z=PAVE, name="laurel %.1f" % px, bloom=None)
+
+
+def build_dionysus(b, rng, room):
+    b.wonk = 0.25  # the hand-made swell grows with the distance from the middle (bo_asset._wonk): 10 tiles wide, as the stadium
+    paving(b, 20.0, 12.0, rng)
+    krepis(b, rng)
+    temple(b, rng, room, lambda bb, c: grapes_relief(bb, c))
+    altar(b, rng, offering=wine_offering)
+    colossus(b, rng)
+    maenads(b, rng)
+    pergolas(b, rng)
+    krater(b, rng)
+    greens(b, rng)
+    scaffolds(b, [(TEMPLE, 5.6)] + [(pg, PERGOLA_H + 0.6) for pg in PERGOLAS]
+              + [((GOD[0] - 0.9, GOD[1] - 0.9, GOD[0] + 0.9, GOD[1] + 0.9), GOD_DIE[1] + GOD_H + 0.4)])
+
+
+def scaffolds(b, parts, dx=0.0):
+    """A scaffold round each building of the sanctuary (owner 2026-12-05: "każdy budynek w danej świątyni powinien
+    dostać swoje rusztowanie"): the temple, the stoas or pergolas, the colossus on its pedestal; `parts` the
+    (x0, y0, x1, y1) of each and its height (m). The paving, the altar and the small statues go up without one."""
+    for (x0, y0, x1, y1), h in parts:
+        b.scaffold(height=t(h), area=(t(x0 - 0.2), t(y0 - 0.2), t(x1 + 0.2), t(y1 + 0.2)))
+
+
+
+# --- Hermes' Refuge (12 x 6 tiles, 24 x 12 m) --------------------------------------------------------------------
+# Hermes (common knowledge): the messenger, the god of roads, travellers, merchants and herdsmen; the caduceus
+# (a herald's staff with two snakes and wings), the winged cap and sandals; the herms (square pillars with his
+# bearded head) at doors and crossroads; the heaps of stones travellers added by the road (hermaion). The plot: the
+# temple of the Grove moved to the middle (HX east), a stoa for travellers either side of it, the altar with a
+# libation bowl and a censer, two marble herms by the steps (the two sculptures), the bronze Hermes in flight
+# (bo_hermes.py) on the great pedestal at the entrance in the south-west, the travellers' cairn in the south-east.
+
+HX = 2.0  # the temple, the altar, the steps' herms east of their places in the Grove (24 m wide, the middle at 12)
+STOAS = ((0.6, 0.8, 6.6, 5.6), (17.4, 0.8, 23.4, 5.6))  # x0, y0, x1, y1
+STOA_H = 3.0  # the stoa's walls over the paving, under the roof
+CAIRN = (21.4, 9.6)
+
+
+@D.finishing
+def caduceus_relief(b, c):
+    """A gilt caduceus on the pediment's face: the staff, two snakes wound round it face to face, wings at its top."""
+    x, y, z = c
+    b.prop("pediment caduceus", t(x - 0.3), t(y), t(z - 0.36), t(x + 0.3), t(y + 0.1), t(z + 0.3))
+    if not b.detail:
+        b.box(t(x - 0.12), t(y), t(z - 0.33), t(0.24), t(0.06), t(0.58), "gilt_bronze", stage=0.9)
+        return
+    yy = y + 0.03
+    b.tube_path(_T([(x, yy, z - 0.33), (x, yy, z + 0.22)]), t(0.018), "gilt_bronze", sides=8, stage=0.9)
+    b.lathe(t(x), t(yy - 0.03), t(z + 0.2), [(t(0.0), 0), (t(0.035), t(0.02)), (t(0.03), t(0.06)), (t(0.0), t(0.07))], "gilt_bronze",
+            sides=10, stage=0.9)
+    for sd in (-1, 1):  # the two snakes
+        pts = [(x + sd * 0.07 * math.sin(math.pi * k / 4) * (1.0 - 0.3 * k / 12), yy + 0.01, z - 0.3 + 0.042 * k) for k in range(13)]
+        pts.append((x + sd * 0.06, yy + 0.01, z + 0.25))
+        b.tube_path(_T(pts), t(0.013), "gilt_bronze", sides=6, stage=0.9)
+        K.plate(b, [(x + sd * 0.03, yy + 0.01, z + 0.16), (x + sd * 0.28, yy + 0.01, z + 0.27), (x + sd * 0.24, yy + 0.01, z + 0.2),
+                    (x + sd * 0.2, yy + 0.01, z + 0.15), (x + sd * 0.05, yy + 0.01, z + 0.12)], (0, 1, 0), 0.012, "gilt_bronze",
+                stage=0.9, tint=0.6)  # a wing
+
+
+def libation_offering(b, rng, x0, y0, x1, y1, top):
+    """Hermes's: a bronze libation bowl (phiale) and a bronze censer (thymiaterion) on its stand."""
+    px, py = x0 + 0.6, (y0 + y1) / 2
+    b.prop("altar phiale", t(px - 0.16), t(py - 0.16), t(top), t(px + 0.16), t(py + 0.16), t(top + 0.05))
+    b.lathe(t(px), t(py), t(top), [(t(0.04), 0), (t(0.12), t(0.02)), (t(0.15), t(0.04)), (t(0.14), t(0.045))], "bronze",
+            sides=20 if b.detail else 8, stage=0.95, tint=0.5)
+    cx = x1 - 0.6
+    b.prop("altar censer", t(cx - 0.13), t(py - 0.13), t(top), t(cx + 0.13), t(py + 0.13), t(top + 0.55))
+    b.lathe(t(cx), t(py), t(top), [(t(0.12), 0), (t(0.1), t(0.03)), (t(0.025), t(0.06)), (t(0.02), t(0.42)), (t(0.05), t(0.44)),
+                                   (t(0.11), t(0.5)), (t(0.1), t(0.55)), (t(0.0), t(0.55))], "bronze",
+            sides=16 if b.detail else 6, stage=0.95, tint=0.45)
+
+
+def hermes_colossus(b, rng):
+    """The great Hermes in flight in bronze (bo_hermes.py, twice life size) on the tall pedestal at the entrance."""
+    cx, cy = GOD[0] + 0.3, GOD[1]
+    dw, dh = GOD_DIE
+    z = MO.die(b, cx, cy, PAVE, dw, dh)
+    if b.detail:
+        MO.wreath(b, (cx, cy + dw, PAVE + dh * 0.5), (0, 1), 0.24, part="bronze", leaves=18)
+    m = b.mark()
+    HE.hermes(b, cx, cy, z, s=1.8, yaw=0.5)
+    b.solid_since("colossus", m)
+
+
+def herms(b, rng):
+    """The two sculptures (data/gods.json `sculptures`): marble herms either side of the steps, facing the way in."""
+    for x in MAENADS:
+        EL.herm(b, x + HX, MAENAD_Y, z=PAVE, yaw=0.0)
+
+
+def _ashlar(b, g, x, y, w, d, z, h, stage, along_x, block=None):
+    """A wall of marble blocks in courses, the joints of each course over the middles of the one under it."""
+    b.solid("stoa wall", t(x), t(y), t(z), t(x + w), t(y + d), t(z + h), block=block)
+    if not b.detail:
+        b.box(t(x), t(y), t(z), t(w), t(d), t(h), "marble", stage=stage[0], tint=0.55)
+        return
+    length = w if along_x else d
+    rows = max(1, round(h / 0.4))
+    ch = h / rows
+    st = stage
+    for r in range(rows):
+        stage = st[0] + (st[1] - st[0]) * r / max(rows - 1, 1)  # course by course
+        s = 0.0 if r % 2 == 0 else -0.4
+        while s < length - 1e-6:
+            a, e = max(s, 0.0), min(s + g.uniform(0.7, 0.95), length)
+            if length - e < 0.25:
+                e = length
+            if along_x:
+                b.cbox(t(x + a + 0.004), t(y), t(z + r * ch + 0.004), t(e - a - 0.008), t(d), t(ch - 0.008), t(0.012), "marble",
+                       stage=stage, tint=g.uniform(0.5, 0.68))
+            else:
+                b.cbox(t(x), t(y + a + 0.004), t(z + r * ch + 0.004), t(w), t(e - a - 0.008), t(ch - 0.008), t(0.012), "marble",
+                       stage=stage, tint=g.uniform(0.5, 0.68))
+            s = e
+
+
+def stoas(b, rng):
+    """A stoa for travellers either side of the temple: marble walls north, west and east, open to the south on
+    three Doric columns under a beam, a tiled roof with its ridge along x, a boarded ceiling; a marble bench along
+    the back wall."""
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " stoas")
+    for n, (x0, y0, x1, y1) in enumerate(STOAS):
+        w, d, th = x1 - x0, y1 - y0, 0.4
+        z1 = PAVE + STOA_H
+        _ashlar(b, g, x0, y0, w, th, PAVE, STOA_H, (0.2, 0.45), True, block="stoa %d" % n)
+        for sx in (x0, x1 - th):
+            _ashlar(b, g, sx, y0 + th, th, d - th, PAVE, STOA_H, (0.2, 0.45), False, block="stoa %d" % n)
+        for k in (1, 2, 3):
+            D.doric_column(b, x0 + w * k / 4, y1 - 0.25, PAVE, STOA_H - 0.35, radius=0.17, stage=0.5, group="stoa %d" % n)
+        b.solid("stoa beam", t(x0), t(y1 - 0.5), t(z1 - 0.35), t(x1), t(y1), t(z1), block="stoa %d" % n)
+        b.cbox(t(x0), t(y1 - 0.5), t(z1 - 0.35), t(w), t(0.5), t(0.35), t(0.012), "marble", stage=0.6, tint=0.6)
+        b.solid("stoa ceiling", t(x0), t(y0), t(z1 - 0.1), t(x1), t(y1 - 0.5), t(z1), block="stoa %d" % n)  # it bears on the walls
+        b.box(t(x0 + th), t(y0 + th), t(z1 - 0.1), t(w - 2 * th), t(d - th - 0.5), t(0.1), "dark_wood", stage=0.62, tint=0.45)
+        if b.detail:
+            D.meander(b, x0 + 0.1, y1 + 0.005, w - 0.2, z1 - 0.28, along_x=True, outward=1, unit=0.07, part="red_paint", stage=0.62)
+        D.tiled_roof(b, x0, y0, w, d, z1, 0.6, rng, along_x=True, overhang=0.3, antefix=True, gable="marble", stage=(0.7, 0.95))
+        b.solid("stoa bench", t(x0 + 0.6), t(y0 + th), t(PAVE), t(x1 - 0.6), t(y0 + th + 0.45), t(PAVE + 0.45))
+        b.cbox(t(x0 + 0.6), t(y0 + th), t(PAVE + 0.33), t(w - 1.2), t(0.45), t(0.12), t(0.012), "marble", stage=0.65, tint=0.62)
+        for lx in (x0 + 0.75, (x0 + x1) / 2, x1 - 0.95):
+            b.cbox(t(lx), t(y0 + th + 0.05), t(PAVE), t(0.2), t(0.35), t(0.33), t(0.01), "marble", stage=0.65, tint=0.55)
+        travellers(b, rng, x0, y0 + th, x1, n)
+
+
+@makes("cloth")
+@D.finishing
+def travellers(b, rng, x0, y0, x1, n):
+    """What travellers left in the stoa: a bundle on the bench, an amphora by it, a staff leant on the wall."""
+    bx = x0 + 1.4 if n == 0 else x1 - 1.6
+    D.sack(b, bx, y0 + 0.22, scale=0.5, rng=rng, name="bundle %d" % n, z=PAVE + 0.45)
+    D.amphora(b, x0 + 3.6, y0 + 0.75, scale=0.7, rng=rng, name="stoa amphora %d" % n, z=PAVE)
+    sx = x0 + 2.4
+    b.prop("staff %d" % n, t(sx - 0.03), t(y0 + 0.02), t(PAVE + 0.45), t(sx + 0.03), t(y0 + 0.5), t(PAVE + 1.85))
+    b.tube_path(_T([(sx, y0 + 0.46, PAVE + 0.45), (sx, y0 + 0.05, PAVE + 1.82)]), t(0.02), "wood", sides=6 if b.detail else 4,
+                stage=0.96, tint=0.4)
+
+
+def cairn(b, rng):
+    """The travellers' heap of stones (hermaion) by the way in, each passer-by adding one."""
+    cx, cy = CAIRN
+    r, h = 0.95, 0.75
+    b.solid("cairn", t(cx - r * 0.7), t(cy - r * 0.7), t(PAVE), t(cx + r * 0.7), t(cy + r * 0.7), t(PAVE + h * 0.6))
+    if not b.detail:
+        b.lathe(t(cx), t(cy), t(PAVE), [(t(r), 0), (t(r * 0.7), t(h * 0.45)), (t(r * 0.25), t(h * 0.9)), (t(0.0), t(h))], "stone_cool",
+                sides=8, stage=0.96, tint=0.4)
+        return
+    b.lathe(t(cx), t(cy), t(PAVE), [(t(r * 0.85), 0), (t(r * 0.55), t(h * 0.45)), (t(r * 0.15), t(h * 0.85)), (t(0.0), t(h * 0.88))],
+            "stone_cool", sides=16, stage=0.96, tint=0.3)  # the heap's core, under the stones
+    g = random.Random(b.name.replace("_ruin", "") + " cairn")
+    for k in range(70):
+        a, f = g.uniform(0, 2 * math.pi), math.sqrt(g.random())
+        d = r * 0.92 * f
+        top = h * max(0.0, 1.0 - d / r) * 0.95
+        sz = g.uniform(0.08, 0.14)
+        sx, sy = cx + d * math.cos(a), cy + d * math.sin(a)
+        K.blob(b, (sx, sy, PAVE + max(top - sz * 0.3, sz * 0.5)), (math.cos(a), math.sin(a), 0), (0, 0, 1), (-math.sin(a), math.cos(a), 0),
+               lambda u, v, w, sz=sz: sz * (1.0 - 0.25 * abs(v)), "stone_cool" if k % 3 else "stone", rings=4, segs=6, stage=0.96,
+               tint=g.uniform(0.2, 0.6))  # fieldstones, grey and pale
+
+
+@makes("plant")
+def hermes_greens(b, rng):
+    """Laurels in pots by the porch's steps."""
+    for px in (5.2 + HX, 14.8 + HX):
+        D.potted_plant(b, px, 10.9, scale=0.75, rng=rng, z=PAVE, name="laurel %.1f" % px, bloom=None)
+
+
+def build_hermes(b, rng, room):
+    b.wonk = 0.25  # the hand-made swell grows with the distance from the middle (bo_asset._wonk): 12 tiles wide
+    paving(b, 24.0, 12.0, rng)
+    krepis(b, rng, dx=HX)
+    temple(b, rng, room, lambda bb, c: caduceus_relief(bb, c), dx=HX)
+    altar(b, rng, dx=HX, offering=libation_offering, ivy=False)
+    hermes_colossus(b, rng)
+    herms(b, rng)
+    stoas(b, rng)
+    cairn(b, rng)
+    hermes_greens(b, rng)
+    gx, gy = GOD[0] + 0.3, GOD[1]
+    x0, y0, x1, y1 = TEMPLE
+    scaffolds(b, [((x0 + HX, y0, x1 + HX, y1), 5.6)] + [(st, STOA_H + 1.0) for st in STOAS]
+              + [((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + 4.7)])
+
+
+# --- Aphrodite's Haven (14 x 6 tiles, 28 x 12 m) -----------------------------------------------------------------
+# Aphrodite (common knowledge): the goddess of love and beauty, born of the sea's foam and carried ashore on a
+# scallop shell; her doves, her myrtle and roses, the mirror, the golden apple; the Graces in her train. The plot:
+# the temple of the Grove moved to the middle (AX east), a garden of roses and myrtle in four raised beds on the
+# west with a dove basin where its paths cross, a round pool on the east with a great marble scallop standing at
+# its back, doves on its rim; the altar with a bowl of rose petals and a censer; six marble sculptures (data/gods.json
+# `sculptures`): two Graces by the steps, two at the garden's front, two at the pool's; the bronze Aphrodite holding
+# out the golden apple on the great pedestal at the entrance in the south-west; a marble bench with doves under
+# myrtles in the south-east.
+
+AX = 4.0  # the temple, the altar, the steps' statues east of their places in the Grove (28 m wide, the middle at 14)
+BEDS = ((1.0, 1.0, 4.5, 3.6), (5.1, 1.0, 8.6, 3.6), (1.0, 4.2, 4.5, 6.8), (5.1, 4.2, 8.6, 6.8))  # the rose garden
+DOVES = (4.8, 3.9)  # the dove basin where the garden's paths cross
+POOL = (23.4, 3.9, 2.4)  # cx, cy, r
+POOL_RIM = PAVE + 0.45
+GRACES = ((MAENADS[0] + AX, MAENAD_Y), (MAENADS[1] + AX, MAENAD_Y), (1.2, 7.7), (8.4, 7.7), (19.6, 7.7), (27.0, 7.7))
+BENCH = (23.4, 26.2, 9.4)  # x0, x1, its back's y
+
+
+@D.finishing
+def shell_relief(b, c):
+    """A gilt scallop shell on the pediment's face, its hinge down, its ribs fanned up."""
+    x, y, z = c
+    b.prop("pediment shell", t(x - 0.34), t(y), t(z - 0.36), t(x + 0.34), t(y + 0.1), t(z + 0.3))
+    if not b.detail:
+        b.box(t(x - 0.26), t(y), t(z - 0.3), t(0.52), t(0.06), t(0.5), "gilt_bronze", stage=0.9)
+        return
+    A.scallop(b, (x, y + 0.012, z - 0.3), 0.55, (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0), part="gilt_bronze", tint=0.6,
+              amax=75, back=0.01, stage=0.9)
+
+
+@makes("plant")
+def rose_offering(b, rng, x0, y0, x1, y1, top):
+    """Aphrodite's: a bronze bowl heaped with rose petals and a bronze censer on its stand."""
+    px, py = x0 + 0.6, (y0 + y1) / 2
+    b.prop("altar bowl", t(px - 0.17), t(py - 0.17), t(top), t(px + 0.17), t(py + 0.17), t(top + 0.09))
+    b.lathe(t(px), t(py), t(top), [(t(0.05), 0), (t(0.13), t(0.03)), (t(0.16), t(0.06)), (t(0.15), t(0.065))], "bronze",
+            sides=20 if b.detail else 8, stage=0.95, tint=0.5)
+    b.lathe(t(px), t(py), t(top + 0.03), [(t(0.14), 0), (t(0.1), t(0.04)), (t(0.0), t(0.055))], "flower_red",
+            sides=16 if b.detail else 6, stage=0.96, tint=0.5, shape=(lambda a: 1.0 + 0.08 * math.sin(7 * a)) if b.detail else None)
+    cx = x1 - 0.6
+    b.prop("altar censer", t(cx - 0.13), t(py - 0.13), t(top), t(cx + 0.13), t(py + 0.13), t(top + 0.55))
+    b.lathe(t(cx), t(py), t(top), [(t(0.12), 0), (t(0.1), t(0.03)), (t(0.025), t(0.06)), (t(0.02), t(0.42)), (t(0.05), t(0.44)),
+                                   (t(0.11), t(0.5)), (t(0.1), t(0.55)), (t(0.0), t(0.55))], "bronze",
+            sides=16 if b.detail else 6, stage=0.95, tint=0.45)
+
+
+def aphrodite_colossus(b, rng):
+    """The great Aphrodite in bronze at the entrance: on a tall pedestal with a myrtle wreath in relief, in a long
+    robe, her left hand held out with the golden apple in it."""
+    cx, cy = GOD
+    dw, dh = GOD_DIE
+    z = MO.die(b, cx, cy, PAVE, dw, dh)
+    if b.detail:
+        MO.wreath(b, (cx, cy + dw, PAVE + dh * 0.5), (0, 1), 0.24, part="bronze", leaves=18)
+    s = GOD_H / 1.7
+    m = b.mark()
+    SC.figure(b, cx, cy, z, GOD_H, robed=True, raised=False, spear=False, tint=0.42)
+    lx, ly, lz = cx - 0.27 * s, cy + 0.16 * s, z + 1.0 * s  # the left hand held out, the apple on its palm
+    b.tube_path(_T([(cx - 0.2 * s, cy + 0.02 * s, z + 1.12 * s), (lx, ly, lz)]), t(0.05 * s), "bronze", sides=8 if b.detail else 4,
+                stage=0.92, tint=0.4)
+    K.blob(b, (lx, ly + 0.02, lz + 0.11), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.1 * (1.0 - 0.15 * v * v), "gilt_bronze",
+           rings=8 if b.detail else 4, segs=10 if b.detail else 5, stage=0.93, tint=0.6)
+    b.solid_since("colossus", m)
+
+
+def graces(b, rng):
+    """The six sculptures (data/gods.json `sculptures`): marble Graces and nymphs on pedestals, robed; three hold up
+    a bronze mirror, three stand with their arms down."""
+    for k, (x, y) in enumerate(GRACES):
+        z = MO.die(b, x, y, PAVE, 0.36, 0.9, meander=b.detail)
+        h = 1.85
+        s = h / 1.7
+        m = b.mark()
+        SC.figure(b, x, y, z, h, part="marble", robed=True, raised=k % 2 == 0, spear=False, tint=0.62)
+        if k % 2 == 0:  # the mirror held up: a bronze disc on a short handle
+            hx, hz = x + 0.33 * s, z + 1.84 * s
+            b.tube_path(_T([(hx, y + 0.02, hz - 0.02), (hx, y + 0.02, hz + 0.12)]), t(0.015), "bronze", sides=6 if b.detail else 4,
+                        stage=0.92)
+            K.revolve(b, (hx, y - 0.0, hz + 0.24), (0.0, 1.0, 0.0), [(0.0, 0.0), (0.12, 0.0), (0.12, 0.02), (0.0, 0.02)], "bronze",
+                      sides=16 if b.detail else 6, stage=0.92, tint=0.6)
+        b.solid_since("grace %d" % (k + 1), m)
+
+
+@makes("plant")
+def rose_garden(b, rng):
+    """Four raised beds of red and white roses with myrtle at their corners, paths of the paving between them; a
+    marble dove basin where the paths cross."""
+    for k, (x0, y0, x1, y1) in enumerate(BEDS):
+        rim = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+        G.flower_bed(b, [rim], rim, PAVE, rng, ("flower_red", "flower_white", "flower_red"),
+                     shrubs=((x0 + 0.4, y0 + 0.4, 0.6, "myrtle"), (x1 - 0.4, y1 - 0.4, 0.6, "myrtle")), name="rose bed %d" % (k + 1))
+    dove_basin(b, rng, *DOVES)
+
+
+@makes("water")
+def dove_basin(b, rng, cx, cy):
+    """A shallow marble bowl of water on a slender stem, two marble doves on its lip (as the bird basin)."""
+    z = PAVE
+    b.solid("dove basin foot", t(cx - 0.25), t(cy - 0.25), t(z), t(cx + 0.25), t(cy + 0.25), t(z + 0.7))
+    b.lathe(t(cx), t(cy), t(z), [(t(0.25), 0), (t(0.25), t(0.06)), (t(0.1), t(0.12)), (t(0.07), t(0.45)), (t(0.1), t(0.62)),
+                                 (t(0.12), t(0.7)), (t(0.0), t(0.7))], "marble", sides=20 if b.detail else 6, stage=0.6, tint=0.6,
+            smooth=2 if b.detail else 0)
+    z += 0.7
+    rb, zr = 0.5, z + 0.12
+    b.solid("dove basin bowl", t(cx - rb), t(cy - rb), t(z), t(cx + rb), t(cy + rb), t(zr))
+    b.lathe(t(cx), t(cy), t(z), [(t(0.12), 0), (t(0.36), t(0.05)), (t(rb), t(0.1)), (t(rb), t(0.12)), (t(rb - 0.04), t(0.12)),
+                                 (t(rb - 0.06), t(0.08)), (t(0.0), t(0.07))], "marble", sides=28 if b.detail else 8, stage=0.62,
+            tint=0.65)
+    A.pool_face(b, cx, cy, rb - 0.06, zr - 0.025, n=24 if b.detail else 8)
+    m = b.mark()
+    A.dove(b, cx + 0.38, cy + 0.22, zr, math.pi + 0.5, beak="rose_stone")
+    A.dove(b, cx - 0.36, cy - 0.26, zr, 0.6, beak="rose_stone")
+    b.solid_since("basin doves", m)
+
+
+@makes("water")
+def shell_pool(b, rng):
+    """The round pool of the foam-born goddess: a marble basin with a turquoise band, water in it, a great marble
+    scallop standing open at its back facing the way in; marble doves on its rim."""
+    cx, cy, r = POOL
+    A.basin(b, "pool", cx, cy, r, PAVE, POOL_RIM, wall=0.12, part="marble", tint=0.6)
+    A.pool_face(b, cx, cy, r - 0.12, POOL_RIM - 0.08, n=32 if b.detail else 10)
+    m = b.mark()
+    hz = POOL_RIM - 0.08
+    b.lathe(t(cx), t(cy - r + 0.75), t(PAVE + 0.06), [(t(0.32), 0), (t(0.3), t(0.08)), (t(0.24), t(0.12)), (t(0.24), t(hz - PAVE - 0.06 + 0.12)),
+                                                      (t(0.3), t(hz - PAVE - 0.06 + 0.16)), (t(0.0), t(hz - PAVE - 0.06 + 0.16))],
+            "marble", sides=20 if b.detail else 6, stage=0.6, tint=0.6)  # its foot standing in the water
+    A.scallop(b, (cx, cy - r + 0.62, hz + 0.16), 1.55, (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0), part="marble", tint=0.72,
+              amax=78, back=0.04, stage=0.7)
+    b.solid_since("great scallop", m)
+    m = b.mark()
+    for k, a in enumerate((0.35, 0.75, 2.55)):  # doves on the rim, toward the camera
+        A.dove(b, cx + (r - 0.06) * math.cos(a), cy + (r - 0.06) * math.sin(a), POOL_RIM, a + math.pi * 0.5 + 0.4 * k, beak="rose_stone")
+    b.solid_since("pool doves", m)
+
+
+@makes("plant")
+def aphrodite_greens(b, rng):
+    """Myrtle in pots by the porch's steps; in the south-east a marble bench under two myrtles, two doves on it."""
+    for px in (5.2 + AX, 14.8 + AX):
+        D.potted_plant(b, px, 10.9, scale=0.75, rng=rng, z=PAVE, name="myrtle pot %.1f" % px, bloom=None)
+    x0, x1, by = BENCH
+    AE.marble_bench(b, x0, x1, by, PAVE, rng, name="bench")
+    for k, sx in enumerate((x0 - 0.55, x1 + 0.55)):
+        G.shrub(b, sx, by + 0.25, PAVE, 0.85, "myrtle", rng, name="myrtle %d" % (k + 1))
+    m = b.mark()
+    A.dove(b, x0 + 0.8, by + 0.2, PAVE + 0.45, 0.3, beak="rose_stone")
+    A.dove(b, x1 - 0.7, by + 0.25, PAVE + 0.45, math.pi - 0.4, beak="rose_stone")
+    b.solid_since("bench doves", m)
+
+
+def build_aphrodite(b, rng, room):
+    b.wonk = 0.2  # the hand-made swell grows with the distance from the middle (bo_asset._wonk): 14 tiles wide
+    paving(b, 28.0, 12.0, rng)
+    krepis(b, rng, dx=AX)
+    temple(b, rng, room, lambda bb, c: shell_relief(bb, c), dx=AX)
+    altar(b, rng, dx=AX, offering=rose_offering, ivy=False)
+    aphrodite_colossus(b, rng)
+    graces(b, rng)
+    rose_garden(b, rng)
+    shell_pool(b, rng)
+    aphrodite_greens(b, rng)
+    x0, y0, x1, y1 = TEMPLE
+    scaffolds(b, [((x0 + AX, y0, x1 + AX, y1), 5.6)]
+              + [((GOD[0] - 0.9, GOD[1] - 0.9, GOD[0] + 0.9, GOD[1] + 0.9), GOD_DIE[1] + GOD_H + 0.4)])
+
+
+# --- The sanctuary of Ares (13 x 8 tiles, 26 x 16 m) ---------------------------------------------------------------
+# Ares (common knowledge): the god of war, the hoplite's god; a crested helmet, the spear and the round shield; the
+# victors' trophy (tropaion) of captured arms on a trunk; the shields hung up in his temples as offerings; his
+# horses and war chariot. The plot is deeper than the Grove's: the temple of the Grove moved to the middle (RX east,
+# RY south); on the west a marble wall hung with bronze votive shields and before it a trophy; on the east the god's
+# bronze team, two horses before his chariot, on a long pedestal; the altar with a bronze helmet and a libation
+# bowl; the two sculptures (data/gods.json `sculptures`): bronze hoplites by the steps; the bronze Ares with helmet,
+# spear and shield on the great pedestal at the entrance in the south-west; cypresses at the front corners.
+
+RX, RY = 3.0, 2.0  # the temple, the altar, the steps' statues east and south of their places in the Grove (26 x 16 m)
+ARES_GOD = (GOD[0] + 0.3, GOD[1] + RY + 1.0)  # the colossus's pedestal's middle, by the way in
+HOPLITES = ((MAENADS[0] + RX, MAENAD_Y + RY), (MAENADS[1] + RX, MAENAD_Y + RY))
+SHIELD_WALL = (0.9, 1.4, 7.7, 1.85)  # x0, y0, x1, y1
+SHIELD_WALL_H = 2.3  # over the paving, its coping included
+TROPHY = (4.3, 5.6)
+TEAM = (19.6, 4.6, 24.6, 7.6)  # the pedestal of the god's team: x0, y0, x1, y1
+TEAM_H = 0.8
+
+
+def _cast(b, mark, part="bronze"):
+    """Every piece built since `mark` cast in `part` (a chariot made of bronze for the god, as votive bronzes were):
+    the same shapes, their material changed, their shading kept."""
+    import bo_asset as BA
+    u = (BA.PALETTE_INDEX[part] + 0.5) / BA.PALETTE_SIZE
+    b.bm.faces.ensure_lookup_table()
+    for i in range(mark, len(b.bm.faces)):
+        for loop in b.bm.faces[i].loops:
+            loop[b.uv].uv = (u, loop[b.uv].uv[1])
+
+
+@D.finishing
+def ares_relief(b, c):
+    """A gilt round shield over two crossed spears on the pediment's face."""
+    x, y, z = c
+    b.prop("pediment arms", t(x - 0.4), t(y), t(z - 0.36), t(x + 0.4), t(y + 0.1), t(z + 0.3))
+    if not b.detail:
+        b.box(t(x - 0.26), t(y), t(z - 0.3), t(0.52), t(0.06), t(0.5), "gilt_bronze", stage=0.9)
+        return
+    for sd in (-1, 1):  # the spears, butt low on one side, the leaf-shaped head high on the other
+        p0, p1 = (x - sd * 0.38, y + 0.015, z - 0.32), (x + sd * 0.3, y + 0.015, z + 0.2)
+        b.tube_path(_T([p0, p1]), t(0.012), "gilt_bronze", sides=6, stage=0.9, tint=0.5)
+        b.tube_path(_T([p1, (p1[0] + sd * 0.05, p1[1], p1[2] + 0.04), (p1[0] + sd * 0.09, p1[1], p1[2] + 0.07)]),
+                    lambda f: t(0.026 * (1.0 - f) + 0.004), "gilt_bronze", sides=6, stage=0.9, tint=0.6)
+    K.revolve(b, (x, y + 0.03, z - 0.08), (0.0, 1.0, 0.0), [(r * 0.75, h * 0.75) for r, h in MK_SHIELD], "gilt_bronze", sides=20,
+              stage=0.9, tint=0.6)
+
+
+MK_SHIELD = [(0.33, 0.0), (0.33, 0.02), (0.22, 0.06), (0.0, 0.08)]  # the hoplite shield's profile (bo_market SHIELD)
+
+
+@makes("cloth", "hide")  # the helmet's horsehair crest, its leather lining
+def arms_offering(b, rng, x0, y0, x1, y1, top):
+    """Ares's: a crested bronze helmet given to the god and a bronze libation bowl."""
+    import bo_market as MK
+    hx, hy = x0 + 0.55, (y0 + y1) / 2
+    b.prop("altar helmet", t(hx - 0.14), t(hy - 0.2), t(top), t(hx + 0.14), t(hy + 0.2), t(top + 0.5))
+    MK._helmet(b, hx, hy, top, 0.5, crest="scarlet_cloth")
+    px, py = x1 - 0.55, hy
+    b.prop("altar bowl", t(px - 0.15), t(py - 0.15), t(top), t(px + 0.15), t(py + 0.15), t(top + 0.06))
+    b.lathe(t(px), t(py), t(top), [(t(0.04), 0), (t(0.12), t(0.025)), (t(0.15), t(0.055)), (t(0.14), t(0.06))], "bronze",
+            sides=20 if b.detail else 8, stage=0.95, tint=0.5)
+
+
+def _armed(b, x, y, z, s, tint=0.42):
+    """A crested helmet pushed up off the face, a spear's head on the raised shaft and a round shield on the left arm,
+    all bronze, on a standing figure (bo_sculptor.figure, `s` its height / 1.7)."""
+    fine = b.detail
+    b.lathe(t(x), t(y + 0.012 * s), t(z + 1.645 * s), [(t(0.11 * s), 0), (t(0.112 * s), t(0.04 * s)), (t(0.092 * s), t(0.11 * s)),
+                                                       (t(0.046 * s), t(0.15 * s)), (t(0.0), t(0.16 * s))], "bronze",
+            sides=16 if fine else 6, stage=0.92, tint=tint + 0.05)
+    K.blob(b, (x, y + 0.012 * s, z + 1.84 * s), (1, 0, 0), (0, 0, 1), (0, 1, 0),
+           lambda u, v, w, s=s: 1.0 / math.sqrt((u / (0.022 * s)) ** 2 + (v / (0.07 * s)) ** 2 + (w / (0.15 * s)) ** 2),
+           "bronze", rings=6 if fine else 3, segs=8 if fine else 4, stage=0.92, tint=tint - 0.05)  # the crest
+    hx, hz = x + 0.33 * s, z + 2.0 * s  # the spear's head over the raised hand's shaft
+    b.tube_path(_T([(hx, y, hz - 0.01), (hx, y, hz + 0.1 * s), (hx, y, hz + 0.2 * s)]), lambda f: t((0.03 * (1.0 - f) + 0.004) * s),
+                "bronze", sides=6 if fine else 3, stage=0.92, tint=tint + 0.1)
+    k = 0.8 * s
+    K.revolve(b, (x - 0.33 * s, y + 0.12 * s, z + 1.0 * s), (-0.5, 0.866, 0.0), [(r * k, h * k) for r, h in MK_SHIELD], "bronze",
+              sides=20 if fine else 8, stage=0.92, tint=tint + 0.08)
+    b.tube_path(_T([(x - 0.245 * s, y + 0.05 * s, z + 0.92 * s), (x - 0.33 * s, y + 0.12 * s, z + 1.0 * s)]), t(0.02 * s), "bronze",
+                sides=6 if fine else 3, stage=0.92, tint=tint)  # the arm's band to the shield's back
+
+
+def ares_colossus(b, rng):
+    """The great Ares in bronze at the entrance: on a tall pedestal with a laurel wreath in relief, naked but for
+    his crested helmet, the spear raised in his right hand, the round shield on his left arm."""
+    cx, cy = ARES_GOD
+    dw, dh = GOD_DIE
+    z = MO.die(b, cx, cy, PAVE, dw, dh)
+    if b.detail:
+        MO.wreath(b, (cx, cy + dw, PAVE + dh * 0.5), (0, 1), 0.24, part="bronze", leaves=18)
+    m = b.mark()
+    SC.figure(b, cx, cy, z, GOD_H, raised=True, spear=True, tint=0.4)
+    _armed(b, cx, cy, z, GOD_H / 1.7, tint=0.4)
+    b.solid_since("colossus", m)
+
+
+def hoplites(b, rng):
+    """The two sculptures (data/gods.json `sculptures`): bronze hoplites on pedestals either side of the steps."""
+    for k, (x, y) in enumerate(HOPLITES):
+        z = MO.die(b, x, y, PAVE, 0.36, 0.9, meander=b.detail)
+        h = 1.85
+        m = b.mark()
+        SC.figure(b, x, y, z, h, raised=True, spear=True, tint=0.44)
+        _armed(b, x, y, z, h / 1.7, tint=0.44)
+        b.solid_since("hoplite %d" % (k + 1), m)
+
+
+def shield_wall(b, rng):
+    """On the west a wall of marble blocks under a coping, bronze shields hung on its south face (the shields given
+    to the god after a victory)."""
+    import bo_market as MK
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " shield wall")
+    x0, y0, x1, y1 = SHIELD_WALL
+    h = SHIELD_WALL_H - 0.16
+    _ashlar(b, g, x0, y0, x1 - x0, y1 - y0, PAVE, h, (0.2, 0.45), True, block="shield wall")
+    b.solid("wall coping", t(x0 - 0.06), t(y0 - 0.06), t(PAVE + h), t(x1 + 0.06), t(y1 + 0.06), t(PAVE + SHIELD_WALL_H),
+            block="shield wall")
+    b.cbox(t(x0 - 0.06), t(y0 - 0.06), t(PAVE + h), t(x1 - x0 + 0.12), t(y1 - y0 + 0.12), t(0.16), t(0.015), "marble", stage=0.55,
+           tint=0.65)
+    n = 6
+    for k in range(n):
+        sx = x0 + 0.55 + (x1 - x0 - 1.1) * k / (n - 1)
+        sz = PAVE + 1.35 + (0.12 if k % 2 else 0.0)
+        b.prop("votive shield %d" % (k + 1), t(sx - 0.34), t(y1), t(sz - 0.34), t(sx + 0.34), t(y1 + 0.09), t(sz + 0.34))
+        MK._shield(b, (sx, y1 + 0.002, sz), (0.0, 1.0, 0.0), 0.4 + 0.06 * (k % 3), deco=b.detail)
+
+
+def trophy(b, rng):
+    """Before the wall the victors' trophy: captured arms on an oak trunk cut to a cross, on a low marble step."""
+    tx, ty = TROPHY
+    b.solid("trophy step", t(tx - 0.8), t(ty - 0.6), t(PAVE), t(tx + 0.8), t(ty + 0.6), t(PAVE + 0.2))
+    b.cbox(t(tx - 0.8), t(ty - 0.6), t(PAVE), t(1.6), t(1.2), t(0.2), t(0.015), "marble", stage=0.55, tint=0.6)
+    with b.making("cloth", "hide"):  # the helmet's crest and lining
+        AE._trophy(b, tx, ty, PAVE + 0.2, rng)
+
+
+def team(b, rng):
+    """On the east the god's team in bronze: two horses abreast, heading east, either side of his chariot's pole, all cast, on a
+    long pedestal of a marble base, a blue-grey body and a marble cornice."""
+    import bo_ranch as RA
+    x0, y0, x1, y1 = TEAM
+    b.solid("team pedestal", t(x0), t(y0), t(PAVE), t(x1), t(y1), t(PAVE + TEAM_H))
+    b.cbox(t(x0), t(y0), t(PAVE), t(x1 - x0), t(y1 - y0), t(0.16), t(0.012), "marble", stage=0.3, tint=0.6)
+    b.cbox(t(x0 + 0.06), t(y0 + 0.06), t(PAVE + 0.16), t(x1 - x0 - 0.12), t(y1 - y0 - 0.12), t(TEAM_H - 0.3), t(0.012), "stone_cool",
+           stage=0.32, tint=0.55)
+    b.cbox(t(x0), t(y0), t(PAVE + TEAM_H - 0.14), t(x1 - x0), t(y1 - y0), t(0.14), t(0.012), "marble", stage=0.34, tint=0.65)
+    if b.detail:
+        D.meander(b, x0 + 0.15, y1 - 0.06 + 0.005, x1 - x0 - 0.3, PAVE + TEAM_H - 0.3, along_x=True, outward=1, unit=0.07, part="red_paint",
+                  stage=0.36)
+    ay = (y0 + y1) / 2
+    ax = x0 + 0.75
+    with b.raised(t(PAVE + TEAM_H)):
+        m = b.mark()
+        b.prop("bronze chariot", t(ax - 0.51), t(ay - 0.91), 0, t(ax + 0.66), t(ay + 0.91), t(1.22))
+        with b.making("hide"):  # its floor of thongs, cast with the rest
+            RA.chariot(b, ax, ay, trestle=False, props=False)  # its pole runs between the horses (their own boxes)
+        _cast(b, m)
+        for k, dy in enumerate((-0.43, 0.43)):
+            hx = ax + 1.75
+            b.prop("bronze horse %d" % (k + 1), t(hx - 1.0), t(ay + dy - 0.3), 0, t(hx + 1.45), t(ay + dy + 0.3), t(1.85))
+            RA.horse(b, hx, ay + dy, ang=0.0, s=1.0, coat="bronze", mane="bronze")
+
+
+@makes("plant")
+def ares_greens(b, rng):
+    """Laurels in pots by the porch's steps, cypresses at the plot's front corners."""
+    for px in (5.2 + RX, 14.8 + RX):
+        D.potted_plant(b, px, 10.9 + RY, scale=0.75, rng=rng, z=PAVE, name="laurel %.1f" % px, bloom=None)
+    crng = random.Random(11)
+    for x in (0.9, 25.1):
+        P.cypress(b, crng, x, 15.1, z=PAVE, h=3.6 + crng.uniform(-0.2, 0.3))
+
+
+def build_ares(b, rng, room):
+    b.wonk = 0.2  # the hand-made swell grows with the distance from the middle (bo_asset._wonk): 13 tiles wide
+    paving(b, 26.0, 16.0, rng)
+    krepis(b, rng, dx=RX, dy=RY)
+    temple(b, rng, room, lambda bb, c: ares_relief(bb, c), dx=RX, dy=RY)
+    altar(b, rng, dx=RX, dy=RY, offering=arms_offering, ivy=False)
+    ares_colossus(b, rng)
+    hoplites(b, rng)
+    shield_wall(b, rng)
+    trophy(b, rng)
+    team(b, rng)
+    ares_greens(b, rng)
+    x0, y0, x1, y1 = TEMPLE
+    gx, gy = ARES_GOD
+    scaffolds(b, [((x0 + RX, y0 + RY, x1 + RX, y1 + RY), 5.6), (SHIELD_WALL, SHIELD_WALL_H + 0.6), (TEAM, TEAM_H + 2.4),
+                  ((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + GOD_H + 0.6)])
+
+
+BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes, "sanctuary_aphrodite": build_aphrodite, "sanctuary_ares": build_ares}

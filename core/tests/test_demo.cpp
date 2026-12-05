@@ -289,7 +289,10 @@ DemoRun run_demo(std::uint64_t years) {
             run.seen["ship_patrol"] += sh.order == ShipOrder::Patrol ? 1 : 0;  // Z:142
         }
         run.seen["monument_built"] += std::any_of(sim.state().city.buildings.items.begin(), sim.state().city.buildings.items.end(),
-                                                  [](const auto& kv) { return kv.second.type == "commemorative_monument"; })
+                                                  [](const auto& kv) {
+                                                      return kv.second.type == "commemorative_monument" &&
+                                                             !kv.second.monument.empty();  // what for (v52)
+                                                  })
                                           ? 1 : 0;  // earned and built (Z:155)
         run.seen["sea_invasion"] += sim.state().military.invasion.by_sea ? 1 : 0;  // Z:144
         for (const WalkerId id : sim.state().military.invasion.invaders) {

@@ -63,6 +63,8 @@ var touches := {}  # finger index -> position, for the pinch zoom
 var tick_accumulator := 0.0
 var tiles := MultiMeshInstance3D.new()
 var building_nodes := {}  # id -> Node3D
+var fort_tiles := {}  # Vector2i -> the id of the wall, tower or gatehouse on that tile (wall_pick)
+var atlantean_city := false  # the city's culture (gdext get_scenario `atlantean`, P:16-17): its towers' model
 var crossing_tiles := {}  # Vector2i -> the crossing (or bridge) with a model over it: [id, its first tile, its length, along x, bridge]
 var sheep_models := {}  # a sheep's id -> its model (MeshInstance3D): it strolls and grazes about its tile (sheep_pose)
 var stroll_time := 0.0  # seconds of the sheep's strolling (presentation only, not the simulation's time)
@@ -142,6 +144,7 @@ func _ready() -> void:
 	if not restored:
 		sim.apply_build_order()  # day 0 of the build order
 	_build_environment()
+	atlantean_city = bool(sim.get_scenario().get("atlantean", false))
 	add_child(tiles)
 	label.add_theme_font_size_override("font_size", 13)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -157,6 +160,7 @@ func _ready() -> void:
 	add_child(ghost)
 	if restored:
 		_restore_buildings()
+		_redraw_walls(fort_tiles.duplicate())  # each wall once all its neighbours are back
 	sim.step(1)
 	_handle_events(sim.drain_events())
 	_rebuild_tiles()
@@ -234,7 +238,7 @@ func _restore_buildings() -> void:
 	for b in sim.get_buildings():
 		_add_building({"id": b["id"], "building_type": b["type"], "x": b["x"], "y": b["y"], "width": b["width"],
 			"height": b["height"], "parent": b["parent"], "age_days": b.get("age_days", 0),
-			"placed_day": float(b.get("placed_day", 0)),
+			"placed_day": float(b.get("placed_day", 0)), "rotation": b.get("rotation", 0),
 			"house_level": b.get("house_level", 0), "population": b.get("population", 0),
 			"abandoned": b.get("abandoned", false)})
 
@@ -377,14 +381,22 @@ func _update_label() -> void:
 func _handle_events(events: Array) -> void:
 	var tiles_dirty := false
 	var track_dirty := false  # a stade came, went or got a crosswalk: every stade's piece is picked again
+	var fort_dirty := {}  # tiles beside a wall, tower or gate that came or went: their walls' pieces are picked again
+	var arches_dirty := false  # a column came or went: the arches between neighbouring columns are set again
 	for e in events:
 		match e["type"]:
 			"building_placed":
 				_add_building(e)
 				track_dirty = track_dirty or e["building_type"] == "hippodrome"
+				arches_dirty = arches_dirty or e["building_type"] == "column"
+				if e["building_type"] in FORTS:
+					_fort_changed(e, fort_dirty)
 			"building_removed":
 				if building_nodes.has(e["id"]):
 					track_dirty = track_dirty or building_nodes[e["id"]].get_meta("placed", {}).get("building_type", "") == "hippodrome"
+					arches_dirty = arches_dirty or building_nodes[e["id"]].get_meta("placed", {}).get("building_type", "") == "column"
+					if building_nodes[e["id"]].get_meta("placed", {}).get("building_type", "") in FORTS:
+						_fort_changed(building_nodes[e["id"]].get_meta("placed", {}), fort_dirty, true)
 				for at in crossing_tiles.keys():
 					if crossing_tiles[at][0] == int(e["id"]):
 						crossing_tiles.erase(at)
@@ -429,8 +441,12 @@ func _handle_events(events: Array) -> void:
 			"disaster":
 				if e["kind"] == "fire_started" and building_nodes.has(e["building"]):
 					_tint(building_nodes[e["building"]], Color(0.9, 0.25, 0.1))  # placeholder for fire effects (E)
+	if arches_dirty:
+		_redraw_arches()
 	if track_dirty:
 		_redraw_hippodrome()
+	if not fort_dirty.is_empty():
+		_redraw_walls(fort_dirty)
 	if tiles_dirty:
 		_rebuild_tiles()
 
@@ -679,6 +695,10 @@ var roadblock_falls := {}  # tile index -> seconds since its roadblock fell
 func _add_building(e: Dictionary) -> void:
 	# One box per building; boulevards and avenues get a box per ornament tile (the road between stays visible).
 	var node := Node3D.new()
+	if e["building_type"] in FORTS:
+		for y in range(e["y"], e["y"] + e["height"]):
+			for x in range(e["x"], e["x"] + e["width"]):
+				fort_tiles[Vector2i(x, y)] = int(e["id"])
 	if e["building_type"] in CROSSINGS and _model(e["building_type"] + "_1") != null:  # its model by its length
 		var along_x: bool = int(e["width"]) > int(e["height"])
 		var span: int = maxi(int(e["width"]), int(e["height"]))
@@ -699,10 +719,27 @@ func _add_building(e: Dictionary) -> void:
 			for x in range(e["x"], e["x"] + e["width"]):
 				(bridges if sim.get_tile(x, y)["road"] else parts).append(Rect2(x, y, 1, 1))
 	elif e["building_type"] in ["boulevard", "avenue"]:
+		var road := Vector2i(-1, -1)  # the road tile under it: the one of its rectangle it does not own
+		var own: Array = []
 		for y in range(e["y"], e["y"] + e["height"]):
 			for x in range(e["x"], e["x"] + e["width"]):
 				if sim.get_tile(x, y)["building"] == e["id"]:
-					parts.append(Rect2(x, y, 1, 1))
+					own.append(Vector2i(x, y))
+				else:
+					road = Vector2i(x, y)
+		for at in own:  # each ornament tile its piece, turned to the road (STYL-BUDOWLI ch. 71)
+			var piece := ornament_piece(e["building_type"], at, road)
+			if road.x < 0 or _model(piece[0]) == null:
+				parts.append(Rect2(at.x, at.y, 1, 1))
+				continue
+			var pm := MeshInstance3D.new()
+			pm.mesh = _view_mesh(piece[0])
+			pm.material_override = _model_material(piece[0])
+			var pb := Basis(Vector3.UP, int(piece[1]) * PI / 2.0)
+			pm.transform = Transform3D(pb, Vector3(at.x + 0.5, 0, at.y + 0.5) - pb * Vector3(0.5, 0, 0.5))
+			pm.set_meta("piece_model", piece[0])
+			node.add_child(pm)
+			_set_look(pm, {"age_days": e.get("age_days", 0)})
 	elif e.has("levels"):  # a monument going up layer by layer (P:26-28, L-128)
 		mat.albedo_color = BUILDING_COLORS.get(e["building_type"], Color(0.86, 0.82, 0.70))  # stone
 		_add_layers(node, e, mat)
@@ -729,7 +766,9 @@ func _add_building(e: Dictionary) -> void:
 			enc.transform = Transform3D(basis, centre - basis * Vector3(1.5, 0, 1.5))
 			node.add_child(enc)
 			_set_look(enc, {"age_days": e.get("age_days", 0)})
-		if e.get("age_days", 0) < BUILD_VISUAL_DAYS:
+		if e["building_type"].begins_with("sanctuary_"):  # it goes up with its loads, not its age (sanctuary_build)
+			mi.set_instance_shader_parameter("build", SANCTUARY_FOUNDATION)
+		elif e.get("age_days", 0) < BUILD_VISUAL_DAYS:
 			young[e["id"]] = placed
 			_grow(mi, placed)
 	else:
@@ -1031,7 +1070,8 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 	elif e["building_type"] in COAST_MODELS:
 		turn = water_turn(int(e.get("rotation", 0)))
 		basis = Basis(Vector3.UP, turn * PI / 2.0)
-	elif e["building_type"] in ["palace", "stadium"]:  # the stadium as the palace: its gate toward the camera
+	elif e["building_type"] in ["palace", "stadium"] or e["building_type"].begins_with("sanctuary_"):  # the stadium
+		# and the sanctuaries as the palace: the gate, the temple's front toward the camera
 		turn = palace_turn(int(e.get("rotation", 0)))
 		basis = Basis(Vector3.UP, turn * PI / 2.0)
 	elif e["building_type"] in CROSSINGS:  # built north-south; a quarter turn when it runs east-west
@@ -1039,6 +1079,12 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 		basis = Basis(Vector3.UP, turn * PI / 2.0)
 	elif e["building_type"] == "hippodrome":  # its piece's turn by its neighbours (hippodrome_pieces)
 		turn = int(_hippodrome_pick(e["id"])[1])
+		basis = Basis(Vector3.UP, turn * PI / 2.0)
+	elif e["building_type"] == "wall":  # its piece's turn by its neighbours (wall_pick)
+		turn = int(wall_pick(_wall_near(Vector2i(int(e["x"]), int(e["y"]))))[1])
+		basis = Basis(Vector3.UP, turn * PI / 2.0)
+	elif e["building_type"] == "gatehouse":  # built 5x3 with its road north-south; a quarter turn when 3x5
+		turn = gate_turn(int(e.get("rotation", 0)))
 		basis = Basis(Vector3.UP, turn * PI / 2.0)
 	mi.set_meta("turn", turn)
 	if e["building_type"] in ["sheep", "goat", "cattle"]:  # it strolls about its tile (_process, sheep_pose)
@@ -1052,6 +1098,18 @@ func _place_model(mi: MeshInstance3D, e: Dictionary) -> void:
 # player may turn it (core city.cpp: an odd rotation swaps its footprint to 6x9). Two orientations, as the reference
 # (docs/ASSETY.md): the front always toward the camera, south when it lies 9x6, east (a quarter turn) when 6x9.
 # The stadium (tools/blender/bo_stadium.py, ch. 60) the same: built 10x5 with its gate south, 5x10 turned a quarter.
+# A sanctuary's building phase (tools/blender/bo_sanctuary.py, docs/STYL-BUDOWLI.md ch. 78): the foundation, the
+# paving and the temple's steps are laid at once (Z:116); the rest goes up with the share of the loads of marble,
+# wood and sculptures built in (gdext `sanctuary_loads_total`, `sanctuary_loads_needed`); done when complete.
+const SANCTUARY_FOUNDATION := 0.18  # every stage up to the krepis (its steps' stages 0.08-0.12)
+
+static func sanctuary_build(b: Dictionary) -> float:
+	if b.get("sanctuary_complete", false):
+		return 1.0
+	var total := maxi(int(b.get("sanctuary_loads_total", 0)), 1)
+	var done := clampf(float(total - int(b.get("sanctuary_loads_needed", total))) / total, 0.0, 1.0)
+	return minf(SANCTUARY_FOUNDATION + (1.0 - SANCTUARY_FOUNDATION) * done, 0.99)
+
 static func palace_turn(rotation: int) -> int:
 	return rotation % 2
 
@@ -1350,7 +1408,7 @@ static func tree_slots(ripeness: float) -> Vector4:
 # Buildings whose door (the model's south) looks at the nearest road, as a house's: of the turns that do, the id
 # picks one (docs/STYL-BUDOWLI.md ch. 21: the works office's path runs from its door to the road).
 const DOOR_TO_ROAD := ["maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge",
-	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "chariot_factory", "tax_office", "college", "podium", "gymnasium", "drama_school", "theater", "bibliotheke", "university", "laboratory", "inventors_workshop", "museum", "elite_housing"]  # and the watch post (ch. 22), the infirmary (ch. 23)
+	"orange_tenders_lodge", "growers_lodge", "olive_press", "winery", "carding_shed", "dairy", "corral", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "chariot_factory", "tax_office", "college", "podium", "gymnasium", "drama_school", "theater", "bibliotheke", "university", "laboratory", "inventors_workshop", "museum", "elite_housing", "tower"]  # and the watch post (ch. 22), the infirmary (ch. 23); the tower (ch. 69)
 
 # The agora and its stalls (docs/STYL-BUDOWLI.md ch. 18). An agora's model has its lanes along x and its road lane
 # at x 4-6 m (the third lane); a turn by k quarters counter-clockwise from above takes the model's +x to east,
@@ -1424,13 +1482,47 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"chariot_factory": ["prize", "wheels", "yokes"], "trireme_wharf": ["anchors", "altar", "sail"], "frigate_wharf": ["beacon", "shrine", "figurehead"], "palace": ["founder", "city", "patron"],
 	"tax_office": ["abacus", "boards", "plouton"], "pier": ["hermes", "amphorae", "measures"],
 	"trading_post": ["horse", "rugs", "kerykeion"], "college": ["athena", "scrolls", "klepsydra"], "podium": ["olive", "teacher", "tripod"], "gymnasium": ["loutron", "discus", "oil"], "drama_school": ["dionysus", "masks", "choregic"], "theater": ["dionysus", "masks", "mechane"], "stadium": ["apollo", "prizes", "judges"], "bibliotheke": ["scribe", "papyrus", "map"], "university": ["dioptra", "collection", "herbs"], "laboratory": ["screw", "clock", "organ"], "inventors_workshop": ["pump", "automaton", "hodometer"], "museum": ["ketos", "vases"],
-	"baths": ["labrum", "shell", "towels"],
+	"baths": ["labrum", "shell", "towels"], "commemorative_monument": ["statue", "column", "trophy", "sphere", "lyre", "prow", "herald", "exedra", "rotunda"],
+	"bird_bath": ["doves", "shells", "flowers"], "short_obelisk": ["waves", "sun", "coral"],
+	"tall_obelisk": ["marble", "teal", "spiral"], "water_park": ["jets", "cascade", "lilies"],
+	"shell_garden": ["scallop", "conch", "pearl"], "sundial": ["bowl", "floor", "ring"],
+	"dolphin_sculpture": ["leap", "pair", "sphere"], "orrery": ["ring", "pool", "stars"], "spring": ["cleft", "shell", "steps"],
+	"topiary": ["spirals", "tiers", "dolphin"], "stone_circle": ["lintels", "menhirs", "altar"],
+	"column": ["doric", "ionic", "corinthian"], "park": ["olive", "cypress", "oleander"], "bench": ["laurel", "cypress", "pots"],
+	"flower_garden": ["urn", "cypress", "well"], "gazebo": ["vine", "roses", "ivy"], "hedge_maze": ["herm", "cypress", "urn"],
+	"fish_pond": ["lilies", "bridge", "island"],
 	"cattle": ["brown", "black", "fawn"]}  # cattle: a cow's coat by its id; the bull its own model (_model_name)
 # Buildings with no workers whose moving parts run while they stand: the palace's pennants fly while the city lives
-# (STYL-BUDOWLI ch. 49), the baths' water runs (ch. 68).
-const ALWAYS_WORKING := ["palace", "baths"]
+# (STYL-BUDOWLI ch. 49), the baths' water runs (ch. 68), the fish pond's face ripples (ch. 70), the Atlantean bird basin,
+# water garden, dolphins and spring run theirs and the orrery's stars turn (ch. 73-74).
+const ALWAYS_WORKING := ["palace", "baths", "fish_pond", "bird_bath", "water_park", "dolphin_sculpture", "orrery", "spring"]
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
+
+# A boulevard's or an avenue's ornament tile (STYL-BUDOWLI ch. 71): its model built with the road to its east, turned
+# to the road beside it (a turn by k quarters takes the model's direction d (0 N, 1 E, 2 S, 3 W) to d - k); along a
+# road the two pieces take turns tile by tile, the same on both sides.
+const STREET_STORIES := {"boulevard": ["column", "cypress"], "avenue": ["olive", "beds"]}
+
+static func ornament_piece(type: String, at: Vector2i, road: Vector2i) -> Array:
+	var d := road - at
+	var w := 1 if d.x > 0 else (3 if d.x < 0 else (2 if d.y > 0 else 0))
+	var along := at.y if w % 2 == 1 else at.x
+	var stories: Array = STREET_STORIES[type]
+	return [type + "_" + stories[posmod(along, stories.size())], posmod(1 - w, 4)]
+
+# The Hero's Hall's model by the hero living in it (gdext `hero`, data/heroes.json ids; docs/STYL-BUDOWLI.md ch. 77):
+# his statue on the pedestal; none yet, or one we have no statue for, the hall waiting with its tripod.
+const HERO_STATUES := ["hercules", "achilles", "odysseus", "jason", "theseus", "perseus", "atalanta", "bellerophon"]
+
+static func heros_hall_model(hero: String) -> String:
+	return "heros_hall_" + hero if hero in HERO_STATUES else "heros_hall"
+
+# The commemorative monument's story by what it was earned for (gdext `monument`, data/monuments.json ids; save v52;
+# docs/STYL-BUDOWLI.md ch. 75). A monument from an older save has none: its story by its id, as before.
+const MONUMENT_STORY := {"population": "sphere", "happiness": "exedra", "scholar": "lyre", "athlete": "column",
+	"victory": "trophy", "conquest": "statue", "colony": "prow", "diplomacy": "herald", "god_statue": "statue",
+	"hero": "statue", "games_host": "rotunda"}
 
 static func building_story(type: String, id: int) -> String:
 	var stories: Array = BUILDING_STORIES.get(type, [])
@@ -1444,11 +1536,22 @@ func _model_name(type: String, house_level: int, id: int = 0, bull := false, hou
 		return "cattle_bull"
 	if type == "hippodrome":  # a piece of the track by its neighbours (hippodrome_pieces)
 		return "hippodrome_" + str(_hippodrome_pick(id)[0])
+	if type in FORTS:  # a wall's piece by its neighbours; a tower of the city's culture; a story by a run of walls
+		var at := Vector2i(int(house["x"]), int(house["y"])) if house.has("x") else fort_at(id)
+		var fort := fort_model(type, id, wall_pick(_wall_near(at))[0] if type == "wall" else "", atlantean_city)
+		return fort if _model(fort) != null else type
 	if type in CROSSINGS:  # one model per length (tools/blender/bo_crossing.py)
 		for c in crossing_tiles.values():
 			if c[0] == id:
 				return "%s_%d" % [type, c[2]]
 		return type + "_1"
+	if type == "heros_hall":  # the statue of the hero living in it, a tripod while it waits for one (gdext `hero`, ch. 77)
+		var hall := heros_hall_model(String(house.get("hero", "")))
+		return hall if _model(hall) != null else type
+	if type == "commemorative_monument" and MONUMENT_STORY.has(String(house.get("monument", ""))):
+		var mon: String = type + "_" + MONUMENT_STORY[String(house["monument"])]
+		if _model(mon) != null:
+			return mon
 	if type != "common_housing":
 		var story := building_story(type, id)
 		return type + "_" + story if story != "" and _model(type + "_" + story) != null else type
@@ -1489,6 +1592,9 @@ func _apply_lod() -> void:
 		var node: Node3D = building_nodes[id]
 		if node.has_meta("model"):
 			(node.get_node("Model") as MeshInstance3D).mesh = _view_mesh(node.get_meta("model"))
+		for c in node.get_children():  # a boulevard's or an avenue's pieces
+			if c.has_meta("piece_model"):
+				(c as MeshInstance3D).mesh = _view_mesh(c.get_meta("piece_model"))
 	for i in roadblock_nodes:
 		var mi: MeshInstance3D = roadblock_nodes[i]
 		mi.mesh = _view_mesh(mi.get_meta("model"))
@@ -1519,6 +1625,8 @@ func _building_material() -> ShaderMaterial:
 func _set_look(mi: MeshInstance3D, b: Dictionary) -> void:
 	var days: float = b.get("age_days", 0)
 	mi.set_instance_shader_parameter("build", clampf(days / BUILD_VISUAL_DAYS, 0.0, 1.0))
+	if b.has("sanctuary_loads_total"):  # a sanctuary: its building phase from the loads built in (sanctuary_build)
+		mi.set_instance_shader_parameter("build", sanctuary_build(b))
 	mi.set_instance_shader_parameter("age", clampf(days / AGE_FULL_DAYS, 0.0, 1.0))
 	var risk: float = b.get("damage_risk", 0) / 960.0  # of the threshold (data/risks.json)
 	mi.set_instance_shader_parameter("damage", 3.0 if risk >= 0.9 else (2.0 if risk >= 0.7 else (1.0 if risk >= 0.4 else 0.0)))
@@ -1660,6 +1768,11 @@ static func store_slots(loads: Dictionary, order: Array = FOOD_ORDER) -> Vector4
 func _update_looks() -> void:
 	for b in sim.get_buildings():
 		var node: Node3D = building_nodes.get(b["id"])
+		if node != null and (b["type"] in STREET_STORIES or b["type"] == "column"):  # a street's pieces, a column's arches
+			# age with it
+			for c in node.get_children():
+				if c.has_meta("piece_model"):
+					_set_look(c, b)
 		if node == null or not node.has_meta("model"):
 			continue
 		var mi: MeshInstance3D = node.get_node("Model")
@@ -1772,6 +1885,134 @@ func _redraw_track_at(x: int, y: int) -> bool:
 	if id == 0 or not building_nodes.has(id):
 		return false
 	return building_nodes[id].get_meta("placed", {}).get("building_type", "") == "hippodrome"
+
+# The city's fortifications (tools/blender/bo_walls.py, docs/STYL-BUDOWLI.md ch. 69; Z:145-147, L-117). A wall is a
+# 2 x 2 m piece on one tile, picked by which of its four neighbours hold a wall, tower or gatehouse (they join it edge
+# to edge). A model's own layout (bo_walls.PIECES): "post" none, "end" west, "straight" west and east, "corner" south
+# and west, "tee" east, south and west, "cross" all four; a turn by k quarters (CCW from above, as _place_model)
+# takes the model's direction d (0 N, 1 E, 2 S, 3 W) to d - k. `near` the four directions' flags, N E S W.
+# Returns [piece, turn].
+const FORTS := ["wall", "tower", "gatehouse"]
+const WALL_PIECES := {"post": [], "end": [3], "straight": [1, 3], "corner": [2, 3], "tee": [1, 2, 3], "cross": [0, 1, 2, 3]}
+const WALL_DIRS := [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)]
+const FORT_STORIES := ["new", "patched", "ivy"]
+
+static func wall_pick(near: Array) -> Array:
+	var n := 0
+	for d in 4:
+		n += 1 if near[d] else 0
+	for piece in WALL_PIECES:
+		var dirs: Array = WALL_PIECES[piece]
+		if dirs.size() != n:
+			continue
+		for k in 4:
+			var ok := true
+			for d in dirs:
+				ok = ok and near[(d - k + 4) % 4]
+			if ok:
+				return [piece, k]
+	return ["post", 0]
+
+# A wall's story by a run of six (ids follow the drag, so a stretch keeps its look); a tower's and a gate's by its id.
+# Atlantis's towers and gates have their own models (blue-grey stone, turquoise roofs, orichalc; the tower's fire
+# siphons, P:18).
+static func fort_model(type: String, id: int, piece: String, atlantean: bool) -> String:
+	var story: String = FORT_STORIES[(_house_bits(floori(id / 6.0) if type == "wall" else id) >> 5) % FORT_STORIES.size()]
+	if type == "wall":
+		return "wall_%s_%s" % [piece, story]
+	if atlantean:  # a tower or a gate of Atlantis
+		return type + "_atlantean_" + story
+	return type + "_" + story
+
+# The gatehouse is built 5 x 3 with its road north-south through its middle (core fortifications.cpp place_gatehouse,
+# rotation 0/2); turned 3 x 5 its road runs west-east, the model a quarter turn.
+static func gate_turn(rotation: int) -> int:
+	return rotation % 2
+
+func _wall_near(at: Vector2i) -> Array:
+	var near: Array = []
+	for d in WALL_DIRS:
+		near.append(fort_tiles.has(at + d))
+	return near
+
+func fort_at(id: int) -> Vector2i:
+	for at in fort_tiles:
+		if fort_tiles[at] == id:
+			return at
+	return Vector2i(-99, -99)
+
+# A wall, tower or gate came or went: its tiles leave the map of forts (`gone`) and the walls beside them are noted.
+func _fort_changed(e: Dictionary, dirty: Dictionary, gone := false) -> void:
+	for y in range(e["y"] - 1, e["y"] + e["height"] + 1):
+		for x in range(e["x"] - 1, e["x"] + e["width"] + 1):
+			dirty[Vector2i(x, y)] = true
+	if gone:
+		for y in range(e["y"], e["y"] + e["height"]):
+			for x in range(e["x"], e["x"] + e["width"]):
+				if fort_tiles.get(Vector2i(x, y), -1) == int(e["id"]):
+					fort_tiles.erase(Vector2i(x, y))
+
+# The arch joining two columns side by side (Z:154; tools/blender/bo_aesthetics.py build_arch, STYL-BUDOWLI ch. 76):
+# one model from the west column's middle to the east one's, turned a quarter for a pair north and south.
+const ARCH_MODEL := "column_arch"
+
+# Every pair of neighbouring columns: [the west (or north) one's tile, 0 east or 1 south], from {tile: id}.
+static func arch_pairs(columns: Dictionary) -> Array:
+	var out := []
+	for at in columns:
+		for d in 2:
+			if columns.has(at + (Vector2i(1, 0) if d == 0 else Vector2i(0, 1))):
+				out.append([at, d])
+	return out
+
+# The arch's place from its west (north) column's tile: its model runs along x from that tile's middle, so a pair
+# north and south turns it a quarter clockwise seen from above (x to +z) about that middle.
+static func arch_transform(at: Vector2i, d: int) -> Transform3D:
+	var basis := Basis(Vector3.UP, -PI / 2.0 if d == 1 else 0.0)
+	return Transform3D(basis, Vector3(at.x + 0.5, 0, at.y + 0.5) - basis * Vector3(0.5, 0, 0.5))
+
+# The arches set again: each hangs on its west (north) column's node, so it goes with that column; the other
+# column's going is a column event too, which brings us here.
+func _redraw_arches() -> void:
+	if _model(ARCH_MODEL) == null:
+		return
+	var columns := {}
+	for id in building_nodes:
+		var node: Node3D = building_nodes[id]
+		for c in node.get_children():
+			if c.has_meta("arch_with"):
+				node.remove_child(c)
+				c.queue_free()
+		var e: Dictionary = node.get_meta("placed", {})
+		if e.get("building_type", "") == "column":
+			columns[Vector2i(int(e["x"]), int(e["y"]))] = id
+	for p in arch_pairs(columns):
+		var other: Vector2i = p[0] + (Vector2i(1, 0) if p[1] == 0 else Vector2i(0, 1))
+		var am := MeshInstance3D.new()
+		am.mesh = _view_mesh(ARCH_MODEL)
+		am.material_override = _model_material(ARCH_MODEL)
+		am.transform = arch_transform(p[0], p[1])
+		am.set_meta("piece_model", ARCH_MODEL)  # its far view swapped and its look set as a street's pieces
+		am.set_meta("arch_with", columns[other])
+		building_nodes[columns[p[0]]].add_child(am)
+		_set_look(am, {"age_days": building_nodes[columns[p[0]]].get_meta("placed", {}).get("age_days", 0), "type": "column"})
+
+# The walls on the noted tiles drawn again with their new pieces.
+func _redraw_walls(tiles: Dictionary) -> void:
+	var ids := {}
+	for at in tiles:
+		var id: int = fort_tiles.get(at, -1)
+		if id >= 0 and building_nodes.has(id) and building_nodes[id].get_meta("placed", {}).get("building_type", "") == "wall":
+			ids[id] = true
+	for id in ids:
+		var e: Dictionary = building_nodes[id].get_meta("placed", {})
+		if building_nodes[id].get_meta("model", "") == _model_name("wall", 0, id, false, e):
+			if building_nodes[id].has_node("Model"):
+				_place_model(building_nodes[id].get_node("Model"), e)
+			continue
+		building_nodes[id].queue_free()
+		building_nodes.erase(id)
+		_add_building(e)
 
 # Every stade drawn again: a stade placed or removed changes its neighbours' pieces, a crosswalk its own.
 func _redraw_hippodrome() -> void:

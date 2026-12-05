@@ -1366,8 +1366,16 @@ def woodpile(b, x, y, rng, along_x=True, length=0.9, depth=0.42, height=0.55, st
 
 
 @_on_roof
-def acroteria(b, x, y, w, d, z, rise, overhang, size=0.34):
-    """Palmettes on the gable's apex and its corners (a roof along x, its eaves at z, its apex rise over them)."""
+def acroteria(b, x, y, w, d, z, rise, overhang, size=0.34, along_x=True):
+    """Palmettes on the gable's apex and its corners (a roof along x, its eaves at z, its apex rise over them;
+    `along_x` False: a roof along y, its gables north and south)."""
+    if not along_x:
+        for gy in (y - overhang, y + d + overhang):
+            out = -1 if gy < y else 1
+            palmette(b, (x + w / 2, gy + out * 0.02, z + rise + 0.06), True, out, size)
+            for gx in (x - overhang, x + w + overhang):
+                palmette(b, (gx, gy + out * 0.02, z + 0.02), True, out, size * 0.6)
+        return
     for gx in (x - overhang, x + w + overhang):
         out = -1 if gx < x else 1
         palmette(b, (gx + out * 0.02, y + d / 2, z + rise + 0.06), False, out, size)

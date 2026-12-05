@@ -54,4 +54,25 @@ bool read_placed_days(ByteReader& r, CityState& c) {
     return true;
 }
 
+// Since v52: the achievement each building was earned for ("" but for commemorative monuments), in id order.
+void write_monument_kinds(ByteWriter& w, const CityState& c) {
+    w.u32(static_cast<std::uint32_t>(c.buildings.items.size()));
+    for (const auto& [id, b] : c.buildings.items) {
+        w.str(b.monument);
+    }
+}
+
+bool read_monument_kinds(ByteReader& r, CityState& c) {
+    std::uint32_t n = 0;
+    if (!r.u32(n) || n != c.buildings.items.size()) {
+        return false;
+    }
+    for (auto& [id, b] : c.buildings.items) {
+        if (!r.str(b.monument)) {
+            return false;
+        }
+    }
+    return true;
+}
+
 }  // namespace bo::core

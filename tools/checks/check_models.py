@@ -68,6 +68,10 @@ def footprint(root, building, entry=None):
     if building == "horse_ranch_enclosure":  # the ranch's 3x3 enclosure, its own model (tools/blender/bo_ranch.py)
         return 3, 3
     stats = {o["id"]: o for o in json.loads((root / "data" / "building_stats.json").read_text())}
+    if stats[building]["size"].endswith("xn r"):  # boulevard, avenue: one model an ornament tile (bo_aesthetics.py)
+        return 1, 1
+    if stats[building]["size"] == "1xn":  # the wall: one model a tile (tools/blender/bo_walls.py)
+        return 1, 1
     if stats[building]["size"] == "m":  # sheep, goats: one meadow tile (tools/blender/bo_asset.footprint)
         return 1, 1
     w, h = re.match(r"\s*(\d+)\s*x\s*(\d+)", stats[building]["size"].replace("×", "x")).groups()
@@ -140,6 +144,8 @@ def main():
         if "building" not in entry:
             continue
         w, h = footprint(root, entry["building"], entry)
+        if name.startswith("column_arch"):  # the arch between two columns (STYL-BUDOWLI ch. 76): over two plots
+            w, h = 2, 1
         acc = g["accessors"][attrs["POSITION"]]
         lo, hi = acc["min"], acc["max"]
         north, down = WATER_SIDE.get(entry["building"], (0.0, 0.0))

@@ -235,6 +235,10 @@ def footprint(building_id):
     if building_id == "horse_ranch_enclosure":  # the ranch's 3x3 enclosure, its own model (bo_ranch.py)
         return 3, 3
     stats = {o["id"]: o for o in json.loads((REPO / "data" / "building_stats.json").read_text())}
+    if stats[building_id]["size"].endswith("xn r"):  # boulevard, avenue: one model an ornament tile (bo_aesthetics.py)
+        return 1, 1
+    if stats[building_id]["size"] == "1xn":  # the wall: one model a tile, laid one by one (bo_walls.py)
+        return 1, 1
     if stats[building_id]["size"] == "m":  # sheep, goats: on one meadow tile (city.h AnimalState: no tiles of their own)
         return 1, 1
     import re
@@ -967,18 +971,19 @@ class Builder:
         self._tag(faces, part, stage, False, False, anim, pivot, tint)
         return faces
 
-    def scaffold(self, margin=0.06, height=None):
+    def scaffold(self, margin=0.06, height=None, area=None):
         first = self.mark()
-        self._scaffold(margin, height)
+        self._scaffold(margin, height, area)
         self.roof_span(first)  # no roof of its own: skipped against every roof  # it stands only while the building goes up: it may pass where the roof will be
 
-    def _scaffold(self, margin=0.06, height=None):
+    def _scaffold(self, margin=0.06, height=None, area=None):
         """The scaffold while the building goes up (owner, 2026-11-28: a real one): standards at the corners and
         the middle of each side, ledgers round it every metre, a diagonal brace on each side, boards to stand on
-        at each lift and a ladder at the front. Shown only until the building is done (the scaffold mask)."""
+        at each lift and a ladder at the front. Shown only until the building is done (the scaffold mask). `area`
+        (x0, y0, x1, y1 in tiles) puts it round one part of the plot only (a sanctuary's temple), else round the plot."""
         top = height if height is not None else 2.4 * M
-        lo_x, hi_x, lo_y, hi_y = 0.03, self.width - 0.03, 0.03, self.height - 0.03
-        mx, my = self.width / 2, self.height / 2
+        lo_x, lo_y, hi_x, hi_y = area if area else (0.03, 0.03, self.width - 0.03, self.height - 0.03)
+        mx, my = (lo_x + hi_x) / 2, (lo_y + hi_y) / 2
         for px in (lo_x, mx, hi_x):
             for py in (lo_y, my, hi_y):
                 if px == mx and py == my:
@@ -1004,7 +1009,7 @@ class Builder:
             self.log((lo_x, py, 0.02), (mx, py, brace_top), 0.01, sides=5, stage=SCAFFOLD, tint=0.4)
         for px in (lo_x, hi_x):
             self.log((px, lo_y, 0.02), (px, my, brace_top), 0.01, sides=5, stage=SCAFFOLD, tint=0.4)
-        lx = self.width * 0.72  # the ladder up the front
+        lx = lo_x + (hi_x - lo_x) * 0.72  # the ladder up the front
         for side in (-0.06, 0.06):
             self.log((lx + side, hi_y + 0.0, 0.0), (lx + side, hi_y - 0.04, min(top, 2 * lift) + 0.2), 0.008, sides=5,
                      stage=SCAFFOLD, tint=0.7)

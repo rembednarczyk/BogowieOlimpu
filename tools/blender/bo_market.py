@@ -732,12 +732,13 @@ def _shield(b, base, axis, tint, deco=True):
                     ax, 0.002, "metal_paint", stage=0.96, tint=0.5)
 
 
-def _helmet(b, x, y, z, tint, axis=None, crest="cloth"):
+def _helmet(b, x, y, z, tint, axis=None, crest="cloth", lining="hide"):
     """A bronze helmet. Lying (`axis`): a plain shell. Standing: a Corinthian helmet, the hoplite's (owner
     2026-11-30: "popraw hoplickie hełmy"), facing the road (+y): a domed crown with a raised brow ridge; below it
     the face guard, beaten in one with the crown, open only at the eyes, either side of the long nose guard, and
     in a slit down between the cheek pieces; the cheeks drawn in to the chin, the neck guard flaring at the back;
-    a dark leather lining inside, so the openings read; a tall crest of horsehair on a stilt, front to back."""
+    a dark leather lining inside, so the openings read (`lining`: a statue's helmet is bronze through); a tall crest
+    of horsehair on a stilt, front to back."""
     prof = [(0.11, 0.0), (0.12, 0.08), (0.08, 0.16), (0.01, 0.2)]
     if axis is not None:
         K.revolve(b, (x, y, z), axis, prof, "bronze", sides=12 if b.detail else 6, stage=0.95, tint=tint)
@@ -752,7 +753,7 @@ def _helmet(b, x, y, z, tint, axis=None, crest="cloth"):
                                         (t(0.0), t(0.1))], "bronze", sides=20, stage=0.95, tint=tint, shape=elong)
         b.lathe(t(x), t(y), t(z + hb - 0.008), [(t(0.108), 0), (t(0.113), t(0.008)), (t(0.108), t(0.016))], "bronze",
                 sides=20, stage=0.95, tint=tint - 0.12, shape=elong)  # the brow ridge
-        b.lathe(t(x), t(y), t(z + 0.004), [(t(0.088), 0), (t(0.09), t(hb + 0.05)), (t(0.0), t(hb + 0.08))], "hide",
+        b.lathe(t(x), t(y), t(z + 0.004), [(t(0.088), 0), (t(0.09), t(hb + 0.05)), (t(0.0), t(hb + 0.08))], lining,
                 sides=12, stage=0.95, tint=0.15, shape=elong)  # the lining, dark through the openings
         bands = (0.0, 0.045, 0.085, 0.122, hb)
         n = 20

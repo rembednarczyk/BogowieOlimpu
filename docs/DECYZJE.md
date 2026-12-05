@@ -771,3 +771,67 @@ Właściciel: „Tak, ma iść dym, jaśniejszy”, „Delfinią”, „Popraw b
 ### 2026-12-05: Łaźnie, piec połączony z budowlą, ogień, muszla
 
 Właściciel: „Muszla od tyłu jest przezroczysta, popraw”, „Piecyk stoi całkowicie obok budowli i po prostu pali drewno - jaki jest zamysł? Powinien być połączony z budowlą?”, „Popraw ognie w piecu jeśli zostaje bo narazie to jedna warstewka ognistych języków”. Piec zostaje jako praefurnium dosunięte do stopni: kanał pod posadzkę (ogrzewanie podłogi), kocioł z brązu na piecu i rura do sali (ciepła woda). Ogień: żar, trzy polana i trzy rzędy migoczących płomieni. Muszla ma grubość i tylną ściankę. STYL-BUDOWLI rozdz. 68 pkt 5 i 8.
+
+### 2026-12-05: Mur, wieża, brama
+
+Właściciel: „PR i merge. Następnie kolejny budynek”, wybór „Mur, wieża, brama (Rekomendacja)”. Mur z sześciu kawałków na płytkę 2 × 2 m (słupek, koniec, prosty, narożnik, trójnik, krzyż) w trzech historiach; gra dobiera kawałek i obrót po sąsiadach (mur, wieża, brama) i przerysowuje sąsiednie mury po każdej zmianie (`boot.gd` `wall_pick`, `_redraw_walls`). Wieża w dwóch wersjach według kultury miasta (Atlantyda: turkusowy dach i syfony ognia z orichalku). Brama z dwiema wieżami i przejazdem pod łukiem, obrót według orientacji (`gate_turn`). Historia muru według bloku sześciu kolejnych id, żeby odcinek ciągnięty jednym ruchem miał jeden wygląd [ZAŁOŻENIE]. `_restore_buildings` przekazuje teraz `rotation` (brama po wczytaniu zapisu). Mechanika bez zmian (`tools/blender/bo_walls.py`, STYL-BUDOWLI rozdz. 69).
+
+### 2026-12-05: Brama Atlantydy
+
+Właściciel: „Chyba brakuje jeszcze bramy z Atlantydy?”. Brama ma teraz wersję Atlantydy jak wieża (`gatehouse_atlantean_<historia>`): niebiesko-szare ciosy, pas z orichalku, turkusowe dachy z antefiksami, łuk z klinów marmurowych i turkusowych ze zwornikiem z orichalku (wzorzec mostu Atlantydy), skrzydła okute orichalkiem. Gra wybiera ją według kultury miasta (`fort_model`). Mechanika bez zmian (STYL-BUDOWLI rozdz. 69 pkt 5a).
+
+### 2026-12-05: Wejście na mury
+
+Właściciel: „Którędy wchodzi się na mury?”, potem „Robimy 1 i 2”. Wieża ma drzwi na parterze od południa modelu i gra obraca ją drzwiami do najbliższej drogi (`DOOR_TO_ROAD`); na każdym boku drzwi na chodnik muru. Wieża urosła do 8 m (pas między kondygnacjami na 6 m, nad drzwiami na chodnik). Brama ma drzwi z przejazdu do obu wież i drzwi na chodnik nad przejazdem i na dochodzące mury. Schodów przy murze nie ma: na mur wchodzi się z wież i bram, jak wartownicy w mechanice (Z:146). Patrol po murach w rdzeniu to luka L-136 (patrol po murach), poza tą zmianą (STYL-BUDOWLI rozdz. 69 pkt 3a).
+
+### 2026-12-05: Ozdoby greckie, partia 1
+
+Właściciel: „Ok teraz budynki ozdobne”. Pierwsza partia: siedem ozdób greckich bez modeli (kolumna, park, ławka, ogród kwiatowy, altana, labirynt, staw z rybami) w nowym module `tools/blender/bo_aesthetics.py`, każda w trzech historiach z widokiem z daleka, bez ruiny i bez pętli pracy (STYL-BUDOWLI rozdz. 70). Kolumna dostaje trzy porządki jako historie (dorycka z sową, jońska z urną, koryncka ze złoconą szyszką), zgodnie z `docs/ASSETY.md` („3 porządki kolumn”). Altana ma pergolę z rośliną zamiast dachu (rozdz. 2: ozdoby bez dachu). Woda stawu porusza się bez pracowników (`ALWAYS_WORKING`). Następne partie: aleja i bulwar (kafelki ozdobne między drogą), pomnik pamiątkowy, ozdoby Atlantydy.
+
+### 2026-12-05: Ozdoby Atlantydy, partia 2
+
+Druga partia: rzeźba delfinów, planetarium, źródło, ogród topiarny, krąg kamienny (STYL-BUDOWLI rozdz. 74); wszystkie ozdoby Atlantydy mają modele. Planetarium obraca gwiazdy w pętli, gdy miasto żyje (jak woda w ozdobach, `ALWAYS_WORKING`); rozdz. 15 pkt 1 zabrania pętli pracy, a ozdoba nie pracuje, więc ruch traktujemy jak płynącą wodę. Delfin z łaźni dostał rozmiar, materiał i opcję bez pudełka, łaźnie bez zmian bajtowo.
+
+### 2026-12-05: Ozdoby Atlantydy, partia 1
+
+Właściciel: „Tak robimy ozdoby Atlantydy”. Jedenaście ozdób (łaźnie już są) w dwóch partiach jak greckie; pierwsza: poidełko, niski i wysoki obelisk, park wodny, ogród z muszli, zegar słoneczny (STYL-BUDOWLI rozdz. 73, moduł `tools/blender/bo_atlantis_ae.py`). Każda ozdoba ma trzy historie (rozdz. 5), także park wodny, choć `docs/ASSETY.md` notuje w referencji 8 wariantów obrazu: wariant to wygląd, mechanika bez zmian, a trzy historie trzymają tę samą zasadę co reszta budynków. Woda w poidełku i parku wodnym płynie, gdy miasto żyje (`ALWAYS_WORKING`).
+
+### 2026-12-05: Aleja, bulwar, pomnik pamiątkowy
+
+Właściciel: „Tak kontynuuj partię”. Bulwar i aleja dostają model jednego pola ozdoby z chodnikiem od strony drogi; gra obraca każde pole do pola drogi i przeplata dwa wzory wzdłuż drogi (bulwar: kolumna jońska z czarą i cyprys; aleja: oliwka i rabata), więc ciąg bulwarów tworzy kolumnadę wzdłuż ulicy (STYL-BUDOWLI rozdz. 8 pkt 6, rozdz. 71). Wzór wynika z położenia, nie z id, żeby rytm nie rwał się między kolejnymi budynkami. Pomnik pamiątkowy w trzech historiach na wspólnej marmurowej platformie (rozdz. 72); kolumna z trójnogiem ma wysokość z referencji (ok. 8 m).
+
+### 2026-12-05: Pomnik pamiątkowy, kolejne sześć historii
+
+Właściciel: „Ok następny budynek”. Pomnik pamiątkowy ma teraz 9 historii (`docs/ASSETY.md`: 9 pomników): do posągu, kolumny z trójnogiem i tropajonu doszły kula na cokole, lira, marmurowy okręt z założycielem kolonii, laska herolda, eksedra wokół posągu dobroczyńcy i okrągły pomnik chorega z trójnogiem (STYL-BUDOWLI rozdz. 75, `tools/blender/bo_monuments.py`). Każda nawiązuje do osiągnięcia z `data/monuments.json`, ale gra wybiera historię po id budynku, bo rdzeń nie zapisuje, za co pomnik przyznano. Powiązanie historii z osiągnięciem to pytanie 27 w `11-OTWARTE-PYTANIA.md`. Trzy wcześniejsze modele po ponownym eksporcie są identyczne bajt w bajt.
+
+### 2026-12-05: Model pomnika pamiątkowego według osiągnięcia (zapis v52)
+
+Właściciel przyjął rekomendację z pytania 27: „zapisać rodzaj pomnika w budynku i dobierać model według niego”. Rdzeń zapisuje przy postawieniu pomnika, za co go przyznano (`Building::monument`, id z `data/monuments.json`; pierwszy zdobyty rodzaj, jak dotąd zużywany przy budowie), w osobnym bloku zapisu v52 po bloku dni postawienia; gdext podaje go w `get_buildings` i w zdarzeniu postawienia (`monument`); `boot.gd` dobiera historię według `MONUMENT_STORY` (STYL-BUDOWLI rozdz. 75), a pomnik bez rodzaju (zapis sprzed v52) według id. Rozgrywka bez zmian; złote hashe zmienione ręcznie (reguła: format zapisu v52, rodzaj pomnika dla jego modelu). Testy: rodzaj przeżywa zapis, zapis v51 wczytuje się bez rodzaju, migracja starszych zapisów przez v51, bramka demo liczy tylko pomniki ze znanym rodzajem, gra dobiera model kolonii, igrzysk i pomnika bez rodzaju. Zmiana symulacji poszła na gałęzi sesji `claude/determined-edison-oq8ewa`, bo środowisko pozwala wypychać tylko na nią.
+
+### 2026-12-05: Łuk łączący kolumny jako oprawa
+
+Właściciel: „Ok następny budynek”. Kolumny obok siebie łączą się łukiem (Z:154). Rdzeń nie ma łuku jako budynku i go nie potrzebuje (łuk nie zmienia atrakcyjności ani mapy), więc łuk jest oprawą gry: osobny model `column_arch` na dwa pola, stawiany przez `boot.gd` między każdą parą kolumn na sąsiednich polach, obrócony dla pary północ-południe (STYL-BUDOWLI rozdz. 76). Model łuku ma działkę 2 × 1 (wyjątek w `models.py`), bo przycinanie do działki kolumny ucinało jego połowę.
+
+### 2026-12-05: Dom herosa, posąg według herosa w sali
+
+Właściciel: „Ok następny budynek”. Wybrany dom herosa (`heros_hall`), jedyny brakujący budynek zakładki mitologii poza sanktuariami. W referencji każdy heros ma własny obraz sali, a rdzeń wie, który heros mieszka w której sali (`HeroState::hall`, już w zapisie), więc model wybieramy według herosa: gdext podaje `hero` w `get_buildings`, `boot.gd` `heros_hall_model` stawia `heros_hall_<heros>` (posąg z atrybutami) albo `heros_hall` (sala czekająca z trójnogiem). Bez zmiany formatu zapisu. Wariant atlantydzki odłożony (sala ta sama w obu kulturach), STYL-BUDOWLI rozdz. 77.
+
+### 2026-12-05: Sanktuaria jako jeden model w fazach budowy, pierwszy Gaj Dionizosa
+
+Właściciel: „Ok następny budynek”. Z budynków bez modelu zostały sanktuaria i piramidy (kładka to kawałek toru hipodromu, opuszczona rezydencja to opuszczony dom elity; oba już mają modele). Sanktuarium jest jednym modelem na całą działkę, a jego budowę gra pokazuje fazą budowy z udziału wbudowanych ładunków (`boot.gd` `sanctuary_build`), nie z wieku: fundament, posadzka i stopnie od razu (Z:116), potem mury, kolumny, dach, posągi; rusztowanie do ukończenia. Zestaw części w `tools/blender/bo_sanctuary.py` służy następnym bogom. Pierwszy najmniejszy, Gaj Dionizosa (10 × 6), STYL-BUDOWLI rozdz. 78.
+
+### 2026-12-05: Schronienie Hermesa; rusztowanie sanktuarium tylko wokół świątyni
+
+Właściciel: „Lecimy dalej”. Drugie sanktuarium według wielkości, Schronienie Hermesa (12 × 6), z tego samego zestawu (`bo_sanctuary.py`, świątynia przesunięta parametrem `dx`). Kolos to istniejący latający Hermes (`bo_hermes.py`) w skali 1,8. Rusztowanie sanktuariów stoi tylko wokół świątyni (nowy parametr `area` w `Builder.scaffold`), bo na całej działce 20 × 12 m wyglądało jak płot (rekomendacja z raportu Gaju Dionizosa). STYL-BUDOWLI rozdz. 78 pkt 8-9.
+
+### 2026-12-05: Sanktuarium Aresa
+
+Właściciel: „Ok kolejny budynek”. Następne według wielkości: Ares i Hefajstos (oba 13 × 8); najpierw Ares. Działka głębsza (16 m), więc zestaw dostał parametr `dy` (przesunięcie na południe); dawne sanktuaria bez zmian. Zaprzęg z brązu powstał z koni i rydwanu ranczo; rydwan odlany w brązie zmianą materiału po zbudowaniu (`_cast`), dyszel biegnie między końmi; jarzma na kłębach nie ma (wymagałoby osobnej uprzęży). STYL-BUDOWLI rozdz. 78 pkt 11.
+
+### 2026-12-05: Sanktuarium Afrodyty; hermy bez zmian
+
+Właściciel: „Hermy zostają jak są, robimy Afrodytę”. Trzecie sanktuarium według wielkości, sanktuarium Afrodyty (14 × 6), z tego samego zestawu (`bo_sanctuary.py`, `dx` = 4 m). Atrybuty z wiedzy powszechnej: róże i mirt, gołębie, muszla, lustro, jabłko. Z lewej ogród różany ze źródełkiem dla gołębi, z prawej basen w kształcie muszli, kolos z brązu ze złoconym jabłkiem, sześć postaci (6 rzeźb z danych, Z:122) z lustrami. Rusztowania na świątyni i kolosie. Nazwa w grze neutralna („sanktuarium Afrodyty”, `game/i18n/buildings.csv`). STYL-BUDOWLI rozdz. 78 pkt 10.
+
+### 2026-12-05: Katalog budynków w częściach
+
+Właściciel: „przebuduj plik podgląd budynków” (wybór: jeden katalog z menu wszystkich budynków po kategoriach), potem: „Co do katalogu - dodaj kolejny jeśli poprzedni już się wypełnił”. Katalog to artefakt: każdy budynek w jednym wariancie (dom zwykły osobno na każdy poziom), z bliska, z daleka, ruina z upadkiem, suwaki stanu jak w grze. Część 1: https://claude.ai/artifact/Dj98S7LG2LBrrg1nTsBMG2, 105 budynków, 402 pliki, 233 MB. Jedna wersja artefaktu mieści 256 MB i 511 plików. Generator `tools/catalog/build_catalog.py` dokłada nowe budynki do ostatniej części do 240 MB i 500 plików, potem zakłada następną; części linkują do siebie (`tools/catalog/parts.json`, BUILD.md). Starsze przeglądarki warsztatów zostają bez zmian.

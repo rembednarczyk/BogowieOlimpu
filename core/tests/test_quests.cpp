@@ -94,6 +94,30 @@ TEST_CASE("commemorative monuments are earned, never bought; each earned one can
     CHECK(rejection(sim) == "build.no_monument_earned");
 }
 
+TEST_CASE("a commemorative monument records what it was earned for, through a save; a v51 save loads with none (v52)") {
+    auto sim = town();
+    sim.mutable_state().scenario.monuments["colony"] = 1;
+    sim.issue(PlaceBuilding{"commemorative_monument", 10, 10});
+    sim.step(1);
+    REQUIRE(rejection(sim).empty());
+    const auto id = sim.state().city.map.at({10, 10}).building;
+    CHECK(sim.state().city.buildings.items.at(id).monument == "colony");  // its model by it (STYL-BUDOWLI ch. 75)
+    for (const auto& [bid, b] : sim.state().city.buildings.items) {
+        CHECK((bid == id || b.monument.empty()));
+    }
+    std::string error;
+    auto loaded = Simulation::load(bo::test::catalog_isolated(), sim.save(), error);
+    REQUIRE(loaded.has_value());
+    CHECK(loaded->state().city.buildings.items.at(id).monument == "colony");
+    auto v51 = sim.save();  // the v52 block at the end: a count and a string (u32 length) per building
+    const auto n = sim.state().city.buildings.items.size();
+    v51.resize(v51.size() - 4 - 4 * n - std::string("colony").size());
+    v51[4] = 51;
+    auto old = Simulation::load(bo::test::catalog_isolated(), v51, error);
+    REQUIRE(old.has_value());
+    CHECK(old->state().city.buildings.items.at(id).monument.empty());
+}
+
 TEST_CASE("monuments by milestone (Z:155-156, L-092): population thresholds once each, happiness once") {
     std::vector<std::string> rows(10, std::string(20, '.'));
     rows[4] = std::string(20, '=');

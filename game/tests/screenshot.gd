@@ -66,7 +66,7 @@ func _init() -> void:
 # The showcases of models stand on the demo's far shore (tools/make_demo.py: rows 60-99 south of the strait, open
 # meadow), off the city and off the water (owner, 2026-11-29): each view lays them out as before, in rows
 # 28-57, and they are moved this far with the camera; `at=` is given in those same coordinates.
-const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]
+const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78]
 const SHOWCASE_SHIFT := Vector3(8, 0, 33)  # 8 tiles off the map's west edge
 
 func _process(_delta: float) -> bool:
@@ -555,6 +555,235 @@ func _build_view() -> void:
 		if zoom == 0.0:
 			node.cam_target = Vector3(13.0, 0, 40.0)
 			node.cam.size = 22.0
+			node._place_camera()
+	elif build_view == 68:  # walls, towers, gates (tools/blender/bo_walls.py, docs/STYL-BUDOWLI.md ch. 69): an enclosure of
+		# wall with a gate on its north side, a tower at each northern corner, a stretch two thick in the south; each
+		# wall's piece, turn and story as the game picks them (boot.gd wall_pick, fort_model); below, Atlantis's towers and gate
+		node.ui.visible = false
+		var forts := {}  # tile -> [type, id, size]
+		var fid := [1]  # a lambda captures by value: the count in an array
+		var lay := func(type: String, at: Vector2i, size: Vector2i) -> void:
+			forts[at] = [type, fid[0], size]
+			fid[0] += 1
+		lay.call("gatehouse", Vector2i(6, 0), Vector2i(5, 3))
+		lay.call("tower", Vector2i(0, 1), Vector2i(2, 2))
+		lay.call("tower", Vector2i(15, 1), Vector2i(2, 2))
+		for x in [2, 3, 4, 5, 11, 12, 13, 14]:
+			lay.call("wall", Vector2i(x, 1), Vector2i.ONE)
+		for y in range(3, 9):
+			lay.call("wall", Vector2i(0, y), Vector2i.ONE)
+			lay.call("wall", Vector2i(16, y), Vector2i.ONE)
+		for x in range(1, 16):
+			lay.call("wall", Vector2i(x, 8), Vector2i.ONE)
+		for x in range(5, 10):
+			lay.call("wall", Vector2i(x, 7), Vector2i.ONE)
+		node.fort_tiles.clear()
+		for at in forts:
+			for dy in forts[at][2].y:
+				for dx in forts[at][2].x:
+					node.fort_tiles[at + Vector2i(dx, dy)] = forts[at][1]
+		var place := func(mname: String, look: String, at: Vector2i, size: Vector2i, turn: int) -> void:
+			var fm := MeshInstance3D.new()
+			fm.mesh = node._model(mname)
+			fm.material_override = node._model_material(look)
+			var mw := size.x if turn % 2 == 0 else size.y
+			var mh := size.y if turn % 2 == 0 else size.x
+			var basis := Basis(Vector3.UP, turn * PI / 2.0)
+			var centre := Vector3(1 + at.x + size.x / 2.0, 0, 29 + at.y + size.y / 2.0)
+			fm.transform = Transform3D(basis, centre - basis * Vector3(mw / 2.0, 0, mh / 2.0))
+			node.add_child(fm)
+			node._set_look(fm, {"age_days": 40, "type": look.split("_")[0]})
+		for at in forts:
+			var type: String = forts[at][0]
+			var pick: Array = node.wall_pick(node._wall_near(at)) if type == "wall" else ["", 0]
+			var mname: String = node.fort_model(type, forts[at][1], pick[0], false)
+			place.call(mname, mname, at, forts[at][2], int(pick[1]))
+		for i in 3:
+			var tname: String = "tower_atlantean_" + ["new", "patched", "ivy"][i]
+			place.call(tname, tname, Vector2i(1 + i * 4, 11), Vector2i(2, 2), 0)
+			place.call(tname + "_lod1", tname, Vector2i(1 + i * 4, 14), Vector2i(2, 2), 0)
+		place.call("gatehouse_atlantean_patched", "gatehouse_atlantean_patched", Vector2i(13, 11), Vector2i(5, 3), 0)
+		place.call("gatehouse_atlantean_patched_lod1", "gatehouse_atlantean_patched", Vector2i(13, 15), Vector2i(5, 3), 0)
+		if zoom == 0.0:
+			node.cam_target = Vector3(9.5, 0, 37.0)
+			node.cam.size = 22.0
+			node._place_camera()
+	elif build_view == 69:  # Greek decorations (tools/blender/bo_aesthetics.py, docs/STYL-BUDOWLI.md ch. 70): a row per
+		# building, its three stories and the first one's far view; the pond's water moving
+		node.ui.visible = false
+		var drows := [["column", 1, ["doric", "ionic", "corinthian"]], ["park", 1, ["olive", "cypress", "oleander"]],
+			["bench", 1, ["laurel", "cypress", "pots"]], ["flower_garden", 2, ["urn", "cypress", "well"]],
+			["gazebo", 2, ["vine", "roses", "ivy"]], ["hedge_maze", 3, ["herm", "cypress", "urn"]],
+			["fish_pond", 4, ["lilies", "bridge", "island"]]]
+		var dz := 29.0
+		for r in drows:
+			var size: int = r[1]
+			for i in 4:
+				var story: String = r[2][min(i, 2)]
+				var dname: String = r[0] + "_" + story + ("_lod1" if i == 3 else "")
+				var dm := MeshInstance3D.new()
+				dm.mesh = node._model(dname)
+				dm.material_override = node._model_material(r[0] + "_" + story)
+				dm.position = Vector3(1 + i * (size + 1.0), 0, dz)
+				node.add_child(dm)
+				node._set_look(dm, {"age_days": 40, "type": r[0], "workers": 0})
+			dz += size + 1.0
+		if zoom == 0.0:
+			node.cam_target = Vector3(9.0, 0, 40.0)
+			node.cam.size = 19.0
+			node._place_camera()
+	elif build_view == 70:  # boulevards, avenues, commemorative monuments (tools/blender/bo_aesthetics.py, docs/STYL-BUDOWLI.md
+		# ch. 71-72): a boulevard along a north-south road, an avenue along an east-west road (its pieces and turns as
+		# boot.gd ornament_piece picks them; the road a flat strip), the monument's three stories and their far views
+		node.ui.visible = false
+		var road_mat := StandardMaterial3D.new()
+		road_mat.albedo_color = Color(0.72, 0.66, 0.55)
+		var strip := func(at: Vector2i, size: Vector2i) -> void:
+			var rm := MeshInstance3D.new()
+			var box := BoxMesh.new()
+			box.size = Vector3(size.x, 0.02, size.y)
+			box.material = road_mat
+			rm.mesh = box
+			rm.position = Vector3(at.x + size.x / 2.0, 0.01, at.y + size.y / 2.0)
+			node.add_child(rm)
+		var piece := func(type: String, at: Vector2i, road: Vector2i) -> void:
+			var op: Array = node.ornament_piece(type, at, road)
+			var pm := MeshInstance3D.new()
+			pm.mesh = node._model(op[0])
+			pm.material_override = node._model_material(op[0])
+			var pb := Basis(Vector3.UP, int(op[1]) * PI / 2.0)
+			pm.transform = Transform3D(pb, Vector3(at.x + 0.5, 0, at.y + 0.5) - pb * Vector3(0.5, 0, 0.5))
+			node.add_child(pm)
+			node._set_look(pm, {"age_days": 40, "type": type})
+		strip.call(Vector2i(3, 29), Vector2i(1, 8))
+		for y in range(29, 37):
+			piece.call("boulevard", Vector2i(2, y), Vector2i(3, y))
+			piece.call("boulevard", Vector2i(4, y), Vector2i(3, y))
+		strip.call(Vector2i(6, 31), Vector2i(8, 1))
+		for x in range(6, 14):
+			piece.call("avenue", Vector2i(x, 30), Vector2i(x, 31))
+		for i in 3:
+			var story: String = ["statue", "column", "trophy"][i]
+			for row in 2:
+				var mm := MeshInstance3D.new()
+				mm.mesh = node._model("commemorative_monument_" + story + ["", "_lod1"][row])
+				mm.material_override = node._model_material("commemorative_monument_" + story)
+				mm.position = Vector3(6 + i * 4, 0, 33 + row * 4)
+				node.add_child(mm)
+				node._set_look(mm, {"age_days": 40, "type": "commemorative_monument"})
+		if zoom == 0.0:
+			node.cam_target = Vector3(9.0, 0, 35.0)
+			node.cam.size = 15.0
+			node._place_camera()
+	elif build_view == 73:  # columns joined by arches (docs/STYL-BUDOWLI.md ch. 76): a colonnade east-west of all three orders,
+		# a row north-south off it, a lone column; the arches as boot.gd arch_pairs and arch_transform set them; behind,
+		# the same in the far view
+		node.ui.visible = false
+		var cols := {}
+		for x in range(0, 6):
+			cols[Vector2i(x, 33)] = ["doric", "ionic", "corinthian"][x % 3]
+		for y in range(34, 37):
+			cols[Vector2i(2, y)] = ["ionic", "corinthian", "doric"][y % 3]
+		cols[Vector2i(5, 36)] = "corinthian"
+		for far in 2:
+			var off := Vector2i(8, -4) if far == 1 else Vector2i.ZERO
+			var sfx: String = "_lod1" if far == 1 else ""
+			var shifted := {}
+			for at in cols:
+				shifted[at + off] = cols[at]
+				var cm := MeshInstance3D.new()
+				cm.mesh = node._model("column_" + cols[at] + sfx)
+				cm.material_override = node._model_material("column_" + cols[at])
+				cm.position = Vector3((at + off).x, 0, (at + off).y)
+				node.add_child(cm)
+				node._set_look(cm, {"age_days": 40, "type": "column"})
+			for p in node.arch_pairs(shifted):
+				var am := MeshInstance3D.new()
+				am.mesh = node._model(node.ARCH_MODEL + sfx)
+				am.material_override = node._model_material(node.ARCH_MODEL)
+				am.transform = node.arch_transform(p[0], p[1])
+				node.add_child(am)
+				node._set_look(am, {"age_days": 40, "type": "column"})
+		if zoom == 0.0:
+			node.cam_target = Vector3(6.0, 0, 33.0)
+			node.cam.size = 12.0
+			node._place_camera()
+	elif build_view in [75, 76, 77, 78]:  # a sanctuary (docs/STYL-BUDOWLI.md ch. 78; 75 the Grove of Dionysus, 76 Hermes' Refuge,
+		# 77 Aphrodite's sanctuary, 78 the sanctuary of Ares):
+		# going up with its loads (the foundation, a third, two thirds, all but finished), done, and its far view
+		node.ui.visible = false
+		var sanctuary: String = {75: "sanctuary_dionysus", 76: "sanctuary_hermes", 77: "sanctuary_aphrodite", 78: "sanctuary_ares"}[build_view]
+		var step: int = {75: 11, 76: 13, 77: 15, 78: 14}[build_view]
+		var row: int = 10 if build_view == 78 else 8  # the plot's depth and a gap
+		var phases := [node.SANCTUARY_FOUNDATION, 0.45, 0.75, 0.99, 1.0, 1.0]
+		for i in phases.size():
+			var sm := MeshInstance3D.new()
+			sm.mesh = node._model(sanctuary + ("_lod1" if i == 5 else ""))
+			sm.material_override = node._model_material(sanctuary)
+			sm.position = Vector3((i % 3) * step, 0, 33 - (i / 3) * row)
+			node.add_child(sm)
+			node._set_look(sm, {"age_days": 40, "type": sanctuary})
+			sm.set_instance_shader_parameter("build", phases[i])
+		if zoom == 0.0:
+			node.cam_target = Vector3({75: 16.0, 76: 19.0, 77: 22.0, 78: 21.0}[build_view], 0, 33.0)
+			node.cam.size = {75: 26.0, 76: 30.0, 77: 34.0, 78: 36.0}[build_view]
+			node._place_camera()
+	elif build_view == 74:  # the Hero's Hall (docs/STYL-BUDOWLI.md ch. 77): the waiting hall and the eight heroes' halls in
+		# front, their far views behind
+		node.ui.visible = false
+		var halls: Array = ["heros_hall"]
+		for h in node.HERO_STATUES:
+			halls.append("heros_hall_" + h)
+		for i in halls.size():
+			for row in 2:
+				var hm := MeshInstance3D.new()
+				hm.mesh = node._model(halls[i] + ["", "_lod1"][row])
+				hm.material_override = node._model_material(halls[i])
+				hm.position = Vector3(i * 5, 0, 33 - row * 5)
+				node.add_child(hm)
+				node._set_look(hm, {"age_days": 40, "type": "heros_hall"})
+		if zoom == 0.0:
+			node.cam_target = Vector3(22.0, 0, 33.0)
+			node.cam.size = 26.0
+			node._place_camera()
+	elif build_view == 72:  # the commemorative monument's nine stories (docs/STYL-BUDOWLI.md ch. 72, 75): the detailed
+		# models in the front row, their far views behind
+		node.ui.visible = false
+		var mstories: Array = node.BUILDING_STORIES["commemorative_monument"]
+		for i in mstories.size():
+			for row in 2:
+				var mm := MeshInstance3D.new()
+				mm.mesh = node._model("commemorative_monument_" + mstories[i] + ["", "_lod1"][row])
+				mm.material_override = node._model_material("commemorative_monument_" + mstories[i])
+				mm.position = Vector3(i * 4, 0, 33 - row * 4)
+				node.add_child(mm)
+				node._set_look(mm, {"age_days": 40, "type": "commemorative_monument"})
+		if zoom == 0.0:
+			node.cam_target = Vector3(18.0, 0, 33.0)
+			node.cam.size = 22.0
+			node._place_camera()
+	elif build_view == 71:  # Atlantean decorations (tools/blender/bo_atlantis_ae.py, docs/STYL-BUDOWLI.md ch. 73-74): a row
+		# per building, its three stories and the first one's far view; the water moving where there is some
+		node.ui.visible = false
+		var arows := [["bird_bath", 1], ["short_obelisk", 1], ["tall_obelisk", 1], ["water_park", 2], ["shell_garden", 2],
+			["sundial", 2], ["dolphin_sculpture", 3], ["orrery", 3], ["spring", 3], ["topiary", 3], ["stone_circle", 4]]
+		var az := 29.0
+		for r in arows:
+			var size: int = r[1]
+			var stories: Array = node.BUILDING_STORIES[r[0]]
+			for i in 4:
+				var story: String = stories[min(i, 2)]
+				var aname: String = r[0] + "_" + story + ("_lod1" if i == 3 else "")
+				var am := MeshInstance3D.new()
+				am.mesh = node._model(aname)
+				am.material_override = node._model_material(r[0] + "_" + story)
+				am.position = Vector3(1 + i * (size + 1.0), 0, az)
+				node.add_child(am)
+				node._set_look(am, {"age_days": 40, "type": r[0], "workers": 0})
+			az += size + 1.0
+		if zoom == 0.0:
+			node.cam_target = Vector3(9.0, 0, 44.0)
+			node.cam.size = 26.0
 			node._place_camera()
 	elif build_view == 67:  # baths (tools/blender/bo_baths.py, docs/STYL-BUDOWLI.md ch. 68): the three stories with their
 		# water running, their far views

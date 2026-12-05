@@ -155,12 +155,12 @@ Części ruchome sterowane `working` (kanał A): obserwatorium atlantydzkie obra
 ### Wojskowe i ozdoby
 | Asset | Zawartość |
 |---|---|
-| Mur | elementy łączące się automatycznie (~36 przypadków) |
-| Wieża, brama (2 orientacje), wieża atlantydzka z orichalkiem | |
+| Mur | elementy łączące się automatycznie; zrobione 2026-12-05: 6 kawałków (`wall_<kawałek>_<historia>`: słupek, koniec, prosty, narożnik, trójnik, krzyż) × 3 historie, gra dobiera kawałek i obrót po sąsiadach (`tools/blender/bo_walls.py`, `docs/STYL-BUDOWLI.md` rozdz. 69) |
+| Wieża, brama (2 orientacje), wieża atlantydzka z orichalkiem | zrobione 2026-12-05: `tower_<historia>`, `tower_atlantean_<historia>` (turkusowy dach, syfony ognia z orichalku), `gatehouse_<historia>` (dwie wieże, przejazd pod łukiem, otwarte skrzydła; obrót według orientacji), `gatehouse_atlantean_<historia>` (turkusowe dachy, łuk z marmuru i turkusowego kamienia, zwornik i okucia z orichalku), po 3 historie, rozdz. 69 |
 | Blokada drogi | zrobione 2026-11-29: `roadblock_<historia>` (szlaban, kozły; herma usunięta 2026-11-29), z bliska i z daleka, obrót w poprzek drogi (`docs/STYL-BUDOWLI.md` rozdz. 17) |
 | Sztandary kompanii | drzewce, flagi, zwieńczenia (grecki, atlantydzki) |
-| Ozdoby greckie | park (3 rozmiary), ławka, ogród, altana, labirynt, staw z rybami, 3 porządki kolumn + łuk łączący, aleja i bulwar (zestawy elementów), 9 pomników pamiątkowych |
-| Ozdoby atlantydzkie | 12: park wodny (8 wariantów), poidełko, 2 obeliski, ogród z muszli, zegar słoneczny, delfiny, planetarium, źródło, ogród topiarny, łaźnie (zrobione 2026-12-05: `baths_<historia>`, `tools/blender/bo_baths.py`, okrągła budowla z kolumnadą i dwoma dachami jak obserwatorium, piec z jasnym dymem, basen, 3 historie, rozdz. 68), krąg kamienny |
+| Ozdoby greckie | park (3 rozmiary), ławka, ogród, altana, labirynt, staw z rybami, 3 porządki kolumn + łuk łączący, aleja i bulwar (zestawy elementów), 9 pomników pamiątkowych; zrobione 2026-12-05 (`tools/blender/bo_aesthetics.py`, STYL-BUDOWLI rozdz. 70): kolumna w 3 porządkach, park, ławka, ogród kwiatowy, altana, labirynt, staw z rybami, każde w 3 historiach; potem (rozdz. 71-72) bulwar i aleja jako pola ozdoby obracane do drogi (po 2 wzory na przemian) i pomnik pamiątkowy w 3 historiach (posąg, kolumna z trójnogiem, tropajon); potem (rozdz. 75) 6 kolejnych pomników: kula, lira, okręt, kaduceusz, eksedra, rotunda chorega; łuk łączący kolumny (`column_arch`, rozdz. 76): wszystkie ozdoby greckie zrobione |
+| Ozdoby atlantydzkie | 12: park wodny (8 wariantów w referencji; u nas 3 historie), poidełko, 2 obeliski, ogród z muszli, zegar słoneczny (zrobione 2026-12-05 wszystkie z tego wiersza: `<typ>_<historia>`, `tools/blender/bo_atlantis_ae.py`, rozdz. 73-74, po 3 historie), delfiny, planetarium, źródło, ogród topiarny, łaźnie (zrobione 2026-12-05: `baths_<historia>`, `tools/blender/bo_baths.py`, okrągła budowla z kolumnadą i dwoma dachami jak obserwatorium, piec z jasnym dymem, basen, 3 historie, rozdz. 68), krąg kamienny |
 
 ### Sanktuaria, herosi, piramidy
 | Asset | Zawartość |
@@ -168,8 +168,8 @@ Części ruchome sterowane `working` (kanał A): obserwatorium atlantydzkie obra
 | Elementy sanktuarium | płytki, schody, ołtarz, ogień ofiarny, poświata; **świątynia w 3 fazach budowy × 4 orientacje** |
 | Posągi bogów | 14 bogów × 4 orientacje; posąg nagrody za zadanie: 14 |
 | Ofiary | animacje ofiary z byka, owcy, towarów |
-| Układy sanktuariów | 14 planów (płytki, posąg, świątynia, ołtarz, pola specjalne: miedź, srebro, drzewa) |
-| Hero's Hall | grecki, atlantydzki + 8 posągów herosów |
+| Układy sanktuariów | 14 planów (płytki, posąg, świątynia, ołtarz, pola specjalne: miedź, srebro, drzewa); Gaj Dionizosa zrobiony 2026-12-05 (`sanctuary_dionysus`, `tools/blender/bo_sanctuary.py`: posadzka z rombami, świątynia na krepidomie w fazach budowy według dowiezionych ładunków, ołtarz, kolosalny posąg, 2 menady, pergole z winoroślą, ruina, rozdz. 78); Schronienie Hermesa zrobione 2026-12-05 (`sanctuary_hermes`: portyki dla podróżnych, latający Hermes, hermy, kopiec kamieni); sanktuarium Afrodyty zrobione 2026-12-05 (`sanctuary_aphrodite`: ogród różany, basen-muszla, gołębie, kolos z jabłkiem, 6 postaci z lustrami); sanktuarium Aresa zrobione 2026-12-05 (`sanctuary_ares`: mur z tarczami wotywnymi, tropajon, zaprzęg z brązu, hoplici, kolos z włócznią i tarczą); pozostałe do zrobienia |
+| Hero's Hall | grecki, atlantydzki + 8 posągów herosów; zrobione 2026-12-05 (grecki): `heros_hall` (sala czekająca ze złotym trójnogiem) i `heros_hall_<heros>` (8 posągów z brązu z atrybutami), `tools/blender/bo_heros_hall.py`, gra wybiera posąg według herosa mieszkającego w sali, ruiny, rozdz. 77; wariant atlantydzki do zrobienia |
 | Piramidy | elementy ścian, szczytów, płytek w białym i czarnym marmurze na każdy poziom; świątynia, ołtarz, obserwatorium, muzeum; 1-3 fazy budowy |
 
 W oryginale zwykłe budynki nie mają faz budowy ani stanów uszkodzenia; zawalony budynek to ogólny gruz. **U nas (O-005, decyzja właściciela):**

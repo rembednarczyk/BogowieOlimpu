@@ -142,9 +142,25 @@ func _process(_d: float) -> bool:
 		var mi: MeshInstance3D = node.get_node("Model")
 		var phase: float = mi.get_instance_shader_parameter("build")  # going up: the exact share; else done
 		var phase_ok: bool = phase >= 0.999 if b["age_days"] >= game.BUILD_VISUAL_DAYS else (phase > 0.0 and phase <= 1.0)
+		if b.has("sanctuary_loads_total"):  # a sanctuary goes up with its loads (sanctuary_build), not its age
+			phase_ok = absf(phase - game.sanctuary_build(b)) < 0.001
 		looks_ok = looks_ok and phase_ok \
-			and node.get_meta("model") == game._model_name(b["type"], b.get("house_level", 0), b["id"])
+			and node.get_meta("model") == game._model_name(b["type"], b.get("house_level", 0), b["id"], b.get("bull", false), b)
 	check(modelled > 20 and looks_ok, "modelled buildings follow their age and level: %d" % modelled)
+	var mon_seen := 0  # the demo's commemorative monuments, their model by what they were earned for (save v52)
+	var mon_ok := true
+	for b in game.sim.get_buildings():
+		if b["type"] == "commemorative_monument" and game.building_nodes.has(b["id"]):
+			mon_seen += 1
+			mon_ok = mon_ok and String(b["monument"]) != "" and String(game.building_nodes[b["id"]].get_meta("model", "")) \
+				== "commemorative_monument_" + game.MONUMENT_STORY[String(b["monument"])]
+	print("demo commemorative monuments: %d" % mon_seen)
+	for b in game.sim.get_buildings():  # the demo's Hero's Halls: the statue of the hero living there (ch. 77)
+		if b["type"] == "heros_hall" and game.building_nodes.has(b["id"]):
+			print("demo hero's hall %d: hero '%s', model %s" % [b["id"], b["hero"], game.building_nodes[b["id"]].get_meta("model", "")])
+			check(b.has("hero") and String(game.building_nodes[b["id"]].get_meta("model", "")) == game.heros_hall_model(String(b["hero"])),
+				"a Hero's Hall shows the hero living in it")
+	check(mon_ok, "the demo's monuments show what they were earned for")
 	# Houses tell their family's story (R-018): the id picks it, the same at every level; the three stories,
 	# the four turns and several sizes all occur; a turned and scaled house stays on its plot.
 	var stories := {}
@@ -828,6 +844,143 @@ func _process(_d: float) -> bool:
 	game._set_look(bath_mi, {"age_days": 10, "type": "baths", "workers": 0})
 	check(bath_mi.get_instance_shader_parameter("working") == 1.0, "the baths' water runs with no workers")
 	bath_mi.queue_free()
+	# The Greek decorations (ch. 70): three stories each, every one with its far view and no ruin (no risk of fire
+	# or of falling); the fish pond's water moves with no workers.
+	var decor := {"column": ["doric", "ionic", "corinthian"], "park": ["olive", "cypress", "oleander"],
+		"bench": ["laurel", "cypress", "pots"], "flower_garden": ["urn", "cypress", "well"], "gazebo": ["vine", "roses", "ivy"],
+		"hedge_maze": ["herm", "cypress", "urn"], "fish_pond": ["lilies", "bridge", "island"]}
+	for dtype in decor:
+		check(game.BUILDING_STORIES[dtype] == decor[dtype], "the decoration's three stories: " + dtype)
+		for story in decor[dtype]:
+			var dname: String = dtype + "_" + story
+			check(game._model(dname) != null and game._model(dname + "_lod1") != null and game._model(dname + "_ruin") == null,
+				"decoration model and far view, no ruin: " + dname)
+		check(game._model_name(dtype, 0, 7).begins_with(dtype + "_"), "a decoration takes a story's model: " + dtype)
+	check("fish_pond" in game.ALWAYS_WORKING and not "park" in game.ALWAYS_WORKING, "the pond's water moves; a park has none")
+	# Boulevards and avenues (ch. 71): each ornament tile turned to its road (the model's road east), the pieces taking
+	# turns along the road, the same on both sides; the commemorative monument's nine stories (ch. 72, 75).
+	var op: Array = game.ornament_piece("boulevard", Vector2i(4, 10), Vector2i(5, 10))  # road east: no turn
+	check(op[1] == 0 and op[0] == "boulevard_column", "a boulevard tile west of its road: no turn, even row a column")
+	op = game.ornament_piece("boulevard", Vector2i(6, 11), Vector2i(5, 11))  # road west: half a turn; odd row
+	check(op[1] == 2 and op[0] == "boulevard_cypress", "a tile east of its road: half a turn, odd row a cypress")
+	op = game.ornament_piece("avenue", Vector2i(7, 3), Vector2i(7, 4))  # road south: d 1 -> 2 needs k = 3
+	check(op[1] == 3 and op[0] == "avenue_beds", "an avenue tile north of its road: three quarters, odd column a bed")
+	op = game.ornament_piece("avenue", Vector2i(8, 5), Vector2i(8, 4))  # road north: k = 1
+	check(op[1] == 1 and op[0] == "avenue_olive", "a tile south of its road: a quarter turn, even column an olive")
+	# Columns side by side join with an arch (Z:154, ch. 76): every east or south neighbour makes a pair, a lone
+	# column none; the model's far end (x 1.5 tiles) lands on the other column's middle, turned for a pair north-south.
+	var cpairs: Array = game.arch_pairs({Vector2i(3, 3): 1, Vector2i(4, 3): 2, Vector2i(3, 4): 3, Vector2i(9, 9): 4})
+	check(cpairs.size() == 2 and [Vector2i(3, 3), 0] in cpairs and [Vector2i(3, 3), 1] in cpairs, "arches between neighbouring columns")
+	check((game.arch_transform(Vector2i(3, 3), 0) * Vector3(1.5, 0, 0.5)).distance_to(Vector3(4.5, 0, 3.5)) < 0.001
+		and (game.arch_transform(Vector2i(3, 3), 1) * Vector3(1.5, 0, 0.5)).distance_to(Vector3(3.5, 0, 4.5)) < 0.001
+		and (game.arch_transform(Vector2i(3, 3), 1) * Vector3(0.5, 0, 0.5)).distance_to(Vector3(3.5, 0, 3.5)) < 0.001,
+		"an arch spans from one column's middle to the other's")
+	check(game._model("column_arch") != null and game._model("column_arch_lod1") != null, "the arch's model and far view")
+	var mons: Array = ["statue", "column", "trophy", "sphere", "lyre", "prow", "herald", "exedra", "rotunda"]
+	var snames: Array = ["boulevard_column", "boulevard_cypress", "avenue_olive", "avenue_beds"]
+	for st in mons:
+		snames.append("commemorative_monument_" + st)
+	for sname in snames:
+		check(game._model(sname) != null and game._model(sname + "_lod1") != null and game._model(sname + "_ruin") == null,
+			"street piece or monument: model and far view, no ruin: " + sname)
+	check(game.BUILDING_STORIES["commemorative_monument"] == mons, "the monument's nine stories (ch. 72, 75)")
+	# The monument's model by what it was earned for (save v52): every kind of data/monuments.json has a story, each
+	# story is one of the nine; a monument with no kind (an older save) keeps its story by id.
+	var mkinds: Array = []
+	for m in JSON.parse_string(FileAccess.get_file_as_string("res://data/monuments.json")):
+		if m["kind"] == "commemorative":
+			mkinds.append(m["id"])
+	for k in mkinds:
+		check(game.MONUMENT_STORY.has(k) and game.MONUMENT_STORY[k] in mons, "a story for the monument kind " + k)
+	check(game._model_name("commemorative_monument", 0, 7, false, {"monument": "colony"}) == "commemorative_monument_prow",
+		"a colony's monument is the ship")
+	check(game._model_name("commemorative_monument", 0, 7, false, {"monument": "games_host"}) == "commemorative_monument_rotunda",
+		"the games' monument is the rotunda")
+	check(game._model_name("commemorative_monument", 0, 7, false, {}) == "commemorative_monument_" + game.building_story("commemorative_monument", 7),
+		"a monument with no kind: its story by id")
+	# The sanctuaries (ch. 78): the foundation and the steps at once, the rest with the loads built in, whole when
+	# complete; the Grove of Dionysus has its model and far view, its front toward the camera as the palace's.
+	check(game._model("sanctuary_dionysus") != null and game._model("sanctuary_dionysus_lod1") != null, "the Grove of Dionysus has a model")
+	check(game._model_name("sanctuary_dionysus", 0, 7) == "sanctuary_dionysus", "the grove's model is its type's")
+	check(game._model("sanctuary_hermes") != null and game._model("sanctuary_hermes_lod1") != null
+		and game._model_name("sanctuary_hermes", 0, 7) == "sanctuary_hermes", "Hermes' Refuge has a model")
+	check(game._model("sanctuary_aphrodite") != null and game._model("sanctuary_aphrodite_lod1") != null
+		and game._model_name("sanctuary_aphrodite", 0, 7) == "sanctuary_aphrodite", "Aphrodite's sanctuary has a model")
+	check(game._model("sanctuary_ares") != null and game._model("sanctuary_ares_lod1") != null
+		and game._model_name("sanctuary_ares", 0, 7) == "sanctuary_ares", "the sanctuary of Ares has a model")
+	check(is_equal_approx(game.sanctuary_build({"sanctuary_loads_total": 49, "sanctuary_loads_needed": 49}), game.SANCTUARY_FOUNDATION)
+		and game.sanctuary_build({"sanctuary_loads_total": 50, "sanctuary_loads_needed": 25}) > 0.55
+		and game.sanctuary_build({"sanctuary_loads_total": 50, "sanctuary_loads_needed": 25}) < 0.65
+		and game.sanctuary_build({"sanctuary_loads_total": 50, "sanctuary_loads_needed": 0}) < 1.0
+		and game.sanctuary_build({"sanctuary_loads_total": 50, "sanctuary_loads_needed": 0, "sanctuary_complete": true}) == 1.0,
+		"a sanctuary goes up with its loads")
+	# The Hero's Hall (ch. 77): a statue for every hero of data/heroes.json, the hall's model by the hero living in it
+	# (gdext `hero`), the waiting hall with its tripod while there is none; every model with its far view.
+	for h in JSON.parse_string(FileAccess.get_file_as_string("res://data/heroes.json")):
+		var hid := String(h["id"])
+		check(hid in game.HERO_STATUES and game._model("heros_hall_" + hid) != null and game._model("heros_hall_" + hid + "_lod1") != null,
+			"a statue in the Hero's Hall for " + hid)
+	check(game._model("heros_hall") != null and game._model("heros_hall_lod1") != null, "the waiting Hero's Hall has a model")
+	check(game._model_name("heros_hall", 0, 7, false, {"hero": "jason"}) == "heros_hall_jason", "Jason's hall shows Jason")
+	check(game._model_name("heros_hall", 0, 7, false, {"hero": ""}) == "heros_hall" and game._model_name("heros_hall", 0, 7) == "heros_hall",
+		"a hall with no hero yet waits with its tripod")
+	# The Atlantean decorations (ch. 73-74): three stories each, every one with its far view and no ruin; the bird basin's
+	# and the water garden's water moves with no workers.
+	var adecor := {"bird_bath": ["doves", "shells", "flowers"], "short_obelisk": ["waves", "sun", "coral"],
+		"tall_obelisk": ["marble", "teal", "spiral"], "water_park": ["jets", "cascade", "lilies"],
+		"shell_garden": ["scallop", "conch", "pearl"], "sundial": ["bowl", "floor", "ring"],
+		"dolphin_sculpture": ["leap", "pair", "sphere"], "orrery": ["ring", "pool", "stars"], "spring": ["cleft", "shell", "steps"],
+		"topiary": ["spirals", "tiers", "dolphin"], "stone_circle": ["lintels", "menhirs", "altar"]}
+	for atype in adecor:
+		check(game.BUILDING_STORIES[atype] == adecor[atype], "the Atlantean decoration's three stories: " + atype)
+		for story in adecor[atype]:
+			var aname: String = atype + "_" + story
+			check(game._model(aname) != null and game._model(aname + "_lod1") != null and game._model(aname + "_ruin") == null,
+				"Atlantean decoration model and far view, no ruin: " + aname)
+	for wtype in ["water_park", "bird_bath", "dolphin_sculpture", "orrery", "spring"]:
+		check(wtype in game.ALWAYS_WORKING, "its water or its stars move with no workers: " + wtype)
+	for still in ["sundial", "topiary", "stone_circle", "shell_garden"]:
+		check(not still in game.ALWAYS_WORKING, "nothing moves: " + still)
+	game._model_material("orrery_ring")
+	check(game.loop_materials.get("orrery_ring") != null, "the orrery's stars turn in a loop (its own baked material)")
+	# Walls, towers, gates (ch. 69): a wall's piece and turn by its neighbours (N E S W), a turn by k quarters taking
+	# the model's direction d to d - k; every piece and story has its model and far view, no ruin; Atlantis's tower;
+	# the gate a quarter turn when 3x5.
+	var picks := [[[false, false, false, false], ["post", 0]], [[false, false, false, true], ["end", 0]],
+		[[true, false, false, false], ["end", 3]], [[false, true, false, false], ["end", 2]],
+		[[true, false, true, false], ["straight", 1]], [[false, true, false, true], ["straight", 0]],
+		[[false, false, true, true], ["corner", 0]], [[true, true, false, false], ["corner", 2]],
+		[[true, false, false, true], ["corner", 3]], [[true, true, true, false], ["tee", 1]],
+		[[false, true, true, true], ["tee", 0]], [[true, true, true, true], ["cross", 0]]]
+	for pk in picks:
+		check(game.wall_pick(pk[0]) == pk[1], "wall piece by its neighbours %s: %s" % [str(pk[0]), str(game.wall_pick(pk[0]))])
+	for piece in game.WALL_PIECES:
+		for d in game.WALL_PIECES[piece]:
+			for k in 4:  # the model's joins, turned, are the neighbours that picked it
+				var near := [false, false, false, false]
+				for dd in game.WALL_PIECES[piece]:
+					near[(dd - k + 4) % 4] = true
+				check(game.wall_pick(near)[0] == piece, "wall piece %s turned %d picked back" % [piece, k])
+		for story in game.FORT_STORIES:
+			var wname: String = "wall_%s_%s" % [piece, story]
+			check(game._model(wname) != null and game._model(wname + "_lod1") != null and game._model(wname + "_ruin") == null,
+				"wall model and far view, no ruin: " + wname)
+	for story in game.FORT_STORIES:
+		for fname in ["tower_" + story, "tower_atlantean_" + story, "gatehouse_" + story, "gatehouse_atlantean_" + story]:
+			check(game._model(fname) != null and game._model(fname + "_lod1") != null and game._model(fname + "_ruin") == null,
+				"fortification model and far view, no ruin: " + fname)
+	check(game.fort_model("tower", 7, "", true).begins_with("tower_atlantean_") and
+		not game.fort_model("tower", 7, "", false).begins_with("tower_atlantean_"), "Atlantis's towers have their own model")
+	check(game.fort_model("gatehouse", 7, "", true).begins_with("gatehouse_atlantean_") and
+		not game.fort_model("gatehouse", 7, "", false).begins_with("gatehouse_atlantean_"), "Atlantis's gates have their own model")
+	check(game.fort_model("wall", 12, "tee", false) == game.fort_model("wall", 17, "tee", false), "six walls in a row share a story")
+	check("tower" in game.DOOR_TO_ROAD, "the tower's door (the model's south) looks at the road its sentries come by")
+	check(game.gate_turn(0) == 0 and game.gate_turn(1) == 1 and game.gate_turn(2) == 0 and game.gate_turn(3) == 1,
+		"the gate turns a quarter when 3x5")
+	var saved_forts: Dictionary = game.fort_tiles.duplicate()
+	game.fort_tiles = {Vector2i(50, 50): 1, Vector2i(49, 50): 2, Vector2i(50, 51): 3}
+	check(game.wall_pick(game._wall_near(Vector2i(50, 50))) == ["corner", 0], "a wall with walls west and south is a corner")
+	game.fort_tiles = saved_forts
 	# The elite house (ch. 67): the vacant plot, four levels with three stories each, their far views and ruins; the
 	# model by the core's level (0-3), population and abandonment.
 	check(game._model("elite_housing_0") != null and game._model("elite_housing_0_lod1") != null, "the elite house's vacant plot")
