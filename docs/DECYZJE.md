@@ -824,6 +824,10 @@ Właściciel: „Ok następny budynek”. Z budynków bez modelu zostały sanktu
 
 Właściciel: „Lecimy dalej”. Drugie sanktuarium według wielkości, Schronienie Hermesa (12 × 6), z tego samego zestawu (`bo_sanctuary.py`, świątynia przesunięta parametrem `dx`). Kolos to istniejący latający Hermes (`bo_hermes.py`) w skali 1,8. Rusztowanie sanktuariów stoi tylko wokół świątyni (nowy parametr `area` w `Builder.scaffold`), bo na całej działce 20 × 12 m wyglądało jak płot (rekomendacja z raportu Gaju Dionizosa). STYL-BUDOWLI rozdz. 78 pkt 8-9.
 
+### 2026-12-05: Sanktuarium Afrodyty; hermy bez zmian
+
+Właściciel: „Hermy zostają jak są, robimy Afrodytę”. Trzecie sanktuarium według wielkości, sanktuarium Afrodyty (14 × 6), z tego samego zestawu (`bo_sanctuary.py`, `dx` = 4 m). Atrybuty z wiedzy powszechnej: róże i mirt, gołębie, muszla, lustro, jabłko. Z lewej ogród różany ze źródełkiem dla gołębi, z prawej basen w kształcie muszli, kolos z brązu ze złoconym jabłkiem, sześć postaci (6 rzeźb z danych, Z:122) z lustrami. Rusztowania na świątyni i kolosie. Nazwa w grze neutralna („sanktuarium Afrodyty”, `game/i18n/buildings.csv`). STYL-BUDOWLI rozdz. 78 pkt 10.
+
 ### 2026-12-05: Katalog budynków w częściach
 
 Właściciel: „przebuduj plik podgląd budynków” (wybór: jeden katalog z menu wszystkich budynków po kategoriach), potem: „Co do katalogu - dodaj kolejny jeśli poprzedni już się wypełnił”. Katalog to artefakt: każdy budynek w jednym wariancie (dom zwykły osobno na każdy poziom), z bliska, z daleka, ruina z upadkiem, suwaki stanu jak w grze. Część 1: https://claude.ai/artifact/Dj98S7LG2LBrrg1nTsBMG2, 105 budynków, 402 pliki, 233 MB. Jedna wersja artefaktu mieści 256 MB i 511 plików. Generator `tools/catalog/build_catalog.py` dokłada nowe budynki do ostatniej części do 240 MB i 500 plików, potem zakłada następną; części linkują do siebie (`tools/catalog/parts.json`, BUILD.md). Starsze przeglądarki warsztatów zostają bez zmian.

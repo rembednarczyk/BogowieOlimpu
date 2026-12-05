@@ -220,7 +220,7 @@ def coral(b, x, y, z, h, rng, part="rose_stone", name="coral"):
         grow((x, y, z), d, h * 0.38, h * 0.05, 3)
 
 
-def dove(b, x, y, z, yaw, part="marble", tint=0.75):
+def dove(b, x, y, z, yaw, part="marble", tint=0.75, beak="orichalc"):
     """A small dove of white marble, standing: its body an egg, its head on a short neck, its folded wings and tail
     a little lifted, its beak in orichalc."""
     c, s = math.cos(yaw), math.sin(yaw)
@@ -235,7 +235,7 @@ def dove(b, x, y, z, yaw, part="marble", tint=0.75):
             (0.0, 0.0, 1.0), 0.012, part, stage=0.95, tint=tint - 0.05)
     if b.detail:
         b.tube_path(_T([(hx + c * 0.025, hy + s * 0.025, z + 0.14), (hx + c * 0.05, hy + s * 0.05, z + 0.135)]), t(0.007),
-                    "orichalc", sides=4, stage=0.96)
+                    beak, sides=4, stage=0.96)
 
 
 # --- the bird basin ----------------------------------------------------------------------------------------------

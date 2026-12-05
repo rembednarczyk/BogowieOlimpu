@@ -25,7 +25,10 @@ thyrsus and kantharos at the entrance in the south-west, the krater of wine and 
 import math
 import random
 
+import bo_atlantis_ae as A
 import bo_detail as D
+import bo_aesthetics as AE
+import bo_garden as G
 import bo_elite as EL
 import bo_growers as GR
 import bo_hermes as HE
@@ -569,4 +572,172 @@ def build_hermes(b, rng, room):
               + [((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + 4.7)])
 
 
-BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes}
+# --- Aphrodite's Haven (14 x 6 tiles, 28 x 12 m) -----------------------------------------------------------------
+# Aphrodite (common knowledge): the goddess of love and beauty, born of the sea's foam and carried ashore on a
+# scallop shell; her doves, her myrtle and roses, the mirror, the golden apple; the Graces in her train. The plot:
+# the temple of the Grove moved to the middle (AX east), a garden of roses and myrtle in four raised beds on the
+# west with a dove basin where its paths cross, a round pool on the east with a great marble scallop standing at
+# its back, doves on its rim; the altar with a bowl of rose petals and a censer; six marble sculptures (data/gods.json
+# `sculptures`): two Graces by the steps, two at the garden's front, two at the pool's; the bronze Aphrodite holding
+# out the golden apple on the great pedestal at the entrance in the south-west; a marble bench with doves under
+# myrtles in the south-east.
+
+AX = 4.0  # the temple, the altar, the steps' statues east of their places in the Grove (28 m wide, the middle at 14)
+BEDS = ((1.0, 1.0, 4.5, 3.6), (5.1, 1.0, 8.6, 3.6), (1.0, 4.2, 4.5, 6.8), (5.1, 4.2, 8.6, 6.8))  # the rose garden
+DOVES = (4.8, 3.9)  # the dove basin where the garden's paths cross
+POOL = (23.4, 3.9, 2.4)  # cx, cy, r
+POOL_RIM = PAVE + 0.45
+GRACES = ((MAENADS[0] + AX, MAENAD_Y), (MAENADS[1] + AX, MAENAD_Y), (1.2, 7.7), (8.4, 7.7), (19.6, 7.7), (27.0, 7.7))
+BENCH = (23.4, 26.2, 9.4)  # x0, x1, its back's y
+
+
+@D.finishing
+def shell_relief(b, c):
+    """A gilt scallop shell on the pediment's face, its hinge down, its ribs fanned up."""
+    x, y, z = c
+    b.prop("pediment shell", t(x - 0.34), t(y), t(z - 0.36), t(x + 0.34), t(y + 0.1), t(z + 0.3))
+    if not b.detail:
+        b.box(t(x - 0.26), t(y), t(z - 0.3), t(0.52), t(0.06), t(0.5), "gilt_bronze", stage=0.9)
+        return
+    A.scallop(b, (x, y + 0.012, z - 0.3), 0.55, (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0), part="gilt_bronze", tint=0.6,
+              amax=75, back=0.01, stage=0.9)
+
+
+@makes("plant")
+def rose_offering(b, rng, x0, y0, x1, y1, top):
+    """Aphrodite's: a bronze bowl heaped with rose petals and a bronze censer on its stand."""
+    px, py = x0 + 0.6, (y0 + y1) / 2
+    b.prop("altar bowl", t(px - 0.17), t(py - 0.17), t(top), t(px + 0.17), t(py + 0.17), t(top + 0.09))
+    b.lathe(t(px), t(py), t(top), [(t(0.05), 0), (t(0.13), t(0.03)), (t(0.16), t(0.06)), (t(0.15), t(0.065))], "bronze",
+            sides=20 if b.detail else 8, stage=0.95, tint=0.5)
+    b.lathe(t(px), t(py), t(top + 0.03), [(t(0.14), 0), (t(0.1), t(0.04)), (t(0.0), t(0.055))], "flower_red",
+            sides=16 if b.detail else 6, stage=0.96, tint=0.5, shape=(lambda a: 1.0 + 0.08 * math.sin(7 * a)) if b.detail else None)
+    cx = x1 - 0.6
+    b.prop("altar censer", t(cx - 0.13), t(py - 0.13), t(top), t(cx + 0.13), t(py + 0.13), t(top + 0.55))
+    b.lathe(t(cx), t(py), t(top), [(t(0.12), 0), (t(0.1), t(0.03)), (t(0.025), t(0.06)), (t(0.02), t(0.42)), (t(0.05), t(0.44)),
+                                   (t(0.11), t(0.5)), (t(0.1), t(0.55)), (t(0.0), t(0.55))], "bronze",
+            sides=16 if b.detail else 6, stage=0.95, tint=0.45)
+
+
+def aphrodite_colossus(b, rng):
+    """The great Aphrodite in bronze at the entrance: on a tall pedestal with a myrtle wreath in relief, in a long
+    robe, her left hand held out with the golden apple in it."""
+    cx, cy = GOD
+    dw, dh = GOD_DIE
+    z = MO.die(b, cx, cy, PAVE, dw, dh)
+    if b.detail:
+        MO.wreath(b, (cx, cy + dw, PAVE + dh * 0.5), (0, 1), 0.24, part="bronze", leaves=18)
+    s = GOD_H / 1.7
+    m = b.mark()
+    SC.figure(b, cx, cy, z, GOD_H, robed=True, raised=False, spear=False, tint=0.42)
+    lx, ly, lz = cx - 0.27 * s, cy + 0.16 * s, z + 1.0 * s  # the left hand held out, the apple on its palm
+    b.tube_path(_T([(cx - 0.2 * s, cy + 0.02 * s, z + 1.12 * s), (lx, ly, lz)]), t(0.05 * s), "bronze", sides=8 if b.detail else 4,
+                stage=0.92, tint=0.4)
+    K.blob(b, (lx, ly + 0.02, lz + 0.11), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.1 * (1.0 - 0.15 * v * v), "gilt_bronze",
+           rings=8 if b.detail else 4, segs=10 if b.detail else 5, stage=0.93, tint=0.6)
+    b.solid_since("colossus", m)
+
+
+def graces(b, rng):
+    """The six sculptures (data/gods.json `sculptures`): marble Graces and nymphs on pedestals, robed; three hold up
+    a bronze mirror, three stand with their arms down."""
+    for k, (x, y) in enumerate(GRACES):
+        z = MO.die(b, x, y, PAVE, 0.36, 0.9, meander=b.detail)
+        h = 1.85
+        s = h / 1.7
+        m = b.mark()
+        SC.figure(b, x, y, z, h, part="marble", robed=True, raised=k % 2 == 0, spear=False, tint=0.62)
+        if k % 2 == 0:  # the mirror held up: a bronze disc on a short handle
+            hx, hz = x + 0.33 * s, z + 1.84 * s
+            b.tube_path(_T([(hx, y + 0.02, hz - 0.02), (hx, y + 0.02, hz + 0.12)]), t(0.015), "bronze", sides=6 if b.detail else 4,
+                        stage=0.92)
+            K.revolve(b, (hx, y - 0.0, hz + 0.24), (0.0, 1.0, 0.0), [(0.0, 0.0), (0.12, 0.0), (0.12, 0.02), (0.0, 0.02)], "bronze",
+                      sides=16 if b.detail else 6, stage=0.92, tint=0.6)
+        b.solid_since("grace %d" % (k + 1), m)
+
+
+@makes("plant")
+def rose_garden(b, rng):
+    """Four raised beds of red and white roses with myrtle at their corners, paths of the paving between them; a
+    marble dove basin where the paths cross."""
+    for k, (x0, y0, x1, y1) in enumerate(BEDS):
+        rim = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+        G.flower_bed(b, [rim], rim, PAVE, rng, ("flower_red", "flower_white", "flower_red"),
+                     shrubs=((x0 + 0.4, y0 + 0.4, 0.6, "myrtle"), (x1 - 0.4, y1 - 0.4, 0.6, "myrtle")), name="rose bed %d" % (k + 1))
+    dove_basin(b, rng, *DOVES)
+
+
+@makes("water")
+def dove_basin(b, rng, cx, cy):
+    """A shallow marble bowl of water on a slender stem, two marble doves on its lip (as the bird basin)."""
+    z = PAVE
+    b.solid("dove basin foot", t(cx - 0.25), t(cy - 0.25), t(z), t(cx + 0.25), t(cy + 0.25), t(z + 0.7))
+    b.lathe(t(cx), t(cy), t(z), [(t(0.25), 0), (t(0.25), t(0.06)), (t(0.1), t(0.12)), (t(0.07), t(0.45)), (t(0.1), t(0.62)),
+                                 (t(0.12), t(0.7)), (t(0.0), t(0.7))], "marble", sides=20 if b.detail else 6, stage=0.6, tint=0.6,
+            smooth=2 if b.detail else 0)
+    z += 0.7
+    rb, zr = 0.5, z + 0.12
+    b.solid("dove basin bowl", t(cx - rb), t(cy - rb), t(z), t(cx + rb), t(cy + rb), t(zr))
+    b.lathe(t(cx), t(cy), t(z), [(t(0.12), 0), (t(0.36), t(0.05)), (t(rb), t(0.1)), (t(rb), t(0.12)), (t(rb - 0.04), t(0.12)),
+                                 (t(rb - 0.06), t(0.08)), (t(0.0), t(0.07))], "marble", sides=28 if b.detail else 8, stage=0.62,
+            tint=0.65)
+    A.pool_face(b, cx, cy, rb - 0.06, zr - 0.025, n=24 if b.detail else 8)
+    m = b.mark()
+    A.dove(b, cx + 0.38, cy + 0.22, zr, math.pi + 0.5, beak="rose_stone")
+    A.dove(b, cx - 0.36, cy - 0.26, zr, 0.6, beak="rose_stone")
+    b.solid_since("basin doves", m)
+
+
+@makes("water")
+def shell_pool(b, rng):
+    """The round pool of the foam-born goddess: a marble basin with a turquoise band, water in it, a great marble
+    scallop standing open at its back facing the way in; marble doves on its rim."""
+    cx, cy, r = POOL
+    A.basin(b, "pool", cx, cy, r, PAVE, POOL_RIM, wall=0.12, part="marble", tint=0.6)
+    A.pool_face(b, cx, cy, r - 0.12, POOL_RIM - 0.08, n=32 if b.detail else 10)
+    m = b.mark()
+    hz = POOL_RIM - 0.08
+    b.lathe(t(cx), t(cy - r + 0.75), t(PAVE + 0.06), [(t(0.32), 0), (t(0.3), t(0.08)), (t(0.24), t(0.12)), (t(0.24), t(hz - PAVE - 0.06 + 0.12)),
+                                                      (t(0.3), t(hz - PAVE - 0.06 + 0.16)), (t(0.0), t(hz - PAVE - 0.06 + 0.16))],
+            "marble", sides=20 if b.detail else 6, stage=0.6, tint=0.6)  # its foot standing in the water
+    A.scallop(b, (cx, cy - r + 0.62, hz + 0.16), 1.55, (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0), part="marble", tint=0.72,
+              amax=78, back=0.04, stage=0.7)
+    b.solid_since("great scallop", m)
+    m = b.mark()
+    for k, a in enumerate((0.35, 0.75, 2.55)):  # doves on the rim, toward the camera
+        A.dove(b, cx + (r - 0.06) * math.cos(a), cy + (r - 0.06) * math.sin(a), POOL_RIM, a + math.pi * 0.5 + 0.4 * k, beak="rose_stone")
+    b.solid_since("pool doves", m)
+
+
+@makes("plant")
+def aphrodite_greens(b, rng):
+    """Myrtle in pots by the porch's steps; in the south-east a marble bench under two myrtles, two doves on it."""
+    for px in (5.2 + AX, 14.8 + AX):
+        D.potted_plant(b, px, 10.9, scale=0.75, rng=rng, z=PAVE, name="myrtle pot %.1f" % px, bloom=None)
+    x0, x1, by = BENCH
+    AE.marble_bench(b, x0, x1, by, PAVE, rng, name="bench")
+    for k, sx in enumerate((x0 - 0.55, x1 + 0.55)):
+        G.shrub(b, sx, by + 0.25, PAVE, 0.85, "myrtle", rng, name="myrtle %d" % (k + 1))
+    m = b.mark()
+    A.dove(b, x0 + 0.8, by + 0.2, PAVE + 0.45, 0.3, beak="rose_stone")
+    A.dove(b, x1 - 0.7, by + 0.25, PAVE + 0.45, math.pi - 0.4, beak="rose_stone")
+    b.solid_since("bench doves", m)
+
+
+def build_aphrodite(b, rng, room):
+    b.wonk = 0.2  # the hand-made swell grows with the distance from the middle (bo_asset._wonk): 14 tiles wide
+    paving(b, 28.0, 12.0, rng)
+    krepis(b, rng, dx=AX)
+    temple(b, rng, room, lambda bb, c: shell_relief(bb, c), dx=AX)
+    altar(b, rng, dx=AX, offering=rose_offering, ivy=False)
+    aphrodite_colossus(b, rng)
+    graces(b, rng)
+    rose_garden(b, rng)
+    shell_pool(b, rng)
+    aphrodite_greens(b, rng)
+    x0, y0, x1, y1 = TEMPLE
+    scaffolds(b, [((x0 + AX, y0, x1 + AX, y1), 5.6)]
+              + [((GOD[0] - 0.9, GOD[1] - 0.9, GOD[0] + 0.9, GOD[1] + 0.9), GOD_DIE[1] + GOD_H + 0.4)])
+
+
+BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes, "sanctuary_aphrodite": build_aphrodite}
