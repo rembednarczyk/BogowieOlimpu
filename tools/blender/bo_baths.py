@@ -27,24 +27,31 @@ from bo_asset import makes
 from bo_detail import t
 
 PAVE = 0.12  # the paving's top (12 cm: thinner stone would grow to 14 cm, R-019)
-RC = (4.0, 2.7)  # the round hall's middle
-POD_R = 2.45  # the round step
-BASE = PAVE + 0.3  # the hall's floor: the round step's top
-DRUM_R, DRUM_T, DRUM_TOP = 2.05, 0.35, 3.8
-DOOR_W, DOOR_H = 1.0, 2.2
-EAVE = (2.33, 3.6)  # the dome's eaves (radius, height)
-CROWN = (0.48, 5.5)  # its top edge round the lantern
-BOW = -0.4  # the dome swells up from the cone between them
+RC = (4.1, 3.0)  # the round hall's middle
+PODIUM = ((2.75, PAVE + 0.15), (2.55, PAVE + 0.3), (2.35, PAVE + 0.45))  # the round steps: radius, top (the observatory's)
+BASE = PODIUM[-1][1]  # the colonnade's floor
+COLS_R, COLS_N, COL_R = 2.12, 10, 0.12  # the ring of columns (none on the door's line: one every 36 degrees from the east)
+COL_TOP = BASE + 2.45
+ARCH = (1.9, 2.33, COL_TOP, COL_TOP + 0.22)  # the architrave ring: r0, r1, z0, z1
+DRUM_R, DRUM_T, DRUM_TOP = 1.5, 0.3, 4.95  # the hall's drum rises over the ring roof as an upper storey
+DOOR_W, DOOR_H = 0.9, 2.0
+EAVE = (2.59, ARCH[3] + 0.07)  # the ring roof's eaves (radius, height): from the architrave up to the drum
+RING_TOP = (DRUM_R + 0.26, EAVE[1] + 0.55)  # its upper edge, short of the drum
+WINDOWS_Z = (RING_TOP[1] + DRUM_TOP - 0.45) / 2  # the round windows of the upper storey
+CAP = (DRUM_R + 0.27, DRUM_TOP + 0.1)  # the conical roof over the drum: its eaves
+CROWN = (0.45, DRUM_TOP + 1.05)  # its top edge round the lantern
 LANTERN_R, LANTERN_H = 0.3, 0.5
-FURNACE = (0.3, 1.9, 1.3, 3.2)  # x0, y0, x1, y1
+FURNACE = (0.12, 2.0, 1.12, 3.9)  # x0, y0, x1, y1: west of the podium, its mouth to the south
 FURNACE_H = 1.15
-POOL = (0.7, 5.6, 4.9, 7.75)  # x0, y0, x1, y1
+CHIMNEY_TOP = PAVE + FURNACE_H + 1.25
+SMOKE_PUFFS, PERIOD = 6, 6.0  # pale wood smoke over the chimney (owner 2026-12-05: "ma iść dym, jaśniejszy")
+POOL = (0.7, 5.9, 4.9, 7.8)  # x0, y0, x1, y1
 POOL_H, POOL_WALL = 0.5, 0.16  # the rim's height over the paving, the walls' thickness
 WATER_Z = PAVE + POOL_H - 0.07
-SPOUT = (1.25, 5.3)  # the shell spout's post, by the pool's north rim
-STORY = (6.45, 6.65)  # the story's middle (x 5.3-7.8, y 5.4-7.85)
+SPOUT = (1.25, 5.6)  # the shell spout's post, by the pool's north rim
+STORY = (6.45, 6.65)  # the story's middle (x 5.3-7.8, y 5.6-7.85)
 STORIES = {"labrum": "labrum: wielka marmurowa misa na żłobkowanej nóżce, woda bije z guza z orichalku na środku i opada w misę",
-           "shell": "muszla: wielka muszla z orichalku stojąca na marmurowym cokole, z rurki u jej nasady woda spływa do półokrągłego basenu",
+           "shell": "muszla: wielka muszla z orichalku stojąca na marmurowym cokole, u jej nasady delfin z brązu, z którego pyska woda spływa do półokrągłego basenu",
            "towels": "kąpiący się: ręczniki na sznurze między dwoma słupkami, marmurowa ława ze złożonymi ręcznikami, kosz gąbek, flaszka oliwy i strigile"}
 
 
@@ -61,10 +68,10 @@ def _ring_solids(b, name, cx, cy, r0, r1, z0, z1, n=16, block="main"):
         b.solid(name, t(cx + min(xs)), t(cy + min(ys)), t(z0), t(cx + max(xs)), t(cy + max(ys)), t(z1), block=block)
 
 
-def _disc_solids(b, name, cx, cy, r, z0, z1, block="main"):
+def _disc_solids(b, name, cx, cy, r, z0, z1, block="main", n=16):
     h = r * 0.7
     b.solid(name, t(cx - h), t(cy - h), t(z0), t(cx + h), t(cy + h), t(z1), block=block)
-    _ring_solids(b, name, cx, cy, h * 0.95, r, z0, z1, block=block)
+    _ring_solids(b, name, cx, cy, h * 0.95, r, z0, z1, n=n, block=block)
 
 
 def _sector(b, cx, cy, r0, r1, a0, a1, z0, z1, part, stage, tint, segs=2):
@@ -82,38 +89,90 @@ def _in_pool(x, y, pad=0.0):
 
 
 def paving(b, rng):
-    """Irregular slabs over the whole plot (bo_garden.irregular_paving), none under the round step, the pool and the
+    """Irregular slabs over the whole plot (bo_garden.irregular_paving), none under the podium, the pool and the
     furnace."""
     import bo_garden as G
     fx0, fy0, fx1, fy1 = FURNACE
 
     def skip(x, y):
-        return (math.hypot(x - RC[0], y - RC[1]) < POD_R - 0.2 or _in_pool(x, y, -0.2)
+        return (math.hypot(x - RC[0], y - RC[1]) < PODIUM[0][0] - 0.2 or _in_pool(x, y, -0.2)
                 or (fx0 + 0.2 < x < fx1 - 0.2 and fy0 + 0.2 < y < fy1 - 0.2))
     G.irregular_paving(b, 0.04, 0.04, 7.96, 7.96, PAVE, rng, skip=skip)
 
 
-def step(b, rng):
-    """The round step under the hall: a ring of slabs of blue-grey stone on a core, on the paving."""
+def podium(b, rng):
+    """Three round steps of blue-grey stone on the paving, each a ring of slabs on a core (the observatory's podium,
+    STYL-BUDOWLI ch. 41); the top paved in marble in two rings."""
     cx, cy = RC
-    _disc_solids(b, "round step", cx, cy, POD_R, PAVE, BASE)
-    if not b.detail:
-        b.lathe(t(cx), t(cy), t(PAVE), [(t(POD_R), 0), (t(POD_R), t(BASE - PAVE)), (t(0.0), t(BASE - PAVE))], "stone_cool", sides=24,
-                stage=0.05)
-        return
-    b.lathe(t(cx), t(cy), t(PAVE), [(t(POD_R - 0.45), 0), (t(POD_R - 0.45), t(BASE - PAVE - 0.004)), (t(0.0), t(BASE - PAVE - 0.004))],
-            "stone_cool", sides=48, stage=0.05, tint=0.4)
-    n = int(2 * math.pi * POD_R / 0.85)
+    for k, (r, z1) in enumerate(PODIUM):
+        _disc_solids(b, "podium", cx, cy, r, PAVE, z1, n=40)
+        if not b.detail:
+            b.lathe(t(cx), t(cy), t(PAVE), [(t(r), 0), (t(r), t(z1 - PAVE)), (t(0.0), t(z1 - PAVE))], "stone_cool", sides=24,
+                    stage=0.05 + 0.02 * k, tint=0.5)
+            continue
+        z0 = PODIUM[k - 1][1] if k else PAVE
+        b.lathe(t(cx), t(cy), t(PAVE), [(t(r - 0.2), 0), (t(r - 0.2), t(z1 - PAVE - 0.004)), (t(0.0), t(z1 - PAVE - 0.004))],
+                "stone_cool", sides=48, stage=0.05 + 0.02 * k, tint=0.4)  # the core under the slabs
+        n = int(2 * math.pi * r / 0.8)
+        for i in range(n):
+            a0, a1 = 2 * math.pi * (i + 0.5 * (k % 2)) / n, 2 * math.pi * (i + 1 + 0.5 * (k % 2)) / n
+            gap = 0.006 / r
+            _sector(b, cx, cy, r - 0.2, r, a0 + gap, a1 - gap, z0, z1, "stone_cool", 0.05 + 0.02 * k, rng.uniform(0.35, 0.65))
+    if b.detail:  # the marble paving of the colonnade's floor, in two rings
+        for k, (r0, r1) in enumerate(((DRUM_R - 0.05, 1.95), (1.95, PODIUM[-1][0] - 0.2))):
+            n = int(2 * math.pi * r1 / 0.6)
+            for i in range(n):
+                a0, a1 = 2 * math.pi * (i + 0.5 * k) / n, 2 * math.pi * (i + 1 + 0.5 * k) / n
+                gap = 0.005 / r1
+                _sector(b, cx, cy, r0 + 0.005, r1 - 0.005, a0 + gap, a1 - gap, BASE - 0.004, BASE + 0.012, "marble", 0.12,
+                        rng.uniform(0.45, 0.75))
+
+
+def colonnade(b, rng):
+    """Ten marble columns round the hall (OB.column: an orichalc ring at the neck), a ring architrave on them with a
+    sea-blue band of white waves and a cornice, a ceiling of dark boards from it to the drum (the observatory)."""
+    cx, cy = RC
+    for k in range(COLS_N):
+        a = 2 * math.pi * k / COLS_N  # the door's line (south, 90 degrees) between two of them
+        OB.column(b, cx + COLS_R * math.cos(a), cy + COLS_R * math.sin(a), BASE, COL_TOP - BASE, COL_R, rng)
+    r0, r1, z0, z1 = ARCH
+    _ring_solids(b, "architrave", cx, cy, r0, r1, z0, z1)
+    sides = 96 if b.detail else 24
+    OB.band(b, t(cx), t(cy), t(z0), [(t(r0), 0), (t(r1), 0), (t(r1), t(z1 - z0)), (t(r0), t(z1 - z0)), (t(r0), 0)], "marble",
+            sides=sides, stage=0.5, tint=0.6)
+    if b.detail:
+        OB.band(b, t(cx), t(cy), t(z0 + 0.05), [(t(r1 + 0.003), 0), (t(r1 + 0.003), t(0.11))], "blue_paint", sides=sides,
+                stage=0.52, tint=0.55)
+        _waves(b, r1, z0 + 0.06, 0.065, 64)
+        OB.band(b, t(cx), t(cy), t(z1 - 0.05), [(t(r1), 0), (t(r1 + 0.06), t(0.025)), (t(r1 + 0.06), t(0.05)), (t(r1), t(0.05)),
+                                                (t(r1), 0)], "marble", sides=sides, stage=0.54, tint=0.65)  # the cornice's lip
+    disc = [(t(DRUM_R - 0.02), 0), (t(r0 + 0.02), 0), (t(r0 + 0.02), t(0.06)), (t(DRUM_R - 0.02), t(0.06)), (t(DRUM_R - 0.02), 0)]
+    OB.band(b, t(cx), t(cy), t(z1 - 0.12), disc, "dark_wood", sides=sides, stage=0.55, tint=0.45)  # the ceiling
+    _ring_solids(b, "ceiling", cx, cy, DRUM_R, r0, z1 - 0.12, z1 - 0.06)
+
+
+def _waves(b, r, z, h, n):
+    """White waves curling on a sea-blue band round the hall (radius r, the band's foot z, the crests h over it)."""
+    cx, cy = RC
     for i in range(n):
-        a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
-        gap = 0.006 / POD_R
-        _sector(b, cx, cy, POD_R - 0.45, POD_R, a0 + gap, a1 - gap, PAVE, BASE, "stone_cool", 0.06, rng.uniform(0.35, 0.65))
+        a = 2 * math.pi * i / n
+        pts = []
+        for j in range(9):
+            f = j / 8
+            ang = a + (2 * math.pi / n) * (0.1 + 0.7 * f)
+            zz = z + h * math.sin(math.pi * min(1.0, f * 1.25))
+            if f > 0.8:
+                zz -= h * 0.5 * (f - 0.8) / 0.2
+            rr = r + 0.008
+            pts.append((t(cx + rr * math.cos(ang)), t(cy + rr * math.sin(ang)), t(zz)))
+        b.tube_path(pts, t(0.007), "white_paint", sides=4, stage=0.63, caps=False)
 
 
 def drum(b, rng):
-    """The round hall: blue-grey ashlar course on course with the joints offset, a mortar core behind; the door to
-    the south with marble jambs and lintel and two orichalc leaves with panels; a wreath over it; under the dome a
-    band of painted waves and an orichalc coping (the museum's first round hall, commit b304f53)."""
+    """The round hall: blue-grey ashlar course on course with the joints offset, a mortar core behind, from the
+    colonnade's floor through the ring roof to an upper storey with round windows; the door to the south with
+    marble jambs and lintel and two orichalc leaves with panels; a wreath over it; under the cap a band of painted
+    waves and an orichalc coping."""
     cx, cy = RC
     _disc_solids(b, "round hall", cx, cy, DRUM_R, BASE, DRUM_TOP)
     r_out, r_in = DRUM_R, DRUM_R - DRUM_T
@@ -124,9 +183,9 @@ def drum(b, rng):
     else:
         b.lathe(t(cx), t(cy), t(BASE), [(t(r_in + 0.03), 0), (t(r_in + 0.03), t(DRUM_TOP - BASE)), (t(0.0), t(DRUM_TOP - BASE))],
                 "mortar", sides=48, stage=0.3, tint=0.45)
-        courses = 12
+        courses = 16
         ch = (DRUM_TOP - BASE) / courses
-        n = 22
+        n = 18
         for k in range(courses):
             z0 = BASE + k * ch
             for i in range(n):
@@ -142,77 +201,73 @@ def drum(b, rng):
                 b.obox((t(bx), t(by), t(z0 + ch / 2)), (t(-math.sin(am) * half), t(math.cos(am) * half), 0),
                        (t(math.cos(am) * DRUM_T / 2), t(math.sin(am) * DRUM_T / 2), 0), (0, 0, t(ch / 2 - 0.004)),
                        "stone_cool", stage=0.2 + 0.4 * k / courses, tint=rng.uniform(0.4, 0.7))
-    jw = 0.14
+        for k in range(8):  # the upper storey's round windows: an orichalc ring, dark behind
+            a = 2 * math.pi * (k + 0.5) / 8
+            p = (cx + (r_out + 0.004) * math.cos(a), cy + (r_out + 0.004) * math.sin(a), WINDOWS_Z)
+            q = (cx + (r_out + 0.025) * math.cos(a), cy + (r_out + 0.025) * math.sin(a), WINDOWS_Z)
+            b.tube_path(_T([p, q]), t(0.15), "orichalc", sides=16, stage=0.61, tint=0.55)
+            q2 = (cx + (r_out + 0.029) * math.cos(a), cy + (r_out + 0.029) * math.sin(a), WINDOWS_Z)
+            b.tube_path(_T([q, q2]), t(0.12), "dark_wood", sides=16, stage=0.61, tint=0.2)
+    jw = 0.13
     for s in (-1, 1):  # the jambs
         b.box(t(cx + s * (DOOR_W / 2 + jw / 2) - jw / 2), t(cy + r_in - 0.02), t(BASE), t(jw), t(DRUM_T + 0.07), t(DOOR_H), "marble",
               stage=0.3, tint=0.7)
-    b.box(t(cx - DOOR_W / 2 - jw), t(cy + r_in - 0.02), t(BASE + DOOR_H), t(DOOR_W + 2 * jw), t(DRUM_T + 0.07), t(0.26), "marble",
+    b.box(t(cx - DOOR_W / 2 - jw), t(cy + r_in - 0.02), t(BASE + DOOR_H), t(DOOR_W + 2 * jw), t(DRUM_T + 0.07), t(0.24), "marble",
           stage=0.4, tint=0.7)  # the lintel
     for s in (-1, 1):  # the two orichalc leaves, set back in the wall
         b.box(t(cx + (s - 1) * DOOR_W / 4 + 0.006), t(cy + r_in + 0.1), t(BASE + 0.03), t(DOOR_W / 2 - 0.012), t(0.05),
               t(DOOR_H - 0.03), "orichalc", stage=0.85, tint=0.5)
         if b.detail:
-            for zz, hh in ((0.35, 0.7), (1.2, 0.65), (1.95, 0.2)):
-                b.box(t(cx + (s - 1) * DOOR_W / 4 + 0.08), t(cy + r_in + 0.15), t(BASE + zz), t(DOOR_W / 2 - 0.16), t(0.015), t(hh),
+            for zz, hh in ((0.3, 0.65), (1.1, 0.6), (1.78, 0.17)):
+                b.box(t(cx + (s - 1) * DOOR_W / 4 + 0.07), t(cy + r_in + 0.15), t(BASE + zz), t(DOOR_W / 2 - 0.14), t(0.015), t(hh),
                       "orichalc", stage=0.86, tint=0.75)
-            b.lathe(t(cx + s * 0.06), t(cy + r_in + 0.165), t(BASE + 1.05), [(t(0.028), 0), (t(0.028), t(0.02)), (t(0.0), t(0.02))],
+            b.lathe(t(cx + s * 0.06), t(cy + r_in + 0.165), t(BASE + 0.98), [(t(0.026), 0), (t(0.026), t(0.02)), (t(0.0), t(0.02))],
                     "orichalc", sides=10, stage=0.87, tint=0.9)  # a knob
     b.box(t(cx - DOOR_W / 2), t(cy + r_in - 0.02), t(BASE), t(DOOR_W), t(DRUM_T + 0.07), t(0.03), "marble", stage=0.3)
-    if b.detail:
-        b.prop("door wreath", t(cx - 0.2), t(cy + r_out), t(BASE + DOOR_H + 0.33), t(cx + 0.2), t(cy + r_out + 0.14),
-               t(BASE + DOOR_H + 0.75))
+    if b.detail:  # the wreath over the door, under the ceiling
+        b.prop("door wreath", t(cx - 0.14), t(cy + r_out), t(BASE + DOOR_H + 0.26), t(cx + 0.14), t(cy + r_out + 0.12),
+               t(BASE + DOOR_H + 0.52))
         D.wreath(b, D.Wall(cx - 1.0, cy + r_out + 0.06, 2.0, "x", BASE, DRUM_TOP - BASE, 0.1, outward=-1), 1.0,
-                 DOOR_H + 0.54, radius=0.15, rng=rng)
-    # Under the dome: a sea-blue band with waves curling on it, the orichalc coping over it.
-    zb = DRUM_TOP - 0.45
+                 DOOR_H + 0.39, radius=0.1, rng=rng)
+    zb = DRUM_TOP - 0.4
     sides = 96 if b.detail else 24
     if b.detail:
         OB.band(b, t(cx), t(cy), t(zb), [(t(r_out + 0.003), 0), (t(r_out + 0.003), t(0.16))], "blue_paint", sides=sides, stage=0.62,
                 tint=0.55)
-        n = 56
-        for i in range(n):
-            a = 2 * math.pi * i / n
-            pts = []
-            for j in range(9):
-                f = j / 8
-                ang = a + (2 * math.pi / n) * (0.1 + 0.7 * f)
-                zz = zb + 0.03 + 0.09 * math.sin(math.pi * min(1.0, f * 1.25))
-                if f > 0.8:
-                    zz -= 0.045 * (f - 0.8) / 0.2
-                rr = r_out + 0.008
-                pts.append((t(cx + rr * math.cos(ang)), t(cy + rr * math.sin(ang)), t(zz)))
-            b.tube_path(pts, t(0.007), "white_paint", sides=4, stage=0.63, caps=False)
+        _waves(b, r_out, zb + 0.03, 0.09, 44)
     OB.band(b, t(cx), t(cy), t(DRUM_TOP - 0.08), [(t(r_out - 0.02), 0), (t(r_out + 0.06), 0), (t(r_out + 0.07), t(0.08)),
                                                   (t(r_out - 0.02), t(0.08)), (t(r_out - 0.02), 0)], "orichalc", sides=sides,
             stage=0.64, tint=0.6)
 
 
-def dome(b, rng):
-    """The dome of turquoise tiles (OB.ring_roof swelling up), a marble lantern on its top with round windows
-    under an orichalc cap, an orichalc ball and spike on that."""
+def roofs(b, rng):
+    """The ring roof of turquoise tiles from the architrave up to the drum (OB.ring_roof, the observatory's), the
+    conical roof over the drum the same, a marble lantern on its top with round windows under an orichalc cap,
+    an orichalc ball and spike on that."""
     import bo_sculpt as K
     cx, cy = RC
-    OB.ring_roof(b, rng, cx, cy, EAVE[0], EAVE[1], CROWN[0], CROWN[1], bow=BOW, dome=True)
+    OB.ring_roof(b, rng, cx, cy, EAVE[0], EAVE[1], RING_TOP[0], RING_TOP[1])
+    OB.ring_roof(b, rng, cx, cy, CAP[0], CAP[1], CROWN[0], CROWN[1], stage=(0.9, 0.95))
     z0, z1 = CROWN[1] - 0.15, CROWN[1] + LANTERN_H
     b.solid("lantern", t(cx - LANTERN_R), t(cy - LANTERN_R), t(DRUM_TOP), t(cx + LANTERN_R), t(cy + LANTERN_R), t(z1 + 0.85))
     sides = 24 if b.detail else 10
     b.lathe(t(cx), t(cy), t(z0), [(t(LANTERN_R), 0), (t(LANTERN_R), t(z1 - z0)), (t(0.0), t(z1 - z0))], "marble", sides=sides,
-            stage=0.9, tint=0.65)
+            stage=0.95, tint=0.65)
     if b.detail:
         for k in range(6):  # round windows, dark behind
             a = 2 * math.pi * (k + 0.5) / 6
             zw = CROWN[1] + 0.24
             p = (cx + (LANTERN_R + 0.004) * math.cos(a), cy + (LANTERN_R + 0.004) * math.sin(a), zw)
             q = (cx + (LANTERN_R + 0.02) * math.cos(a), cy + (LANTERN_R + 0.02) * math.sin(a), zw)
-            b.tube_path(_T([p, q]), t(0.085), "orichalc", sides=12, stage=0.91, tint=0.55)
+            b.tube_path(_T([p, q]), t(0.085), "orichalc", sides=12, stage=0.95, tint=0.55)
             q2 = (cx + (LANTERN_R + 0.024) * math.cos(a), cy + (LANTERN_R + 0.024) * math.sin(a), zw)
-            b.tube_path(_T([q, q2]), t(0.064), "dark_wood", sides=12, stage=0.91, tint=0.2)
+            b.tube_path(_T([q, q2]), t(0.064), "dark_wood", sides=12, stage=0.95, tint=0.2)
     b.lathe(t(cx), t(cy), t(z1), [(t(LANTERN_R + 0.07), 0), (t(LANTERN_R + 0.07), t(0.045)), (t(LANTERN_R - 0.02), t(0.1)),
-                                  (t(0.2), t(0.22)), (t(0.08), t(0.3)), (t(0.0), t(0.32))], "orichalc", sides=sides, stage=0.92,
+                                  (t(0.2), t(0.22)), (t(0.08), t(0.3)), (t(0.0), t(0.32))], "orichalc", sides=sides, stage=0.96,
             tint=0.6, smooth=b.detail)  # the cap
     K.blob(b, (cx, cy, z1 + 0.4), (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda u, v, w: 0.085, "orichalc",
-           rings=8 if b.detail else 4, segs=10 if b.detail else 6, stage=0.93, tint=0.75)
-    b.lathe(t(cx), t(cy), t(z1 + 0.47), [(t(0.03), 0), (t(0.0), t(0.36))], "orichalc", sides=8 if b.detail else 4, stage=0.93,
+           rings=8 if b.detail else 4, segs=10 if b.detail else 6, stage=0.96, tint=0.75)
+    b.lathe(t(cx), t(cy), t(z1 + 0.47), [(t(0.03), 0), (t(0.0), t(0.36))], "orichalc", sides=8 if b.detail else 4, stage=0.96,
             tint=0.8)  # the spike
 
 
@@ -258,6 +313,14 @@ def furnace(b, rng):
               stage=0.61, tint=0.45)
     b.lathe(t(px), t(py), t(ztop + 0.07), [(t(0.16), 0), (t(0.0), t(0.05))], "roof_tile", sides=14 if b.detail else 6, stage=0.62,
             tint=0.55)
+    if b.detail:  # pale wood smoke over the chimney (groups 1-6 of the work loop): the shader thins it as it rises
+        import bo_sculpt as K
+        for k in range(SMOKE_PUFFS):
+            b.loop = 1 + k
+            K.blob(b, (px, py, ztop + 0.38), (1, 0, 0), (0, 0, 1), (0, 1, 0),
+                   lambda u, v, w, k=k: 0.13 * (1.0 + 0.15 * math.sin(4 * u + k) * math.cos(3 * w + k)), "light_smoke",
+                   rings=5, segs=8, tint=0.5)
+        b.loop = None
     with b.raised(t(PAVE)):
         D.woodpile(b, x0 + 0.02, y1 + 0.25, rng, along_x=True, length=0.95, depth=0.4, height=0.5, block=False)
 
@@ -311,8 +374,8 @@ def green(b, rng):
     P.cypress(b, rng, 7.25, 0.75, z=PAVE, h=2.8, potted=True)
     D.potted_plant(b, 7.35, 3.3, scale=0.6, rng=rng, z=PAVE, name="laurel east", bloom=None)
     D.potted_plant(b, 7.35, 4.75, scale=0.5, rng=rng, z=PAVE, name="oleander east", bloom="flower_red")
-    for k, px in enumerate((3.25, 4.75)):
-        D.potted_plant(b, px, 5.3, scale=0.42, rng=rng, z=PAVE, name="flowers %d" % k)
+    for k, (px, py) in enumerate(((2.2, 5.6), (6.0, 5.5))):  # either side of the steps to the door
+        D.potted_plant(b, px, py, scale=0.42, rng=rng, z=PAVE, name="flowers %d" % k)
 
 
 @makes("water", "cloth", "oil", "sponge")
@@ -349,6 +412,57 @@ def labrum(b, rng):
     LA._round_sheet(b, sx, sy, R - 0.06, zw, ((land[0], land[1]), 1, 0.0, 0.0), sides + 8)
 
 
+def dolphin(b, p0, p1, p2):
+    """A small bronze dolphin (the fountain's, bo_fountain.dolphin, at 0.55 of its size): its body lofted along an
+    arched spine from the flukes at p0 over p1 to the beak's tip at p2, a hooked dorsal fin, two flippers, the
+    flukes notched, inlaid eyes. Returns its mouth and the way the beak points."""
+    import bo_sculpt as K
+    from bo_fountain import _table, _norm3, _cross3
+    sc = 0.55
+    n = 22 if b.detail else 8
+    spine = [tuple((1 - f) ** 2 * p0[i] + 2 * f * (1 - f) * p1[i] + f * f * p2[i] for i in range(3))
+             for f in (k / (n - 1) for k in range(n))]
+    W = [(f, v * sc) for f, v in [(0.0, 0.012), (0.06, 0.02), (0.3, 0.06), (0.55, 0.12), (0.72, 0.11), (0.82, 0.085), (0.88, 0.06),
+                                  (0.92, 0.032), (1.0, 0.012)]]
+    H = [(f, v * sc) for f, v in [(0.0, 0.02), (0.06, 0.035), (0.3, 0.1), (0.55, 0.14), (0.72, 0.12), (0.82, 0.1), (0.88, 0.075),
+                                  (0.92, 0.03), (1.0, 0.012)]]
+
+    def lift(f):
+        return sc * (0.028 * math.exp(-((f - 0.83) / 0.045) ** 2) - 0.018 * max(0.0, min(1.0, (f - 0.88) / 0.05)))
+    b.prop("dolphin", t(p0[0] - 0.14), t(p0[1] - 0.04), t(p2[2] - 0.08), t(p0[0] + 0.14), t(p2[1] + 0.06), t(p1[2] + 0.06))
+    _, fr = K.loft(b, spine, (1.0, 0.0, 0.0), lambda f: _table(W, f), lambda f: _table(H, f), lift, "bronze",
+                   sides=16 if b.detail else 7, tint=0.5)
+
+    def at_f(f):
+        k = min(int(f * (n - 1)), n - 2)
+        g = f * (n - 1) - k
+        return tuple(spine[k][i] + (spine[k + 1][i] - spine[k][i]) * g for i in range(3)), fr[k]
+    p, (tg, d, sd) = at_f(0.5)
+    top = tuple(p[i] + d[i] * (_table(H, 0.5) - 0.004) for i in range(3))
+    fin = [(-0.08, 0.0), (0.07, 0.0), (0.03, 0.04), (-0.04, 0.1), (-0.1, 0.125), (-0.075, 0.07)]
+    K.plate(b, [tuple(top[i] + (tg[i] * a + d[i] * e) * sc for i in range(3)) for a, e in fin], sd, 0.01, "bronze", tint=0.45)
+    p, (tg, d, sd) = at_f(0.72)
+    for s_ in (-1, 1):
+        root = tuple(p[i] + sd[i] * s_ * _table(W, 0.72) * 0.85 - d[i] * _table(H, 0.72) * 0.45 for i in range(3))
+        out = _norm3(tuple(sd[i] * s_ * 0.6 - d[i] * 0.8 for i in range(3)))
+        nrm = _norm3(_cross3(out, tg))
+        shape = [(0.0, 0.0), (0.06, 0.0), (0.02, 0.06), (-0.06, 0.11), (-0.04, 0.05)]
+        K.plate(b, [tuple(root[i] + (tg[i] * a + out[i] * e) * sc for i in range(3)) for a, e in shape], nrm, 0.008, "bronze",
+                tint=0.45)
+    p, (tg, d, sd) = at_f(0.02)
+    half = [(0.0, -0.02), (0.05, 0.0), (0.12, 0.05), (0.15, 0.09), (0.11, 0.085), (0.04, 0.055), (0.0, 0.07)]
+    outline = [(a, e) for a, e in half] + [(-a, e) for a, e in reversed(half[1:-1])]
+    K.plate(b, [tuple(p[i] + (sd[i] * a - tg[i] * e) * sc for i in range(3)) for a, e in outline], d, 0.012, "bronze", tint=0.45)
+    if b.detail:
+        p, (tg, d, sd) = at_f(0.855)
+        for s_ in (-1, 1):
+            e = tuple(p[i] + sd[i] * s_ * _table(W, 0.855) * 0.97 - d[i] * 0.007 for i in range(3))
+            look = _norm3(tuple(sd[i] * s_ + tg[i] * 0.35 for i in range(3)))
+            K.eye(b, e, look, d, 0.011, iris="ochre", lid="bronze")
+    tip, (tg, d, sd) = at_f(1.0)
+    return tuple(tip[i] - tg[i] * 0.004 for i in range(3)), tg
+
+
 def _scallop_pt(hinge, R, a, f, lean):
     """A point of the standing scallop: angle a from upright (radians, - west, + east), f of the radius out, the
     ribs' waves across it and the bowl curving forward (south) to its rim."""
@@ -370,7 +484,7 @@ def shell(b, rng):
     R = 0.85
     hinge = (sx, (py0 + py1) / 2, zp + 0.02)
     lean = 0.15
-    b.prop("shell", t(sx - R - 0.02), t(py0 - 0.15), t(zp), t(sx + R + 0.02), t(py1 + 0.12), t(zp + R + 0.04))
+    b.prop("shell", t(sx - R - 0.02), t(py0 - 0.15), t(zp), t(sx + R + 0.02), t(py1 + 0.025), t(zp + R + 0.04))
     na, nf = (40, 10) if b.detail else (12, 3)
     amax = math.radians(80)
     grid = [[_scallop_pt(hinge, R, -amax + 2 * amax * i / na, 0.06 + 0.94 * j / nf, lean) for j in range(nf + 1)] for i in range(na + 1)]
@@ -396,10 +510,9 @@ def shell(b, rng):
     zw = zt - 0.06
     pts = [(sx, by + 0.08, zw)] + [(sx + (br - 0.1) * math.cos(math.pi * k / 16), by + 0.08 + (br - 0.18) * math.sin(math.pi * k / 16), zw)
                                    for k in range(17)]
-    # The pipe from the plinth's face at the hinge, the water out of it.
-    mouth = (sx, py1 + 0.1, zp - 0.08)
-    b.tube_path(_T([(sx, py1 - 0.02, zp - 0.08), mouth]), t(0.025), "bronze", sides=8 if b.detail else 4, stage=0.9, tint=0.5)
-    land = LA._pour(b, mouth, (0.0, 0.45, 0.0), zw, 0.02, spray=10)
+    # A bronze dolphin on the plinth's face under the shell (owner 2026-12-05: "Delfinią"), the water from its mouth.
+    mouth, tg = dolphin(b, (sx, py1 + 0.07, zp - 0.05), (sx, py1 + 0.22, zp + 0.2), (sx, py1 + 0.42, zp - 0.04))
+    land = LA._pour(b, mouth, tuple(0.35 * v for v in tg), zw, 0.018, spray=10)
     faces = b.poly(list(reversed(_T(pts))), "water", stage=0.99)
     b.two_sided.update(faces)
     b.water(faces, pool=((t(land[0]), t(land[1])), 1, 0.0, 0.0))
@@ -454,11 +567,36 @@ def towels(b, rng):
 
 def build(b, rng, story_name, room):
     paving(b, rng)
-    step(b, rng)
+    podium(b, rng)
     drum(b, rng)
-    dome(b, rng)
+    colonnade(b, rng)
+    roofs(b, rng)
     furnace(b, rng)
     pool(b, rng)
     green(b, rng)
     story(b, rng, story_name)
-    b.scaffold(height=t(7.0))
+    b.scaffold(height=t(7.8))
+    smoke_loop(b)
+
+
+def smoke_loop(b):
+    """The smoke's loop: a puff every second, rising 2.2 m from the chimney, swelling and drifting east with the
+    wind (the foundry's smoke, ch. 37); the baths are always open (no workers), so it always runs."""
+    if not b.detail:
+        return
+    from mathutils import Matrix, Vector
+    px, py = (FURNACE[0] + FURNACE[2]) / 2, FURNACE[1] + 0.3
+    z = CHIMNEY_TOP + 0.38
+
+    def pose(time):
+        tt = time % PERIOD
+        out = {}
+        for k in range(SMOKE_PUFFS):
+            u = (tt / PERIOD + k / SMOKE_PUFFS) % 1.0
+            grow = (0.6 + 2.0 * u) * min(1.0, (1.0 - u) / 0.12) * min(1.0, u / 0.08 + 0.3)
+            p = Vector((t(px), -t(py), t(z)))
+            about = Matrix.Translation(p) @ Matrix.Diagonal((grow, grow, grow, 1.0)) @ Matrix.Translation(-p)
+            out[1 + k] = Matrix.Translation(Vector((t(0.5 * u * u), 0.0, t(2.2 * u)))) @ about
+        return out
+    b.loop_anim = (PERIOD, pose)
+    b.loop_allow = ()

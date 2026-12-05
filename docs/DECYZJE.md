@@ -763,3 +763,7 @@ Właściciel: „koń w stajni nie ma jak wyjść z działki. Proponuję w murku
 ### 2026-12-05: Łaźnie
 
 Właściciel: „Ok następny budynek”, wybór „Łaźnie (Rekomendacja)”. Ozdoba Atlantydy 4×4: rotunda z kopułą z turkusowej dachówki, piec z drewnem, basen zimnej wody z muszlą, zieleń; trzy historie (labrum, muszla, kąpiący się) (`tools/blender/bo_baths.py`, STYL-BUDOWLI rozdz. 68). Woda płynie bez pracowników (`ALWAYS_WORKING` w `boot.gd`). Mechanika bez zmian.
+
+### 2026-12-05: Łaźnie w stylu obserwatorium, jasny dym, delfin
+
+Właściciel: „Tak, ma iść dym, jaśniejszy”, „Delfinią”, „Popraw budynek łaźni - pójdź bardziej w styl okrągłego budynku z dachem jak w obserwatorium”. Rotunda pod kopułą zastąpiona okrągłą budowlą jak obserwatorium: stopnie, kolumnada, pierścieniowy dach z turkusowej dachówki, bęben z oknami nad nim i stożkowy dach z latarnią. Z komina pieca idzie jasny dym w pętli (nowy materiał `light_smoke`, w shaderze jak `smoke`). W historii z muszlą woda płynie z pyska delfina z brązu. STYL-BUDOWLI rozdz. 68.

@@ -155,6 +155,7 @@ MATERIALS = {
     "hot_metal": dict(cls="metal", thickness=0.0, density=7800, coat=False, only="fire", shape="a blade red-hot from the hearth, held in tongs on the anvil: glowing orange, it shimmers; only at work (building.gdshader)"),
     "flame": dict(cls="liquid", thickness=0.0, density=1, coat=False, only="fire", shape="tongues of fire: no weight, gone when the work stops; glowing and flickering (building.gdshader)"),
     "smoke": dict(cls="liquid", thickness=0.0, density=1, coat=False, only="fire", shape="puffs of smoke rising and thinning out: no weight, only at work (building.gdshader)"),
+    "light_smoke": dict(cls="liquid", thickness=0.0, density=1, coat=False, only="fire", shape="pale puffs of wood smoke rising and thinning out: no weight, only at work (building.gdshader)"),
     "molten_orichalc": dict(cls="liquid", thickness=0.0, density=8900, coat=False, only="fire", shape="molten orichalc poured from the furnace into a mould, glowing red; only at work"),
     "molten_bronze": dict(cls="liquid", thickness=0.0, density=8700, coat=False, only="fire", shape="molten bronze poured from the furnace into a mould, glowing; only at work"),
     "antler": dict(cls="wood", thickness=0.01, density=1800, coat=False, shape="a deer's antler: bone, a beam and tines, pale, the points ivory"),
