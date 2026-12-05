@@ -3419,6 +3419,78 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, mleczarnia: chłodna izba serowni z kamienia polnego pod strzechą, zagroda z plecionek z kozą dojoną do skopka (koza skubie siano w pętli pracy), kocioł mleka nad ogniem z mieszadłem w pętli, stół z serem ociekającym w koszykach, pary krążków sera na regale według zapasu; historia: twaróg: płócienne worki ze świeżym serem ociekające serwatką na drągu nad cebrem"
  },
+ "dolphin_sculpture_leap.glb": {
+  "building": "dolphin_sculpture",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "rzeźba delfinów 3 × 3: szeroki marmurowy basen z turkusowym pasem, brązowe delfiny lejące wodę z dziobów; historia: skok: trzy delfiny wyskakują z wody wokół marmurowej fali"
+ },
+ "dolphin_sculpture_leap_lod1.glb": {
+  "building": "dolphin_sculpture",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "rzeźba delfinów 3 × 3: szeroki marmurowy basen z turkusowym pasem, brązowe delfiny lejące wodę z dziobów; historia: skok: trzy delfiny wyskakują z wody wokół marmurowej fali"
+ },
+ "dolphin_sculpture_pair.glb": {
+  "building": "dolphin_sculpture",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "rzeźba delfinów 3 × 3: szeroki marmurowy basen z turkusowym pasem, brązowe delfiny lejące wodę z dziobów; historia: para: dwa wielkie delfiny wznoszą się ze skały i krzyżują nad wodą"
+ },
+ "dolphin_sculpture_pair_lod1.glb": {
+  "building": "dolphin_sculpture",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "rzeźba delfinów 3 × 3: szeroki marmurowy basen z turkusowym pasem, brązowe delfiny lejące wodę z dziobów; historia: para: dwa wielkie delfiny wznoszą się ze skały i krzyżują nad wodą"
+ },
+ "dolphin_sculpture_sphere.glb": {
+  "building": "dolphin_sculpture",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "rzeźba delfinów 3 × 3: szeroki marmurowy basen z turkusowym pasem, brązowe delfiny lejące wodę z dziobów; historia: kula: kolumna z kulą z orichalku, cztery delfiny głowami w dół u jej stóp"
+ },
+ "dolphin_sculpture_sphere_lod1.glb": {
+  "building": "dolphin_sculpture",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "rzeźba delfinów 3 × 3: szeroki marmurowy basen z turkusowym pasem, brązowe delfiny lejące wodę z dziobów; historia: kula: kolumna z kulą z orichalku, cztery delfiny głowami w dół u jej stóp"
+ },
  "drama_school.glb": {
   "building": "drama_school",
   "footprint": [
@@ -8170,6 +8242,78 @@
   "license": "własny (R-017)",
   "note": "drzewo pomarańczowe: krótki pień, gęsta okrągła korona, owoce według dojrzałości (6 faz: bez owoców, kwiat, zielone, zielone i pomarańczowe, pomarańczowe, dojrzałe z opadłymi)"
  },
+ "orrery_pool.glb": {
+  "building": "orrery",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "planetarium 3 × 3: okrągła platforma, Ziemia z turkusowego kamienia na osi, siedem ramion z gwiazdami wędrownymi krąży wokół; historia: basen: planetarium stoi w płytkim okrągłym basenie"
+ },
+ "orrery_pool_lod1.glb": {
+  "building": "orrery",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "planetarium 3 × 3: okrągła platforma, Ziemia z turkusowego kamienia na osi, siedem ramion z gwiazdami wędrownymi krąży wokół; historia: basen: planetarium stoi w płytkim okrągłym basenie"
+ },
+ "orrery_ring.glb": {
+  "building": "orrery",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "planetarium 3 × 3: okrągła platforma, Ziemia z turkusowego kamienia na osi, siedem ramion z gwiazdami wędrownymi krąży wokół; historia: zodiak: pierścień zodiaku na czterech nogach wokół obracających się gwiazd"
+ },
+ "orrery_ring_lod1.glb": {
+  "building": "orrery",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "planetarium 3 × 3: okrągła platforma, Ziemia z turkusowego kamienia na osi, siedem ramion z gwiazdami wędrownymi krąży wokół; historia: zodiak: pierścień zodiaku na czterech nogach wokół obracających się gwiazd"
+ },
+ "orrery_stars.glb": {
+  "building": "orrery",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "planetarium 3 × 3: okrągła platforma, Ziemia z turkusowego kamienia na osi, siedem ramion z gwiazdami wędrownymi krąży wokół; historia: gwiazdy: posadzka w głębokim błękicie z gwiazdami z orichalku"
+ },
+ "orrery_stars_lod1.glb": {
+  "building": "orrery",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "planetarium 3 × 3: okrągła platforma, Ziemia z turkusowego kamienia na osi, siedem ramion z gwiazdami wędrownymi krąży wokół; historia: gwiazdy: posadzka w głębokim błękicie z gwiazdami z orichalku"
+ },
  "palace.glb": {
   "building": "palace",
   "footprint": [
@@ -9261,6 +9405,78 @@
   "license": "własny (R-017)",
   "note": "niski obelisk 1 × 1: obelisk ok. 2 m na cokole ze stopniami, piramidion z orichalku; historia: fale: biały obelisk z pasem malowanych fal, szczyt z orichalku"
  },
+ "spring_cleft.glb": {
+  "building": "spring",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "źródło 3 × 3: skały z tyłu, woda spływa do stawu o falistym brzegu, paprocie w szczelinach; historia: szczelina: woda wypływa ze szczeliny między skałami"
+ },
+ "spring_cleft_lod1.glb": {
+  "building": "spring",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "źródło 3 × 3: skały z tyłu, woda spływa do stawu o falistym brzegu, paprocie w szczelinach; historia: szczelina: woda wypływa ze szczeliny między skałami"
+ },
+ "spring_shell.glb": {
+  "building": "spring",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "źródło 3 × 3: skały z tyłu, woda spływa do stawu o falistym brzegu, paprocie w szczelinach; historia: muszla: muszla z orichalku na marmurowej płycie w skałach leje wodę"
+ },
+ "spring_shell_lod1.glb": {
+  "building": "spring",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "źródło 3 × 3: skały z tyłu, woda spływa do stawu o falistym brzegu, paprocie w szczelinach; historia: muszla: muszla z orichalku na marmurowej płycie w skałach leje wodę"
+ },
+ "spring_steps.glb": {
+  "building": "spring",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "źródło 3 × 3: skały z tyłu, woda spływa do stawu o falistym brzegu, paprocie w szczelinach; historia: półki: woda spada po trzech skalnych półkach"
+ },
+ "spring_steps_lod1.glb": {
+  "building": "spring",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "źródło 3 × 3: skały z tyłu, woda spływa do stawu o falistym brzegu, paprocie w szczelinach; historia: półki: woda spada po trzech skalnych półkach"
+ },
  "stadium.glb": {
   "building": "stadium",
   "footprint": [
@@ -9408,6 +9624,78 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury"
+ },
+ "stone_circle_altar.glb": {
+  "building": "stone_circle",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "krąg kamienny 4 × 4: krąg kamieni z niebiesko-szarego i turkusowego kamienia na trawie wokół ołtarza; historia: ołtarz: niskie kamienie wokół wielkiego ołtarza i stojącego kamienia z tarczą z orichalku"
+ },
+ "stone_circle_altar_lod1.glb": {
+  "building": "stone_circle",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "krąg kamienny 4 × 4: krąg kamieni z niebiesko-szarego i turkusowego kamienia na trawie wokół ołtarza; historia: ołtarz: niskie kamienie wokół wielkiego ołtarza i stojącego kamienia z tarczą z orichalku"
+ },
+ "stone_circle_lintels.glb": {
+  "building": "stone_circle",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "krąg kamienny 4 × 4: krąg kamieni z niebiesko-szarego i turkusowego kamienia na trawie wokół ołtarza; historia: nadproża: dwanaście kamieni, parami pod nadprożami z pasem orichalku"
+ },
+ "stone_circle_lintels_lod1.glb": {
+  "building": "stone_circle",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "krąg kamienny 4 × 4: krąg kamieni z niebiesko-szarego i turkusowego kamienia na trawie wokół ołtarza; historia: nadproża: dwanaście kamieni, parami pod nadprożami z pasem orichalku"
+ },
+ "stone_circle_menhirs.glb": {
+  "building": "stone_circle",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "krąg kamienny 4 × 4: krąg kamieni z niebiesko-szarego i turkusowego kamienia na trawie wokół ołtarza; historia: menhiry: dziewięć wysokich kamieni ze spiralami z orichalku"
+ },
+ "stone_circle_menhirs_lod1.glb": {
+  "building": "stone_circle",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "krąg kamienny 4 × 4: krąg kamieni z niebiesko-szarego i turkusowego kamienia na trawie wokół ołtarza; historia: menhiry: dziewięć wysokich kamieni ze spiralami z orichalku"
  },
  "storehouse.glb": {
   "building": "storehouse",
@@ -10144,6 +10432,78 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, tartak: chata z tynkowanej cegły pod brązową dachówką, kłody od drwali na legarach (dwie na kurs, do trzech kursów), kłoda na wysokich kozłach rozpiłowywana na deski piłą ramową w pętli pracy, wióry i trociny pod nią; tarcica na wóz w stosach na krzyż według zapasu, drewno opałowe i pieniek z siekierą; historia: koło: koło wozu złożone na pniu u kołodzieja, zapasowe szprychy obok"
+ },
+ "topiary_dolphin.glb": {
+  "building": "topiary",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ogród topiarny 3 × 3: cztery trawniki między ścieżkami, strzyżony bukszpan w turkusowych donicach, figura pośrodku; historia: delfin: delfin z bukszpanu wyskakuje z zielonej fali pośrodku"
+ },
+ "topiary_dolphin_lod1.glb": {
+  "building": "topiary",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ogród topiarny 3 × 3: cztery trawniki między ścieżkami, strzyżony bukszpan w turkusowych donicach, figura pośrodku; historia: delfin: delfin z bukszpanu wyskakuje z zielonej fali pośrodku"
+ },
+ "topiary_spirals.glb": {
+  "building": "topiary",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ogród topiarny 3 × 3: cztery trawniki między ścieżkami, strzyżony bukszpan w turkusowych donicach, figura pośrodku; historia: spirale: bukszpan strzyżony w spirale, wielka spirala pośrodku"
+ },
+ "topiary_spirals_lod1.glb": {
+  "building": "topiary",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ogród topiarny 3 × 3: cztery trawniki między ścieżkami, strzyżony bukszpan w turkusowych donicach, figura pośrodku; historia: spirale: bukszpan strzyżony w spirale, wielka spirala pośrodku"
+ },
+ "topiary_tiers.glb": {
+  "building": "topiary",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ogród topiarny 3 × 3: cztery trawniki między ścieżkami, strzyżony bukszpan w turkusowych donicach, figura pośrodku; historia: kule: bukszpan strzyżony w kule na pniu, wysokie drzewko pośrodku"
+ },
+ "topiary_tiers_lod1.glb": {
+  "building": "topiary",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ogród topiarny 3 × 3: cztery trawniki między ścieżkami, strzyżony bukszpan w turkusowych donicach, figura pośrodku; historia: kule: bukszpan strzyżony w kule na pniu, wysokie drzewko pośrodku"
  },
  "tower_atlantean_ivy.glb": {
   "building": "tower",

@@ -675,11 +675,11 @@ func _build_view() -> void:
 			node.cam_target = Vector3(9.0, 0, 35.0)
 			node.cam.size = 15.0
 			node._place_camera()
-	elif build_view == 71:  # Atlantean decorations (tools/blender/bo_atlantis_ae.py, docs/STYL-BUDOWLI.md ch. 73): a row
+	elif build_view == 71:  # Atlantean decorations (tools/blender/bo_atlantis_ae.py, docs/STYL-BUDOWLI.md ch. 73-74): a row
 		# per building, its three stories and the first one's far view; the water moving where there is some
 		node.ui.visible = false
 		var arows := [["bird_bath", 1], ["short_obelisk", 1], ["tall_obelisk", 1], ["water_park", 2], ["shell_garden", 2],
-			["sundial", 2]]
+			["sundial", 2], ["dolphin_sculpture", 3], ["orrery", 3], ["spring", 3], ["topiary", 3], ["stone_circle", 4]]
 		var az := 29.0
 		for r in arows:
 			var size: int = r[1]
@@ -695,8 +695,8 @@ func _build_view() -> void:
 				node._set_look(am, {"age_days": 40, "type": r[0], "workers": 0})
 			az += size + 1.0
 		if zoom == 0.0:
-			node.cam_target = Vector3(7.0, 0, 35.0)
-			node.cam.size = 15.0
+			node.cam_target = Vector3(9.0, 0, 44.0)
+			node.cam.size = 26.0
 			node._place_camera()
 	elif build_view == 67:  # baths (tools/blender/bo_baths.py, docs/STYL-BUDOWLI.md ch. 68): the three stories with their
 		# water running, their far views

@@ -1466,14 +1466,16 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 	"bird_bath": ["doves", "shells", "flowers"], "short_obelisk": ["waves", "sun", "coral"],
 	"tall_obelisk": ["marble", "teal", "spiral"], "water_park": ["jets", "cascade", "lilies"],
 	"shell_garden": ["scallop", "conch", "pearl"], "sundial": ["bowl", "floor", "ring"],
+	"dolphin_sculpture": ["leap", "pair", "sphere"], "orrery": ["ring", "pool", "stars"], "spring": ["cleft", "shell", "steps"],
+	"topiary": ["spirals", "tiers", "dolphin"], "stone_circle": ["lintels", "menhirs", "altar"],
 	"column": ["doric", "ionic", "corinthian"], "park": ["olive", "cypress", "oleander"], "bench": ["laurel", "cypress", "pots"],
 	"flower_garden": ["urn", "cypress", "well"], "gazebo": ["vine", "roses", "ivy"], "hedge_maze": ["herm", "cypress", "urn"],
 	"fish_pond": ["lilies", "bridge", "island"],
 	"cattle": ["brown", "black", "fawn"]}  # cattle: a cow's coat by its id; the bull its own model (_model_name)
 # Buildings with no workers whose moving parts run while they stand: the palace's pennants fly while the city lives
-# (STYL-BUDOWLI ch. 49), the baths' water runs (ch. 68), the fish pond's face ripples (ch. 70), the Atlantean bird basin
-# and water garden run theirs (ch. 73).
-const ALWAYS_WORKING := ["palace", "baths", "fish_pond", "bird_bath", "water_park"]
+# (STYL-BUDOWLI ch. 49), the baths' water runs (ch. 68), the fish pond's face ripples (ch. 70), the Atlantean bird basin,
+# water garden, dolphins and spring run theirs and the orrery's stars turn (ch. 73-74).
+const ALWAYS_WORKING := ["palace", "baths", "fish_pond", "bird_bath", "water_park", "dolphin_sculpture", "orrery", "spring"]
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
 

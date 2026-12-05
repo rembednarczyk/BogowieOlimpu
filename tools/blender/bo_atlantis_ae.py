@@ -45,6 +45,21 @@ STORIES = {
     "sundial": {"bowl": "czasza: marmurowy blok z wydrążoną półkulą i godzinami, gnomon z orichalku",
                 "floor": "posadzka: wielka tarcza w posadzce z liniami godzin z orichalku i pochyłym gnomonem",
                 "ring": "pierścień: pierścień z orichalku na cokole, przez środek pręt równoległy do osi nieba"},
+    "dolphin_sculpture": {"leap": "skok: trzy delfiny wyskakują z wody wokół marmurowej fali",
+                          "pair": "para: dwa wielkie delfiny wznoszą się ze skały i krzyżują nad wodą",
+                          "sphere": "kula: kolumna z kulą z orichalku, cztery delfiny głowami w dół u jej stóp"},
+    "orrery": {"ring": "zodiak: pierścień zodiaku na czterech nogach wokół obracających się gwiazd",
+               "pool": "basen: planetarium stoi w płytkim okrągłym basenie",
+               "stars": "gwiazdy: posadzka w głębokim błękicie z gwiazdami z orichalku"},
+    "spring": {"cleft": "szczelina: woda wypływa ze szczeliny między skałami",
+               "shell": "muszla: muszla z orichalku na marmurowej płycie w skałach leje wodę",
+               "steps": "półki: woda spada po trzech skalnych półkach"},
+    "topiary": {"spirals": "spirale: bukszpan strzyżony w spirale, wielka spirala pośrodku",
+                "tiers": "kule: bukszpan strzyżony w kule na pniu, wysokie drzewko pośrodku",
+                "dolphin": "delfin: delfin z bukszpanu wyskakuje z zielonej fali pośrodku"},
+    "stone_circle": {"lintels": "nadproża: dwanaście kamieni, parami pod nadprożami z pasem orichalku",
+                     "menhirs": "menhiry: dziewięć wysokich kamieni ze spiralami z orichalku",
+                     "altar": "ołtarz: niskie kamienie wokół wielkiego ołtarza i stojącego kamienia z tarczą z orichalku"},
 }
 NOTES = {
     "bird_bath": "poidełko dla ptaków 1 × 1: płytka czasza z wodą na smukłej nóżce, bruk Atlantydy",
@@ -53,6 +68,11 @@ NOTES = {
     "water_park": "park wodny 2 × 2: basen z wodą w marmurowym obrzeżu z turkusowym pasem, zieleń w narożnikach",
     "shell_garden": "ogród z muszli 2 × 2: piasek w marmurowym obrzeżu, muszle i korale, ścieżka z płyt",
     "sundial": "zegar słoneczny 2 × 2: okrągła platforma z dwóch stopni, zegar pośrodku, donice w narożnikach",
+    "dolphin_sculpture": "rzeźba delfinów 3 × 3: szeroki marmurowy basen z turkusowym pasem, brązowe delfiny lejące wodę z dziobów",
+    "orrery": "planetarium 3 × 3: okrągła platforma, Ziemia z turkusowego kamienia na osi, siedem ramion z gwiazdami wędrownymi krąży wokół",
+    "spring": "źródło 3 × 3: skały z tyłu, woda spływa do stawu o falistym brzegu, paprocie w szczelinach",
+    "topiary": "ogród topiarny 3 × 3: cztery trawniki między ścieżkami, strzyżony bukszpan w turkusowych donicach, figura pośrodku",
+    "stone_circle": "krąg kamienny 4 × 4: krąg kamieni z niebiesko-szarego i turkusowego kamienia na trawie wokół ołtarza",
 }
 
 
@@ -575,7 +595,9 @@ def build_sundial(b, rng, story):
     north = (0.0, -1.0)
     if story == "floor":
         R = 1.0
-        _disc(b, cx, cy, R, z + 0.012, "marble", 0.32, 0.72, n=40 if b.detail else 12)
+        nd = 40 if b.detail else 12
+        G._slab(b, [(cx + R * math.cos(2 * math.pi * k / nd), cy + R * math.sin(2 * math.pi * k / nd)) for k in range(nd)], z, z + 0.012,
+                "marble", 0.32, 0.72)
         if b.detail:  # the hour lines from the gnomon's foot, fanned over the south half (morning west, evening east)
             for k in range(13):
                 a = math.radians(-90 + 180 * k / 12) + math.pi / 2
@@ -640,8 +662,453 @@ def build_sundial(b, rng, story):
         D.potted_plant(b, px, py, scale=0.5, rng=rng, name="pot %d" % (k + 1), z=PAVE)
 
 
+# --- the dolphin sculpture ---------------------------------------------------------------------------------------
+
+DOLPHIN_C, DOLPHIN_R = (3.0, 3.0), 2.4  # the basin's centre and radius
+DOLPHIN_RIM = PAVE + 0.45
+DOLPHIN_W = DOLPHIN_RIM - 0.07  # the water's face
+
+
+@makes("plant", "soil", "water")
+def build_dolphin_sculpture(b, rng, story):
+    """A wide round basin of marble with a turquoise band, the story's bronze dolphins leaping in it, each pouring
+    water from its beak into the basin; shrubs in the corners."""
+    import bo_baths as BA
+    import bo_laboratory as LA
+    cx, cy = DOLPHIN_C
+    R = DOLPHIN_R
+    pave(b, 6.0, rng, skip=lambda x, y: math.dist((x, y), (cx, cy)) < R + 0.05)
+    basin(b, "basin", cx, cy, R, 0.0, DOLPHIN_RIM, wall=0.16)
+    zw = DOLPHIN_W
+    m = b.mark()
+    if story == "leap":  # a marble wave in the middle, three dolphins leaping out of the water round it
+        b.lathe(t(cx), t(cy), t(0.06), [(t(0.85), 0), (t(0.8), t(0.35)), (t(0.62), t(0.72)), (t(0.32), t(0.98)), (t(0.0), t(1.05))],
+                "marble", sides=24 if b.detail else 8, stage=0.5, tint=0.72, shape=(lambda q: 1.0 + 0.16 * math.sin(3 * q)) if b.detail else None)
+        leaps = []
+        for k in range(3):
+            a = math.pi / 2 + 2 * math.pi * k / 3
+            ux, uy = math.cos(a), math.sin(a)
+            vx, vy = -uy, ux  # each leaps round the middle
+            p0 = (cx + 1.25 * ux - 0.6 * vx, cy + 1.25 * uy - 0.6 * vy, zw - 0.05)
+            p1 = (cx + 1.45 * ux, cy + 1.45 * uy, zw + 1.55)
+            p2 = (cx + 1.6 * ux + 0.65 * vx, cy + 1.6 * uy + 0.65 * vy, zw + 0.55)
+            leaps.append(BA.dolphin(b, p0, p1, p2, sc=1.25, prop=False))
+    elif story == "pair":  # two great dolphins rising from a marble rock, their bodies crossing, beaks down
+        b.lathe(t(cx), t(cy), t(0.06), [(t(0.55), 0), (t(0.5), t(0.5)), (t(0.35), t(0.8)), (t(0.0), t(0.9))], "marble",
+                sides=16 if b.detail else 6, stage=0.45, tint=0.6, shape=(lambda q: 1.0 + 0.12 * math.sin(5 * q)) if b.detail else None)
+        leaps = []
+        for s_ in (-1, 1):
+            p0 = (cx - s_ * 0.25, cy + 0.1 * s_, 0.85)
+            p1 = (cx + s_ * 0.6, cy - 0.15 * s_, 2.7)
+            p2 = (cx + s_ * 1.55, cy - 0.05 * s_, zw + 0.75)
+            leaps.append(BA.dolphin(b, p0, p1, p2, sc=1.7, prop=False))
+    else:  # sphere: a column with an orichalc sphere, four dolphins head down round its foot
+        b.lathe(t(cx), t(cy), t(0.06), [(t(0.32), 0), (t(0.32), t(0.12)), (t(0.2), t(0.2)), (t(0.17), t(1.7)), (t(0.25), t(1.82)),
+                                        (t(0.0), t(1.82))], "marble", sides=16 if b.detail else 6, stage=0.45, tint=0.62)
+        K.blob(b, (cx, cy, 1.88 + 0.42), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.42, "orichalc",
+               rings=12 if b.detail else 5, segs=16 if b.detail else 7, stage=0.5, tint=0.6)
+        if b.detail:  # the sky's bands on it
+            for z_, r_ in ((2.3, 0.425), (2.3 + 0.2, 0.375), (2.3 - 0.2, 0.375)):
+                pts = [(cx + r_ * math.cos(2 * math.pi * i / 32), cy + r_ * math.sin(2 * math.pi * i / 32), z_) for i in range(33)]
+                b.tube_path(_T(pts), t(0.012), "teal_stone", sides=4, stage=0.51, caps=False)
+        leaps = []
+        for k in range(4):
+            a = math.pi / 4 + math.pi / 2 * k
+            ux, uy = math.cos(a), math.sin(a)
+            p0 = (cx + 0.3 * ux, cy + 0.3 * uy, 1.45)
+            p1 = (cx + 0.75 * ux, cy + 0.75 * uy, 1.35)
+            p2 = (cx + 0.95 * ux, cy + 0.95 * uy, zw + 0.42)
+            leaps.append(BA.dolphin(b, p0, p1, p2, sc=0.95, prop=False))
+    b.solid_since("sculpture", m)
+    for k, (mouth, tg) in enumerate(leaps):  # the water from each beak into the basin
+        LA._pour(b, mouth, tuple(0.5 * v for v in tg), zw, 0.025, spray=8)
+    n = 48 if b.detail else 14
+    pool_face(b, cx, cy, R - 0.16, zw, n=n, ripples=(len(leaps), 1.4, math.pi / 2))
+    for k, (x, y) in enumerate(((0.32, 0.32), (5.68, 0.32), (0.32, 5.68), (5.68, 5.68))):
+        G.shrub(b, x, y, PAVE, 0.55, ("oleander", "box", "myrtle", "box")[k], rng, name="shrub %d" % (k + 1))
+
+
+# --- the orrery ---------------------------------------------------------------------------------------------------
+
+ORR_C = (3.0, 3.0)
+ORR_PERIOD = 16.0
+ORR_EARTH = (2.35, 0.3)  # the Earth's height and radius
+# The wandering stars round the Earth (common knowledge: the ancients' order outward): name, reach, height, size,
+# material, turns in the loop.
+ORR_STARS = [("moon", 0.6, 1.2, 0.07, "silver", 8), ("mercury", 0.85, 1.35, 0.05, "bronze", 6),
+             ("venus", 1.1, 1.5, 0.07, "marble", 5), ("sun", 1.4, 1.68, 0.16, "orichalc", 4),
+             ("mars", 1.65, 1.85, 0.07, "porphyry", 3), ("jupiter", 1.88, 2.0, 0.11, "sandstone", 2), ("saturn", 2.08, 2.15, 0.09, "stone", 1)]
+
+
+def orrery_pose(time):
+    """Each arm goes round the axis its own number of turns in the loop (the Moon fastest, Saturn slowest)."""
+    from mathutils import Matrix, Vector
+    cx, cy = ORR_C
+    pivot = Vector((t(cx), -t(cy), 0.0))
+    f = (time % ORR_PERIOD) / ORR_PERIOD
+    return {k + 1: Matrix.Translation(pivot) @ Matrix.Rotation(-2 * math.pi * turns * f, 4, "Z") @ Matrix.Translation(-pivot)
+            for k, (_n, _r, _z, _s, _p, turns) in enumerate(ORR_STARS)}
+
+
+@makes("plant", "soil", "water")
+def build_orrery(b, rng, story):
+    """A round platform of two steps, a turned marble pedestal, the bronze axis with the Earth of turquoise stone at
+    its top; seven arms turning round it at their heights, each with its wandering star (the loop runs while the
+    city lives); the story round it."""
+    cx, cy = ORR_C
+    pave(b, 6.0, rng, skip=lambda x, y: math.dist((x, y), (cx, cy)) < 2.6)
+    z = PAVE
+    sides = 48 if b.detail else 14
+    for k, r in enumerate((2.6, 2.38)):
+        z0 = 0.0 if k == 0 else z
+        b.solid("step %d" % (k + 1), t(cx - r), t(cy - r), t(z0), t(cx + r), t(cy + r), t(z + 0.16))
+        b.lathe(t(cx), t(cy), t(z0), [(t(r), 0), (t(r), t(z + 0.16 - z0)), (t(0.0), t(z + 0.16 - z0))], "marble", sides=sides,
+                stage=0.2 + 0.04 * k, tint=0.55 + 0.05 * k)
+        z += 0.16
+    top = z
+    if story == "pool":  # the platform's top a shallow round pool, the pedestal rising from the water
+        basin(b, "pool", cx, cy, 2.3, top, top + 0.22, wall=0.12, band=False)
+        pool_face(b, cx, cy, 2.18, top + 0.17, n=sides)
+    elif story == "stars":  # the floor of deep blue with orichalc stars
+        G._slab(b, [(cx + 2.3 * math.cos(2 * math.pi * k / sides), cy + 2.3 * math.sin(2 * math.pi * k / sides)) for k in range(sides)],
+                top, top + 0.01, "blue_paint", 0.3, 0.3)
+        if b.detail:
+            srng = random.Random(11)
+            for k in range(60):
+                a, rr = srng.uniform(0, 6.28), 0.5 + 1.75 * math.sqrt(srng.random())
+                x, y = cx + rr * math.cos(a), cy + rr * math.sin(a)
+                s_ = srng.uniform(0.025, 0.05)
+                for j in range(2):
+                    q = srng.uniform(0, 1.57) + j * math.pi / 2
+                    b.obox((t(x), t(y), t(top + 0.012)), (t(s_ * math.cos(q)), t(s_ * math.sin(q)), 0),
+                           (t(-0.006 * math.sin(q)), t(0.006 * math.cos(q)), 0), (0, 0, t(0.002)), "orichalc", stage=0.31, tint=0.65)
+    zr = 0.95  # the zodiac ring's height (story "ring"), the pedestal's top
+    ez, er = ORR_EARTH
+    b.prop("orrery", t(cx - 2.25), t(cy - 2.25), t(top + (0.22 if story == "pool" else 0.0)), t(cx + 2.25), t(cy + 2.25), t(ez + er + 0.02))
+    zb = top + (0.22 if story == "pool" else 0.0)
+    b.lathe(t(cx), t(cy), t(zb), [(t(0.34), 0), (t(0.34), t(0.1)), (t(0.22), t(0.16)), (t(0.17), t(zr - 0.12 - zb)), (t(0.28), t(zr - zb)),
+                                  (t(0.0), t(zr - zb))], "marble", sides=24 if b.detail else 8, stage=0.9, tint=0.6, smooth=2 if b.detail else 0)
+    if story == "ring":  # the ring of the zodiac on four legs, its twelve signs studs of orichalc
+        for k in range(4):
+            a = math.pi / 4 + math.pi / 2 * k
+            b.tube_path(_T([(cx + 1.95 * math.cos(a), cy + 1.95 * math.sin(a), top), (cx + 2.2 * math.cos(a), cy + 2.2 * math.sin(a), 0.85)]),
+                        t(0.03), "bronze", sides=6 if b.detail else 4, stage=0.92, tint=0.45)
+        pts = [(cx + 2.2 * math.cos(2 * math.pi * i / 48), cy + 2.2 * math.sin(2 * math.pi * i / 48), 0.85) for i in range(49)]
+        b.tube_path(_T(pts), t(0.03), "bronze", sides=6 if b.detail else 4, stage=0.92, tint=0.5, caps=False)
+        if b.detail:
+            for k in range(12):
+                a = 2 * math.pi * (k + 0.5) / 12
+                b.obox(_T([(cx + 2.2 * math.cos(a), cy + 2.2 * math.sin(a), 0.89)])[0], (t(0.03), 0, 0), (0, t(0.03), 0), (0, 0, t(0.012)),
+                       "orichalc", stage=0.93)
+    b.tube_path(_T([(cx, cy, zr - 0.01), (cx, cy, ez - er + 0.01)]), t(0.03), "bronze", sides=8 if b.detail else 4, stage=0.92)
+    K.blob(b, (cx, cy, ez), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: er, "teal_stone", rings=12 if b.detail else 5,
+           segs=16 if b.detail else 8, stage=0.93, tint=0.55)
+    if b.detail:  # the Earth's lands in white over its sea
+        for k in range(5):
+            a, e = 1.2 * k + 0.3, 0.4 * math.sin(k * 2.1)
+            K.blob(b, (cx + er * 0.93 * math.cos(a) * math.cos(e), cy + er * 0.93 * math.sin(a) * math.cos(e), ez + er * 0.93 * math.sin(e)),
+                   (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.09, "marble", rings=4, segs=6, stage=0.94, tint=0.6)
+    for k, (name, reach, zs, r, part, _turns) in enumerate(ORR_STARS):
+        b.loop = k + 1 if b.detail else None
+        a = 2 * math.pi * k / len(ORR_STARS) + 0.4
+        ux, uy = math.cos(a), math.sin(a)
+        b.lathe(t(cx), t(cy), t(zs - 0.03), [(t(0.05), 0), (t(0.05), t(0.06)), (t(0.0), t(0.06))], "bronze",
+                sides=10 if b.detail else 5, stage=0.93, tint=0.5)
+        b.tube_path(_T([(cx + 0.04 * ux, cy + 0.04 * uy, zs), (cx + reach * ux, cy + reach * uy, zs),
+                        (cx + reach * ux, cy + reach * uy, zs + 0.06)]), t(0.016), "bronze", sides=6 if b.detail else 4,
+                    stage=0.93, tint=0.5)
+        K.blob(b, (cx + reach * ux, cy + reach * uy, zs + 0.06 + r), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w, r=r: r, part,
+               rings=8 if b.detail else 4, segs=12 if b.detail else 6, stage=0.94, tint=0.6)
+        if name == "sun" and b.detail:  # its rays
+            for j in range(12):
+                q = 2 * math.pi * j / 12
+                c = (cx + reach * ux, cy + reach * uy, zs + 0.06 + r)
+                b.tube_path(_T([(c[0] + r * 1.05 * math.cos(q) * -uy, c[1] + r * 1.05 * math.cos(q) * ux, c[2] + r * 1.05 * math.sin(q)),
+                                (c[0] + r * 1.45 * math.cos(q) * -uy, c[1] + r * 1.45 * math.cos(q) * ux, c[2] + r * 1.45 * math.sin(q))]),
+                            t(0.012), "orichalc", sides=4, stage=0.95)
+    b.loop = None
+    if b.detail:
+        b.loop_anim = (ORR_PERIOD, orrery_pose)
+        b.loop_allow = ("orrery",)
+    for k, (px, py) in enumerate(((0.2, 0.2), (5.8, 0.2), (0.2, 5.8), (5.8, 5.8))):
+        D.potted_plant(b, px, py, scale=0.55, rng=rng, name="pot %d" % (k + 1), z=PAVE)
+
+
+# --- the spring ---------------------------------------------------------------------------------------------------
+
+SPRING_C = (3.0, 3.75)
+
+
+def _spring_r(a):
+    return 1.75 * (1.0 + 0.08 * math.sin(3 * a + 0.4) + 0.05 * math.cos(5 * a + 1.3))
+
+
+def _rock(b, x, y, z, r, h, rng, part="stone"):
+    ph = rng.uniform(0, 6.28)
+    K.blob(b, (x, y, z + max(h * 0.45, r * 1.2)), (1, 0, 0), (0, 1, 0), (0, 0, 1),
+           lambda u, v, w: (r if w < 0.5 else r * (1.15 - 0.3 * w)) * (1.0 + 0.12 * math.sin(3 * math.atan2(v, u + 1e-6) + ph) + 0.06 * math.sin(7 * w + ph)),
+           part, rings=8 if b.detail else 4, segs=10 if b.detail else 5, stage=0.4, tint=rng.uniform(0.35, 0.6))
+
+
+@makes("plant", "soil", "water")
+def build_spring(b, rng, story):
+    """A heap of rocks at the back, the water coming out of it by story and falling into a pool with a soft wavy
+    edge in front of it, in a curb of stones under marble; ferns and shrubs among the rocks, reeds in the pool."""
+    import bo_laboratory as LA
+    cx, cy = SPRING_C
+    pave(b, 6.0, rng, skip=lambda x, y: math.dist((x, y), (cx, cy)) < _spring_r(math.atan2(y - cy, x - cx)) + 0.25 or y < 1.95)
+    # the rocks: a solid heap along the north
+    b.solid("rocks", t(0.3), t(0.2), 0, t(5.7), t(1.95), t(1.0))
+    rrng = random.Random(23)
+    for k in range(9):
+        x = 0.6 + 4.8 * k / 8 + rrng.uniform(-0.15, 0.15)
+        h = 0.9 + 0.7 * math.sin(math.pi * k / 8) + rrng.uniform(-0.1, 0.15)
+        _rock(b, x, 1.05 + rrng.uniform(-0.25, 0.25), 0.0, 0.42 + rrng.uniform(0, 0.1), min(h, 1.0), rrng,
+              part="stone" if k % 3 else "stone_cool")
+    m = b.mark()  # the high rocks over the heap, the source among them
+    for k, (x, y, r, h) in enumerate(((2.3, 0.9, 0.5, 0.9), (3.7, 0.85, 0.48, 0.8), (3.0, 0.7, 0.45, 1.0))):
+        _rock(b, x, y, 0.95, r, h, rrng, part="stone_cool" if k == 2 else "stone")
+    b.solid_since("high rocks", m)
+    n = 48 if b.detail else 16
+    zw = PAVE + 0.2
+    rim_top = PAVE + 0.3
+    b.solid("pool", t(cx - 2.0), t(cy - 2.0), 0, t(cx + 2.0), t(cy + 2.0), t(rim_top))
+    for k in range(n):
+        a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
+        g = 0.004 if b.detail else 0.0
+        quad = [(cx + (_spring_r(a) + rr) * math.cos(a), cy + (_spring_r(a) + rr) * math.sin(a)) for a, rr in
+                ((a0 + g, 0.0), (a1 - g, 0.0), (a1 - g, 0.22), (a0 + g, 0.22))]
+        G._slab(b, quad, 0.0, rim_top - 0.06, "stone", 0.2, rng.uniform(0.35, 0.6))
+        cop = [(cx + (_spring_r(a) + rr) * math.cos(a), cy + (_spring_r(a) + rr) * math.sin(a)) for a, rr in
+               ((a0 + g, -0.02), (a1 - g, -0.02), (a1 - g, 0.25), (a0 + g, 0.25))]
+        G._slab(b, cop, rim_top - 0.06, rim_top, "marble", 0.3, rng.uniform(0.5, 0.7))
+    rim = [(cx + (_spring_r(2 * math.pi * k / n) - 0.005) * math.cos(2 * math.pi * k / n),
+            cy + (_spring_r(2 * math.pi * k / n) - 0.005) * math.sin(2 * math.pi * k / n)) for k in range(n)]
+    floor, face = [], []
+    for k in range(n):
+        p, q = rim[k], rim[(k + 1) % n]
+        floor += b.poly(_T([(cx, cy, 0.02), (q[0], q[1], 0.02), (p[0], p[1], 0.02)]), "stone_cool", stage=0.25, tint=0.3)
+        face += b.poly(_T([(cx, cy, zw), (q[0], q[1], zw), (p[0], p[1], zw)]), "water", stage=0.99)
+    b.two_sided.update(floor)
+    b.two_sided.update(face)
+    b.water(face, pool=((t(cx), t(cy)), 1, 1.6, -math.pi / 2))
+    sx = 3.0
+    if story == "cleft":  # out of a cleft between the high rocks, down over the heap's front
+        LA._pour(b, (sx, 1.55, 1.55), (0.0, 0.55, 0.15), zw, 0.035, spray=10)
+    elif story == "shell":  # a marble slab let into the rocks, an orichalc scallop on it pouring
+        m = b.mark()
+        b.cbox(t(sx - 0.45), t(1.86), t(0.3), t(0.9), t(0.1), t(1.2), t(0.012), "marble", stage=0.5, tint=0.62)
+        UN = __import__("bo_university")
+        if b.detail:
+            UN.waves(b, (sx - 0.43, 1.96), 0.86, "x", (0, 1), 0.36)
+        scallop(b, (sx, 1.96, 0.95), 0.42, (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0), amax=75)
+        b.solid_since("shell slab", m)
+        LA._pour(b, (sx, 2.06, 0.98), (0.0, 0.4, 0.0), zw, 0.025, spray=8)
+    else:  # steps: the water running down three ledges of rock in falls
+        m = b.mark()
+        ledges = ((1.55, 1.35), (1.95, 0.95), (2.25, 0.6))  # (y of its lip, height)
+        for k, (ly, lh) in enumerate(ledges):
+            G._slab(b, [(sx - 0.42 + 0.04 * k, ly - 0.42), (sx + 0.42 - 0.04 * k, ly - 0.42), (sx + 0.42 - 0.04 * k, ly), (sx - 0.42 + 0.04 * k, ly)],
+                    0.0 if k else 0.9, lh, "stone_cool", 0.45, 0.45 + 0.05 * k)
+        b.solid_since("ledges", m)
+        for k, (ly, lh) in enumerate(ledges):
+            low = ledges[k + 1][1] if k + 1 < len(ledges) else zw
+            LA._pour(b, (sx, ly + 0.01, lh + 0.02), (0.0, 0.35, 0.0), low, 0.03, spray=6)
+            if k + 1 < len(ledges):
+                faces = b.poly(_T([(sx - 0.3, ly + 0.05, low + 0.012), (sx + 0.3, ly + 0.05, low + 0.012), (sx + 0.3, ledges[k + 1][0] - 0.03, low + 0.012),
+                                   (sx - 0.3, ledges[k + 1][0] - 0.03, low + 0.012)]), "water", stage=0.99)
+                b.two_sided.update(faces)
+                b.water(faces, pool=((t(sx), t((ly + ledges[k + 1][0]) / 2)), 1, 0.05, -math.pi / 2))
+    _ferns(b, rrng)
+    for k, (x, y) in enumerate(((0.45, 5.55), (5.55, 5.55))):
+        G.shrub(b, x, y, PAVE, 0.7, "oleander" if k == 0 else "myrtle", rng, name="shrub %d" % (k + 1))
+
+
+@makes("plant")
+@finishing
+def _ferns(b, rng):
+    """Ferns in the rocks' clefts: fronds arching out from a crown, each a stem with its leaflets."""
+    for k, (x, y, z) in enumerate(((1.0, 1.75, 0.55), (1.85, 1.8, 0.7), (4.15, 1.8, 0.7), (5.0, 1.72, 0.5), (2.45, 1.6, 1.4), (3.6, 1.55, 1.35))):
+        if not b.detail:
+            K.blob(b, (x, y, z + 0.12), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.2, "leaves", rings=3, segs=5, stage=0.95, tint=0.45)
+            continue
+        for j in range(7):
+            a = 2 * math.pi * j / 7 + rng.uniform(-0.2, 0.2)
+            L = rng.uniform(0.3, 0.42)
+            pts = [(x + L * f * math.cos(a), y + L * f * math.sin(a), z + 0.3 * L * math.sin(math.pi * f * 0.8)) for f in (0.0, 0.35, 0.7, 1.0)]
+            b.tube_path(_T(pts), t(0.008), "leaves", sides=4, stage=0.95, tint=0.4, caps=False)
+            for i in range(1, 9):
+                f = i / 9
+                px, py, pz = x + L * f * math.cos(a), y + L * f * math.sin(a), z + 0.3 * L * math.sin(math.pi * f * 0.8)
+                w = 0.07 * (1 - f * 0.7)
+                for s_ in (-1, 1):
+                    b.strand((t(px), t(py), t(pz)), (t(px - s_ * w * math.sin(a)), t(py + s_ * w * math.cos(a)), t(pz - 0.01)), t(0.02),
+                             "leaves", stage=0.96, tint=rng.uniform(0.35, 0.55))
+
+
+# --- the clipped garden -------------------------------------------------------------------------------------------
+
+def _spiral_tree(b, x, y, z, h, r, rng, name):
+    """Box clipped into a spiral cone: a thin cone of leaves inside, round it a thick spiral roll of leaves
+    narrowing to the top, in a turquoise pot."""
+    b.prop(name, t(x - r - 0.05), t(y - r - 0.05), t(z), t(x + r + 0.05), t(y + r + 0.05), t(z + h + 0.05))
+    b.lathe(t(x), t(y), t(z), [(t(0.2), 0), (t(0.24), t(0.3)), (t(0.27), t(0.32)), (t(0.0), t(0.32))], "teal_stone",
+            sides=16 if b.detail else 6, stage=0.6, tint=0.55)
+    z += 0.32
+    b.lathe(t(x), t(y), t(z), [(t(r * 0.45), 0), (t(0.02), t(h - 0.32))], "leaves", sides=12 if b.detail else 5, stage=0.95, tint=0.15)
+    turns, n = 3.5, (80 if b.detail else 24)
+    pts = []
+    for k in range(n + 1):
+        f = k / n
+        rr = (r - 0.08) * (1.0 - 0.85 * f)
+        a = 2 * math.pi * turns * f
+        pts.append((x + rr * math.cos(a), y + rr * math.sin(a), z + 0.1 + (h - 0.5) * f))
+    b.tube_path(_T(pts), lambda f: t(0.11 * (1.0 - 0.6 * f) + 0.02), "leaves", sides=8 if b.detail else 4, stage=0.95, tint=0.25, caps=True)
+
+
+def _tier_tree(b, x, y, z, h, r, rng, name):
+    """Box clipped into three balls on its bare stem, the biggest lowest, in a turquoise pot."""
+    b.prop(name, t(x - r - 0.02), t(y - r - 0.02), t(z), t(x + r + 0.02), t(y + r + 0.02), t(z + h))
+    b.lathe(t(x), t(y), t(z), [(t(0.2), 0), (t(0.24), t(0.3)), (t(0.27), t(0.32)), (t(0.0), t(0.32))], "teal_stone",
+            sides=16 if b.detail else 6, stage=0.6, tint=0.55)
+    b.tube_path(_T([(x, y, z + 0.3), (x, y, z + h - 0.15)]), t(0.03), "bark", sides=6 if b.detail else 3, stage=0.9)
+    zz = z + 0.32
+    for k, f in enumerate((1.0, 0.75, 0.52)):
+        rr = r * f
+        zz += rr * 0.9
+        K.blob(b, (x, y, zz), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w, rr=rr: rr * (1.0 if not b.detail else 1.0 + 0.04 * math.sin(9 * u + 5 * v)),
+               "leaves", rings=10 if b.detail else 5, segs=12 if b.detail else 6, stage=0.95, tint=0.2 + 0.05 * k)
+        zz += rr * 0.9 + 0.12
+
+
+@makes("plant", "soil")
+def build_topiary(b, rng, story):
+    """Four lawns in curbs between a cross of paths of Atlantean paving, in each a clipped box of the story (in a
+    turquoise pot), the story's great clipped figure where the paths cross."""
+    import bo_aesthetics as AE
+    import bo_baths as BA
+    q = ((0.02, 0.02, 2.55, 2.55), (3.45, 0.02, 5.98, 2.55), (0.02, 3.45, 2.55, 5.98), (3.45, 3.45, 5.98, 5.98))
+    for x0, y0, x1, y1 in ((2.55, 0.0, 3.45, 6.0), (0.0, 2.55, 2.55, 3.45), (3.45, 2.55, 6.0, 3.45)):  # the cross of paths
+        G.irregular_paving(b, x0, y0, x1, y1, PAVE, rng, parts=PARTS)
+    for k, (x0, y0, x1, y1) in enumerate(q):
+        AE.lawn(b, x0, y0, x1, y1, rng, keep=(((x0 + x1) / 2, (y0 + y1) / 2, 0.45),), clumps=2, name="lawn %d" % (k + 1))
+    zl = AE.LAWN
+    for k, (x0, y0, x1, y1) in enumerate(q):
+        cx_, cy_ = (x0 + x1) / 2, (y0 + y1) / 2
+        if story == "spirals":
+            _spiral_tree(b, cx_, cy_, zl, 1.7, 0.42, rng, "spiral %d" % (k + 1))
+        elif story == "tiers":
+            _tier_tree(b, cx_, cy_, zl, 1.9, 0.36, rng, "tiers %d" % (k + 1))
+        else:
+            G.shrub(b, cx_, cy_, zl, 0.85, "box", rng, name="ball %d" % (k + 1))
+    m = b.mark()  # the middle: a round marble step, the story's great figure on it
+    b.lathe(t(3.0), t(3.0), t(PAVE), [(t(0.6), 0), (t(0.6), t(0.14)), (t(0.0), t(0.14))], "marble", sides=24 if b.detail else 8,
+            stage=0.3, tint=0.6)
+    if b.detail:
+        b.lathe(t(3.0), t(3.0), t(PAVE + 0.14), [(t(0.52), 0), (t(0.52), t(0.004)), (t(0.0), t(0.004))], "soil", sides=24, stage=0.31, tint=0.4)
+    zc = PAVE + 0.14
+    if story == "spirals":
+        b.lathe(t(3.0), t(3.0), t(zc), [(t(0.48), 0), (t(0.02), t(2.6))], "leaves", sides=14 if b.detail else 6, stage=0.95, tint=0.15)
+        pts = [(3.0 + 0.45 * (1 - 0.88 * f) * math.cos(2 * math.pi * 4.5 * f), 3.0 + 0.45 * (1 - 0.88 * f) * math.sin(2 * math.pi * 4.5 * f),
+                zc + 0.12 + 2.4 * f) for f in (k / (110 if b.detail else 30) for k in range((110 if b.detail else 30) + 1))]
+        b.tube_path(_T(pts), lambda f: t(0.13 * (1 - 0.6 * f) + 0.02), "leaves", sides=8 if b.detail else 4, stage=0.95, tint=0.25)
+    elif story == "tiers":
+        zz = zc
+        b.tube_path(_T([(3.0, 3.0, zc), (3.0, 3.0, zc + 2.6)]), t(0.05), "bark", sides=6 if b.detail else 3, stage=0.9)
+        for k, rr in enumerate((0.55, 0.45, 0.35, 0.25)):
+            zz += rr * 0.92
+            K.blob(b, (3.0, 3.0, zz), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w, rr=rr: rr, "leaves", rings=10 if b.detail else 5,
+                   segs=12 if b.detail else 6, stage=0.95, tint=0.2 + 0.04 * k)
+            zz += rr * 0.92 + 0.08
+    else:  # dolphin: a dolphin of clipped box leaping out of a clipped wave
+        b.lathe(t(3.0), t(3.0), t(zc), [(t(0.55), 0), (t(0.52), t(0.25)), (t(0.38), t(0.48)), (t(0.15), t(0.6)), (t(0.0), t(0.62))],
+                "leaves", sides=16 if b.detail else 6, stage=0.95, tint=0.18, shape=(lambda q: 1.0 + 0.12 * math.sin(3 * q)) if b.detail else None)
+        BA.dolphin(b, (2.55, 3.15, zc + 0.5), (3.05, 2.95, zc + 2.0), (3.55, 2.85, zc + 1.0), sc=1.5, part="leaves", prop=False)
+    b.solid_since("middle figure", m)
+
+
+# --- the stone ring -----------------------------------------------------------------------------------------------
+
+def _stone(b, x, y, z, w, d, h, yaw, lean, part, tint):
+    """A standing stone: a block w across, d deep, h high, turned to face the middle (yaw) and leaning a little."""
+    c, s = math.cos(yaw), math.sin(yaw)
+    lx, ly = lean * h * c, lean * h * s
+    b.obox((t(x + lx / 2), t(y + ly / 2), t(z + h / 2)), (t(-s * w / 2), t(c * w / 2), 0), (t(c * d / 2), t(s * d / 2), 0),
+           (t(lx / 2), t(ly / 2), t(h / 2)), part, stage=0.5, tint=tint)
+
+
+@makes("plant", "soil")
+def build_stone_circle(b, rng, story):
+    """A ring of standing stones of blue-grey and turquoise stone on a lawn round an altar stone; the story's
+    stones; a ring of paving inside, orichalc on the altar."""
+    import bo_aesthetics as AE
+    cx, cy, R = 4.0, 4.0, 3.0
+    AE.lawn(b, 0.1, 0.1, 7.9, 7.9, rng, keep=tuple((cx + R * math.cos(2 * math.pi * k / 12), cy + R * math.sin(2 * math.pi * k / 12), 0.5)
+                                                  for k in range(12)) + ((cx, cy, 1.9),), clumps=4, name="lawn")
+    zl = AE.LAWN
+    n = {"lintels": 12, "menhirs": 9, "altar": 12}[story]
+    srng = random.Random(31)
+    tops = []
+    for k in range(n):
+        a = 2 * math.pi * k / n + (0.0 if story != "menhirs" else 0.2)
+        x, y = cx + R * math.cos(a), cy + R * math.sin(a)
+        if story == "lintels":
+            w, d, h, lean = 0.55, 0.38, 2.1, 0.0
+        elif story == "menhirs":
+            w, d, h, lean = 0.6, 0.42, 1.7 + 1.0 * (0.5 + 0.5 * math.cos(a - 0.8)) + srng.uniform(-0.15, 0.15), srng.uniform(-0.04, 0.04)
+        else:
+            w, d, h, lean = 0.6, 0.4, 1.15 + srng.uniform(-0.1, 0.1), srng.uniform(-0.03, 0.03)
+        part = "teal_stone" if k % 3 == 1 else "stone_cool"
+        r_ = max(w, d) * 0.72 + abs(lean) * h
+        b.solid("stone %d" % (k + 1), t(x - r_), t(y - r_), t(zl), t(x + r_), t(y + r_), t(zl + h))
+        _stone(b, x, y, zl, w, d, h, a, lean, part, srng.uniform(0.4, 0.6))
+        tops.append((x, y, zl + h))
+        if story == "menhirs" and b.detail:  # a spiral of orichalc carved on its face toward the middle
+            ux, uy = -math.cos(a), -math.sin(a)
+            fx, fy = x + ux * (d / 2 + 0.006), y + uy * (d / 2 + 0.006)
+            pts = []
+            for j in range(41):
+                f = j / 40
+                rr = 0.02 + 0.17 * f
+                q = 2 * math.pi * 2.5 * f
+                pts.append((fx - uy * rr * math.cos(q), fy + ux * rr * math.cos(q), zl + h * 0.62 + rr * math.sin(q)))
+            b.tube_path(_T(pts), t(0.01), "orichalc", sides=4, stage=0.52, caps=False)
+    if story == "lintels":  # a lintel over each pair
+        for k in range(0, n, 2):
+            (x0, y0, z0), (x1, y1, z1) = tops[k], tops[k + 1]
+            mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+            L = math.dist((x0, y0), (x1, y1)) + 0.6
+            ux, uy = (x1 - x0) / math.dist((x0, y0), (x1, y1)), (y1 - y0) / math.dist((x0, y0), (x1, y1))
+            b.solid("lintel %d" % (k // 2 + 1), t(min(x0, x1) - 0.35), t(min(y0, y1) - 0.35), t(z0), t(max(x0, x1) + 0.35), t(max(y0, y1) + 0.35),
+                    t(z0 + 0.4))
+            b.obox((t(mx), t(my), t(z0 + 0.2)), (t(ux * L / 2), t(uy * L / 2), 0), (t(-uy * 0.2), t(ux * 0.2), 0), (0, 0, t(0.2)),
+                   "stone_cool", stage=0.55, tint=srng.uniform(0.45, 0.6))
+            if b.detail:  # an orichalc band along its outer face
+                b.obox((t(mx + uy * 0.204), t(my - ux * 0.204), t(z0 + 0.2)), (t(ux * L / 2 * 0.9), t(uy * L / 2 * 0.9), 0),
+                       (t(-uy * 0.004), t(ux * 0.004), 0), (0, 0, t(0.05)), "orichalc", stage=0.56, tint=0.6)
+    # the middle: a ring of paving round the altar stone
+    pr = 1.5 if story == "altar" else 1.1
+    G.irregular_paving(b, cx - pr, cy - pr, cx + pr, cy + pr, zl + PAVE, rng, skip=lambda x, y: math.dist((x, y), (cx, cy)) > pr,
+                       parts=PARTS)
+    za = zl + PAVE
+    aw, ah = (0.75, 0.9) if story == "altar" else (0.5, 0.7)
+    b.solid("altar", t(cx - aw), t(cy - aw * 0.7), t(za), t(cx + aw), t(cy + aw * 0.7), t(za + ah))
+    b.cbox(t(cx - aw), t(cy - aw * 0.7), t(za), t(2 * aw), t(1.4 * aw), t(ah), t(0.03), "stone_cool", stage=0.6, tint=0.5)
+    K.revolve(b, (cx, cy, za + ah), (0.0, 0.0, 1.0), [(0.0, 0.0), (aw * 0.5, 0.0), (aw * 0.5, 0.02), (0.0, 0.03)], "orichalc",
+              sides=24 if b.detail else 8, stage=0.62, tint=0.6)  # an orichalc disc on its top
+    if story == "altar":
+        m = b.mark()  # a great standing stone behind the altar, north
+        b.cbox(t(cx - 0.4), t(cy - 1.35), t(za), t(0.8), t(0.45), t(2.9), t(0.05), "teal_stone", stage=0.65, tint=0.5)
+        if b.detail:
+            K.revolve(b, (cx, cy - 0.9 + 0.006, za + 2.2), (0.0, 1.0, 0.0), [(0.0, 0.0), (0.25, 0.0), (0.26, 0.015), (0.0, 0.03)],
+                      "orichalc", sides=24, stage=0.66, tint=0.65)
+        b.solid_since("great stone", m)
+
+
 BUILD = {"bird_bath": build_bird_bath, "short_obelisk": build_short_obelisk, "tall_obelisk": build_tall_obelisk,
-         "water_park": build_water_park, "shell_garden": build_shell_garden, "sundial": build_sundial}
+         "water_park": build_water_park, "shell_garden": build_shell_garden, "sundial": build_sundial,
+         "dolphin_sculpture": build_dolphin_sculpture, "orrery": build_orrery, "spring": build_spring, "topiary": build_topiary,
+         "stone_circle": build_stone_circle}
 
 
 def build(b, rng, kind, story):

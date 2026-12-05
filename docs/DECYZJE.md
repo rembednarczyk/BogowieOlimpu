@@ -788,6 +788,10 @@ Właściciel: „Którędy wchodzi się na mury?”, potem „Robimy 1 i 2”. W
 
 Właściciel: „Ok teraz budynki ozdobne”. Pierwsza partia: siedem ozdób greckich bez modeli (kolumna, park, ławka, ogród kwiatowy, altana, labirynt, staw z rybami) w nowym module `tools/blender/bo_aesthetics.py`, każda w trzech historiach z widokiem z daleka, bez ruiny i bez pętli pracy (STYL-BUDOWLI rozdz. 70). Kolumna dostaje trzy porządki jako historie (dorycka z sową, jońska z urną, koryncka ze złoconą szyszką), zgodnie z `docs/ASSETY.md` („3 porządki kolumn”). Altana ma pergolę z rośliną zamiast dachu (rozdz. 2: ozdoby bez dachu). Woda stawu porusza się bez pracowników (`ALWAYS_WORKING`). Następne partie: aleja i bulwar (kafelki ozdobne między drogą), pomnik pamiątkowy, ozdoby Atlantydy.
 
+### 2026-12-05: Ozdoby Atlantydy, partia 2
+
+Druga partia: rzeźba delfinów, planetarium, źródło, ogród topiarny, krąg kamienny (STYL-BUDOWLI rozdz. 74); wszystkie ozdoby Atlantydy mają modele. Planetarium obraca gwiazdy w pętli, gdy miasto żyje (jak woda w ozdobach, `ALWAYS_WORKING`); rozdz. 15 pkt 1 zabrania pętli pracy, a ozdoba nie pracuje, więc ruch traktujemy jak płynącą wodę. Delfin z łaźni dostał rozmiar, materiał i opcję bez pudełka, łaźnie bez zmian bajtowo.
+
 ### 2026-12-05: Ozdoby Atlantydy, partia 1
 
 Właściciel: „Tak robimy ozdoby Atlantydy”. Jedenaście ozdób (łaźnie już są) w dwóch partiach jak greckie; pierwsza: poidełko, niski i wysoki obelisk, park wodny, ogród z muszli, zegar słoneczny (STYL-BUDOWLI rozdz. 73, moduł `tools/blender/bo_atlantis_ae.py`). Każda ozdoba ma trzy historie (rozdz. 5), także park wodny, choć `docs/ASSETY.md` notuje w referencji 8 wariantów obrazu: wariant to wygląd, mechanika bez zmian, a trzy historie trzymają tę samą zasadę co reszta budynków. Woda w poidełku i parku wodnym płynie, gdy miasto żyje (`ALWAYS_WORKING`).
