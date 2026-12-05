@@ -52,6 +52,7 @@ TOP = STYL + WALL_H
 BEAM = 0.42
 FRONT = 6.6  # the porch beam's face, the south gable
 COL_Y, COL_R = 6.2, 0.22
+_COL_Y, _FRONT = COL_Y, FRONT  # the temple's own, moved by its `dy`
 RISE = 0.75
 OVER = 0.36
 DOOR_W, DOOR_H = 1.4, 2.6
@@ -97,11 +98,11 @@ def paving(b, w, d, rng):
                    part, stage=0.05, tint=g.uniform(0.45, 0.68))
 
 
-def krepis(b, rng, dx=0.0):
+def krepis(b, rng, dx=0.0, dy=0.0):
     """The temple's three steps of marble, each a course of slabs with joints; the stylobate's top paved. `dx` moves
-    the temple east from its place in the Grove of Dionysus (a wider plot)."""
+    the temple east from its place in the Grove of Dionysus (a wider plot), `dy` south (a deeper one)."""
     x0, y0, x1, y1 = TEMPLE
-    x0, x1 = x0 + dx, x1 + dx
+    x0, x1, y0, y1 = x0 + dx, x1 + dx, y0 + dy, y1 + dy
     g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " krepis")
     for k in range(STEPS):
         ex = k * 0.35
@@ -129,12 +130,14 @@ def krepis(b, rng, dx=0.0):
                 s += ln
 
 
-def temple(b, rng, room, pediment, dx=0.0):
+def temple(b, rng, room, pediment, dx=0.0, dy=0.0):
     """The prostyle temple on the krepis: a marble cella with its door south, a porch of four Ionic columns before
     it under a beam with a painted meander, the gold-tiled roof with its gable south, acroteria, the god's emblem in
     the pediment (`pediment(b, centre)`, gilt)."""
     x, y, w, d = CELLA
     x += dx
+    y += dy
+    COL_Y, FRONT = _COL_Y + dy, _FRONT + dy
     hy = y + d
     room(b, rng, x, y, w, d, STYL, WALL_H, thick=THICK, part="marble", block=(0.6, 0.3),
          doors=[("s", (w - DOOR_W) / 2, DOOR_W, DOOR_H)], windows=[], wreath=True, ornate=True, stage=(0.2, 0.5))
@@ -177,12 +180,12 @@ def grapes_relief(b, c):
                 (x - 0.12, y + 0.02, z + 0.27), (x - 0.24, y + 0.02, z + 0.22)], (0, 1, 0), 0.012, "gilt_bronze", stage=0.9, tint=0.6)
 
 
-def altar(b, rng, dx=0.0, offering=None, ivy=True):
+def altar(b, rng, dx=0.0, offering=None, ivy=True, dy=0.0):
     """The long altar on the axis in front of the steps: a marble foot, a body of blue-grey stone (with a frieze of
     painted ivy for Dionysus), a marble top with its rolled ends; the god's offering on it (`offering(b, rng, x0,
     y0, x1, y1, top)`)."""
     x0, y0, x1, y1 = ALTAR
-    x0, x1 = x0 + dx, x1 + dx
+    x0, x1, y0, y1 = x0 + dx, x1 + dx, y0 + dy, y1 + dy
     z = PAVE
     b.solid("altar", t(x0), t(y0), t(z), t(x1), t(y1), t(z + ALTAR_H))
     b.cbox(t(x0 - 0.06), t(y0 - 0.06), t(z), t(x1 - x0 + 0.12), t(y1 - y0 + 0.12), t(0.16), t(0.012), "marble", stage=0.55, tint=0.6)
@@ -740,4 +743,196 @@ def build_aphrodite(b, rng, room):
               + [((GOD[0] - 0.9, GOD[1] - 0.9, GOD[0] + 0.9, GOD[1] + 0.9), GOD_DIE[1] + GOD_H + 0.4)])
 
 
-BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes, "sanctuary_aphrodite": build_aphrodite}
+# --- The sanctuary of Ares (13 x 8 tiles, 26 x 16 m) ---------------------------------------------------------------
+# Ares (common knowledge): the god of war, the hoplite's god; a crested helmet, the spear and the round shield; the
+# victors' trophy (tropaion) of captured arms on a trunk; the shields hung up in his temples as offerings; his
+# horses and war chariot. The plot is deeper than the Grove's: the temple of the Grove moved to the middle (RX east,
+# RY south); on the west a marble wall hung with bronze votive shields and before it a trophy; on the east the god's
+# bronze team, two horses before his chariot, on a long pedestal; the altar with a bronze helmet and a libation
+# bowl; the two sculptures (data/gods.json `sculptures`): bronze hoplites by the steps; the bronze Ares with helmet,
+# spear and shield on the great pedestal at the entrance in the south-west; cypresses at the front corners.
+
+RX, RY = 3.0, 2.0  # the temple, the altar, the steps' statues east and south of their places in the Grove (26 x 16 m)
+ARES_GOD = (GOD[0] + 0.3, GOD[1] + RY + 1.0)  # the colossus's pedestal's middle, by the way in
+HOPLITES = ((MAENADS[0] + RX, MAENAD_Y + RY), (MAENADS[1] + RX, MAENAD_Y + RY))
+SHIELD_WALL = (0.9, 1.4, 7.7, 1.85)  # x0, y0, x1, y1
+SHIELD_WALL_H = 2.3  # over the paving, its coping included
+TROPHY = (4.3, 5.6)
+TEAM = (19.6, 4.6, 24.6, 7.6)  # the pedestal of the god's team: x0, y0, x1, y1
+TEAM_H = 0.8
+
+
+def _cast(b, mark, part="bronze"):
+    """Every piece built since `mark` cast in `part` (a chariot made of bronze for the god, as votive bronzes were):
+    the same shapes, their material changed, their shading kept."""
+    import bo_asset as BA
+    u = (BA.PALETTE_INDEX[part] + 0.5) / BA.PALETTE_SIZE
+    b.bm.faces.ensure_lookup_table()
+    for i in range(mark, len(b.bm.faces)):
+        for loop in b.bm.faces[i].loops:
+            loop[b.uv].uv = (u, loop[b.uv].uv[1])
+
+
+@D.finishing
+def ares_relief(b, c):
+    """A gilt round shield over two crossed spears on the pediment's face."""
+    x, y, z = c
+    b.prop("pediment arms", t(x - 0.4), t(y), t(z - 0.36), t(x + 0.4), t(y + 0.1), t(z + 0.3))
+    if not b.detail:
+        b.box(t(x - 0.26), t(y), t(z - 0.3), t(0.52), t(0.06), t(0.5), "gilt_bronze", stage=0.9)
+        return
+    for sd in (-1, 1):  # the spears, butt low on one side, the leaf-shaped head high on the other
+        p0, p1 = (x - sd * 0.38, y + 0.015, z - 0.32), (x + sd * 0.3, y + 0.015, z + 0.2)
+        b.tube_path(_T([p0, p1]), t(0.012), "gilt_bronze", sides=6, stage=0.9, tint=0.5)
+        b.tube_path(_T([p1, (p1[0] + sd * 0.05, p1[1], p1[2] + 0.04), (p1[0] + sd * 0.09, p1[1], p1[2] + 0.07)]),
+                    lambda f: t(0.026 * (1.0 - f) + 0.004), "gilt_bronze", sides=6, stage=0.9, tint=0.6)
+    K.revolve(b, (x, y + 0.03, z - 0.08), (0.0, 1.0, 0.0), [(r * 0.75, h * 0.75) for r, h in MK_SHIELD], "gilt_bronze", sides=20,
+              stage=0.9, tint=0.6)
+
+
+MK_SHIELD = [(0.33, 0.0), (0.33, 0.02), (0.22, 0.06), (0.0, 0.08)]  # the hoplite shield's profile (bo_market SHIELD)
+
+
+@makes("cloth", "hide")  # the helmet's horsehair crest, its leather lining
+def arms_offering(b, rng, x0, y0, x1, y1, top):
+    """Ares's: a crested bronze helmet given to the god and a bronze libation bowl."""
+    import bo_market as MK
+    hx, hy = x0 + 0.55, (y0 + y1) / 2
+    b.prop("altar helmet", t(hx - 0.14), t(hy - 0.2), t(top), t(hx + 0.14), t(hy + 0.2), t(top + 0.5))
+    MK._helmet(b, hx, hy, top, 0.5, crest="scarlet_cloth")
+    px, py = x1 - 0.55, hy
+    b.prop("altar bowl", t(px - 0.15), t(py - 0.15), t(top), t(px + 0.15), t(py + 0.15), t(top + 0.06))
+    b.lathe(t(px), t(py), t(top), [(t(0.04), 0), (t(0.12), t(0.025)), (t(0.15), t(0.055)), (t(0.14), t(0.06))], "bronze",
+            sides=20 if b.detail else 8, stage=0.95, tint=0.5)
+
+
+def _armed(b, x, y, z, s, tint=0.42):
+    """A crested helmet pushed up off the face, a spear's head on the raised shaft and a round shield on the left arm,
+    all bronze, on a standing figure (bo_sculptor.figure, `s` its height / 1.7)."""
+    fine = b.detail
+    b.lathe(t(x), t(y + 0.012 * s), t(z + 1.645 * s), [(t(0.11 * s), 0), (t(0.112 * s), t(0.04 * s)), (t(0.092 * s), t(0.11 * s)),
+                                                       (t(0.046 * s), t(0.15 * s)), (t(0.0), t(0.16 * s))], "bronze",
+            sides=16 if fine else 6, stage=0.92, tint=tint + 0.05)
+    K.blob(b, (x, y + 0.012 * s, z + 1.84 * s), (1, 0, 0), (0, 0, 1), (0, 1, 0),
+           lambda u, v, w, s=s: 1.0 / math.sqrt((u / (0.022 * s)) ** 2 + (v / (0.07 * s)) ** 2 + (w / (0.15 * s)) ** 2),
+           "bronze", rings=6 if fine else 3, segs=8 if fine else 4, stage=0.92, tint=tint - 0.05)  # the crest
+    hx, hz = x + 0.33 * s, z + 2.0 * s  # the spear's head over the raised hand's shaft
+    b.tube_path(_T([(hx, y, hz - 0.01), (hx, y, hz + 0.1 * s), (hx, y, hz + 0.2 * s)]), lambda f: t((0.03 * (1.0 - f) + 0.004) * s),
+                "bronze", sides=6 if fine else 3, stage=0.92, tint=tint + 0.1)
+    k = 0.8 * s
+    K.revolve(b, (x - 0.33 * s, y + 0.12 * s, z + 1.0 * s), (-0.5, 0.866, 0.0), [(r * k, h * k) for r, h in MK_SHIELD], "bronze",
+              sides=20 if fine else 8, stage=0.92, tint=tint + 0.08)
+    b.tube_path(_T([(x - 0.245 * s, y + 0.05 * s, z + 0.92 * s), (x - 0.33 * s, y + 0.12 * s, z + 1.0 * s)]), t(0.02 * s), "bronze",
+                sides=6 if fine else 3, stage=0.92, tint=tint)  # the arm's band to the shield's back
+
+
+def ares_colossus(b, rng):
+    """The great Ares in bronze at the entrance: on a tall pedestal with a laurel wreath in relief, naked but for
+    his crested helmet, the spear raised in his right hand, the round shield on his left arm."""
+    cx, cy = ARES_GOD
+    dw, dh = GOD_DIE
+    z = MO.die(b, cx, cy, PAVE, dw, dh)
+    if b.detail:
+        MO.wreath(b, (cx, cy + dw, PAVE + dh * 0.5), (0, 1), 0.24, part="bronze", leaves=18)
+    m = b.mark()
+    SC.figure(b, cx, cy, z, GOD_H, raised=True, spear=True, tint=0.4)
+    _armed(b, cx, cy, z, GOD_H / 1.7, tint=0.4)
+    b.solid_since("colossus", m)
+
+
+def hoplites(b, rng):
+    """The two sculptures (data/gods.json `sculptures`): bronze hoplites on pedestals either side of the steps."""
+    for k, (x, y) in enumerate(HOPLITES):
+        z = MO.die(b, x, y, PAVE, 0.36, 0.9, meander=b.detail)
+        h = 1.85
+        m = b.mark()
+        SC.figure(b, x, y, z, h, raised=True, spear=True, tint=0.44)
+        _armed(b, x, y, z, h / 1.7, tint=0.44)
+        b.solid_since("hoplite %d" % (k + 1), m)
+
+
+def shield_wall(b, rng):
+    """On the west a wall of marble blocks under a coping, bronze shields hung on its south face (the shields given
+    to the god after a victory)."""
+    import bo_market as MK
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " shield wall")
+    x0, y0, x1, y1 = SHIELD_WALL
+    h = SHIELD_WALL_H - 0.16
+    _ashlar(b, g, x0, y0, x1 - x0, y1 - y0, PAVE, h, (0.2, 0.45), True, block="shield wall")
+    b.solid("wall coping", t(x0 - 0.06), t(y0 - 0.06), t(PAVE + h), t(x1 + 0.06), t(y1 + 0.06), t(PAVE + SHIELD_WALL_H),
+            block="shield wall")
+    b.cbox(t(x0 - 0.06), t(y0 - 0.06), t(PAVE + h), t(x1 - x0 + 0.12), t(y1 - y0 + 0.12), t(0.16), t(0.015), "marble", stage=0.55,
+           tint=0.65)
+    n = 6
+    for k in range(n):
+        sx = x0 + 0.55 + (x1 - x0 - 1.1) * k / (n - 1)
+        sz = PAVE + 1.35 + (0.12 if k % 2 else 0.0)
+        b.prop("votive shield %d" % (k + 1), t(sx - 0.34), t(y1), t(sz - 0.34), t(sx + 0.34), t(y1 + 0.09), t(sz + 0.34))
+        MK._shield(b, (sx, y1 + 0.002, sz), (0.0, 1.0, 0.0), 0.4 + 0.06 * (k % 3), deco=b.detail)
+
+
+def trophy(b, rng):
+    """Before the wall the victors' trophy: captured arms on an oak trunk cut to a cross, on a low marble step."""
+    tx, ty = TROPHY
+    b.solid("trophy step", t(tx - 0.8), t(ty - 0.6), t(PAVE), t(tx + 0.8), t(ty + 0.6), t(PAVE + 0.2))
+    b.cbox(t(tx - 0.8), t(ty - 0.6), t(PAVE), t(1.6), t(1.2), t(0.2), t(0.015), "marble", stage=0.55, tint=0.6)
+    with b.making("cloth", "hide"):  # the helmet's crest and lining
+        AE._trophy(b, tx, ty, PAVE + 0.2, rng)
+
+
+def team(b, rng):
+    """On the east the god's team in bronze: two horses abreast, heading east, either side of his chariot's pole, all cast, on a
+    long pedestal of a marble base, a blue-grey body and a marble cornice."""
+    import bo_ranch as RA
+    x0, y0, x1, y1 = TEAM
+    b.solid("team pedestal", t(x0), t(y0), t(PAVE), t(x1), t(y1), t(PAVE + TEAM_H))
+    b.cbox(t(x0), t(y0), t(PAVE), t(x1 - x0), t(y1 - y0), t(0.16), t(0.012), "marble", stage=0.3, tint=0.6)
+    b.cbox(t(x0 + 0.06), t(y0 + 0.06), t(PAVE + 0.16), t(x1 - x0 - 0.12), t(y1 - y0 - 0.12), t(TEAM_H - 0.3), t(0.012), "stone_cool",
+           stage=0.32, tint=0.55)
+    b.cbox(t(x0), t(y0), t(PAVE + TEAM_H - 0.14), t(x1 - x0), t(y1 - y0), t(0.14), t(0.012), "marble", stage=0.34, tint=0.65)
+    if b.detail:
+        D.meander(b, x0 + 0.15, y1 - 0.06 + 0.005, x1 - x0 - 0.3, PAVE + TEAM_H - 0.3, along_x=True, outward=1, unit=0.07, part="red_paint",
+                  stage=0.36)
+    ay = (y0 + y1) / 2
+    ax = x0 + 0.75
+    with b.raised(t(PAVE + TEAM_H)):
+        m = b.mark()
+        b.prop("bronze chariot", t(ax - 0.51), t(ay - 0.91), 0, t(ax + 0.66), t(ay + 0.91), t(1.22))
+        with b.making("hide"):  # its floor of thongs, cast with the rest
+            RA.chariot(b, ax, ay, trestle=False, props=False)  # its pole runs between the horses (their own boxes)
+        _cast(b, m)
+        for k, dy in enumerate((-0.43, 0.43)):
+            hx = ax + 1.75
+            b.prop("bronze horse %d" % (k + 1), t(hx - 1.0), t(ay + dy - 0.3), 0, t(hx + 1.45), t(ay + dy + 0.3), t(1.85))
+            RA.horse(b, hx, ay + dy, ang=0.0, s=1.0, coat="bronze", mane="bronze")
+
+
+@makes("plant")
+def ares_greens(b, rng):
+    """Laurels in pots by the porch's steps, cypresses at the plot's front corners."""
+    for px in (5.2 + RX, 14.8 + RX):
+        D.potted_plant(b, px, 10.9 + RY, scale=0.75, rng=rng, z=PAVE, name="laurel %.1f" % px, bloom=None)
+    crng = random.Random(11)
+    for x in (0.9, 25.1):
+        P.cypress(b, crng, x, 15.1, z=PAVE, h=3.6 + crng.uniform(-0.2, 0.3))
+
+
+def build_ares(b, rng, room):
+    b.wonk = 0.2  # the hand-made swell grows with the distance from the middle (bo_asset._wonk): 13 tiles wide
+    paving(b, 26.0, 16.0, rng)
+    krepis(b, rng, dx=RX, dy=RY)
+    temple(b, rng, room, lambda bb, c: ares_relief(bb, c), dx=RX, dy=RY)
+    altar(b, rng, dx=RX, dy=RY, offering=arms_offering, ivy=False)
+    ares_colossus(b, rng)
+    hoplites(b, rng)
+    shield_wall(b, rng)
+    trophy(b, rng)
+    team(b, rng)
+    ares_greens(b, rng)
+    x0, y0, x1, y1 = TEMPLE
+    gx, gy = ARES_GOD
+    scaffolds(b, [((x0 + RX, y0 + RY, x1 + RX, y1 + RY), 5.6), (SHIELD_WALL, SHIELD_WALL_H + 0.6), (TEAM, TEAM_H + 2.4),
+                  ((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + GOD_H + 0.6)])
+
+
+BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes, "sanctuary_aphrodite": build_aphrodite, "sanctuary_ares": build_ares}
