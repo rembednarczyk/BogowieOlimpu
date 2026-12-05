@@ -1881,6 +1881,9 @@ for _kind, _stories in _AE.STORIES.items():  # the Greek decorations (STYL-BUDOW
     for _story, _note in _stories.items():
         MODELS["%s_%s" % (_kind, _story)] = ((lambda b, rng, kind=_kind, story=_story: _AE.build(b, rng, kind, story)), _kind,
                                              _AE.NOTES[_kind] + "; historia: " + _note)
+MODELS["column_arch"] = ((lambda b, rng: _AE.build_arch(b, rng)), "column",
+                         "łuk łączący dwie sąsiednie kolumny (Z:154): półkolisty marmurowy łuk od abakusa do abakusa, zwornik "
+                         "ze złotą rozetą, girlanda laurowa z czerwonymi wstążkami; gra stawia go między każdą parą kolumn obok siebie")
 import bo_atlantis_ae as _AA
 
 for _kind, _stories in _AA.STORIES.items():  # the Atlantean decorations (STYL-BUDOWLI ch. 73)
@@ -2001,6 +2004,8 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = (1, int(name.rsplit("_", 1)[1])) if building in ("water_crossing", "bridge") else A.footprint(building)  # 1 x its length
+        if name == "column_arch":  # from the west column's middle to the east one's: over two plots
+            w, h = 2, 1
         views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "podium", "gymnasium", "drama_school", "theater", "stadium", "bibliotheke", "university", "laboratory", "inventors_workshop", "museum", "baths", "hippodrome", "elite_housing", "wall", "tower", "gatehouse", "column", "park", "bench", "flower_garden", "gazebo", "hedge_maze", "fish_pond", "boulevard", "avenue", "commemorative_monument", "bird_bath", "short_obelisk", "tall_obelisk", "water_park", "shell_garden", "sundial", "dolphin_sculpture", "orrery", "spring", "topiary", "stone_circle", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             try:  # BO_KEEP_GOING=1: a violation is printed (FAIL) and the run goes on (the audit of all models)

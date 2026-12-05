@@ -144,6 +144,8 @@ def main():
         if "building" not in entry:
             continue
         w, h = footprint(root, entry["building"], entry)
+        if name.startswith("column_arch"):  # the arch between two columns (STYL-BUDOWLI ch. 76): over two plots
+            w, h = 2, 1
         acc = g["accessors"][attrs["POSITION"]]
         lo, hi = acc["min"], acc["max"]
         north, down = WATER_SIDE.get(entry["building"], (0.0, 0.0))

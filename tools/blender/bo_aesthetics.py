@@ -281,6 +281,66 @@ def build_column(b, rng, story):
         D.potted_plant(b, px, py, scale=0.55, rng=rng, name="pot %d" % (k + 1), z=PAVE)
 
 
+# --- the connecting arch -----------------------------------------------------------------------------------------
+
+ARCH_SPRING = PAVE + 0.30 + 0.62 + 2.3 - 0.34  # the arch springs from the capital's sides, 34 cm under the abacus' top
+# (build_column), so its band clears the offering on the abacus (owl, urn, pine cone: 18 cm round the middle)
+
+
+def _arch_ring(b, cx, z0, r0, r1, y0, y1, part, n, tint, a0=0.0, a1=math.pi):
+    """A semicircular band in the x-z plane round (cx, z0), radii r0-r1, from y0 to y1: a quad prism per segment."""
+    for k in range(n):
+        p0 = a0 + (a1 - a0) * k / n
+        p1 = a0 + (a1 - a0) * (k + 1) / n
+        quad = [(cx + r0 * math.cos(p0), z0 + r0 * math.sin(p0)), (cx + r1 * math.cos(p0), z0 + r1 * math.sin(p0)),
+                (cx + r1 * math.cos(p1), z0 + r1 * math.sin(p1)), (cx + r0 * math.cos(p1), z0 + r0 * math.sin(p1))]
+        K.plate(b, [(x, (y0 + y1) / 2, z) for x, z in quad], (0.0, 1.0, 0.0), y1 - y0, part, stage=0.6, tint=tint)
+
+
+@makes("plant", "cloth")
+def build_arch(b, rng):
+    """The arch joining two columns side by side (Z:154: "kolumny obok siebie łączą się łukiem"): a semicircular
+    marble archivolt from the abacus of the west column (its middle at x 1 m) to that of the east one (x 3 m), a
+    fillet along its outer edge, a keystone with a gilt rosette, a laurel garland with red ribbons hung in front.
+    No paving of its own: it stands over the gap between the two plots. The game sets one between every pair of
+    neighbouring columns, turned for a pair north and south (boot.gd arches)."""
+    import bo_monuments as MO
+    det = b.detail
+    cx, y = 2.0, 1.0
+    r0, r1 = 0.6, 0.8  # the opening's radius, the archivolt's outer radius: at the abacus' top its band is 28 cm out
+    z0 = ARCH_SPRING
+    n = 18 if det else 7
+    for k, x in enumerate((1.0, 3.0)):  # the two columns it bears on (their own models: no mesh here, their volume)
+        b.solid("column %d" % (k + 1), t(x - 0.27), t(y - 0.27), t(0.0), t(x + 0.27), t(y + 0.27), t(z0 + 0.34), block="columns")
+    m = b.mark()
+    _arch_ring(b, cx, z0, r0, r1, y - 0.15, y + 0.15, "marble", n, 0.6)
+    if det:  # a fillet along the outer edge, on both faces
+        for f in (-1, 1):
+            _arch_ring(b, cx, z0, r1 - 0.05, r1 + 0.02, y + f * 0.15, y + f * 0.17, "marble", n, 0.68)
+        # the keystone: a block standing out of the ring at its crown, a gilt rosette on its south face
+        b.cbox(t(cx - 0.09), t(y - 0.18), t(z0 + r0 - 0.04), t(0.18), t(0.36), t(r1 - r0 + 0.1), t(0.008), "marble", stage=0.62,
+               tint=0.66)
+        K.revolve(b, (cx, y + 0.18, z0 + (r0 + r1) / 2 + 0.03), (0.0, 1.0, 0.0), [(0.0, 0.0), (0.06, 0.004), (0.05, 0.016), (0.0, 0.022)],
+                  "gilt_bronze", sides=12, tint=0.6)
+    b.solid_since("arch", m)
+    if det:  # the garland: a laurel twig hung from the springings, sagging under the arch's crown, in front of it
+        m = b.mark()
+        yg = y + 0.24
+        pts = [(cx + u * (r1 - 0.05), yg, z0 + 0.05 - 0.38 * (1 - u * u)) for u in [-1 + 2 * k / 16 for k in range(17)]]
+        b.tube_path([tuple(t(v) for v in p) for p in pts], t(0.02), "bark", sides=5, stage=0.65, caps=True)
+        for k in range(1, 16):
+            p, q = pts[k], pts[k + 1]
+            for side in (-1, 1):  # leaves on both sides of the twig, pointing along it
+                tip = (q[0] + 0.02, yg + 0.03, q[2] + side * 0.06)
+                b.strand(tuple(t(v) for v in p), tuple(t(v) for v in tip), t(0.05), "leaves", stage=0.66, tint=0.5 + 0.1 * (k % 3) / 3)
+        for sx in (-1, 1):  # red ribbons tied at the ends, hanging
+            e = pts[0] if sx < 0 else pts[-1]
+            b.tube_path([tuple(t(v) for v in p) for p in [(e[0], yg, e[2]), (e[0] + sx * 0.03, yg + 0.01, e[2] - 0.15),
+                                                          (e[0] - sx * 0.01, yg + 0.01, e[2] - 0.32)]],
+                        t(0.012), "scarlet_cloth", sides=4, stage=0.66)
+        b.solid_since("garland", m)
+
+
 # --- the park ----------------------------------------------------------------------------------------------------
 
 @makes("plant", "soil")

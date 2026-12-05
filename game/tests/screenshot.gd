@@ -66,7 +66,7 @@ func _init() -> void:
 # The showcases of models stand on the demo's far shore (tools/make_demo.py: rows 60-99 south of the strait, open
 # meadow), off the city and off the water (owner, 2026-11-29): each view lays them out as before, in rows
 # 28-57, and they are moved this far with the camera; `at=` is given in those same coordinates.
-const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 68, 69, 70, 71, 72]
+const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 68, 69, 70, 71, 72, 73]
 const SHOWCASE_SHIFT := Vector3(8, 0, 33)  # 8 tiles off the map's west edge
 
 func _process(_delta: float) -> bool:
@@ -674,6 +674,39 @@ func _build_view() -> void:
 		if zoom == 0.0:
 			node.cam_target = Vector3(9.0, 0, 35.0)
 			node.cam.size = 15.0
+			node._place_camera()
+	elif build_view == 73:  # columns joined by arches (docs/STYL-BUDOWLI.md ch. 76): a colonnade east-west of all three orders,
+		# a row north-south off it, a lone column; the arches as boot.gd arch_pairs and arch_transform set them; behind,
+		# the same in the far view
+		node.ui.visible = false
+		var cols := {}
+		for x in range(0, 6):
+			cols[Vector2i(x, 33)] = ["doric", "ionic", "corinthian"][x % 3]
+		for y in range(34, 37):
+			cols[Vector2i(2, y)] = ["ionic", "corinthian", "doric"][y % 3]
+		cols[Vector2i(5, 36)] = "corinthian"
+		for far in 2:
+			var off := Vector2i(8, -4) if far == 1 else Vector2i.ZERO
+			var sfx: String = "_lod1" if far == 1 else ""
+			var shifted := {}
+			for at in cols:
+				shifted[at + off] = cols[at]
+				var cm := MeshInstance3D.new()
+				cm.mesh = node._model("column_" + cols[at] + sfx)
+				cm.material_override = node._model_material("column_" + cols[at])
+				cm.position = Vector3((at + off).x, 0, (at + off).y)
+				node.add_child(cm)
+				node._set_look(cm, {"age_days": 40, "type": "column"})
+			for p in node.arch_pairs(shifted):
+				var am := MeshInstance3D.new()
+				am.mesh = node._model(node.ARCH_MODEL + sfx)
+				am.material_override = node._model_material(node.ARCH_MODEL)
+				am.transform = node.arch_transform(p[0], p[1])
+				node.add_child(am)
+				node._set_look(am, {"age_days": 40, "type": "column"})
+		if zoom == 0.0:
+			node.cam_target = Vector3(6.0, 0, 33.0)
+			node.cam.size = 12.0
 			node._place_camera()
 	elif build_view == 72:  # the commemorative monument's nine stories (docs/STYL-BUDOWLI.md ch. 72, 75): the detailed
 		# models in the front row, their far views behind

@@ -2140,6 +2140,30 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, kolegium: sala z niebieskoszarych ciosów pod dachówką łupkową, portyk z czterema kolumnami jońskimi między antami, belka z meandrem; na dziedzińcu kamienna eksedra z marmurowym siedziskiem i taca z piaskiem na kozłach, w której brązowy cyrkiel kreśli okrąg w pętli pracy; cyprys i laury w donicach; historia: zwoje: marmurowa ława z trzema okrągłymi skrzynkami zwojów papirusu i rozwiniętym zwojem"
  },
+ "column_arch.glb": {
+  "building": "column",
+  "footprint": [
+   2,
+   1
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "łuk łączący dwie sąsiednie kolumny (Z:154): półkolisty marmurowy łuk od abakusa do abakusa, zwornik ze złotą rozetą, girlanda laurowa z czerwonymi wstążkami; gra stawia go między każdą parą kolumn obok siebie"
+ },
+ "column_arch_lod1.glb": {
+  "building": "column",
+  "footprint": [
+   2,
+   1
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "łuk łączący dwie sąsiednie kolumny (Z:154): półkolisty marmurowy łuk od abakusa do abakusa, zwornik ze złotą rozetą, girlanda laurowa z czerwonymi wstążkami; gra stawia go między każdą parą kolumn obok siebie"
+ },
  "column_corinthian.glb": {
   "building": "column",
   "footprint": [

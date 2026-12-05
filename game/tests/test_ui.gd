@@ -860,6 +860,15 @@ func _process(_d: float) -> bool:
 	check(op[1] == 3 and op[0] == "avenue_beds", "an avenue tile north of its road: three quarters, odd column a bed")
 	op = game.ornament_piece("avenue", Vector2i(8, 5), Vector2i(8, 4))  # road north: k = 1
 	check(op[1] == 1 and op[0] == "avenue_olive", "a tile south of its road: a quarter turn, even column an olive")
+	# Columns side by side join with an arch (Z:154, ch. 76): every east or south neighbour makes a pair, a lone
+	# column none; the model's far end (x 1.5 tiles) lands on the other column's middle, turned for a pair north-south.
+	var cpairs: Array = game.arch_pairs({Vector2i(3, 3): 1, Vector2i(4, 3): 2, Vector2i(3, 4): 3, Vector2i(9, 9): 4})
+	check(cpairs.size() == 2 and [Vector2i(3, 3), 0] in cpairs and [Vector2i(3, 3), 1] in cpairs, "arches between neighbouring columns")
+	check((game.arch_transform(Vector2i(3, 3), 0) * Vector3(1.5, 0, 0.5)).distance_to(Vector3(4.5, 0, 3.5)) < 0.001
+		and (game.arch_transform(Vector2i(3, 3), 1) * Vector3(1.5, 0, 0.5)).distance_to(Vector3(3.5, 0, 4.5)) < 0.001
+		and (game.arch_transform(Vector2i(3, 3), 1) * Vector3(0.5, 0, 0.5)).distance_to(Vector3(3.5, 0, 3.5)) < 0.001,
+		"an arch spans from one column's middle to the other's")
+	check(game._model("column_arch") != null and game._model("column_arch_lod1") != null, "the arch's model and far view")
 	var mons: Array = ["statue", "column", "trophy", "sphere", "lyre", "prow", "herald", "exedra", "rotunda"]
 	var snames: Array = ["boulevard_column", "boulevard_cypress", "avenue_olive", "avenue_beds"]
 	for st in mons:

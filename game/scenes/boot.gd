@@ -382,16 +382,19 @@ func _handle_events(events: Array) -> void:
 	var tiles_dirty := false
 	var track_dirty := false  # a stade came, went or got a crosswalk: every stade's piece is picked again
 	var fort_dirty := {}  # tiles beside a wall, tower or gate that came or went: their walls' pieces are picked again
+	var arches_dirty := false  # a column came or went: the arches between neighbouring columns are set again
 	for e in events:
 		match e["type"]:
 			"building_placed":
 				_add_building(e)
 				track_dirty = track_dirty or e["building_type"] == "hippodrome"
+				arches_dirty = arches_dirty or e["building_type"] == "column"
 				if e["building_type"] in FORTS:
 					_fort_changed(e, fort_dirty)
 			"building_removed":
 				if building_nodes.has(e["id"]):
 					track_dirty = track_dirty or building_nodes[e["id"]].get_meta("placed", {}).get("building_type", "") == "hippodrome"
+					arches_dirty = arches_dirty or building_nodes[e["id"]].get_meta("placed", {}).get("building_type", "") == "column"
 					if building_nodes[e["id"]].get_meta("placed", {}).get("building_type", "") in FORTS:
 						_fort_changed(building_nodes[e["id"]].get_meta("placed", {}), fort_dirty, true)
 				for at in crossing_tiles.keys():
@@ -438,6 +441,8 @@ func _handle_events(events: Array) -> void:
 			"disaster":
 				if e["kind"] == "fire_started" and building_nodes.has(e["building"]):
 					_tint(building_nodes[e["building"]], Color(0.9, 0.25, 0.1))  # placeholder for fire effects (E)
+	if arches_dirty:
+		_redraw_arches()
 	if track_dirty:
 		_redraw_hippodrome()
 	if not fort_dirty.is_empty():
@@ -1736,7 +1741,8 @@ static func store_slots(loads: Dictionary, order: Array = FOOD_ORDER) -> Vector4
 func _update_looks() -> void:
 	for b in sim.get_buildings():
 		var node: Node3D = building_nodes.get(b["id"])
-		if node != null and b["type"] in STREET_STORIES:  # a boulevard's or an avenue's pieces age with it
+		if node != null and (b["type"] in STREET_STORIES or b["type"] == "column"):  # a street's pieces, a column's arches
+			# age with it
 			for c in node.get_children():
 				if c.has_meta("piece_model"):
 					_set_look(c, b)
@@ -1918,6 +1924,51 @@ func _fort_changed(e: Dictionary, dirty: Dictionary, gone := false) -> void:
 			for x in range(e["x"], e["x"] + e["width"]):
 				if fort_tiles.get(Vector2i(x, y), -1) == int(e["id"]):
 					fort_tiles.erase(Vector2i(x, y))
+
+# The arch joining two columns side by side (Z:154; tools/blender/bo_aesthetics.py build_arch, STYL-BUDOWLI ch. 76):
+# one model from the west column's middle to the east one's, turned a quarter for a pair north and south.
+const ARCH_MODEL := "column_arch"
+
+# Every pair of neighbouring columns: [the west (or north) one's tile, 0 east or 1 south], from {tile: id}.
+static func arch_pairs(columns: Dictionary) -> Array:
+	var out := []
+	for at in columns:
+		for d in 2:
+			if columns.has(at + (Vector2i(1, 0) if d == 0 else Vector2i(0, 1))):
+				out.append([at, d])
+	return out
+
+# The arch's place from its west (north) column's tile: its model runs along x from that tile's middle, so a pair
+# north and south turns it a quarter clockwise seen from above (x to +z) about that middle.
+static func arch_transform(at: Vector2i, d: int) -> Transform3D:
+	var basis := Basis(Vector3.UP, -PI / 2.0 if d == 1 else 0.0)
+	return Transform3D(basis, Vector3(at.x + 0.5, 0, at.y + 0.5) - basis * Vector3(0.5, 0, 0.5))
+
+# The arches set again: each hangs on its west (north) column's node, so it goes with that column; the other
+# column's going is a column event too, which brings us here.
+func _redraw_arches() -> void:
+	if _model(ARCH_MODEL) == null:
+		return
+	var columns := {}
+	for id in building_nodes:
+		var node: Node3D = building_nodes[id]
+		for c in node.get_children():
+			if c.has_meta("arch_with"):
+				node.remove_child(c)
+				c.queue_free()
+		var e: Dictionary = node.get_meta("placed", {})
+		if e.get("building_type", "") == "column":
+			columns[Vector2i(int(e["x"]), int(e["y"]))] = id
+	for p in arch_pairs(columns):
+		var other: Vector2i = p[0] + (Vector2i(1, 0) if p[1] == 0 else Vector2i(0, 1))
+		var am := MeshInstance3D.new()
+		am.mesh = _view_mesh(ARCH_MODEL)
+		am.material_override = _model_material(ARCH_MODEL)
+		am.transform = arch_transform(p[0], p[1])
+		am.set_meta("piece_model", ARCH_MODEL)  # its far view swapped and its look set as a street's pieces
+		am.set_meta("arch_with", columns[other])
+		building_nodes[columns[p[0]]].add_child(am)
+		_set_look(am, {"age_days": building_nodes[columns[p[0]]].get_meta("placed", {}).get("age_days", 0), "type": "column"})
 
 # The walls on the noted tiles drawn again with their new pieces.
 func _redraw_walls(tiles: Dictionary) -> void:
