@@ -69,11 +69,13 @@ def shed(b, rng):
                 gable="mortar")
 
 
-def figure(b, x, y, z, h, part="bronze", right_arm=True, raised=False, robed=False, tint=0.35):
+def figure(b, x, y, z, h, part="bronze", right_arm=True, raised=False, robed=False, tint=0.35, lift=False):
     """A standing figure in bronze, `h` tall from its soles, facing south, the weight on the right leg (the left hip
     a little lower, contrapposto): one smooth torso widening from the waist to the shoulders, the neck, the head
     with its cap of hair; the legs from the hips, or a long robe falling in folds; the arms down, or the right one
-    raised holding a spear's shaft; the right arm left off while it is still being chased on the banker."""
+    raised holding a spear's shaft; the right arm left off while it is still being chased on the banker. `lift`: both
+    arms up, the elbows out, the palms flat over the head at 1.92 h / 1.7 (a telamon carrying a beam, the stadium,
+    ch. 60)."""
     s = h / 1.7
     fine = b.detail
     ring, seg = (10, 14) if fine else (4, 6)
@@ -114,6 +116,15 @@ def figure(b, x, y, z, h, part="bronze", right_arm=True, raised=False, robed=Fal
            lambda u, v, w, s=s: 0.1 * s / math.sqrt(u * u + (v / 1.0) ** 2 + (w / 1.0) ** 2) * (1.0 if v > -0.2 else 0.6),
            part, rings=6 if fine else 3, segs=10 if fine else 5, tint=tint * 0.6)  # the cap of curls, darker
     for side in (-1, 1):
+        if lift:  # the upper arm out and up, the forearm back in over the head, the palm turned up under the load
+            sh = (x + side * 0.19 * s, y, z + 1.41 * s)
+            el = (x + side * 0.34 * s, y + 0.02 * s, z + 1.6 * s)
+            wr = (x + side * 0.2 * s, y + 0.03 * s, z + 1.86 * s)
+            CO.limb(b, [sh, el, wr], [0.068 * s, 0.05 * s, 0.036 * s], part, tint=tint, fine=fine)
+            K.blob(b, (x + side * 0.17 * s, y + 0.03 * s, z + 1.895 * s), (1, 0, 0), (0, 1, 0), (0, 0, 1),
+                   lambda u, v, w, s=s: 0.05 * s / math.sqrt(u * u + v * v + (w / 0.45) ** 2), part,
+                   rings=4 if fine else 3, segs=6 if fine else 4, tint=tint)  # the palm
+            continue
         if side == 1 and not right_arm:  # the shoulder's stump, the cast arm still on the banker
             K.blob(b, (x + 0.19 * s, y, z + 1.4 * s), (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda u, v, w, s=s: 0.055 * s, part,
                    rings=4, segs=6, tint=tint)

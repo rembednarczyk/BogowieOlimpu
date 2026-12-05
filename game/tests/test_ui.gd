@@ -770,6 +770,111 @@ func _process(_d: float) -> bool:
 			"college model, far view and ruin: " + coname)
 		check(game._model_material(coname).get_shader_parameter("loop_len") == 192, "the compass draws in 192 frames: " + coname)
 	check("college" in game.DOOR_TO_ROAD, "the college's door looks at the road")
+	# The library (ch. 61): three stories, each with its far view and ruin; the reading stand's rods turn in 192
+	# frames; its door to the road.
+	check(game.BUILDING_STORIES["bibliotheke"] == ["scribe", "papyrus", "map"], "the library's three stories")
+	for story in game.BUILDING_STORIES["bibliotheke"]:
+		var lbname: String = "bibliotheke_" + story
+		check(game._model(lbname) != null and game._model(lbname + "_lod1") != null and game._model(lbname + "_ruin") != null,
+			"library model, far view and ruin: " + lbname)
+		check(game._model_material(lbname).get_shader_parameter("loop_len") == 192, "the roll winds in 192 frames: " + lbname)
+	check("bibliotheke" in game.DOOR_TO_ROAD, "the library's door looks at the road")
+	# The university (ch. 62): three stories, each with its far view and ruin; the model of the heavens turns in 288
+	# frames (12 s); its door to the road.
+	check(game.BUILDING_STORIES["university"] == ["dioptra", "collection", "herbs"], "the university's three stories")
+	for story in game.BUILDING_STORIES["university"]:
+		var unname: String = "university_" + story
+		check(game._model(unname) != null and game._model(unname + "_lod1") != null and game._model(unname + "_ruin") != null,
+			"university model, far view and ruin: " + unname)
+		check(game._model_material(unname).get_shader_parameter("loop_len") == 288, "the heavens turn in 288 frames: " + unname)
+	check("university" in game.DOOR_TO_ROAD, "the university's door looks at the road")
+	# The laboratory (ch. 63): three stories, each with its far view and ruin; the water wheel, the gears and Hero's
+	# ball turn in 192 frames (8 s); its door to the road.
+	check(game.BUILDING_STORIES["laboratory"] == ["screw", "clock", "organ"], "the laboratory's three stories")
+	for story in game.BUILDING_STORIES["laboratory"]:
+		var laname: String = "laboratory_" + story
+		check(game._model(laname) != null and game._model(laname + "_lod1") != null and game._model(laname + "_ruin") != null,
+			"laboratory model, far view and ruin: " + laname)
+		check(game._model_material(laname).get_shader_parameter("loop_len") == 192, "the wheel turns in 192 frames: " + laname)
+	check("laboratory" in game.DOOR_TO_ROAD, "the laboratory's door looks at the road")
+	# The inventors' workshop (ch. 64): three stories, each with its far view and ruin; the shear legs lift the block
+	# in 192 frames (8 s); its door to the road.
+	check(game.BUILDING_STORIES["inventors_workshop"] == ["pump", "automaton", "hodometer"], "the inventors' workshop's three stories")
+	for story in game.BUILDING_STORIES["inventors_workshop"]:
+		var iwname: String = "inventors_workshop_" + story
+		check(game._model(iwname) != null and game._model(iwname + "_lod1") != null and game._model(iwname + "_ruin") != null,
+			"inventors' workshop model, far view and ruin: " + iwname)
+		check(game._model_material(iwname).get_shader_parameter("loop_len") == 192, "the block rises in 192 frames: " + iwname)
+	check("inventors_workshop" in game.DOOR_TO_ROAD, "the inventors' workshop's door looks at the road")
+	# The museum (ch. 65): two stories, each with its far view and ruin; the dial turns in 288 frames (12 s); its
+	# door to the road.
+	check(game.BUILDING_STORIES["museum"] == ["ketos", "vases"], "the museum's two stories")
+	for story in game.BUILDING_STORIES["museum"]:
+		var muname: String = "museum_" + story
+		check(game._model(muname) != null and game._model(muname + "_lod1") != null and game._model(muname + "_ruin") != null,
+			"museum model, far view and ruin: " + muname)
+		check(game._model_material(muname).get_shader_parameter("loop_len") == 288, "the dial turns in 288 frames: " + muname)
+	check("museum" in game.DOOR_TO_ROAD, "the museum's door looks at the road")
+	# The baths (ch. 68): three stories, each with its far view, no ruin (no risk of fire or of falling); no workers, the
+	# water runs while they stand.
+	check(game.BUILDING_STORIES["baths"] == ["labrum", "shell", "towels"], "the baths' three stories")
+	for story in game.BUILDING_STORIES["baths"]:
+		var baname: String = "baths_" + story
+		check(game._model(baname) != null and game._model(baname + "_lod1") != null and game._model(baname + "_ruin") == null,
+			"baths model and far view, no ruin: " + baname)
+	var bath_mi := MeshInstance3D.new()
+	bath_mi.mesh = game._model("baths_labrum")
+	game.add_child(bath_mi)
+	game._set_look(bath_mi, {"age_days": 10, "type": "baths", "workers": 0})
+	check(bath_mi.get_instance_shader_parameter("working") == 1.0, "the baths' water runs with no workers")
+	bath_mi.queue_free()
+	# The elite house (ch. 67): the vacant plot, four levels with three stories each, their far views and ruins; the
+	# model by the core's level (0-3), population and abandonment.
+	check(game._model("elite_housing_0") != null and game._model("elite_housing_0_lod1") != null, "the elite house's vacant plot")
+	for lv in range(1, 5):
+		for st in game.ELITE_STORIES:
+			var elname := "elite_housing_%d_%s" % [lv, st]
+			check(game._model(elname) != null and game._model(elname + "_lod1") != null and game._model(elname + "_ruin") != null
+				and game._ruin_material(elname + "_ruin") != null, "elite house model, far view and ruin: " + elname)
+	var est: String = game.elite_story(7)
+	check(game.elite_model(0, 0, false, 7) == "elite_housing_0" and game.elite_model(0, 6, false, 7) == "elite_housing_1_" + est
+		and game.elite_model(3, 20, false, 7) == "elite_housing_4_" + est
+		and game.elite_model(1, 0, true, 7) == "elite_housing_2_" + est + "_ruin", "the elite house's model by its state")
+	check(game._model_material("elite_housing_2_" + est + "_ruin") == game._ruin_material("elite_housing_2_" + est + "_ruin"),
+		"an abandoned elite house lies as its ruin")
+	check("elite_housing" in game.DOOR_TO_ROAD, "the elite house's gate looks at the road")
+	# The hippodrome (ch. 66): a piece per stade, each with its far view, no ruin (no risks); the piece and its turn
+	# by the neighbours (boot.gd hippodrome_pieces).
+	for piece in ["straight", "corner", "finish", "crosswalk_0", "crosswalk_1", "crosswalk_2", "crosswalk_3"]:
+		var hiname: String = "hippodrome_" + piece
+		check(game._model(hiname) != null and game._model(hiname + "_lod1") != null and game._model(hiname + "_ruin") == null,
+			"hippodrome piece and far view, no ruin: " + hiname)
+	var small: Dictionary = game.hippodrome_pieces([Vector2i(4, 4), Vector2i(0, 0), Vector2i(4, 0), Vector2i(8, 0), Vector2i(0, 4),
+		Vector2i(8, 4)], {})
+	check(small[Vector2i(0, 0)] == ["corner", 1] and small[Vector2i(8, 0)] == ["corner", 0]
+		and small[Vector2i(0, 4)] == ["corner", 2] and small[Vector2i(8, 4)] == ["corner", 3],
+		"the hippodrome's corners turn their arcs round the loop")
+	check(small[Vector2i(4, 4)] == ["finish", 0] and small[Vector2i(4, 0)] == ["straight", 2],
+		"the first straight carries the finish; the straights' stands face away from the loop")
+	var ring: Array = []
+	for at in [Vector2i(0, 0), Vector2i(4, 0), Vector2i(8, 0), Vector2i(8, 4), Vector2i(8, 8), Vector2i(4, 8), Vector2i(0, 8),
+			Vector2i(0, 4)]:
+		ring.append(at)
+	var roads := {}
+	for k in 4:
+		roads[Vector2i(5, k)] = true  # a crosswalk across the north stade, its second column
+		roads[Vector2i(8 + k, 4)] = true  # and across the east stade, its first row
+	var big: Dictionary = game.hippodrome_pieces(ring, roads)
+	check(big[Vector2i(4, 0)] == ["crosswalk_2", 2] and big[Vector2i(8, 4)] == ["crosswalk_3", 1],
+		"a crosswalk's model by its column after the stade's turn")
+	check(big[Vector2i(4, 8)] == ["finish", 0] and big[Vector2i(0, 4)] == ["straight", 3],
+		"the west straight's stands west, the south one's south")
+	check(game.crosswalk_deck(0.02) == 0.0 and absf(game.crosswalk_deck(4.0) - 1.075) < 1e-6
+		and absf(game.crosswalk_deck(7.98 - 0.715) - 0.5375) < 1e-6, "the footbridge: stairs at both ends, the deck at 2.15 m")
+	check(game.hippodrome_local(Vector2(8, 2), Vector2i(4, 0), 1).is_equal_approx(Vector2(4, 8)),
+		"a quarter-turned stade's east middle is its model's south edge (its stands)")
+	check(game.hippodrome_loop(ring).size() == 8 and game.hippodrome_loop([Vector2i(0, 0), Vector2i(4, 0), Vector2i(8, 0),
+		Vector2i(12, 0)]).is_empty(), "a closed loop is ordered, a line is not a loop")
 	# The podium (ch. 56): three stories, each with its far view and ruin; the water clock runs in 192 frames; its
 	# front (the speaker's side) to the road.
 	check(game.BUILDING_STORIES["podium"] == ["olive", "teacher", "tripod"], "the podium's three stories")
@@ -806,6 +911,15 @@ func _process(_d: float) -> bool:
 			"theatre model, far view and ruin: " + thname)
 		check(game._model_material(thname).get_shader_parameter("loop_len") == 192, "the periaktoi turn in 192 frames: " + thname)
 	check("theater" in game.DOOR_TO_ROAD, "the theatre's door looks at the road")
+	# The stadium (ch. 60): three stories, each with its far view and ruin; the starting gate drops in 192 frames;
+	# turned as the palace (its gate south at 10x5, east at 5x10).
+	check(game.BUILDING_STORIES["stadium"] == ["apollo", "prizes", "judges"], "the stadium's three stories")
+	for story in game.BUILDING_STORIES["stadium"]:
+		var sdname: String = "stadium_" + story
+		check(game._model(sdname) != null and game._model(sdname + "_lod1") != null and game._model(sdname + "_ruin") != null,
+			"stadium model, far view and ruin: " + sdname)
+		check(game._model_material(sdname).get_shader_parameter("loop_len") == 192, "the starting gate drops in 192 frames: " + sdname)
+	check(game.palace_turn(0) == 0 and game.palace_turn(1) == 1, "the stadium turns a quarter when it lies 5x10")
 	# The water crossing (ch. 51): a model and a far view per length 1-8, no ruin (no risks); its name by its length,
 	# turned a quarter when it runs east-west; the large one's deck (bo_crossing.py deck_z) lifts the walkers on it.
 	for span in range(1, 9):
@@ -1031,11 +1145,21 @@ func _process(_d: float) -> bool:
 		if node == null or not node.has_meta("model") or not b.has("house_goods"):
 			continue
 		var want := 0
-		for g in 4:
+		for g in 6:  # an elite house's armour and horses too
 			want |= (1 << g) if b["house_goods"][g] > 0 else 0
 		goods_ok = goods_ok and int((node.get_node("Model") as MeshInstance3D).get_instance_shader_parameter("goods")) == want
 	check(goods_ok, "every house shows the goods it holds")
-	check(game._model("granary") != null and game._model("stadium") == null, "a granary has a model, the stadium keeps its box")
+	var elite_ok := true  # an elite house's model by its state (boot.gd elite_model)
+	var elite_n := 0
+	for b in game.sim.get_buildings():
+		var enode: Node3D = game.building_nodes.get(b["id"])
+		if b["type"] != "elite_housing" or enode == null or not enode.has_meta("model"):
+			continue
+		elite_n += 1
+		elite_ok = elite_ok and String(enode.get_meta("model")) == game.elite_model(b["house_level"], b["population"],
+			b.get("abandoned", false), b["id"])
+	check(elite_ok, "every elite house shows its plot, level or ruin (%d)" % elite_n)
+	check(game._model("granary") != null and game._model("hippodrome") == null, "a granary has a model, the hippodrome keeps its box")
 	# Two views of a house: the far one at the start, brick by brick once the camera comes close.
 	var house_node: Node3D = null
 	for id in game.building_nodes:
@@ -1151,22 +1275,28 @@ func _process(_d: float) -> bool:
 	check(atl.ui.buildings_by_tab["science"].has("bibliotheke"), "the science tab in place of culture (P:10-13)")
 	check(not atl.ui.buildings_by_tab.values().any(func(ids): return ids.has("theater")), "no Greek-only theater there")
 	check(not game.ui.buildings_by_tab.values().any(func(ids): return ids.has("bibliotheke")), "no Atlantean ones in Greece")
-	# A crosswalk over a straight stade (P:14) is drawn as a walkway above the track.
+	# A crosswalk over a straight stade (P:14): the stade is drawn again with the crosswalk piece (ch. 66).
 	for p in [Vector2i(13, 23), Vector2i(17, 23), Vector2i(21, 23), Vector2i(21, 27), Vector2i(21, 31), Vector2i(17, 31),
 			Vector2i(13, 31), Vector2i(13, 27)]:  # where the demo's autopilot puts its ring
 		atl.sim.place_building("hippodrome", p.x, p.y, 0)
 	atl.sim.step(1)
 	atl._handle_events(atl.sim.drain_events())
 	var stade: int = atl.sim.get_tile(17, 23)["building"]
-	var raised := func(id) -> int:  # parts above the track: the walkway
-		return atl.building_nodes[id].get_children().filter(func(c): return c.position.y > 0.2).size() \
-			if atl.building_nodes.has(id) else -1
-	var plain: int = raised.call(stade)
+	var piece := func(id) -> String:
+		return str(atl.building_nodes[id].get_meta("model", "")) if atl.building_nodes.has(id) else ""
+	var plain: String = piece.call(stade)
+	var corner: String = piece.call(atl.sim.get_tile(13, 23)["building"])
 	atl.sim.place_building("crosswalk", 18, 23, 0)
 	atl.sim.step(1)
 	atl._handle_events(atl.sim.drain_events())
 	check(atl.sim.get_tile(18, 25)["road"], "the crosswalk's tiles are road")
-	check(plain == 0 and raised.call(stade) == 4, "the stade is drawn again with a 4-tile walkway above the track")
+	check(plain == "hippodrome_finish" and corner == "hippodrome_corner", "the ring's first straight carries the finish: " + plain)
+	check(piece.call(stade) == "hippodrome_crosswalk_2", "the stade is drawn again with the crosswalk: " + piece.call(stade))
+	check(int(atl.building_nodes[stade].get_node("Model").get_meta("turn")) == 2, "the north stade's stands face north")
+	check(absf(atl.crossing_height(Vector2(18.5, 25.0)) - 1.075) < 1e-3, "walkers cross on the footbridge's deck, 2.15 m over the track")
+	check(atl.crossing_height(Vector2(18.5, 23.1)) < 0.2 and atl.crossing_height(Vector2(18.5, 26.9)) < 0.2,
+		"walkers go up and down its stairs at both ends")
+	check(atl.crossing_height(Vector2(20.5, 25.0)) == 0.0, "the stade beside the crosswalk lifts nobody")
 
 	# The gods' demo (DECYZJE.md 2026-11-27): an adventure, the parent city's autopilot first, then the colony's.
 	var gods = (load("res://scenes/boot.tscn") as PackedScene).instantiate()

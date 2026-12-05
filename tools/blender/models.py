@@ -1704,6 +1704,78 @@ def trading_post(b, rng, story=None):
 for _story, _note in _TP.STORIES.items():
     MODELS["trading_post_" + _story] = ((lambda b, rng, story=_story: trading_post(b, rng, story)),
                                         "trading_post", MODELS["trading_post"][2] + "; historia: " + _note)
+import bo_library as _LB
+
+
+@model("bibliotheke", "bibliotheke", "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz")
+def bibliotheke(b, rng, story=None):
+    _LB.build(b, rng, story or "scribe", _room)
+
+
+for _story, _note in _LB.STORIES.items():
+    MODELS["bibliotheke_" + _story] = ((lambda b, rng, story=_story: bibliotheke(b, rng, story)),
+                                       "bibliotheke", MODELS["bibliotheke"][2] + "; historia: " + _note)
+import bo_university as _UN
+
+
+@model("university", "university", "uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz")
+def university(b, rng, story=None):
+    _UN.build(b, rng, story or "dioptra", _room)
+
+
+for _story, _note in _UN.STORIES.items():
+    MODELS["university_" + _story] = ((lambda b, rng, story=_story: university(b, rng, story)),
+                                      "university", MODELS["university"][2] + "; historia: " + _note)
+
+
+import bo_laboratory as _LA
+
+
+@model("laboratory", "laboratory", "laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz")
+def laboratory(b, rng, story=None):
+    _LA.build(b, rng, story or "screw", _room)
+
+
+for _story, _note in _LA.STORIES.items():
+    MODELS["laboratory_" + _story] = ((lambda b, rng, story=_story: laboratory(b, rng, story)),
+                                      "laboratory", MODELS["laboratory"][2] + "; historia: " + _note)
+
+import bo_inventors as _IW
+
+
+@model("inventors_workshop", "inventors_workshop", "warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką i wieża z płaskim tarasem w północno-wschodnim narożniku; na tarasie koło wiatrowe Herona z żaglami z białego i błękitnego lnu, zwrócone do kamery; jego wał biegnie w dół wieży, wał poprzeczny do kołyski, na której machają lniane skrzydła Dedala; dwa brązowe koła zębate na froncie sali; brązowy gołąb Archytasa lata po drucie od wieży do masztu (wszystko w pętli pracy); otwarta szopa z ławą uczniów, dziedziniec z marmuru i turkusowego kamienia, cyprys, laur, bluszcz")
+def inventors_workshop(b, rng, story=None):
+    _IW.build(b, rng, story or "pump", _room)
+
+
+for _story, _note in _IW.STORIES.items():
+    MODELS["inventors_workshop_" + _story] = ((lambda b, rng, story=_story: inventors_workshop(b, rng, story)),
+                                              "inventors_workshop", MODELS["inventors_workshop"][2] + "; historia: " + _note)
+
+import bo_museum as _MU
+
+
+@model("museum", "museum", "muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach")
+def museum(b, rng, story=None):
+    _MU.build(b, rng, story or "ketos", _room)
+
+
+for _story, _note in _MU.STORIES.items():
+    MODELS["museum_" + _story] = ((lambda b, rng, story=_story: museum(b, rng, story)),
+                                  "museum", MODELS["museum"][2] + "; historia: " + _note)
+
+import bo_baths as _BA
+
+
+@model("baths", "baths", "łaźnie (Atlantyda, ozdoba 4 × 4): działka wyłożona nieregularnymi płytami; z tyłu okrągła sala z niebiesko-szarych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią, okrągłymi okienkami i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal i obramienie z orichalku pod kopułą; na zachód od niej piec z cegły z ogniem w palenisku i terakotowym kominem, drwa przed nim; z przodu basen pod gołym niebem z kamienia pod marmurowym obramieniem, na dnie pod wodą trzy pierścienie Atlantydy, woda z muszli z orichalku na marmurowym słupku; cyprysy w donicach w tylnych narożnikach, laur i kwiaty w donicach")
+def baths(b, rng, story=None):
+    _BA.build(b, rng, story or "labrum", _room)
+
+
+for _story, _note in _BA.STORIES.items():
+    MODELS["baths_" + _story] = ((lambda b, rng, story=_story: baths(b, rng, story)),
+                                 "baths", MODELS["baths"][2] + "; historia: " + _note)
+
 import bo_college as _CL
 
 
@@ -1763,6 +1835,32 @@ def theater(b, rng, story=None):
 for _story, _note in _TH.STORIES.items():
     MODELS["theater_" + _story] = ((lambda b, rng, story=_story: theater(b, rng, story)),
                                    "theater", MODELS["theater"][2] + "; historia: " + _note)
+import bo_stadium as _SD
+
+
+@model("stadium", "stadium", "stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury")
+def stadium(b, rng, story=None):
+    _SD.build(b, rng, story or "apollo")
+
+
+for _story, _note in _SD.STORIES.items():
+    MODELS["stadium_" + _story] = ((lambda b, rng, story=_story: stadium(b, rng, story)),
+                                   "stadium", MODELS["stadium"][2] + "; historia: " + _note)
+import bo_hippodrome as _HI
+
+for _piece in _HI.PIECES:  # the hippodrome's stades (STYL-BUDOWLI ch. 66): the game picks one by its neighbours
+    MODELS["hippodrome_" + _piece] = ((lambda b, rng, piece=_piece: _HI.build(b, rng, piece)), "hippodrome",
+                                      "hipodrom (Atlantyda), kawałek toru 4 × 4: " + _HI.NOTES[_piece])
+import bo_elite as _EL
+
+# The elite house (STYL-BUDOWLI ch. 67): the vacant plot and four levels, each with three stories.
+MODELS["elite_housing_0"] = ((lambda b, rng: _EL.build(b, rng, 0, None, _room)), "elite_housing",
+                             "dom elity, pusta działka: biała balustrada z bramą, cyprysy, cokół domu i stos ciosów")
+for _lv, _lname in _EL.LEVELS.items():
+    for _story, _note in _EL.STORIES.items():
+        MODELS["elite_housing_%d_%s" % (_lv, _story)] = (
+            (lambda b, rng, lv=_lv, story=_story: _EL.build(b, rng, lv, story, _room)), "elite_housing",
+            "dom elity poziom %d (%s): %s; historia: %s" % (_lv, _lname, _EL.LEVEL_NOTES[_lv], _note))
 import bo_crossing as _XC
 
 
@@ -1854,7 +1952,8 @@ RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_cra
     "horse_ranch_" + st for st in _RA.STORIES) + ("chariot_factory",) + tuple("chariot_factory_" + st for st in _CH.STORIES) + (
     "trireme_wharf",) + tuple("trireme_wharf_" + st for st in _WH.STORIES) + ("frigate_wharf",) + tuple(
     "frigate_wharf_" + st for st in _WH.FRIGATE_STORIES) + ("palace",) + tuple("palace_" + st for st in _PA.STORIES) + (
-    "tax_office",) + tuple("tax_office_" + st for st in _TX.STORIES) + ("pier",) + tuple("pier_" + st for st in _PI.STORIES) + ("trading_post",) + tuple("trading_post_" + st for st in _TP.STORIES) + ("college",) + tuple("college_" + st for st in _CL.STORIES) + ("podium",) + tuple("podium_" + st for st in _PD.STORIES) + ("gymnasium",) + tuple("gymnasium_" + st for st in _GY.STORIES) + ("drama_school",) + tuple("drama_school_" + st for st in _DR.STORIES) + ("theater",) + tuple("theater_" + st for st in _TH.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
+    "tax_office",) + tuple("tax_office_" + st for st in _TX.STORIES) + ("pier",) + tuple("pier_" + st for st in _PI.STORIES) + ("trading_post",) + tuple("trading_post_" + st for st in _TP.STORIES) + ("college",) + tuple("college_" + st for st in _CL.STORIES) + ("podium",) + tuple("podium_" + st for st in _PD.STORIES) + ("gymnasium",) + tuple("gymnasium_" + st for st in _GY.STORIES) + ("drama_school",) + tuple("drama_school_" + st for st in _DR.STORIES) + ("theater",) + tuple("theater_" + st for st in _TH.STORIES) + ("stadium",) + tuple("stadium_" + st for st in _SD.STORIES) + ("bibliotheke",) + tuple("bibliotheke_" + st for st in _LB.STORIES) + ("university",) + tuple("university_" + st for st in _UN.STORIES) + ("laboratory",) + tuple("laboratory_" + st for st in _LA.STORIES) + ("inventors_workshop",) + tuple("inventors_workshop_" + st for st in _IW.STORIES) + ("museum",) + tuple("museum_" + st for st in _MU.STORIES) + tuple(
+    "elite_housing_%d_%s" % (lv, st) for lv in _EL.LEVELS for st in _EL.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
 def main():
@@ -1866,7 +1965,7 @@ def main():
     for name in names:
         fn, building, note = MODELS[name]
         w, h = (1, int(name.rsplit("_", 1)[1])) if building in ("water_crossing", "bridge") else A.footprint(building)  # 1 x its length
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "podium", "gymnasium", "drama_school", "theater", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "podium", "gymnasium", "drama_school", "theater", "stadium", "bibliotheke", "university", "laboratory", "inventors_workshop", "museum", "baths", "hippodrome", "elite_housing", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             try:  # BO_KEEP_GOING=1: a violation is printed (FAIL) and the run goes on (the audit of all models)
                 A.reset()

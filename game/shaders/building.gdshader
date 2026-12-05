@@ -43,7 +43,7 @@ mat4 baked(sampler2D frames, int c, int f0, int f1, float w) {
 }
 
 const int PALETTE_SIZE = 128;  // the UV slots (tools/blender/bo_asset.py); PALETTE holds the colours in use
-const vec3 PALETTE[115] = vec3[115](
+const vec3 PALETTE[116] = vec3[116](
 	vec3(0.96, 0.91, 0.80),  // plaster
 	vec3(0.82, 0.77, 0.66),  // stone
 	vec3(0.82, 0.40, 0.26),  // roof_tile
@@ -158,13 +158,15 @@ const vec3 PALETTE[115] = vec3[115](
 	vec3(0.80, 0.52, 0.38), // skin_paint
 	vec3(0.90, 0.82, 0.62), // papyrus
 	vec3(0.91, 0.84, 0.66), // sand
-	vec3(0.95, 0.94, 0.90)  // white_paint
+	vec3(0.95, 0.94, 0.90), // white_paint
+	vec3(0.90, 0.90, 0.89)  // light_smoke
 );
 const int STONE = 1;
 const int WATER = 6;
 const int EMBERS = 61;
 const int FLAME = 93;
 const int SMOKE = 94;
+const int LIGHT_SMOKE = 115;  // pale smoke (the baths): as SMOKE
 const int MOLTEN = 95;
 const int HOT_METAL = 99;
 const int ORICHALC = 45;
@@ -219,7 +221,7 @@ void vertex() {
 	// Fire at work (the foundry's furnace, docs/STYL-BUDOWLI.md ch. 37): flames, smoke and molten metal only while
 	// the building works.
 	int vpart = int(UV.x * float(PALETTE_SIZE));
-	if ((vpart == FLAME || vpart == SMOKE || vpart == MOLTEN || vpart == MOLTEN_ORICHALC || vpart == HOT_METAL) &&
+	if ((vpart == FLAME || vpart == SMOKE || vpart == LIGHT_SMOKE || vpart == MOLTEN || vpart == MOLTEN_ORICHALC || vpart == HOT_METAL) &&
 			working < 0.5) {
 		shown = false;
 	}
@@ -427,7 +429,7 @@ void fragment() {
 		float gl = noise(v_local * 90.0 + vec3(0.0, TIME * 0.35, 0.0));
 		float spark = smoothstep(0.78, 0.9, gl) * (0.5 + 0.5 * sin(TIME * 3.0 + gl * 40.0));
 		glow += pow(vec3(1.0, 0.62, 0.45), vec3(2.2)) * spark * 1.4 + base * 0.12;
-	} else if (part == SMOKE) {
+	} else if (part == SMOKE || part == LIGHT_SMOKE) {
 		float thin = smoothstep(0.1, 0.8, v_local.y - v_rest.y);
 		if (noise(v_rest * 16.0 + vec3(0.0, TIME * 0.3, 0.0)) < 0.1 + thin * 0.85) {
 			discard;

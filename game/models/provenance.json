@@ -406,6 +406,226 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, gildia rzemieślników: dom cechu z kamienia łamanego pod brązową dachówką z wieńcem nad drzwiami, żuraw z dwóch nóg z bloczkiem i kołowrotem, który podnosi i opuszcza marmurowy bęben kolumny w pętli pracy; dachówki na palecie, belki, leżące bębny, stojak z narzędziami; historia: narzędzia: stojak z młotami i dłutami, kosz klinów, blok z wilkiem do podnoszenia"
  },
+ "baths_labrum.glb": {
+  "building": "baths",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "łaźnie (Atlantyda, ozdoba 4 × 4): działka wyłożona nieregularnymi płytami; z tyłu okrągła sala z niebiesko-szarych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią, okrągłymi okienkami i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal i obramienie z orichalku pod kopułą; na zachód od niej piec z cegły z ogniem w palenisku i terakotowym kominem, drwa przed nim; z przodu basen pod gołym niebem z kamienia pod marmurowym obramieniem, na dnie pod wodą trzy pierścienie Atlantydy, woda z muszli z orichalku na marmurowym słupku; cyprysy w donicach w tylnych narożnikach, laur i kwiaty w donicach; historia: labrum: wielka marmurowa misa na żłobkowanej nóżce, woda bije z guza z orichalku na środku i opada w misę"
+ },
+ "baths_labrum_lod1.glb": {
+  "building": "baths",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "łaźnie (Atlantyda, ozdoba 4 × 4): działka wyłożona nieregularnymi płytami; z tyłu okrągła sala z niebiesko-szarych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią, okrągłymi okienkami i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal i obramienie z orichalku pod kopułą; na zachód od niej piec z cegły z ogniem w palenisku i terakotowym kominem, drwa przed nim; z przodu basen pod gołym niebem z kamienia pod marmurowym obramieniem, na dnie pod wodą trzy pierścienie Atlantydy, woda z muszli z orichalku na marmurowym słupku; cyprysy w donicach w tylnych narożnikach, laur i kwiaty w donicach; historia: labrum: wielka marmurowa misa na żłobkowanej nóżce, woda bije z guza z orichalku na środku i opada w misę"
+ },
+ "baths_shell.glb": {
+  "building": "baths",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "łaźnie (Atlantyda, ozdoba 4 × 4): działka wyłożona nieregularnymi płytami; z tyłu okrągła sala z niebiesko-szarych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią, okrągłymi okienkami i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal i obramienie z orichalku pod kopułą; na zachód od niej piec z cegły z ogniem w palenisku i terakotowym kominem, drwa przed nim; z przodu basen pod gołym niebem z kamienia pod marmurowym obramieniem, na dnie pod wodą trzy pierścienie Atlantydy, woda z muszli z orichalku na marmurowym słupku; cyprysy w donicach w tylnych narożnikach, laur i kwiaty w donicach; historia: muszla: wielka muszla z orichalku stojąca na marmurowym cokole, u jej nasady delfin z brązu, z którego pyska woda spływa do półokrągłego basenu"
+ },
+ "baths_shell_lod1.glb": {
+  "building": "baths",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "łaźnie (Atlantyda, ozdoba 4 × 4): działka wyłożona nieregularnymi płytami; z tyłu okrągła sala z niebiesko-szarych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią, okrągłymi okienkami i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal i obramienie z orichalku pod kopułą; na zachód od niej piec z cegły z ogniem w palenisku i terakotowym kominem, drwa przed nim; z przodu basen pod gołym niebem z kamienia pod marmurowym obramieniem, na dnie pod wodą trzy pierścienie Atlantydy, woda z muszli z orichalku na marmurowym słupku; cyprysy w donicach w tylnych narożnikach, laur i kwiaty w donicach; historia: muszla: wielka muszla z orichalku stojąca na marmurowym cokole, u jej nasady delfin z brązu, z którego pyska woda spływa do półokrągłego basenu"
+ },
+ "baths_towels.glb": {
+  "building": "baths",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "łaźnie (Atlantyda, ozdoba 4 × 4): działka wyłożona nieregularnymi płytami; z tyłu okrągła sala z niebiesko-szarych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią, okrągłymi okienkami i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal i obramienie z orichalku pod kopułą; na zachód od niej piec z cegły z ogniem w palenisku i terakotowym kominem, drwa przed nim; z przodu basen pod gołym niebem z kamienia pod marmurowym obramieniem, na dnie pod wodą trzy pierścienie Atlantydy, woda z muszli z orichalku na marmurowym słupku; cyprysy w donicach w tylnych narożnikach, laur i kwiaty w donicach; historia: kąpiący się: ręczniki na sznurze między dwoma słupkami, marmurowa ława ze złożonymi ręcznikami, kosz gąbek, flaszka oliwy i strigile"
+ },
+ "baths_towels_lod1.glb": {
+  "building": "baths",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "łaźnie (Atlantyda, ozdoba 4 × 4): działka wyłożona nieregularnymi płytami; z tyłu okrągła sala z niebiesko-szarych ciosów na okrągłym stopniu pod kopułą z turkusowej dachówki z latarnią, okrągłymi okienkami i iglicą z orichalku, drzwi z orichalku pod wieńcem, pas fal i obramienie z orichalku pod kopułą; na zachód od niej piec z cegły z ogniem w palenisku i terakotowym kominem, drwa przed nim; z przodu basen pod gołym niebem z kamienia pod marmurowym obramieniem, na dnie pod wodą trzy pierścienie Atlantydy, woda z muszli z orichalku na marmurowym słupku; cyprysy w donicach w tylnych narożnikach, laur i kwiaty w donicach; historia: kąpiący się: ręczniki na sznurze między dwoma słupkami, marmurowa ława ze złożonymi ręcznikami, kosz gąbek, flaszka oliwy i strigile"
+ },
+ "bibliotheke.glb": {
+  "building": "bibliotheke",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz"
+ },
+ "bibliotheke_lod1.glb": {
+  "building": "bibliotheke",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz"
+ },
+ "bibliotheke_map.glb": {
+  "building": "bibliotheke",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz; historia: mapa: malowana mapa Grecji i Morza Egejskiego na desce na sztaludze, czerwone kropki dawnych miast"
+ },
+ "bibliotheke_map_lod1.glb": {
+  "building": "bibliotheke",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz; historia: mapa: malowana mapa Grecji i Morza Egejskiego na desce na sztaludze, czerwone kropki dawnych miast"
+ },
+ "bibliotheke_map_ruin.glb": {
+  "building": "bibliotheke",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz; historia: mapa: malowana mapa Grecji i Morza Egejskiego na desce na sztaludze, czerwone kropki dawnych miast"
+ },
+ "bibliotheke_papyrus.glb": {
+  "building": "bibliotheke",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz; historia: papirus: rama z suszącymi się arkuszami papirusu i skrzynka zwojów"
+ },
+ "bibliotheke_papyrus_lod1.glb": {
+  "building": "bibliotheke",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz; historia: papirus: rama z suszącymi się arkuszami papirusu i skrzynka zwojów"
+ },
+ "bibliotheke_papyrus_ruin.glb": {
+  "building": "bibliotheke",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz; historia: papirus: rama z suszącymi się arkuszami papirusu i skrzynka zwojów"
+ },
+ "bibliotheke_ruin.glb": {
+  "building": "bibliotheke",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz"
+ },
+ "bibliotheke_scribe.glb": {
+  "building": "bibliotheke",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz; historia: pisarz: stół kopisty z rozwiniętym zwojem, kałamarzem i rylcami, stołek"
+ },
+ "bibliotheke_scribe_lod1.glb": {
+  "building": "bibliotheke",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz; historia: pisarz: stół kopisty z rozwiniętym zwojem, kałamarzem i rylcami, stołek"
+ },
+ "bibliotheke_scribe_ruin.glb": {
+  "building": "bibliotheke",
+  "ruin": true,
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, biblioteka (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką, szczytem do drogi, z muszlą z orichalku w szczycie; portyk z dwiema kolumnami atlantydzkimi między antami pod belką z malowanymi falami, drzwi w ramie z orichalku; przed portykiem pochyły pulpit z rozwiniętym zwojem, którego dwa drążki obracają się i przewijają go w pętli pracy; ława czytelników i stela katalogu z imionami autorów, donice z kwiatami, bluszcz; historia: pisarz: stół kopisty z rozwiniętym zwojem, kałamarzem i rylcami, stołek"
+ },
  "black_marble_workshop.glb": {
   "building": "black_marble_workshop",
   "footprint": [
@@ -2963,6 +3183,474 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, szkoła dramatu: sala z niebieskoszarych ciosów pod dachówką łupkową na cokole wysokości sceny, drzwi na scenę, nad nimi maska tragiczna i komiczna, malowane tablice morza i świątyni; przed salą scena z kamienia z podłogą z desek i stopniami; na jej końcach dwa periakty, trójgraniaste graniastosłupy z malowanymi scenami (morze ze statkiem, gaj, miasto ze świątynią), które w pętli pracy obracają się razem o jedną trzecią obrotu trzy razy; ława nauczyciela ze zwojem roli, laury, cyprys, bluszcz"
  },
+ "elite_housing_0.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity, pusta działka: biała balustrada z bramą, cyprysy, cokół domu i stos ciosów"
+ },
+ "elite_housing_0_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity, pusta działka: biała balustrada z bramą, cyprysy, cokół domu i stos ciosów"
+ },
+ "elite_housing_1_athlete.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 1 (rezydencja): parter z niebiesko-szarego kamienia pod dachem z terakoty, czerwony fryz z meandrem pod okapem, akroteria; dobra na ziemi przed domem; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_1_athlete_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 1 (rezydencja): parter z niebiesko-szarego kamienia pod dachem z terakoty, czerwony fryz z meandrem pod okapem, akroteria; dobra na ziemi przed domem; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_1_athlete_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 1 (rezydencja): parter z niebiesko-szarego kamienia pod dachem z terakoty, czerwony fryz z meandrem pod okapem, akroteria; dobra na ziemi przed domem; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_1_merchant.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 1 (rezydencja): parter z niebiesko-szarego kamienia pod dachem z terakoty, czerwony fryz z meandrem pod okapem, akroteria; dobra na ziemi przed domem; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_1_merchant_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 1 (rezydencja): parter z niebiesko-szarego kamienia pod dachem z terakoty, czerwony fryz z meandrem pod okapem, akroteria; dobra na ziemi przed domem; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_1_merchant_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 1 (rezydencja): parter z niebiesko-szarego kamienia pod dachem z terakoty, czerwony fryz z meandrem pod okapem, akroteria; dobra na ziemi przed domem; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_1_priest.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 1 (rezydencja): parter z niebiesko-szarego kamienia pod dachem z terakoty, czerwony fryz z meandrem pod okapem, akroteria; dobra na ziemi przed domem; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_1_priest_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 1 (rezydencja): parter z niebiesko-szarego kamienia pod dachem z terakoty, czerwony fryz z meandrem pod okapem, akroteria; dobra na ziemi przed domem; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_1_priest_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 1 (rezydencja): parter z niebiesko-szarego kamienia pod dachem z terakoty, czerwony fryz z meandrem pod okapem, akroteria; dobra na ziemi przed domem; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_2_athlete.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 2 (dwór): parter i portyk z czterema kolumnami doryckimi pod jednym dachem z frontonem do drogi, fryz z tryglifami; dobra i zbroja hoplity na stojaku w portyku; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_2_athlete_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 2 (dwór): parter i portyk z czterema kolumnami doryckimi pod jednym dachem z frontonem do drogi, fryz z tryglifami; dobra i zbroja hoplity na stojaku w portyku; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_2_athlete_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 2 (dwór): parter i portyk z czterema kolumnami doryckimi pod jednym dachem z frontonem do drogi, fryz z tryglifami; dobra i zbroja hoplity na stojaku w portyku; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_2_merchant.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 2 (dwór): parter i portyk z czterema kolumnami doryckimi pod jednym dachem z frontonem do drogi, fryz z tryglifami; dobra i zbroja hoplity na stojaku w portyku; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_2_merchant_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 2 (dwór): parter i portyk z czterema kolumnami doryckimi pod jednym dachem z frontonem do drogi, fryz z tryglifami; dobra i zbroja hoplity na stojaku w portyku; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_2_merchant_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 2 (dwór): parter i portyk z czterema kolumnami doryckimi pod jednym dachem z frontonem do drogi, fryz z tryglifami; dobra i zbroja hoplity na stojaku w portyku; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_2_priest.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 2 (dwór): parter i portyk z czterema kolumnami doryckimi pod jednym dachem z frontonem do drogi, fryz z tryglifami; dobra i zbroja hoplity na stojaku w portyku; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_2_priest_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 2 (dwór): parter i portyk z czterema kolumnami doryckimi pod jednym dachem z frontonem do drogi, fryz z tryglifami; dobra i zbroja hoplity na stojaku w portyku; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_2_priest_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 2 (dwór): parter i portyk z czterema kolumnami doryckimi pod jednym dachem z frontonem do drogi, fryz z tryglifami; dobra i zbroja hoplity na stojaku w portyku; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_3_athlete.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 3 (posiadłość): piętro nad czerwonym fryzem z meandrem, portyk pod dachem pulpitowym, gzyms, skrzynki z kwiatami; winorośl na pergoli nad ścieżką, amfory wina w portyku; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_3_athlete_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 3 (posiadłość): piętro nad czerwonym fryzem z meandrem, portyk pod dachem pulpitowym, gzyms, skrzynki z kwiatami; winorośl na pergoli nad ścieżką, amfory wina w portyku; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_3_athlete_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 3 (posiadłość): piętro nad czerwonym fryzem z meandrem, portyk pod dachem pulpitowym, gzyms, skrzynki z kwiatami; winorośl na pergoli nad ścieżką, amfory wina w portyku; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_3_merchant.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 3 (posiadłość): piętro nad czerwonym fryzem z meandrem, portyk pod dachem pulpitowym, gzyms, skrzynki z kwiatami; winorośl na pergoli nad ścieżką, amfory wina w portyku; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_3_merchant_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 3 (posiadłość): piętro nad czerwonym fryzem z meandrem, portyk pod dachem pulpitowym, gzyms, skrzynki z kwiatami; winorośl na pergoli nad ścieżką, amfory wina w portyku; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_3_merchant_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 3 (posiadłość): piętro nad czerwonym fryzem z meandrem, portyk pod dachem pulpitowym, gzyms, skrzynki z kwiatami; winorośl na pergoli nad ścieżką, amfory wina w portyku; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_3_priest.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 3 (posiadłość): piętro nad czerwonym fryzem z meandrem, portyk pod dachem pulpitowym, gzyms, skrzynki z kwiatami; winorośl na pergoli nad ścieżką, amfory wina w portyku; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_3_priest_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 3 (posiadłość): piętro nad czerwonym fryzem z meandrem, portyk pod dachem pulpitowym, gzyms, skrzynki z kwiatami; winorośl na pergoli nad ścieżką, amfory wina w portyku; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_3_priest_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 3 (posiadłość): piętro nad czerwonym fryzem z meandrem, portyk pod dachem pulpitowym, gzyms, skrzynki z kwiatami; winorośl na pergoli nad ścieżką, amfory wina w portyku; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_4_athlete.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem, dwuskrzydłowa brama dla konia w balustradzie przed stajnią; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_4_athlete_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem, dwuskrzydłowa brama dla konia w balustradzie przed stajnią; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_4_athlete_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem, dwuskrzydłowa brama dla konia w balustradzie przed stajnią; historia: rodzina atlety: mała palestra z piaskiem, dyski na progu do rzutu, oszczepy wbite w piasek, hantle do skoku, stojak z strigilem i aryballosem"
+ },
+ "elite_housing_4_merchant.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem, dwuskrzydłowa brama dla konia w balustradzie przed stajnią; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_4_merchant_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem, dwuskrzydłowa brama dla konia w balustradzie przed stajnią; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_4_merchant_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem, dwuskrzydłowa brama dla konia w balustradzie przed stajnią; historia: kupiec morski: żagiel rozpięty na czterech masztach jako markiza nad amforami transportowymi w pierścieniach z kamieni i na stojaku, kamienna kotwica"
+ },
+ "elite_housing_4_priest.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem, dwuskrzydłowa brama dla konia w balustradzie przed stajnią; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_4_priest_lod1.glb": {
+  "building": "elite_housing",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem, dwuskrzydłowa brama dla konia w balustradzie przed stajnią; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
+ "elite_housing_4_priest_ruin.glb": {
+  "building": "elite_housing",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, dom elity poziom 4 (majątek): jak posiadłość z wyższym piętrem; stajnia w narożniku z siwym koniem i paśnikiem, dwuskrzydłowa brama dla konia w balustradzie przed stajnią; historia: kapłańska rodzina: ołtarzyk z żarem i misą z brązu, kadzielnica na wysokiej nóżce, wawrzyn w donicy, herma z brodatą głową przy bramie"
+ },
  "fishery.glb": {
   "building": "fishery",
   "footprint": [
@@ -4354,6 +5042,174 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, gimnazjon: okrągła arena z rozluźnionego piasku grabionego w kręgi w kamiennym krawężniku z kilofem; od północy eksedra w półpierścieniu: łukowa ściana z niebieskoszarych ciosów z pilastrami, marmurowa ława, sześć kolumn doryckich pod łukową belką z tryglifami, dach z łupkowej dachówki; drewniana rama z workiem treningowym ze skóry, który w pętli pracy waha się jak wahadło tłumione (okres 2 s); cyprys, laury w donicach, bluszcz"
  },
+ "hippodrome_corner.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: łuk toru o ćwierć obrotu: piasek i murki po łuku, rzędy siedzisk na zewnętrznym łuku, w środku słup nawrotu z marmuru z pierścieniami z orichalku"
+ },
+ "hippodrome_corner_lod1.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: łuk toru o ćwierć obrotu: piasek i murki po łuku, rzędy siedzisk na zewnętrznym łuku, w środku słup nawrotu z marmuru z pierścieniami z orichalku"
+ },
+ "hippodrome_crosswalk_0.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z kładką w 1. kolumnie kafli: kamienny mostek nad torem (2,15 m), schody z murawy i przez przerwę w siedziskach, balustrady z turkusową nakrywą i niebieskim pasem z meandrem; piasek i murki pod nim ciągłe"
+ },
+ "hippodrome_crosswalk_0_lod1.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z kładką w 1. kolumnie kafli: kamienny mostek nad torem (2,15 m), schody z murawy i przez przerwę w siedziskach, balustrady z turkusową nakrywą i niebieskim pasem z meandrem; piasek i murki pod nim ciągłe"
+ },
+ "hippodrome_crosswalk_1.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z kładką w 2. kolumnie kafli: kamienny mostek nad torem (2,15 m), schody z murawy i przez przerwę w siedziskach, balustrady z turkusową nakrywą i niebieskim pasem z meandrem; piasek i murki pod nim ciągłe"
+ },
+ "hippodrome_crosswalk_1_lod1.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z kładką w 2. kolumnie kafli: kamienny mostek nad torem (2,15 m), schody z murawy i przez przerwę w siedziskach, balustrady z turkusową nakrywą i niebieskim pasem z meandrem; piasek i murki pod nim ciągłe"
+ },
+ "hippodrome_crosswalk_2.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z kładką w 3. kolumnie kafli: kamienny mostek nad torem (2,15 m), schody z murawy i przez przerwę w siedziskach, balustrady z turkusową nakrywą i niebieskim pasem z meandrem; piasek i murki pod nim ciągłe"
+ },
+ "hippodrome_crosswalk_2_lod1.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z kładką w 3. kolumnie kafli: kamienny mostek nad torem (2,15 m), schody z murawy i przez przerwę w siedziskach, balustrady z turkusową nakrywą i niebieskim pasem z meandrem; piasek i murki pod nim ciągłe"
+ },
+ "hippodrome_crosswalk_3.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z kładką w 4. kolumnie kafli: kamienny mostek nad torem (2,15 m), schody z murawy i przez przerwę w siedziskach, balustrady z turkusową nakrywą i niebieskim pasem z meandrem; piasek i murki pod nim ciągłe"
+ },
+ "hippodrome_crosswalk_3_lod1.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z kładką w 4. kolumnie kafli: kamienny mostek nad torem (2,15 m), schody z murawy i przez przerwę w siedziskach, balustrady z turkusową nakrywą i niebieskim pasem z meandrem; piasek i murki pod nim ciągłe"
+ },
+ "hippodrome_finish.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z metą: biała linia w poprzek piasku i słup sędziów z trzema pierścieniami Atlantydy po wewnętrznej stronie"
+ },
+ "hippodrome_finish_lod1.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek z metą: biała linia w poprzek piasku i słup sędziów z trzema pierścieniami Atlantydy po wewnętrznej stronie"
+ },
+ "hippodrome_straight.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek: piasek toru między niskimi marmurowymi murkami z turkusowym gzymsem, na zewnątrz trzy rzędy siedzisk z niebieskoszarego kamienia z marmurowym przednim rzędem pod murem tylnym, wewnątrz murawa z bukszpanem"
+ },
+ "hippodrome_straight_lod1.glb": {
+  "building": "hippodrome",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "hipodrom (Atlantyda), kawałek toru 4 × 4: prosty kawałek: piasek toru między niskimi marmurowymi murkami z turkusowym gzymsem, na zewnątrz trzy rzędy siedzisk z niebieskoszarego kamienia z marmurowym przednim rzędem pod murem tylnym, wewnątrz murawa z bukszpanem"
+ },
  "horse_ranch.glb": {
   "building": "horse_ranch",
   "footprint": [
@@ -4933,6 +5789,302 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, lecznica: niska hala chorych z portykiem doryckim pod dachówką łupkową, dziedziniec w murku z bramą, kocioł z mieszadłem w pętli pracy, źródło z wylotem z brązu, laska z wężem; historia: wotywny: półki z glinianymi wotami uzdrowionych, marmurowa stela, stół ofiarny i kadzielnica"
  },
+ "inventors_workshop.glb": {
+  "building": "inventors_workshop",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką i wieża z płaskim tarasem w północno-wschodnim narożniku; na tarasie koło wiatrowe Herona z żaglami z białego i błękitnego lnu, zwrócone do kamery; jego wał biegnie w dół wieży, wał poprzeczny do kołyski, na której machają lniane skrzydła Dedala; dwa brązowe koła zębate na froncie sali; brązowy gołąb Archytasa lata po drucie od wieży do masztu (wszystko w pętli pracy); otwarta szopa z ławą uczniów, dziedziniec z marmuru i turkusowego kamienia, cyprys, laur, bluszcz"
+ },
+ "inventors_workshop_automaton.glb": {
+  "building": "inventors_workshop",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką i wieża z płaskim tarasem w północno-wschodnim narożniku; na tarasie koło wiatrowe Herona z żaglami z białego i błękitnego lnu, zwrócone do kamery; jego wał biegnie w dół wieży, wał poprzeczny do kołyski, na której machają lniane skrzydła Dedala; dwa brązowe koła zębate na froncie sali; brązowy gołąb Archytasa lata po drucie od wieży do masztu (wszystko w pętli pracy); otwarta szopa z ławą uczniów, dziedziniec z marmuru i turkusowego kamienia, cyprys, laur, bluszcz; historia: automat: świątynka z otwartymi drzwiami na marmurowym postumencie, figurka z orichalku, ołtarzyk"
+ },
+ "inventors_workshop_automaton_lod1.glb": {
+  "building": "inventors_workshop",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką i wieża z płaskim tarasem w północno-wschodnim narożniku; na tarasie koło wiatrowe Herona z żaglami z białego i błękitnego lnu, zwrócone do kamery; jego wał biegnie w dół wieży, wał poprzeczny do kołyski, na której machają lniane skrzydła Dedala; dwa brązowe koła zębate na froncie sali; brązowy gołąb Archytasa lata po drucie od wieży do masztu (wszystko w pętli pracy); otwarta szopa z ławą uczniów, dziedziniec z marmuru i turkusowego kamienia, cyprys, laur, bluszcz; historia: automat: świątynka z otwartymi drzwiami na marmurowym postumencie, figurka z orichalku, ołtarzyk"
+ },
+ "inventors_workshop_automaton_ruin.glb": {
+  "building": "inventors_workshop",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką i wieża z płaskim tarasem w północno-wschodnim narożniku; na tarasie koło wiatrowe Herona z żaglami z białego i błękitnego lnu, zwrócone do kamery; jego wał biegnie w dół wieży, wał poprzeczny do kołyski, na której machają lniane skrzydła Dedala; dwa brązowe koła zębate na froncie sali; brązowy gołąb Archytasa lata po drucie od wieży do masztu (wszystko w pętli pracy); otwarta szopa z ławą uczniów, dziedziniec z marmuru i turkusowego kamienia, cyprys, laur, bluszcz; historia: automat: świątynka z otwartymi drzwiami na marmurowym postumencie, figurka z orichalku, ołtarzyk"
+ },
+ "inventors_workshop_hodometer.glb": {
+  "building": "inventors_workshop",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką i wieża z płaskim tarasem w północno-wschodnim narożniku; na tarasie koło wiatrowe Herona z żaglami z białego i błękitnego lnu, zwrócone do kamery; jego wał biegnie w dół wieży, wał poprzeczny do kołyski, na której machają lniane skrzydła Dedala; dwa brązowe koła zębate na froncie sali; brązowy gołąb Archytasa lata po drucie od wieży do masztu (wszystko w pętli pracy); otwarta szopa z ławą uczniów, dziedziniec z marmuru i turkusowego kamienia, cyprys, laur, bluszcz; historia: drogomierz: dwukołowy wózek z kołem zębatym na skrzyni i misą kamyków liczących mile"
+ },
+ "inventors_workshop_hodometer_lod1.glb": {
+  "building": "inventors_workshop",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką i wieża z płaskim tarasem w północno-wschodnim narożniku; na tarasie koło wiatrowe Herona z żaglami z białego i błękitnego lnu, zwrócone do kamery; jego wał biegnie w dół wieży, wał poprzeczny do kołyski, na której machają lniane skrzydła Dedala; dwa brązowe koła zębate na froncie sali; brązowy gołąb Archytasa lata po drucie od wieży do masztu (wszystko w pętli pracy); otwarta szopa z ławą uczniów, dziedziniec z marmuru i turkusowego kamienia, cyprys, laur, bluszcz; historia: drogomierz: dwukołowy wózek z kołem zębatym na skrzyni i misą kamyków liczących mile"
+ },
+ "inventors_workshop_hodometer_ruin.glb": {
+  "building": "inventors_workshop",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką i wieża z płaskim tarasem w północno-wschodnim narożniku; na tarasie koło wiatrowe Herona z żaglami z białego i błękitnego lnu, zwrócone do kamery; jego wał biegnie w dół wieży, wał poprzeczny do kołyski, na której machają lniane skrzydła Dedala; dwa brązowe koła zębate na froncie sali; brązowy gołąb Archytasa lata po drucie od wieży do masztu (wszystko w pętli pracy); otwarta szopa z ławą uczniów, dziedziniec z marmuru i turkusowego kamienia, cyprys, laur, bluszcz; historia: drogomierz: dwukołowy wózek z kołem zębatym na skrzyni i misą kamyków liczących mile"
+ },
+ "inventors_workshop_lod1.glb": {
+  "building": "inventors_workshop",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką i wieża z płaskim tarasem w północno-wschodnim narożniku; na tarasie koło wiatrowe Herona z żaglami z białego i błękitnego lnu, zwrócone do kamery; jego wał biegnie w dół wieży, wał poprzeczny do kołyski, na której machają lniane skrzydła Dedala; dwa brązowe koła zębate na froncie sali; brązowy gołąb Archytasa lata po drucie od wieży do masztu (wszystko w pętli pracy); otwarta szopa z ławą uczniów, dziedziniec z marmuru i turkusowego kamienia, cyprys, laur, bluszcz"
+ },
+ "inventors_workshop_pump.glb": {
+  "building": "inventors_workshop",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką i wieża z płaskim tarasem w północno-wschodnim narożniku; na tarasie koło wiatrowe Herona z żaglami z białego i błękitnego lnu, zwrócone do kamery; jego wał biegnie w dół wieży, wał poprzeczny do kołyski, na której machają lniane skrzydła Dedala; dwa brązowe koła zębate na froncie sali; brązowy gołąb Archytasa lata po drucie od wieży do masztu (wszystko w pętli pracy); otwarta szopa z ławą uczniów, dziedziniec z marmuru i turkusowego kamienia, cyprys, laur, bluszcz; historia: pompa: tłocznia Ktesibiosa, dwa brązowe cylindry, wahacz i dysza, strumień wody do kadzi"
+ },
+ "inventors_workshop_pump_lod1.glb": {
+  "building": "inventors_workshop",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką i wieża z płaskim tarasem w północno-wschodnim narożniku; na tarasie koło wiatrowe Herona z żaglami z białego i błękitnego lnu, zwrócone do kamery; jego wał biegnie w dół wieży, wał poprzeczny do kołyski, na której machają lniane skrzydła Dedala; dwa brązowe koła zębate na froncie sali; brązowy gołąb Archytasa lata po drucie od wieży do masztu (wszystko w pętli pracy); otwarta szopa z ławą uczniów, dziedziniec z marmuru i turkusowego kamienia, cyprys, laur, bluszcz; historia: pompa: tłocznia Ktesibiosa, dwa brązowe cylindry, wahacz i dysza, strumień wody do kadzi"
+ },
+ "inventors_workshop_pump_ruin.glb": {
+  "building": "inventors_workshop",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką i wieża z płaskim tarasem w północno-wschodnim narożniku; na tarasie koło wiatrowe Herona z żaglami z białego i błękitnego lnu, zwrócone do kamery; jego wał biegnie w dół wieży, wał poprzeczny do kołyski, na której machają lniane skrzydła Dedala; dwa brązowe koła zębate na froncie sali; brązowy gołąb Archytasa lata po drucie od wieży do masztu (wszystko w pętli pracy); otwarta szopa z ławą uczniów, dziedziniec z marmuru i turkusowego kamienia, cyprys, laur, bluszcz; historia: pompa: tłocznia Ktesibiosa, dwa brązowe cylindry, wahacz i dysza, strumień wody do kadzi"
+ },
+ "inventors_workshop_ruin.glb": {
+  "building": "inventors_workshop",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, warsztat wynalazców (Atlantyda): sala z marmurowych ciosów pod turkusową dachówką i wieża z płaskim tarasem w północno-wschodnim narożniku; na tarasie koło wiatrowe Herona z żaglami z białego i błękitnego lnu, zwrócone do kamery; jego wał biegnie w dół wieży, wał poprzeczny do kołyski, na której machają lniane skrzydła Dedala; dwa brązowe koła zębate na froncie sali; brązowy gołąb Archytasa lata po drucie od wieży do masztu (wszystko w pętli pracy); otwarta szopa z ławą uczniów, dziedziniec z marmuru i turkusowego kamienia, cyprys, laur, bluszcz"
+ },
+ "laboratory.glb": {
+  "building": "laboratory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz"
+ },
+ "laboratory_clock.glb": {
+  "building": "laboratory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: zegar wodny: woda kapie ze zbiornika do brązowego naczynia, pływak z figurką wskazuje godzinę na kolumnie"
+ },
+ "laboratory_clock_lod1.glb": {
+  "building": "laboratory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: zegar wodny: woda kapie ze zbiornika do brązowego naczynia, pływak z figurką wskazuje godzinę na kolumnie"
+ },
+ "laboratory_clock_ruin.glb": {
+  "building": "laboratory",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: zegar wodny: woda kapie ze zbiornika do brązowego naczynia, pływak z figurką wskazuje godzinę na kolumnie"
+ },
+ "laboratory_lod1.glb": {
+  "building": "laboratory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz"
+ },
+ "laboratory_organ.glb": {
+  "building": "laboratory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: organy wodne: marmurowa podstawa ze zbiornikiem, skrzynia z rzędem brązowych piszczałek, klawisze i dwie pompy"
+ },
+ "laboratory_organ_lod1.glb": {
+  "building": "laboratory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: organy wodne: marmurowa podstawa ze zbiornikiem, skrzynia z rzędem brązowych piszczałek, klawisze i dwie pompy"
+ },
+ "laboratory_organ_ruin.glb": {
+  "building": "laboratory",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: organy wodne: marmurowa podstawa ze zbiornikiem, skrzynia z rzędem brązowych piszczałek, klawisze i dwie pompy"
+ },
+ "laboratory_ruin.glb": {
+  "building": "laboratory",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz"
+ },
+ "laboratory_screw.glb": {
+  "building": "laboratory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: śruba wodna: śruba Archimedesa podnosi wodę z kadzi do koryta na kozłach, korba u góry"
+ },
+ "laboratory_screw_lod1.glb": {
+  "building": "laboratory",
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: śruba wodna: śruba Archimedesa podnosi wodę z kadzi do koryta na kozłach, korba u góry"
+ },
+ "laboratory_screw_ruin.glb": {
+  "building": "laboratory",
+  "ruin": true,
+  "footprint": [
+   4,
+   4
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, laboratorium (Atlantyda): sala wynalazców z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; na zachód od dziedzińca otwarta pracownia na sześciu kolumnach atlantydzkich z ławą kół zębatych i przyrządów oraz kulą Herona wirującą nad ogniem; na wschodzie kamienne koryto z wodą, w nim koło wodne, którego wał obraca wielkie koło zębate i zębnik (pętla pracy); dziedziniec z marmuru i turkusowego kamienia, cyprys, laury, bluszcz; historia: śruba wodna: śruba Archimedesa podnosi wodę z kadzi do koryta na kozłach, korba u góry"
+ },
  "maintenance_office.glb": {
   "building": "maintenance_office",
   "footprint": [
@@ -5376,6 +6528,117 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, mennica: mały dom z niebieskoszarego kamienia pod brązową dachówką z portykiem czterech kolumn od strony kamery; pod portykiem kowadło z matrycą i stemplem, młot bije w pętli pracy, kociołek srebra na żarze, stół z krążkami i monetami, gdy mennica ma srebro na bicie; przed portykiem kosze rudy srebra według zapasu; historia: waga: stół z wagą szalkową, odważniki i stos monet do zważenia"
+ },
+ "museum.glb": {
+  "building": "museum",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach"
+ },
+ "museum_ketos.glb": {
+  "building": "museum",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach; historia: kości potwora morskiego: łuk z dwóch kości szczęki nad marmurową podstawą z czterema kręgami i napisem ΚΗΤΟΣ"
+ },
+ "museum_ketos_lod1.glb": {
+  "building": "museum",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach; historia: kości potwora morskiego: łuk z dwóch kości szczęki nad marmurową podstawą z czterema kręgami i napisem ΚΗΤΟΣ"
+ },
+ "museum_ketos_ruin.glb": {
+  "building": "museum",
+  "ruin": true,
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach; historia: kości potwora morskiego: łuk z dwóch kości szczęki nad marmurową podstawą z czterema kręgami i napisem ΚΗΤΟΣ"
+ },
+ "museum_lod1.glb": {
+  "building": "museum",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach"
+ },
+ "museum_ruin.glb": {
+  "building": "museum",
+  "ruin": true,
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach"
+ },
+ "museum_vases.glb": {
+  "building": "museum",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach; historia: kolekcja waz: dwustopniowa marmurowa ława z malowanymi amforami, hydrią, kraterem, czarą i lekytem"
+ },
+ "museum_vases_lod1.glb": {
+  "building": "museum",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach; historia: kolekcja waz: dwustopniowa marmurowa ława z malowanymi amforami, hydrią, kraterem, czarą i lekytem"
+ },
+ "museum_vases_ruin.glb": {
+  "building": "museum",
+  "ruin": true,
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, muzeum (Atlantyda): na podstawie z trzech stopni perystyl 7 × 5 masywnych kolumn jońskich z marmuru z niebieską malowaną opaską wokół celli z marmurowych ciosów z drzwiami z orichalku pod wieńcem; belkowanie wokół: architraw z trzech pasów, fryz z pierścieniami Atlantydy i turkusowymi listwami, niebieski pas z białym meandrem, kostki i gzyms; dach dwuspadowy z turkusowej dachówki z antefiksami, fronton malowany na niebiesko z pierścieniami Atlantydy, marmurowe akroteria; szerokie marmurowe schody z policzkami; przed nimi wielka tarcza z morza z kołami zębatymi i wskazówkami Słońca i Księżyca (pętla pracy) i basen z dwiema muszlami; cyprysy, laury i kwiaty w donicach; historia: kolekcja waz: dwustopniowa marmurowa ława z malowanymi amforami, hydrią, kraterem, czarą i lekytem"
  },
  "observatory.glb": {
   "building": "observatory",
@@ -6966,6 +8229,154 @@
   "license": "własny (R-017)",
   "note": "owca na łące: runo w trzech stanach (ostrzyżona, podrośnięta, pełna), skubie trawę w pętli"
  },
+ "stadium.glb": {
+  "building": "stadium",
+  "footprint": [
+   10,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury"
+ },
+ "stadium_apollo.glb": {
+  "building": "stadium",
+  "footprint": [
+   10,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: ołtarzyk Apolla w południowo-wschodnim narożniku: ołtarz z lirą i wieńcem laurowym"
+ },
+ "stadium_apollo_lod1.glb": {
+  "building": "stadium",
+  "footprint": [
+   10,
+   5
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: ołtarzyk Apolla w południowo-wschodnim narożniku: ołtarz z lirą i wieńcem laurowym"
+ },
+ "stadium_apollo_ruin.glb": {
+  "building": "stadium",
+  "ruin": true,
+  "footprint": [
+   10,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: ołtarzyk Apolla w południowo-wschodnim narożniku: ołtarz z lirą i wieńcem laurowym"
+ },
+ "stadium_judges.glb": {
+  "building": "stadium",
+  "footprint": [
+   10,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: trybuna sędziów pod purpurowym baldachimem na czterech słupach z frędzlami"
+ },
+ "stadium_judges_lod1.glb": {
+  "building": "stadium",
+  "footprint": [
+   10,
+   5
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: trybuna sędziów pod purpurowym baldachimem na czterech słupach z frędzlami"
+ },
+ "stadium_judges_ruin.glb": {
+  "building": "stadium",
+  "ruin": true,
+  "footprint": [
+   10,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: trybuna sędziów pod purpurowym baldachimem na czterech słupach z frędzlami"
+ },
+ "stadium_lod1.glb": {
+  "building": "stadium",
+  "footprint": [
+   10,
+   5
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury"
+ },
+ "stadium_prizes.glb": {
+  "building": "stadium",
+  "footprint": [
+   10,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: stół nagród w południowo-wschodnim narożniku: marmurowy stół z wieńcami oliwnymi i gałązkami palmy, obok dwie amfory z oliwą dla zwycięzców"
+ },
+ "stadium_prizes_lod1.glb": {
+  "building": "stadium",
+  "footprint": [
+   10,
+   5
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: stół nagród w południowo-wschodnim narożniku: marmurowy stół z wieńcami oliwnymi i gałązkami palmy, obok dwie amfory z oliwą dla zwycięzców"
+ },
+ "stadium_prizes_ruin.glb": {
+  "building": "stadium",
+  "ruin": true,
+  "footprint": [
+   10,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury; historia: stół nagród w południowo-wschodnim narożniku: marmurowy stół z wieńcami oliwnymi i gałązkami palmy, obok dwie amfory z oliwą dla zwycięzców"
+ },
+ "stadium_ruin.glb": {
+  "building": "stadium",
+  "ruin": true,
+  "footprint": [
+   10,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, stadion: bieżnia z piasku wzdłuż działki, na obu końcach marmurowy próg startowy z dwoma rowkami, przy wschodnim hysplex (sześć słupków, pięć belek opadających naraz w pętli pracy), od północy pięć rzędów siedzisk z niebieskoszarego kamienia pod murem z ciosów, pierwszy z marmuru, dwa przejścia ze stopniami, pośrodku marmurowa trybuna sędziów z czterema tronami, wzdłuż bieżni kamienne kanały z wodą i baseny, od południa trawnik z bramą z dwóch marmurowych filarów i nadprożem z napisem ΣΤΑΔΙΟΝ, ścieżka z płyt, cyprysy, laury"
+ },
  "storehouse.glb": {
   "building": "storehouse",
   "footprint": [
@@ -7901,6 +9312,154 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, stocznia trier: nabrzeże z kamienia, brukowana pochylnia schodząca do wody, triera na klockach w etapach (stępka, wręgi, poszycie, gotowa smołowana z taranem, oczami, wysięgnikiem wioseł i rufą), brama z bloczkiem podnosząca deskę w pętli pracy, sterty desek i zbroje według zapasu, stojak wioseł, szopa cieśli; historia: żagiel: złożony żagiel na kozłach, maszt i reja na klockach"
+ },
+ "university.glb": {
+  "building": "university",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz"
+ },
+ "university_collection.glb": {
+  "building": "university",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz; historia: kolekcja: marmurowy stół z wielką muszlą, amfora i kamień, który spadł z nieba"
+ },
+ "university_collection_lod1.glb": {
+  "building": "university",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz; historia: kolekcja: marmurowy stół z wielką muszlą, amfora i kamień, który spadł z nieba"
+ },
+ "university_collection_ruin.glb": {
+  "building": "university",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz; historia: kolekcja: marmurowy stół z wielką muszlą, amfora i kamień, który spadł z nieba"
+ },
+ "university_dioptra.glb": {
+  "building": "university",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz; historia: dioptra: przyrząd do celowania w gwiazdy na trójnogu, z półkolem stopni i listwą z przeziernikami"
+ },
+ "university_dioptra_lod1.glb": {
+  "building": "university",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz; historia: dioptra: przyrząd do celowania w gwiazdy na trójnogu, z półkolem stopni i listwą z przeziernikami"
+ },
+ "university_dioptra_ruin.glb": {
+  "building": "university",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz; historia: dioptra: przyrząd do celowania w gwiazdy na trójnogu, z półkolem stopni i listwą z przeziernikami"
+ },
+ "university_herbs.glb": {
+  "building": "university",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz; historia: ogród roślin: dwie podniesione grzędy z ziołami i krzewami, tabliczki z nazwami"
+ },
+ "university_herbs_lod1.glb": {
+  "building": "university",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz; historia: ogród roślin: dwie podniesione grzędy z ziołami i krzewami, tabliczki z nazwami"
+ },
+ "university_herbs_ruin.glb": {
+  "building": "university",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz; historia: ogród roślin: dwie podniesione grzędy z ziołami i krzewami, tabliczki z nazwami"
+ },
+ "university_lod1.glb": {
+  "building": "university",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz"
+ },
+ "university_ruin.glb": {
+  "building": "university",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, uniwersytet (Atlantyda): sala uczonych z marmurowych ciosów pod turkusową dachówką wzdłuż północnej strony, muszla z orichalku we wschodnim szczycie; po bokach dziedzińca kryte krużganki z kolumnami atlantydzkimi pod dachami jednospadowymi, fale na belce; na dziedzińcu model nieba, w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi w pętli pracy, i okrągły basen z muszlą; cyprys, laury w donicach, bluszcz"
  },
  "urchin_quay.glb": {
   "building": "urchin_quay",

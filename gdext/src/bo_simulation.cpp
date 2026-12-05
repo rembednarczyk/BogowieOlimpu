@@ -1138,6 +1138,7 @@ Array BoSimulation::get_buildings() const {
             d["house_level"] = static_cast<int64_t>(b.house->level);
             d["population"] = static_cast<int64_t>(b.house->population);
             d["elite"] = b.house->elite;
+            d["abandoned"] = b.house->abandoned;  // an elite house its family left: a ruin (Z:34)
             Array goods;
             for (const auto g : b.house->goods) {
                 goods.push_back(static_cast<int64_t>(g));

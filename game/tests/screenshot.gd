@@ -212,7 +212,7 @@ func _build_view() -> void:
 				mi.set_instance_shader_parameter("store", node.store_slots({"wheat": 6, "cheese": 4, "fish": 5}))
 		if zoom == 0.0:
 			node.cam_target = Vector3(8, 0, 42)
-			node.cam.size = 30.0
+			node.cam.size = 18.0
 			node._place_camera()
 	elif build_view == 15:  # storehouses (bo_goods.py): the plain one empty, a little, mixed, full; the three
 		# stories mixed; the far view mixed
@@ -510,6 +510,177 @@ func _build_view() -> void:
 		if zoom == 0.0:
 			node.cam_target = Vector3(7.0, 0, 46.0)
 			node.cam.size = 14.0
+			node._place_camera()
+	elif build_view == 65:  # the hippodrome (tools/blender/bo_hippodrome.py, docs/STYL-BUDOWLI.md ch. 66): a loop of 8 stades
+		# with a crosswalk on its north side, each piece and its turn as the game picks them (boot.gd hippodrome_pieces);
+		# the same loop in the far view beside it
+		node.ui.visible = false
+		var ring := [Vector2i(0, 0), Vector2i(4, 0), Vector2i(8, 0), Vector2i(8, 4), Vector2i(8, 8), Vector2i(4, 8),
+			Vector2i(0, 8), Vector2i(0, 4)]
+		var roads := {}
+		for k in 4:
+			roads[Vector2i(5, k)] = true
+		var pieces: Dictionary = node.hippodrome_pieces(ring, roads)
+		for far in 2:
+			for at in ring:
+				var hname: String = "hippodrome_" + str(pieces[at][0])
+				var hm := MeshInstance3D.new()
+				hm.mesh = node._model(hname + ("_lod1" if far else ""))
+				hm.material_override = node._model_material(hname)
+				var basis := Basis(Vector3.UP, int(pieces[at][1]) * PI / 2.0)
+				var centre := Vector3(1 + far * 14 + at.x + 2.0, 0, 30 + at.y + 2.0)
+				hm.transform = Transform3D(basis, centre - basis * Vector3(2, 0, 2))
+				node.add_child(hm)
+				node._set_look(hm, {"age_days": 40, "type": "hippodrome"})
+		if zoom == 0.0:
+			node.cam_target = Vector3(7.0, 0, 34.0)
+			node.cam.size = 18.0
+			node._place_camera()
+	elif build_view == 66:  # elite houses (tools/blender/bo_elite.py, docs/STYL-BUDOWLI.md ch. 67): the vacant plot and the
+		# four levels (stories athlete, merchant, priest, athlete) with all their goods, their far views, the ruins
+		node.ui.visible = false
+		var enames := ["elite_housing_0", "elite_housing_1_athlete", "elite_housing_2_merchant", "elite_housing_3_priest",
+			"elite_housing_4_athlete"]
+		for i in enames.size():
+			for row in 3:
+				if row == 2 and i == 0:
+					continue  # the vacant plot has no ruin
+				var ename: String = enames[i] + ["", "_lod1", "_ruin"][row]
+				var em := MeshInstance3D.new()
+				em.mesh = node._model(ename)
+				em.material_override = node._ruin_material(ename) if row == 2 else node._model_material(enames[i])
+				em.position = Vector3(1 + i * 5.0, 0, 33 + row * 5.0)
+				node.add_child(em)
+				node._set_look(em, {"age_days": 40, "type": "elite_housing", "house_goods": [1, 1, 1, 1, 1, 1]})
+		if zoom == 0.0:
+			node.cam_target = Vector3(13.0, 0, 40.0)
+			node.cam.size = 22.0
+			node._place_camera()
+	elif build_view == 67:  # baths (tools/blender/bo_baths.py, docs/STYL-BUDOWLI.md ch. 68): the three stories with their
+		# water running, their far views
+		node.ui.visible = false
+		var bstories := ["labrum", "shell", "towels"]
+		for i in bstories.size():
+			for row in 2:
+				var bname: String = "baths_" + bstories[i] + ["", "_lod1"][row]
+				var bm := MeshInstance3D.new()
+				bm.mesh = node._model(bname)
+				bm.material_override = node._model_material("baths_" + bstories[i])
+				bm.position = Vector3(1 + i * 5, 0, 31 + row * 5)
+				node.add_child(bm)
+				node._set_look(bm, {"age_days": 40, "type": "baths", "workers": 0})
+		if zoom == 0.0:
+			node.cam_target = Vector3(8.0, 0, 35.0)
+			node.cam.size = 16.0
+			node._place_camera()
+	elif build_view == 64:  # museums (tools/blender/bo_museum.py, docs/STYL-BUDOWLI.md ch. 65): the two stories with the
+		# dial at two moments of its turn, their far views and ruins
+		node.ui.visible = false
+		var mstories := ["ketos", "vases"]
+		for i in mstories.size():
+			for row in 3:
+				var mname: String = "museum_" + mstories[i] + ["", "_lod1", "_ruin"][row]
+				var mm := MeshInstance3D.new()
+				mm.mesh = node._model(mname)
+				mm.material_override = node._ruin_material(mname) if row == 2 else node._model_material("museum_" + mstories[i])
+				mm.position = Vector3(1 + i * 6.5, 0, 30.5 + row * 6.5)
+				node.add_child(mm)
+				node._set_look(mm, {"age_days": 40, "type": "museum", "workers": 50})
+				mm.set_instance_shader_parameter("loop_at", [0.5, 4.0, 8.0][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(7.5, 0, 39.5)
+			node.cam.size = 22.0
+			node._place_camera()
+	elif build_view == 63:  # inventors' workshops (tools/blender/bo_inventors.py, docs/STYL-BUDOWLI.md ch. 64): the three
+		# stories at work (the wheel, the wings and the dove at three moments; the pump's pistons, the automaton's doors
+		# open and its figure turning, the hodometer rolled east), their far views and ruins
+		node.ui.visible = false
+		var istories := ["pump", "automaton", "hodometer"]
+		for i in istories.size():
+			for row in 3:
+				var iname: String = "inventors_workshop_" + istories[i] + ["", "_lod1", "_ruin"][row]
+				var im := MeshInstance3D.new()
+				im.mesh = node._model(iname)
+				im.material_override = node._ruin_material(iname) if row == 2 else node._model_material("inventors_workshop_" + istories[i])
+				im.position = Vector3(1 + i * 5.0, 0, 35 + row * 5.0)
+				node.add_child(im)
+				node._set_look(im, {"age_days": 40, "type": "inventors_workshop", "workers": 9})
+				im.set_instance_shader_parameter("loop_at", [0.4, 1.9, 3.3][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(8.0, 0, 43.0)
+			node.cam.size = 16.0
+			node._place_camera()
+	elif build_view == 62:  # laboratories (tools/blender/bo_laboratory.py, docs/STYL-BUDOWLI.md ch. 63): the three stories
+		# at work (the wheel, the gears and the ball at three moments), their far views and ruins
+		node.ui.visible = false
+		var ustories := ["screw", "clock", "organ"]
+		for i in ustories.size():
+			for row in 3:
+				var uname: String = "laboratory_" + ustories[i] + ["", "_lod1", "_ruin"][row]
+				var um := MeshInstance3D.new()
+				um.mesh = node._model(uname)
+				um.material_override = node._ruin_material(uname) if row == 2 else node._model_material("laboratory_" + ustories[i])
+				um.position = Vector3(1 + i * 5.0, 0, 35 + row * 5.0)
+				node.add_child(um)
+				node._set_look(um, {"age_days": 40, "type": "laboratory", "workers": 9})
+				um.set_instance_shader_parameter("loop_at", [1.0, 3.0, 6.5][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(9.0, 0, 43.0)
+			node.cam.size = 17.0
+			node._place_camera()
+	elif build_view == 61:  # universities (tools/blender/bo_university.py, docs/STYL-BUDOWLI.md ch. 62): the three stories
+		# at work (the wandering stars at three moments of their rounds), their far views and ruins
+		node.ui.visible = false
+		var ustories := ["dioptra", "collection", "herbs"]
+		for i in ustories.size():
+			for row in 3:
+				var uname: String = "university_" + ustories[i] + ["", "_lod1", "_ruin"][row]
+				var um := MeshInstance3D.new()
+				um.mesh = node._model(uname)
+				um.material_override = node._ruin_material(uname) if row == 2 else node._model_material("university_" + ustories[i])
+				um.position = Vector3(1 + i * 4.0, 0, 40 + row * 4.0)
+				node.add_child(um)
+				node._set_look(um, {"age_days": 40, "type": "university", "workers": 12})
+				um.set_instance_shader_parameter("loop_at", [1.0, 4.0, 8.5][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(7.0, 0, 46.0)
+			node.cam.size = 14.0
+			node._place_camera()
+	elif build_view == 60:  # libraries (tools/blender/bo_library.py, docs/STYL-BUDOWLI.md ch. 61): the three stories at
+		# work (the roll at three moments of its winding), their far views and ruins
+		node.ui.visible = false
+		var lstories := ["scribe", "papyrus", "map"]
+		for i in lstories.size():
+			for row in 3:
+				var lname: String = "bibliotheke_" + lstories[i] + ["", "_lod1", "_ruin"][row]
+				var lm := MeshInstance3D.new()
+				lm.mesh = node._model(lname)
+				lm.material_override = node._ruin_material(lname) if row == 2 else node._model_material("bibliotheke_" + lstories[i])
+				lm.position = Vector3(1 + i * 3.0, 0, 40 + row * 3.0)
+				node.add_child(lm)
+				node._set_look(lm, {"age_days": 40, "type": "bibliotheke", "workers": 5})
+				lm.set_instance_shader_parameter("loop_at", [1.0, 2.7, 4.5][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(4.0, 0, 43.0)
+			node.cam.size = 12.0
+			node._place_camera()
+	elif build_view == 59:  # stadiums (tools/blender/bo_stadium.py, docs/STYL-BUDOWLI.md ch. 60): the three stories at
+		# work (the starting gate shut, falling, down), their far views and ruins
+		node.ui.visible = false
+		var sstories := ["apollo", "prizes", "judges"]
+		for i in sstories.size():
+			for row in 3:
+				var sname: String = "stadium_" + sstories[i] + ["", "_lod1", "_ruin"][row]
+				var sm := MeshInstance3D.new()
+				sm.mesh = node._model(sname)
+				sm.material_override = node._ruin_material(sname) if row == 2 else node._model_material("stadium_" + sstories[i])
+				sm.position = Vector3(1 + i * 11.0, 0, 38 + row * 6.0)
+				node.add_child(sm)
+				node._set_look(sm, {"age_days": 40, "type": "stadium", "workers": 45})
+				sm.set_instance_shader_parameter("loop_at", [1.0, 2.7, 4.5][i])
+		if zoom == 0.0:
+			node.cam_target = Vector3(17.0, 0, 46.0)
+			node.cam.size = 18.0
 			node._place_camera()
 	elif build_view == 58:  # theatres (tools/blender/bo_theater.py, docs/STYL-BUDOWLI.md ch. 59): the three stories at
 		# work (the periaktoi at three moments of their turn), their far views and ruins

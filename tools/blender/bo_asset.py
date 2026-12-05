@@ -150,6 +150,7 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("papyrus", (0.90, 0.82, 0.62)),  # papyrus sheets rolled into scrolls: the college's books (ch. 55)
     ("sand", (0.91, 0.84, 0.66)),  # fine pale sand: the college's geometry tray (ch. 55)
     ("white_paint", (0.95, 0.94, 0.90)),  # white paint on a board: a painted scene's waves, sail and temple (ch. 58)
+    ("light_smoke", (0.90, 0.90, 0.89)),  # pale smoke from a wood fire: the baths' furnace chimney, thinning out as it rises; only at work (owner 2026-12-05: "jaśniejszy")
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 

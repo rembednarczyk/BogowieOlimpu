@@ -116,6 +116,36 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Polecenie właściciela: „Ok, następny budynek” (pierwszy warsztat przetwórczy brązu: Sculpture Studio, Z:58).
 - Decyzja: wiata pod brązową dachówką na murze z kamienia, posąg z brązu w pracy na cokole bez prawego ramienia, ramię cyzelowane na ławie w pętli, stół z glinianymi modelami i formą, sztaby brązu na pracę (do 4), gotowe posągi na wóz (do 2), trzy historie (STYL-BUDOWLI rozdz. 39). Stan z `input_loads` i `output_loads`, gdext bez zmian.
 
+### 2026-12-04: Fasada stadionu z rzeźbami
+- Polecenie właściciela (ze zrzutem z gry referencyjnej): „dodaj efektowne zdobienia na brzegach stadionu jak na załączonym screenshocie - tam jedną z fasady podtrzymywały wyżłobione rzeźby - możesz dodać siłaczy, filozofów, rydwany, kolumny”.
+- Decyzja: fasada przed murem tylnym na południowej prostej i wokół zachodniego półkola: telamony (siłacze dźwigający architraw) na przemian z kolumnami doryckimi, fryz z płaskorzeźbą wyścigu dwukonnych rydwanów, gzyms z filozofami nad telamonami, dwaj filozofowie na bramie; północna prosta tylko z kolumnami i belkowaniem (STYL-BUDOWLI rozdz. 60 pkt 13-14). `bo_sculptor.figure` dostał pozę `lift` (domyślnie wyłączona; pracownia rzeźbiarska bez zmian, porównanie bajtowe).
+- Odrzucone: płaskorzeźby z pełną anatomią koni (578 tys. trójkątów z bliska zamiast 175 tys.); figury na północnej prostej (kamera jej nie widzi w żadnej z dwóch orientacji); kariatydy (właściciel wskazał siłaczy).
+- Nie sprawdzono: wyglądu na telefonie i wydajności przy 175 tys. trójkątów (stadion jest jeden w mieście, pałac ma 388 tys.).
+
+### 2026-12-04: Kolory stadionu
+
+Właściciel: „daj temu stadionowi więcej kolorów jak na grafice referencyjnej, ale zgodnie z naszym przewodnikiem”. Barwy wyłącznie z palety przewodnika (STYL-BUDOWLI rozdz. 2): malowane tło fryzu (`blue_paint`) i czerwony pas architrawu, meander `ochre` na niebieskim pasie murku areny, czerwony pas pod koroną muru tylnego, szachownica `teal_stone`/`rose_stone` na tarasie i `porphyry` na ścieżce, proporce purpurowe i szafranowe na kolumnadzie, poduszki na tronach, donice z kwiatami. Z grafiki referencyjnej tylko pomysł barwnych pasów (R-002). Szczegóły: STYL-BUDOWLI rozdz. 60 pkt 15a.
+
+### 2026-12-04: Uniwersytet
+
+Uniwersytet Atlantydy (3×3) jako sala uczonych pod turkusową dachówką z krużgankami po bokach dziedzińca, wzorzec Muzejonu aleksandryjskiego. Praca w pętli: model nieba (wzorzec sfery Archimedesa), w którym Księżyc, Wenus, Słońce i Mars krążą wokół Ziemi, każde we własnym tempie (12 s). Wschodni krużganek otwarty z obu stron, bo mur zasłaniał kamerze dziedziniec. Historie: dioptra, kolekcja, ogród roślin. Szczegóły: STYL-BUDOWLI rozdz. 62.
+
+### 2026-12-04: Biblioteka
+
+Biblioteka Atlantydy (2×2) jako marmurowa sala pod turkusową dachówką ze szczytem do drogi, portyk z dwiema kolumnami atlantydzkimi, fale na belce, muszla z orichalku w szczycie. Praca w pętli: drążki rozwiniętego zwoju na pulpicie obracają się i przewijają go. Uwagi właściciela przy pierwszej wersji: zwoje za kolumnami (pulpit przeniesiony przed portyk, bo zasłaniała go kolumna), basen w narożniku zamieniony na ławę czytelników ze stelą katalogu (wybór z czterech propozycji), brązowa mapa czytała się jako czerwona tarcza (teraz malowana deska), paski zamiast pisma zastąpione prawdziwym tekstem. Właściciel zaproponował hasła z gry referencyjnej; użyliśmy własnych tekstów greckich (początki Odysei i Iliady, imiona autorów), bo teksty z gry referencyjnej wyklucza R-002. Szczegóły: STYL-BUDOWLI rozdz. 61.
+
+### 2026-12-04: Stadion jako owalna arena
+- Polecenie właściciela (ze zrzutem stadionu z gry referencyjnej): „przerób stadion na taki”, z pytaniem „chyba, że źle zrozumiałem i ten stadion który zbudowałeś to część hipodromu?”. Odpowiedź: nie, model to stadion (Z:108-109); hipodrom Atlantydy to osobny budynek, zamknięta pętla z odcinków 4×4 na rydwany (P:13-15).
+- Decyzja: arena w kształcie stadionu (prosta 8 m, półkola 2,4 m) zamknięta murem 0,5 m, cztery rzędy trybun wokół obu prostych i zachodniego półkola, trybuna sędziów na północnej prostej, na wschodzie taras z półkolem siedmiu kolumn doryckich pod łukową belką, brama z napisem jako przejście przez południową trybunę (od kamery), hysplex na zachodnim progu, historie w południowo-wschodnim narożniku (STYL-BUDOWLI rozdz. 60). Ze zrzutu tylko układ (R-002): kolory, kształty kolumnady i detale nasze.
+- Odrzucone: turkusowe wykończenie i girlandy z oryginału (R-002); trybuny także na wschodzie (kolumnada daje czytelny koniec od kamery, jak na zrzucie); kanały z wodą z pierwszej wersji (na łuku areny nie ma na nie miejsca, mur areny pełni ich rolę granicy); postacie widzów w modelu (widzowie i zawodnicy to sprawa spacerujących i animacji pracy, etap 2).
+- Nie sprawdzono: stadionu postawionego przez gracza w mieście demo i orientacji 5×10 na zrzucie; wyglądu na telefonie.
+
+### 2026-12-04: Stadion
+- Polecenie właściciela: „Ok, następny budynek” (po teatrze); wybór Claude: stadion (Stadium, Z:108-109), ostatni budynek kultury z wiersza inwentarza (ASSETY.md), 10×5, obracany, jeden w mieście.
+- Decyzja: działka 20 × 10 m z bramą na południe: bieżnia z piasku z pięcioma torami i marmurowymi progami startowymi, kamienne kanały z wodą i baseny, pięć rzędów siedzisk z trybuną sędziów i czterema tronami, brama z napisem ΣΤΑΔΙΟΝ, trawnik z cyprysami, laurami i bukszpanem; hysplex przy wschodnim progu z pięcioma belkami opadającymi w pętli 8 s; historie: ołtarz Apollina, stół nagród, baldachim sędziów (STYL-BUDOWLI rozdz. 60). W grze dwie orientacje jak pałac (`palace_turn`).
+- Odrzucone: pełny stadion z dwoma nasypami (na 10 m głębokości bieżnia zniknęłaby za trybunami z kamery z południowego wschodu); mirt i oleander na trawniku (ich widok z daleka ma mniej kul, `check_lod_fit` 0,48 m² przy limicie 0,45).
+- Nie sprawdzono: stadionu postawionego przez gracza w mieście demo i orientacji 5×10 na zrzucie; wyglądu na telefonie.
+
 ### 2026-12-03: Gimnazjon
 - Polecenie właściciela: „Ok, następny” (po podium); wybór Claude: gimnazjon (Gymnasium, Z:85-86), następny budynek kultury w wierszu inwentarza (`docs/ASSETY.md`), w grze był tylko kolorowy klocek. Rekomendacja z raportu podium (najpierw B-042) czeka na decyzję właściciela.
 - Decyzja: palestra: przebieralnia z portykiem doryckim pod dachówką łupkową, plac zapaśniczy z piasku w kamiennym krawężniku, rama z workiem treningowym, który w pętli waha się jak wahadło tłumione (L = 0,99 m, okres 2 s, cztery wahnięcia na pętlę 8 s); drzwi do drogi; trzy historie: louterion, dysk, oliwa (STYL-BUDOWLI rozdz. 57).
@@ -669,3 +699,75 @@ Właściciel wybrał strażnicę jako następny budynek (rekomendacja: domyka tr
 - Odrzucone: Unity 6 (wcześniejsza rekomendacja robocza z `07-TECHNOLOGIA.md`; brak edytora w kontenerze), Unreal (ciężki na telefonie), własny silnik natywny (koszt).
 - Nie sprawdzono: wydajności 3 000 animowanych postaci w WebView na telefonie odniesienia. To jest kryterium prototypu pomiarowego.
 - Status: czeka na decyzję właściciela (`11-OTWARTE-PYTANIA.md`, pytanie 11).
+
+### 2026-12-04: Biblioteka, mapa Grecji i pulpit przy wejściu
+
+Właściciel: „mapa w bibliotece: popraw na mapę grecji / basen morza, tam będzie rozgrywała się akcja” oraz „ławka zastawia stolik ze zwojem. Nie usuwaj ławki, przesuń stojak i postaw go pod kątem przy wejściu dla wszystkich wariantów”. Historia `map` ma prostokątną mapę Grecji i Morza Egejskiego z dziewięcioma miastami. Pulpit ze zwojem stoi na zachód od schodów, obrócony o 35° ku kamerze, we wszystkich wariantach; ława została na miejscu (przesunięta 4 cm na północ). Pętla obrotu drążków obraca się razem z pulpitem. STYL-BUDOWLI rozdz. 61 pkt 4 i 7.
+
+### 2026-12-04: Laboratorium
+
+Właściciel: „Ok, następny budynek”. Następny w wierszu nauki `ASSETY.md` jest Laboratory (Atlantyda, 4×4). Model według rozdz. 63 STYL-BUDOWLI: sala wynalazców, otwarta pracownia z kulą Herona, koło wodne w korycie z przekładnią zębatą w pętli pracy (8 s), historie śruba wodna, zegar wodny, organy wodne. Wzorzec: inżynierowie Aleksandrii (Ktesibios, Heron, Archimedes, Witruwiusz), wiedza ogólna; kształty nasze (R-002).
+
+### 2026-12-04: Laboratorium, woda w pracy
+
+Właściciel: „popraw osadzenie śruby wodnej w wiadrze”, „animuj wodę wylatującą ze śruby wodnej do koryta”, „popraw koryto, niech ma wnętrze wypełnione wodą”, „wodę animuj również w młynie dla każdej historii, popraw orychalkową baterię zlewu na taki właśnie kształt, zwiększ strumień i dodaj efekty pracy wody jak w poprzednich budynkach”. Kadź szersza i płytsza, śruba wchodzi nad brzegiem, stopa na klocku pod wodą, śruba obraca się w pętli; koryto puste w środku, wypełnione wodą; bateria z orichalku wygięta nad korytem młyna, struga 4 cm; strugi płyną jak w fontannie, bryzgi i kręgi na wodzie przy strugach i przy kole. STYL-BUDOWLI rozdz. 63 pkt 5, 6, 6a i 7.
+
+### 2026-12-04: Warsztat wynalazców
+
+Właściciel: „Ok, następny budynek”. Następny w wierszu nauki `ASSETY.md` jest Inventors' Workshop (Atlantyda, 3×3, 12 pracowników, szkoli wynalazców dla laboratorium). Model według rozdz. 64 STYL-BUDOWLI: marmurowa sala, otwarta szopa z ławą uczniów, kozioł z bloczkiem i kołowrotem podnoszący marmurowy blok w pętli pracy (8 s), historie pompa Ktesibiosa ze strugą wody do kadzi, świątynka automatów Herona, drogomierz. Wzorzec: maszyny inżynierów Aleksandrii i Witruwiusza, wiedza ogólna; kształty nasze (R-002). Gra: kontrola „budynek bez modelu zostaje bryłą” w `test_ui.gd` używa teraz muzeum.
+
+### 2026-12-04: Warsztat wynalazców, wersja szalona
+
+Właściciel: „proponuję przerobić warsztat wynalazców na coś bardziej szalonego - ten budynek w oryginalnej grze był zakręcony”. Kozioł z blokiem marmuru zastąpiony maszyną napędzaną jednym kołem wiatrowym na wieży: wał w dół wieży, wał poprzeczny do skrzydeł Dedala machających na kołysce, koła zębate na froncie sali, gołąb Archytasa latający po drucie do masztu i z powrotem. Wzorzec: Heron, Dedal, Archytas, wiedza ogólna; kształty nasze (R-002). Historie bez zmian. STYL-BUDOWLI rozdz. 64.
+
+### 2026-12-04: Warsztat wynalazców, gołąb i ruch w historiach
+
+Właściciel: „popraw model tego latającego ptaka”, „animuj dodatkowo tłoki pompy, automat i drogomierz dodane w historiach”, „reszta zostaje jak jest, jest doskonała”. Gołąb ma kształt ptaka (ciało, głowa z dziobem i oczami, ogon, skrzydła z piór) i macha skrzydłami w locie. W pompie kołysze się wahacz i chodzą tłoki, w automacie ogień na ołtarzu otwiera drzwi, a figurka się obraca, drogomierz toczy się tam i z powrotem i wrzuca kamyk do dzbanka. Reszta budynku bez zmian. STYL-BUDOWLI rozdz. 64 pkt 5-7.
+
+### 2026-12-04: Warsztat wynalazców, posążek automatu
+
+Właściciel: „popraw figurkę z orychalku”. Figurka w świątynce automatu (dwie kule na krążku z cienkim ramieniem) zastąpiona posążkiem: postać w szacie z fałdami, z wieńcem, kantarosem w uniesionej prawej ręce i laską z szyszką w lewej, na schodkowej podstawie. Mieści się w świątynce przy obrocie (promień 12 cm), reszta budynku i pętla bez zmian. STYL-BUDOWLI rozdz. 64 pkt 7.
+
+### 2026-12-04: Muzeum
+
+Właściciel: „Ok, następny budynek” (po warsztacie wynalazców). Muzeum 6×6 (Atlantyda, jedno na miasto) jako znak orientacyjny ok. 5 postaci: okrągła sala pod kopułą z turkusowej dachówki z latarnią, dwa skrzydła galerii, dziedziniec z dwoma posągami z orichalku (posążek z automatu warsztatu w skali 5:1), tarcza z morza na wzór mechanizmu z Antykithiry w pętli pracy (korba, zębnik, koło, wskazówki Słońca i Księżyca) i basen. Historie: kości potwora morskiego, znaleziska z morza, trofeum. `ring_roof` dostał tryb kopuły (`dome=True`), obserwatorium bez zmian. Kontrola „budynek bez modelu” używa teraz hipodromu. STYL-BUDOWLI rozdz. 65.
+
+### 2026-12-04: Muzeum, przebudowa
+
+Właściciel: „popraw Detale architektoniczne. Budynek otoczony jest rzędem masywnych, zdobionych kolumn, a do głównego wejścia prowadzą szerokie schody. Dach jest dwuspadowy lub tarasowy z bogatym gzymsem i geometrycznymi zdobieniami typowymi dla cywilizacji atlantyckiej. - pozbądź się orychalkowych rzeźb - zmień znaleziska z morza na coś innego”. Okrągła sala z kopułą, skrzydła i posągi zastąpione świątynią z kolumnadą 7 × 5 (20 kolumn jońskich z niebieskim pasem) wokół marmurowej sali, szerokimi schodami (6 stopni, 5 m), dachem dwuspadowym z turkusowej dachówki, belkowaniem z meandrem, krążkami trzech pierścieni Atlantydy, ząbkowaniem i dwustopniowym gzymsem, akroteriami z palmet. Wybrano dach dwuspadowy (szczyt z godłem pierścieni czyta się z daleka lepiej niż płaski taras). Historia „znaleziska z morza” (`wreck`) zamieniona na kolekcję waz (`vases`). Tarcza z morza, basen, kości i trofeum zostają. STYL-BUDOWLI rozdz. 65.
+
+### 2026-12-04: Muzeum, trofeum poprawione
+
+Właściciel: „Popraw lub zmień historię trofeum”. Poprawione zamiast zmienione: trofeum (tropaion) pasuje do muzeum jako dar ze zwycięstwa, a słabe były kształty. Pancerz z elipsoidy (czytał się jak kula) zastąpiony pancerzem dzwonowym z ramionami, talią i mięśniami; hełm z misy z pudełkami na policzkach zastąpiony hełmem korynckim; tarcza przesunięta, żeby nie wchodziła w pancerz, z czarnym trójzębem zamiast czerwonego guza; włócznia oparta o koniec poprzeczki. Nagolenniki próbowane i usunięte (z kamery wyglądały jak drewniane kołki). STYL-BUDOWLI rozdz. 65 pkt 9.
+
+### 2026-12-04: Muzeum bez trofeum
+
+Właściciel: „Pozbywamy się wariantu trofeum i robimy kolejny budynek”. Historia `trophy` usunięta (kod, modele, gra, testy, zrzut, podgląd); muzeum ma dwie historie: kości potwora morskiego i kolekcję waz. STYL-BUDOWLI rozdz. 65 pkt 9.
+
+### 2026-12-04: Hipodrom z kawałków
+
+Właściciel: „Pozbywamy się wariantu trofeum i robimy kolejny budynek”. Następny w wierszu kultury Atlantydy w ASSETY: hipodrom. Model składa się z kawałków 4 × 4 jak stadiony w rdzeniu (L-127 (czym jest stadion toru)): prosty, łuk, meta i kładka w czterech kolumnach (`tools/blender/bo_hippodrome.py`); gra wybiera kawałek i obrót każdego stadionu według sąsiadów (`boot.gd` `hippodrome_pieces`), trybuny na zewnątrz pętli, meta na pierwszym prostym. Wzorzec: przeprawa (model według geometrii, rozdz. 51). Konie zostają pudełkami. STYL-BUDOWLI rozdz. 66.
+
+### 2026-12-04: Kładka hipodromu jako mostek
+
+Właściciel: „Kładkę proponuję jako pomost nad Hippodrome. Pod spodem tor pozostaje nietknięty i nieprzerwany”. Kładka to kamienny mostek nad kolumną kafla: piasek, murki i murawa pod nim ciągłe, schody z murawy i przez przerwę w trybunach, pomost na 2,15 m (prześwit 1,97 m). Mechanika bez zmian: cztery kafle w poprzek dalej są drogą (`core/src/crosswalk.cpp`); piesi w grze idą po schodach i pomoście (`boot.gd` `crosswalk_deck`). Schody mają ok. 55°, bo murawa ma 1,6 m. STYL-BUDOWLI rozdz. 66 pkt 6.
+
+### 2026-12-04: Dom elity
+
+Właściciel: „Ok, następny budynek”. Wybrany dom elity, najważniejszy budynek bez modelu (mieszkania, ASSETY). Pusta działka, cztery poziomy w trzech historiach z rozdz. 5 (rodzina atlety, kupiec morski, kapłańska rodzina), opuszczony dom jako ruina swojego poziomu (`tools/blender/bo_elite.py`, STYL-BUDOWLI rozdz. 67). Gra wybiera model ze stanu rdzenia: populacja, poziom i nowe pole `abandoned` w `gdext`; maska dóbr domu ma 6 bitów (zbroja, konie). Mechanika bez zmian. Założenia do decyzji: jeden koń przy majątku (rdzeń trzyma do 4) i jeden wygląd dla miast greckich i Atlantydy.
+
+### 2026-12-05: Dom elity, brama dla konia i herma
+
+Właściciel: „koń w stajni nie ma jak wyjść z działki. Proponuję w murku dać drzwi do otwierania dla konia przy stajni”, „popraw połączenie szyi z popiersiem na bloku marmuru”, „wystają mu kwadraty które wyglądają jak parodia rąk. Proponuję zastąpić cały blok takim jakiego używaliśmy do ołtarzy”. Majątek (poziom 4) ma dwuskrzydłową bramę w południowej balustradzie przed przęsłem stajni. Herma stoi na cokole zbudowanym jak ołtarz (`bo_growers._altar`), szyja ze stopą wchodzi w głowę. `docs/STYL-BUDOWLI.md` rozdz. 67 pkt 6, 7 i 10.
+
+### 2026-12-05: Łaźnie
+
+Właściciel: „Ok następny budynek”, wybór „Łaźnie (Rekomendacja)”. Ozdoba Atlantydy 4×4: rotunda z kopułą z turkusowej dachówki, piec z drewnem, basen zimnej wody z muszlą, zieleń; trzy historie (labrum, muszla, kąpiący się) (`tools/blender/bo_baths.py`, STYL-BUDOWLI rozdz. 68). Woda płynie bez pracowników (`ALWAYS_WORKING` w `boot.gd`). Mechanika bez zmian.
+
+### 2026-12-05: Łaźnie w stylu obserwatorium, jasny dym, delfin
+
+Właściciel: „Tak, ma iść dym, jaśniejszy”, „Delfinią”, „Popraw budynek łaźni - pójdź bardziej w styl okrągłego budynku z dachem jak w obserwatorium”. Rotunda pod kopułą zastąpiona okrągłą budowlą jak obserwatorium: stopnie, kolumnada, pierścieniowy dach z turkusowej dachówki, bęben z oknami nad nim i stożkowy dach z latarnią. Z komina pieca idzie jasny dym w pętli (nowy materiał `light_smoke`, w shaderze jak `smoke`). W historii z muszlą woda płynie z pyska delfina z brązu. STYL-BUDOWLI rozdz. 68.
+
+### 2026-12-05: Łaźnie, piec połączony z budowlą, ogień, muszla
+
+Właściciel: „Muszla od tyłu jest przezroczysta, popraw”, „Piecyk stoi całkowicie obok budowli i po prostu pali drewno - jaki jest zamysł? Powinien być połączony z budowlą?”, „Popraw ognie w piecu jeśli zostaje bo narazie to jedna warstewka ognistych języków”. Piec zostaje jako praefurnium dosunięte do stopni: kanał pod posadzkę (ogrzewanie podłogi), kocioł z brązu na piecu i rura do sali (ciepła woda). Ogień: żar, trzy polana i trzy rzędy migoczących płomieni. Muszla ma grubość i tylną ściankę. STYL-BUDOWLI rozdz. 68 pkt 5 i 8.
