@@ -1,0 +1,755 @@
+<meta charset="utf-8">
+<title>Katalog budynków</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a model bench for the owner
+   IDEA a builder's pattern book: every building of the city on one shelf, picked from a list
+   PICTURE the 3D model on its plot, close, far and as a ruin, with its state sliders
+   COLOUR limestone ground, ink, Aegean blue for what is chosen
+   TYPE Archivo + Inter
+   LAYOUT laptop: list | stage | sheet; 720px: list above, stage and sheet side by side; phone: list, stage, sheet */
+:root {
+  --bg: #eef1f3; --panel: #ffffff; --ink: #1b2430; --muted: #5d6b7a; --line: #d5dce3;
+  --accent: #2c5f8d; --accent-ink: #ffffff; --stage-top: #9fcbea; --stage-bottom: #eef2dc; --hover: #e3eaf1;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121820; --panel: #1a222c; --ink: #e6ecf2; --muted: #93a2b2; --line: #2b3643; --hover: #233040;
+    --accent: #7fb0e0; --accent-ink: #0c1620; --stage-top: #223040; --stage-bottom: #18211b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121820; --panel: #1a222c; --ink: #e6ecf2; --muted: #93a2b2; --line: #2b3643; --hover: #233040;
+  --accent: #7fb0e0; --accent-ink: #0c1620; --stage-top: #223040; --stage-bottom: #18211b; color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+body {
+  background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); margin: 0; overflow-x: clip;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 28px;
+}
+.wrap { max-width: 1400px; margin: 0 auto; display: grid; gap: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; }
+h1 { font: 800 clamp(28px, 4vw, 40px)/1.05 var(--display); letter-spacing: -0.02em; margin: 0; }
+.lede { color: var(--muted); margin: 0; max-width: 70ch; }
+.parts { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; }
+.parts a, .parts span { padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); text-decoration: none; background: var(--panel); }
+.parts span { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.bench { display: grid; grid-template-columns: 250px minmax(0, 1fr) 310px; gap: 16px; align-items: start; }
+.menu { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; display: grid; grid-template-rows: auto minmax(0, 1fr); max-height: min(82vh, 860px); position: sticky; top: 12px; }
+.menu .find { padding: 10px; border-bottom: 1px solid var(--line); }
+.menu input { width: 100%; font: 16px var(--body); padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.list { overflow-y: auto; padding: 4px 0 10px; }
+.list h2 { font: 600 13px/1.2 var(--body); color: var(--muted); margin: 12px 12px 4px; display: flex; justify-content: space-between; }
+.list button { display: block; width: 100%; text-align: left; font: 14px/1.3 var(--body); color: var(--ink); background: none; border: 0; padding: 7px 12px; cursor: pointer; }
+.list button:hover { background: var(--hover); }
+.list button[aria-current="true"] { background: var(--accent); color: var(--accent-ink); }
+.stage { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(var(--stage-top), var(--stage-bottom)); aspect-ratio: 4 / 3; }
+.stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.stage .status { position: absolute; left: 12px; bottom: 10px; font: 500 13px/1.4 var(--body); color: var(--ink); background: color-mix(in srgb, var(--panel) 85%, transparent); padding: 4px 8px; border-radius: 4px; max-width: calc(100% - 24px); }
+.stage .nav { position: absolute; right: 10px; top: 10px; display: flex; gap: 6px; }
+.stage .nav button { width: 44px; height: 44px; border-radius: 6px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 88%, transparent); color: var(--ink); font: 600 18px/1 var(--body); cursor: pointer; }
+.hint { color: var(--muted); font-size: 13px; margin: 6px 2px 0; }
+.sheet { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 16px; }
+.sheet h2 { font: 700 22px/1.15 var(--display); margin: 0; letter-spacing: -0.01em; }
+.sheet .cat { color: var(--accent); font-size: 13px; font-weight: 600; margin: 0 0 4px; }
+.sheet .note { margin: 0; color: var(--muted); font-size: 14px; }
+dl.facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: 14px; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+.group { display: grid; gap: 10px; }
+.group h3 { font: 600 14px/1 var(--body); color: var(--muted); margin: 0; }
+.ctl { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+.ctl label { font-size: 14px; }
+.ctl output { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); min-height: 28px; }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { flex: 1; font: 500 13px/1 var(--body); color: var(--ink); background: transparent; border: 0; padding: 10px 4px; cursor: pointer; min-height: 42px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.seg button:disabled { opacity: 0.4; cursor: default; }
+.play { font: 600 14px/1 var(--body); background: var(--ink); color: var(--panel); border: 0; border-radius: 6px; padding: 12px; cursor: pointer; min-height: 44px; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.checks label { display: flex; align-items: center; gap: 6px; font-size: 14px; min-height: 32px; cursor: pointer; }
+.checks input { accent-color: var(--accent); width: 18px; height: 18px; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.foot { color: var(--muted); font-size: 13px; max-width: 90ch; margin: 0; }
+@media (max-width: 1100px) {
+  .bench { grid-template-columns: minmax(0, 1fr) 300px; }
+  .menu { grid-column: 1 / -1; position: static; max-height: 260px; }
+}
+@media (max-width: 720px) {
+  .bench { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Katalog budynków</h1>
+    <p class="parts" id="parts" hidden></p>
+    <p class="lede">Budynki gry z tych samych plików co w grze: model z bliska, z daleka i ruina, stan liczony jak w grze.</p>
+  </header>
+  <section class="bench">
+    <nav class="menu" aria-label="Budynki">
+      <div class="find"><input id="find" type="search" placeholder="Szukaj budynku" aria-label="Szukaj budynku" autocomplete="off"></div>
+      <div class="list" id="list"></div>
+    </nav>
+    <div>
+      <div class="stage" id="stage">
+        <canvas id="view" aria-label="Model budynku, obracany myszą lub palcem"></canvas>
+        <div class="nav"><button type="button" id="prev" aria-label="Poprzedni budynek">‹</button><button type="button" id="next" aria-label="Następny budynek">›</button></div>
+        <div class="status" id="status">Wczytuję model…</div>
+      </div>
+      <p class="hint">Przeciągnij, aby obrócić; kółko lub dwa palce: przybliżenie. Strzałki ← → zmieniają budynek.</p>
+    </div>
+    <aside class="sheet">
+      <div>
+        <p class="cat" id="cat"></p>
+        <h2 id="name"></h2>
+        <p class="note" id="note"></p>
+      </div>
+      <dl class="facts">
+        <dt>Działka</dt><dd id="size"></dd>
+        <dt>Warianty w grze</dt><dd id="variants"></dd>
+        <dt>Pokazany model</dt><dd id="model"></dd>
+        <dt>Trójkąty z bliska</dt><dd id="tris0">…</dd>
+        <dt>Trójkąty z daleka</dt><dd id="tris1">…</dd>
+        <dt>Wysokość</dt><dd id="height">…</dd>
+      </dl>
+      <div class="group">
+        <h3>Widok</h3>
+        <div class="seg">
+          <button type="button" id="v0" aria-pressed="true">Z bliska</button>
+          <button type="button" id="v1" aria-pressed="false">Z daleka</button>
+          <button type="button" id="v2" aria-pressed="false">Ruina</button>
+        </div>
+      </div>
+      <div class="group">
+        <h3>Stan budynku</h3>
+        <div class="ctl"><label for="build">Budowa</label><output id="buildOut">100%</output><input type="range" id="build" min="0" max="100" value="100"></div>
+        <button class="play" id="play" type="button">Zbuduj od zera</button>
+        <div class="ctl"><label for="age">Wiek</label><output id="ageOut">0 lat</output><input type="range" id="age" min="0" max="100" value="0"></div>
+        <div class="ctl"><label for="damage">Uszkodzenie</label><output id="damageOut">brak</output><input type="range" id="damage" min="0" max="3" step="1" value="0"></div>
+        <div class="ctl"><label for="fire">Pożar</label><output id="fireOut">brak</output><input type="range" id="fire" min="0" max="3" step="1" value="0"></div>
+        <div class="checks">
+          <label><input type="checkbox" id="working" checked> pracuje</label>
+          <label><input type="checkbox" id="goods" checked> z towarem</label>
+        </div>
+      </div>
+    </aside>
+  </section>
+  <p class="foot">Każdy budynek pokazany jednym wariantem (dla domów każdy poziom osobno). Budowa poniżej 100% odsłania rusztowanie, ruina odgrywa zawalenie z pyłem. „Pracuje” włącza animację pracy, gdy budynek ją ma; „z towarem” wypełnia magazyny i stoiska, a domom daje wszystkie dobra. Starsze przeglądarki warsztatów zostają bez zmian.</p>
+</div>
+
+<script id="catalog" type="application/json">
+/*CATALOG*/
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const PALETTE = [[0.96,0.91,0.8],[0.82,0.77,0.66],[0.82,0.4,0.26],[0.6,0.42,0.26],[0.8,0.64,0.46],[0.8,0.68,0.4],[0.32,0.62,0.78],[0.91,0.86,0.77],[0.66,0.48,0.24],[0.78,0.26,0.2],[0.36,0.25,0.16],[0.9,0.76,0.4],[0.7,0.63,0.52],[0.88,0.56,0.26],[0.22,0.52,0.56],[0.38,0.58,0.26],[0.84,0.7,0.48],[0.4,0.31,0.22],[0.9,0.85,0.72],[0.62,0.47,0.32],[0.7,0.6,0.4],[0.3,0.26,0.08],[0.3,0.3,0.34],[0.5,0.7,0.3],[0.9,0.3,0.34],[0.98,0.82,0.3],[0.97,0.95,0.9],[0.56,0.72,0.88],[0.4,0.52,0.68],[0.9,0.7,0.3],[0.58,0.36,0.22],[0.64,0.7,0.52],[0.26,0.5,0.46],[0.68,0.71,0.8],[0.93,0.47,0.16],[0.82,0.6,0.4],[0.97,0.86,0.5],[0.64,0.7,0.76],[0.36,0.18,0.34],[0.88,0.58,0.54],[0.74,0.26,0.24],[0.99,0.62,0.12],[0.42,0.46,0.2],[0.5,0.24,0.54],[0.52,0.14,0.22],[0.86,0.26,0.18],[0.22,0.22,0.27],[0.52,0.3,0.38],[0.88,0.64,0.58],[0.36,0.62,0.62],[0.44,0.6,0.46],[0.93,0.74,0.3],[0.64,0.4,0.66],[0.95,0.56,0.26],[0.56,0.3,0.58],[0.16,0.12,0.1],[0.5,0.36,0.24],[0.86,0.76,0.42],[0.11,0.1,0.1],[0.7,0.34,0.22],[0.58,0.54,0.48],[0.86,0.34,0.14],[0.95,0.94,0.91],[0.22,0.52,0.56],[0.88,0.56,0.26],[0.9,0.85,0.72],[0.36,0.25,0.16],[0.78,0.26,0.2],[0.88,0.56,0.26],[0.12,0.11,0.1],[0.1,0.08,0.07],[0.3,0.24,0.2],[0.46,0.6,0.22],[0.7,0.54,0.36],[0.55,0.62,0.46],[0.24,0.16,0.2],[0.58,0.68,0.32],[0.16,0.12,0.1],[0.66,0.48,0.24],[0.9,0.76,0.4],[0.38,0.58,0.26],[0.9,0.3,0.34],[0.9,0.76,0.4],[0.38,0.58,0.26],[0.88,0.56,0.26],[0.96,0.94,0.86],[0.4,0.27,0.17],[0.52,0.29,0.17],[0.2,0.17,0.15],[0.8,0.66,0.46],[0.78,0.7,0.58],[0.24,0.62,0.46],[0.17,0.16,0.16],[1.0,0.62,0.2],[0.62,0.6,0.58],[1.0,0.7,0.28],[0.48,0.4,0.33],[0.4,0.42,0.47],[0.86,0.88,0.91],[1.0,0.5,0.16],[0.33,0.64,0.66],[1.0,0.4,0.22],[0.46,0.25,0.13],[0.8,0.79,0.75],[0.66,0.36,0.17],[0.13,0.11,0.1],[0.15,0.12,0.1],[0.3,0.6,0.28],[0.92,0.9,0.84],[0.2,0.55,0.66],[0.96,0.76,0.3],[0.8,0.52,0.38],[0.9,0.82,0.62],[0.91,0.84,0.66],[0.95,0.94,0.9],[0.9,0.9,0.89]];
+
+const canvas = document.getElementById("view");
+const statusEl = document.getElementById("status");
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+} catch (e) {
+  statusEl.textContent = "Ta przeglądarka nie pokazuje grafiki WebGL.";
+}
+const uniforms = {
+  uBuild: { value: 1 }, uAge: { value: 0 }, uDamage: { value: 0 }, uFire: { value: 0 }, uWorking: { value: 1 },
+  uTime: { value: 0 }, uGoods: { value: 15 }, uStore: { value: new THREE.Vector4(0, 0, 0, 0) }, uCollapse: { value: -1 }, uPalette: { value: PALETTE.map(c => new THREE.Vector3(...c.map(v => Math.pow(v, 2.2)))) },
+};
+
+const VERT_PARS = `
+attribute vec4 color;
+#if !defined(USE_LIGHTMAP) && !defined(USE_AOMAP)
+attribute vec2 uv2;
+#endif
+uniform float uBuild; uniform float uDamage; uniform float uWorking; uniform float uTime; uniform float uGoods; uniform vec4 uStore;
+uniform sampler2D uRuin; uniform float uRuinLen; uniform float uRuinW; uniform float uRuinFps; uniform float uCollapse; uniform float uLoopMode;
+mat4 boRuin(float c, float f) {
+  vec4 r0 = texture2D(uRuin, vec2(c * 3.0 + 0.5, f + 0.5) / vec2(uRuinW, uRuinLen));
+  vec4 r1 = texture2D(uRuin, vec2(c * 3.0 + 1.5, f + 0.5) / vec2(uRuinW, uRuinLen));
+  vec4 r2 = texture2D(uRuin, vec2(c * 3.0 + 2.5, f + 0.5) / vec2(uRuinW, uRuinLen));
+  return mat4(r0.x, r1.x, r2.x, 0.0, r0.y, r1.y, r2.y, 0.0, r0.z, r1.z, r2.z, 0.0, r0.w, r1.w, r2.w, 1.0);
+}
+varying vec4 vMask; varying vec2 vUv0; varying vec2 vUv2; varying vec3 vLocal; varying vec3 vLocalNormal; varying float vHidden; varying float vFood; varying vec3 vRest; varying float vRise;
+`;
+const VERT_BODY = `
+vMask = color; vUv0 = uv; vUv2 = uv2; vLocalNormal = normal;
+bool scaffold = color.r > 0.995;
+bool shown = scaffold ? uBuild < 1.0 : (uBuild >= color.r - 0.0001 && uBuild > 0.0);
+vFood = -1.0;
+if (uv2.x < -999.5) {  // a store slot's prop (granary, storehouse): while its slot holds that good with that many loads
+  int code = int(floor(-uv2.x + 0.5)) - 1000; int slot = code / 1000; int food = (code % 1000) / 10; int load = code % 10;
+  int v = (int(uStore[slot / 2]) >> (8 * (slot % 2))) & 255; int held = v / 5 - 1;
+  shown = shown && held >= 0 && v % 5 >= load && (food == 99 || food == held);
+  vFood = (food == 99 && held >= 0) ? float(held) : -1.0;
+} else if (uv2.x < -0.5) { int good = int(floor(-uv2.x + 0.5)) - 1; shown = shown && mod(floor(uGoods / pow(2.0, float(good))), 2.0) > 0.5; }
+// Running water (FLOW) only while the building works: a fountain without a road or workers stands dry.
+if ((abs(color.a - 0.5) < 0.1 || abs(color.a - 0.625) < 0.05 || abs(color.a - 0.375) < 0.05) && uWorking < 0.5) shown = false;
+// Fire at work (the foundry, ch. 37): flames, smoke and molten metal only while the building works.
+int boPart = int(floor(uv.x * 128.0));
+if ((boPart == 93 || boPart == 94 || boPart == 115 || boPart == 95 || boPart == 99 || boPart == 101) && uWorking < 0.5) shown = false;
+vHidden = shown ? 0.0 : 1.0;
+if (!shown) { transformed = vec3(0.0); }
+vec3 boRest = transformed;
+if (uLoopMode > 0.5 && (abs(color.a - 0.25) < 0.1 || abs(color.a - 0.375) < 0.05)) {  // a work loop (R-020, bo_loop.py): while it works
+  float f = uWorking > 0.5 ? mod(uTime * uRuinFps, uRuinLen) : 0.0;
+  float f0 = floor(f); float f1 = mod(f0 + 1.0, uRuinLen); float c = floor(uv2.x + 0.5);
+  vec4 a = boRuin(c, f0) * vec4(transformed, 1.0); vec4 b = boRuin(c, f1) * vec4(transformed, 1.0);
+  transformed = mix(a.xyz, b.xyz, f - f0);
+#if !defined(BO_DEPTH) && !defined(FLAT_SHADED)
+  // the part turns: its normals turn with it, or the light and shade on its relief stay where they were at rest
+  vNormal = normalize(normalMatrix * normalize(mix(mat3(boRuin(c, f0)) * objectNormal, mat3(boRuin(c, f1)) * objectNormal, f - f0)));
+#endif
+} else if (uRuinLen > 0.5 && uLoopMode < 0.5) {  // a ruin (bo_collapse.py): each chunk where the fall has it
+  float f = uCollapse < 0.0 ? uRuinLen - 1.0 : clamp(uCollapse * uRuinFps, 0.0, uRuinLen - 1.0);
+  float f0 = floor(f); float f1 = min(f0 + 1.0, uRuinLen - 1.0); float c = floor(uv2.x + 0.5);
+  vec4 a = boRuin(c, f0) * vec4(transformed, 1.0); vec4 b = boRuin(c, f1) * vec4(transformed, 1.0);
+  transformed = mix(a.xyz, b.xyz, f - f0);
+#if !defined(BO_DEPTH) && !defined(FLAT_SHADED)
+  vNormal = normalize(normalMatrix * (mat3(boRuin(c, f0)) * objectNormal));
+#endif
+}
+if (uDamage > 2.5 && !scaffold) { transformed.x += transformed.y * (color.b > 0.5 ? 0.25 : 0.035); }
+if (abs(color.a - 0.625) < 0.05) {  // a drop of spray (Builder.spray): thrown up and out, falling back, in a loop
+  vec2 across = vec2(uv2.x, 1.0 - uv2.y); float up = color.g * 8.0; float life = max(2.0 * up / 9.81, 0.05);
+  float tt = fract(uTime / life + (-uv.y - 29.0)) * life;
+  transformed += vec3(across.x * tt, up * tt - 4.905 * tt * tt, across.y * tt) * 0.5;
+}
+if (color.a > 0.75 && uWorking > 0.5) {
+  vec2 pivot = vec2(uv2.x, 1.0 - uv2.y); float a = uTime * 0.35; vec2 d = transformed.xz - pivot;
+  transformed.xz = pivot + vec2(d.x * cos(a) - d.y * sin(a), d.x * sin(a) + d.y * cos(a));
+}
+vLocal = uRuinLen > 0.5 ? boRest : transformed;
+vRest = boRest;
+vRise = transformed.y - boRest.y;  // how far the work loop has lifted it (the smoke thins with it)
+`;
+const NOISE = `
+float bo_hash(vec3 p) { p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419)); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float bo_noise(vec3 x) { vec3 i = floor(x); vec3 f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(bo_hash(i), bo_hash(i + vec3(1,0,0)), f.x), mix(bo_hash(i + vec3(0,1,0)), bo_hash(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(bo_hash(i + vec3(0,0,1)), bo_hash(i + vec3(1,0,1)), f.x), mix(bo_hash(i + vec3(0,1,1)), bo_hash(i + vec3(1,1,1)), f.x), f.y), f.z); }
+`;
+const FRAG_PARS = `
+uniform float uAge; uniform float uDamage; uniform float uFire; uniform float uWorking; uniform float uTime;
+uniform vec3 uPalette[116];
+varying vec4 vMask; varying vec2 vUv0; varying vec2 vUv2; varying vec3 vLocal; varying vec3 vLocalNormal; varying float vHidden; varying float vFood; varying vec3 vRest; varying float vRise;
+` + NOISE;
+const FRAG_BODY = `
+if (vHidden > 0.5) discard;
+int part = int(clamp(floor(vUv0.x * 128.0), 0.0, 115.0));  // PALETTE_SIZE 128 (bo_asset.py); the last colour 115 (light_smoke)
+if (vFood > -0.5) { int fp[21] = int[21](11, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 1, 21, 44, 7, 16, 8, 7, 22, 45, 46); part = fp[int(vFood + 0.5)]; }
+vec3 base = uPalette[0];
+for (int i = 0; i < 115; i++) { if (i == part) base = uPalette[i]; }
+base *= 0.84 + 0.32 * vUv0.y;
+base *= mix(0.72, 1.0, clamp(vLocal.y / 0.18, 0.0, 1.0));
+float n = bo_noise(vLocal * 9.0);
+bool tile = part == 2 || part == 28 || part == 29 || part == 30 || part == 32;
+bool soft = part == 5 || part == 9 || part == 18 || part == 19 || part == 27 || part == 31 || part == 51 || part == 52 || part == 57 || part == 65 || part == 66 || part == 77 || part == 78 || part == 79 || part == 80 || part == 81 || part == 82 || part == 112;
+bool masonry = vMask.g > 0.5 || part == 1 || part == 4 || part == 7 || part == 12 || part == 33;
+float piece = fract(vUv0.y * 97.13);
+base = mix(base, base * vec3(0.84, 0.81, 0.76), uAge * 0.7);
+base *= 1.0 - uAge * 0.3 * clamp(1.0 - vLocal.y / 0.35, 0.0, 1.0);
+if (masonry) base *= 1.0 - uAge * 0.22 * smoothstep(0.62, 0.9, bo_noise(vec3(vLocal.x * 11.0, vLocal.y * 0.7, vLocal.z * 11.0)));
+float up = clamp(normalize(vLocalNormal).y, 0.0, 1.0);
+base = mix(base, pow(vec3(0.42, 0.50, 0.28), vec3(2.2)), uAge * (tile ? 0.5 : 0.35) * up * step(0.5, n));
+if (uDamage >= 1.0 && masonry) {
+  float c1 = abs(bo_noise(vLocal * vec3(3.0, 1.6, 3.0)) - 0.5);
+  float c2 = abs(bo_noise(vLocal * vec3(7.0, 3.5, 7.0) + 3.1) - 0.5) * 1.4;
+  float crack = 1.0 - smoothstep(0.0, 0.01 + 0.012 * uDamage, min(c1, c2));
+  base *= 1.0 - 0.75 * crack;
+}
+if (vMask.g > 0.5 && uDamage >= 2.0 && bo_noise(vLocal * 5.0) > 0.64 - 0.08 * (uDamage - 2.0)) discard;
+if (tile && uDamage >= 2.0 && vUv0.y > 0.15 && piece < 0.1 + 0.15 * (uDamage - 2.0)) discard;
+if (soft && uDamage >= 2.0 && bo_noise(vLocal * 6.0) > 0.72 - 0.06 * (uDamage - 2.0)) discard;
+vec3 boGlow = vec3(0.0);
+if (uFire > 0.5) {
+  float hgt = clamp(vLocal.y / 1.6, 0.0, 1.0);
+  base *= mix(1.0, 0.28, clamp(uFire / 3.0 + 0.15, 0.0, 1.0) * (0.5 + 0.5 * n) * (0.6 + 0.4 * hgt));
+  if (uFire < 1.5) {
+    float e = smoothstep(0.78, 0.92, bo_noise(vLocal * 8.0 + vec3(0.0, uTime * 0.4, 0.0)));
+    boGlow = vec3(1.0, 0.32, 0.05) * e * 1.8 * (1.0 - hgt * 0.7);
+  } else if (uFire < 2.5) {
+    float f = bo_noise(vec3(vLocal.x * 5.0, vLocal.y * 3.0 - uTime * 2.2, vLocal.z * 5.0));
+    float tongue = smoothstep(0.42, 0.8, f) * (0.65 + 0.35 * sin(uTime * 9.0 + vLocal.x * 13.0 + vLocal.z * 7.0));
+    boGlow = mix(vec3(0.9, 0.18, 0.02), vec3(1.0, 0.5, 0.1), f) * tongue * ((soft || tile) ? 1.7 : 1.1);
+  } else {
+    base *= 0.35;
+    if (soft && bo_noise(vLocal * 4.0) > 0.22) discard;
+    if (tile && vUv0.y > 0.15 && piece < 0.45) discard;
+    boGlow = vec3(0.9, 0.2, 0.03) * smoothstep(0.86, 0.95, n) * 0.6 * (0.6 + 0.4 * sin(uTime * 2.0 + n * 20.0));
+  }
+}
+// Running water, as building.gdshader (tools/blender/bo_asset.py Builder.water): a stream's pattern rides with
+// the water (its time of free flight in -uv.y - 1), whiter as it speeds up, foam where it lands; a pool's face
+// ripples from where the streams fall in (n points round the pivot), its normal tilted, the sky by Fresnel.
+float boWater = 0.0; vec3 boN = vec3(0.0, 1.0, 0.0); float boFroth = 0.0;
+vec3 boClear = pow(vec3(0.20, 0.50, 0.64), vec3(2.2)), boSky = pow(vec3(0.74, 0.86, 0.96), vec3(2.2)), boFoamC = pow(vec3(0.93, 0.97, 1.0), vec3(2.2));
+if (part == 6 && (abs(vMask.a - 0.5) < 0.1 || abs(vMask.a - 0.625) < 0.05 || abs(vMask.a - 0.375) < 0.05)) {
+  float code = -vUv0.y;
+  if (code > 28.5) { boWater = 1.5; base = boFoamC; }  // a drop of spray
+  else if (code < 8.5) {
+    boWater = 1.0;
+    float tau = max(code - 1.0, 0.0); float flight = vMask.g * 8.0; float left = uTime - tau;
+    float n1 = bo_noise(vec3(vLocal.x * 40.0, left * 9.0, vLocal.z * 40.0));
+    float n2 = bo_noise(vec3(vLocal.z * 23.0 + 3.0, left * 4.0, vLocal.x * 23.0));
+    float air = smoothstep(0.04, 0.4, tau);
+    float white = 0.18 + 0.5 * air * smoothstep(0.4, 0.8, 0.6 * n1 + 0.4 * n2) + 0.7 * smoothstep(flight - 0.06, flight, tau);
+    base = mix(boClear, boFoamC, clamp(white, 0.0, 1.0));
+  } else {
+    boWater = 2.0;
+    float x = code - 9.0; float count = floor(x + 0.001); float radius = fract(x + 0.001) * 4.0 * 0.5;
+    float angle = vMask.g / 0.49 * 6.2831853; vec2 centre = vec2(vUv2.x, 1.0 - vUv2.y);
+    vec2 grad = vec2(0.0);
+    for (int k = 0; k < 8; k++) {
+      if (float(k) >= count) break;
+      float a = angle + 6.2831853 * float(k) / max(count, 1.0);
+      vec2 dv = (vLocal.xz - (centre + radius * vec2(cos(a), sin(a)))) * 2.0; float d = length(dv) + 0.0001;
+      float amp = 0.0032 * exp(-d / 0.8) / sqrt(d + 0.04); float ph = 95.0 * d - 24.0 * uTime + float(k) * 1.7;
+      grad += amp * 95.0 * cos(ph) * dv / d; boFroth += exp(-d / 0.05);
+    }
+    vec2 w = vLocal.xz * 2.0;
+    grad += 0.03 * vec2(cos(w.x * 7.0 + uTime * 1.3), sin(w.y * 6.0 - uTime * 1.1));
+    grad += 0.02 * vec2(bo_noise(vec3(w * 18.0, uTime * 0.8)) - 0.5, bo_noise(vec3(w * 18.0 + 7.0, uTime * 0.8)) - 0.5);
+    boN = normalize(vec3(-grad.x, 1.0, -grad.y)); boFroth = clamp(boFroth, 0.0, 1.0) * 0.75;
+    base = boClear;
+  }
+}
+// Fire at work (building.gdshader): flames glow and flicker, embers pulse, molten metal glows, smoke thins as it rises.
+if (part == 93) {
+  float fl = bo_noise(vec3(vLocal.x * 14.0, vLocal.y * 9.0 - uTime * 5.0, vLocal.z * 14.0));
+  base = mix(pow(vec3(1.0, 0.36, 0.06), vec3(2.2)), pow(vec3(1.0, 0.86, 0.42), vec3(2.2)), fl);
+  boGlow += base * (2.2 + 1.2 * sin(uTime * 11.0 + fl * 6.0));
+} else if (part == 61) {
+  float e1 = bo_noise(vLocal * 24.0 + vec3(uTime * 0.9, uTime * 0.6, -uTime * 0.5));
+  float e2 = bo_noise(vLocal * 7.0 - vec3(uTime * 0.3, uTime * 1.1, uTime * 0.2));
+  float heat = clamp(e1 * 0.6 + e2 * 0.5 + 0.12 * sin(uTime * 6.0 + e2 * 14.0), 0.0, 1.0);
+  vec3 hot = mix(vec3(0.62, 0.07, 0.02), vec3(1.0, 0.66, 0.2), smoothstep(0.35, 0.9, heat));
+  base = mix(base * 0.35, base, heat);
+  boGlow += pow(hot, vec3(2.2)) * (0.25 + 2.2 * heat * heat);
+} else if (part == 99) {
+  float h = bo_noise(vLocal * 30.0 + vec3(uTime * 1.5, 0.0, uTime * 0.7));
+  boGlow += pow(mix(vec3(1.0, 0.3, 0.05), vec3(1.0, 0.72, 0.3), h), vec3(2.2)) * (1.8 + 0.6 * h);
+} else if (part == 95 || part == 101) {
+  boGlow += base * (1.6 + 0.3 * bo_noise(vLocal * 12.0 + vec3(uTime * 0.5)));
+} else if (part == 45) {  // orichalc sparkles (building.gdshader ORICHALC)
+  float gl = bo_noise(vLocal * 90.0 + vec3(0.0, uTime * 0.35, 0.0));
+  float spark = smoothstep(0.78, 0.9, gl) * (0.5 + 0.5 * sin(uTime * 3.0 + gl * 40.0));
+  boGlow += pow(vec3(1.0, 0.62, 0.45), vec3(2.2)) * spark * 1.4 + base * 0.12;
+} else if (part == 94 || part == 115) {
+  float thin = smoothstep(0.1, 0.8, vRise);
+  if (bo_noise(vRest * 16.0 + vec3(0.0, uTime * 0.3, 0.0)) < 0.1 + thin * 0.85) discard;
+  base = mix(base, base * 1.18, thin);
+}
+if (boWater < 0.5) base *= 0.94 + 0.12 * bo_noise(vLocal * 1.3);
+vec4 diffuseColor = vec4(base, opacity);
+`;
+// A painted look, as building.gdshader light(): a wide soft step from shade to light, the sun warm, the side
+// away from it lit by a cool sky.
+const SOFT_LIGHT = THREE.ShaderChunk.lights_physical_pars_fragment.replace(
+  "float dotNL = saturate( dot( geometry.normal, directLight.direction ) );\n\tvec3 irradiance = dotNL * directLight.color;",
+  "float dotNL = smoothstep( -0.05, 0.35, dot( geometry.normal, directLight.direction ) );\n\tvec3 irradiance = mix( vec3( 0.50, 0.56, 0.74 ) * 0.3, vec3( 1.04, 0.98, 0.88 ), dotNL ) * directLight.color;");
+
+// A pool's rippled face (FRAG_BODY's boN, the model unturned at the origin) and its colour by Fresnel: the sky at
+// a glancing look, into the water at a steep one; foam where the streams fall in.
+const WATER_NORMAL = `#include <normal_fragment_maps>
+if (boWater > 0.5 && boWater < 1.25) {  // a clear round stream: its edges catch the sky
+  float boEdge = pow(1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0), 2.0);
+  diffuseColor.rgb = mix(diffuseColor.rgb * 0.85, mix(boSky, boFoamC, 0.4), boEdge * 0.65);
+}
+if (boWater > 1.75) {
+  normal = normalize((viewMatrix * vec4(boN, 0.0)).xyz);
+  float boFres = 0.02 + 0.98 * pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 5.0);
+  diffuseColor.rgb = mix(mix(boClear, boSky, clamp(boFres * 1.6, 0.0, 1.0)), boFoamC, boFroth);
+}`;
+
+// A ruin's fall as a float texture (chunk x 3 + row, frame); a house has none.
+function ruinUniforms(tex, len, w, fps, loop = 0) {
+  return { uRuin: { value: tex }, uRuinLen: { value: len }, uRuinW: { value: w }, uRuinFps: { value: fps },
+    uLoopMode: { value: loop } };
+}
+const NO_RUIN = new THREE.DataTexture(new Float32Array(4), 1, 1, THREE.RGBAFormat, THREE.FloatType);
+NO_RUIN.needsUpdate = true;
+function buildingMaterial(extra = ruinUniforms(NO_RUIN, 0, 1, 24)) {
+  const m = new THREE.MeshStandardMaterial({ roughness: 0.86, metalness: 0.0 });
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, uniforms, extra);
+    s.vertexShader = VERT_PARS + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n" + VERT_BODY);
+    s.fragmentShader = FRAG_PARS + s.fragmentShader
+      .replace("vec4 diffuseColor = vec4( diffuse, opacity );", FRAG_BODY)
+      .replace("#include <lights_physical_pars_fragment>", SOFT_LIGHT)
+      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += boGlow;")
+      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nif (boWater > 0.5) roughnessFactor = 0.06;")
+      .replace("#include <normal_fragment_maps>", WATER_NORMAL);
+  };
+  return m;
+}
+function depthMaterial(extra = ruinUniforms(NO_RUIN, 0, 1, 24)) {
+  const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, uniforms, extra);
+    s.vertexShader = "#define BO_DEPTH\n" + VERT_PARS + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n" + VERT_BODY);
+    s.fragmentShader = "varying float vHidden;\n" + s.fragmentShader.replace("void main() {", "void main() {\nif (vHidden > 0.5) discard;");
+  };
+  return m;
+}
+const CAT = JSON.parse(document.getElementById("catalog").textContent);
+const ENTRIES = CAT.entries;
+if (CAT.parts && CAT.parts.length > 1) {  // the other volumes of the catalogue, each its own page
+  const box = document.getElementById("parts");
+  CAT.parts.forEach((p, k) => {
+    const el = document.createElement(p.url && k !== CAT.part ? "a" : "span");
+    el.textContent = "Część " + (k + 1) + ": " + p.title;
+    if (el.tagName === "A") el.href = p.url;
+    box.append(el);
+  });
+  box.hidden = false;
+}
+const state = { i: 0, view: 0, playing: false, playFrom: 0, fallFrom: -1 };
+let scene, camera, controls, sun, current = null, ground, sea, plot, grid;
+const cache = {}, ruins = {}, loops = {};
+const material = renderer ? buildingMaterial() : null;
+const depth = renderer ? depthMaterial() : null;
+
+function setup() {
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(32, 4 / 3, 0.05, 400);
+  controls = new THREE.OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.maxPolarAngle = Math.PI * 0.49;
+  scene.add(new THREE.HemisphereLight(0xb8d4f0, 0x8a7a5c, 0.75));
+  sun = new THREE.DirectionalLight(0xffe9c8, 1.8);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.bias = -0.0004;
+  sun.shadow.normalBias = 0.02;
+  scene.add(sun, sun.target);
+  ground = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ color: 0x86a95a, roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
+  sea = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ color: 0x3b6fb0, roughness: 0.35 }));
+  sea.rotation.x = -Math.PI / 2; sea.receiveShadow = true;
+  plot = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ color: 0xc8b68c, roughness: 1 }));
+  plot.rotation.x = -Math.PI / 2; plot.receiveShadow = true;
+  scene.add(ground, sea, plot);
+  new ResizeObserver(resize).observe(canvas);
+  resize();
+}
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+
+// The plot (tiles of 2 m), its grid, the ground or the sea around it, the sun's shadow box and the camera, all from
+// the footprint and the model's bounds.
+function stageFor(e, box) {
+  let [w, d] = e.size;
+  if (box.max.x > w + 0.6 && box.max.z <= w + 0.6) [w, d] = [d, w];
+  const wet = box.min.y < -0.05;
+  const cx = (box.min.x + box.max.x) / 2, cz = (box.min.z + box.max.z) / 2;
+  const span = Math.max(box.max.x - box.min.x, box.max.z - box.min.z, w, d, 1);
+  const r = Math.hypot(box.max.x - box.min.x, box.max.y - box.min.y, box.max.z - box.min.z) / 2 + 0.3;
+  plot.scale.set(w, d, 1); plot.position.set(w / 2, 0.002, d / 2); plot.visible = !wet;
+  if (grid) { scene.remove(grid); grid.geometry.dispose(); }
+  const pts = [];
+  for (let x = 0; x <= w; x++) pts.push(x, 0.004, 0, x, 0.004, d);
+  for (let z = 0; z <= d; z++) pts.push(0, 0.004, z, w, 0.004, z);
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+  grid = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x8a8470, transparent: true, opacity: 0.45 }));
+  grid.visible = !wet && span <= 30; scene.add(grid);
+  const big = Math.max(200, span * 20);
+  ground.scale.set(big, big, 1); ground.position.set(cx, 0, cz); ground.visible = !wet;
+  sea.scale.set(big, big, 1); sea.position.set(cx, -0.15, cz); sea.visible = wet;
+  const cy = Math.max(0.2, (box.min.y + box.max.y) / 2 * 0.8);
+  sun.position.set(cx - r * 1.2, r * 2.2 + 2, cz + r * 1.8);
+  sun.target.position.set(cx, 0, cz);
+  Object.assign(sun.shadow.camera, { left: -r * 1.3, right: r * 1.3, top: r * 1.3, bottom: -r * 1.3, near: 0.5, far: r * 8 + 10 });
+  sun.shadow.camera.updateProjectionMatrix();
+  const dist = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.aspect < 1 ? 1.35 : 1.0);
+  controls.target.set(cx, cy, cz);
+  camera.position.set(cx + dist * 0.55, cy + dist * 0.5, cz + dist * 0.67);
+  controls.minDistance = Math.max(0.6, r * 0.25); controls.maxDistance = dist * 3;
+  camera.far = dist * 6 + 50; camera.updateProjectionMatrix();
+  DUST.cx = cx; DUST.cz = cz; DUST.r = Math.max(1, Math.min(w, d) / 2);
+}
+
+async function fetchGz(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(r.status);
+  const bytes = new Uint8Array(await r.arrayBuffer());
+  if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return bytes.buffer;
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+}
+function loadGeo(file) {
+  if (cache[file]) return Promise.resolve(cache[file]);
+  return fetchGz("models/" + file + ".gz.wasm").then(buf => new Promise((ok, fail) => {
+    new THREE.GLTFLoader().parse(buf, "", (g) => {
+      let mesh = null;
+      g.scene.traverse(o => { if (o.isMesh && !mesh) mesh = o; });
+      mesh.geometry.computeBoundingBox();
+      cache[file] = mesh.geometry;
+      ok(mesh.geometry);
+    }, fail);
+  }));
+}
+function triangles(geo) { return Math.round((geo.index ? geo.index.count : geo.attributes.position.count) / 3); }
+
+// A frame table ("BORU": float32, or "BORH": float16 halves at every second frame) into a float texture.
+function half(h) {
+  const s = h & 0x8000 ? -1 : 1, e = (h >> 10) & 31, f = h & 1023;
+  if (e === 0) return s * f * 5.960464477539063e-8;
+  if (e === 31) return f ? NaN : s * Infinity;
+  return s * (1 + f / 1024) * Math.pow(2, e - 15);
+}
+function frameTable(bin, loop) {
+  const head = new DataView(bin);
+  const tag = String.fromCharCode(...new Uint8Array(bin, 0, 4));
+  const fr = head.getInt32(4, true), ch = head.getInt32(8, true), fps = head.getInt32(12, true), n = fr * ch * 12;
+  let data;
+  if (tag === "BORH") { const h = new Uint16Array(bin.slice(16, 16 + n * 2)); data = new Float32Array(n); for (let i = 0; i < n; i++) data[i] = half(h[i]); }
+  else data = new Float32Array(bin.slice(16, 16 + n * 4));
+  const tex = new THREE.DataTexture(data, ch * 3, fr, THREE.RGBAFormat, THREE.FloatType);
+  tex.magFilter = tex.minFilter = THREE.NearestFilter; tex.needsUpdate = true;
+  const extra = ruinUniforms(tex, fr, ch * 3, fps, loop);
+  return { material: buildingMaterial(extra), depth: depthMaterial(extra) };
+}
+async function loadRuin(e) {
+  if (ruins[e.model]) return ruins[e.model];
+  const [geo, bin] = await Promise.all([loadGeo(e.model + "_ruin"), fetchGz("models/" + e.model + "_ruin_fall.gz.wasm")]);
+  ruins[e.model] = { geo, ...frameTable(bin, 0) };
+  return ruins[e.model];
+}
+async function loadLoop(e) {
+  if (!e.loop) return null;
+  if (!loops[e.model]) loops[e.model] = frameTable(await fetchGz("models/" + e.model + "_loop.gz.wasm"), 1);
+  return loops[e.model];
+}
+
+// The dust of a fall, as boot.gd make_dust: puffs at the foot of the building, rising, swelling and thinning.
+const DUST = { n: 260, life: 3.6, explosive: 0.35, on: false, t: 0, from: -1, points: null, seeds: null, cx: 1, cz: 1, r: 1 };
+function setupDust() {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(DUST.n * 3), 3));
+  g.setAttribute("alpha", new THREE.BufferAttribute(new Float32Array(DUST.n), 1));
+  g.setAttribute("size", new THREE.BufferAttribute(new Float32Array(DUST.n), 1));
+  const m = new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: new THREE.Color(0.74, 0.64, 0.50) }, uScale: { value: 400 } },
+    vertexShader: `attribute float alpha; attribute float size; varying float vA; uniform float uScale;
+      void main() { vA = alpha; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv;
+        gl_PointSize = size * uScale / -mv.z; }`,
+    fragmentShader: `uniform vec3 uColor; varying float vA;
+      void main() { float d = length(gl_PointCoord - 0.5) * 2.0; float a = vA * (1.0 - smoothstep(0.15, 1.0, d));
+        if (a < 0.01) discard; gl_FragColor = vec4(uColor, a); }`,
+    transparent: true, depthWrite: false,
+  });
+  DUST.points = new THREE.Points(g, m);
+  DUST.points.frustumCulled = false; DUST.points.visible = false;
+  scene.add(DUST.points);
+  let s = 12345;
+  const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  DUST.seeds = Array.from({ length: DUST.n }, (_, i) => ({
+    born: (i / DUST.n) * DUST.life * (1 - DUST.explosive), x: (r() - 0.5) * 2, y: 0.35 + (r() - 0.5) * 0.7,
+    z: (r() - 0.5) * 2, vx: (r() - 0.5) * 0.9, vy: 0.3 + r() * 0.6, vz: (r() - 0.5) * 0.9, k: 0.25 + r() * 0.25, s: 0.5 + r() * 0.5 }));
+}
+function dustAt(t) {
+  DUST.points.visible = DUST.on;
+  if (!DUST.on) return;
+  const pos = DUST.points.geometry.attributes.position, al = DUST.points.geometry.attributes.alpha, sz = DUST.points.geometry.attributes.size;
+  const ramp = (f) => f < 0.1 ? f / 0.1 * 0.75 : (f < 0.55 ? 0.75 - (f - 0.1) / 0.45 * 0.25 : 0.5 * (1 - (f - 0.55) / 0.45));
+  const grow = (f) => f < 0.4 ? 0.35 + f / 0.4 * 0.55 : 0.9 + (f - 0.4) / 0.6 * 1.5;
+  const k = Math.sqrt(DUST.r);
+  DUST.seeds.forEach((p, i) => {
+    const a = t - p.born, f = a / DUST.life;
+    if (a < 0 || f > 1) { al.array[i] = 0; return; }
+    const drift = (1 - Math.exp(-p.k * a)) / p.k;
+    pos.array[i * 3] = DUST.cx + p.x * DUST.r + p.vx * drift * k;
+    pos.array[i * 3 + 1] = p.y + p.vy * drift + 0.04 * a * a;
+    pos.array[i * 3 + 2] = DUST.cz + p.z * DUST.r + p.vz * drift * k;
+    al.array[i] = ramp(f);
+    sz.array[i] = 1.6 * p.s * grow(f) * k;
+  });
+  pos.needsUpdate = al.needsUpdate = sz.needsUpdate = true;
+  if (t > DUST.life * (2 - DUST.explosive)) DUST.on = false;
+}
+
+// The list: one button per building, grouped by the build menu's tabs.
+const listEl = document.getElementById("list"), findEl = document.getElementById("find");
+function renderList() {
+  const q = findEl.value.trim().toLowerCase();
+  listEl.replaceChildren();
+  for (const [tab, label] of Object.entries(CAT.tabs)) {
+    const items = ENTRIES.map((e, i) => [e, i]).filter(([e]) => e.tab === tab && (!q || e.name.toLowerCase().includes(q) || e.id.includes(q)));
+    if (!items.length) continue;
+    const h = document.createElement("h2");
+    const a = document.createElement("span"); a.textContent = label;
+    const n = document.createElement("span"); n.textContent = items.length;
+    h.append(a, n); listEl.append(h);
+    for (const [e, i] of items) {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = e.name; b.dataset.i = i;
+      if (i === state.i) b.setAttribute("aria-current", "true");
+      b.addEventListener("click", () => select(i));
+      listEl.append(b);
+    }
+  }
+  if (!listEl.children.length) { const p = document.createElement("p"); p.className = "hint"; p.style.padding = "0 12px"; p.textContent = "Nic nie pasuje."; listEl.append(p); }
+}
+findEl.addEventListener("input", renderList);
+
+const fmt = new Intl.NumberFormat("pl-PL");
+const plural = (n, one, few, many) => n === 1 ? one : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? few : many;
+function select(i, fromHash) {
+  state.i = (i + ENTRIES.length) % ENTRIES.length;
+  const e = ENTRIES[state.i];
+  for (const b of listEl.querySelectorAll("button")) {
+    const on = Number(b.dataset.i) === state.i;
+    b.toggleAttribute("aria-current", on); if (on) b.setAttribute("aria-current", "true");
+    if (on && !fromHash) b.scrollIntoView({ block: "nearest" });
+  }
+  document.getElementById("cat").textContent = CAT.tabs[e.tab];
+  document.getElementById("name").textContent = e.name;
+  const lead = e.note.indexOf(": ");
+  document.getElementById("note").textContent = lead > 0 && e.note.slice(0, lead).toLowerCase() === e.name.toLowerCase() ? e.note[lead + 2].toUpperCase() + e.note.slice(lead + 3) : e.note;
+  const [w, d] = e.size;
+  document.getElementById("size").textContent = `${w} × ${d} ${plural(d, "pole", "pola", "pól")} (${w * 2} × ${d * 2} m)`;
+  document.getElementById("variants").textContent = e.variants;
+  document.getElementById("model").textContent = e.model;
+  document.getElementById("v2").disabled = !e.ruin;
+  if (state.view === 2 && !e.ruin) state.view = 0;
+  if (location.hash.slice(1) !== e.id) history.replaceState(null, "", "#" + e.id);
+  show(true);
+}
+function setView(v) {
+  state.view = v;
+  for (let k = 0; k < 3; k++) document.getElementById("v" + k).setAttribute("aria-pressed", String(k === v));
+  show(false);
+}
+for (let k = 0; k < 3; k++) document.getElementById("v" + k).addEventListener("click", () => setView(k));
+
+let swapSeq = 0;
+async function show(refit) {
+  const e = ENTRIES[state.i];
+  for (let k = 0; k < 3; k++) document.getElementById("v" + k).setAttribute("aria-pressed", String(k === state.view));
+  if (!renderer) return;
+  const seq = ++swapSeq;
+  state.fallFrom = -1; uniforms.uCollapse.value = -1; DUST.on = false;
+  statusEl.textContent = "Wczytuję model…";
+  try {
+    const [g0, g1] = await Promise.all([loadGeo(e.model), loadGeo(e.model + "_lod1")]);
+    if (seq !== swapSeq) return;
+    document.getElementById("tris0").textContent = fmt.format(triangles(g0));
+    document.getElementById("tris1").textContent = fmt.format(triangles(g1));
+    document.getElementById("height").textContent = (g0.boundingBox.max.y * 2).toFixed(1).replace(".", ",") + " m";
+    let mesh, label;
+    if (state.view === 2) {
+      statusEl.textContent = "Wczytuję ruinę…";
+      const r = await loadRuin(e);
+      if (seq !== swapSeq) return;
+      mesh = new THREE.Mesh(r.geo, r.material); mesh.customDepthMaterial = r.depth;
+      label = "ruina";
+    } else if (state.view === 1) {
+      mesh = new THREE.Mesh(g1, material); mesh.customDepthMaterial = depth; label = "z daleka";
+    } else {
+      const own = await loadLoop(e);
+      if (seq !== swapSeq) return;
+      mesh = new THREE.Mesh(g0, own ? own.material : material); mesh.customDepthMaterial = own ? own.depth : depth; label = "z bliska";
+    }
+    if (current) scene.remove(current);
+    current = mesh; current.castShadow = current.receiveShadow = true;
+    scene.add(current);
+    if (refit) stageFor(e, g0.boundingBox);
+    if (state.view === 2) {
+      uniforms.uCollapse.value = 0;
+      state.fallFrom = performance.now();
+      DUST.on = true; DUST.from = performance.now(); DUST.t = 0;
+      DUST.points.material.uniforms.uColor.value.setRGB(...(uniforms.uFire.value > 0 ? [0.36, 0.34, 0.33] : [0.74, 0.64, 0.50]));
+    }
+    statusEl.textContent = e.name + " · " + label;
+  } catch (err) {
+    if (seq === swapSeq) statusEl.textContent = "Nie udało się wczytać modelu. Odśwież stronę.";
+  }
+}
+
+const DAMAGE = ["brak", "pęknięcia", "tynk odpada", "przechył"];
+const FIRE = ["brak", "żar", "płomienie", "zgliszcza"];
+function sync() {
+  const b = Number(document.getElementById("build").value);
+  uniforms.uBuild.value = Math.max(b, 1) / 100;
+  document.getElementById("buildOut").textContent = b + "%";
+  const a = Number(document.getElementById("age").value);
+  uniforms.uAge.value = a / 100;
+  document.getElementById("ageOut").textContent = (a / 10).toFixed(1).replace(".", ",").replace(",0", "") + (a >= 50 || a === 0 ? " lat" : " roku");
+  const d = Number(document.getElementById("damage").value);
+  uniforms.uDamage.value = d; document.getElementById("damageOut").textContent = DAMAGE[d];
+  const f = Number(document.getElementById("fire").value);
+  uniforms.uFire.value = f; document.getElementById("fireOut").textContent = FIRE[f];
+  uniforms.uWorking.value = document.getElementById("working").checked ? 1 : 0;
+  const full = document.getElementById("goods").checked, st = ENTRIES[state.i].store;
+  uniforms.uGoods.value = full ? 65535 : 8;
+  uniforms.uStore.value.set(...(full && st ? st : [0, 0, 0, 0]));
+}
+["build", "age", "damage", "fire", "working", "goods"].forEach(id => document.getElementById(id).addEventListener("input", () => {
+  if (id === "build") state.playing = false;
+  sync();
+}));
+document.getElementById("play").addEventListener("click", () => { state.playing = true; state.playFrom = performance.now(); });
+document.getElementById("prev").addEventListener("click", () => select(state.i - 1));
+document.getElementById("next").addEventListener("click", () => select(state.i + 1));
+document.addEventListener("keydown", (ev) => {
+  if (ev.target === findEl) return;
+  if (ev.key === "ArrowRight") { select(state.i + 1); ev.preventDefault(); }
+  if (ev.key === "ArrowLeft") { select(state.i - 1); ev.preventDefault(); }
+});
+function fromHash() {
+  const id = location.hash.slice(1), i = ENTRIES.findIndex(e => e.id === id);
+  return i;
+}
+window.addEventListener("hashchange", () => { const i = fromHash(); if (i >= 0 && i !== state.i) select(i, true); });
+const _select = select;
+
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function frame(now) {
+  if (state.playing) {
+    const done = Math.min(1, (now - state.playFrom) / (reduce ? 1500 : 6500));
+    document.getElementById("build").value = Math.round(done * 100);
+    if (done >= 1) state.playing = false;
+    sync();
+  }
+  if (state.fallFrom >= 0) {
+    const t = (now - state.fallFrom) / 1000;
+    uniforms.uCollapse.value = reduce ? -1 : (t >= 3 ? -1 : t);
+    if (t >= 3 || reduce) state.fallFrom = -1;
+  }
+  if (DUST.on && DUST.from >= 0) DUST.t = (now - DUST.from) / 1000;
+  dustAt(DUST.t);
+  uniforms.uTime.value = now / 1000;
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+
+const first = Math.max(0, fromHash(), fromHash() < 0 ? ENTRIES.findIndex(e => e.id === "sanctuary_hermes") : 0);
+state.i = first;
+renderList();
+if (renderer) { setup(); setupDust(); sync(); }
+select(first, true);
+if (renderer) requestAnimationFrame(frame);
+}
+</script>

@@ -46,6 +46,14 @@ BO_DEMO_LOG=1 ./build/core/bo_core_tests -tc="demo gate*"
 
 Podglądy przy strojeniu (zmienne środowiska): `BO_DEMO_LOG=2` (zrzut budynków i domów elity co rok), `BO_DEMO_MAP=1` (mapa na końcu), `BO_DEMO_APPEAL=x0,y0,x1,y1` (atrakcyjność pól), `BO_DEMO_ELITE=1` (domy elity co miesiąc), `BO_DEMO_VENUES=1` (stadiony, gimnazja, zawodnicy), `BO_DEMO_MONTHLY=rok`, `BO_DEMO_TRACE=typ`, `BO_DEMO_YEARS=n`, `BO_DEMO_INV=1` (najazdy i kompanie co 64 dni), `BO_DEMO_REJECT=1` (odrzucone komendy z dniem), `BO_DEMO_HOUSE=x,y` (budynek z kafla co miesiąc: ryzyka, nastrój, obchody). Lista `kMechanics` obejmuje też łańcuchy produkcji `kChains` (każdy dobra w magazynie) i najwyższe poziomy domów zwykłych i elity (`core/tests/demo_probes.h`).
 
+## Katalog budynków (artefakt)
+
+```bash
+python3 tools/catalog/build_catalog.py . <katalog_wyjściowy>
+```
+
+Generator pakuje z `game/models` każdy budynek (z bliska, z daleka, ruina z upadkiem, pętla pracy) i składa strony z `tools/catalog/index.template.html`. Części katalogu są w `tools/catalog/parts.json`. Budynek raz przypisany zostaje w swojej części. Nowy budynek trafia do ostatniej części, a gdy nie mieści się w 240 MB i 500 plikach (limit wersji artefaktu to 256 MB i 511 plików), generator zakłada nową część. Każdą część `<wyjście>/partN/` publikujemy jako osobny artefakt: `index.html` z `models/` w paczkach do 64 MB i 255 plików pod ten sam adres. Adres nowej części wpisujemy do `parts.json`, generujemy ponownie i publikujemy jeszcze raz same strony `index.html` wszystkich części, żeby miały linki do siebie nawzajem. Próba bez zmiany rejestru: `BO_CATALOG_PARTS=<kopia parts.json> BO_CATALOG_MB=<mniejszy limit>`.
+
 ## Zrzut ekranu (renderer Mobile, Vulkan programowy)
 
 ```bash
