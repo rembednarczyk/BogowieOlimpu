@@ -842,7 +842,7 @@ func _process(_d: float) -> bool:
 		check(game._model_name(dtype, 0, 7).begins_with(dtype + "_"), "a decoration takes a story's model: " + dtype)
 	check("fish_pond" in game.ALWAYS_WORKING and not "park" in game.ALWAYS_WORKING, "the pond's water moves; a park has none")
 	# Boulevards and avenues (ch. 71): each ornament tile turned to its road (the model's road east), the pieces taking
-	# turns along the road, the same on both sides; the commemorative monument's three stories (ch. 72).
+	# turns along the road, the same on both sides; the commemorative monument's nine stories (ch. 72, 75).
 	var op: Array = game.ornament_piece("boulevard", Vector2i(4, 10), Vector2i(5, 10))  # road east: no turn
 	check(op[1] == 0 and op[0] == "boulevard_column", "a boulevard tile west of its road: no turn, even row a column")
 	op = game.ornament_piece("boulevard", Vector2i(6, 11), Vector2i(5, 11))  # road west: half a turn; odd row
@@ -851,11 +851,14 @@ func _process(_d: float) -> bool:
 	check(op[1] == 3 and op[0] == "avenue_beds", "an avenue tile north of its road: three quarters, odd column a bed")
 	op = game.ornament_piece("avenue", Vector2i(8, 5), Vector2i(8, 4))  # road north: k = 1
 	check(op[1] == 1 and op[0] == "avenue_olive", "a tile south of its road: a quarter turn, even column an olive")
-	for sname in ["boulevard_column", "boulevard_cypress", "avenue_olive", "avenue_beds", "commemorative_monument_statue",
-			"commemorative_monument_column", "commemorative_monument_trophy"]:
+	var mons: Array = ["statue", "column", "trophy", "sphere", "lyre", "prow", "herald", "exedra", "rotunda"]
+	var snames: Array = ["boulevard_column", "boulevard_cypress", "avenue_olive", "avenue_beds"]
+	for st in mons:
+		snames.append("commemorative_monument_" + st)
+	for sname in snames:
 		check(game._model(sname) != null and game._model(sname + "_lod1") != null and game._model(sname + "_ruin") == null,
 			"street piece or monument: model and far view, no ruin: " + sname)
-	check(game.BUILDING_STORIES["commemorative_monument"] == ["statue", "column", "trophy"], "the monument's three stories")
+	check(game.BUILDING_STORIES["commemorative_monument"] == mons, "the monument's nine stories (ch. 72, 75)")
 	# The Atlantean decorations (ch. 73-74): three stories each, every one with its far view and no ruin; the bird basin's
 	# and the water garden's water moves with no workers.
 	var adecor := {"bird_bath": ["doves", "shells", "flowers"], "short_obelisk": ["waves", "sun", "coral"],

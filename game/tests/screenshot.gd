@@ -66,7 +66,7 @@ func _init() -> void:
 # The showcases of models stand on the demo's far shore (tools/make_demo.py: rows 60-99 south of the strait, open
 # meadow), off the city and off the water (owner, 2026-11-29): each view lays them out as before, in rows
 # 28-57, and they are moved this far with the camera; `at=` is given in those same coordinates.
-const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 68, 69, 70, 71]
+const SHOWCASES := [6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 68, 69, 70, 71, 72]
 const SHOWCASE_SHIFT := Vector3(8, 0, 33)  # 8 tiles off the map's west edge
 
 func _process(_delta: float) -> bool:
@@ -674,6 +674,22 @@ func _build_view() -> void:
 		if zoom == 0.0:
 			node.cam_target = Vector3(9.0, 0, 35.0)
 			node.cam.size = 15.0
+			node._place_camera()
+	elif build_view == 72:  # the commemorative monument's nine stories (docs/STYL-BUDOWLI.md ch. 72, 75): the detailed
+		# models in the front row, their far views behind
+		node.ui.visible = false
+		var mstories: Array = node.BUILDING_STORIES["commemorative_monument"]
+		for i in mstories.size():
+			for row in 2:
+				var mm := MeshInstance3D.new()
+				mm.mesh = node._model("commemorative_monument_" + mstories[i] + ["", "_lod1"][row])
+				mm.material_override = node._model_material("commemorative_monument_" + mstories[i])
+				mm.position = Vector3(i * 4, 0, 33 - row * 4)
+				node.add_child(mm)
+				node._set_look(mm, {"age_days": 40, "type": "commemorative_monument"})
+		if zoom == 0.0:
+			node.cam_target = Vector3(18.0, 0, 33.0)
+			node.cam.size = 22.0
 			node._place_camera()
 	elif build_view == 71:  # Atlantean decorations (tools/blender/bo_atlantis_ae.py, docs/STYL-BUDOWLI.md ch. 73-74): a row
 		# per building, its three stories and the first one's far view; the water moving where there is some

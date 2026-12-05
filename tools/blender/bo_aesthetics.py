@@ -20,6 +20,7 @@ import random
 
 import bo_detail as D
 import bo_garden as G
+import bo_monuments as MO
 import bo_sculpt as K
 from bo_asset import makes
 from bo_detail import finishing, t
@@ -52,7 +53,13 @@ STORIES = {
                "beds": "rabata: rabata kwiatów z oleandrem i bukszpanem"},
     "commemorative_monument": {"statue": "posąg: brązowy posąg założyciela z wieńcem na wysokim cokole",
                                "column": "kolumna zwycięstwa: koryncka kolumna ze złotym trójnogiem na szczycie",
-                               "trophy": "tropajon: pień dębu z brązowym pancerzem, hełmem, tarczą i włóczniami"},
+                               "trophy": "tropajon: pień dębu z brązowym pancerzem, hełmem, tarczą i włóczniami",
+                               "sphere": "kula: złota kula na marmurowym kołnierzu, masywny cokół z brązowymi wieńcami",
+                               "lyre": "lira: brązowa kitara z siedmioma strunami i złotym jarzmem na cokole",
+                               "prow": "okręt: marmurowy okręt z brązowym taranem na kamiennych falach, na pokładzie brązowy założyciel kolonii",
+                               "herald": "kaduceusz: brązowa laska herolda z dwoma wężami i złotymi skrzydłami",
+                               "exedra": "eksedra: półkolista marmurowa ława wokół posągu dobroczyńcy",
+                               "rotunda": "rotunda: okrągły pomnik chorega z sześcioma kolumnami korynckimi i złotym trójnogiem na dachu"},
     "fish_pond": {"lilies": "lilie wodne: liście i kwiaty grzybieni na tafli",
                   "bridge": "mostek: drewniany łukowy mostek nad przewężeniem stawu",
                   "island": "wyspa: kamienna wysepka z drzewem oliwnym pośrodku stawu"},
@@ -764,6 +771,10 @@ def build_monument(b, rng, story):
         b.cbox(t(cx - half), t(cy - half), t(z), t(2 * half), t(2 * half), t(0.18), t(0.012), "marble", stage=0.2 + 0.04 * k,
                tint=0.52 + 0.04 * k)
         z += 0.18
+    if story in MO.BUILD:  # the further stories build their own base on the platform (bo_monuments, ch. 75)
+        MO.BUILD[story](b, rng, cx, cy, z)
+        _monument_greens(b, rng)
+        return
     dh = {"statue": 2.2, "column": 1.3, "trophy": 1.9}[story]  # the die's height
     dw = {"statue": 1.5, "column": 1.4, "trophy": 1.5}[story] / 2
     b.solid("die", t(cx - dw - 0.06), t(cy - dw - 0.06), t(z), t(cx + dw + 0.06), t(cy + dw + 0.06), t(z + dh))
@@ -791,6 +802,11 @@ def build_monument(b, rng, story):
         b.solid_since("tripod", m)
     else:
         _trophy(b, cx, cy, z, rng)
+    _monument_greens(b, rng)
+
+
+def _monument_greens(b, rng):
+    import bo_palace as P
     crng = random.Random(7)  # the cypresses' own draws, the same in the detailed and the far view
     for x in (0.48, 5.52):  # cypresses in the back corners, laurel in the front ones
         P.cypress(b, crng, x, 0.48, z=PAVE, h=3.6 + crng.uniform(-0.2, 0.3))

@@ -2236,6 +2236,150 @@
   "license": "własny (R-017)",
   "note": "pomnik pamiątkowy 3 × 3: marmurowa platforma z trzech stopni na bruku, cokół z kamienia z meandrem, cyprysy w tylnych narożnikach; historia: kolumna zwycięstwa: koryncka kolumna ze złotym trójnogiem na szczycie"
  },
+ "commemorative_monument_exedra.glb": {
+  "building": "commemorative_monument",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pomnik pamiątkowy 3 × 3: marmurowa platforma z trzech stopni na bruku, cokół z kamienia z meandrem, cyprysy w tylnych narożnikach; historia: eksedra: półkolista marmurowa ława wokół posągu dobroczyńcy"
+ },
+ "commemorative_monument_exedra_lod1.glb": {
+  "building": "commemorative_monument",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pomnik pamiątkowy 3 × 3: marmurowa platforma z trzech stopni na bruku, cokół z kamienia z meandrem, cyprysy w tylnych narożnikach; historia: eksedra: półkolista marmurowa ława wokół posągu dobroczyńcy"
+ },
+ "commemorative_monument_herald.glb": {
+  "building": "commemorative_monument",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pomnik pamiątkowy 3 × 3: marmurowa platforma z trzech stopni na bruku, cokół z kamienia z meandrem, cyprysy w tylnych narożnikach; historia: kaduceusz: brązowa laska herolda z dwoma wężami i złotymi skrzydłami"
+ },
+ "commemorative_monument_herald_lod1.glb": {
+  "building": "commemorative_monument",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pomnik pamiątkowy 3 × 3: marmurowa platforma z trzech stopni na bruku, cokół z kamienia z meandrem, cyprysy w tylnych narożnikach; historia: kaduceusz: brązowa laska herolda z dwoma wężami i złotymi skrzydłami"
+ },
+ "commemorative_monument_lyre.glb": {
+  "building": "commemorative_monument",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pomnik pamiątkowy 3 × 3: marmurowa platforma z trzech stopni na bruku, cokół z kamienia z meandrem, cyprysy w tylnych narożnikach; historia: lira: brązowa kitara z siedmioma strunami i złotym jarzmem na cokole"
+ },
+ "commemorative_monument_lyre_lod1.glb": {
+  "building": "commemorative_monument",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pomnik pamiątkowy 3 × 3: marmurowa platforma z trzech stopni na bruku, cokół z kamienia z meandrem, cyprysy w tylnych narożnikach; historia: lira: brązowa kitara z siedmioma strunami i złotym jarzmem na cokole"
+ },
+ "commemorative_monument_prow.glb": {
+  "building": "commemorative_monument",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pomnik pamiątkowy 3 × 3: marmurowa platforma z trzech stopni na bruku, cokół z kamienia z meandrem, cyprysy w tylnych narożnikach; historia: okręt: marmurowy okręt z brązowym taranem na kamiennych falach, na pokładzie brązowy założyciel kolonii"
+ },
+ "commemorative_monument_prow_lod1.glb": {
+  "building": "commemorative_monument",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pomnik pamiątkowy 3 × 3: marmurowa platforma z trzech stopni na bruku, cokół z kamienia z meandrem, cyprysy w tylnych narożnikach; historia: okręt: marmurowy okręt z brązowym taranem na kamiennych falach, na pokładzie brązowy założyciel kolonii"
+ },
+ "commemorative_monument_rotunda.glb": {
+  "building": "commemorative_monument",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pomnik pamiątkowy 3 × 3: marmurowa platforma z trzech stopni na bruku, cokół z kamienia z meandrem, cyprysy w tylnych narożnikach; historia: rotunda: okrągły pomnik chorega z sześcioma kolumnami korynckimi i złotym trójnogiem na dachu"
+ },
+ "commemorative_monument_rotunda_lod1.glb": {
+  "building": "commemorative_monument",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pomnik pamiątkowy 3 × 3: marmurowa platforma z trzech stopni na bruku, cokół z kamienia z meandrem, cyprysy w tylnych narożnikach; historia: rotunda: okrągły pomnik chorega z sześcioma kolumnami korynckimi i złotym trójnogiem na dachu"
+ },
+ "commemorative_monument_sphere.glb": {
+  "building": "commemorative_monument",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pomnik pamiątkowy 3 × 3: marmurowa platforma z trzech stopni na bruku, cokół z kamienia z meandrem, cyprysy w tylnych narożnikach; historia: kula: złota kula na marmurowym kołnierzu, masywny cokół z brązowymi wieńcami"
+ },
+ "commemorative_monument_sphere_lod1.glb": {
+  "building": "commemorative_monument",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "pomnik pamiątkowy 3 × 3: marmurowa platforma z trzech stopni na bruku, cokół z kamienia z meandrem, cyprysy w tylnych narożnikach; historia: kula: złota kula na marmurowym kołnierzu, masywny cokół z brązowymi wieńcami"
+ },
  "commemorative_monument_statue.glb": {
   "building": "commemorative_monument",
   "footprint": [

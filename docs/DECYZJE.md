@@ -800,3 +800,7 @@ Właściciel: „Tak robimy ozdoby Atlantydy”. Jedenaście ozdób (łaźnie ju
 
 Właściciel: „Tak kontynuuj partię”. Bulwar i aleja dostają model jednego pola ozdoby z chodnikiem od strony drogi; gra obraca każde pole do pola drogi i przeplata dwa wzory wzdłuż drogi (bulwar: kolumna jońska z czarą i cyprys; aleja: oliwka i rabata), więc ciąg bulwarów tworzy kolumnadę wzdłuż ulicy (STYL-BUDOWLI rozdz. 8 pkt 6, rozdz. 71). Wzór wynika z położenia, nie z id, żeby rytm nie rwał się między kolejnymi budynkami. Pomnik pamiątkowy w trzech historiach na wspólnej marmurowej platformie (rozdz. 72); kolumna z trójnogiem ma wysokość z referencji (ok. 8 m).
 
+### 2026-12-05: Pomnik pamiątkowy, kolejne sześć historii
+
+Właściciel: „Ok następny budynek”. Pomnik pamiątkowy ma teraz 9 historii (`docs/ASSETY.md`: 9 pomników): do posągu, kolumny z trójnogiem i tropajonu doszły kula na cokole, lira, marmurowy okręt z założycielem kolonii, laska herolda, eksedra wokół posągu dobroczyńcy i okrągły pomnik chorega z trójnogiem (STYL-BUDOWLI rozdz. 75, `tools/blender/bo_monuments.py`). Każda nawiązuje do osiągnięcia z `data/monuments.json`, ale gra wybiera historię po id budynku, bo rdzeń nie zapisuje, za co pomnik przyznano. Powiązanie historii z osiągnięciem to pytanie 27 w `11-OTWARTE-PYTANIA.md`. Trzy wcześniejsze modele po ponownym eksporcie są identyczne bajt w bajt.
+
