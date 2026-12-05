@@ -214,6 +214,9 @@ struct Building {
     // The day it was placed (since v51): only the presentation reads it, for the building's age (weathering,
     // the visual building phase, O-005; docs/ASSETY.md "Parametry budynku").
     std::uint32_t placed_day = 0;
+    // A commemorative monument: the achievement it was earned for (an id of data/monuments.json, "" for any other
+    // building; since v52). Only the presentation reads it, for the monument's model (STYL-BUDOWLI ch. 75).
+    std::string monument;
 };
 
 bool operator==(const Building& a, const Building& b);

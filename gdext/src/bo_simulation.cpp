@@ -1090,6 +1090,7 @@ Array BoSimulation::get_buildings() const {
         d["burning"] = b.burning_days > 0;
         d["burning_days"] = b.burning_days;  // the fire's phase (O-005)
         d["placed_day"] = b.placed_day;      // the building's age for its look (docs/ASSETY.md, since v51)
+        d["monument"] = String(b.monument.c_str());  // what a commemorative monument was earned for (since v52)
         d["age_days"] = static_cast<int64_t>(sim_->state().time.total_days()) - static_cast<int64_t>(b.placed_day);
         d["fire_risk"] = static_cast<int64_t>(b.fire_counter);      // of 960 (data/risks.json)
         d["damage_risk"] = static_cast<int64_t>(b.damage_counter);
@@ -1303,6 +1304,7 @@ Array BoSimulation::drain_events() {
                 const auto it = items.find(placed->id);  // its age for its look (O-005), drained late or not
                 if (it != items.end()) {
                     d["placed_day"] = it->second.placed_day;
+                    d["monument"] = String(it->second.monument.c_str());
                     d["age_days"] = today - static_cast<int64_t>(it->second.placed_day);
                 }
             }

@@ -121,8 +121,17 @@ constexpr std::size_t kGenerals = 1;  // v48: Auto-Defend (the end of the world 
 
 constexpr std::size_t kPlacedDays = 4;  // v51: the count of placing days, no buildings (the end of the save)
 
+constexpr std::size_t kMonumentKinds = 4;  // v52: the count of monument kinds, no buildings (the end of the save)
+
+// The save without the v52 monument kinds of an empty city: the layout of v51.
+std::vector<std::uint8_t> as_v51(std::vector<std::uint8_t> bytes) {
+    bytes.resize(bytes.size() - kMonumentKinds);
+    return bytes;
+}
+
 // The save without the v51 placing days of an empty city: the layout of v50.
 std::vector<std::uint8_t> as_v50(std::vector<std::uint8_t> bytes) {
+    bytes = as_v51(std::move(bytes));
     bytes.resize(bytes.size() - kPlacedDays);
     return bytes;
 }
@@ -295,6 +304,7 @@ TEST_CASE("older saves (v1-v6) migrate to the current format") {
     Simulation a(bo::test::catalog(), SimulationConfig{3, Difficulty::Hero, 100});
     a.step(10);
     const std::uint64_t h = a.state_hash();
+    check_load(as_v51(a.save()), 51, h);
     check_load(as_v50(a.save()), 50, h);
     check_load(as_v50(a.save()), 49, h);  // v50 adds only per-partner records (no partners here)
     check_load(as_v50(a.save()), 48, h);  // v49 adds only a per-sanctuary field
@@ -412,7 +422,8 @@ TEST_CASE("a building keeps the day it was placed through a save; a v50 save loa
     REQUIRE(b.has_value());
     CHECK(b->state().city.buildings.items == a.state().city.buildings.items);
     auto v50 = a.save();
-    v50.resize(v50.size() - 4 - 4 * a.state().city.buildings.items.size());
+    const auto n = a.state().city.buildings.items.size();
+    v50.resize(v50.size() - 2 * (4 + 4 * n));  // the v52 block (no monuments: empty kinds) and the v51 one
     v50[4] = 50;
     auto c = Simulation::load(bo::test::catalog_isolated(), v50, error);
     REQUIRE(c.has_value());

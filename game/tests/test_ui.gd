@@ -143,8 +143,17 @@ func _process(_d: float) -> bool:
 		var phase: float = mi.get_instance_shader_parameter("build")  # going up: the exact share; else done
 		var phase_ok: bool = phase >= 0.999 if b["age_days"] >= game.BUILD_VISUAL_DAYS else (phase > 0.0 and phase <= 1.0)
 		looks_ok = looks_ok and phase_ok \
-			and node.get_meta("model") == game._model_name(b["type"], b.get("house_level", 0), b["id"])
+			and node.get_meta("model") == game._model_name(b["type"], b.get("house_level", 0), b["id"], b.get("bull", false), b)
 	check(modelled > 20 and looks_ok, "modelled buildings follow their age and level: %d" % modelled)
+	var mon_seen := 0  # the demo's commemorative monuments, their model by what they were earned for (save v52)
+	var mon_ok := true
+	for b in game.sim.get_buildings():
+		if b["type"] == "commemorative_monument" and game.building_nodes.has(b["id"]):
+			mon_seen += 1
+			mon_ok = mon_ok and String(b["monument"]) != "" and String(game.building_nodes[b["id"]].get_meta("model", "")) \
+				== "commemorative_monument_" + game.MONUMENT_STORY[String(b["monument"])]
+	print("demo commemorative monuments: %d" % mon_seen)
+	check(mon_ok, "the demo's monuments show what they were earned for")
 	# Houses tell their family's story (R-018): the id picks it, the same at every level; the three stories,
 	# the four turns and several sizes all occur; a turned and scaled house stays on its plot.
 	var stories := {}
@@ -859,6 +868,20 @@ func _process(_d: float) -> bool:
 		check(game._model(sname) != null and game._model(sname + "_lod1") != null and game._model(sname + "_ruin") == null,
 			"street piece or monument: model and far view, no ruin: " + sname)
 	check(game.BUILDING_STORIES["commemorative_monument"] == mons, "the monument's nine stories (ch. 72, 75)")
+	# The monument's model by what it was earned for (save v52): every kind of data/monuments.json has a story, each
+	# story is one of the nine; a monument with no kind (an older save) keeps its story by id.
+	var mkinds: Array = []
+	for m in JSON.parse_string(FileAccess.get_file_as_string("res://data/monuments.json")):
+		if m["kind"] == "commemorative":
+			mkinds.append(m["id"])
+	for k in mkinds:
+		check(game.MONUMENT_STORY.has(k) and game.MONUMENT_STORY[k] in mons, "a story for the monument kind " + k)
+	check(game._model_name("commemorative_monument", 0, 7, false, {"monument": "colony"}) == "commemorative_monument_prow",
+		"a colony's monument is the ship")
+	check(game._model_name("commemorative_monument", 0, 7, false, {"monument": "games_host"}) == "commemorative_monument_rotunda",
+		"the games' monument is the rotunda")
+	check(game._model_name("commemorative_monument", 0, 7, false, {}) == "commemorative_monument_" + game.building_story("commemorative_monument", 7),
+		"a monument with no kind: its story by id")
 	# The Atlantean decorations (ch. 73-74): three stories each, every one with its far view and no ruin; the bird basin's
 	# and the water garden's water moves with no workers.
 	var adecor := {"bird_bath": ["doves", "shells", "flowers"], "short_obelisk": ["waves", "sun", "coral"],

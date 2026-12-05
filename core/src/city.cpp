@@ -74,7 +74,7 @@ bool operator==(const Building& a, const Building& b) {
            a.burning_days == b.burning_days && a.trade == b.trade && a.sanctuary == b.sanctuary &&
            a.sanctified == b.sanctified && a.sanctified_base == b.sanctified_base && a.cursed_days == b.cursed_days &&
            a.hits == b.hits && a.cooldown == b.cooldown && a.performing_days == b.performing_days &&
-           a.schools == b.schools && a.placed_day == b.placed_day;
+           a.schools == b.schools && a.placed_day == b.placed_day && a.monument == b.monument;
 }
 
 std::string level_check(const CityState& city, const std::vector<TilePos>& tiles) {

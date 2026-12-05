@@ -36,6 +36,8 @@ void write_atlas(ByteWriter& w, const WorldState& s);  // serialize_atlas.cpp (v
 bool read_atlas(ByteReader& r, WorldState& s);
 void write_placed_days(ByteWriter& w, const CityState& c);  // serialize_atlas.cpp (v51)
 bool read_placed_days(ByteReader& r, CityState& c);
+void write_monument_kinds(ByteWriter& w, const CityState& c);  // serialize_atlas.cpp (v52)
+bool read_monument_kinds(ByteReader& r, CityState& c);
 void write_culture(ByteWriter& w, const Building& b);
 bool read_culture(ByteReader& r, Building& b);
 

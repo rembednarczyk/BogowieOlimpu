@@ -262,6 +262,7 @@ void Simulation::apply(const Command& command, std::uint32_t index) {
                        apply_build(place_building(city, catalog_, diff, c.type, {c.x, c.y}, c.rotation), index,
                                    {c.x, c.y}, false);
                        if (c.type == "commemorative_monument" && city.buildings.next_id != before) {
+                           city.buildings.items.at(before).monument = monument->first;  // its model (v52)
                            --monument->second;
                        }
                    },

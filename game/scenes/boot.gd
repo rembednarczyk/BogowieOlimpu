@@ -1491,6 +1491,12 @@ static func ornament_piece(type: String, at: Vector2i, road: Vector2i) -> Array:
 	var stories: Array = STREET_STORIES[type]
 	return [type + "_" + stories[posmod(along, stories.size())], posmod(1 - w, 4)]
 
+# The commemorative monument's story by what it was earned for (gdext `monument`, data/monuments.json ids; save v52;
+# docs/STYL-BUDOWLI.md ch. 75). A monument from an older save has none: its story by its id, as before.
+const MONUMENT_STORY := {"population": "sphere", "happiness": "exedra", "scholar": "lyre", "athlete": "column",
+	"victory": "trophy", "conquest": "statue", "colony": "prow", "diplomacy": "herald", "god_statue": "statue",
+	"hero": "statue", "games_host": "rotunda"}
+
 static func building_story(type: String, id: int) -> String:
 	var stories: Array = BUILDING_STORIES.get(type, [])
 	return "" if stories.is_empty() else stories[(_house_bits(id) >> 5) % stories.size()]
@@ -1512,6 +1518,10 @@ func _model_name(type: String, house_level: int, id: int = 0, bull := false, hou
 			if c[0] == id:
 				return "%s_%d" % [type, c[2]]
 		return type + "_1"
+	if type == "commemorative_monument" and MONUMENT_STORY.has(String(house.get("monument", ""))):
+		var mon: String = type + "_" + MONUMENT_STORY[String(house["monument"])]
+		if _model(mon) != null:
+			return mon
 	if type != "common_housing":
 		var story := building_story(type, id)
 		return type + "_" + story if story != "" and _model(type + "_" + story) != null else type
