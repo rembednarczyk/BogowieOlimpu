@@ -22,7 +22,9 @@ it, heavy with grapes; in front of the steps the long altar with grapes and a ka
 on a pedestal either side of the steps (the two sculptures, data/gods.json); the colossal bronze Dionysus with his
 thyrsus and kantharos at the entrance in the south-west, the krater of wine and amphorae in the south-east.
 """
+import json
 import math
+import os
 import random
 
 import bo_atlantis_ae as A
@@ -40,6 +42,12 @@ from bo_asset import makes
 from bo_detail import t
 
 PAVE = 0.12  # the paving's top
+TILE = 2.0  # a tile of the plot (m)
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "gods_rules.json"), encoding="utf-8") as _f:
+    # The grove's or the ore's tiles inside the plot (owner 2026-12-05): the core frees them when the sanctuary is
+    # done and puts the god's vines, olive or orange trees on them, or turns them to silver or copper ore; the model
+    # leaves them unpaved and empty (STYL-BUDOWLI ch. 78). (x, y): the tile along the plot's width and its depth.
+    SPECIAL = {k: [tuple(c) for c in v] for k, v in json.load(_f)["sanctuary_special_tiles"].items()}
 SLAB = 1.0  # the paving's slabs
 STEP_H = 0.3
 STEPS = 3
@@ -63,7 +71,7 @@ GOD_DIE = (0.62, 1.4)  # its half width, its height
 GOD_H = 3.4
 MAENADS = (6.1, 13.9)  # x of their pedestals either side of the steps
 MAENAD_Y = 8.3
-PERGOLAS = ((0.7, 1.0, 4.9, 7.0), (15.1, 1.0, 19.3, 7.0))  # x0, y0, x1, y1
+PERGOLAS = ((2.3, 1.0, 4.9, 7.0), (15.1, 1.0, 17.7, 7.0))  # x0, y0, x1, y1; west and east of them the vines (SPECIAL)
 PERGOLA_H = 2.7
 KRATER = (17.2, 9.4)
 
@@ -72,14 +80,28 @@ def _T(pts):
     return [(t(x), t(y), t(z)) for x, y, z in pts]
 
 
-def paving(b, w, d, rng):
+def paving(b, w, d, rng, holes=()):
     """The plot paved with marble slabs a metre square in rows; round the axis rhombs of porphyry and rose stone,
-    a border of teal slabs along the plot's edge (STYL-BUDOWLI ch. 2, sanctuary floors). The far view: one slab."""
+    a border of teal slabs along the plot's edge (STYL-BUDOWLI ch. 2, sanctuary floors). The far view: one slab.
+    `holes`: the special tiles (SPECIAL) left unpaved, the ground of the map showing through."""
+    holes = set(holes)
     b.solid("paving", 0, 0, 0, t(w), t(d), t(PAVE), block="paving")
+    for j in range(round(d / TILE)):  # the bed under the slabs, or the far view's slab, in runs round the holes
+        i, n = 0, round(w / TILE)
+        while i < n:
+            if (i, j) in holes:
+                i += 1
+                continue
+            k = i
+            while k < n and (k, j) not in holes:
+                k += 1
+            if b.detail:
+                b.box(t(i * TILE), t(j * TILE), 0, t((k - i) * TILE), t(TILE), t(PAVE - 0.02), "mortar", stage=0.03, tint=0.45)
+            else:
+                b.box(t(i * TILE), t(j * TILE), 0, t((k - i) * TILE), t(TILE), t(PAVE), "marble", stage=0.04, tint=0.55)
+            i = k
     if not b.detail:
-        b.box(0, 0, 0, t(w), t(d), t(PAVE), "marble", stage=0.04, tint=0.55)
         return
-    b.box(0, 0, 0, t(w), t(d), t(PAVE - 0.02), "mortar", stage=0.03, tint=0.45)
     g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " paving")
     nx, ny = round(w / SLAB), round(d / SLAB)
     cx = (nx - 1) / 2
@@ -94,8 +116,11 @@ def paving(b, w, d, rng):
                 part = "rose_stone"
             else:
                 part = "marble"
+            tint = g.uniform(0.45, 0.68)
+            if (int((i + 0.5) * SLAB // TILE), int((j + 0.5) * SLAB // TILE)) in holes:
+                continue
             b.cbox(t(i * SLAB + 0.006), t(j * SLAB + 0.006), t(PAVE - 0.02), t(SLAB - 0.012), t(SLAB - 0.012), t(0.02), t(0.005),
-                   part, stage=0.05, tint=g.uniform(0.45, 0.68))
+                   part, stage=0.05, tint=tint)
 
 
 def krepis(b, rng, dx=0.0, dy=0.0):
@@ -374,7 +399,7 @@ def greens(b, rng):
 
 def build_dionysus(b, rng, room):
     b.wonk = 0.25  # the hand-made swell grows with the distance from the middle (bo_asset._wonk): 10 tiles wide, as the stadium
-    paving(b, 20.0, 12.0, rng)
+    paving(b, 20.0, 12.0, rng, SPECIAL["sanctuary_dionysus"])
     krepis(b, rng)
     temple(b, rng, room, lambda bb, c: grapes_relief(bb, c))
     altar(b, rng, offering=wine_offering)
@@ -1127,17 +1152,14 @@ def tripods(b, rng):
 
 @makes("plant")
 def heph_greens(b, rng):
-    """Laurels in pots by the porch's steps, cypresses at the plot's front corners."""
+    """Laurels in pots by the porch's steps; the plot's front corners are the copper's (SPECIAL), no cypresses."""
     for px in (5.2 + RX, 14.8 + RX):
         D.potted_plant(b, px, 10.9 + RY, scale=0.75, rng=rng, z=PAVE, name="laurel %.1f" % px, bloom=None)
-    crng = random.Random(13)
-    for x in (0.9, 25.1):
-        P.cypress(b, crng, x, 15.1, z=PAVE, h=3.6 + crng.uniform(-0.2, 0.3))
 
 
 def build_hephaestus(b, rng, room):
     b.wonk = 0.2  # 13 tiles wide, as Ares's
-    paving(b, 26.0, 16.0, rng)
+    paving(b, 26.0, 16.0, rng, SPECIAL["sanctuary_hephaestus"])
     krepis(b, rng, dx=RX, dy=RY)
     temple(b, rng, room, lambda bb, c: tools_relief(bb, c), dx=RX, dy=RY)
     altar(b, rng, dx=RX, dy=RY, offering=fire_offering, ivy=False)
