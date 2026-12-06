@@ -513,6 +513,13 @@ def _ashlar(b, g, x, y, w, d, z, h, stage, along_x, block=None):
             s = e
 
 
+def _wall_ends(b, x0, y0, x1, y1, height, finial, name):
+    """Both free ends of a wall along x (x0..x1, y0..y1, `height` over the paving) end in an ornamented pier (R-022)."""
+    w, dd = 0.6, (y1 - y0) + 0.2
+    for k, px in enumerate((x0 - w + 0.05, x1 - 0.05)):
+        D.wall_end(b, px, y0 - 0.1, w, dd, PAVE, height + 0.3, finial=finial, name="%s end %d" % (name, k + 1))
+
+
 def stoas(b, rng):
     """A stoa for travellers either side of the temple: marble walls north, west and east, open to the south on
     three Doric columns under a beam, a tiled roof with its ridge along x, a boarded ceiling; a marble bench along
@@ -894,6 +901,7 @@ def shield_wall(b, rng):
         sz = PAVE + 1.35 + (0.12 if k % 2 else 0.0)
         b.prop("votive shield %d" % (k + 1), t(sx - 0.34), t(y1), t(sz - 0.34), t(sx + 0.34), t(y1 + 0.09), t(sz + 0.34))
         MK._shield(b, (sx, y1 + 0.002, sz), (0.0, 1.0, 0.0), 0.4 + 0.06 * (k % 3), deco=b.detail)
+    _wall_ends(b, x0, y0, x1, y1, SHIELD_WALL_H, "palmette", "shield wall")
 
 
 def trophy(b, rng):
@@ -1318,6 +1326,7 @@ def trophy_wall(b, rng):
             HU.deer_head(b, sx, y1 + 0.04, sz, "s", scale=0.85, rng=rng)
         else:
             HU.boar_head(b, sx, y1 + 0.04, sz, "s", scale=0.85, rng=rng)
+    _wall_ends(b, x0, y0, x1, y1, TROPHY_WALL_H, "pine", "trophy wall")
     crng = random.Random(19)
     for k in range(5):  # the cypresses behind it
         with b.making("plant"):
@@ -1525,6 +1534,7 @@ def spring(b, rng):
     b.cbox(t(x0 - 0.06), t(y0 - 0.06), t(PAVE + h), t(x1 - x0 + 0.12), t(y1 - y0 + 0.12), t(0.16), t(0.015), "marble", stage=0.55,
            tint=0.65)
     cx, cy, r, rim = SPRING
+    _wall_ends(b, x0, y0, x1, y1, SPRING_WALL_H, "urn", "spring wall")
     A.basin(b, "spring", cx, cy, r, PAVE, rim, wall=0.12, part="marble", tint=0.6)
     wz = PAVE + rim - 0.08
     sx, sy, sz = cx, y1, PAVE + 1.5
@@ -1591,8 +1601,9 @@ MAIDEN_H = 2.2
 MAIDENS_AT = ((2.5, 8.2), (4.6, 8.2), (6.4, 8.2), (8.5, 8.2), (2.5, 6.6), (8.5, 6.6))
 ENCLOSURE = (23.0, 3.6, 29.4, 9.6)  # x0, y0, x1, y1
 ENCLOSURE_H = 1.0
-ENCLOSURE_GATE = 1.6  # the gap in the south wall
-OLIVE = (26.2, 6.4, 4.6)  # x, y, height
+ENCLOSURE_GATE = 2.2  # the gap in the south wall, the gate's piers in it
+GATE_H = 2.1  # the gate piers' height over the paving
+OLIVE = (26.2, 6.1, 4.6)  # x, y, height
 
 
 @D.finishing
@@ -1695,18 +1706,20 @@ def maidens_porch(b, rng):
     return zr + 0.3
 
 
-@makes("plant", "soil")
+@makes("plant", "soil", "food", "cloth")
 def sacred_olive(b, rng):
     """On the east the sacred olive the goddess gave the city, in its enclosure: a low wall of marble blocks under a
-    coping, a gate to the south, earth inside; the old tree's two twisted stems, gnarled limbs and an open grey-green
-    crown."""
+    coping, earth inside, the gate to the south (sacred_gate); the old tree on a ring of marble round its foot: roots
+    gripping the earth, three stems twisted round each other with burls, nine limbs each forking into twigs, an open
+    crown of grey-green clumps, ripe olives in it, the wool fillets of the pilgrims tied to its lower limbs."""
     g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " enclosure")
     x0, y0, x1, y1 = ENCLOSURE
     h = ENCLOSURE_H - 0.12
     d = 0.4
     mid = (x0 + x1) / 2
+    gl, gr = mid - ENCLOSURE_GATE / 2, mid + ENCLOSURE_GATE / 2
     runs = [(x0, y0, x1 - x0, d, True), (x0, y0 + d, d, y1 - y0 - d, False), (x1 - d, y0 + d, d, y1 - y0 - d, False),
-            (x0 + d, y1 - d, mid - ENCLOSURE_GATE / 2 - x0 - d, d, True), (mid + ENCLOSURE_GATE / 2, y1 - d, x1 - d - mid - ENCLOSURE_GATE / 2, d, True)]
+            (x0 + d, y1 - d, gl - x0 - d, d, True), (gr, y1 - d, x1 - d - gr, d, True)]
     for k, (ax, ay, w, dd, along) in enumerate(runs):
         _ashlar(b, g, ax, ay, w, dd, PAVE, h, (0.2, 0.3), along, block="enclosure %d" % (k + 1))
         b.solid("enclosure coping %d" % (k + 1), t(ax - 0.04), t(ay - 0.04), t(PAVE + h), t(ax + w + 0.04), t(ay + dd + 0.04),
@@ -1714,32 +1727,141 @@ def sacred_olive(b, rng):
         b.cbox(t(ax - 0.04), t(ay - 0.04), t(PAVE + h), t(w + 0.08), t(dd + 0.08), t(0.12), t(0.012), "marble", stage=0.35, tint=0.66)
     b.box(t(x0 + d), t(y0 + d), t(PAVE), t(x1 - x0 - 2 * d), t(y1 - y0 - 2 * d), t(0.03), "soil", stage=0.36, tint=0.45)
     b.solid("enclosure earth", t(x0 + d), t(y0 + d), t(PAVE), t(x1 - d), t(y1 - d), t(PAVE + 0.03))
+    sacred_gate(b, rng)
     ox, oy, H = OLIVE
     z = PAVE + 0.03
-    cz = z + 0.62 * H  # the crown's middle
-    lobes = []
+    KR, KH = 0.95, 0.22  # the marble ring round its foot, earth inside it
+    b.solid("olive ring", t(ox - KR), t(oy - KR), t(z), t(ox + KR), t(oy + KR), t(z + KH))
+    b.lathe(t(ox), t(oy), t(z), [(t(KR), 0), (t(KR), t(KH)), (t(KR - 0.16), t(KH)), (t(KR - 0.16), t(KH - 0.04)), (t(0.0), t(KH - 0.04))],
+            "marble", sides=28 if b.detail else 8, stage=0.37, tint=0.62)
+    b.lathe(t(ox), t(oy), t(z + KH - 0.04), [(t(KR - 0.16), 0), (t(0.0), t(0.03))], "soil", sides=28 if b.detail else 8, stage=0.38,
+            tint=0.4)
+    zg = z + KH - 0.02  # the ground in the ring
+    cz = z + 0.6 * H  # the crown's middle
+    fork = (ox + 0.12, oy - 0.05, cz - 0.75)  # where the stems part into the limbs
+    big = []
     for j in range(9):
         a = 2 * math.pi * j / 9 + g.uniform(-0.25, 0.25)
-        rad = g.uniform(1.1, 1.6) if j % 2 == 0 else g.uniform(0.6, 1.0)
-        lobes.append((ox + rad * math.cos(a), oy + rad * math.sin(a), cz + g.uniform(-0.25, 0.3), g.uniform(0.62, 0.85)))
-    lobes += [(ox + 0.2, oy - 0.1, cz + 0.7, 0.85), (ox - 0.4, oy + 0.3, cz + 0.45, 0.75), (ox + 0.5, oy + 0.5, cz + 0.2, 0.7)]
-    reach = max(math.hypot(lx - ox, ly - oy) + lr for lx, ly, _, lr in lobes) + 0.1
-    b.prop("sacred olive trunk", t(ox - 0.4), t(oy - 0.4), t(z), t(ox + 0.4), t(oy + 0.4), t(cz - 0.5))
-    b.prop("sacred olive crown", t(ox - reach), t(oy - reach), t(cz - 0.5), t(ox + reach), t(oy + reach), t(z + H + 0.2))
+        rad = g.uniform(1.2, 1.7) if j % 2 == 0 else g.uniform(0.7, 1.1)
+        big.append((ox + rad * math.cos(a), oy + rad * math.sin(a), cz + g.uniform(-0.25, 0.3), g.uniform(0.42, 0.55), a))
+    small = []
+    for (lx, ly, lz, lr, a) in big:  # two smaller clumps at the end of each limb's twigs
+        for side in (-1, 0, 1):
+            aa = a + side * g.uniform(0.3, 0.55)
+            rr = math.hypot(lx - ox, ly - oy) + g.uniform(0.25, 0.6)
+            small.append((ox + rr * math.cos(aa), oy + rr * math.sin(aa), lz + g.uniform(-0.2, 0.4), g.uniform(0.26, 0.38), lx, ly, lz))
+    top = [(ox + 0.2, oy - 0.1, cz + 0.8, 0.55), (ox - 0.5, oy + 0.35, cz + 0.6, 0.5), (ox + 0.6, oy + 0.5, cz + 0.4, 0.48), (ox - 0.2, oy - 0.6, cz + 0.55, 0.45)]
+    clumps = [(c[0], c[1], c[2], c[3]) for c in big] + [(c[0], c[1], c[2], c[3]) for c in small] + top
+    reach = max(math.hypot(cx_ - ox, cy_ - oy) + cr for cx_, cy_, _, cr in clumps) + 0.12
+    low = min(cz_ - cr * 0.7 for _, _, cz_, cr in clumps)
+    b.prop("sacred olive trunk", t(ox - 0.5), t(oy - 0.5), t(z + KH), t(ox + 0.5), t(oy + 0.5), t(low - 0.05))
+    b.prop("sacred olive crown", t(ox - reach), t(oy - reach), t(low - 0.05), t(ox + reach), t(oy + reach),
+           t(max(cz_ + cr * 0.7 for _, _, cz_, cr in clumps) + 0.1))
+    fine = b.detail
     with b.making("plant"):
-        for k in range(2 if b.detail else 1):  # two stems twisting round each other
-            ph = k * math.pi
-            pts = [(ox + 0.16 * math.cos(ph + 2.4 * f), oy + 0.16 * math.sin(ph + 2.4 * f), z + (cz - 0.6 - z) * f) for f in [i / 8 for i in range(9)]]
-            b.tube_path(_T(pts), lambda f: t(0.2 - 0.06 * f if b.detail else 0.3 - 0.08 * f), "bark", sides=8 if b.detail else 5,
-                        stage=0.9, tint=0.38 + 0.12 * k)
-        for k, (lx, ly, lz, lr) in enumerate(lobes[:9] if b.detail else lobes[:9:2]):  # the limbs out to the clumps
-            b.tube_path(_T([(ox, oy, cz - 0.6), ((ox + lx) / 2, (oy + ly) / 2, cz - 0.25), (lx, ly, lz - 0.2)]),
-                        lambda f: t(0.09 - 0.04 * f), "bark", sides=6 if b.detail else 4, stage=0.9, tint=0.45)
-        for k, (lx, ly, lz, lr) in enumerate(lobes):
+        if fine:
+            for k in range(6):  # the roots gripping the earth in the ring
+                a = 2 * math.pi * k / 6 + 0.3
+                b.tube_path(_T([(ox + 0.14 * math.cos(a), oy + 0.14 * math.sin(a), zg + 0.35), (ox + 0.38 * math.cos(a), oy + 0.38 * math.sin(a), zg + 0.08),
+                                (ox + 0.62 * math.cos(a + 0.15), oy + 0.62 * math.sin(a + 0.15), zg - 0.02)]), lambda f: t(0.1 - 0.07 * f), "bark",
+                            sides=6, stage=0.9, tint=0.36)
+        for k in range(3 if fine else 1):  # three stems twisted round each other
+            ph = 2 * math.pi * k / 3
+            n = 12 if fine else 4
+            pts = [(ox + (0.17 - 0.05 * f) * math.cos(ph + 3.0 * f) + (fork[0] - ox) * f, oy + (0.17 - 0.05 * f) * math.sin(ph + 3.0 * f) + (fork[1] - oy) * f,
+                    zg - 0.02 + (fork[2] - zg + 0.02) * f) for f in [i / n for i in range(n + 1)]]
+            b.tube_path(_T(pts), (lambda f: t(0.15 - 0.05 * f)) if fine else (lambda f: t(0.3 - 0.1 * f)), "bark",
+                        sides=8 if fine else 5, stage=0.9, tint=0.34 + 0.08 * k)
+        if fine:
+            for k in range(5):  # the burls of an old trunk
+                a = g.uniform(0, 2 * math.pi)
+                zz = zg + g.uniform(0.3, fork[2] - zg - 0.2)
+                f = (zz - zg) / (fork[2] - zg)
+                K.blob(b, (ox + (fork[0] - ox) * f + 0.2 * math.cos(a), oy + (fork[1] - oy) * f + 0.2 * math.sin(a), zz), (1, 0, 0), (0, 0, 1),
+                       (0, 1, 0), lambda u, v, w, r=g.uniform(0.07, 0.11): r, "bark", rings=4, segs=6, stage=0.9, tint=0.3)
+        for k, (lx, ly, lz, lr, a) in enumerate(big if fine else big[::2]):  # the limbs, bent once, up to their clumps
+            mid_ = (fork[0] + (lx - fork[0]) * 0.5 + 0.15 * math.cos(a + 1.2), fork[1] + (ly - fork[1]) * 0.5 + 0.15 * math.sin(a + 1.2),
+                    fork[2] + (lz - fork[2]) * 0.35)
+            b.tube_path(_T([fork, mid_, (lx, ly, lz - 0.25)]), lambda f: t(0.11 - 0.06 * f), "bark", sides=7 if fine else 4, stage=0.9,
+                        tint=0.4)
+        if fine:
+            for (sx, sy, sz, sr, lx, ly, lz) in small:  # the twigs from the limbs' ends to the small clumps
+                b.tube_path(_T([(lx, ly, lz - 0.25), (sx, sy, sz - 0.1)]), lambda f: t(0.04 - 0.02 * f), "bark", sides=5, stage=0.91, tint=0.45)
+        for k, (lx, ly, lz, lr) in enumerate(clumps):  # the crown: grey-green clumps, their tints silver to dark
             ph = g.uniform(0, 6)
             K.blob(b, (lx, ly, lz), (1, 0, 0), (0, 0, 1), (0, 1, 0),
-                   lambda a, e, f, r=lr, ph=ph: r / math.sqrt(a * a + (e / 0.7) ** 2 + f * f) * (1.0 + (0.14 * math.sin(7 * a + ph) * math.cos(5 * f + ph) if b.detail else 0.0)),
-                   "olive_leaves", rings=7 if b.detail else 4, segs=10 if b.detail else 6, stage=0.97, tint=0.4 + 0.06 * (k % 3))
+                   lambda a_, e, f, r=lr, ph=ph: r / math.sqrt(a_ * a_ + (e / 0.7) ** 2 + f * f) * (1.0 + (0.22 * math.sin(7 * a_ + ph) * math.cos(5 * f + ph) if fine else 0.0)),
+                   "olive_leaves", rings=8 if fine else 4, segs=12 if fine else 6, stage=0.97, tint=0.32 + 0.09 * (k % 4))
+    if fine:
+        with b.making("food"):  # ripe olives on the clumps' undersides
+            for k, (lx, ly, lz, lr) in enumerate(clumps):
+                for j in range(3):
+                    a = g.uniform(0, 2 * math.pi)
+                    e = g.uniform(-0.75, -0.2)
+                    rr = lr * 0.96
+                    p_ = (lx + rr * math.sqrt(1 - e * e) * math.cos(a), ly + rr * math.sqrt(1 - e * e) * math.sin(a), lz + rr * 0.7 * e)
+                    K.blob(b, p_, (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda u, v, w: 0.025 * (1.0 + 0.3 * abs(v)), "olive_ripe", rings=3, segs=5,
+                           stage=0.975, tint=0.4 + 0.1 * (j % 2))
+        with b.making("cloth"):  # the pilgrims' wool fillets tied to three lower limbs, hanging down
+            for k, (lx, ly, lz, lr, a) in enumerate(big[1:7:2]):
+                px, py, pz = fork[0] + (lx - fork[0]) * 0.42, fork[1] + (ly - fork[1]) * 0.42, fork[2] + (lz - fork[2]) * 0.3 + 0.05
+                for j, part in enumerate(("scarlet_cloth", "linen")):
+                    off = 0.04 * (j - 0.5)
+                    b.tube_path(_T([(px + off, py, pz), (px + off + 0.03, py + 0.02, pz - 0.25), (px + off - 0.02, py + 0.04, pz - 0.55 - 0.08 * k)]),
+                                t(0.014), part, sides=4, stage=0.976, tint=0.5)
+
+
+def sacred_gate(b, rng):
+    """The enclosure's gate (owner 2026-12-06: "dodaj ozdobną bramkę"): two marble piers ending the south wall (R-022),
+    a beam over them with rosettes, a low pediment on it with a gilt olive wreath and palmettes at its apex and ends,
+    two bronze lattice leaves opened in against the wall."""
+    x0, y0, x1, y1 = ENCLOSURE
+    mid = (x0 + x1) / 2
+    gl, gr = mid - ENCLOSURE_GATE / 2, mid + ENCLOSURE_GATE / 2
+    pw, pd, ph = 0.56, 0.62, GATE_H
+    py = y1 - 0.2 - pd / 2  # the piers centred on the wall
+    piers = ((gl - 0.12, py), (gr + 0.12 - pw, py))
+    for k, (px, pyy) in enumerate(piers):
+        D.wall_end(b, px, pyy, pw, pd, PAVE, ph, finial=None, name="gate pier %d" % (k + 1))
+    xa, xb = piers[0][0] - 0.06, piers[1][0] + pw + 0.06  # the beam
+    ya, yb = py - 0.04, py + pd + 0.04
+    zb = PAVE + ph
+    b.solid("gate beam", t(xa), t(ya), t(zb), t(xb), t(yb), t(zb + 0.32), block="gate")
+    b.cbox(t(xa), t(ya), t(zb), t(xb - xa), t(yb - ya), t(0.32), t(0.012), "marble", stage=0.62, tint=0.64)
+    if b.detail:
+        D.meander(b, xa + 0.08, yb, xb - xa - 0.16, zb + 0.1, along_x=True, outward=1, unit=0.06, part="red_paint", stage=0.63)
+    zp = zb + 0.32  # the pediment: a low marble triangle, its face south
+    rise = 0.46
+    b.solid("gate pediment", t(xa + 0.5), t(ya + 0.06), t(zp), t(xb - 0.5), t(yb - 0.06), t(zp + rise), block="gate")
+    K.plate(b, [(xa, (ya + yb) / 2, zp), (xb, (ya + yb) / 2, zp), ((xa + xb) / 2, (ya + yb) / 2, zp + rise)], (0.0, 1.0, 0.0), yb - ya - 0.12,
+            "marble", stage=0.64, tint=0.66)
+    MO.wreath(b, ((xa + xb) / 2, yb - 0.06, zp + rise * 0.38), (0, 1), 0.13, part="gilt_bronze", leaves=14)
+    for k, (px, pz, sz) in enumerate((((xa + xb) / 2, zp + rise, 0.42), (xa + 0.18, zp, 0.28), (xb - 0.18, zp, 0.28))):
+        b.prop("gate palmette %d" % (k + 1), t(px - sz), t(yb - 0.14), t(pz), t(px + sz), t(yb - 0.02), t(pz + sz + 0.06))
+        D.palmette_plate(b, px, yb - 0.08, pz, sz)
+    fine = b.detail
+    lw, lh = (gr - gl - 0.24) / 2 - 0.1, 1.5  # the leaves, opened in (north) against the wall's inner face
+    for k, (hx, sgn) in enumerate(((piers[0][0] + pw + 0.1, 1), (piers[1][0] - 0.1, -1))):
+        hy = py + 0.06
+        ang = math.radians(80)
+        ex, ey = hx + sgn * lw * math.cos(ang), hy - lw * math.sin(ang)
+        b.prop("gate leaf %d" % (k + 1), t(min(hx, ex) - 0.03), t(ey - 0.03), t(PAVE + 0.04), t(max(hx, ex) + 0.03), t(hy + 0.03),
+               t(PAVE + 0.04 + lh))
+        def at(u, v, hx=hx, hy=hy, sgn=sgn):  # u along the leaf from its hinge, v up
+            return (hx + sgn * u * math.cos(ang), hy - u * math.sin(ang), PAVE + 0.06 + v)
+        frame = [at(0, 0), at(lw, 0), at(lw, lh - 0.04), at(0, lh - 0.04), at(0, 0)]
+        b.tube_path(_T(frame), t(0.025), "bronze", sides=6 if fine else 3, stage=0.7, tint=0.45)
+        if fine:
+            for j in range(1, 5):  # the uprights with finials over the rail
+                u = lw * j / 5
+                b.tube_path(_T([at(u, 0), at(u, lh + 0.08)]), t(0.012), "bronze", sides=4, stage=0.7, tint=0.5)
+                b.lathe(*[t(c) for c in at(u, lh + 0.08)], [(t(0.025), 0), (t(0.0), t(0.07))], "gilt_bronze", sides=6, stage=0.71, tint=0.6)
+            for j in range(4):  # the lattice: diagonals both ways
+                v0 = 0.15 + (lh - 0.4) * j / 3
+                b.tube_path(_T([at(0, v0), at(lw, v0 + 0.25)]), t(0.01), "bronze", sides=4, stage=0.7, tint=0.5)
+                b.tube_path(_T([at(0, v0 + 0.25), at(lw, v0)]), t(0.01), "bronze", sides=4, stage=0.7, tint=0.5)
+        else:
+            b.tube_path(_T([at(lw / 2, 0), at(lw / 2, lh - 0.04)]), t(0.02), "bronze", sides=3, stage=0.7, tint=0.45)
 
 
 @makes("plant")
@@ -1765,7 +1887,9 @@ def build_athena(b, rng, room):
     athena_greens(b, rng)
     x0, y0, x1, y1 = TEMPLE
     gx, gy = ATHENA_GOD
+    mid = (ENCLOSURE[0] + ENCLOSURE[2]) / 2
     scaffolds(b, [((x0 + TX, y0 + AY, x1 + TX, y1 + AY), 5.6), (PORCH, top - PAVE + 0.6),
+                  ((mid - ENCLOSURE_GATE / 2 - 0.2, ENCLOSURE[3] - 0.6, mid + ENCLOSURE_GATE / 2 + 0.2, ENCLOSURE[3] + 0.2), GATE_H + 1.4),
                   ((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + GOD_H + 0.6)])
 
 

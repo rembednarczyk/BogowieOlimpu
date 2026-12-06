@@ -1383,6 +1383,76 @@ def acroteria(b, x, y, w, d, z, rise, overhang, size=0.34, along_x=True):
             palmette(b, (gx + out * 0.02, gy, z + 0.02), False, out, size * 0.6)
 
 
+def palmette_plate(b, x, y, z, size, part="gilt_bronze", stage=0.66):
+    """An acroterion facing south (a gate, a wall's end, R-022): seven lobed leaves fanned from a volute pair, cut from a
+    plate of `part` (gilt bronze), seen from both sides."""
+    import bo_sculpt as K
+    n = 7
+    for i in range(n):
+        a = math.pi * (0.12 + 0.76 * i / (n - 1))
+        reach = size * (1.0 if i == 3 else 0.84 if i in (2, 4) else 0.7 if i in (1, 5) else 0.56)
+        c, s_ = math.cos(a), math.sin(a)
+        wv = 0.11 * size
+        pts = [(x + 0.06 * size * c - wv * 0.4 * s_, y, z + 0.06 * size * s_ + wv * 0.4 * c)]
+        for k in range(1, 6):  # a leaf widening to its round tip
+            f = k / 5
+            wd = wv * math.sin(math.pi * min(f * 0.75 + 0.2, 1.0))
+            pts.append((x + reach * f * c - wd * s_, y, z + reach * f * s_ + wd * c))
+        for k in range(5, 0, -1):
+            f = k / 5
+            wd = wv * math.sin(math.pi * min(f * 0.75 + 0.2, 1.0))
+            pts.append((x + reach * f * c + wd * s_, y, z + reach * f * s_ - wd * c))
+        K.plate(b, pts, (0.0, 1.0, 0.0), 0.025, part, stage=stage, tint=0.5 + 0.04 * (i % 2))
+    for side in (-1, 1):  # the volutes at its foot
+        ring = [(x + side * (0.12 * size + 0.07 * size * math.cos(2 * math.pi * k / 10)), y + 0.01,
+                 z + 0.07 * size + 0.07 * size * math.sin(2 * math.pi * k / 10)) for k in range(11)]
+        b.tube_path([tuple(t(v) for v in p) for p in ring], t(0.018 * size / 0.3), part, sides=5 if b.detail else 3, stage=stage, tint=0.6)
+
+
+def wall_end(b, x, y, w, d, z, h, finial="palmette", name="wall end", part="marble", stage=0.5, tint=0.6):
+    """A free-standing wall never ends bare (R-022, owner 2026-12-06: "niech żaden murek nie kończy się ostro, tylko
+    pięknym zdobieniem"): a pier on its end, (x, y) its north-west corner, w x d, from z to z + h (its cornice's top):
+    a moulded plinth, the shaft, a carved rosette on its south face (near view), a two-step cornice, and on top its
+    finial: "palmette" (a marble acroterion), "pine" (a gilt pine cone on a leaf collar) or "urn" (a marble urn); None
+    when the pier carries a beam (a gate).
+    Returns the finial's top."""
+    import bo_sculpt as K
+    cx, cy = x + w / 2, y + d / 2
+    b.solid(name, t(x - 0.04), t(y - 0.04), t(z), t(x + w + 0.04), t(y + d + 0.04), t(z + h))
+    b.cbox(t(x - 0.04), t(y - 0.04), t(z), t(w + 0.08), t(d + 0.08), t(0.14), t(0.012), part, stage=stage, tint=tint)
+    b.cbox(t(x), t(y), t(z + 0.14), t(w), t(d), t(h - 0.3), t(0.012), part, stage=stage + 0.02, tint=tint - 0.04)
+    b.cbox(t(x - 0.02), t(y - 0.02), t(z + h - 0.16), t(w + 0.04), t(d + 0.04), t(0.08), t(0.01), part, stage=stage + 0.04,
+           tint=tint + 0.04)
+    b.cbox(t(x - 0.04), t(y - 0.04), t(z + h - 0.08), t(w + 0.08), t(d + 0.08), t(0.08), t(0.01), part, stage=stage + 0.05,
+           tint=tint + 0.06)
+    if b.detail:  # a rosette on the south face, under the cornice
+        rz = z + h - 0.16 - min(0.3, (h - 0.46) / 2)
+        K.revolve(b, (cx, y + d, rz), (0.0, 1.0, 0.0), [(0.09, 0.0), (0.07, 0.025), (0.03, 0.035), (0.0, 0.04)], part, sides=10,
+                  stage=stage + 0.03, tint=tint + 0.12)
+    top = z + h
+    if finial is None:  # it carries something (a gate's beam)
+        return top
+    if finial == "palmette":
+        size = 0.42 * min(1.0, w / 0.6)
+        b.prop(name + " finial", t(cx - size), t(cy - 0.08), t(top), t(cx + size), t(cy + 0.08), t(top + size + 0.06))
+        palmette_plate(b, cx, cy, top - 0.01, size, stage=stage + 0.1)
+        return top + size
+    if finial == "pine":
+        s = min(1.0, w / 0.6)
+        b.prop(name + " finial", t(cx - 0.18 * s), t(cy - 0.18 * s), t(top), t(cx + 0.18 * s), t(cy + 0.18 * s), t(top + 0.55 * s))
+        b.lathe(t(cx), t(cy), t(top), [(t(0.14 * s), 0), (t(0.17 * s), t(0.05 * s)), (t(0.1 * s), t(0.08 * s))], "gilt_bronze",
+                sides=16 if b.detail else 6, stage=stage + 0.1, tint=0.5)
+        prof = [(0.1, 0.0), (0.15, 0.08), (0.16, 0.18), (0.13, 0.3), (0.08, 0.4), (0.0, 0.46)]
+        b.lathe(t(cx), t(cy), t(top + 0.07 * s), [(t(r * s), t(hh * s)) for r, hh in prof], "gilt_bronze",
+                sides=24 if b.detail else 6, stage=stage + 0.1, tint=0.62, smooth=2 if b.detail else 0,
+                shape=(lambda a: 1.0 + 0.07 * abs(math.sin(6 * a))) if b.detail else None)
+        return top + 0.53 * s
+    import bo_aesthetics as AE  # the urn
+    s = 0.8 * min(1.0, w / 0.6)
+    AE._urn(b, cx, cy, top, s=s, name=name + " urn")
+    return top + 0.55 * s
+
+
 def palmette(b, p, along_x, side, size, stage=0.9, part="roof_tile"):
     """An antefix or an acroterion: a fan of leaves standing on the eave, faced outwards, seen from both sides."""
     for i in range(7):

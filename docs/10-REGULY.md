@@ -214,3 +214,13 @@ Reguły destylujemy ze źródeł (`09-ZRODLA.md`) i z decyzji autora. Reguła "o
 - Kontrola: `core/tests/test_blessings.cpp` („The groves and the ore lie inside the sanctuary”, „A turned sanctuary turns its special tiles”).
 - Wpływ na: `data/gods_rules.json` `sanctuary_special_tiles`, `core/src/blessings.cpp`, `core/src/city.cpp` (rozbiórka), `tools/blender/bo_sanctuary.py` (`SPECIAL`, posadzka bez tych pól), `docs/STYL-BUDOWLI.md` rozdz. 78.
 - Historia: 2026-12-05 utworzona
+
+### R-022 [OPRAWA] Murek nie kończy się ostro
+- Status: obowiązuje
+- Źródło: decyzja właściciela 2026-12-06 („Z tego suchości reguła do gry: niech żaden murek nie kończy się ostro, tylko pięknym zdobieniem”, odczytane jako „zrób z tego regułę”, przy bramie świętej oliwki Ateny).
+- Treść: Każdy wolnostojący murek (ogrodzenie, mur z wotami, mur źródła, parapet, murek zagrody) kończy każdy wolny koniec zdobieniem: filarem z cokołem, gzymsem i rozetą, zwieńczonym palmetą, szyszką albo urną; przy przejściu filary niosą belkę bramy albo stoją po obu stronach z własnym zwieńczeniem. Koniec murka schodzący do ściany budynku, do wieży albo do drugiego murka (narożnik) nie jest wolny. Mury obronne z wieżami i blankami (rozdz. 69) mają własne zakończenia.
+- Uzasadnienie: ostro ucięty koniec ciosów wygląda na niedokończony; zakończenie zdobieniem to wzór greckich ogrodzeń, bram i ant.
+- Przewodnik: `docs/STYL-BUDOWLI.md` rozdz. 3 pkt 13c; funkcja `bo_detail.wall_end` (filar ze zwieńczeniem `palmette`, `pine`, `urn` albo bez, gdy niesie belkę), `bo_detail.palmette_plate`; w sanktuariach `bo_sanctuary._wall_ends`.
+- Kontrola: przegląd oczami (lista z rozdz. 3), modele sprzed reguły w `docs/BACKLOG.md`.
+- Wpływ na: `tools/blender/bo_detail.py`, `bo_sanctuary.py`, modele z murkami (`bo_corral.py`, `bo_podium.py` i inne z listy w BACKLOG).
+- Historia: 2026-12-06 utworzona
