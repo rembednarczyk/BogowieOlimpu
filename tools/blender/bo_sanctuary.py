@@ -3024,29 +3024,34 @@ def torchbearers(b, rng):
         _fire(b, hx, hy + 0.02, zf - 0.03, 0.07, 0.06, (0.25, 0.42), 6, "torchbearer %d" % k)
 
 
-@makes("water", "fire")
+@makes("water")
 def styx_and_cave(b, rng):
     """In the west of the forecourt the Styx: a round pool of dark water in a black marble rim, Charon's boat moored
     in it, its pole laid along it, a bronze dish of obols on the rim; behind it in the middle terrace's face the
-    mouth of the Ploutonion: rough blocks round a dark opening, pale vapour breathing out of it."""
+    mouth of the Ploutonion: rough blocks round a dark opening shut by a bronze gate of bars (Hades's gates), gilt
+    knobs on the bars' tops."""
     cx, cy, r = HD_STYX
     rim = PAVE + 0.5
     A.basin(b, "styx", cx, cy, r, PAVE, rim, wall=0.14, part="black_marble", tint=0.5, band=False)
     wz = rim - 0.1
     A.pool_face(b, cx, cy, r - 0.14, wz, n=32 if b.detail else 10)
-    # Charon's boat: a narrow dark hull along x, its stem and stern raised, a pole along it.
-    L, W, H = 3.2, 0.5, 0.42
-    bx, by = cx - 0.1, cy + 0.2
-    spine = [(bx - L / 2 + L * k / 14, by, wz + 0.05 + 0.25 * (abs(k - 7) / 7) ** 3) for k in range(15)]
+    # Charon's boat: the fishing boat's hull (bo_fishery.hull) all in pitch-black planks, her stem and stern posts
+    # raised and curled in, two thwarts, the ferryman's pole laid along her.
+    import bo_fishery as FI
+    L, W, H = 3.2, 0.9, 0.42
+    bx0, bx1, by = cx - 0.1 - L / 2, cx - 0.1 + L / 2, cy + 0.2
+    zk = wz - 0.17
+    zt = zk + H
     m = b.mark()
-    K.loft(b, spine, (0.0, 1.0, 0.0), lambda f: W * max(0.08, math.sin(math.pi * f)) ** 0.7,
-           lambda f: H * 0.5 * (0.5 + 0.5 * math.sin(math.pi * f)), lambda f: 0.0, "pitched_wood", sides=12 if b.detail else 6, stage=0.8,
-           tint=0.4)
-    for e in (-1, 1):  # the raised stem and stern posts
-        b.tube_path(_T([(bx + e * L / 2, by, wz + 0.25), (bx + e * (L / 2 + 0.12), by, wz + 0.75)]), t(0.04), "pitched_wood", sides=5 if b.detail else 3,
-                    stage=0.8, tint=0.4)
-    b.tube_path(_T([(bx - 1.4, by + 0.12, wz + 0.42), (bx + 1.5, by - 0.1, wz + 0.48)]), t(0.025), "wood", sides=5 if b.detail else 3,
-                stage=0.82, tint=0.5)  # the pole
+    FI.hull(b, bx0, bx1, by, zk, W, H, "pitched_wood", tint=0.3, sections=32 if b.detail else 8, around=16 if b.detail else 4)
+    for e, x in ((-1, bx0), (1, bx1)):  # the posts: up from the ends and curled back in
+        b.tube_path(_T([(x - e * 0.12, by, zt + 0.05), (x + e * 0.04, by, zt + 0.25), (x + e * 0.02, by, zt + 0.55),
+                        (x - e * 0.1, by, zt + 0.62)]), t(0.045), "pitched_wood", sides=6 if b.detail else 3, stage=0.8, tint=0.3)
+    if b.detail:
+        for f in (0.36, 0.64):  # the thwarts
+            b.box(t(bx0 + L * f - 0.07), t(by - 0.36), t(zt - 0.1), t(0.14), t(0.72), t(0.035), "pitched_wood", stage=0.82, tint=0.35)
+    b.tube_path(_T([(bx0 + 0.35, by + 0.16, zt - 0.05), (bx1 - 0.3, by - 0.14, zt + 0.0)]), t(0.025), "pitched_wood", sides=5 if b.detail else 3,
+                stage=0.82, tint=0.4)  # the pole
     b.solid_since("charon's boat", m)
     x0, x1 = HD_CAVE
     yf = HD_L1[3]
@@ -3068,14 +3073,24 @@ def styx_and_cave(b, rng):
         sz = g.uniform(0.32, 0.5)
         b.cbox(t(px - sz / 2), t(yf), t(pz - sz / 2), t(sz), t(0.35), t(sz), t(0.04), "stone", stage=0.36, tint=g.uniform(0.3, 0.5))
     b.solid("cave blocks", t(ox - ow / 2 - 0.7), t(yf), t(PAVE), t(ox + ow / 2 + 0.7), t(yf + 0.36), t(PAVE + oh + 0.55))
-    gv = random.Random("cave vapour")
-    for k in range(6 if b.detail else 3):  # the vapour breathing out: soft puffs drifting out, up and apart
-        f = k / 5
-        r = 0.24 + 0.2 * f
-        ph = gv.uniform(0, 6.3)
-        K.blob(b, (ox + 0.5 * f * (1 if k % 2 else -1), yf + 0.3 + 0.7 * f, PAVE + 1.0 + 1.5 * f), (1, 0, 0), (0, 1, 0), (0, 0, 1),
-               lambda u, v, w, r=r, ph=ph: r * (1.0 + 0.18 * math.sin(3 * u + ph) * math.cos(2 * w + ph)), "light_smoke",
-               rings=7 if b.detail else 3, segs=9 if b.detail else 4, stage=0.97, tint=0.6)
+    gy = yf + 0.14  # the gate in the opening: two leaves of bronze bars, three rails, gilt knobs
+    half = ow / 2 - 0.06
+    def arch(x):
+        u = min(1.0, abs(x - ox) / (ow / 2))
+        return PAVE + 0.75 + (oh - 0.75) * math.sqrt(max(0.0, 1 - u * u)) - 0.08
+    nb = 13 if b.detail else 5
+    for k in range(nb):
+        x = ox - half + 2 * half * k / (nb - 1)
+        top = arch(x)
+        b.tube_path(_T([(x, gy, PAVE + 0.02), (x, gy, top)]), t(0.025), "bronze", sides=6 if b.detail else 3, stage=0.38, tint=0.35)
+        if b.detail:
+            K.blob(b, (x, gy, top + 0.03), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.04, "gilt_bronze", rings=3, segs=5, stage=0.39,
+                   tint=0.6)
+    for zr in (0.25, 0.75, 1.15):
+        xs = [x for x in (ox - half + 2 * half * j / 20 for j in range(21)) if arch(x) > PAVE + zr + 0.05]
+        if len(xs) > 1:
+            b.box(t(xs[0] - 0.03), t(gy - 0.03), t(PAVE + zr), t(xs[-1] - xs[0] + 0.06), t(0.06), t(0.06), "bronze", stage=0.38, tint=0.3)
+    b.box(t(ox - 0.03), t(gy - 0.04), t(PAVE + 0.02), t(0.06), t(0.08), t(arch(ox) - PAVE - 0.02), "bronze", stage=0.38, tint=0.25)  # the leaves' meeting
     _ = zc
 
 
@@ -3158,9 +3173,30 @@ def pomegranate_grove(b, rng):
                     tint=ga.uniform(0.3, 0.55))
 
 
+def _horn_spine(mx, cy, zp, n):
+    """The horn of plenty's spine from its tip to its mouth: the mouth on the ground facing west, the body running
+    east low along the platform, then rising and curling up and back over itself to the slender tip (a smooth
+    curve through these points, Catmull-Rom)."""
+    ctrl = [(mx + 2.55, zp + 2.95), (mx + 3.05, zp + 3.35), (mx + 3.7, zp + 3.0), (mx + 3.85, zp + 2.1), (mx + 3.2, zp + 1.35),
+            (mx + 1.7, zp + 1.0), (mx, zp + 1.0)]
+    pts = []
+    m = len(ctrl) - 1
+    for k in range(n):
+        u = k / (n - 1) * m
+        i = min(int(u), m - 1)
+        f = u - i
+        p0, p1, p2, p3 = ctrl[max(i - 1, 0)], ctrl[i], ctrl[i + 1], ctrl[min(i + 2, m)]
+        c = [0.5 * ((2 * p1[j]) + (-p0[j] + p2[j]) * f + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * f * f +
+                    (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * f ** 3) for j in range(2)]
+        pts.append((c[0], cy, c[1]))
+    return pts
+
+
 def horn_of_plenty(b, rng):
-    """In the east of the forecourt Plouton's horn of plenty: on a marble platform a great gilt horn lying curved, its
-    mouth to the west, banded with orichalc rings, pouring out a heap of silver cakes and gold coins."""
+    """In the east of the forecourt Plouton's horn of plenty: on a marble platform a great gilt horn lying on its
+    side, its wide mouth on the ground facing west, its body curling up and back to a slender tip, two orichalc
+    bands winding round it, a rolled rim at the mouth; the mouth brimming with silver, and silver cakes and gold
+    coins pouring out of it in a tongue across the platform."""
     g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " horn")
     x0, y0, x1, y1 = HD_HORN
     zp = PAVE + 0.4
@@ -3168,38 +3204,47 @@ def horn_of_plenty(b, rng):
     b.cbox(t(x0), t(y0), t(PAVE), t(x1 - x0), t(y1 - y0), t(0.4), t(0.015), "marble", stage=0.3, tint=0.6)
     if b.detail:
         D.meander(b, x0 + 0.1, y1 + 0.005, x1 - x0 - 0.2, PAVE + 0.15, along_x=True, outward=1, unit=0.07, part="red_paint", stage=0.32)
-    cy = (y0 + y1) / 2 + 0.3
-    n = 22 if b.detail else 9
-    spine = []
-    for k in range(n):  # from the curled tip in the east to the open mouth in the west
-        f = k / (n - 1)
-        a = math.pi * 1.1 * (1 - f)
-        spine.append((x1 - 0.7 - 4.6 * f + 1.6 * math.cos(a) * (1 - f), cy - 0.3 * f, zp + 1.15 + 2.1 * math.sin(a) * (1 - f) ** 1.3))
+    cy = (y0 + y1) / 2 + 0.2
+    mx = x1 - 4.6  # the mouth's plane
+    R = 1.0  # the mouth's radius
+    n = 34 if b.detail else 12
+    spine = _horn_spine(mx, cy, zp, n)
+    rad = lambda f: 0.05 + (R - 0.05) * f ** 1.5
     m = b.mark()
-    K.loft(b, spine, (0.0, 1.0, 0.0), lambda f: 0.07 + 1.08 * f ** 1.6, lambda f: 0.07 + 1.08 * f ** 1.6, lambda f: 0.0, "gilt_bronze",
-           sides=20 if b.detail else 8, stage=0.8, tint=0.55)
+    K.loft(b, spine, (0.0, 1.0, 0.0), rad, rad, lambda f: 0.0, "gilt_bronze", sides=22 if b.detail else 8, stage=0.8, tint=0.55)
+    K.revolve(b, (mx + 0.02, cy, zp + R), (-1.0, 0.0, 0.0), [(R - 0.02, -0.06), (R + 0.07, -0.02), (R + 0.07, 0.05), (R - 0.02, 0.09)],
+              "gilt_bronze", sides=24 if b.detail else 8, stage=0.81, tint=0.7)  # the rolled rim
+    K.revolve(b, (mx + 0.05, cy, zp + R), (-1.0, 0.0, 0.0), [(R - 0.04, 0.0), (0.8 * R, 0.22), (0.45 * R, 0.36), (0.0, 0.42)], "silver",
+              sides=20 if b.detail else 8, stage=0.84, tint=0.5)  # the silver brimming in the mouth
     if b.detail:
-        for k in (6, 10, 14, 18):  # the orichalc rings
-            f = k / (n - 1)
-            p, q = spine[k], spine[k + 1]
-            K.revolve(b, p, tuple(q[i] - p[i] for i in range(3)), [(0.08 + 1.08 * f ** 1.6, -0.04), (0.12 + 1.08 * f ** 1.6, 0.0),
-                      (0.08 + 1.08 * f ** 1.6, 0.04)], "orichalc", sides=20, stage=0.82, tint=0.6)
-    b.solid_since("horn", m)
-    mx, my, mz = spine[-1]
-    hx0, hx1 = mx - 3.3, mx - 0.25  # the heap poured out west of the mouth
-    b.prop("treasure heap", t(hx0), t(my - 1.3), t(zp), t(hx1), t(my + 1.3), t(zp + 1.0))
-    b.lathe(t((hx0 + hx1) / 2), t(my), t(zp), [(t(1.45), 0), (t(1.05), t(0.3)), (t(0.5), t(0.6)), (t(0.0), t(0.72))], "silver",
-            sides=20 if b.detail else 8, stage=0.85, tint=0.45, smooth=1 if b.detail else 0)
+        fr = K.frames(spine, (0.0, 1.0, 0.0))
+        for band in (0, 1):  # two orichalc bands winding round the body
+            pts = []
+            for k in range(2, n - 1):
+                f = k / (n - 1)
+                tg, d, sd = fr[k]
+                a = 2 * math.pi * 2.5 * f + math.pi * band
+                r = rad(f) + 0.012
+                pts.append(tuple(spine[k][i] + r * (d[i] * math.cos(a) + sd[i] * math.sin(a)) for i in range(3)))
+            b.tube_path(_T(pts), t(0.03), "orichalc", sides=5, stage=0.82, tint=0.6, caps=False)
+    # The tongue of treasure from the mouth across the platform to the west (one solid with the horn).
+    hx0, hx1 = x0 + 0.5, mx - 0.5
+    for k, (hx, r, h) in enumerate(((hx1 - 0.6, 1.15, 0.62), (hx1 - 2.0, 1.0, 0.42), (hx0 + 0.6, 0.8, 0.25))):
+        b.lathe(t(hx), t(cy), t(zp), [(t(r), 0), (t(0.75 * r), t(0.45 * h)), (t(0.4 * r), t(0.85 * h)), (t(0.0), t(h))], "silver",
+                sides=18 if b.detail else 7, stage=0.85, tint=0.42 + 0.05 * k, smooth=1 if b.detail else 0)
     if b.detail:
-        for k in range(70):
-            a, r = g.uniform(0, 2 * math.pi), g.uniform(0.0, 1.3)
-            px, py = (hx0 + hx1) / 2 + r * math.cos(a), my + r * math.sin(a)
-            hz = zp + max(0.0, 0.72 * (1 - r / 1.45)) + 0.01
-            if g.random() < 0.55:
-                b.lathe(t(px), t(py), t(hz), [(t(0.05), 0), (t(0.05), t(0.012)), (t(0.0), t(0.012))], "gilt_bronze", sides=8, stage=0.86,
+        for k in range(110):
+            hx = g.uniform(hx0, hx1)
+            seg = (hx - hx0) / (hx1 - hx0)
+            span = 0.6 + 0.6 * seg
+            py = cy + g.uniform(-span, span)
+            hz = zp + max(0.0, (0.2 + 0.4 * seg) * (1 - abs(py - cy) / (span + 0.3))) + 0.01
+            if g.random() < 0.6:
+                b.lathe(t(hx), t(py), t(hz), [(t(0.05), 0), (t(0.05), t(0.012)), (t(0.0), t(0.012))], "gilt_bronze", sides=8, stage=0.86,
                         tint=g.uniform(0.4, 0.8))
             else:
-                b.cbox(t(px - 0.12), t(py - 0.06), t(hz), t(0.24), t(0.12), t(0.06), t(0.01), "silver", stage=0.86, tint=g.uniform(0.4, 0.8))
+                b.cbox(t(hx - 0.12), t(py - 0.06), t(hz), t(0.24), t(0.12), t(0.06), t(0.01), "silver", stage=0.86, tint=g.uniform(0.4, 0.8))
+    b.solid_since("horn", m)
 
 
 @makes("plant")
