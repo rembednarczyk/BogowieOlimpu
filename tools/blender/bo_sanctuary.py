@@ -520,12 +520,12 @@ def _wall_ends(b, x0, y0, x1, y1, height, finial, name):
         D.wall_end(b, px, y0 - 0.1, w, dd, PAVE, height + 0.3, finial=finial, name="%s end %d" % (name, k + 1))
 
 
-def stoas(b, rng):
+def stoas(b, rng, rects=None):
     """A stoa for travellers either side of the temple: marble walls north, west and east, open to the south on
     three Doric columns under a beam, a tiled roof with its ridge along x, a boarded ceiling; a marble bench along
     the back wall."""
     g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " stoas")
-    for n, (x0, y0, x1, y1) in enumerate(STOAS):
+    for n, (x0, y0, x1, y1) in enumerate(rects or STOAS):
         w, d, th = x1 - x0, y1 - y0, 0.4
         z1 = PAVE + STOA_H
         _ashlar(b, g, x0, y0, w, th, PAVE, STOA_H, (0.2, 0.45), True, block="stoa %d" % n)
@@ -1893,7 +1893,262 @@ def build_athena(b, rng, room):
                   ((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + GOD_H + 0.6)])
 
 
+
+# --- The sanctuary of Atlas (14 x 14 tiles, 28 x 28 m) --------------------------------------------------------------
+# Atlas (common knowledge): the Titan who carries the sky on his shoulders at the western edge of the world, the
+# father of the Hesperides, the nymphs who keep the garden of the golden apples with the serpent coiled round its
+# tree; the kneeling Atlas with the starry globe of the sky in later sculpture; the teacher of the stars. The game
+# (P:22-23, data/gods.json): his sanctuary blesses the stonecutters. The plot: the temple of the Grove moved to the
+# middle (LX east, LY south), a stoa for pilgrims either side of it at the back, the bronze Atlas lifting the starry
+# globe on the great pedestal at the entrance, the walled garden of the Hesperides in the south-west (the four
+# sculptures, marble Hesperides, round the tree of golden apples with the bronze serpent), the stonecutters' votive
+# stack of white and dark marble blocks in the south-east.
+
+LX, LY = 4.0, 3.0
+ATLAS_STOAS = ((0.8, 1.0, 8.0, 7.0), (20.0, 1.0, 27.2, 7.0))
+ATLAS_GOD = (14.0, 20.2)  # the colossus's pedestal's middle
+ATLAS_DIE = (1.1, 1.8)  # its half width, its height
+ATLAS_H = 4.2  # the Titan from his soles
+GLOBE_R = 1.25
+GARDEN = (1.0, 13.4, 10.0, 23.4)  # x0, y0, x1, y1 of its walls
+GARDEN_H = 1.0
+GARDEN_GATE = 2.2
+APPLE_TREE = (5.5, 18.0, 2.8)  # x, y, scale (bo_orchard.tree)
+HESPERIDES = ((2.3, 14.7), (8.7, 14.7), (2.3, 21.3), (8.7, 21.3))
+HESPERID_H = 2.0
+STONES = (18.0, 14.4, 27.0, 22.4)  # the votive stack's platform: x0, y0, x1, y1
+
+
+@D.finishing
+def globe_relief(b, c):
+    """The starry globe in gilt on the pediment's face: a disc with the band of the zodiac across it."""
+    x, y, z = c
+    b.prop("pediment globe", t(x - 0.36), t(y), t(z - 0.36), t(x + 0.36), t(y + 0.1), t(z + 0.36))
+    K.revolve(b, (x, y, z), (0.0, 1.0, 0.0), [(0.0, 0.0), (0.32, 0.0), (0.3, 0.04), (0.0, 0.06)], "gilt_bronze",
+              sides=20 if b.detail else 8, stage=0.9, tint=0.5)
+    if b.detail:  # the zodiac's band, tilted, and the equator
+        for tilt, part in ((0.41, "gilt_bronze"), (0.0, "orichalc")):
+            c_, s_ = 0.29 * math.cos(tilt), 0.29 * math.sin(tilt)
+            b.tube_path(_T([(x - c_, y + 0.065, z - s_), (x + c_, y + 0.065, z + s_)]), t(0.022 if tilt else 0.016), part, sides=5,
+                        stage=0.9, tint=0.65)
+
+
+@makes("food")
+def apples_offering(b, rng, x0, y0, x1, y1, top):
+    """Atlas's: a bronze bowl heaped with golden apples, a censer by it."""
+    px, py = x0 + 0.65, (y0 + y1) / 2
+    b.prop("altar bowl", t(px - 0.22), t(py - 0.22), t(top), t(px + 0.22), t(py + 0.22), t(top + 0.22))
+    b.lathe(t(px), t(py), t(top), [(t(0.06), 0), (t(0.17), t(0.04)), (t(0.21), t(0.1)), (t(0.2), t(0.11))], "bronze",
+            sides=20 if b.detail else 8, stage=0.95, tint=0.5)
+    g = random.Random(b.name.replace("_lod1", "") + " apples")
+    for k in range(9 if b.detail else 3):
+        a, r = 2 * math.pi * k / 7, (0.0 if k == 8 else 0.1)
+        zz = top + (0.12 if k == 8 else 0.06)
+        b.lathe(t(px + r * math.cos(a)), t(py + r * math.sin(a)), t(zz), [(t(0.0), 0), (t(0.045), t(0.02)), (t(0.05), t(0.05)),
+                (t(0.0), t(0.09))], "gilt_bronze", sides=10 if b.detail else 5, stage=0.95, tint=g.uniform(0.45, 0.7))
+    cx = x1 - 0.6
+    b.prop("altar censer", t(cx - 0.13), t(py - 0.13), t(top), t(cx + 0.13), t(py + 0.13), t(top + 0.55))
+    b.lathe(t(cx), t(py), t(top), [(t(0.12), 0), (t(0.1), t(0.03)), (t(0.025), t(0.06)), (t(0.02), t(0.42)), (t(0.05), t(0.44)),
+                                   (t(0.11), t(0.5)), (t(0.1), t(0.55)), (t(0.0), t(0.55))], "bronze",
+            sides=16 if b.detail else 6, stage=0.95, tint=0.45)
+
+
+def _sky_globe(b, cx, cy, cz, r):
+    """The sky as a globe: a ball painted deep blue, gilt stars on it, the equator in orichalc, the band of the
+    zodiac (tilted 24 degrees) and two rings through the poles in gilt bronze."""
+    fine = b.detail
+    for rad, part in ((r - 0.012, "marble"), (r, "blue_paint")):  # the paint on a marble ball
+        K.blob(b, (cx, cy, cz), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w, rad=rad: rad, part, rings=14 if fine else 6,
+               segs=24 if fine else 8, stage=0.94, tint=0.35)
+    n = 48 if fine else 0
+    rr = r * 1.012  # the rings, a little proud of the ball
+
+    def ring(axis_tilt, turn, part, rad, w):
+        pts = []
+        for i in range(n if fine else 12):
+            a = 2 * math.pi * i / (n if fine else 12)
+            px, py, pz = math.cos(a), math.sin(a), 0.0
+            py, pz = py * math.cos(axis_tilt) - pz * math.sin(axis_tilt), py * math.sin(axis_tilt) + pz * math.cos(axis_tilt)
+            px, py = px * math.cos(turn) - py * math.sin(turn), px * math.sin(turn) + py * math.cos(turn)
+            pts.append((cx + rad * px, cy + rad * py, cz + rad * pz))
+        pts.append(pts[0])
+        b.tube_path(_T(pts), t(w), part, sides=6 if fine else 3, stage=0.95, tint=0.6, caps=False)
+    ring(0.0, 0.0, "orichalc", rr, 0.045)  # the equator
+    ring(math.radians(24), 0.4, "gilt_bronze", rr * 1.01, 0.07)  # the zodiac
+    if fine:
+        ring(math.pi / 2, 0.0, "gilt_bronze", rr, 0.03)  # the colures
+        ring(math.pi / 2, math.pi / 2, "gilt_bronze", rr, 0.03)
+        g = random.Random("atlas stars")
+        for k in range(60):  # the stars: small gilt studs
+            u, v = g.uniform(-1.0, 1.0), g.uniform(0, 2 * math.pi)
+            q = math.sqrt(1 - u * u)
+            d = (q * math.cos(v), q * math.sin(v), u)
+            K.revolve(b, (cx + r * d[0], cy + r * d[1], cz + r * d[2]), d, [(0.0, 0.0), (0.035, 0.0), (0.0, 0.02)], "gilt_bronze",
+                      sides=5, stage=0.95, tint=g.uniform(0.5, 0.8))
+
+
+def atlas_colossus(b, rng):
+    """The great Atlas in bronze at the entrance: on a tall pedestal with a wreath in relief, the Titan standing,
+    both arms up with the palms flat over his head, carrying the starry globe of the sky on them."""
+    cx, cy = ATLAS_GOD
+    dw, dh = ATLAS_DIE
+    z = MO.die(b, cx, cy, PAVE, dw, dh)
+    if b.detail:
+        MO.wreath(b, (cx, cy + dw, PAVE + dh * 0.5), (0, 1), 0.28, part="bronze", leaves=20)
+    s = ATLAS_H / 1.7
+    m = b.mark()
+    SC.figure(b, cx, cy, z, ATLAS_H, lift=True, spear=False, tint=0.4)
+    b.solid_since("colossus", m)
+    m = b.mark()
+    _sky_globe(b, cx, cy, z + 1.92 * s + GLOBE_R - 0.06, GLOBE_R)
+    b.solid_since("sky globe", m)
+
+
+def _apple_lobes(name):
+    """The lobes of bo_orchard.tree's crown for a tree of this name (the same draw)."""
+    g = random.Random(name)
+    return [(0.0, 0.0, 0.12, 0.52)] + [(0.4 * math.cos(a), 0.4 * math.sin(a), g.uniform(-0.08, 0.06), 0.4)
+                                       for a in [k * 2 * math.pi / 6 + g.uniform(-0.25, 0.25) for k in range(6)]]
+
+
+@makes("plant", "soil")
+def hesperides_garden(b, rng):
+    """The garden of the Hesperides in the south-west: a low wall of marble blocks under a coping, earth and grass
+    inside, the gate to the south between two piers with gilt palmettes (R-022); the tree of the golden apples in the
+    middle, a bronze serpent coiled up its trunk; the four marble Hesperides round it on low pedestals (the four
+    sculptures, data/gods.json)."""
+    import bo_orchard as OR
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " garden")
+    x0, y0, x1, y1 = GARDEN
+    h = GARDEN_H - 0.12
+    d = 0.4
+    mid = (x0 + x1) / 2
+    gl, gr = mid - GARDEN_GATE / 2, mid + GARDEN_GATE / 2
+    runs = [(x0, y0, x1 - x0, d, True), (x0, y0 + d, d, y1 - y0 - d, False), (x1 - d, y0 + d, d, y1 - y0 - d, False),
+            (x0 + d, y1 - d, gl - x0 - d, d, True), (gr, y1 - d, x1 - d - gr, d, True)]
+    for k, (ax, ay, w, dd, along) in enumerate(runs):
+        _ashlar(b, g, ax, ay, w, dd, PAVE, h, (0.2, 0.3), along, block="garden wall %d" % (k + 1))
+        b.solid("garden coping %d" % (k + 1), t(ax - 0.04), t(ay - 0.04), t(PAVE + h), t(ax + w + 0.04), t(ay + dd + 0.04),
+                t(PAVE + GARDEN_H), block="garden wall %d" % (k + 1))
+        b.cbox(t(ax - 0.04), t(ay - 0.04), t(PAVE + h), t(w + 0.08), t(dd + 0.08), t(0.12), t(0.012), "marble", stage=0.35, tint=0.66)
+    for k, px in enumerate((gl - 0.5, gr - 0.1)):  # R-022: the gate's piers end the south wall
+        D.wall_end(b, px, y1 - d - 0.1, 0.6, d + 0.2, PAVE, GARDEN_H + 0.3, finial="palmette", name="garden pier %d" % (k + 1),
+                   stage=0.36)
+    b.box(t(x0 + d), t(y0 + d), t(PAVE), t(x1 - x0 - 2 * d), t(y1 - y0 - 2 * d), t(0.03), "soil", stage=0.36, tint=0.45)
+    b.solid("garden earth", t(x0 + d), t(y0 + d), t(PAVE), t(x1 - d), t(y1 - d), t(PAVE + 0.03))
+    if b.detail:  # tufts of grass on the earth, clear of the tree and the pedestals
+        for k in range(70):
+            gx, gy = g.uniform(x0 + d + 0.15, x1 - d - 0.15), g.uniform(y0 + d + 0.15, y1 - d - 0.15)
+            if math.hypot(gx - APPLE_TREE[0], gy - APPLE_TREE[1]) < 0.7 or any(abs(gx - hx) < 0.5 and abs(gy - hy) < 0.5
+                                                                               for hx, hy in HESPERIDES):
+                continue
+            for j in range(3):
+                a = g.uniform(0, 2 * math.pi)
+                b.strand((t(gx), t(gy), t(PAVE + 0.03)), (t(gx + 0.05 * math.cos(a)), t(gy + 0.05 * math.sin(a)),
+                         t(PAVE + 0.03 + g.uniform(0.1, 0.2))), t(0.025), "grass", stage=0.4, tint=g.uniform(0.3, 0.7))
+    # The tree: an orange tree's form (bo_orchard.tree) without its fruit, golden apples on its crown instead.
+    ax, ay, sc = APPLE_TREE
+    name = "tree of the golden apples"
+    z0 = PAVE + 0.03
+    OR.tree(b, ax, ay, sc, 0, name=name, fallen=False, z0=z0)
+    crown_z = z0 + 0.82 * sc
+    lobes = _apple_lobes(name)
+    ga = random.Random(name + " apples")
+    for k in range(40 if b.detail else 10):
+        lx, ly, lz, r = ga.choice(lobes[1:])
+        th, el = ga.uniform(0, 2 * math.pi), ga.uniform(-0.7, 0.4)
+        rr = r * sc * (1.0 if b.detail else 1.15)
+        ccx, ccy, ccz = ax + lx * sc, ay + ly * sc, crown_z + lz * sc + rr * 0.85
+        px, py, pz = ccx + rr * math.cos(el) * math.cos(th), ccy + rr * math.cos(el) * math.sin(th), ccz + rr * math.sin(el)
+        if math.hypot(px - ax, py - ay) < 0.25 * sc:
+            continue
+        ar = 0.07
+        b.lathe(t(px), t(py), t(pz - ar), [(t(0.0), 0), (t(ar * 0.8), t(ar * 0.35)), (t(ar), t(ar)), (t(ar * 0.7), t(ar * 1.7)),
+                (t(0.0), t(ar * 1.8))], "gilt_bronze", sides=10 if b.detail else 5, stage=0.97, tint=ga.uniform(0.5, 0.8))
+    if b.detail:  # the serpent coiled up the trunk, its head reaching out to the south
+        tr = 0.09 * sc + 0.06
+        pts = []
+        for i in range(61):
+            f = i / 60
+            a = 2 * math.pi * 2.5 * f
+            pts.append((ax + tr * math.cos(a), ay + tr * math.sin(a), z0 + 0.06 + 1.15 * f))
+        a = 2 * math.pi * 2.5
+        pts += [(ax + (tr + 0.15) * math.cos(a), ay + 0.12, z0 + 1.3), (ax + (tr + 0.25) * math.cos(a), ay + 0.32, z0 + 1.33)]
+        b.tube_path(_T(pts), t(0.055), "bronze", sides=8, stage=0.96, tint=0.4)
+        hx, hy, hz = pts[-1]
+        K.blob(b, (hx, hy + 0.06, hz), (1, 0, 0), (0, 1, 0), (0, 0, 1),
+               lambda u, v, w: 0.08 / math.sqrt((u / 0.8) ** 2 + (v / 1.3) ** 2 + (w / 0.6) ** 2), "bronze", rings=6, segs=8, stage=0.96,
+               tint=0.45)
+    for k, (hx, hy) in enumerate(HESPERIDES):  # the four Hesperides
+        zz = MO.die(b, hx, hy, PAVE + 0.03, 0.3, 0.4, meander=False, body="marble")
+        m = b.mark()
+        SC.figure(b, hx, hy, zz, HESPERID_H, part="marble", robed=True, raised=(k % 2 == 0), spear=False, tint=0.62)
+        b.solid_since("hesperid %d" % (k + 1), m)
+
+
+def votive_stones(b, rng):
+    """The stonecutters' gift in the south-east (Atlas blesses their yards): on a low marble platform a stepped
+    stack of squared blocks, white marble and dark marble in turns, a column drum and a capital roughed out on it."""
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " stones")
+    x0, y0, x1, y1 = STONES
+    zp = PAVE + 0.2
+    b.solid("stones platform", t(x0), t(y0), t(PAVE), t(x1), t(y1), t(zp))
+    b.cbox(t(x0), t(y0), t(PAVE), t(x1 - x0), t(y1 - y0), t(0.2), t(0.015), "marble", stage=0.3, tint=0.6)
+    tiers = ((x0 + 0.5, y0 + 0.5, x1 - 0.5, y1 - 0.5, 0.7), (x0 + 1.4, y0 + 1.3, x1 - 1.4, y1 - 1.3, 0.7),
+             (x0 + 2.3, y0 + 2.1, x1 - 2.3, y1 - 2.1, 0.65), (x0 + 3.2, y0 + 2.9, x1 - 3.2, y1 - 2.9, 0.6))
+    z = zp
+    for i, (a0, b0, a1, b1, hh) in enumerate(tiers):
+        b.solid("stones tier %d" % (i + 1), t(a0), t(b0), t(z), t(a1), t(b1), t(z + hh), block="stones")
+        nx, ny = max(1, round((a1 - a0) / 1.1)), max(1, round((b1 - b0) / 1.0))
+        for ix in range(nx):
+            for iy in range(ny):
+                bx0, bx1 = a0 + (a1 - a0) * ix / nx, a0 + (a1 - a0) * (ix + 1) / nx
+                by0, by1 = b0 + (b1 - b0) * iy / ny, b0 + (b1 - b0) * (iy + 1) / ny
+                dark = (ix + iy + i) % 3 == 0
+                b.cbox(t(bx0 + 0.01), t(by0 + 0.01), t(z), t(bx1 - bx0 - 0.02), t(by1 - by0 - 0.02), t(hh), t(0.02),
+                       "black_marble" if dark else "marble", stage=0.4 + 0.1 * i, tint=g.uniform(0.45, 0.7))
+        z += hh
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    sd = 20 if b.detail else 8
+    b.prop("stones drum", t(cx - 0.5), t(cy - 0.5), t(z), t(cx + 0.5), t(cy + 0.5), t(z + 1.2))  # a drum and a capital on top
+    b.lathe(t(cx), t(cy), t(z), [(t(0.42), 0), (t(0.42), t(0.7)), (t(0.0), t(0.7))], "marble", sides=sd, stage=0.75, tint=0.64,
+            shape=(lambda a: 1.0 + 0.03 * math.cos(20 * a)) if b.detail else None)
+    b.lathe(t(cx), t(cy), t(z + 0.7), [(t(0.36), 0), (t(0.48), t(0.22)), (t(0.0), t(0.22))], "marble", sides=sd, stage=0.78, tint=0.68)
+    b.cbox(t(cx - 0.5), t(cy - 0.5), t(z + 0.92), t(1.0), t(1.0), t(0.2), t(0.01), "marble", stage=0.8, tint=0.66)
+
+
+@makes("plant", "soil")
+def atlas_greens(b, rng):
+    """Urns of flowers by the steps, a row of cypresses along the front, two pots by the way in."""
+    for px in (MAENADS[0] + LX, MAENADS[1] + LX):
+        zz = MO.die(b, px, MAENAD_Y + LY, PAVE, 0.32, 0.6, meander=b.detail)
+        AE._urn(b, px, MAENAD_Y + LY, zz, s=1.1, flowers="flower_yellow", rng=rng, name="urn %.1f" % px)
+    crng = random.Random(43)
+    for x in (1.2, 4.4, 7.6, 20.4, 23.6, 26.8):  # a row along the front either side of the way in
+        P.cypress(b, crng, x, 26.6, z=PAVE, h=3.6 + crng.uniform(-0.2, 0.3))
+    for px in (11.4, 16.6):
+        D.potted_plant(b, px, 25.0, scale=0.8, rng=rng, z=PAVE, name="pot %.1f" % px, bloom=None)
+
+
+def build_atlas(b, rng, room):
+    b.wonk = 0.16  # 14 tiles wide
+    paving(b, 28.0, 28.0, rng)
+    stoas(b, rng, ATLAS_STOAS)
+    krepis(b, rng, dx=LX, dy=LY)
+    temple(b, rng, room, lambda bb, c: globe_relief(bb, c), dx=LX, dy=LY)
+    altar(b, rng, dx=LX, dy=LY, offering=apples_offering, ivy=False)
+    atlas_colossus(b, rng)
+    hesperides_garden(b, rng)
+    votive_stones(b, rng)
+    atlas_greens(b, rng)
+    x0, y0, x1, y1 = TEMPLE
+    gx, gy = ATLAS_GOD
+    mid = (GARDEN[0] + GARDEN[2]) / 2
+    scaffolds(b, [((x0 + LX, y0 + LY, x1 + LX, y1 + LY), 5.6)] + [(r_, STOA_H + 1.2) for r_ in ATLAS_STOAS] +
+              [((mid - GARDEN_GATE / 2 - 0.7, GARDEN[3] - 0.7, mid + GARDEN_GATE / 2 + 0.7, GARDEN[3] + 0.2), GARDEN_H + 1.4),
+               ((gx - 1.2, gy - 1.2, gx + 1.2, gy + 1.2), ATLAS_DIE[1] + ATLAS_H * 1.13 + 2 * GLOBE_R + 0.4)])
+
 BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes, "sanctuary_aphrodite": build_aphrodite, "sanctuary_ares": build_ares,
          "sanctuary_hephaestus": build_hephaestus,
          "sanctuary_artemis": build_artemis, "sanctuary_apollo": build_apollo,
-         "sanctuary_athena": build_athena}
+         "sanctuary_athena": build_athena, "sanctuary_atlas": build_atlas}
