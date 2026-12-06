@@ -49,6 +49,13 @@ Priorytet = ważność × zasięg / koszt. S1 zawsze pierwsze.
 
 ## Naprawione
 
+### B-044 [S3] Ziemia za murkiem w sanktuariach przykryta płytami posadzki
+- Status: naprawione (2026-12-06, znalezione przy sanktuarium Hery)
+- Miejsce i liczba wystąpień: `tools/blender/bo_sanctuary.py`, `paving`: płyty leżą do `PAVE`, ziemia ogrodzona murem 3 cm nad nimi, a ręczne wybrzuszenie (`b.wonk` 0,12-0,16) unosi wierzchołki płyt ponad ziemię. Trzy modele: zagroda krów Hery, ogród Hesperyd (Atlas), ogrodzenie świętej oliwki (Atena). Na renderze ziemia wyglądała jak marmurowa posadzka z kępkami trawy.
+- Dowód: render z góry wnętrza zagrody Hery (siatka płyt 1 m zamiast brązowej ziemi); po poprawce ta sama ramka brązowa.
+- Test "co dziś pada": `tools/blender/test_checks.py`, `slabs_in`: posadzka 8 × 8 m z obszarem bez płyt 2-6 m; bez parametru `bare` na tym obszarze są ściany płyt nad łożem zaprawy, z `bare` zero.
+- Przyczyna: ziemia cieńsza niż wybrzuszenie płyt, warstwy położone jedna na drugiej. Poprawka: `paving(..., bare=(prostokąt,))` pomija płyty pod ziemią, ziemia od `PAVE - 0.02` (łoże zaprawy), 5 cm.
+
 ### B-041 [S2] Zagroda bydła i bydło budowane modułem kolegium po dodaniu kolegium
 - Status: naprawione (2026-12-03, znalezione przy następnym budynku po kolegium)
 - Miejsce i liczba wystąpień: `tools/blender/models.py`, alias `_CO` nadany dwa razy: `import bo_corral as _CO` i `import bo_college as _CO`. Funkcje `corral` i `cattle` oraz lista budynków z ruiną (`corral_<historia>`) czytały `_CO` dopiero przy eksporcie, czyli już moduł kolegium: następny eksport zagrody zbudowałby kolegium, eksport bydła by padł, a historie zagrody straciłyby ruiny. Pliki w `game/models` są nietknięte (od kolegium nikt nie eksportował zagrody; eksport po poprawce daje te same bajty `corral_hera`, `corral_hera_lod1`, `cattle_bull`).

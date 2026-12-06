@@ -406,5 +406,28 @@ def unfinished_goods():
 
 if unfinished_goods():
     failures.append("goods or a story not under finishing: %s" % unfinished_goods())
+
+
+def slabs_in(bare):
+    """B-044: paving slabs over the walled earth (the slabs' hand-made unevenness showed them through it). The faces
+    of a sanctuary's paving above its mortar bed with their middle in the patch (2-6 m of an 8 m plot)."""
+    import random
+    import bo_sanctuary as SA
+    A.reset()
+    b = A.Builder("sp_bare", 4, 4)
+    b.wonk = 0.12
+    SA.paving(b, 8.0, 8.0, random.Random(1), bare=bare)
+    n = 0
+    for f in b.bm.faces:
+        c = f.calc_center_median()
+        if 2.2 * M < c.x < 5.8 * M and 2.2 * M < -c.y < 5.8 * M and c.z > (SA.PAVE - 0.019) * M:
+            n += 1
+    return n
+
+
+if slabs_in(()) == 0:
+    failures.append("B-044: the paving lays no slabs where it should (the test sees none)")
+if slabs_in(((2.0, 2.0, 6.0, 6.0),)):
+    failures.append("B-044: slabs under a walled patch of earth: %d faces" % slabs_in(((2.0, 2.0, 6.0, 6.0),)))
 print("\n".join(failures) or "test_checks: all passed")
 sys.exit(1 if failures else 0)

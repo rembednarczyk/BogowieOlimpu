@@ -875,3 +875,7 @@ Właściciel: „Decyzje: 1.ok ; 2.ok”. 1: mur obronny (`wall_end_*`, `wall_po
 ### 2026-12-06: Ogród Demeter
 
 Właściciel: „Robimy Demeter i dodajemy atlasa”. Ogród Demeter (18 × 12, następny według wielkości): kolos z pochodnią i kłosami, 10 dziewcząt z koszami pierwocin wzdłuż drogi (10 rzeźb z `data/gods.json`), święte pole pszenicy od zachodu, klepisko z kopcem ziarna od wschodu, dwa portyki; STYL-BUDOWLI rozdz. 78 pkt 18. Sanktuaria Atlasa i Demeter dodane do tomu 2 katalogu modeli.
+
+### 2026-12-06: Sanktuarium Hery
+
+Właściciel: „Ok robimy według rekomendacji” (następne według wielkości: Hera, 20 × 12). Sześć rzeźb z `data/gods.json` to malowane marmurowe pawie wzdłuż drogi do kolosa. Od zachodu krosno peplosu, od wschodu zagroda świętych krów (Hera uświęca zagrody bydła, `data/buildings.json`). Przednie narożniki wolne na dwa gaje pomarańczy według planu pól specjalnych (STYL-BUDOWLI rozdz. 78 pkt 14). Przy okazji B-044 (ziemia za murkiem przykryta płytami posadzki) naprawiony także u Atlasa i Ateny. STYL-BUDOWLI rozdz. 78 pkt 19.

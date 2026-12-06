@@ -80,10 +80,12 @@ def _T(pts):
     return [(t(x), t(y), t(z)) for x, y, z in pts]
 
 
-def paving(b, w, d, rng, holes=()):
+def paving(b, w, d, rng, holes=(), bare=()):
     """The plot paved with marble slabs a metre square in rows; round the axis rhombs of porphyry and rose stone,
     a border of teal slabs along the plot's edge (STYL-BUDOWLI ch. 2, sanctuary floors). The far view: one slab.
-    `holes`: the special tiles (SPECIAL) left unpaved, the ground of the map showing through."""
+    `holes`: the special tiles (SPECIAL) left unpaved, the ground of the map showing through. `bare`: rectangles (x0, y0,
+    x1, y1, m) without slabs, over the bed, for a walled patch of earth (the hand-made unevenness of the slabs, `wonk`,
+    would show them through a thin layer of earth)."""
     holes = set(holes)
     b.solid("paving", 0, 0, 0, t(w), t(d), t(PAVE), block="paving")
     for j in range(round(d / TILE)):  # the bed under the slabs, or the far view's slab, in runs round the holes
@@ -118,6 +120,8 @@ def paving(b, w, d, rng, holes=()):
                 part = "marble"
             tint = g.uniform(0.45, 0.68)
             if (int((i + 0.5) * SLAB // TILE), int((j + 0.5) * SLAB // TILE)) in holes:
+                continue
+            if any(r[0] < (i + 0.5) * SLAB < r[2] and r[1] < (j + 0.5) * SLAB < r[3] for r in bare):
                 continue
             b.cbox(t(i * SLAB + 0.006), t(j * SLAB + 0.006), t(PAVE - 0.02), t(SLAB - 0.012), t(SLAB - 0.012), t(0.02), t(0.005),
                    part, stage=0.05, tint=tint)
@@ -1725,7 +1729,7 @@ def sacred_olive(b, rng):
         b.solid("enclosure coping %d" % (k + 1), t(ax - 0.04), t(ay - 0.04), t(PAVE + h), t(ax + w + 0.04), t(ay + dd + 0.04),
                 t(PAVE + ENCLOSURE_H), block="enclosure %d" % (k + 1))
         b.cbox(t(ax - 0.04), t(ay - 0.04), t(PAVE + h), t(w + 0.08), t(dd + 0.08), t(0.12), t(0.012), "marble", stage=0.35, tint=0.66)
-    b.box(t(x0 + d), t(y0 + d), t(PAVE), t(x1 - x0 - 2 * d), t(y1 - y0 - 2 * d), t(0.03), "soil", stage=0.36, tint=0.45)
+    b.box(t(x0 + d), t(y0 + d), t(PAVE - 0.02), t(x1 - x0 - 2 * d), t(y1 - y0 - 2 * d), t(0.05), "soil", stage=0.36, tint=0.45)
     b.solid("enclosure earth", t(x0 + d), t(y0 + d), t(PAVE), t(x1 - d), t(y1 - d), t(PAVE + 0.03))
     sacred_gate(b, rng)
     ox, oy, H = OLIVE
@@ -1876,7 +1880,7 @@ def athena_greens(b, rng):
 
 def build_athena(b, rng, room):
     b.wonk = 0.16  # 16 tiles wide
-    paving(b, 32.0, 24.0, rng, SPECIAL["sanctuary_athena"])
+    paving(b, 32.0, 24.0, rng, SPECIAL["sanctuary_athena"], bare=(ENCLOSURE,))
     krepis(b, rng, dx=TX, dy=AY)
     temple(b, rng, room, lambda bb, c: owl_relief(bb, c), dx=TX, dy=AY)
     altar(b, rng, dx=TX, dy=AY, offering=libation_offering, ivy=False)
@@ -2034,7 +2038,7 @@ def hesperides_garden(b, rng):
     for k, px in enumerate((gl - 0.5, gr - 0.1)):  # R-022: the gate's piers end the south wall
         D.wall_end(b, px, y1 - d - 0.1, 0.6, d + 0.2, PAVE, GARDEN_H + 0.3, finial="palmette", name="garden pier %d" % (k + 1),
                    stage=0.36)
-    b.box(t(x0 + d), t(y0 + d), t(PAVE), t(x1 - x0 - 2 * d), t(y1 - y0 - 2 * d), t(0.03), "soil", stage=0.36, tint=0.45)
+    b.box(t(x0 + d), t(y0 + d), t(PAVE - 0.02), t(x1 - x0 - 2 * d), t(y1 - y0 - 2 * d), t(0.05), "soil", stage=0.36, tint=0.45)
     b.solid("garden earth", t(x0 + d), t(y0 + d), t(PAVE), t(x1 - d), t(y1 - d), t(PAVE + 0.03))
     if b.detail:  # tufts of grass on the earth, clear of the tree and the pedestals
         for k in range(70):
@@ -2135,7 +2139,7 @@ def atlas_greens(b, rng):
 
 def build_atlas(b, rng, room):
     b.wonk = 0.16  # 14 tiles wide
-    paving(b, 28.0, 28.0, rng)
+    paving(b, 28.0, 28.0, rng, bare=(GARDEN,))
     stoas(b, rng, ATLAS_STOAS)
     krepis(b, rng, dx=LX, dy=LY)
     temple(b, rng, room, lambda bb, c: globe_relief(bb, c), dx=LX, dy=LY)
@@ -2404,7 +2408,349 @@ def build_demeter(b, rng, room):
     scaffolds(b, [((x0 + DMX, y0 + DMY, x1 + DMX, y1 + DMY), 5.6)] + [(r_, STOA_H + 1.2) for r_ in DEM_STOAS] +
               [((gx - 1.1, gy - 1.1, gx + 1.1, gy + 1.1), DEM_DIE[1] + DEM_H * 1.15 + 1.0)])
 
+
+# --- The sanctuary of Hera (20 x 12 tiles, 40 x 24 m) --------------------------------------------------------------
+# Hera (common knowledge): the queen of the gods, Zeus's wife, the goddess of marriage and of women's lives; the
+# peacock whose tail carries the hundred eyes of her watchman, the pomegranate, the lily, the tall crown (polos) and
+# the sceptre; the cows of her herds ("ox-eyed" Hera), the robe (peplos) the women of her city wove for her every
+# fourth year. The game (P:21-22, data/gods.json): her orchard, two groves of orange trees inside the plot (the
+# front corners, R-021, SPECIAL); she blesses the cattle pens and the orange keepers. The plot: the temple of the
+# Grove moved to the middle (HX east, HY south), a stoa either side of it at the back, in the west the loom of the
+# peplos under a roof on four columns, in the east the pen of her sacred cows, the bronze Hera with her sceptre and a
+# pomegranate on the great pedestal at the front, the six sculptures (data/gods.json) painted marble peacocks with
+# their tails spread lining the way to her.
+
+HX, HY = 10.0, 5.0
+HERA_STOAS = ((1.0, 1.0, 10.0, 6.4), (30.0, 1.0, 39.0, 6.4))
+HERA_GOD = (20.0, 19.6)  # the colossus's pedestal's middle
+HERA_DIE = (1.0, 1.6)
+HERA_H = 4.0
+PEACOCKS = tuple((x, y) for y in (16.6, 19.2, 21.8) for x in (15.0, 25.0))
+PEACOCK_S = 1.1
+LOOM_HALL = (2.0, 10.0, 12.0, 17.0)  # the loom's platform: x0, y0, x1, y1
+LOOM_HALL_H = 3.4  # the loom's top over the platform
+HERD_PEN = (27.0, 9.0, 38.0, 19.0)  # x0, y0, x1, y1 of its walls
+HERD_WALL_H = 1.0
+HERD_GATE = 2.4
+
+
+@D.finishing
+def peacock_relief(b, c):
+    """A gilt peacock on the pediment's face: its tail spread in a fan behind it, the eyes on the tail painted."""
+    x, y, z = c
+    b.prop("pediment peacock", t(x - 0.4), t(y), t(z - 0.42), t(x + 0.4), t(y + 0.12), t(z + 0.12))
+    R, cz = 0.38, z - 0.32
+    n = 16 if b.detail else 6
+    pts = [(x + R * math.cos(math.pi * (0.04 + 0.92 * i / n)), y + 0.03, cz + R * math.sin(math.pi * (0.04 + 0.92 * i / n)))
+           for i in range(n + 1)] + [(x, y + 0.03, cz - 0.02)]
+    K.plate(b, pts, (0.0, 1.0, 0.0), 0.02, "gilt_bronze", stage=0.9, tint=0.5)
+    K.blob(b, (x, y + 0.07, cz - 0.02), (1, 0, 0), (0, 1, 0), (0, 0, 1),
+           lambda u, v, w: 1.0 / math.sqrt((u / 0.07) ** 2 + (v / 0.04) ** 2 + (w / 0.09) ** 2), "gilt_bronze",
+           rings=5 if b.detail else 3, segs=8 if b.detail else 4, stage=0.9, tint=0.6)
+    b.tube_path(_T([(x, y + 0.07, cz + 0.05), (x + 0.02, y + 0.08, cz + 0.2)]), t(0.02), "gilt_bronze", sides=5 if b.detail else 3,
+                stage=0.9, tint=0.6)
+    if b.detail:  # the eyes on the tail
+        for r_, k_ in ((0.62, 5), (0.86, 7)):
+            for i in range(k_):
+                a = math.pi * (0.12 + 0.76 * i / (k_ - 1))
+                K.revolve(b, (x + R * r_ * math.cos(a), y + 0.04, cz + R * r_ * math.sin(a)), (0.0, 1.0, 0.0),
+                          [(0.0, 0.0), (0.022, 0.0), (0.0, 0.008)], "blue_paint", sides=6, stage=0.9, tint=0.4)
+
+
+@makes("food", "cloth", "plant")
+def peplos_offering(b, rng, x0, y0, x1, y1, top):
+    """Hera's: a new robe folded on the altar, purple with a saffron border, and a clay bowl of pomegranates."""
+    px, py = x0 + 0.62, (y0 + y1) / 2
+    b.prop("altar peplos", t(px - 0.36), t(py - 0.26), t(top), t(px + 0.36), t(py + 0.26), t(top + 0.18))
+    for k in range(4):  # the folds stacked, each a little smaller
+        w, d = 0.68 - 0.04 * k, 0.48 - 0.03 * k
+        b.cbox(t(px - w / 2), t(py - d / 2), t(top + 0.04 * k), t(w), t(d), t(0.04), t(0.012), "purple_cloth" if k % 2 == 0 else
+               "saffron_cloth", stage=0.95, tint=0.5)
+    cx = x1 - 0.55
+    b.prop("altar bowl", t(cx - 0.2), t(py - 0.2), t(top), t(cx + 0.2), t(py + 0.2), t(top + 0.24))
+    b.lathe(t(cx), t(py), t(top), [(t(0.06), 0), (t(0.15), t(0.04)), (t(0.19), t(0.1)), (t(0.18), t(0.11))], "orange_clay",
+            sides=16 if b.detail else 6, stage=0.95, tint=0.5)
+    for k in range(5 if b.detail else 2):  # pomegranates (the corral's altar: red, a little crown on top)
+        a, r = 2 * math.pi * k / 4, (0.0 if k == 4 else 0.08)
+        zz = top + (0.09 if k == 4 else 0.04)
+        b.lathe(t(cx + r * math.cos(a)), t(py + r * math.sin(a)), t(zz), [(t(0.0), 0), (t(0.05), t(0.03)), (t(0.047), t(0.075)),
+                (t(0.014), t(0.1)), (t(0.0), t(0.105))], "flower_red", sides=10 if b.detail else 5, stage=0.96, tint=0.4)
+
+
+def hera_colossus(b, rng):
+    """The great Hera in bronze at the front: on a tall pedestal with a wreath in relief, in a long robe, a tall
+    gilt crown on her head, her sceptre raised in her right hand (a gilt lotus on its top, a cuckoo on it), a gilt
+    pomegranate held out in her left."""
+    cx, cy = HERA_GOD
+    dw, dh = HERA_DIE
+    z = MO.die(b, cx, cy, PAVE, dw, dh)
+    if b.detail:
+        MO.wreath(b, (cx, cy + dw, PAVE + dh * 0.5), (0, 1), 0.26, part="gilt_bronze", leaves=18)
+    s = HERA_H / 1.7
+    m = b.mark()
+    SC.figure(b, cx, cy, z, HERA_H, robed=True, raised=True, spear=False, tint=0.4)
+    b.lathe(t(cx), t(cy + 0.01 * s), t(z + 1.69 * s), [(t(0.092 * s), 0), (t(0.112 * s), t(0.16 * s)), (t(0.1 * s), t(0.17 * s)),
+            (t(0.0), t(0.17 * s))], "gilt_bronze", sides=18 if b.detail else 6, stage=0.92, tint=0.55)  # the polos
+    hx, hy, hz = cx + 0.33 * s, cy, z + 1.84 * s  # the raised hand: the sceptre through it
+    top = hz + 0.95
+    b.tube_path(_T([(hx, hy + 0.02, hz - 1.3), (hx, hy + 0.02, top)]), t(0.035), "bronze", sides=8 if b.detail else 4, stage=0.92,
+                tint=0.45)
+    b.lathe(t(hx), t(hy + 0.02), t(top), [(t(0.035), 0), (t(0.1), t(0.1)), (t(0.11), t(0.14)), (t(0.0), t(0.12))], "gilt_bronze",
+            sides=12 if b.detail else 5, stage=0.92, tint=0.55)  # the lotus
+    K.blob(b, (hx, hy + 0.02, top + 0.2), (1, 0, 0), (0, 1, 0), (0, 0, 1),  # the cuckoo on it, facing south
+           lambda u, v, w: 1.0 / math.sqrt((u / 0.06) ** 2 + (v / 0.12) ** 2 + (w / 0.07) ** 2), "gilt_bronze",
+           rings=5 if b.detail else 3, segs=8 if b.detail else 4, stage=0.93, tint=0.6)
+    K.blob(b, (hx, hy + 0.12, top + 0.29), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.045, "gilt_bronze",
+           rings=4 if b.detail else 3, segs=6 if b.detail else 4, stage=0.93, tint=0.6)
+    lx, ly, lz = cx - 0.245 * s, cy + 0.05 * s + 0.08, z + 0.9 * s + 0.1  # the left hand held out, the pomegranate on it
+    b.tube_path(_T([(cx - 0.2 * s, cy + 0.02 * s, z + 1.12 * s), (lx, ly, lz)]), t(0.05 * s), "bronze", sides=8 if b.detail else 4,
+                stage=0.92, tint=0.4)
+    b.lathe(t(lx), t(ly + 0.04), t(lz + 0.06), [(t(0.0), 0), (t(0.13), t(0.08)), (t(0.12), t(0.2)), (t(0.04), t(0.26)),
+            (t(0.05), t(0.3)), (t(0.0), t(0.28))], "gilt_bronze", sides=12 if b.detail else 5, stage=0.93, tint=0.6)
+    b.solid_since("colossus", m)
+
+
+def _peacock(b, x, y, z, s, name):
+    """A peacock in painted marble facing south: the body and the neck painted blue, a gilt crest and beak, bronze
+    legs; the tail spread behind it in a fan leaning back, painted green-blue, rows of gilt eyes with black pupils."""
+    m = b.mark()
+    fine = b.detail
+    for d_, part in ((0.0, "marble"), (0.012, "blue_paint")):  # the paint on a marble body
+        K.blob(b, (x, y, z + 0.34 * s), (1, 0, 0), (0, 1, 0), (0, 0, 1),
+               lambda u, v, w, d_=d_: 1.0 / math.sqrt((u / (0.12 * s + d_)) ** 2 + (v / (0.22 * s + d_)) ** 2 +
+                                                      (w / (0.14 * s + d_)) ** 2), part,
+               rings=8 if fine else 4, segs=12 if fine else 5, stage=0.9, tint=0.4)
+        neck = [(x, y + 0.14 * s, z + 0.4 * s), (x, y + 0.2 * s, z + 0.6 * s), (x, y + 0.22 * s, z + 0.7 * s)]
+        b.tube_path(_T(neck), t(0.04 * s + d_), part, sides=8 if fine else 4, stage=0.9, tint=0.4)
+        K.blob(b, (x, y + 0.24 * s, z + 0.73 * s), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w, d_=d_: 0.05 * s + d_, part,
+               rings=5 if fine else 3, segs=7 if fine else 4, stage=0.9, tint=0.4)
+    b.tube_path(_T([(x, y + 0.28 * s, z + 0.73 * s), (x, y + 0.34 * s, z + 0.715 * s)]), t(0.012 * s), "gilt_bronze", sides=4,
+                stage=0.9, tint=0.6)  # the beak
+    if fine:
+        for k in (-1, 0, 1):  # the crest: three gilt plumes
+            tip = (x + 0.035 * k * s, y + 0.22 * s, z + 0.88 * s)
+            b.tube_path(_T([(x, y + 0.24 * s, z + 0.77 * s), tip]), t(0.004 * s), "gilt_bronze", sides=3, stage=0.9, tint=0.6)
+            K.blob(b, tip, (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.014 * s, "gilt_bronze", rings=3, segs=4, stage=0.9,
+                   tint=0.65)
+    for k in (-1, 1):  # the legs
+        b.tube_path(_T([(x + 0.045 * k * s, y + 0.02 * s, z + 0.24 * s), (x + 0.05 * k * s, y + 0.03 * s, z)]), t(0.016 * s), "bronze",
+                    sides=5 if fine else 3, stage=0.9, tint=0.45)
+    lean = math.radians(15)
+    ex, ez = (1.0, 0.0, 0.0), (0.0, -math.sin(lean), math.cos(lean))
+    nrm = (0.0, math.cos(lean), math.sin(lean))
+    C = (x, y - 0.18 * s, z + 0.36 * s)
+    R = 0.95 * s
+    n = 22 if fine else 7
+
+    def at(r, a, off=0.0):
+        return tuple(C[i] + r * math.cos(a) * ex[i] + r * math.sin(a) * ez[i] + off * nrm[i] for i in range(3))
+    fan = [at(R * (1.0 if not fine or i % 2 == 0 else 0.96), math.pi * (0.03 + 0.94 * i / n)) for i in range(n + 1)]
+    fan.append(at(0.02, -math.pi / 2))
+    K.plate(b, fan, nrm, 0.03, "teal_stone", stage=0.9, tint=0.45)
+    if fine:  # the eyes: gilt rings, black pupils, in three rows
+        for rr, k_ in ((0.5, 5), (0.72, 7), (0.9, 9)):
+            for i in range(k_):
+                a = math.pi * (0.1 + 0.8 * i / (k_ - 1))
+                K.revolve(b, at(R * rr, a, 0.015), nrm, [(0.0, 0.0), (0.055 * s, 0.0), (0.0, 0.008)], "gilt_bronze", sides=8,
+                          stage=0.91, tint=0.55)
+                K.revolve(b, at(R * rr, a, 0.019), nrm, [(0.0, 0.0), (0.024 * s, 0.0), (0.0, 0.006)], "black_paint", sides=6,
+                          stage=0.91, tint=0.4)
+    b.solid_since(name, m)
+
+
+def peacocks(b, rng):
+    """The six sculptures (data/gods.json `sculptures`): peacocks of painted marble on pedestals lining the way to the
+    goddess, three either side, their tails spread."""
+    for k, (x, y) in enumerate(PEACOCKS):
+        z = MO.die(b, x, y, PAVE, 0.34, 0.7, meander=b.detail, body="marble")
+        _peacock(b, x, y, z, PEACOCK_S, "peacock %d" % (k + 1))
+
+
+@makes("cloth", "straw", "wool")
+def loom_hall(b, rng):
+    """In the west the loom of the peplos: on a low marble platform, in the open (a roof would hide it from the
+    camera), the great upright loom of two posts leaning back, the cloth beam on top, the robe woven so far (purple,
+    a saffron border, a meander band) hanging from it, the warp below in bunches, each pulled taut by a clay weight,
+    the heddle bar across; by it a stool, a basket of wool, last year's robe folded on a bench."""
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " loom")
+    x0, y0, x1, y1 = LOOM_HALL
+    zp = PAVE + 0.2
+    b.solid("loom platform", t(x0), t(y0), t(PAVE), t(x1), t(y1), t(zp))
+    b.cbox(t(x0), t(y0), t(PAVE), t(x1 - x0), t(y1 - y0), t(0.2), t(0.015), "marble", stage=0.3, tint=0.62)
+    # The loom, facing south, leaning back 10 degrees: two posts, the cloth beam over them.
+    lx0, lx1, ly = x0 + 2.4, x1 - 2.4, (y0 + y1) / 2 - 0.6
+    lean = math.radians(10)
+    up = (0.0, -math.sin(lean), math.cos(lean))
+    nrm = (0.0, math.cos(lean), math.sin(lean))
+    H = 3.0
+    m = b.mark()
+
+    def P(x, h, off=0.0):
+        return (x, ly + h * up[1] + off * nrm[1], zp + h * up[2] + off * nrm[2])
+    for px in (lx0, lx1):
+        b.tube_path(_T([P(px, 0.0, -0.08), P(px, H + 0.15, -0.08)]), t(0.07), "wood", sides=6 if b.detail else 4, stage=0.7, tint=0.45)
+    b.tube_path(_T([P(lx0 - 0.15, H, 0.0), P(lx1 + 0.15, H, 0.0)]), t(0.07), "wood", sides=8 if b.detail else 4, stage=0.72,
+                tint=0.5)  # the cloth beam
+    b.tube_path(_T([P(lx0 - 0.1, 1.15, 0.12), P(lx1 + 0.1, 1.15, 0.12)]), t(0.03), "wood", sides=6 if b.detail else 4, stage=0.72,
+                tint=0.55)  # the heddle bar
+    b.tube_path(_T([P(lx0, 0.85, -0.02), P(lx1, 0.85, -0.02)]), t(0.04), "wood", sides=6 if b.detail else 4, stage=0.72,
+                tint=0.5)  # the shed rod
+    wv = 1.5  # the woven robe from the beam down
+    W = (lx1 - lx0) / 2 - 0.12
+    mid = (lx0 + lx1) / 2
+    c = P(mid, H - 0.07 - wv / 2, 0.06)
+    b.obox(tuple(t(v) for v in c), (t(W), 0.0, 0.0), tuple(t(0.01 * v) for v in nrm), tuple(t(wv / 2 * v) for v in up), "purple_cloth",
+           stage=0.8, tint=0.5)
+    for hb, hh in ((H - 0.07 - wv + 0.08, 0.14), (H - 0.42, 0.08)):  # the saffron bands
+        c = P(mid, hb, 0.075)
+        b.obox(tuple(t(v) for v in c), (t(W), 0.0, 0.0), tuple(t(0.006 * v) for v in nrm), tuple(t(hh / 2 * v) for v in up),
+               "saffron_cloth", stage=0.82, tint=0.55)
+    if b.detail:  # a meander woven in the lower band
+        for i in range(int(2 * W / 0.16)):
+            xx = mid - W + 0.08 + 0.16 * i
+            for (a_, b_) in (((0.0, -0.04), (0.0, 0.04)), ((0.0, 0.04), (0.08, 0.04))):
+                p0 = P(xx + a_[0], H - 0.07 - wv + 0.08 + a_[1], 0.085)
+                p1 = P(xx + b_[0], H - 0.07 - wv + 0.08 + b_[1], 0.085)
+                b.tube_path(_T([p0, p1]), t(0.008), "purple_cloth", sides=3, stage=0.83, tint=0.35)
+    hb = H - 0.07 - wv  # the warp below it, in bunches to the weights
+    nb = 18 if b.detail else 6
+    for i in range(nb):
+        xx = mid - W + 0.06 + (2 * W - 0.12) * i / (nb - 1)
+        wz = 0.42 + 0.06 * (i % 2)
+        if b.detail:
+            for j in (-1, 0, 1):
+                b.tube_path(_T([P(xx + 0.03 * j, hb + 0.02, 0.06), P(xx, wz + 0.1, 0.07)]), t(0.004), "linen", sides=3, stage=0.84,
+                            tint=0.6)
+        else:
+            b.tube_path(_T([P(xx, hb + 0.02, 0.06), P(xx, wz + 0.1, 0.07)]), t(0.01), "linen", sides=3, stage=0.84, tint=0.6)
+        wx, wy, wz_ = P(xx, wz, 0.07)
+        b.lathe(t(wx), t(wy), t(wz_ - 0.02), [(t(0.0), 0), (t(0.055), t(0.0)), (t(0.035), t(0.13)), (t(0.0), t(0.13))], "orange_clay",
+                sides=4, stage=0.85, tint=g.uniform(0.4, 0.6))
+    b.solid_since("loom", m, pad=0.02)
+    sx, sy = mid + 0.3, ly + 1.0  # the weaver's stool and the basket of wool
+    b.prop("loom stool", t(sx - 0.22), t(sy - 0.22), t(zp), t(sx + 0.22), t(sy + 0.22), t(zp + 0.48))
+    b.cbox(t(sx - 0.2), t(sy - 0.2), t(zp + 0.4), t(0.4), t(0.4), t(0.06), t(0.01), "wood", stage=0.86, tint=0.5)
+    for ddx in (-0.16, 0.16):
+        for ddy in (-0.16, 0.16):
+            b.box(t(sx + ddx - 0.025), t(sy + ddy - 0.025), t(zp), t(0.05), t(0.05), t(0.4), "wood", stage=0.86, tint=0.45)
+    kx, ky = lx0 - 0.6, ly + 1.1
+    b.prop("wool basket", t(kx - 0.26), t(ky - 0.26), t(zp), t(kx + 0.26), t(ky + 0.26), t(zp + 0.62))
+    b.lathe(t(kx), t(ky), t(zp), [(t(0.12), 0), (t(0.17), t(0.2)), (t(0.25), t(0.45)), (t(0.23), t(0.45)), (t(0.15), t(0.2)),
+                                  (t(0.0), t(0.2))], "straw", sides=14 if b.detail else 6, stage=0.86, tint=0.5)
+    for j in range(5 if b.detail else 2):  # balls of wool, one purple
+        a = 2 * math.pi * j / 5
+        K.blob(b, (kx + 0.09 * math.cos(a), ky + 0.09 * math.sin(a), zp + 0.48), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.08,
+               "purple_cloth" if j == 0 else "wool", rings=4, segs=6, stage=0.87, tint=0.5)
+    bx0, by = lx1 + 0.4, y0 + 0.9  # last year's robe folded on a marble bench at the back
+    b.solid("loom bench", t(bx0), t(by - 0.25), t(zp), t(bx0 + 1.6), t(by + 0.25), t(zp + 0.45))
+    b.cbox(t(bx0), t(by - 0.25), t(zp + 0.33), t(1.6), t(0.5), t(0.12), t(0.012), "marble", stage=0.65, tint=0.62)
+    for lx_ in (bx0 + 0.1, bx0 + 1.3):
+        b.cbox(t(lx_), t(by - 0.2), t(zp), t(0.2), t(0.4), t(0.33), t(0.01), "marble", stage=0.65, tint=0.55)
+    b.prop("folded robe", t(bx0 + 0.25), t(by - 0.22), t(zp + 0.45), t(bx0 + 1.05), t(by + 0.22), t(zp + 0.62))
+    for k in range(3):
+        b.cbox(t(bx0 + 0.3 + 0.02 * k), t(by - 0.2 + 0.015 * k), t(zp + 0.45 + 0.05 * k), t(0.7 - 0.04 * k), t(0.4 - 0.03 * k), t(0.05),
+               t(0.012), "saffron_cloth" if k == 1 else "purple_cloth", stage=0.88, tint=0.5)
+    cx0 = x0 + 0.5  # a wooden chest for the finished robes at the back, west
+    b.solid("robe chest", t(cx0), t(y0 + 0.5), t(zp), t(cx0 + 1.2), t(y0 + 1.2), t(zp + 0.62))
+    b.cbox(t(cx0), t(y0 + 0.5), t(zp + 0.06), t(1.2), t(0.7), t(0.48), t(0.015), "painted_wood", stage=0.86, tint=0.5)
+    b.cbox(t(cx0 - 0.03), t(y0 + 0.47), t(zp + 0.54), t(1.26), t(0.76), t(0.08), t(0.015), "painted_wood", stage=0.87, tint=0.4)
+    for fx in (cx0 + 0.08, cx0 + 1.02):
+        b.box(t(fx), t(y0 + 0.55), t(zp), t(0.1), t(0.6), t(0.06), "wood", stage=0.86, tint=0.45)
+    k2x, k2y = lx1 - 0.7, ly + 1.3  # a second basket, of spun yarn
+    b.prop("yarn basket", t(k2x - 0.22), t(k2y - 0.22), t(zp), t(k2x + 0.22), t(k2y + 0.22), t(zp + 0.45))
+    b.lathe(t(k2x), t(k2y), t(zp), [(t(0.14), 0), (t(0.2), t(0.3)), (t(0.18), t(0.3)), (t(0.12), t(0.04)), (t(0.0), t(0.04))], "straw",
+            sides=14 if b.detail else 6, stage=0.86, tint=0.45)
+    for j in range(4 if b.detail else 1):
+        a = 2 * math.pi * j / 4
+        K.blob(b, (k2x + 0.07 * math.cos(a), k2y + 0.07 * math.sin(a), zp + 0.3), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.065,
+               "saffron_cloth" if j % 2 else "purple_cloth", rings=4, segs=6, stage=0.87, tint=0.5)
+    with b.making("plant"):
+        for k, (px, py) in enumerate(((x0 + 0.5, y1 - 0.5), (x1 - 0.5, y1 - 0.5), (x1 - 0.5, y0 + 1.6))):  # potted shrubs at the corners
+            D.potted_plant(b, px, py, scale=0.9, rng=g, z=zp, name="loom pot %d" % (k + 1), bloom=None)
+
+
+@makes("plant", "soil", "straw")
+def herd_pen(b, rng):
+    """In the east the pen of the goddess's cows: a low wall of marble blocks under a coping, its gate to the south
+    between two piers with gilt palmettes (R-022); grass on the earth inside, a stone manger of hay along the north
+    wall; three cows and a calf of her herd."""
+    import bo_corral as CR
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " herd")
+    x0, y0, x1, y1 = HERD_PEN
+    h = HERD_WALL_H - 0.12
+    d = 0.4
+    mid = (x0 + x1) / 2
+    gl, gr = mid - HERD_GATE / 2, mid + HERD_GATE / 2
+    runs = [(x0, y0, x1 - x0, d, True), (x0, y0 + d, d, y1 - y0 - d, False), (x1 - d, y0 + d, d, y1 - y0 - d, False),
+            (x0 + d, y1 - d, gl - x0 - d, d, True), (gr, y1 - d, x1 - d - gr, d, True)]
+    for k, (ax, ay, w, dd, along) in enumerate(runs):
+        _ashlar(b, g, ax, ay, w, dd, PAVE, h, (0.2, 0.3), along, block="pen wall %d" % (k + 1))
+        b.solid("pen coping %d" % (k + 1), t(ax - 0.04), t(ay - 0.04), t(PAVE + h), t(ax + w + 0.04), t(ay + dd + 0.04),
+                t(PAVE + HERD_WALL_H), block="pen wall %d" % (k + 1))
+        b.cbox(t(ax - 0.04), t(ay - 0.04), t(PAVE + h), t(w + 0.08), t(dd + 0.08), t(0.12), t(0.012), "marble", stage=0.35, tint=0.66)
+    for k, px in enumerate((gl - 0.5, gr - 0.1)):  # R-022: the gate's piers end the south wall
+        D.wall_end(b, px, y1 - d - 0.1, 0.6, d + 0.2, PAVE, HERD_WALL_H + 0.3, finial="palmette", name="pen pier %d" % (k + 1),
+                   stage=0.36)
+    b.box(t(x0 + d), t(y0 + d), t(PAVE - 0.02), t(x1 - x0 - 2 * d), t(y1 - y0 - 2 * d), t(0.05), "soil", stage=0.36, tint=0.45)
+    b.solid("pen earth", t(x0 + d), t(y0 + d), t(PAVE), t(x1 - d), t(y1 - d), t(PAVE + 0.03))
+    z0 = PAVE + 0.03
+    mx0, mx1, my = x0 + 2.0, x1 - 2.0, y0 + d  # the manger along the north wall
+    b.solid("manger", t(mx0), t(my), t(z0), t(mx1), t(my + 0.6), t(z0 + 0.6))
+    b.cbox(t(mx0), t(my), t(z0), t(mx1 - mx0), t(0.6), t(0.6), t(0.015), "stone", stage=0.4, tint=0.5)
+    b.box(t(mx0 + 0.1), t(my + 0.1), t(z0 + 0.6), t(mx1 - mx0 - 0.2), t(0.4), t(0.08), "hay", stage=0.45, tint=0.55)
+    cows = ((30.5, 12.6, 0.15, "cattle_fawn", "cow"), (34.6, 13.4, math.pi - 0.2, "cattle_fawn", "cow"),
+            (30.8, 16.0, -0.3, "cattle_brown", "cow"), (33.6, 16.4, math.pi + 0.3, "cattle_fawn", "calf"))
+    for k, (cx_, cy_, ang, coat, kind) in enumerate(cows):
+        s_ = 0.5 if kind == "calf" else CR.PEN_SCALE
+        L, Wd = 1.25 * s_ / 0.85, 0.5 * s_ / 0.85
+        ext = (abs(L * math.cos(ang)) + abs(Wd * math.sin(ang)), abs(L * math.sin(ang)) + abs(Wd * math.cos(ang)))
+        b.prop("cow %d" % (k + 1), t(cx_ - ext[0]), t(cy_ - ext[1]), t(z0), t(cx_ + ext[0]), t(cy_ + ext[1]), t(z0 + 1.45 * s_ / 0.85))
+        CR.cattle(b, cx_, cy_, z=z0, ang=ang, s=s_, coat=coat, kind=kind)
+    if b.detail:  # tufts of grass, clear of the cows and the manger
+        for k in range(110):
+            gx, gy = g.uniform(x0 + d + 0.15, x1 - d - 0.15), g.uniform(my + 0.75, y1 - d - 0.15)
+            if any(math.hypot(gx - c_[0], gy - c_[1]) < 1.3 for c_ in cows):
+                continue
+            for j in range(3):
+                a = g.uniform(0, 2 * math.pi)
+                b.strand((t(gx), t(gy), t(z0)), (t(gx + 0.05 * math.cos(a)), t(gy + 0.05 * math.sin(a)), t(z0 + g.uniform(0.1, 0.2))),
+                         t(0.025), "grass", stage=0.4, tint=g.uniform(0.3, 0.7))
+
+
+@makes("plant", "soil")
+def hera_greens(b, rng):
+    """Urns of white lilies by the steps, cypresses at the back between the stoas and the temple and by the groves."""
+    for px in (MAENADS[0] + HX, MAENADS[1] + HX):
+        zz = MO.die(b, px, MAENAD_Y + HY, PAVE, 0.32, 0.6, meander=b.detail)
+        AE._urn(b, px, MAENAD_Y + HY, zz, s=1.1, flowers="flower_white", rng=rng, name="urn %.1f" % px)
+    crng = random.Random(53)
+    for x, y in ((12.4, 1.3), (27.6, 1.3), (8.4, 22.9), (31.6, 22.9)):
+        P.cypress(b, crng, x, y, z=PAVE, h=3.6 + crng.uniform(-0.2, 0.3))
+
+
+def build_hera(b, rng, room):
+    b.wonk = 0.12  # 20 tiles wide
+    paving(b, 40.0, 24.0, rng, SPECIAL["sanctuary_hera"], bare=(HERD_PEN,))
+    stoas(b, rng, HERA_STOAS)
+    krepis(b, rng, dx=HX, dy=HY)
+    temple(b, rng, room, lambda bb, c: peacock_relief(bb, c), dx=HX, dy=HY)
+    altar(b, rng, dx=HX, dy=HY, offering=peplos_offering, ivy=False)
+    hera_colossus(b, rng)
+    peacocks(b, rng)
+    loom_hall(b, rng)
+    herd_pen(b, rng)
+    hera_greens(b, rng)
+    x0, y0, x1, y1 = TEMPLE
+    gx, gy = HERA_GOD
+    mid = (HERD_PEN[0] + HERD_PEN[2]) / 2
+    scaffolds(b, [((x0 + HX, y0 + HY, x1 + HX, y1 + HY), 5.6), (LOOM_HALL, LOOM_HALL_H + 1.4)] +
+              [(r_, STOA_H + 1.2) for r_ in HERA_STOAS] +
+              [((mid - HERD_GATE / 2 - 0.7, HERD_PEN[3] - 0.7, mid + HERD_GATE / 2 + 0.7, HERD_PEN[3] + 0.2), HERD_WALL_H + 1.4),
+               ((gx - 1.1, gy - 1.1, gx + 1.1, gy + 1.1), HERA_DIE[1] + HERA_H * 1.15 + 1.4)])
+
+
 BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes, "sanctuary_aphrodite": build_aphrodite, "sanctuary_ares": build_ares,
          "sanctuary_hephaestus": build_hephaestus,
          "sanctuary_artemis": build_artemis, "sanctuary_apollo": build_apollo,
-         "sanctuary_athena": build_athena, "sanctuary_atlas": build_atlas, "sanctuary_demeter": build_demeter}
+         "sanctuary_athena": build_athena, "sanctuary_atlas": build_atlas, "sanctuary_demeter": build_demeter,
+         "sanctuary_hera": build_hera}

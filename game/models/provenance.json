@@ -9923,6 +9923,43 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, sanktuarium Hefajstosa (13 × 8): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty młot i kleszcze w tympanonie; od zachodu kuźnia boga w portyku z marmurowych ciosów na trzech kolumnach doryckich: palenisko z żarem i płomieniami, miech ze skóry, kowadło na dębowym pniu z młotem i kleszczami, stos brązowych sztab; od wschodu trzy złocone trójnogi na długim cokole; przed stopniami ołtarz z ogniem i sztabą brązu; sześć złotych służebnic na cokołach; przy wejściu brązowy Hefajstos w czapce kowala z uniesionym młotem i kleszczami na wysokim cokole; laury w donicach, cyprysy w przednich narożnikach"
  },
+ "sanctuary_hera.glb": {
+  "building": "sanctuary_hera",
+  "footprint": [
+   20,
+   12
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "sanktuarium Hery (20 × 12): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką, przednie narożniki wolne na dwa gaje pomarańczy bogini; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty paw w tympanonie; po bokach z tyłu dwa portyki; przed stopniami ołtarz ze złożonym purpurowym peplosem i misą granatów, po bokach urny z białymi liliami; od zachodu na marmurowym podeście dach na czterech kolumnach doryckich nad wielkim krosnem z tkanym purpurowym peplosem, glinianymi ciężarkami, stołkiem i koszem wełny; od wschodu zagroda świętych krów Hery w niskim murze z bramą między filarami ze złotymi palmetami, żłób z sianem, trzy krowy i cielę; przy wejściu brązowa Hera w długiej szacie, w złotej koronie, z berłem zakończonym lotosem i kukułką i złotym granatem w dłoni na wysokim cokole; wzdłuż drogi do niej sześć malowanych marmurowych pawi z rozpostartymi ogonami; cyprysy"
+ },
+ "sanctuary_hera_lod1.glb": {
+  "building": "sanctuary_hera",
+  "footprint": [
+   20,
+   12
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "sanktuarium Hery (20 × 12): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką, przednie narożniki wolne na dwa gaje pomarańczy bogini; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty paw w tympanonie; po bokach z tyłu dwa portyki; przed stopniami ołtarz ze złożonym purpurowym peplosem i misą granatów, po bokach urny z białymi liliami; od zachodu na marmurowym podeście dach na czterech kolumnach doryckich nad wielkim krosnem z tkanym purpurowym peplosem, glinianymi ciężarkami, stołkiem i koszem wełny; od wschodu zagroda świętych krów Hery w niskim murze z bramą między filarami ze złotymi palmetami, żłób z sianem, trzy krowy i cielę; przy wejściu brązowa Hera w długiej szacie, w złotej koronie, z berłem zakończonym lotosem i kukułką i złotym granatem w dłoni na wysokim cokole; wzdłuż drogi do niej sześć malowanych marmurowych pawi z rozpostartymi ogonami; cyprysy"
+ },
+ "sanctuary_hera_ruin.glb": {
+  "building": "sanctuary_hera",
+  "ruin": true,
+  "footprint": [
+   20,
+   12
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, sanktuarium Hery (20 × 12): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką, przednie narożniki wolne na dwa gaje pomarańczy bogini; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty paw w tympanonie; po bokach z tyłu dwa portyki; przed stopniami ołtarz ze złożonym purpurowym peplosem i misą granatów, po bokach urny z białymi liliami; od zachodu na marmurowym podeście dach na czterech kolumnach doryckich nad wielkim krosnem z tkanym purpurowym peplosem, glinianymi ciężarkami, stołkiem i koszem wełny; od wschodu zagroda świętych krów Hery w niskim murze z bramą między filarami ze złotymi palmetami, żłób z sianem, trzy krowy i cielę; przy wejściu brązowa Hera w długiej szacie, w złotej koronie, z berłem zakończonym lotosem i kukułką i złotym granatem w dłoni na wysokim cokole; wzdłuż drogi do niej sześć malowanych marmurowych pawi z rozpostartymi ogonami; cyprysy"
+ },
  "sanctuary_hermes.glb": {
   "building": "sanctuary_hermes",
   "footprint": [
