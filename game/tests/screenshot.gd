@@ -715,17 +715,19 @@ func _build_view() -> void:
 		var sanctuary: String = {75: "sanctuary_dionysus", 76: "sanctuary_hermes", 77: "sanctuary_aphrodite", 78: "sanctuary_ares", 79: "sanctuary_hephaestus", 80: "sanctuary_artemis", 81: "sanctuary_apollo", 82: "sanctuary_athena"}[build_view]
 		var step: int = {75: 11, 76: 13, 77: 15, 78: 14, 79: 14, 80: 17, 81: 17, 82: 17}[build_view]
 		var row: int = 14 if build_view == 82 else (12 if build_view in [80, 81] else (10 if build_view in [78, 79] else 8))  # the plot's depth and a gap
+		# the front row's north edge: the back row stays on the far shore (rows 28-57, SHOWCASE_SHIFT) for the deep plots
+		var base: int = {80: 40, 81: 40, 82: 43}.get(build_view, 33)
 		var phases := [node.SANCTUARY_FOUNDATION, 0.45, 0.75, 0.99, 1.0, 1.0]
 		for i in phases.size():
 			var sm := MeshInstance3D.new()
 			sm.mesh = node._model(sanctuary + ("_lod1" if i == 5 else ""))
 			sm.material_override = node._model_material(sanctuary)
-			sm.position = Vector3((i % 3) * step, 0, 33 - (i / 3) * row)
+			sm.position = Vector3((i % 3) * step, 0, base - (i / 3) * row)
 			node.add_child(sm)
 			node._set_look(sm, {"age_days": 40, "type": sanctuary})
 			sm.set_instance_shader_parameter("build", phases[i])
 		if zoom == 0.0:
-			node.cam_target = Vector3({75: 16.0, 76: 19.0, 77: 22.0, 78: 21.0, 79: 21.0, 80: 25.0, 81: 25.0, 82: 25.0}[build_view], 0, 33.0)
+			node.cam_target = Vector3({75: 16.0, 76: 19.0, 77: 22.0, 78: 21.0, 79: 21.0, 80: 25.0, 81: 25.0, 82: 25.0}[build_view], 0, {80: 39.0, 81: 39.0, 82: 42.0}.get(build_view, 33.0))
 			node.cam.size = {75: 26.0, 76: 30.0, 77: 34.0, 78: 36.0, 79: 36.0, 80: 42.0, 81: 42.0, 82: 46.0}[build_view]
 			node._place_camera()
 	elif build_view == 74:  # the Hero's Hall (docs/STYL-BUDOWLI.md ch. 77): the waiting hall and the eight heroes' halls in
