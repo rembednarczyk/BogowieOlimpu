@@ -3040,7 +3040,7 @@ def styx_and_cave(b, rng):
     import bo_fishery as FI
     L, W, H = 3.2, 0.9, 0.42
     bx0, bx1, by = cx - 0.1 - L / 2, cx - 0.1 + L / 2, cy + 0.2
-    zk = wz - 0.17
+    zk = wz + 0.03  # the keel just over the water: the open hull shows no water inside (owner 2026-12-06)
     zt = zk + H
     m = b.mark()
     FI.hull(b, bx0, bx1, by, zk, W, H, "pitched_wood", tint=0.3, sections=32 if b.detail else 8, around=16 if b.detail else 4)
