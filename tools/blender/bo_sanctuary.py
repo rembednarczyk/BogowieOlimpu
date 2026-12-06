@@ -1572,6 +1572,204 @@ def build_apollo(b, rng, room):
                   ((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + GOD_H + 0.6)])
 
 
+# --- the Arbor of Athena (16 x 12, ch. 78 pt 16) -----------------------------------------------------------------------
+# Athena (common knowledge): goddess of wisdom, crafts and the city's defence; the owl, the olive she gave the city,
+# the crested helmet, the spear and the round shield with the gorgon's head; on her hill the porch whose roof is
+# carried by six maidens (caryatids) and the walled enclosure of her sacred olive. The plot (32 x 24 m): the temple of
+# the Grove moved to the middle (TX east, AY south); on the west the maidens' porch on a high podium against a
+# marble back wall; on the east the sacred olive in its low walled enclosure; eight sculptures (data/gods.json
+# `sculptures`): the six maidens and two bronze owls on Doric columns by the steps; the bronze Athena in arms on the
+# great pedestal at the entrance in the south-west. The front corners are the olive grove's (SPECIAL), left bare.
+
+AY = 6.0
+ATHENA_GOD = (GOD[0] + 0.6, GOD[1] + AY + 2.5)
+OWL_COLUMNS = ((MAENADS[0] + TX, MAENAD_Y + AY), (MAENADS[1] + TX, MAENAD_Y + AY))
+PORCH = (1.6, 5.2, 9.4, 9.0)  # the podium: x0, y0, x1, y1
+PORCH_POD = 1.4  # the podium's height over the paving
+PORCH_WALL = 0.5  # the back wall's depth (north)
+MAIDEN_H = 2.2
+MAIDENS_AT = ((2.5, 8.2), (4.6, 8.2), (6.4, 8.2), (8.5, 8.2), (2.5, 6.6), (8.5, 6.6))
+ENCLOSURE = (23.0, 3.6, 29.4, 9.6)  # x0, y0, x1, y1
+ENCLOSURE_H = 1.0
+ENCLOSURE_GATE = 1.6  # the gap in the south wall
+OLIVE = (26.2, 6.4, 4.6)  # x, y, height
+
+
+@D.finishing
+def owl_relief(b, c):
+    """A gilt owl seen from the front on the pediment's face: the body, the round head, two big eyes."""
+    x, y, z = c
+    b.prop("pediment owl", t(x - 0.3), t(y), t(z - 0.42), t(x + 0.3), t(y + 0.12), t(z + 0.4))
+    if not b.detail:
+        b.box(t(x - 0.22), t(y), t(z - 0.38), t(0.44), t(0.06), t(0.74), "gilt_bronze", stage=0.9)
+        return
+    def ell(cx, cz, rx, rz, ry=0.05, part="gilt_bronze", tint=0.55):
+        K.blob(b, (cx, y + ry, cz), (1, 0, 0), (0, 0, 1), (0, 1, 0),
+               lambda u, v, w: 1.0 / math.sqrt((u / rx) ** 2 + (v / rz) ** 2 + (w / ry) ** 2), part, rings=8, segs=12, stage=0.9,
+               tint=tint)
+    ell(x, z - 0.12, 0.2, 0.26)  # the body
+    ell(x, z + 0.2, 0.21, 0.16, tint=0.6)  # the head
+    for side in (-1, 1):
+        ell(x + side * 0.12, z - 0.12, 0.07, 0.2, ry=0.06, tint=0.45)  # the folded wings
+        K.revolve(b, (x + side * 0.085, y + 0.07, z + 0.22), (0.0, 1.0, 0.0), [(0.0, 0.0), (0.07, 0.0), (0.066, 0.025), (0.0, 0.03)],
+                  "gilt_bronze", sides=14, stage=0.9, tint=0.7)  # the eye's disc
+        K.revolve(b, (x + side * 0.085, y + 0.1, z + 0.22), (0.0, 1.0, 0.0), [(0.0, 0.0), (0.028, 0.0), (0.0, 0.012)], "black_marble",
+                  sides=10, stage=0.9, tint=0.5)
+    b.lathe(t(x), t(y + 0.1), t(z + 0.04), [(t(0.025), 0), (t(0.0), t(0.08))], "gilt_bronze", sides=6, stage=0.9)  # the beak
+
+
+def athena_colossus(b, rng):
+    """The great Athena in bronze at the entrance: on a tall pedestal with a wreath in relief, in a long robe, the
+    crested helmet pushed up off her face, the spear raised in her right hand, the round shield on her left arm
+    with the gorgon's gilt head on it."""
+    cx, cy = ATHENA_GOD
+    dw, dh = GOD_DIE
+    z = MO.die(b, cx, cy, PAVE, dw, dh)
+    if b.detail:
+        MO.wreath(b, (cx, cy + dw, PAVE + dh * 0.5), (0, 1), 0.24, part="bronze", leaves=18)
+    s = GOD_H / 1.7
+    m = b.mark()
+    SC.figure(b, cx, cy, z, GOD_H, robed=True, raised=True, spear=True, tint=0.4)
+    _armed(b, cx, cy, z, s, tint=0.4)
+    ax = (-0.5, 0.866, 0.0)  # the shield's axis; the gorgon on its face
+    face = 0.08 * 0.8 * s
+    c = (cx - 0.33 * s + ax[0] * face, cy + 0.12 * s + ax[1] * face, z + 1.0 * s)
+    K.revolve(b, c, ax, [(0.0, 0.0), (0.075 * s, 0.0), (0.07 * s, 0.02 * s), (0.0, 0.03 * s)], "gilt_bronze",
+              sides=14 if b.detail else 6, stage=0.93, tint=0.6)
+    b.solid_since("colossus", m)
+
+
+def owl_columns(b, rng):
+    """Two of the eight sculptures (data/gods.json `sculptures`): bronze owls on Doric columns on pedestals either
+    side of the steps, the votive columns of her hill."""
+    for k, (x, y) in enumerate(OWL_COLUMNS):
+        z = MO.die(b, x, y, PAVE, 0.36, 0.7, meander=b.detail)
+        D.doric_column(b, x, y, z, 2.3, radius=0.19, stage=0.4, group="owl column %d" % (k + 1))
+        m = b.mark()
+        GR.owl(b, x, y, z + 2.3, s=2.4)
+        b.solid_since("owl %d" % (k + 1), m)
+
+
+def maidens_porch(b, rng):
+    """On the west the maidens' porch: a high podium of marble blocks with a moulded top, a marble back wall to the
+    north; six of the eight sculptures (data/gods.json `sculptures`), marble maidens in long robes, four in front and
+    one behind each front corner, each carrying on her head a cushion capital under the architrave; over them the
+    beams and a flat marble roof with a cornice."""
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " porch")
+    x0, y0, x1, y1 = PORCH
+    _ashlar(b, g, x0, y0, x1 - x0, y1 - y0, PAVE, PORCH_POD - 0.14, (0.18, 0.3), True, block="porch podium")
+    zp = PAVE + PORCH_POD
+    b.solid("porch floor", t(x0 - 0.06), t(y0), t(zp - 0.14), t(x1 + 0.06), t(y1 + 0.06), t(zp), block="porch podium")
+    b.cbox(t(x0 - 0.06), t(y0), t(zp - 0.14), t(x1 - x0 + 0.12), t(y1 - y0 + 0.06), t(0.14), t(0.015), "marble", stage=0.32, tint=0.66)
+    s = MAIDEN_H / 1.7
+    zc = zp + 1.755 * s  # the heads' tops, the capitals' feet
+    zb = zc + 0.26  # the capitals' tops, the beams' feet
+    BH = 0.42
+    zr = zb + BH  # the roof slab's foot
+    _ashlar(b, g, x0, y0, x1 - x0, PORCH_WALL, zp, zr - zp, (0.4, 0.55), True, block="porch wall")
+    for k, (x, y) in enumerate(MAIDENS_AT):
+        m = b.mark()
+        SC.figure(b, x, y, zp, MAIDEN_H, part="marble", robed=True, raised=False, spear=False, tint=0.62)
+        b.solid_since("maiden %d" % (k + 1), m)
+        b.solid("maiden capital %d" % (k + 1), t(x - 0.24), t(y - 0.24), t(zc), t(x + 0.24), t(y + 0.24), t(zb))
+        b.lathe(t(x), t(y), t(zc - 0.02), [(t(0.11), 0), (t(0.12), t(0.1)), (t(0.2), t(0.16)), (t(0.0), t(0.16))], "marble",
+                sides=16 if b.detail else 6, stage=0.6, tint=0.6)  # the basket on her head and the cushion
+        b.cbox(t(x - 0.24), t(y - 0.24), t(zb - 0.1), t(0.48), t(0.48), t(0.1), t(0.01), "marble", stage=0.6, tint=0.64)
+    fy = MAIDENS_AT[0][1]  # the front beam and the side beams back to the wall
+    xl, xr = MAIDENS_AT[0][0], MAIDENS_AT[3][0]
+    beams = [(xl - 0.28, fy - 0.26, xr + 0.28, fy + 0.26), (xl - 0.26, y0 + PORCH_WALL, xl + 0.26, fy - 0.26),
+             (xr - 0.26, y0 + PORCH_WALL, xr + 0.26, fy - 0.26)]
+    for k, (a0, b0, a1, b1) in enumerate(beams):
+        b.solid("porch beam %d" % (k + 1), t(a0), t(b0), t(zb), t(a1), t(b1), t(zr), block="porch roof")
+        b.cbox(t(a0), t(b0), t(zb), t(a1 - a0), t(b1 - b0), t(BH), t(0.012), "marble", stage=0.7, tint=0.62)
+    if b.detail:  # the rosettes on the front beam's face
+        for k in range(9):
+            rx = xl - 0.1 + (xr - xl + 0.2) * k / 8
+            K.revolve(b, (rx, fy + 0.26, zb + BH / 2), (0.0, 1.0, 0.0), [(0.06, 0.0), (0.045, 0.02), (0.0, 0.025)], "marble", sides=8,
+                      stage=0.71, tint=0.75)
+    rx0, ry0, rx1, ry1 = x0 + 0.3, y0, x1 - 0.3, fy + 0.4  # the roof slab and its cornice
+    b.solid("porch roof", t(rx0), t(ry0), t(zr), t(rx1), t(ry1), t(zr + 0.3), block="porch roof")
+    b.cbox(t(rx0), t(ry0), t(zr), t(rx1 - rx0), t(ry1 - ry0), t(0.3), t(0.02), "marble", stage=0.8, tint=0.66)
+    if b.detail:
+        D.meander(b, rx0 + 0.1, ry1, rx1 - rx0 - 0.2, zr + 0.08, along_x=True, outward=1, unit=0.07, part="red_paint", stage=0.81)
+    return zr + 0.3
+
+
+@makes("plant", "soil")
+def sacred_olive(b, rng):
+    """On the east the sacred olive the goddess gave the city, in its enclosure: a low wall of marble blocks under a
+    coping, a gate to the south, earth inside; the old tree's two twisted stems, gnarled limbs and an open grey-green
+    crown."""
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " enclosure")
+    x0, y0, x1, y1 = ENCLOSURE
+    h = ENCLOSURE_H - 0.12
+    d = 0.4
+    mid = (x0 + x1) / 2
+    runs = [(x0, y0, x1 - x0, d, True), (x0, y0 + d, d, y1 - y0 - d, False), (x1 - d, y0 + d, d, y1 - y0 - d, False),
+            (x0 + d, y1 - d, mid - ENCLOSURE_GATE / 2 - x0 - d, d, True), (mid + ENCLOSURE_GATE / 2, y1 - d, x1 - d - mid - ENCLOSURE_GATE / 2, d, True)]
+    for k, (ax, ay, w, dd, along) in enumerate(runs):
+        _ashlar(b, g, ax, ay, w, dd, PAVE, h, (0.2, 0.3), along, block="enclosure %d" % (k + 1))
+        b.solid("enclosure coping %d" % (k + 1), t(ax - 0.04), t(ay - 0.04), t(PAVE + h), t(ax + w + 0.04), t(ay + dd + 0.04),
+                t(PAVE + ENCLOSURE_H), block="enclosure %d" % (k + 1))
+        b.cbox(t(ax - 0.04), t(ay - 0.04), t(PAVE + h), t(w + 0.08), t(dd + 0.08), t(0.12), t(0.012), "marble", stage=0.35, tint=0.66)
+    b.box(t(x0 + d), t(y0 + d), t(PAVE), t(x1 - x0 - 2 * d), t(y1 - y0 - 2 * d), t(0.03), "soil", stage=0.36, tint=0.45)
+    b.solid("enclosure earth", t(x0 + d), t(y0 + d), t(PAVE), t(x1 - d), t(y1 - d), t(PAVE + 0.03))
+    ox, oy, H = OLIVE
+    z = PAVE + 0.03
+    cz = z + 0.62 * H  # the crown's middle
+    lobes = []
+    for j in range(9):
+        a = 2 * math.pi * j / 9 + g.uniform(-0.25, 0.25)
+        rad = g.uniform(1.1, 1.6) if j % 2 == 0 else g.uniform(0.6, 1.0)
+        lobes.append((ox + rad * math.cos(a), oy + rad * math.sin(a), cz + g.uniform(-0.25, 0.3), g.uniform(0.62, 0.85)))
+    lobes += [(ox + 0.2, oy - 0.1, cz + 0.7, 0.85), (ox - 0.4, oy + 0.3, cz + 0.45, 0.75), (ox + 0.5, oy + 0.5, cz + 0.2, 0.7)]
+    reach = max(math.hypot(lx - ox, ly - oy) + lr for lx, ly, _, lr in lobes) + 0.1
+    b.prop("sacred olive trunk", t(ox - 0.4), t(oy - 0.4), t(z), t(ox + 0.4), t(oy + 0.4), t(cz - 0.5))
+    b.prop("sacred olive crown", t(ox - reach), t(oy - reach), t(cz - 0.5), t(ox + reach), t(oy + reach), t(z + H + 0.2))
+    with b.making("plant"):
+        for k in range(2 if b.detail else 1):  # two stems twisting round each other
+            ph = k * math.pi
+            pts = [(ox + 0.16 * math.cos(ph + 2.4 * f), oy + 0.16 * math.sin(ph + 2.4 * f), z + (cz - 0.6 - z) * f) for f in [i / 8 for i in range(9)]]
+            b.tube_path(_T(pts), lambda f: t(0.2 - 0.06 * f if b.detail else 0.3 - 0.08 * f), "bark", sides=8 if b.detail else 5,
+                        stage=0.9, tint=0.38 + 0.12 * k)
+        for k, (lx, ly, lz, lr) in enumerate(lobes[:9] if b.detail else lobes[:9:2]):  # the limbs out to the clumps
+            b.tube_path(_T([(ox, oy, cz - 0.6), ((ox + lx) / 2, (oy + ly) / 2, cz - 0.25), (lx, ly, lz - 0.2)]),
+                        lambda f: t(0.09 - 0.04 * f), "bark", sides=6 if b.detail else 4, stage=0.9, tint=0.45)
+        for k, (lx, ly, lz, lr) in enumerate(lobes):
+            ph = g.uniform(0, 6)
+            K.blob(b, (lx, ly, lz), (1, 0, 0), (0, 0, 1), (0, 1, 0),
+                   lambda a, e, f, r=lr, ph=ph: r / math.sqrt(a * a + (e / 0.7) ** 2 + f * f) * (1.0 + (0.14 * math.sin(7 * a + ph) * math.cos(5 * f + ph) if b.detail else 0.0)),
+                   "olive_leaves", rings=7 if b.detail else 4, segs=10 if b.detail else 6, stage=0.97, tint=0.4 + 0.06 * (k % 3))
+
+
+@makes("plant")
+def athena_greens(b, rng):
+    """Olive saplings in pots by the steps, cypresses at the back corners (the front ones are the grove's)."""
+    for px in (5.2 + TX, 14.8 + TX):
+        D.potted_plant(b, px, 10.9 + AY, scale=0.75, rng=rng, z=PAVE, name="pot %.1f" % px, bloom=None)
+    crng = random.Random(41)
+    for x, y in ((0.9, 1.4), (31.1, 1.4)):
+        P.cypress(b, crng, x, y, z=PAVE, h=3.6 + crng.uniform(-0.2, 0.3))
+
+
+def build_athena(b, rng, room):
+    b.wonk = 0.16  # 16 tiles wide
+    paving(b, 32.0, 24.0, rng, SPECIAL["sanctuary_athena"])
+    krepis(b, rng, dx=TX, dy=AY)
+    temple(b, rng, room, lambda bb, c: owl_relief(bb, c), dx=TX, dy=AY)
+    altar(b, rng, dx=TX, dy=AY, offering=libation_offering, ivy=False)
+    athena_colossus(b, rng)
+    owl_columns(b, rng)
+    top = maidens_porch(b, rng)
+    sacred_olive(b, rng)
+    athena_greens(b, rng)
+    x0, y0, x1, y1 = TEMPLE
+    gx, gy = ATHENA_GOD
+    scaffolds(b, [((x0 + TX, y0 + AY, x1 + TX, y1 + AY), 5.6), (PORCH, top - PAVE + 0.6),
+                  ((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + GOD_H + 0.6)])
+
+
 BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes, "sanctuary_aphrodite": build_aphrodite, "sanctuary_ares": build_ares,
          "sanctuary_hephaestus": build_hephaestus,
-         "sanctuary_artemis": build_artemis, "sanctuary_apollo": build_apollo}
+         "sanctuary_artemis": build_artemis, "sanctuary_apollo": build_apollo,
+         "sanctuary_athena": build_athena}

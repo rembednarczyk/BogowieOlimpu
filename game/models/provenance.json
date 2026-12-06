@@ -9738,6 +9738,43 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, sanktuarium Artemidy (16 × 10): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty sierp księżyca w tympanonie; od zachodu święty gaj cyprysów i mirtów w grządce z marmurowym obrzeżem; od wschodu marmurowy mur z trofeami łowów, głowami jeleni i dzików na deskach, cyprysy za nim; ołtarz między dwiema płonącymi pochodniami z brązu; sześć marmurowych łowczyń z brązowymi łukami i kołczanami na cokołach; przy wejściu brązowa Artemida z łukiem, kołczanem i złotym sierpem na czole na wysokim cokole; laury w donicach, cyprysy w przednich narożnikach"
  },
+ "sanctuary_athena.glb": {
+  "building": "sanctuary_athena",
+  "footprint": [
+   16,
+   12
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "sanktuarium Ateny (16 × 12): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką, przednie narożniki wolne na gaj oliwny bogini; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złota sowa w tympanonie; od zachodu portyk dziewcząt: wysoki podest z marmurowych ciosów, tylna ściana, sześć marmurowych dziewcząt w długich szatach niesie na głowach belki i płaski dach z meandrem; od wschodu święta oliwka w niskim ogrodzeniu z ciosów z bramą od południa; przed stopniami ołtarz z czarą do libacji i kadzielnicą, po bokach dwie brązowe sowy na kolumnach doryckich; przy wejściu brązowa Atena w długiej szacie, w hełmie z grzebieniem, z uniesioną włócznią i tarczą ze złotą głową Gorgony na wysokim cokole; oliwki w donicach, cyprysy w tylnych narożnikach"
+ },
+ "sanctuary_athena_lod1.glb": {
+  "building": "sanctuary_athena",
+  "footprint": [
+   16,
+   12
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "sanktuarium Ateny (16 × 12): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką, przednie narożniki wolne na gaj oliwny bogini; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złota sowa w tympanonie; od zachodu portyk dziewcząt: wysoki podest z marmurowych ciosów, tylna ściana, sześć marmurowych dziewcząt w długich szatach niesie na głowach belki i płaski dach z meandrem; od wschodu święta oliwka w niskim ogrodzeniu z ciosów z bramą od południa; przed stopniami ołtarz z czarą do libacji i kadzielnicą, po bokach dwie brązowe sowy na kolumnach doryckich; przy wejściu brązowa Atena w długiej szacie, w hełmie z grzebieniem, z uniesioną włócznią i tarczą ze złotą głową Gorgony na wysokim cokole; oliwki w donicach, cyprysy w tylnych narożnikach"
+ },
+ "sanctuary_athena_ruin.glb": {
+  "building": "sanctuary_athena",
+  "ruin": true,
+  "footprint": [
+   16,
+   12
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, sanktuarium Ateny (16 × 12): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką, przednie narożniki wolne na gaj oliwny bogini; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złota sowa w tympanonie; od zachodu portyk dziewcząt: wysoki podest z marmurowych ciosów, tylna ściana, sześć marmurowych dziewcząt w długich szatach niesie na głowach belki i płaski dach z meandrem; od wschodu święta oliwka w niskim ogrodzeniu z ciosów z bramą od południa; przed stopniami ołtarz z czarą do libacji i kadzielnicą, po bokach dwie brązowe sowy na kolumnach doryckich; przy wejściu brązowa Atena w długiej szacie, w hełmie z grzebieniem, z uniesioną włócznią i tarczą ze złotą głową Gorgony na wysokim cokole; oliwki w donicach, cyprysy w tylnych narożnikach"
+ },
  "sanctuary_dionysus.glb": {
   "building": "sanctuary_dionysus",
   "footprint": [
