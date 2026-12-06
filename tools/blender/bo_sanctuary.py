@@ -3108,22 +3108,26 @@ def asphodel_meadow(b, rng):
     b.box(t(x0 + k), t(y0 + k), t(z - 0.17), t(x1 - x0 - 2 * k), t(y1 - y0 - 2 * k), t(0.25), "soil", stage=0.42, tint=0.4)
     b.solid("meadow earth", t(x0 + k), t(y0 + k), t(z - 0.17), t(x1 - k), t(y1 - k), t(z + 0.08))
     if not b.detail:
-        g = random.Random("asphodel far")  # far off: the white spikes as a few tufts on the earth
-        for n in range(14):
-            K.blob(b, (g.uniform(x0 + 0.8, x1 - 0.8), g.uniform(y0 + 0.8, y1 - 0.8), z + 0.3), (1, 0, 0), (0, 1, 0), (0, 0, 1),
-                   lambda u, v, w: 0.3, "flower_white", rings=3, segs=4, stage=0.95, tint=0.5)
+        g = random.Random("asphodel far")  # far off: the white spikes and the narcissi as tufts on the earth
+        nx, ny = 9, 7  # a jittered grid over the whole bed
+        for i in range(nx):
+            for j in range(ny):
+                px = x0 + 0.6 + (x1 - x0 - 1.2) * (i + 0.5) / nx + g.uniform(-0.2, 0.2)
+                py = y0 + 0.6 + (y1 - y0 - 1.2) * (j + 0.5) / ny + g.uniform(-0.2, 0.2)
+                K.blob(b, (px, py, z + 0.3), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.3,
+                       "flower_yellow" if (i + 2 * j) % 3 == 2 else "flower_white", rings=3, segs=4, stage=0.95, tint=0.5)
         return
     g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " asphodel")
     zg = z + 0.08
-    for n in range(520):
+    for n in range(1500):
         gx, gy = g.uniform(x0 + 0.35, x1 - 0.35), g.uniform(y0 + 0.35, y1 - 0.35)
         roll = g.random()
-        if roll < 0.55:  # grass
+        if roll < 0.3:  # grass
             for j in range(3):
                 a = g.uniform(0, 2 * math.pi)
                 b.strand((t(gx), t(gy), t(zg)), (t(gx + 0.05 * math.cos(a)), t(gy + 0.05 * math.sin(a)), t(zg + g.uniform(0.15, 0.3))),
                          t(0.025), "grass", stage=0.95, tint=g.uniform(0.3, 0.7))
-        elif roll < 0.85:  # an asphodel: a stem, a spike of white stars
+        elif roll < 0.68:  # an asphodel: a stem, a spike of white stars
             h = g.uniform(0.6, 0.95)
             b.strand((t(gx), t(gy), t(zg)), (t(gx), t(gy), t(zg + h)), t(0.014), "grass", stage=0.95, tint=0.45)
             for j in range(4):
