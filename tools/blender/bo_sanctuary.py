@@ -2050,19 +2050,22 @@ def hesperides_garden(b, rng):
     ax, ay, sc = APPLE_TREE
     name = "tree of the golden apples"
     z0 = PAVE + 0.03
-    OR.tree(b, ax, ay, sc, 0, name=name, fallen=False, z0=z0)
+    # The far view's crown (bo_orchard.tree: half the lobes, each 1.15 times) is drawn a little smaller: at this
+    # scale it would stand out of the near one (check_lod_fit).
+    OR.tree(b, ax, ay, sc if b.detail else sc * 0.94, 0, name=name, fallen=False, z0=z0)
     crown_z = z0 + 0.82 * sc
     lobes = _apple_lobes(name)
     ga = random.Random(name + " apples")
-    for k in range(40 if b.detail else 10):
+    for k in range(56 if b.detail else 14):
         lx, ly, lz, r = ga.choice(lobes[1:])
         th, el = ga.uniform(0, 2 * math.pi), ga.uniform(-0.7, 0.4)
         rr = r * sc * (1.0 if b.detail else 1.15)
         ccx, ccy, ccz = ax + lx * sc, ay + ly * sc, crown_z + lz * sc + rr * 0.85
-        px, py, pz = ccx + rr * math.cos(el) * math.cos(th), ccy + rr * math.cos(el) * math.sin(th), ccz + rr * math.sin(el)
+        ro = rr * (1.03 if b.detail else 0.96)  # hanging out of the leaves
+        px, py, pz = ccx + ro * math.cos(el) * math.cos(th), ccy + ro * math.cos(el) * math.sin(th), ccz + ro * math.sin(el)
         if math.hypot(px - ax, py - ay) < 0.25 * sc:
             continue
-        ar = 0.07
+        ar = 0.11
         b.lathe(t(px), t(py), t(pz - ar), [(t(0.0), 0), (t(ar * 0.8), t(ar * 0.35)), (t(ar), t(ar)), (t(ar * 0.7), t(ar * 1.7)),
                 (t(0.0), t(ar * 1.8))], "gilt_bronze", sides=10 if b.detail else 5, stage=0.97, tint=ga.uniform(0.5, 0.8))
     if b.detail:  # the serpent coiled up the trunk, its head reaching out to the south
