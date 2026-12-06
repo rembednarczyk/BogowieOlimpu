@@ -868,3 +868,7 @@ Właściciel: „Tak robimy zakończenia teraz”. Zagroda bydła: tynkowane fil
 
 Właściciel: „Przejrzyj pozostałe modele”, potem „W międzyczasie rób następną świątynię”. Przegląd w czterech grupach (rendery z czterech stron, zbliżenia, kod): wolne końce murków miały lepianka (poziom 3, cztery filary z donicą), zamożne gospodarstwa (filar z donicą przy domu), spichlerz (cztery filary z urną przy bramach), lecznica (filary z donicą przy bramie zamiast słupków i na końcach murków bocznych), kolegium (końce oparcia eksedry, palmeta), eksedra pomnika pamiątkowego (palmeta; oparcie cieńsze, by cokół filara zmieścił się na platformie), przeprawa kamienna (urna) i most Atlantydy (szyszka z orichalku; bryła kolizji mostu podzielona przy końcach). Bez wolnych końców: pozostałe mieszkania, domy elity, agory, stoiska, gospodarstwa i warsztaty, budynki miejskie, ozdoby, sanktuaria Dionizosa, Hermesa, Afrodyty i Hefajstosa. Mur obronny bez zmian (to mur, nie murek; blanki obiegają koniec). Płoty, plecionki i żywopłoty nie podlegają regule. Sanktuarium Atlasa (14 × 14): kolos dźwigający kulę nieba, ogród Hesperyd z czterema Hesperydami (4 rzeźby z `data/gods.json`), wotywny stos kamieniarzy, dwa portyki; STYL-BUDOWLI rozdz. 78 pkt 17.
 
+### 2026-12-06: R-022, decyzje do przeglądu
+
+Właściciel: „Decyzje: 1.ok ; 2.ok”. 1: mur obronny (`wall_end_*`, `wall_post_*`) zostaje bez filara, reguła R-022 dotyczy murków. 2: na murku podwórza lepianki zostają cztery filary, także na końcach 0,25 m od brzegu działki (to wolne końce).
+
