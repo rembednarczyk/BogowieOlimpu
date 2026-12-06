@@ -31,7 +31,8 @@ PERIOD = 8.0
 TIERS = ((0.3, 0.2, 3.7, 2.4, 0.0, 0.18, "stone_cool"), (0.55, 0.2, 3.45, 2.12, 0.18, 0.36, "stone_cool"),
          (0.8, 0.2, 3.2, 1.84, 0.36, 0.54, "marble"))  # x0, y0, x1, y1, z0, z1, part
 TOP = 0.54
-PARAPET = (0.8, 0.2, 3.2, 0.38, 1.22)  # x0, y0, x1, y1, its top (the coping over it)
+PARAPET = (0.9, 0.2, 3.1, 0.38, 1.22)  # x0, y0, x1, y1, its top (the coping over it); its ends in the piers
+PIERS = (0.84, 3.16)  # R-022: a marble pier on each end of the parapet (x0 of the west one, x1 of the east one)
 LECTERN = (1.75, 1.3)
 G_ACC = 9.81
 JAR = (2.75, 0.75)
@@ -120,7 +121,11 @@ def parapet(b, rng):
         D.meander(b, x0 + 0.06, y1 + 0.005, x1 - x0 - 0.12, ztop - 0.12, along_x=True, outward=1, unit=0.05, part="ochre",
                   stage=0.64)
         W.inscription(b, 1.6, 2.2, y1 + 0.004, ztop - 0.25, ["ΛΟΓΟΣ"], height=0.09, stroke=0.007)
-    D.potted_plant(b, 1.05, 0.62, scale=0.5, rng=rng, z=TOP, name="laurel", bloom=None)
+    D.potted_plant(b, 1.05, 0.68, scale=0.5, rng=rng, z=TOP, name="laurel", bloom=None)
+    w, h = 0.34, ztop + 0.1 + 0.2 - TOP  # R-022: the parapet ends in two marble piers, a gilt palmette on each
+    for k, px in enumerate((PIERS[0], PIERS[1] - w)):
+        D.wall_end(b, px, y0 + 0.04, w, y1 - y0 + 0.04, TOP, h, finial="palmette", name="parapet pier %d" % k, part="marble",
+                   stage=0.6, tint=0.62)
 
 
 def lectern(b, rng):

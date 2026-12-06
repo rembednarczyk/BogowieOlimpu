@@ -307,6 +307,15 @@ def low_wall(b, rng, x, y, length, axis, h, thick=0.26, outward=1, name="low wal
         w.put_c(b, -0.02, -0.04, h, length + 0.04, thick + 0.08, 0.06, 0.015, "stone", stage=0.5)
 
 
+def wall_pier(b, x, y, thick, h, axis, name, along=0.36):
+    """R-022 (no wall ends bare): a plastered pier on a free end of a low wall, `thick` deep, (x, y) the middle of
+    its face on the wall's line (the wall's inner face for x walls, its west face for y walls), a stone coping and a
+    pot with a herb on top. The pier is `along` m along the wall and 5 cm proud of each face."""
+    w, d = (along, thick + 0.1) if axis == "x" else (thick + 0.1, along)
+    D.wall_end(b, x - w / 2, y - d / 2, w, d, 0.0, h + 0.25, finial="pot", name=name, part="plaster", stage=0.5, tint=0.55,
+               cap="stone")
+
+
 @makes("straw", "water")
 def pen(b, rng):
     """The cattle's section in the north-east: plastered walls, high at the back and at the manger, a gate in the
@@ -320,8 +329,10 @@ def pen(b, rng):
         low_wall(b, rng, xx, y0 + T, 1.0, "y", 1.85, thick=T, outward=out)  # its coping under the lean-to (ch. 3 4a)
         low_wall(b, rng, xx, y0 + T + 1.0, y1 - y0 - 2 * T - 1.0, "y", 1.3, thick=T, outward=out)
     gx0, gx1 = GATE
-    low_wall(b, rng, x0, y1, gx0 - x0, "x", 1.3, thick=T, outward=-1)  # the front, the gate in it
-    low_wall(b, rng, gx1, y1, x1 - gx1, "x", 1.3, thick=T, outward=-1)
+    low_wall(b, rng, x0, y1, gx0 - 0.06 - x0, "x", 1.3, thick=T, outward=-1)  # the front, the gate in it
+    low_wall(b, rng, gx1 + 0.06, y1, x1 - gx1 - 0.06, "x", 1.3, thick=T, outward=-1)
+    for k, px in enumerate((gx0 - 0.24, gx1 + 0.24)):  # the gate's piers (R-022), clear of the gate posts
+        wall_pier(b, px, y1 - T / 2, T, 1.3, "x", "pen gate pier %d" % k)
     for k, gx in enumerate((gx0 + 0.04, gx1 - 0.04)):  # the gate posts, the gate swung open inwards
         b.prop("gate post %d" % k, t(gx - 0.05), t(y1 - T - 0.12), 0, t(gx + 0.05), t(y1 - T - 0.01), t(1.45))
         b.log((t(gx), t(y1 - T - 0.065), 0), (t(gx), t(y1 - T - 0.065), t(1.4)), t(0.045), sides=7 if b.detail else 4, stage=0.5,
@@ -384,12 +395,19 @@ def pen(b, rng):
 def courtyard(b, rng):
     """In front of the house: a low plastered wall round the courtyard, a gap for the path."""
     x0, x1 = 0.3, YARD_X1
-    low_wall(b, rng, x0, HOUSE[1] + HOUSE[3] + 0.4, 7.7 - (HOUSE[1] + HOUSE[3] + 0.4), "y", 0.85)
+    wy = HOUSE[1] + HOUSE[3] + 0.4
+    low_wall(b, rng, x0, wy, 7.7 - wy, "y", 0.85)
     px0 = HOUSE[0] + DOOR[0] - 0.12
     px1 = HOUSE[0] + DOOR[0] + DOOR[1] + 0.12
     low_wall(b, rng, x0 + 0.26, 7.7, px0 - x0 - 0.26, "x", 0.85, outward=-1)
     low_wall(b, rng, px1, 7.7, x1 - px1, "x", 0.85, outward=-1)
     low_wall(b, rng, x1 - 0.26, PEN[3] + 0.05, 7.7 - 0.26 - PEN[3] - 0.05, "y", 0.85)
+    # R-022: piers with a pot on the wall's free ends: either side of the path, and the north ends of the west and
+    # east walls (by the house and by the pen).
+    for k, px in enumerate((px0 - 0.18, px1 + 0.18)):
+        wall_pier(b, px, 7.7 - 0.13, 0.26, 0.85, "x", "yard gate pier %d" % k)
+    wall_pier(b, x0 + 0.13, wy + 0.14, 0.26, 0.85, "y", "yard west pier", along=0.28)  # clear of the lean-to's post
+    wall_pier(b, x1 - 0.13, PEN[3] + 0.05 + 0.18, 0.26, 0.85, "y", "yard east pier")
 
 
 @makes("straw")
