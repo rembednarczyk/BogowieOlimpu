@@ -322,17 +322,21 @@ def cabin(b, rng, story=None):
           windows=[("s", 2.3), ("e", "mid"), ("w", "mid")])
     ridge = D.tiled_roof(b, 0.4, 0.4, 3.2, 2.5, 2.5, 0.85, rng, along_x=True, overhang=0.3)
     D.chimney_pot(b, 2.75, 1.65, ridge(2.75), rng, scale=0.9)
-    for x, length in ((0.25, 1.1), (2.35, 1.4)):  # the yard's low wall, a gate between
+    for k, (x, length) in enumerate(((0.25, 1.1), (2.35, 1.4))):  # the yard's low wall, a gate between
         D.brick_wall(b, D.Wall(x, 3.55, length, "x", 0.0, 0.8, 0.28), rng, plaster="plaster", stage=(0.05, 0.4), both=True)
+        for j, px in enumerate((x, x + length - 0.32)):  # R-022: its four free ends (the gate's two and the outer
+            # two, short of the plot's edge) on plastered piers under a stone coping, a pot of herbs on each
+            D.wall_end(b, px, 3.5, 0.32, 0.38, 0.0, 1.1, finial="pot", name="yard wall pier %d" % (2 * k + j),
+                       part="plaster", stage=0.4, tint=0.55, cap="stone")
     with D.goods(b, "food"):
         D.sack(b, 0.6, 3.25, scale=0.7, rng=rng)
         D.basket(b, 1.0, 3.25, "figs", scale=0.8, rng=rng)
     if acc.get("pergola"):  # the gardeners' vine over the door: the jar steps aside, the herbs go to the beds
         D.hydria(b, 3.0, 3.25, scale=0.9, rng=rng)
-        D.pergola(b, 1.45, 2.94, 2.62, 3.5, 2.05, rng)
+        D.pergola(b, 1.45, 2.94, 2.62, 3.42, 2.05, rng)  # its posts clear of the wall's gate piers (R-022)
     else:
-        D.hydria(b, 2.6, 3.25, scale=0.9, rng=rng)
-        D.potted_plant(b, 3.3, 3.25, scale=0.8, rng=rng)
+        D.hydria(b, 2.6, 3.2, scale=0.9, rng=rng)  # 5 cm north, clear of the wall's piers (R-022)
+        D.potted_plant(b, 3.3, 3.2, scale=0.8, rng=rng)
     D.ivy(b, 3.6, 0.75, 0.8, 0.3, 1.9, rng, along_x=False, out=1)  # on the east wall, short of its window
     if story:
         S.slot(b, "north", 0.4, 0.02, 3.6, 0.33, "strip")
@@ -660,6 +664,7 @@ def granary(b, rng, story=None):
     b.solid("yard", t(0.4), t(2.85), 0, t(7.6), t(7.6), t(0.12), block="yard")
     b.box(t(0.4), t(2.85), 0, t(7.2), t(4.75), t(0.12), "stone", stage=0.05)
     aisle = (4.75, 5.55)
+    gate_pier = 0.36  # each gate's piers along the wall (R-022)
     for x0, y0, length, axis in ((0.4, 7.35, 7.2, "x"), (0.4, 2.85, aisle[0] - 2.85, "y"),
                                  (0.4, aisle[1], 7.35 - aisle[1], "y"), (7.35, 2.85, aisle[0] - 2.85, "y"),
                                  (7.35, aisle[1], 7.35 - aisle[1], "y")):
@@ -667,12 +672,21 @@ def granary(b, rng, story=None):
         D.brick_wall(b, D.Wall(x0, y0, length, axis, 0.12, wall_h, 0.25), rng, part="stone", block=(0.5, 0.28),
                      stage=(0.05, 0.35), both=True, group="yard")
         if story == "stone":  # crenellations along its top: a merlon every 0.6 m (the far view too)
-            n = max(1, int(length / 0.6))
+            lo = gate_pier if axis == "y" and abs(y0 - aisle[1]) < 1e-6 else 0.0  # clear of the gate's piers
+            hi = length - (gate_pier if axis == "y" and abs(y0 + length - aisle[0]) < 1e-6 else 0.0)
+            n = max(1, int((hi - lo) / 0.6))
             for k in range(n):
-                along = (k + 0.5) * length / n
+                along = lo + (k + 0.5) * (hi - lo) / n
                 mx, my = (x0 + along, y0 + 0.125) if axis == "x" else (x0 + 0.125, y0 + along)
                 b.cbox(t(mx - 0.15), t(my - 0.13), t(0.12 + wall_h), t(0.3), t(0.26), t(0.28), t(0.02), "stone",
                        stage=0.4)
+    # The gates' four free wall ends (R-022): stone piers under a marble urn, 0.1 m past the wall's outer face,
+    # 0.03 m past its inner one (the bins' curbs 4 cm inside it), 0.3 m over its top (over the merlons in "stone").
+    pier_h = wall_h + 0.3 + (0.28 if story == "stone" else 0.0)
+    for k, (px, py) in enumerate(((0.3, aisle[0] - gate_pier), (0.3, aisle[1]), (7.32, aisle[0] - gate_pier),
+                                  (7.32, aisle[1]))):
+        D.wall_end(b, px, py, 0.38, gate_pier, 0.12, pier_h, finial="urn", name="gate pier %d" % (k + 1), part="stone",
+                   stage=0.4, tint=0.55)
     pitch, x_in = (7.35 - 0.65) / 4, 0.65
     rows = ((3.0, aisle[0] - 0.05), (aisle[1] + 0.05, 7.3))
     for r, (y0, y1) in enumerate(rows):
@@ -1356,6 +1370,11 @@ def _farm_wall(b, rng):
         a, c = w.frame(-0.02, -0.02, h), w.frame(w.length + 0.02, th + 0.02, h)
         b.cbox(t(min(a[0], c[0])), t(min(a[1], c[1])), t(h), t(abs(c[0] - a[0])), t(abs(c[1] - a[1])), t(0.06),
                t(0.012), "stone", stage=0.42, tint=rng.uniform(0.4, 0.6))  # the coping
+    # R-022 (owner 2026-12-06: no wall ends bare): the west run's north end is free (the east run's meets the gate
+    # pillar), a stone pier as the gate's pillars with a pot of herbs, 0.26 m over the wall's coping; the wall's end
+    # in the pier, the pier 16 cm proud of its inner face, its outer face kept on the plot (the plinth at x 0).
+    D.wall_end(b, 0.04, y0 - 0.02, 0.28, 0.36, 0.0, h + 0.06 + 0.26, finial="pot", name="farm wall end", part="stone",
+               stage=0.42, tint=0.55, cap="stone")
 
 
 for _ftype, _crop in FARM_CROPS.items():
@@ -1806,6 +1825,11 @@ def sanctuary_apollo(b, rng):
 def sanctuary_athena(b, rng):
     _SA.build_athena(b, rng, _room)
 
+
+@model("sanctuary_atlas", "sanctuary_atlas", "sanktuarium Atlasa (14 × 14): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złota kula nieba z pasem zodiaku w tympanonie; po bokach z tyłu dwa portyki dla pielgrzymów; przed stopniami ołtarz z misą złotych jabłek i kadzielnicą, po bokach urny z kwiatami; przy wejściu brązowy Atlas na wysokim cokole dźwiga na uniesionych dłoniach niebieską kulę nieba ze złotymi gwiazdami, obręczą równika z orichalku i pasem zodiaku; od zachodu ogród Hesperyd w niskim murze z ciosów, brama między filarami ze złoconymi palmetami, drzewo złotych jabłek z brązowym wężem na pniu i cztery marmurowe Hesperydy na cokołach; od wschodu wotywny stos bloków białego i czarnego marmuru od kamieniarzy z bębnem kolumny i kapitelem; cyprysy i donice")
+def sanctuary_atlas(b, rng):
+    _SA.build_atlas(b, rng, _room)
+
 import bo_heros_hall as _HH
 
 
@@ -2045,7 +2069,7 @@ RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_cra
     "horse_ranch_" + st for st in _RA.STORIES) + ("chariot_factory",) + tuple("chariot_factory_" + st for st in _CH.STORIES) + (
     "trireme_wharf",) + tuple("trireme_wharf_" + st for st in _WH.STORIES) + ("frigate_wharf",) + tuple(
     "frigate_wharf_" + st for st in _WH.FRIGATE_STORIES) + ("palace",) + tuple("palace_" + st for st in _PA.STORIES) + (
-    "tax_office",) + tuple("tax_office_" + st for st in _TX.STORIES) + ("pier",) + tuple("pier_" + st for st in _PI.STORIES) + ("trading_post",) + tuple("trading_post_" + st for st in _TP.STORIES) + ("college",) + tuple("college_" + st for st in _CL.STORIES) + ("podium",) + tuple("podium_" + st for st in _PD.STORIES) + ("gymnasium",) + tuple("gymnasium_" + st for st in _GY.STORIES) + ("drama_school",) + tuple("drama_school_" + st for st in _DR.STORIES) + ("theater",) + tuple("theater_" + st for st in _TH.STORIES) + ("stadium",) + tuple("stadium_" + st for st in _SD.STORIES) + ("bibliotheke",) + tuple("bibliotheke_" + st for st in _LB.STORIES) + ("university",) + tuple("university_" + st for st in _UN.STORIES) + ("laboratory",) + tuple("laboratory_" + st for st in _LA.STORIES) + ("inventors_workshop",) + tuple("inventors_workshop_" + st for st in _IW.STORIES) + ("museum",) + tuple("museum_" + st for st in _MU.STORIES) + ("heros_hall",) + tuple("heros_hall_" + st for st in _HH.STORIES) + ("sanctuary_dionysus", "sanctuary_hermes", "sanctuary_aphrodite", "sanctuary_ares", "sanctuary_hephaestus", "sanctuary_artemis", "sanctuary_apollo", "sanctuary_athena") + tuple(
+    "tax_office",) + tuple("tax_office_" + st for st in _TX.STORIES) + ("pier",) + tuple("pier_" + st for st in _PI.STORIES) + ("trading_post",) + tuple("trading_post_" + st for st in _TP.STORIES) + ("college",) + tuple("college_" + st for st in _CL.STORIES) + ("podium",) + tuple("podium_" + st for st in _PD.STORIES) + ("gymnasium",) + tuple("gymnasium_" + st for st in _GY.STORIES) + ("drama_school",) + tuple("drama_school_" + st for st in _DR.STORIES) + ("theater",) + tuple("theater_" + st for st in _TH.STORIES) + ("stadium",) + tuple("stadium_" + st for st in _SD.STORIES) + ("bibliotheke",) + tuple("bibliotheke_" + st for st in _LB.STORIES) + ("university",) + tuple("university_" + st for st in _UN.STORIES) + ("laboratory",) + tuple("laboratory_" + st for st in _LA.STORIES) + ("inventors_workshop",) + tuple("inventors_workshop_" + st for st in _IW.STORIES) + ("museum",) + tuple("museum_" + st for st in _MU.STORIES) + ("heros_hall",) + tuple("heros_hall_" + st for st in _HH.STORIES) + ("sanctuary_dionysus", "sanctuary_hermes", "sanctuary_aphrodite", "sanctuary_ares", "sanctuary_hephaestus", "sanctuary_artemis", "sanctuary_apollo", "sanctuary_athena", "sanctuary_atlas") + tuple(
     "elite_housing_%d_%s" % (lv, st) for lv in _EL.LEVELS for st in _EL.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
@@ -2060,7 +2084,7 @@ def main():
         w, h = (1, int(name.rsplit("_", 1)[1])) if building in ("water_crossing", "bridge") else A.footprint(building)  # 1 x its length
         if name == "column_arch":  # from the west column's middle to the east one's: over two plots
             w, h = 2, 1
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "podium", "gymnasium", "drama_school", "theater", "stadium", "bibliotheke", "university", "laboratory", "inventors_workshop", "museum", "baths", "heros_hall", "sanctuary_dionysus", "sanctuary_hermes", "sanctuary_aphrodite", "sanctuary_ares", "sanctuary_hephaestus", "sanctuary_artemis", "sanctuary_apollo", "sanctuary_athena", "hippodrome", "elite_housing", "wall", "tower", "gatehouse", "column", "park", "bench", "flower_garden", "gazebo", "hedge_maze", "fish_pond", "boulevard", "avenue", "commemorative_monument", "bird_bath", "short_obelisk", "tall_obelisk", "water_park", "shell_garden", "sundial", "dolphin_sculpture", "orrery", "spring", "topiary", "stone_circle", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "podium", "gymnasium", "drama_school", "theater", "stadium", "bibliotheke", "university", "laboratory", "inventors_workshop", "museum", "baths", "heros_hall", "sanctuary_dionysus", "sanctuary_hermes", "sanctuary_aphrodite", "sanctuary_ares", "sanctuary_hephaestus", "sanctuary_artemis", "sanctuary_apollo", "sanctuary_athena", "sanctuary_atlas", "hippodrome", "elite_housing", "wall", "tower", "gatehouse", "column", "park", "bench", "flower_garden", "gazebo", "hedge_maze", "fish_pond", "boulevard", "avenue", "commemorative_monument", "bird_bath", "short_obelisk", "tall_obelisk", "water_park", "shell_garden", "sundial", "dolphin_sculpture", "orrery", "spring", "topiary", "stone_circle", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             try:  # BO_KEEP_GOING=1: a violation is printed (FAIL) and the run goes on (the audit of all models)
                 A.reset()
