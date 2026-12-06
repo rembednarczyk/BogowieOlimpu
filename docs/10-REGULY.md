@@ -206,3 +206,11 @@ Reguły destylujemy ze źródeł (`09-ZRODLA.md`) i z decyzji autora. Reguła "o
 - Wpływ na: `tools/blender/bo_loop.py`, `bo_asset.py` (`loop`, `loop_anim`), `models.py`, `game/shaders/building.gdshader`, `game/scenes/boot.gd`.
 - Historia: 2026-11-28 utworzona
 
+### R-021 [ROZGRYWKA] Gaje i złoża bogów wewnątrz sanktuarium
+- Status: obowiązuje
+- Źródło: decyzja właściciela 2026-12-05 („Bramy Hadesa – wewnątrz sanktuarium znajdują się skały ze srebrem […] Kuźnia Hefajstosa – w obrębie świątyni umieszczone są 4 złoża rudy miedzi […] Gaj Ateny – na terenie świątyni rośnie mały gaj drzew oliwnych […] Gaj Dionizosa – wewnątrz kompleksu znajdują się 4 krzewy winorośli […] Sad Hery – przed frontem w obrębie sanktuarium wyrastają 2 kępy drzew pomarańczowych”); wzorzec S-008 (`sanctuaries/*.txt`, `esanctuary.cpp`: pola specjalne w planie sanktuarium).
+- Treść: Winorośl Dionizosa, oliwki Ateny, pomarańcze Hery, srebro Hadesa i miedź Hefajstosa leżą na polach specjalnych wewnątrz działki sanktuarium, na jej brzegu. W budowie pola należą do sanktuarium; po ukończeniu wychodzą z niego: pole złoża zostaje gołą skałą rudy, na polu gaju rośnie roślina, budynek należący do sanktuarium (`parent`), zbierana przez chatę zbieraczy jak każda inna. Rozbiórka rośliny burzy całe sanktuarium; rozbiórka sanktuarium zabiera jego rośliny, złoże zostaje. Łąka Demeter zostaje wokół sanktuarium.
+- Uzasadnienie: zgodność z grą referencyjną (R-001); dar boga jest częścią jego świątyni.
+- Kontrola: `core/tests/test_blessings.cpp` („The groves and the ore lie inside the sanctuary”, „A turned sanctuary turns its special tiles”).
+- Wpływ na: `data/gods_rules.json` `sanctuary_special_tiles`, `core/src/blessings.cpp`, `core/src/city.cpp` (rozbiórka), `tools/blender/bo_sanctuary.py` (`SPECIAL`, posadzka bez tych pól), `docs/STYL-BUDOWLI.md` rozdz. 78.
+- Historia: 2026-12-05 utworzona

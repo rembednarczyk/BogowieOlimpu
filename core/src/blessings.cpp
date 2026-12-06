@@ -29,11 +29,49 @@ std::int64_t blessed_speed(const CityState& city, const DataCatalog& catalog, st
     return god_blesses(city, catalog, "hermes") ? speed_raw * catalog.blessings.hermes_speed_percent / 100 : speed_raw;
 }
 
+std::vector<TilePos> sanctuary_special_tiles(const Building& sanctuary, const SanctuaryParams& params) {
+    const bool turned = sanctuary.rotation % 2 == 1;
+    const std::int32_t width = turned ? sanctuary.height : sanctuary.width;  // the unturned plot's width
+    std::vector<TilePos> out;
+    for (const auto& [x, y] : params.special) {
+        out.push_back(turned ? TilePos{sanctuary.origin.x + y, sanctuary.origin.y + width - 1 - x}
+                             : TilePos{sanctuary.origin.x + x, sanctuary.origin.y + y});
+    }
+    return out;
+}
+
+namespace {
+
+// A special tile leaves the sanctuary: no longer its tile, nothing on it.
+void release(CityState& city, Building& sanctuary, TilePos t) {
+    sanctuary.tiles.erase(std::remove(sanctuary.tiles.begin(), sanctuary.tiles.end(), t), sanctuary.tiles.end());
+    if (city.map.in_bounds(t) && city.map.at(t).building == sanctuary.id) {
+        city.map.at(t).building = kNoBuilding;
+    }
+}
+
+}  // namespace
+
 std::vector<BuildingId> plant_grove(CityState& city, const DataCatalog& catalog, Difficulty d, BuildingId sanctuary) {
     std::vector<BuildingId> planted;
     const Building& s = city.buildings.items.at(sanctuary);
     const auto p = catalog.sanctuaries.find(s.type);
     if (p == catalog.sanctuaries.end() || p->second.grove.empty()) {
+        return planted;
+    }
+    if (!p->second.special.empty()) {  // inside the plot (owner 2026-12-05; S-008 esanctuary.cpp)
+        for (const TilePos t : sanctuary_special_tiles(s, p->second)) {
+            release(city, city.buildings.items.at(sanctuary), t);
+            const Terrain before = city.map.at(t).terrain;
+            city.map.at(t).terrain = Terrain::Meadow;  // the god's own grove [ZAŁOŻENIE, L-131]
+            const BuildResult r = place_building(city, catalog, d, p->second.grove, t, 0);
+            if (r.ok()) {
+                city.buildings.items.at(r.building).parent = sanctuary;  // goes with the sanctuary
+                planted.push_back(r.building);
+            } else {
+                city.map.at(t).terrain = before;
+            }
+        }
         return planted;
     }
     const std::int32_t reach = catalog.blessings.grove_reach;
@@ -127,6 +165,14 @@ std::vector<TilePos> bless_land(CityState& city, const DataCatalog& catalog, Bui
     }
     const std::string& land = p->second.land;
     const Terrain to = land == "silver" ? Terrain::SilverOre : land == "copper" ? Terrain::CopperOre : Terrain::Meadow;
+    if (land != "meadow" && !p->second.special.empty()) {  // the ore inside the plot (owner 2026-12-05; S-008)
+        for (const TilePos t : sanctuary_special_tiles(s, p->second)) {
+            release(city, city.buildings.items.at(sanctuary), t);
+            city.map.at(t).terrain = to;
+            changed.push_back(t);
+        }
+        return changed;
+    }
     const std::int32_t limit = land == "meadow" ? 1 << 20 : catalog.blessings.ore_tiles;  // meadow: all around
     const std::int32_t reach = catalog.blessings.grove_reach;
     for (std::int32_t y = s.origin.y - reach; y < s.origin.y + s.height + reach; ++y) {

@@ -167,3 +167,91 @@ TEST_CASE("Poseidon's Kraken sinks an enemy ship with the soldiers aboard (Z:119
     CHECK(st.walkers.items.at(ship.id).phase == WalkerPhase::Done);
     CHECK(st.walkers.items.at(ship.id).aboard == 0);
 }
+
+namespace {
+const Building& sanctuary_of(const Simulation& sim) {
+    for (const auto& [id, b] : sim.state().city.buildings.items) {
+        if (b.sanctuary) {
+            return b;
+        }
+    }
+    FAIL("no sanctuary");
+    return sim.state().city.buildings.items.begin()->second;
+}
+}  // namespace
+
+TEST_CASE("The groves and the ore lie inside the sanctuary, on its plot's edge (owner 2026-12-05; S-008, L-131)") {
+    const auto& cat = bo::test::catalog();
+    for (const auto& [type, p] : cat.sanctuaries) {  // every plan fits its plot and lies on its edge
+        if (p.special.empty()) {
+            continue;
+        }
+        INFO(type);
+        const auto& fp = *cat.building_stats.at(type).footprint;
+        const std::size_t want = !p.grove.empty() ? static_cast<std::size_t>(cat.blessings.grove_plants * p.groves)
+                                                  : static_cast<std::size_t>(cat.blessings.ore_tiles);
+        CHECK(p.special.size() == want);
+        for (const auto& [x, y] : p.special) {
+            CHECK(x >= 0);
+            CHECK(x < fp.width);
+            CHECK(y >= 0);
+            CHECK(y < fp.height);
+            CHECK((x == 0 || y == 0 || x == fp.width - 1 || y == fp.height - 1));
+        }
+    }
+    for (const std::string god : {"dionysus", "athena", "hera", "hades", "hephaestus"}) {
+        INFO(god);
+        auto sim = bo::test::with_god(god);
+        const Building& s = sanctuary_of(sim);
+        REQUIRE(s.sanctuary->complete);
+        const SanctuaryParams& p = sim.catalog().sanctuaries.at(s.type);
+        REQUIRE_FALSE(p.special.empty());
+        std::size_t plants = 0;
+        for (const auto& [id, b] : sim.state().city.buildings.items) {
+            plants += b.type == p.grove ? 1 : 0;
+        }
+        CHECK(plants == (p.grove.empty() ? 0 : p.special.size()));  // none planted outside
+        for (const TilePos t : sanctuary_special_tiles(s, p)) {
+            CHECK(t.x >= s.origin.x);
+            CHECK(t.x < s.origin.x + s.width);
+            CHECK(t.y >= s.origin.y);
+            CHECK(t.y < s.origin.y + s.height);
+            CHECK(std::find(s.tiles.begin(), s.tiles.end(), t) == s.tiles.end());
+            const Tile& tile = sim.state().city.map.at(t);
+            if (!p.grove.empty()) {
+                REQUIRE(tile.building != kNoBuilding);
+                const Building& plant = sim.state().city.buildings.items.at(tile.building);
+                CHECK(plant.type == p.grove);
+                CHECK(plant.parent == s.id);
+            } else {
+                CHECK(tile.building == kNoBuilding);
+                CHECK(tile.terrain == (god == "hades" ? Terrain::SilverOre : Terrain::CopperOre));
+            }
+        }
+    }
+}
+
+TEST_CASE("A turned sanctuary turns its special tiles; razing a plant razes the sanctuary and its grove (owner 2026-12-05)") {
+    Building s;
+    s.origin = {10, 5};
+    s.width = 6;  // dionysus 10 x 6 turned a quarter
+    s.height = 10;
+    s.rotation = 1;
+    SanctuaryParams p;
+    p.special = {{0, 1}, {9, 2}};
+    const auto turned = sanctuary_special_tiles(s, p);
+    REQUIRE(turned.size() == 2);
+    CHECK(turned[0] == TilePos{11, 14});  // the unturned west edge comes to the south (boot.gd palace_turn)
+    CHECK(turned[1] == TilePos{12, 5});
+
+    auto sim = bo::test::with_god("dionysus");
+    const Building& sanct = sanctuary_of(sim);
+    const SanctuaryParams& params = sim.catalog().sanctuaries.at(sanct.type);
+    const TilePos vine = sanctuary_special_tiles(sanct, params).front();
+    sim.issue(Demolish{vine.x, vine.y});
+    sim.step(1);
+    for (const auto& [id, b] : sim.state().city.buildings.items) {
+        CHECK_FALSE(b.sanctuary.has_value());
+        CHECK(b.type != "grapevine");
+    }
+}

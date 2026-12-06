@@ -219,13 +219,13 @@ struct SanctuaryParams {
     std::int32_t prayer_cooldown_days = 96;         // gods_rules.json [ZAŁOŻENIE, L-053]
     bool oracle = false;                            // gods.json benefit "oracle": Zeus, Apollo (Z:124)
     std::int32_t levels = 2;  // a monument's layers, drawn as they go up (data/pyramids.json, S-008, L-128)
-    bool monument = false;  // an Atlantean monument (data/pyramids.json, P:26-28, L-128): built like a sanctuary,
-                            // no god, no priests, no limit of four
+    bool monument = false;  // Atlantean monument (pyramids.json, P:26-28, L-128): no god, priests or limit of four
     std::int32_t oracle_silent_days = 192;          // gods_rules.json [ZAŁOŻENIE, L-126]
     std::string spontaneous;                        // gods.json spontaneous_help condition (Z:119-122, L-130)
     std::string grove;                              // plant of the god's grove: olive_tree, grapevine, orange_tree
     std::int32_t groves = 1;                        // Hera: two (P:21)
     std::string land;                               // what the land around becomes: silver, copper, meadow
+    std::vector<std::pair<std::int32_t, std::int32_t>> special;  // grove/ore tiles on the plot's edge, unturned (R-021)
 };
 
 // Lasting gifts of the gods (data/gods_rules.json blessings; Z:119-122) [ZAŁOŻENIE, L-131].

@@ -325,6 +325,9 @@ void load_sanctuaries(const std::map<std::string, json>& docs, DataCatalog& cat)
                      : has("copper_ore_at_sanctuary") ? "copper"
                      : has("meadow_around_sanctuary") ? "meadow"
                                                       : "";
+            for (const auto& xy : rules.value("sanctuary_special_tiles", json::object()).value("sanctuary_" + god + suffix, json::array())) {
+                p.special.emplace_back(xy.at(0).get<std::int32_t>(), xy.at(1).get<std::int32_t>());
+            }
             cat.sanctuaries["sanctuary_" + god + suffix] = p;
         }
     }

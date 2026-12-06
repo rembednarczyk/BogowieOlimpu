@@ -97,7 +97,7 @@ priorities(0, [4, 1, 5, 4, 3, 3, 4, 2])  # distribution first: the granary (Z:66
 put("sanctuary_hera", 1, 6, day=SANCT, retry=True, when={"marble": 30})
 put("sanctuary_atlas", 22, 6, day=SANCT + 60, retry=True, when={"marble": 25})
 put("sanctuary_poseidon_citadel", 39, 5, day=SANCT + 300, retry=True, when={"marble": 32})
-steps.append({"day": 600, "pray": [22, 6]})  # Atlas: the Citadel's stone comes at once (P:22)
+steps.append({"day": 540, "pray": [22, 6]})  # Atlas, done on day ~520: the Citadel's stone comes at once (P:22)
 
 # Stage MONUMENT (P:26-28, L-128), after the Citadel: a modest pyramid set down off the road; its plank reaches
 # the street later, only then the carts come. Its building is held a while and resumed. The white marble is

@@ -40,7 +40,7 @@ Materiały jadą tylko drogą z magazynu lub budynku handlowego połączonego z 
 
 - **Sanktyfikacja**: budynek daje **4× normalnej produkcji** przy następnym kursie (Demeter, Athena, Artemis, Poseidon, Hades, Hephaestus, Dionysus). Apollo: budynki kultury wysyłają **2× więcej** wykonawców.
 - Zeus może sanktyfikować dowolny budynek; Aphrodite domy (więcej mieszkańców).
-- Sanktuaria z gajami: Athena 4 drzewa oliwne, Dionysus 4 winorośle, Hephaestus 4 złoża miedzi, Hades złoża srebra, Hera 2 zagajniki pomarańczy, Demeter tworzy łąkę wokół sanktuarium.
+- Sanktuaria z gajami: Athena 4 drzewa oliwne, Dionysus 4 winorośle, Hephaestus 4 złoża miedzi, Hades złoża srebra, Hera 2 zagajniki pomarańczy, Demeter tworzy łąkę wokół sanktuarium; gaje i złoża leżą wewnątrz działki sanktuarium (R-021, S-008 `sanctuaries/*.txt`), łąka Demeter wokół niej.
 - Atlas: gildie wysyłają **2 rzemieślników** zamiast 1.
 - Modlitwa Artemis: 24 ładunki wieprzowiny do spichlerzy.
 - Okres odnowienia modlitwy zależy od boga: Hermes najkrótszy (miesiące), Ares najdłuższy (lata). [LUKA L-053 częściowo]
