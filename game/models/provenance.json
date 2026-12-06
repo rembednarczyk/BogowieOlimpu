@@ -9886,6 +9886,43 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, gaj Dionizosa (sanktuarium 10 × 6): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; z tyłu na trzech marmurowych stopniach świątynia: marmurowa cella pod złotą dachówką, szczytem na południe, portyk z czterema kolumnami jońskimi, belka z meandrem, złote grono w tympanonie, akroteria; po bokach pergole na dębowych słupach z winoroślą i gronami; przed stopniami długi ołtarz z kantarosem i gronami, po bokach stopni brązowe menady na cokołach; przy wejściu kolosalny brązowy Dionizos z tyrsem i kantarosem; brązowy krater wina i amfory, laury w donicach, bluszcz"
  },
+ "sanctuary_hades.glb": {
+  "building": "sanctuary_hades",
+  "footprint": [
+   21,
+   14
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "sanktuarium Hadesa (21 × 14) na trzech poziomach: przedni dziedziniec wyłożony marmurem z rombami i turkusową obwódką, przednie narożniki wolne na złoża srebra; szerokie marmurowe schody na środkowy taras z niebieskoszarych ciosów na cokole z czarnego marmuru, z marmurowym gzymsem i malowanym meandrem; na nim ołtarz z czarną misą granatów i srebrną misą oboli, dwa portyki, od zachodu łąka asfodeli i narcyzów, od wschodu trzy granatowce Persefony; drugie schody na górny taras ze świątynią większą od pozostałych, pod złotą dachówką, ze złotym bidentem i kluczem w tympanonie; na dziedzińcu brązowy Hades z brodą, z bidentem i złotym kluczem, obok niego siedzący trójgłowy Cerber w złotych obrożach, na szerokim cokole; od zachodu Styks: okrągła sadzawka w czarnym marmurze z łodzią przewoźnika, za nią w ścianie tarasu wylot groty z bladym oparem; od wschodu złoty róg obfitości z pierścieniami z orichalku sypiący srebro i złote monety; cztery pochodnionośne postacie z czarnego marmuru przy schodach, cyprysy"
+ },
+ "sanctuary_hades_lod1.glb": {
+  "building": "sanctuary_hades",
+  "footprint": [
+   21,
+   14
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "sanktuarium Hadesa (21 × 14) na trzech poziomach: przedni dziedziniec wyłożony marmurem z rombami i turkusową obwódką, przednie narożniki wolne na złoża srebra; szerokie marmurowe schody na środkowy taras z niebieskoszarych ciosów na cokole z czarnego marmuru, z marmurowym gzymsem i malowanym meandrem; na nim ołtarz z czarną misą granatów i srebrną misą oboli, dwa portyki, od zachodu łąka asfodeli i narcyzów, od wschodu trzy granatowce Persefony; drugie schody na górny taras ze świątynią większą od pozostałych, pod złotą dachówką, ze złotym bidentem i kluczem w tympanonie; na dziedzińcu brązowy Hades z brodą, z bidentem i złotym kluczem, obok niego siedzący trójgłowy Cerber w złotych obrożach, na szerokim cokole; od zachodu Styks: okrągła sadzawka w czarnym marmurze z łodzią przewoźnika, za nią w ścianie tarasu wylot groty z bladym oparem; od wschodu złoty róg obfitości z pierścieniami z orichalku sypiący srebro i złote monety; cztery pochodnionośne postacie z czarnego marmuru przy schodach, cyprysy"
+ },
+ "sanctuary_hades_ruin.glb": {
+  "building": "sanctuary_hades",
+  "ruin": true,
+  "footprint": [
+   21,
+   14
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, sanktuarium Hadesa (21 × 14) na trzech poziomach: przedni dziedziniec wyłożony marmurem z rombami i turkusową obwódką, przednie narożniki wolne na złoża srebra; szerokie marmurowe schody na środkowy taras z niebieskoszarych ciosów na cokole z czarnego marmuru, z marmurowym gzymsem i malowanym meandrem; na nim ołtarz z czarną misą granatów i srebrną misą oboli, dwa portyki, od zachodu łąka asfodeli i narcyzów, od wschodu trzy granatowce Persefony; drugie schody na górny taras ze świątynią większą od pozostałych, pod złotą dachówką, ze złotym bidentem i kluczem w tympanonie; na dziedzińcu brązowy Hades z brodą, z bidentem i złotym kluczem, obok niego siedzący trójgłowy Cerber w złotych obrożach, na szerokim cokole; od zachodu Styks: okrągła sadzawka w czarnym marmurze z łodzią przewoźnika, za nią w ścianie tarasu wylot groty z bladym oparem; od wschodu złoty róg obfitości z pierścieniami z orichalku sypiący srebro i złote monety; cztery pochodnionośne postacie z czarnego marmuru przy schodach, cyprysy"
+ },
  "sanctuary_hephaestus.glb": {
   "building": "sanctuary_hephaestus",
   "footprint": [

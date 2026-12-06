@@ -416,12 +416,12 @@ def build_dionysus(b, rng, room):
               + [((GOD[0] - 0.9, GOD[1] - 0.9, GOD[0] + 0.9, GOD[1] + 0.9), GOD_DIE[1] + GOD_H + 0.4)])
 
 
-def scaffolds(b, parts, dx=0.0):
+def scaffolds(b, parts, dx=0.0, bases=None):
     """A scaffold round each building of the sanctuary (owner 2026-12-05: "każdy budynek w danej świątyni powinien
     dostać swoje rusztowanie"): the temple, the stoas or pergolas, the colossus on its pedestal; `parts` the
     (x0, y0, x1, y1) of each and its height (m). The paving, the altar and the small statues go up without one."""
-    for (x0, y0, x1, y1), h in parts:
-        b.scaffold(height=t(h), area=(t(x0 - 0.2), t(y0 - 0.2), t(x1 + 0.2), t(y1 + 0.2)))
+    for k, ((x0, y0, x1, y1), h) in enumerate(parts):  # `bases`: the floor of each (m, a terrace), else the ground
+        b.scaffold(height=t(h), area=(t(x0 - 0.2), t(y0 - 0.2), t(x1 + 0.2), t(y1 + 0.2)), base=t(bases[k]) if bases else 0.0)
 
 
 
@@ -2749,8 +2749,505 @@ def build_hera(b, rng, room):
                ((gx - 1.1, gy - 1.1, gx + 1.1, gy + 1.1), HERA_DIE[1] + HERA_H * 1.15 + 1.4)])
 
 
+# --- The sanctuary of Hades (21 x 14 tiles, 42 x 28 m) -------------------------------------------------------------
+# Hades (common knowledge): the lord of the dead under the earth, Zeus's brother; as Plouton the giver of the riches
+# under the ground (the silver in the rock, the horn of plenty); his queen Persephone and her pomegranate; Cerberus
+# the three-headed hound at his gate; his bident and his keys; the Styx the dead cross in Charon's boat; the
+# asphodel meadow; the cypress; his rites at night by torchlight; the gates to his realm, caves breathing vapour
+# (the Ploutonia). The game (Z:120, data/gods.json): his sanctuary turns its front corners to silver ore (SPECIAL),
+# Cerberus guards the city. The plot (owner 2026-12-06: "te trzy ostatnie zrób z rozmachem, wielopoziomowe") rises
+# in three levels to the north: the forecourt at ground level with the bronze Hades and Cerberus on the great
+# pedestal, the Styx with Charon's boat before the cave of the Ploutonion in the west, Plouton's gilt horn of plenty
+# pouring silver and gold in the east; a grand stair to the middle terrace (2 m) with the altar, two stoas, the
+# asphodel meadow and Persephone's pomegranate trees; a second stair to the upper terrace (4 m) and the temple on
+# it, larger than the Grove's. The four sculptures (data/gods.json): torchbearers in black marble by the stairs.
+
+from contextlib import contextmanager
+
+HADES_W, HADES_D = 42.0, 28.0
+HD_Z1, HD_Z2 = 2.0, 4.0  # the middle and the upper terrace's tops (m)
+HD_L1 = (4.0, 3.0, 38.0, 18.5)  # the middle terrace: x0, y0, x1, y1
+HD_L2 = (12.0, 0.6, 30.0, 11.0)  # the upper terrace, standing on the middle one
+HD_STAIR1 = (17.0, 25.0, 18.5, 22.5)  # x0, x1, the terrace's face, the foot (y)
+HD_STAIR2 = (18.0, 24.0, 11.0, 15.0)
+HD_TEMPLE = dict(TEMPLE=(15.4, 1.4, 26.6, 10.2), CELLA=(16.8, 2.4, 8.4, 4.6), _COL_Y=8.8, _FRONT=9.3, COL_R=0.3, WALL_H=4.4,
+                 RISE=1.0, OVER=0.45, DOOR_W=1.8, DOOR_H=3.2)
+HD_ALTAR = (19.6, 15.7, 22.4, 16.6)
+HD_STOAS = ((4.6, 3.6, 12.0, 8.8), (30.0, 3.6, 37.4, 8.8))
+HD_GOD = (21.0, 24.8)
+HD_DIE = (1.3, 1.6)
+HD_H = 4.6
+HD_TORCHERS = ((15.6, 21.4, 0), (26.4, 21.4, 0), (16.6, 14.4, HD_Z1), (25.4, 14.4, HD_Z1))  # x, y, floor
+HD_TORCHER_H = 2.2
+HD_STYX = (8.6, 22.6, 2.5)  # the pool: x, y, radius
+HD_CAVE = (6.6, 10.6)  # the cave's mouth in the middle terrace's face: x0, x1
+HD_MEADOW = (5.0, 11.6, 12.8, 17.8)  # the asphodel meadow's kerb, on the middle terrace
+HD_GROVE = (29.2, 11.6, 37.0, 17.8)  # Persephone's pomegranates' kerb
+HD_HORN = (27.4, 19.6, 37.6, 25.4)  # the horn of plenty's platform
+
+
+@contextmanager
+def _level(**kw):
+    """The Grove's temple, altar and stoas built on a terrace or larger: the module's constants they read (PAVE their
+    floor, the temple's plan and heights) set for the time of the call, then put back."""
+    g = globals()
+    if "PAVE" in kw:
+        kw.setdefault("STYL", kw["PAVE"] + STEPS * STEP_H)
+    if "WALL_H" in kw or "STYL" in kw:
+        kw.setdefault("TOP", kw.get("STYL", STYL) + kw.get("WALL_H", WALL_H))
+    old = {k: g[k] for k in kw}
+    g.update(kw)
+    try:
+        yield
+    finally:
+        g.update(old)
+
+
+def _terrace(b, g, rect, z0, z1, name, bare=()):
+    """A terrace from z0 to z1: its faces of blue-grey squared blocks in courses over a plinth course of black marble,
+    a marble coping with a painted meander along its south face, its top paved with marble slabs (`bare`: the
+    rectangles left to earth). A solid."""
+    x0, y0, x1, y1 = rect
+    h = z1 - z0
+    b.solid(name, t(x0), t(y0), t(z0), t(x1), t(y1), t(z1), block=name)
+    if not b.detail:
+        b.box(t(x0), t(y0), t(z0), t(x1 - x0), t(y1 - y0), t(h - 0.15), "stone_cool", stage=0.06, tint=0.5)
+        b.cbox(t(x0 - 0.05), t(y0 - 0.05), t(z1 - 0.15), t(x1 - x0 + 0.1), t(y1 - y0 + 0.1), t(0.15), t(0.015), "marble", stage=0.07,
+               tint=0.62)
+        return
+    th = 0.3
+    b.box(t(x0 + th), t(y0 + th), t(z0), t(x1 - x0 - 2 * th), t(y1 - y0 - 2 * th), t(h - 0.17), "mortar", stage=0.05, tint=0.4)
+    rows = max(1, round((h - 0.15) / 0.45))
+    ch = (h - 0.15) / rows
+    for side, (ax, ay, L, along) in enumerate(((x0, y1 - th, x1 - x0, True), (x0, y0, x1 - x0, True), (x0, y0 + th, y1 - y0 - 2 * th, False),
+                                              (x1 - th, y0 + th, y1 - y0 - 2 * th, False))):
+        for r in range(rows):
+            s = 0.0 if r % 2 == 0 else -0.45
+            z = z0 + r * ch
+            part = "black_marble" if r == 0 else "stone_cool"
+            while s < L - 1e-6:
+                a, ln = max(s, 0.0), min(s + g.uniform(0.9, 1.3), L) - max(s, 0.0)
+                if L - (a + ln) < 0.35:
+                    ln = L - a
+                if along:
+                    b.cbox(t(ax + a + 0.004), t(ay), t(z + 0.004), t(ln - 0.008), t(th), t(ch - 0.008), t(0.012), part, stage=0.06 + 0.04 * r,
+                           tint=g.uniform(0.4, 0.65))
+                else:
+                    b.cbox(t(ax), t(ay + a + 0.004), t(z + 0.004), t(th), t(ln - 0.008), t(ch - 0.008), t(0.012), part, stage=0.06 + 0.04 * r,
+                           tint=g.uniform(0.4, 0.65))
+                s = a + ln
+    b.cbox(t(x0 - 0.05), t(y0 - 0.05), t(z1 - 0.15), t(x1 - x0 + 0.1), t(0.4), t(0.13), t(0.015), "marble", stage=0.3, tint=0.62)
+    b.cbox(t(x0 - 0.05), t(y1 - 0.35), t(z1 - 0.15), t(x1 - x0 + 0.1), t(0.4), t(0.13), t(0.015), "marble", stage=0.3, tint=0.62)
+    b.cbox(t(x0 - 0.05), t(y0 + 0.35), t(z1 - 0.15), t(0.4), t(y1 - y0 - 0.7), t(0.13), t(0.015), "marble", stage=0.3, tint=0.62)
+    b.cbox(t(x1 - 0.35), t(y0 + 0.35), t(z1 - 0.15), t(0.4), t(y1 - y0 - 0.7), t(0.13), t(0.015), "marble", stage=0.3, tint=0.62)
+    D.meander(b, x0 + 0.2, y1 + 0.055, x1 - x0 - 0.4, z1 - 0.12, along_x=True, outward=1, unit=0.08, part="red_paint", stage=0.32)
+    for i in range(int((x1 - x0 - 0.7) // SLAB)):  # the top's slabs inside the coping
+        for j in range(int((y1 - y0 - 0.7) // SLAB)):
+            sx, sy = x0 + 0.35 + i * SLAB, y0 + 0.35 + j * SLAB
+            if any(r_[0] < sx + 0.5 < r_[2] and r_[1] < sy + 0.5 < r_[3] for r_ in bare):
+                continue
+            b.cbox(t(sx + 0.006), t(sy + 0.006), t(z1 - 0.17), t(SLAB - 0.012), t(SLAB - 0.012), t(0.17), t(0.005),
+                   "marble" if (i + j) % 7 else "rose_stone", stage=0.33, tint=g.uniform(0.45, 0.68))
+
+
+def _stair(b, g, x0, x1, y_top, y_foot, z_foot, z_top, name):
+    """A flight of marble steps running down south from a terrace's face to its foot: each step a solid from the
+    flight's floor, its tread and riser of marble blocks."""
+    n = max(2, round((z_top - z_foot) / 0.25))
+    rise, tread = (z_top - z_foot) / n, (y_foot - y_top) / n
+    for k in range(n):
+        yf = y_foot - k * tread
+        zt = z_foot + (k + 1) * rise
+        b.solid("%s step %d" % (name, k + 1), t(x0), t(y_top), t(z_foot), t(x1), t(yf), t(zt), block=name)
+        if b.detail:
+            b.box(t(x0 + 0.02), t(y_top), t(z_foot), t(x1 - x0 - 0.04), t(yf - y_top - 0.02), t(zt - z_foot - 0.02), "mortar",
+                  stage=0.08, tint=0.4)
+            s = x0
+            while s < x1 - 1e-6:
+                ln = min(g.uniform(1.0, 1.6), x1 - s)
+                if x1 - s - ln < 0.4:
+                    ln = x1 - s
+                b.cbox(t(s + 0.004), t(yf - tread - 0.02), t(zt - rise), t(ln - 0.008), t(tread + 0.02), t(rise), t(0.012), "marble",
+                       stage=0.1 + 0.2 * k / n, tint=g.uniform(0.5, 0.7))
+                s += ln
+        else:
+            b.box(t(x0), t(yf - tread), t(z_foot), t(x1 - x0), t(tread), t(zt - z_foot), "marble", stage=0.1, tint=0.6)
+
+
+@D.finishing
+def bident_relief(b, c):
+    """Hades's bident and his key crossed, in gilt, on the pediment's face, a wreath of narcissus round them."""
+    x, y, z = c
+    b.prop("pediment bident", t(x - 0.5), t(y), t(z - 0.5), t(x + 0.5), t(y + 0.12), t(z + 0.42))
+    yy = y + 0.04
+    for sgn, shaft in ((1, "bident"), (-1, "key")):
+        a = sgn * 0.6
+        p0 = (x - 0.4 * math.sin(a), yy, z - 0.4 * math.cos(a))
+        p1 = (x + 0.36 * math.sin(a), yy, z + 0.36 * math.cos(a))
+        b.tube_path(_T([p0, p1]), t(0.018), "gilt_bronze", sides=5 if b.detail else 3, stage=0.9, tint=0.55)
+        if not b.detail:
+            continue
+        ux, uz = math.sin(a), math.cos(a)
+        if shaft == "bident":
+            for k in (-1, 1):  # the two prongs
+                q0 = (p1[0] + 0.06 * k * uz, yy, p1[2] - 0.06 * k * ux)
+                b.tube_path(_T([(p1[0], yy, p1[2]), q0, (q0[0] + 0.12 * ux, yy, q0[2] + 0.12 * uz)]), t(0.014), "gilt_bronze", sides=4,
+                            stage=0.9, tint=0.6)
+        else:  # the key's bow and its bit
+            K.revolve(b, (p1[0] + 0.05 * ux, yy, p1[2] + 0.05 * uz), (0.0, 1.0, 0.0), [(0.04, 0.0), (0.07, 0.0), (0.07, 0.02), (0.04, 0.02)],
+                      "gilt_bronze", sides=10, stage=0.9, tint=0.6)
+            q = (p0[0] + 0.05 * ux, yy, p0[2] + 0.05 * uz)
+            b.tube_path(_T([q, (q[0] + 0.08 * uz, yy, q[2] - 0.08 * ux)]), t(0.016), "gilt_bronze", sides=4, stage=0.9, tint=0.6)
+    if b.detail:
+        for k in range(14):  # the wreath of narcissus
+            a = 2 * math.pi * k / 14
+            K.blob(b, (x + 0.44 * math.cos(a), yy, z + 0.4 * math.sin(a) - 0.04), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.035,
+                   "gilt_bronze", rings=3, segs=5, stage=0.9, tint=0.65)
+
+
+@makes("food", "plant")
+def obol_offering(b, rng, x0, y0, x1, y1, top):
+    """Hades's: a black-glazed bowl of pomegranates, one split open, and a silver dish of obols for the ferryman."""
+    px, py = x0 + 0.65, (y0 + y1) / 2
+    b.prop("altar bowl", t(px - 0.24), t(py - 0.24), t(top), t(px + 0.24), t(py + 0.24), t(top + 0.26))
+    b.lathe(t(px), t(py), t(top), [(t(0.07), 0), (t(0.17), t(0.04)), (t(0.22), t(0.11)), (t(0.21), t(0.12))], "black_glaze",
+            sides=18 if b.detail else 6, stage=0.95, tint=0.5)
+    for k in range(5 if b.detail else 2):
+        a, r = 2 * math.pi * k / 4, (0.0 if k == 4 else 0.09)
+        zz = top + (0.1 if k == 4 else 0.05)
+        b.lathe(t(px + r * math.cos(a)), t(py + r * math.sin(a)), t(zz), [(t(0.0), 0), (t(0.05), t(0.03)), (t(0.047), t(0.075)),
+                (t(0.014), t(0.1)), (t(0.0), t(0.105))], "flower_red", sides=10 if b.detail else 5, stage=0.96, tint=0.35)
+    cx = x1 - 0.7
+    b.prop("altar obols", t(cx - 0.2), t(py - 0.2), t(top), t(cx + 0.2), t(py + 0.2), t(top + 0.08))
+    b.lathe(t(cx), t(py), t(top), [(t(0.18), 0), (t(0.19), t(0.03)), (t(0.0), t(0.03))], "silver", sides=18 if b.detail else 6,
+            stage=0.95, tint=0.5)
+    if b.detail:
+        g = random.Random("obols")
+        for k in range(9):
+            a, r = g.uniform(0, 2 * math.pi), g.uniform(0, 0.12)
+            b.lathe(t(cx + r * math.cos(a)), t(py + r * math.sin(a)), t(top + 0.03), [(t(0.025), 0), (t(0.025), t(0.008)), (t(0.0), t(0.008))],
+                    "silver", sides=8, stage=0.96, tint=g.uniform(0.4, 0.8))
+
+
+def _cerberus(b, x, y, z, s, part="bronze", tint=0.4):
+    """Cerberus seated, facing south: the haunches, the deep chest upright on the forelegs, three heads on three
+    necks fanned out (the middle one highest), each with its muzzle, ears and a gilt collar; the tail round the
+    side."""
+    fine = b.detail
+    rg, sg = (7, 10) if fine else (4, 5)
+
+    def ell(c, a, bb, cc, p=part):
+        K.blob(b, c, (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 1.0 / math.sqrt((u / a) ** 2 + (v / bb) ** 2 + (w / cc) ** 2), p,
+               rings=rg, segs=sg, stage=0.9, tint=tint)
+    ell((x, y - 0.22 * s, z + 0.3 * s), 0.3 * s, 0.34 * s, 0.3 * s)  # the haunches
+    ell((x, y - 0.02 * s, z + 0.7 * s), 0.25 * s, 0.24 * s, 0.42 * s)  # the chest
+    for k in (-1, 1):
+        ell((x + 0.24 * k * s, y + 0.08 * s, z + 0.07 * s), 0.08 * s, 0.17 * s, 0.07 * s)  # the hind feet
+        b.tube_path(_T([(x + 0.13 * k * s, y + 0.1 * s, z + 0.65 * s), (x + 0.14 * k * s, y + 0.2 * s, z + 0.08 * s)]), t(0.07 * s), part,
+                    sides=8 if fine else 4, stage=0.9, tint=tint)  # the forelegs
+        ell((x + 0.14 * k * s, y + 0.27 * s, z + 0.05 * s), 0.07 * s, 0.11 * s, 0.05 * s)  # the forepaws
+    for k, (dx, lift) in enumerate(((-0.17, 0.0), (0.0, 0.1), (0.17, 0.0))):
+        root = (x + dx * 0.6 * s, y + 0.05 * s, z + 1.0 * s)
+        head = (x + dx * 2.0 * s, y + 0.2 * s, z + (1.3 + lift) * s)
+        b.tube_path(_T([root, head]), t(0.1 * s), part, sides=8 if fine else 4, stage=0.9, tint=tint)
+        ell(head, 0.12 * s, 0.13 * s, 0.11 * s)
+        ell((head[0], head[1] + 0.15 * s, head[2] - 0.03 * s), 0.06 * s, 0.1 * s, 0.055 * s)  # the muzzle
+        if fine:
+            for e in (-1, 1):  # the ears
+                b.tube_path(_T([(head[0] + 0.07 * e * s, head[1] - 0.02 * s, head[2] + 0.07 * s),
+                                (head[0] + 0.1 * e * s, head[1] - 0.05 * s, head[2] + 0.2 * s)]), t(0.03 * s), part, sides=4,
+                            stage=0.9, tint=tint)
+            mid = tuple(root[i] + (head[i] - root[i]) * 0.55 for i in range(3))  # the collar
+            K.revolve(b, mid, tuple((head[i] - root[i]) for i in range(3)), [(0.105 * s, -0.02 * s), (0.115 * s, 0.0), (0.105 * s, 0.02 * s)],
+                      "gilt_bronze", sides=12, stage=0.91, tint=0.6)
+            for e in (-1, 1):  # the eyes, gilt
+                K.blob(b, (head[0] + 0.055 * e * s, head[1] + 0.09 * s, head[2] + 0.04 * s), (1, 0, 0), (0, 1, 0), (0, 0, 1),
+                       lambda u, v, w: 0.02 * s, "gilt_bronze", rings=3, segs=4, stage=0.91, tint=0.7)
+    tail = [(x + 0.1 * s, y - 0.5 * s, z + 0.15 * s), (x + 0.32 * s, y - 0.4 * s, z + 0.06 * s), (x + 0.42 * s, y - 0.05 * s, z + 0.05 * s),
+            (x + 0.4 * s, y + 0.2 * s, z + 0.06 * s)]
+    b.tube_path(_T(tail), t(0.045 * s), part, sides=6 if fine else 4, stage=0.9, tint=tint)
+
+
+@makes("fire")
+def hades_colossus(b, rng):
+    """The great Hades in bronze in the forecourt: on a broad pedestal with a wreath, bearded in a long robe, his
+    bident raised in his right hand, a gilt key held out in his left; Cerberus seated at his left side."""
+    cx, cy = HD_GOD
+    dw, dh = HD_DIE
+    z = MO.die(b, cx, cy, PAVE, dw, dh)
+    if b.detail:
+        MO.wreath(b, (cx, cy + dw, PAVE + dh * 0.5), (0, 1), 0.3, part="gilt_bronze", leaves=20)
+    hx0 = cx + 0.45
+    s = HD_H / 1.7
+    m = b.mark()
+    SC.figure(b, hx0, cy, z, HD_H, robed=True, raised=True, spear=False, tint=0.38)
+    K.blob(b, (hx0, cy + 0.13 * s, z + 1.52 * s), (1, 0, 0), (0, 1, 0), (0, 0, 1),  # the beard
+           lambda u, v, w: 1.0 / math.sqrt((u / (0.075 * s)) ** 2 + (v / (0.05 * s)) ** 2 + (w / (0.11 * s)) ** 2), "bronze",
+           rings=5 if b.detail else 3, segs=7 if b.detail else 4, stage=0.92, tint=0.34)
+    hx, hy, hz = hx0 + 0.33 * s, cy, z + 1.84 * s
+    top = hz + 1.3
+    b.tube_path(_T([(hx, hy + 0.02, hz - 1.9), (hx, hy + 0.02, top)]), t(0.045), "bronze", sides=8 if b.detail else 4, stage=0.92,
+                tint=0.42)
+    for k in (-1, 1):  # the bident's two prongs
+        b.tube_path(_T([(hx, hy + 0.02, top - 0.05), (hx + 0.16 * k, hy + 0.02, top + 0.1), (hx + 0.17 * k, hy + 0.02, top + 0.6)]),
+                    t(0.035), "gilt_bronze", sides=6 if b.detail else 3, stage=0.93, tint=0.55)
+    lx, ly, lz = hx0 - 0.245 * s, cy + 0.05 * s + 0.08, z + 0.9 * s + 0.1  # the left hand held out, the key in it
+    b.tube_path(_T([(hx0 - 0.2 * s, cy + 0.02 * s, z + 1.12 * s), (lx, ly, lz)]), t(0.05 * s), "bronze", sides=8 if b.detail else 4,
+                stage=0.92, tint=0.38)
+    b.tube_path(_T([(lx - 0.04, ly, lz + 0.05), (lx - 0.62, ly, lz + 0.12)]), t(0.04), "gilt_bronze", sides=6 if b.detail else 3,
+                stage=0.93, tint=0.6)  # the key held out west, its bow at the hand, its bit hanging at the far end
+    K.revolve(b, (lx + 0.02, ly, lz + 0.05), (1.0, 0.0, 0.0), [(0.05, 0.0), (0.11, 0.0), (0.11, 0.04), (0.05, 0.04)], "gilt_bronze",
+              sides=12 if b.detail else 5, stage=0.93, tint=0.6)
+    b.cbox(t(lx - 0.6), t(ly - 0.015), t(lz - 0.06), t(0.12), t(0.03), t(0.16), t(0.005), "gilt_bronze", stage=0.93, tint=0.6)
+    _cerberus(b, cx - 0.75, cy - 0.1, z, 1.5)
+    b.solid_since("colossus", m)
+
+
+@makes("fire")
+def torchbearers(b, rng):
+    """The four sculptures (data/gods.json `sculptures`): torchbearers in black marble on pedestals either side of
+    the two stairs, a bronze torch burning in each raised hand."""
+    for k, (x, y, fz) in enumerate(HD_TORCHERS):
+        zb = PAVE + fz if fz == 0 else fz
+        z = MO.die(b, x, y, zb, 0.34, 0.6, meander=False, body="black_marble")
+        s = HD_TORCHER_H / 1.7
+        m = b.mark()
+        SC.figure(b, x, y, z, HD_TORCHER_H, part="black_marble", robed=True, raised=True, spear=False, tint=0.5)
+        hx, hy, hz = x + 0.33 * s, y, z + 1.84 * s
+        b.tube_path(_T([(hx, hy + 0.02, hz - 0.35), (hx, hy + 0.02, hz + 0.4)]), t(0.03), "bronze", sides=6 if b.detail else 3,
+                    stage=0.92, tint=0.45)
+        b.lathe(t(hx), t(hy + 0.02), t(hz + 0.38), [(t(0.03), 0), (t(0.09), t(0.1)), (t(0.08), t(0.13)), (t(0.0), t(0.12))], "bronze",
+                sides=10 if b.detail else 5, stage=0.92, tint=0.5)
+        b.solid_since("torchbearer %d" % (k + 1), m)
+        zf = hz + 0.52
+        b.prop("torchbearer flame %d" % (k + 1), t(hx - 0.12), t(hy - 0.1), t(zf), t(hx + 0.12), t(hy + 0.14), t(zf + 0.5))
+        _fire(b, hx, hy + 0.02, zf - 0.03, 0.07, 0.06, (0.25, 0.42), 6, "torchbearer %d" % k)
+
+
+@makes("water", "fire")
+def styx_and_cave(b, rng):
+    """In the west of the forecourt the Styx: a round pool of dark water in a black marble rim, Charon's boat moored
+    in it, its pole laid along it, a bronze dish of obols on the rim; behind it in the middle terrace's face the
+    mouth of the Ploutonion: rough blocks round a dark opening, pale vapour breathing out of it."""
+    cx, cy, r = HD_STYX
+    rim = PAVE + 0.5
+    A.basin(b, "styx", cx, cy, r, PAVE, rim, wall=0.14, part="black_marble", tint=0.5, band=False)
+    wz = rim - 0.1
+    A.pool_face(b, cx, cy, r - 0.14, wz, n=32 if b.detail else 10)
+    # Charon's boat: a narrow dark hull along x, its stem and stern raised, a pole along it.
+    L, W, H = 3.2, 0.5, 0.42
+    bx, by = cx - 0.1, cy + 0.2
+    spine = [(bx - L / 2 + L * k / 14, by, wz + 0.05 + 0.25 * (abs(k - 7) / 7) ** 3) for k in range(15)]
+    m = b.mark()
+    K.loft(b, spine, (0.0, 1.0, 0.0), lambda f: W * max(0.08, math.sin(math.pi * f)) ** 0.7,
+           lambda f: H * 0.5 * (0.5 + 0.5 * math.sin(math.pi * f)), lambda f: 0.0, "pitched_wood", sides=12 if b.detail else 6, stage=0.8,
+           tint=0.4)
+    for e in (-1, 1):  # the raised stem and stern posts
+        b.tube_path(_T([(bx + e * L / 2, by, wz + 0.25), (bx + e * (L / 2 + 0.12), by, wz + 0.75)]), t(0.04), "pitched_wood", sides=5 if b.detail else 3,
+                    stage=0.8, tint=0.4)
+    b.tube_path(_T([(bx - 1.4, by + 0.12, wz + 0.42), (bx + 1.5, by - 0.1, wz + 0.48)]), t(0.025), "wood", sides=5 if b.detail else 3,
+                stage=0.82, tint=0.5)  # the pole
+    b.solid_since("charon's boat", m)
+    x0, x1 = HD_CAVE
+    yf = HD_L1[3]
+    zc = HD_Z1 - 0.15
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " cave")
+    ow, oh = x1 - x0 - 1.0, 1.5  # the opening, dark (black paint over the terrace's face)
+    ox = (x0 + x1) / 2
+    pts = [(ox - ow / 2, yf + 0.03, PAVE + 0.02)]
+    for k in range(9):
+        a = math.pi * k / 8
+        pts.append((ox - ow / 2 * math.cos(a), yf + 0.03, PAVE + 0.75 + (oh - 0.75) * math.sin(a) + (0.0 if k in (0, 8) else 0.06 * g.uniform(-1, 1))))
+    pts.append((ox + ow / 2, yf + 0.03, PAVE + 0.02))
+    K.plate(b, pts, (0.0, 1.0, 0.0), 0.02, "black_paint", stage=0.35, tint=0.3)
+    n = 11 if b.detail else 5
+    for k in range(n):  # the rough blocks round it
+        a = math.pi * k / (n - 1)
+        rx, rz = ow / 2 + 0.4, oh + 0.25
+        px, pz = ox - rx * math.cos(a), PAVE + max(0.25, 0.75 + (rz - 0.75) * math.sin(a))
+        sz = g.uniform(0.32, 0.5)
+        b.cbox(t(px - sz / 2), t(yf), t(pz - sz / 2), t(sz), t(0.35), t(sz), t(0.04), "stone", stage=0.36, tint=g.uniform(0.3, 0.5))
+    b.solid("cave blocks", t(ox - ow / 2 - 0.7), t(yf), t(PAVE), t(ox + ow / 2 + 0.7), t(yf + 0.36), t(PAVE + oh + 0.55))
+    gv = random.Random("cave vapour")
+    for k in range(6 if b.detail else 3):  # the vapour breathing out: soft puffs drifting out, up and apart
+        f = k / 5
+        r = 0.24 + 0.2 * f
+        ph = gv.uniform(0, 6.3)
+        K.blob(b, (ox + 0.5 * f * (1 if k % 2 else -1), yf + 0.3 + 0.7 * f, PAVE + 1.0 + 1.5 * f), (1, 0, 0), (0, 1, 0), (0, 0, 1),
+               lambda u, v, w, r=r, ph=ph: r * (1.0 + 0.18 * math.sin(3 * u + ph) * math.cos(2 * w + ph)), "light_smoke",
+               rings=7 if b.detail else 3, segs=9 if b.detail else 4, stage=0.97, tint=0.6)
+    _ = zc
+
+
+@makes("plant", "soil")
+def asphodel_meadow(b, rng):
+    """On the middle terrace in the west the asphodel meadow: earth in a low marble kerb, grass, asphodels (tall
+    stems, spikes of white stars) and narcissus."""
+    x0, y0, x1, y1 = HD_MEADOW
+    z = HD_Z1
+    k = 0.2
+    for i, (ax, ay, w, d) in enumerate(((x0, y0, x1 - x0, k), (x0, y1 - k, x1 - x0, k), (x0, y0 + k, k, y1 - y0 - 2 * k),
+                                        (x1 - k, y0 + k, k, y1 - y0 - 2 * k))):
+        b.solid("meadow kerb %d" % (i + 1), t(ax), t(ay), t(z - 0.17), t(ax + w), t(ay + d), t(z + 0.2), block="meadow")
+        b.cbox(t(ax), t(ay), t(z - 0.17), t(w), t(d), t(0.37), t(0.012), "marble", stage=0.4, tint=0.62)
+    b.box(t(x0 + k), t(y0 + k), t(z - 0.17), t(x1 - x0 - 2 * k), t(y1 - y0 - 2 * k), t(0.25), "soil", stage=0.42, tint=0.4)
+    b.solid("meadow earth", t(x0 + k), t(y0 + k), t(z - 0.17), t(x1 - k), t(y1 - k), t(z + 0.08))
+    if not b.detail:
+        g = random.Random("asphodel far")  # far off: the white spikes as a few tufts on the earth
+        for n in range(14):
+            K.blob(b, (g.uniform(x0 + 0.8, x1 - 0.8), g.uniform(y0 + 0.8, y1 - 0.8), z + 0.3), (1, 0, 0), (0, 1, 0), (0, 0, 1),
+                   lambda u, v, w: 0.3, "flower_white", rings=3, segs=4, stage=0.95, tint=0.5)
+        return
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " asphodel")
+    zg = z + 0.08
+    for n in range(520):
+        gx, gy = g.uniform(x0 + 0.35, x1 - 0.35), g.uniform(y0 + 0.35, y1 - 0.35)
+        roll = g.random()
+        if roll < 0.55:  # grass
+            for j in range(3):
+                a = g.uniform(0, 2 * math.pi)
+                b.strand((t(gx), t(gy), t(zg)), (t(gx + 0.05 * math.cos(a)), t(gy + 0.05 * math.sin(a)), t(zg + g.uniform(0.15, 0.3))),
+                         t(0.025), "grass", stage=0.95, tint=g.uniform(0.3, 0.7))
+        elif roll < 0.85:  # an asphodel: a stem, a spike of white stars
+            h = g.uniform(0.6, 0.95)
+            b.strand((t(gx), t(gy), t(zg)), (t(gx), t(gy), t(zg + h)), t(0.014), "grass", stage=0.95, tint=0.45)
+            for j in range(4):
+                K.blob(b, (gx, gy, zg + h - 0.3 + 0.09 * j), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.035, "flower_white",
+                       rings=3, segs=4, stage=0.96, tint=g.uniform(0.5, 0.8))
+        else:  # a narcissus
+            h = g.uniform(0.3, 0.45)
+            b.strand((t(gx), t(gy), t(zg)), (t(gx), t(gy), t(zg + h)), t(0.012), "grass", stage=0.95, tint=0.5)
+            b.lathe(t(gx), t(gy), t(zg + h), [(t(0.0), 0), (t(0.06), t(0.015)), (t(0.025), t(0.03)), (t(0.02), t(0.06)), (t(0.0), t(0.05))],
+                    "flower_yellow", sides=6, stage=0.96, tint=g.uniform(0.5, 0.8))
+
+
+@makes("plant", "soil")
+def pomegranate_grove(b, rng):
+    """On the middle terrace in the east Persephone's pomegranate trees: three small trees in a kerbed bed of earth
+    (bo_orchard.tree's form), red fruit hanging out of their crowns."""
+    import bo_orchard as OR
+    x0, y0, x1, y1 = HD_GROVE
+    z = HD_Z1
+    k = 0.2
+    for i, (ax, ay, w, d) in enumerate(((x0, y0, x1 - x0, k), (x0, y1 - k, x1 - x0, k), (x0, y0 + k, k, y1 - y0 - 2 * k),
+                                        (x1 - k, y0 + k, k, y1 - y0 - 2 * k))):
+        b.solid("grove kerb %d" % (i + 1), t(ax), t(ay), t(z - 0.17), t(ax + w), t(ay + d), t(z + 0.2), block="grove")
+        b.cbox(t(ax), t(ay), t(z - 0.17), t(w), t(d), t(0.37), t(0.012), "marble", stage=0.4, tint=0.62)
+    b.box(t(x0 + k), t(y0 + k), t(z - 0.17), t(x1 - x0 - 2 * k), t(y1 - y0 - 2 * k), t(0.25), "soil", stage=0.42, tint=0.4)
+    b.solid("grove earth", t(x0 + k), t(y0 + k), t(z - 0.17), t(x1 - k), t(y1 - k), t(z + 0.08))
+    zg = z + 0.08
+    for n, tx in enumerate((x0 + 1.5, (x0 + x1) / 2, x1 - 1.5)):
+        ty = (y0 + y1) / 2 + (1.4 if n == 1 else -1.4)
+        sc = 1.4
+        name = "pomegranate tree %d" % (n + 1)
+        OR.tree(b, tx, ty, sc if b.detail else sc * 0.94, 0, name=name, fallen=False, z0=zg)
+        crown_z = zg + 0.82 * sc
+        ga = random.Random(name + " fruit")
+        for k_ in range(26 if b.detail else 6):
+            lx, ly, lz, r = ga.choice(_apple_lobes(name)[1:])
+            th, el = ga.uniform(0, 2 * math.pi), ga.uniform(-0.7, 0.3)
+            rr = r * sc * (1.0 if b.detail else 1.15)
+            ccx, ccy, ccz = tx + lx * sc, ty + ly * sc, crown_z + lz * sc + rr * 0.85
+            ro = rr * (1.03 if b.detail else 0.96)
+            px, py, pz = ccx + ro * math.cos(el) * math.cos(th), ccy + ro * math.cos(el) * math.sin(th), ccz + ro * math.sin(el)
+            if math.hypot(px - tx, py - ty) < 0.25 * sc:
+                continue
+            ar = 0.09
+            b.lathe(t(px), t(py), t(pz - ar), [(t(0.0), 0), (t(ar * 0.9), t(ar * 0.5)), (t(ar), t(ar)), (t(ar * 0.3), t(ar * 1.8)),
+                    (t(ar * 0.35), t(ar * 2.0)), (t(0.0), t(ar * 1.9))], "flower_red", sides=8 if b.detail else 5, stage=0.97,
+                    tint=ga.uniform(0.3, 0.55))
+
+
+def horn_of_plenty(b, rng):
+    """In the east of the forecourt Plouton's horn of plenty: on a marble platform a great gilt horn lying curved, its
+    mouth to the west, banded with orichalc rings, pouring out a heap of silver cakes and gold coins."""
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " horn")
+    x0, y0, x1, y1 = HD_HORN
+    zp = PAVE + 0.4
+    b.solid("horn platform", t(x0), t(y0), t(PAVE), t(x1), t(y1), t(zp))
+    b.cbox(t(x0), t(y0), t(PAVE), t(x1 - x0), t(y1 - y0), t(0.4), t(0.015), "marble", stage=0.3, tint=0.6)
+    if b.detail:
+        D.meander(b, x0 + 0.1, y1 + 0.005, x1 - x0 - 0.2, PAVE + 0.15, along_x=True, outward=1, unit=0.07, part="red_paint", stage=0.32)
+    cy = (y0 + y1) / 2 + 0.3
+    n = 22 if b.detail else 9
+    spine = []
+    for k in range(n):  # from the curled tip in the east to the open mouth in the west
+        f = k / (n - 1)
+        a = math.pi * 1.1 * (1 - f)
+        spine.append((x1 - 0.7 - 4.6 * f + 1.6 * math.cos(a) * (1 - f), cy - 0.3 * f, zp + 1.15 + 2.1 * math.sin(a) * (1 - f) ** 1.3))
+    m = b.mark()
+    K.loft(b, spine, (0.0, 1.0, 0.0), lambda f: 0.07 + 1.08 * f ** 1.6, lambda f: 0.07 + 1.08 * f ** 1.6, lambda f: 0.0, "gilt_bronze",
+           sides=20 if b.detail else 8, stage=0.8, tint=0.55)
+    if b.detail:
+        for k in (6, 10, 14, 18):  # the orichalc rings
+            f = k / (n - 1)
+            p, q = spine[k], spine[k + 1]
+            K.revolve(b, p, tuple(q[i] - p[i] for i in range(3)), [(0.08 + 1.08 * f ** 1.6, -0.04), (0.12 + 1.08 * f ** 1.6, 0.0),
+                      (0.08 + 1.08 * f ** 1.6, 0.04)], "orichalc", sides=20, stage=0.82, tint=0.6)
+    b.solid_since("horn", m)
+    mx, my, mz = spine[-1]
+    hx0, hx1 = mx - 3.3, mx - 0.25  # the heap poured out west of the mouth
+    b.prop("treasure heap", t(hx0), t(my - 1.3), t(zp), t(hx1), t(my + 1.3), t(zp + 1.0))
+    b.lathe(t((hx0 + hx1) / 2), t(my), t(zp), [(t(1.45), 0), (t(1.05), t(0.3)), (t(0.5), t(0.6)), (t(0.0), t(0.72))], "silver",
+            sides=20 if b.detail else 8, stage=0.85, tint=0.45, smooth=1 if b.detail else 0)
+    if b.detail:
+        for k in range(70):
+            a, r = g.uniform(0, 2 * math.pi), g.uniform(0.0, 1.3)
+            px, py = (hx0 + hx1) / 2 + r * math.cos(a), my + r * math.sin(a)
+            hz = zp + max(0.0, 0.72 * (1 - r / 1.45)) + 0.01
+            if g.random() < 0.55:
+                b.lathe(t(px), t(py), t(hz), [(t(0.05), 0), (t(0.05), t(0.012)), (t(0.0), t(0.012))], "gilt_bronze", sides=8, stage=0.86,
+                        tint=g.uniform(0.4, 0.8))
+            else:
+                b.cbox(t(px - 0.12), t(py - 0.06), t(hz), t(0.24), t(0.12), t(0.06), t(0.01), "silver", stage=0.86, tint=g.uniform(0.4, 0.8))
+
+
+@makes("plant")
+def hades_greens(b, rng):
+    """Cypresses (his tree) at the back corners of the upper terrace and along the forecourt's front, bronze torches
+    on tall stands at the foot of the grand stair."""
+    crng = random.Random(59)
+    for x, y in ((13.0, 1.4), (29.0, 1.4)):
+        P.cypress(b, crng, x, y, z=HD_Z2, h=4.0 + crng.uniform(-0.2, 0.3))
+    for x, y in ((6.0, 26.9), (14.5, 26.9), (27.5, 26.9), (36.0, 26.9)):
+        P.cypress(b, crng, x, y, z=PAVE, h=3.8 + crng.uniform(-0.2, 0.3))
+
+
+def build_hades(b, rng, room):
+    b.wonk = 0.12  # 21 tiles wide
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " terraces")
+    paving(b, HADES_W, HADES_D, rng, SPECIAL["sanctuary_hades"], bare=((HD_L1[0], HD_L1[1], HD_L1[2], HD_L1[3]),))
+    _terrace(b, g, HD_L1, 0.0, HD_Z1, "middle terrace", bare=(HD_MEADOW, HD_GROVE))
+    _terrace(b, g, HD_L2, HD_Z1, HD_Z2, "upper terrace")
+    sx0, sx1, sy0, sy1 = HD_STAIR1
+    _stair(b, g, sx0, sx1, sy0, sy1, PAVE, HD_Z1, "grand stair")
+    sx0, sx1, sy0, sy1 = HD_STAIR2
+    _stair(b, g, sx0, sx1, sy0, sy1, HD_Z1, HD_Z2, "upper stair")
+    with _level(PAVE=HD_Z1):
+        stoas(b, rng, HD_STOAS)
+    with _level(PAVE=HD_Z2, **HD_TEMPLE):
+        krepis(b, rng)
+        temple(b, rng, room, lambda bb, c: bident_relief(bb, c))
+    with _level(PAVE=HD_Z1, ALTAR=HD_ALTAR):
+        altar(b, rng, offering=obol_offering, ivy=False)
+    hades_colossus(b, rng)
+    torchbearers(b, rng)
+    styx_and_cave(b, rng)
+    asphodel_meadow(b, rng)
+    pomegranate_grove(b, rng)
+    horn_of_plenty(b, rng)
+    hades_greens(b, rng)
+    tx0, ty0, tx1, ty1 = HD_TEMPLE["TEMPLE"]
+    gx, gy = HD_GOD
+    top = HD_Z2 + STEPS * STEP_H + HD_TEMPLE["WALL_H"] + 1.6
+    scaffolds(b, [((tx0, ty0, tx1, ty1), top)] + [(r_, HD_Z1 + STOA_H + 1.2) for r_ in HD_STOAS] +
+              [((gx - 1.5, gy - 1.5, gx + 1.5, gy + 1.5), HD_DIE[1] + HD_H * 1.15 + 1.6)],
+              bases=[HD_Z2] + [HD_Z1] * len(HD_STOAS) + [0.0])
+
+
 BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes, "sanctuary_aphrodite": build_aphrodite, "sanctuary_ares": build_ares,
          "sanctuary_hephaestus": build_hephaestus,
          "sanctuary_artemis": build_artemis, "sanctuary_apollo": build_apollo,
          "sanctuary_athena": build_athena, "sanctuary_atlas": build_atlas, "sanctuary_demeter": build_demeter,
-         "sanctuary_hera": build_hera}
+         "sanctuary_hera": build_hera,
+         "sanctuary_hades": build_hades}
