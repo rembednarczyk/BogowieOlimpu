@@ -2151,7 +2151,260 @@ def build_atlas(b, rng, room):
               [((mid - GARDEN_GATE / 2 - 0.7, GARDEN[3] - 0.7, mid + GARDEN_GATE / 2 + 0.7, GARDEN[3] + 0.2), GARDEN_H + 1.4),
                ((gx - 1.2, gy - 1.2, gx + 1.2, gy + 1.2), ATLAS_DIE[1] + ATLAS_H * 1.13 + 2 * GLOBE_R + 0.4)])
 
+
+# --- The sanctuary of Demeter (18 x 12 tiles, 36 x 24 m) ------------------------------------------------------------
+# Demeter (common knowledge): the goddess of the grain and the harvest, the mother of Persephone, whom she sought
+# with torches; the sheaf and the ears of wheat, the poppy, the torch; at Eleusis the sacred field where the first
+# grain was sown, the threshing floors, the kernos (a ring of little cups for the first fruits), the procession of
+# maidens carrying baskets of first fruits on their heads (kanephoroi). The game (Z:120, data/gods.json): her
+# sanctuary blesses the farms, the land round it turns to meadow; ten sculptures. The plot: the temple of the Grove
+# moved to the middle (DMX east, DMY south), a stoa either side of it at the back, the sacred field of wheat in the
+# west, the threshing floor with its sheaves and its heap of grain in the east, the bronze Demeter with a torch and
+# ears of wheat on the great pedestal at the front, the ten marble basket bearers lining the way to her.
+
+DMX, DMY = 8.0, 5.0
+DEM_STOAS = ((1.0, 1.0, 9.0, 6.4), (27.0, 1.0, 35.0, 6.4))
+DEM_GOD = (18.0, 19.4)  # the colossus's pedestal's middle
+DEM_DIE = (0.95, 1.5)
+DEM_H = 3.8
+BEARERS = tuple((x, y) for y in (15.8, 17.6, 19.4, 21.2, 23.0) for x in (13.8, 22.2))
+BEARER_H = 1.9
+SACRED_FIELD = (1.4, 8.4, 11.4, 20.8)  # x0, y0, x1, y1 of its kerb
+FIELD_KERB = 0.22
+THRESHING = (29.6, 15.6, 3.6)  # the floor's middle and radius
+
+
+@D.finishing
+def sheaf_relief(b, c):
+    """A gilt sheaf of wheat on the pediment's face: stalks bound at the waist, the ears fanned at the head."""
+    x, y, z = c
+    b.prop("pediment sheaf", t(x - 0.36), t(y), t(z - 0.42), t(x + 0.36), t(y + 0.1), t(z + 0.4))
+    n = 9 if b.detail else 3
+    for k in range(n):
+        f = (k - (n - 1) / 2) / max(1, (n - 1) / 2)
+        foot, waist, head = (x + 0.14 * f, y + 0.04, z - 0.38), (x + 0.02 * f, y + 0.04, z - 0.1), (x + 0.26 * f, y + 0.04, z + 0.22)
+        b.tube_path(_T([foot, waist, head]), t(0.018), "gilt_bronze", sides=5 if b.detail else 3, stage=0.9, tint=0.55)
+        if b.detail:
+            K.blob(b, (head[0] + 0.05 * f, y + 0.05, head[2] + 0.08), (1, 0, 0), (0, 0, 1), (0, 1, 0),
+                   lambda u, v, w: 0.06 / math.sqrt((u / 0.4) ** 2 + 1.0 * v * v + (w / 0.4) ** 2), "gilt_bronze", rings=5,
+                   segs=6, stage=0.9, tint=0.65)
+    b.lathe(t(x), t(y + 0.04), t(z - 0.14), [(t(0.05), 0), (t(0.05), t(0.06))], "gilt_bronze", sides=8, stage=0.9, tint=0.4)
+
+
+@makes("grain")
+def kernos_offering(b, rng, x0, y0, x1, y1, top):
+    """Demeter's: a kernos (a clay ring with little cups of first fruits on it, grain in them) and a sheaf laid down."""
+    px, py = x0 + 0.65, (y0 + y1) / 2
+    R = 0.2
+    b.prop("altar kernos", t(px - R - 0.08), t(py - R - 0.08), t(top), t(px + R + 0.08), t(py + R + 0.08), t(top + 0.2))
+    b.lathe(t(px), t(py), t(top), [(t(0.12), 0), (t(0.16), t(0.05)), (t(0.24), t(0.08)), (t(0.24), t(0.1)), (t(0.0), t(0.1))],
+            "orange_clay", sides=20 if b.detail else 8, stage=0.95, tint=0.5)
+    for k in range(8 if b.detail else 4):
+        a = 2 * math.pi * k / (8 if b.detail else 4)
+        cx, cy = px + R * math.cos(a), py + R * math.sin(a)
+        b.lathe(t(cx), t(cy), t(top + 0.1), [(t(0.03), 0), (t(0.05), t(0.07)), (t(0.045), t(0.08)), (t(0.0), t(0.06))], "orange_clay",
+                sides=10 if b.detail else 5, stage=0.95, tint=0.45)
+        b.lathe(t(cx), t(cy), t(top + 0.16), [(t(0.04), 0), (t(0.0), t(0.02))], "grain", sides=8 if b.detail else 4, stage=0.95,
+                tint=0.6)
+    _sheaf(b, x1 - 0.55, py, top, lying=True)
+
+
+@makes("grain", "straw")
+def _sheaf(b, x, y, z, lying=False, s=1.0, name=None):
+    """A sheaf of wheat (bo_farm.sheaf's): stalks of straw bound at the waist, the ears fanned at the head; stood up,
+    or laid along x."""
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " sheaf %.1f %.1f" % (x, y))
+    if lying:
+        b.prop(name or "sheaf %.1f %.1f" % (x, y), t(x - 0.45 * s), t(y - 0.13 * s), t(z), t(x + 0.45 * s), t(y + 0.13 * s), t(z + 0.2 * s))
+    else:
+        b.prop(name or "sheaf %.1f %.1f" % (x, y), t(x - 0.15 * s), t(y - 0.13 * s), t(z), t(x + 0.15 * s), t(y + 0.13 * s), t(z + 0.98 * s))
+    n = 14 if b.detail else 5
+
+    def P(u, v, w):  # along, across, up -> world
+        return (x + u, y + v, z + w) if not lying else (x + w - 0.42 * s, y + v, z + 0.1 * s + u * 0.3)
+    for k in range(n):
+        a = 2 * math.pi * k / n + g.uniform(-0.2, 0.2)
+        r0, r1 = g.uniform(0.04, 0.1) * s, g.uniform(0.07, 0.12) * s
+        foot = P(r0 * math.cos(a), r0 * math.sin(a) * 0.8, 0.013)
+        waist = P(0.02 * math.cos(a), 0.02 * math.sin(a), 0.4 * s)
+        head = P(r1 * math.cos(a), r1 * math.sin(a) * 0.8, g.uniform(0.75, 0.85) * s)
+        b.tube_path(_T([foot, waist, head]), t(0.012 * s), "hay", sides=4, stage=0.95, tint=g.uniform(0.5, 0.8))
+        if b.detail:
+            tip = P(r1 * 1.1 * math.cos(a), r1 * 1.1 * math.sin(a) * 0.8, g.uniform(0.75, 0.85) * s + 0.09 * s)
+            b.strand(tuple(t(c) for c in head), tuple(t(c) for c in tip), t(0.022 * s), "grain", stage=0.95, tint=g.uniform(0.4, 0.8))
+    wx, wy, wz = P(0.0, 0.0, 0.37 * s)
+    if lying:
+        b.tube_path(_T([(wx, wy - 0.05 * s, wz - 0.05 * s), (wx, wy + 0.05 * s, wz - 0.05 * s), (wx, wy + 0.05 * s, wz + 0.05 * s),
+                        (wx, wy - 0.05 * s, wz + 0.05 * s), (wx, wy - 0.05 * s, wz - 0.05 * s)]), t(0.01), "rope", sides=4, stage=0.95)
+    else:
+        b.lathe(t(wx), t(wy), t(wz), [(t(0.04 * s), 0), (t(0.04 * s), t(0.05 * s))], "rope", sides=8 if b.detail else 5, stage=0.95)
+
+
+@makes("fire", "grain")
+def demeter_colossus(b, rng):
+    """The great Demeter in bronze at the front: on a tall pedestal with a wreath of wheat ears in relief, in a long
+    robe, a torch raised in her right hand (burning), a bunch of gilt ears of wheat held out in her left."""
+    cx, cy = DEM_GOD
+    dw, dh = DEM_DIE
+    z = MO.die(b, cx, cy, PAVE, dw, dh)
+    if b.detail:
+        MO.wreath(b, (cx, cy + dw, PAVE + dh * 0.5), (0, 1), 0.26, part="gilt_bronze", leaves=18)
+    s = DEM_H / 1.7
+    m = b.mark()
+    SC.figure(b, cx, cy, z, DEM_H, robed=True, raised=True, spear=False, tint=0.4)
+    hx, hy, hz = cx + 0.33 * s, cy, z + 1.84 * s  # the raised hand: the torch's shaft through it
+    b.tube_path(_T([(hx, hy + 0.02, hz - 0.5), (hx, hy + 0.02, hz + 0.6)]), t(0.04), "bronze", sides=8 if b.detail else 4,
+                stage=0.92, tint=0.45)
+    b.lathe(t(hx), t(hy + 0.02), t(hz + 0.55), [(t(0.04), 0), (t(0.11), t(0.12)), (t(0.1), t(0.16)), (t(0.0), t(0.14))], "bronze",
+            sides=12 if b.detail else 6, stage=0.92, tint=0.5)
+    lx, ly, lz = cx - 0.245 * s, cy + 0.05 * s + 0.08, z + 0.9 * s + 0.1  # the left hand held out, the ears in it
+    b.tube_path(_T([(cx - 0.2 * s, cy + 0.02 * s, z + 1.12 * s), (lx, ly, lz)]), t(0.05 * s), "bronze", sides=8 if b.detail else 4,
+                stage=0.92, tint=0.4)
+    for k in range(7 if b.detail else 3):
+        a = math.pi * (0.2 + 0.6 * k / 6)
+        tip = (lx - 0.45 * math.cos(a) * 0.6, ly + 0.05, lz + 0.45 * math.sin(a) + 0.1)
+        b.tube_path(_T([(lx, ly, lz - 0.15), tip]), t(0.014), "gilt_bronze", sides=4, stage=0.93, tint=0.55)
+        K.blob(b, tip, (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda u, v, w: 0.06 / math.sqrt((u / 0.35) ** 2 + v * v + (w / 0.35) ** 2),
+               "gilt_bronze", rings=5 if b.detail else 3, segs=6 if b.detail else 4, stage=0.93, tint=0.65)
+    b.solid_since("colossus", m)
+    zf = hz + 0.69  # the flame on the torch's cup
+    b.prop("torch flame", t(hx - 0.14), t(hy - 0.12), t(hz + 0.72), t(hx + 0.14), t(hy + 0.16), t(zf + 0.55))  # above the cup
+    _fire(b, hx, hy + 0.02, zf - 0.02, 0.09, 0.07, (0.3, 0.5), 6, "demeter torch")
+
+
+def basket_bearers(b, rng):
+    """The ten sculptures (data/gods.json `sculptures`): marble maidens in long robes lining the way to the goddess,
+    five either side, each on a low pedestal with a basket of first fruits on her head, gilt ears of wheat standing
+    out of it."""
+    for k, (x, y) in enumerate(BEARERS):
+        z = MO.die(b, x, y, PAVE, 0.3, 0.42, meander=False, body="marble")
+        s = BEARER_H / 1.7
+        m = b.mark()
+        SC.figure(b, x, y, z, BEARER_H, part="marble", robed=True, raised=False, spear=False, tint=0.62)
+        zc = z + 1.755 * s  # her head's top: the basket's foot
+        b.lathe(t(x), t(y), t(zc - 0.02), [(t(0.1), 0), (t(0.17), t(0.16)), (t(0.18), t(0.2)), (t(0.0), t(0.17))], "marble",
+                sides=16 if b.detail else 6, stage=0.6, tint=0.6, shape=(lambda a: 1.0 + 0.04 * math.sin(12 * a)) if b.detail else None)
+        b.solid_since("bearer %d" % (k + 1), m)
+        if b.detail:
+            for j in range(5):
+                a = 2 * math.pi * j / 5 + k
+                foot = (x + 0.05 * math.cos(a), y + 0.05 * math.sin(a), zc + 0.15)
+                tip = (x + 0.13 * math.cos(a), y + 0.13 * math.sin(a), zc + 0.42)
+                b.tube_path(_T([foot, tip]), t(0.01), "gilt_bronze", sides=4, stage=0.62, tint=0.5)
+                K.blob(b, tip, (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.04 / math.sqrt(u * u + v * v + (w / 2.2) ** 2),
+                       "gilt_bronze", rings=4, segs=5, stage=0.62, tint=0.65)
+
+
+@makes("grain", "straw", "plant", "soil")
+def sacred_field(b, rng):
+    """The sacred field in the west, where the first grain was sown: a low marble kerb round tilled earth in ridges,
+    ripe wheat on them in rows; poppies among the wheat at its edges; a sheaf stood at each corner."""
+    import bo_farm as FA
+    x0, y0, x1, y1 = SACRED_FIELD
+    k = 0.2
+    for i, (ax, ay, w, d) in enumerate(((x0, y0, x1 - x0, k), (x0, y1 - k, x1 - x0, k), (x0, y0 + k, k, y1 - y0 - 2 * k),
+                                        (x1 - k, y0 + k, k, y1 - y0 - 2 * k))):
+        b.solid("field kerb %d" % (i + 1), t(ax), t(ay), t(PAVE), t(ax + w), t(ay + d), t(PAVE + FIELD_KERB), block="field")
+        b.cbox(t(ax), t(ay), t(PAVE), t(w), t(d), t(FIELD_KERB), t(0.012), "marble", stage=0.3, tint=0.62)
+    ix0, iy0, ix1, iy1 = x0 + k, y0 + k, x1 - k, y1 - k
+    b.box(t(ix0), t(iy0), t(PAVE), t(ix1 - ix0), t(iy1 - iy0), t(0.04), "soil", stage=0.32, tint=0.4)
+    b.solid("field earth", t(ix0), t(iy0), t(PAVE), t(ix1), t(iy1), t(PAVE + 0.04))
+    z = PAVE + 0.04
+    rows = 20
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " field")
+    for r in range(rows):
+        cy = iy0 + (iy1 - iy0) * (r + 0.5) / rows
+        b.box(t(ix0 + 0.15), t(cy - 0.1), t(z), t(ix1 - ix0 - 0.3), t(0.2), t(0.05), "soil", stage=0.33, tint=0.5)  # the ridge
+        if not b.detail:
+            b.box(t(ix0 + 0.2), t(cy - 0.1), t(z + 0.05), t(ix1 - ix0 - 0.4), t(0.2), t(0.78), "hay", stage=0.95, tint=0.55)
+            continue
+        b.box(t(ix0 + 0.22), t(cy - 0.07), t(z + 0.05), t(ix1 - ix0 - 0.44), t(0.14), t(0.42), "hay", stage=0.94, tint=0.45)  # the stalks' mass
+        xx = ix0 + 0.25
+        while xx < ix1 - 0.2:
+            FA._plant(b, "wheat", 5, xx + g.uniform(-0.04, 0.04), cy + g.uniform(-0.03, 0.03), z + 0.05, g)
+            if (r in (0, rows - 1) or xx < ix0 + 0.6 or xx > ix1 - 0.6) and g.random() < 0.3:  # a poppy at the edges
+                px, py = xx + 0.12, cy + g.uniform(-0.08, 0.08)
+                ph = g.uniform(0.5, 0.7)
+                b.strand((t(px), t(py), t(z + 0.05)), (t(px), t(py), t(z + 0.05 + ph)), t(0.012), "grass", stage=0.95, tint=0.4)
+                b.lathe(t(px), t(py), t(z + 0.05 + ph), [(t(0.0), 0), (t(0.045), t(0.02)), (t(0.05), t(0.04)), (t(0.0), t(0.035))],
+                        "flower_red", sides=6, stage=0.96, tint=g.uniform(0.5, 0.8))
+            xx += 0.24
+    for sx, sy in ((x0 - 0.35, y0 - 0.0), (x1 + 0.35, y0 - 0.0), (x0 - 0.35, y1), (x1 + 0.35, y1)):
+        _sheaf(b, sx, sy, PAVE)
+
+
+@makes("grain", "straw")
+def threshing_floor(b, rng):
+    """The threshing floor in the east: a round floor of stone slabs with a kerb of upright stones, a heap of
+    threshed grain in its middle, a wooden winnowing shovel stuck in it, sheaves stacked round its edge waiting."""
+    cx, cy, R = THRESHING
+    sd = 40 if b.detail else 10
+    b.solid("threshing floor", t(cx - R), t(cy - R), t(PAVE), t(cx + R), t(cy + R), t(PAVE + 0.1))
+    b.lathe(t(cx), t(cy), t(PAVE), [(t(R), 0), (t(R), t(0.1)), (t(0.0), t(0.1))], "stone", sides=sd, stage=0.3, tint=0.5)
+    if b.detail:  # the slabs: rings of joints
+        for rr in (R * 0.33, R * 0.66):
+            ring = [(cx + rr * math.cos(a), cy + rr * math.sin(a), PAVE + 0.1) for a in [2 * math.pi * i / 40 for i in range(41)]]
+            b.tube_path(_T(ring), t(0.012), "mortar", sides=3, stage=0.31, caps=False)
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " threshing")
+    n = 28
+    for k in range(n):  # the kerb of upright stones round it
+        a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 0.9) / n
+        mx, my = cx + (R + 0.1) * math.cos((a0 + a1) / 2), cy + (R + 0.1) * math.sin((a0 + a1) / 2)
+        L = 2 * math.pi * (R + 0.1) / n * 0.9
+        ang = (a0 + a1) / 2 + math.pi / 2
+        u = (math.cos(ang) * L / 2, math.sin(ang) * L / 2, 0.0)
+        v = (math.cos(ang - math.pi / 2) * 0.1, math.sin(ang - math.pi / 2) * 0.1, 0.0)
+        w = (0.0, 0.0, 0.14)
+        b.obox((t(mx), t(my), t(PAVE + 0.14)), tuple(t(c) for c in u), tuple(t(c) for c in v), tuple(t(c) for c in w), "stone",
+               stage=0.32, tint=g.uniform(0.35, 0.6))
+        ex, ey = abs(u[0]) + abs(v[0]), abs(u[1]) + abs(v[1])  # each stone its own solid: the floor inside stays free
+        b.solid("threshing kerb %d" % (k + 1), t(mx - ex), t(my - ey), t(PAVE), t(mx + ex), t(my + ey), t(PAVE + 0.28))
+    zf = PAVE + 0.1
+    b.prop("grain heap", t(cx - 1.45), t(cy - 1.45), t(zf), t(cx + 1.45), t(cy + 1.45), t(zf + 1.8))
+    b.lathe(t(cx), t(cy), t(zf), [(t(1.4), 0), (t(1.08), t(0.32)), (t(0.54), t(0.72)), (t(0.0), t(0.88))], "grain",
+            sides=24 if b.detail else 8, stage=0.9, tint=0.55, smooth=2 if b.detail else 0)
+    sx, sy = cx + 0.25, cy + 0.1  # the winnowing shovel stuck in the heap
+    b.tube_path(_T([(sx, sy, zf + 0.35), (sx + 0.25, sy + 0.1, zf + 1.65)]), t(0.025), "wood", sides=6 if b.detail else 4, stage=0.92,
+                tint=0.5)
+    b.obox((t(sx - 0.04), t(sy - 0.02), t(zf + 0.3)), (t(0.14), t(0.0), t(0.0)), (t(0.0), t(0.02), t(0.0)), (t(0.0), t(0.0), t(0.2)),
+           "wood", stage=0.92, tint=0.45)
+    for k in range(12):  # sheaves stood round the edge, inside the kerb
+        a = 2 * math.pi * (k + 0.5) / 12
+        _sheaf(b, cx + (R - 0.62) * math.cos(a), cy + (R - 0.62) * math.sin(a), zf, s=1.05)
+    for j, yy in enumerate((cy - R - 1.5, cy - R - 0.9)):  # sheaves brought in from the field, laid in two rows behind it
+        for i in range(6):
+            _sheaf(b, cx - 2.75 + 1.1 * i + 0.3 * j, yy, PAVE, lying=True, s=1.0)
+
+
+@makes("plant", "soil")
+def demeter_greens(b, rng):
+    """Urns of poppies by the steps, cypresses at the front corners, pots of herbs by the way in."""
+    for px in (MAENADS[0] + DMX, MAENADS[1] + DMX):
+        zz = MO.die(b, px, MAENAD_Y + DMY, PAVE, 0.32, 0.6, meander=b.detail)
+        AE._urn(b, px, MAENAD_Y + DMY, zz, s=1.1, flowers="flower_red", rng=rng, name="urn %.1f" % px)
+    crng = random.Random(47)
+    for x, y in ((1.0, 22.9), (35.0, 22.9), (11.4, 1.3), (24.6, 1.3)):
+        P.cypress(b, crng, x, y, z=PAVE, h=3.6 + crng.uniform(-0.2, 0.3))
+
+
+def build_demeter(b, rng, room):
+    b.wonk = 0.14  # 18 tiles wide
+    paving(b, 36.0, 24.0, rng)
+    stoas(b, rng, DEM_STOAS)
+    krepis(b, rng, dx=DMX, dy=DMY)
+    temple(b, rng, room, lambda bb, c: sheaf_relief(bb, c), dx=DMX, dy=DMY)
+    altar(b, rng, dx=DMX, dy=DMY, offering=kernos_offering, ivy=False)
+    demeter_colossus(b, rng)
+    basket_bearers(b, rng)
+    sacred_field(b, rng)
+    threshing_floor(b, rng)
+    demeter_greens(b, rng)
+    x0, y0, x1, y1 = TEMPLE
+    gx, gy = DEM_GOD
+    scaffolds(b, [((x0 + DMX, y0 + DMY, x1 + DMX, y1 + DMY), 5.6)] + [(r_, STOA_H + 1.2) for r_ in DEM_STOAS] +
+              [((gx - 1.1, gy - 1.1, gx + 1.1, gy + 1.1), DEM_DIE[1] + DEM_H * 1.15 + 1.0)])
+
 BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes, "sanctuary_aphrodite": build_aphrodite, "sanctuary_ares": build_ares,
          "sanctuary_hephaestus": build_hephaestus,
          "sanctuary_artemis": build_artemis, "sanctuary_apollo": build_apollo,
-         "sanctuary_athena": build_athena, "sanctuary_atlas": build_atlas}
+         "sanctuary_athena": build_athena, "sanctuary_atlas": build_atlas, "sanctuary_demeter": build_demeter}

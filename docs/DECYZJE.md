@@ -872,3 +872,6 @@ Właściciel: „Przejrzyj pozostałe modele”, potem „W międzyczasie rób n
 
 Właściciel: „Decyzje: 1.ok ; 2.ok”. 1: mur obronny (`wall_end_*`, `wall_post_*`) zostaje bez filara, reguła R-022 dotyczy murków. 2: na murku podwórza lepianki zostają cztery filary, także na końcach 0,25 m od brzegu działki (to wolne końce).
 
+### 2026-12-06: Ogród Demeter
+
+Właściciel: „Robimy Demeter i dodajemy atlasa”. Ogród Demeter (18 × 12, następny według wielkości): kolos z pochodnią i kłosami, 10 dziewcząt z koszami pierwocin wzdłuż drogi (10 rzeźb z `data/gods.json`), święte pole pszenicy od zachodu, klepisko z kopcem ziarna od wschodu, dwa portyki; STYL-BUDOWLI rozdz. 78 pkt 18. Sanktuaria Atlasa i Demeter dodane do tomu 2 katalogu modeli.

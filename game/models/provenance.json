@@ -9812,6 +9812,43 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, sanktuarium Atlasa (14 × 14): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złota kula nieba z pasem zodiaku w tympanonie; po bokach z tyłu dwa portyki dla pielgrzymów; przed stopniami ołtarz z misą złotych jabłek i kadzielnicą, po bokach urny z kwiatami; przy wejściu brązowy Atlas na wysokim cokole dźwiga na uniesionych dłoniach niebieską kulę nieba ze złotymi gwiazdami, obręczą równika z orichalku i pasem zodiaku; od zachodu ogród Hesperyd w niskim murze z ciosów, brama między filarami ze złoconymi palmetami, drzewo złotych jabłek z brązowym wężem na pniu i cztery marmurowe Hesperydy na cokołach; od wschodu wotywny stos bloków białego i czarnego marmuru od kamieniarzy z bębnem kolumny i kapitelem; cyprysy i donice"
  },
+ "sanctuary_demeter.glb": {
+  "building": "sanctuary_demeter",
+  "footprint": [
+   18,
+   12
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "sanktuarium Demeter (18 × 12): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty snop w tympanonie; po bokach z tyłu dwa portyki; przed stopniami ołtarz z glinianym kernosem z ziarnem w kubeczkach i snopem, po bokach urny z makami; od zachodu święte pole w marmurowym krawężniku z dojrzałą pszenicą w zagonach, makami na skrajach i snopami w narożnikach; od wschodu okrągłe klepisko z płyt w wieńcu kamieni ze stosem ziarna, drewnianą szuflą i dziesięcioma snopami; przy wejściu brązowa Demeter w długiej szacie z płonącą pochodnią w uniesionej ręce i złotymi kłosami w lewej na wysokim cokole; wzdłuż drogi do niej dziesięć marmurowych dziewcząt z koszami pierwocin na głowach; cyprysy"
+ },
+ "sanctuary_demeter_lod1.glb": {
+  "building": "sanctuary_demeter",
+  "footprint": [
+   18,
+   12
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "sanktuarium Demeter (18 × 12): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty snop w tympanonie; po bokach z tyłu dwa portyki; przed stopniami ołtarz z glinianym kernosem z ziarnem w kubeczkach i snopem, po bokach urny z makami; od zachodu święte pole w marmurowym krawężniku z dojrzałą pszenicą w zagonach, makami na skrajach i snopami w narożnikach; od wschodu okrągłe klepisko z płyt w wieńcu kamieni ze stosem ziarna, drewnianą szuflą i dziesięcioma snopami; przy wejściu brązowa Demeter w długiej szacie z płonącą pochodnią w uniesionej ręce i złotymi kłosami w lewej na wysokim cokole; wzdłuż drogi do niej dziesięć marmurowych dziewcząt z koszami pierwocin na głowach; cyprysy"
+ },
+ "sanctuary_demeter_ruin.glb": {
+  "building": "sanctuary_demeter",
+  "ruin": true,
+  "footprint": [
+   18,
+   12
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, sanktuarium Demeter (18 × 12): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty snop w tympanonie; po bokach z tyłu dwa portyki; przed stopniami ołtarz z glinianym kernosem z ziarnem w kubeczkach i snopem, po bokach urny z makami; od zachodu święte pole w marmurowym krawężniku z dojrzałą pszenicą w zagonach, makami na skrajach i snopami w narożnikach; od wschodu okrągłe klepisko z płyt w wieńcu kamieni ze stosem ziarna, drewnianą szuflą i dziesięcioma snopami; przy wejściu brązowa Demeter w długiej szacie z płonącą pochodnią w uniesionej ręce i złotymi kłosami w lewej na wysokim cokole; wzdłuż drogi do niej dziesięć marmurowych dziewcząt z koszami pierwocin na głowach; cyprysy"
+ },
  "sanctuary_dionysus.glb": {
   "building": "sanctuary_dionysus",
   "footprint": [
