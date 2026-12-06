@@ -9627,6 +9627,43 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, sanktuarium Afrodyty (14 × 6): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku z tyłu na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złota muszla w tympanonie; od zachodu ogród różany w czterech podniesionych grządkach z mirtem i marmurowa czasza z gołębiami na skrzyżowaniu ścieżek; od wschodu okrągły basen z wodą i wielką marmurową muszlą przegrzebka, gołębie na brzegu; przed stopniami ołtarz z czarą płatków róż i kadzielnicą; sześć marmurowych Charyt na cokołach; przy wejściu brązowa Afrodyta ze złotym jabłkiem na wysokim cokole; marmurowa ława pod mirtami z gołębiami, mirty w donicach"
  },
+ "sanctuary_apollo.glb": {
+  "building": "sanctuary_apollo",
+  "footprint": [
+   16,
+   10
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "sanktuarium Apollina (16 × 10): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złote słońce w wieńcu laurowym w tympanonie; od zachodu wyrocznia: okrągła marmurowa platforma z omfalosem w rzeźbionej sieci i złotym trójnogiem, wokół pięć drzew laurowych w obrzeżonych grządkach; od wschodu święte źródło: marmurowy mur z brązowym wylotem, z którego woda leje się do okrągłego basenu, cyprysy za murem; przed stopniami ołtarz z czarą do libacji i kadzielnicą; sześć marmurowych Muz na cokołach, co druga z brązową kitarą; przy wejściu brązowy Apollo w długiej szacie z kitarą i złotym wieńcem laurowym na wysokim cokole; laury w donicach, cyprysy w przednich narożnikach"
+ },
+ "sanctuary_apollo_lod1.glb": {
+  "building": "sanctuary_apollo",
+  "footprint": [
+   16,
+   10
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "sanktuarium Apollina (16 × 10): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złote słońce w wieńcu laurowym w tympanonie; od zachodu wyrocznia: okrągła marmurowa platforma z omfalosem w rzeźbionej sieci i złotym trójnogiem, wokół pięć drzew laurowych w obrzeżonych grządkach; od wschodu święte źródło: marmurowy mur z brązowym wylotem, z którego woda leje się do okrągłego basenu, cyprysy za murem; przed stopniami ołtarz z czarą do libacji i kadzielnicą; sześć marmurowych Muz na cokołach, co druga z brązową kitarą; przy wejściu brązowy Apollo w długiej szacie z kitarą i złotym wieńcem laurowym na wysokim cokole; laury w donicach, cyprysy w przednich narożnikach"
+ },
+ "sanctuary_apollo_ruin.glb": {
+  "building": "sanctuary_apollo",
+  "ruin": true,
+  "footprint": [
+   16,
+   10
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, sanktuarium Apollina (16 × 10): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złote słońce w wieńcu laurowym w tympanonie; od zachodu wyrocznia: okrągła marmurowa platforma z omfalosem w rzeźbionej sieci i złotym trójnogiem, wokół pięć drzew laurowych w obrzeżonych grządkach; od wschodu święte źródło: marmurowy mur z brązowym wylotem, z którego woda leje się do okrągłego basenu, cyprysy za murem; przed stopniami ołtarz z czarą do libacji i kadzielnicą; sześć marmurowych Muz na cokołach, co druga z brązową kitarą; przy wejściu brązowy Apollo w długiej szacie z kitarą i złotym wieńcem laurowym na wysokim cokole; laury w donicach, cyprysy w przednich narożnikach"
+ },
  "sanctuary_ares.glb": {
   "building": "sanctuary_ares",
   "footprint": [

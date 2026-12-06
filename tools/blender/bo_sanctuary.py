@@ -1351,6 +1351,227 @@ def build_artemis(b, rng, room):
                   ((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + GOD_H + 0.6)])
 
 
+# --- the Oracle of Apollo (16 x 10, ch. 78 pt 15) ---------------------------------------------------------------------
+# Apollo (common knowledge): god of prophecy, music and light; the kithara, the laurel, the sun; his oracle with the
+# omphalos, the navel stone of the world in its carved net, and the Pythia's gilt tripod; the sacred spring where
+# the pilgrims wash; the Muses his companions. The plot as Artemis's (TX east, TY south): on the west the oracle, a
+# round marble platform with the omphalos and the tripod among laurel trees; on the east the spring, a round basin
+# fed by a bronze spout from a marble wall; six sculptures (data/gods.json `sculptures`): marble Muses, every second
+# with a bronze kithara; the bronze Apollo with his kithara and a gilt laurel wreath on the great pedestal.
+
+ORACLE = (5.2, 6.6, 2.8, 0.24)  # the platform: centre x, y, radius, height
+LAURELS = ((1.5, 2.0, 3.6), (4.6, 1.4, 4.1), (7.8, 1.7, 3.8), (9.6, 4.4, 3.4), (1.2, 6.2, 3.3))  # x, y, height
+MUSES = ((MAENADS[0] + TX, MAENAD_Y + TY), (MAENADS[1] + TX, MAENAD_Y + TY), (2.6, 11.6), (7.8, 11.6), (24.0, 9.6),
+         (30.0, 9.6))
+SPRING = (27.0, 5.8, 2.2, 0.45)  # the basin: centre x, y, radius, rim height
+SPRING_WALL = (25.0, 2.6, 29.0, 3.1)  # x0, y0, x1, y1
+SPRING_WALL_H = 2.4
+
+
+@D.finishing
+def sun_relief(b, c):
+    """A gilt sun in a laurel wreath on the pediment's face."""
+    x, y, z = c
+    b.prop("pediment sun", t(x - 0.42), t(y), t(z - 0.4), t(x + 0.42), t(y + 0.12), t(z + 0.42))
+    if not b.detail:
+        b.box(t(x - 0.3), t(y), t(z - 0.3), t(0.6), t(0.06), t(0.6), "gilt_bronze", stage=0.9)
+        return
+    P.sun(b, x, y + 0.04, z, 0.3)
+
+
+def _kithara(b, x, y, z, s, part="bronze", tint=0.42):
+    """A small kithara facing south, its foot at z, s its height (m): a deep box-like soundbox with rounded corners,
+    two broad arms rising from its top corners and curving in to the gilt yoke, seven strings in the near view."""
+    fine = b.detail
+    w, hb = 0.42 * s, 0.4 * s  # the soundbox
+    out = []
+    for k in range(24):  # a rounded rectangle, its foot a little narrower
+        a = 2 * math.pi * k / 24
+        cx_, cz_ = math.cos(a), math.sin(a)
+        px = (abs(cx_) ** 0.45) * (1 if cx_ >= 0 else -1) * w / 2 * (0.82 if cz_ < 0 else 1.0)
+        pz = (abs(cz_) ** 0.45) * (1 if cz_ >= 0 else -1) * hb / 2
+        out.append((x + px, y, z + hb / 2 + pz))
+    K.plate(b, out, (0.0, 1.0, 0.0), 0.14 * s, part, stage=0.92, tint=tint)
+    for side in (-1, 1):
+        pts = [(x + side * 0.17 * s, y, z + hb - 0.02 * s), (x + side * 0.27 * s, y, z + 0.6 * s), (x + side * 0.26 * s, y, z + 0.82 * s),
+               (x + side * 0.2 * s, y, z + 0.98 * s)]
+        b.tube_path(_T(pts), lambda f: t((0.055 - 0.02 * f) * s), part, sides=8 if fine else 4, stage=0.92, tint=tint + 0.04)
+    b.tube_path(_T([(x - 0.24 * s, y, z + 0.94 * s), (x + 0.24 * s, y, z + 0.94 * s)]), t(0.03 * s), "gilt_bronze",
+                sides=8 if fine else 4, stage=0.93, tint=0.6)
+    if fine:
+        for k in range(7):
+            sx = x - 0.12 * s + 0.04 * s * k
+            b.tube_path(_T([(sx, y + 0.075 * s, z + 0.12 * s), (sx, y + 0.01 * s, z + 0.94 * s)]), t(0.006 * s), "gilt_bronze",
+                        sides=3, stage=0.93)
+
+
+def apollo_colossus(b, rng):
+    """The great Apollo in bronze at the entrance: on a tall pedestal with a laurel wreath in relief, in the long robe
+    of a singer to the kithara, the kithara on his left arm, a gilt laurel wreath on his head."""
+    cx, cy = ARTEMIS_GOD
+    dw, dh = GOD_DIE
+    z = MO.die(b, cx, cy, PAVE, dw, dh)
+    if b.detail:
+        MO.wreath(b, (cx, cy + dw, PAVE + dh * 0.5), (0, 1), 0.24, part="bronze", leaves=18)
+    s = GOD_H / 1.7
+    m = b.mark()
+    SC.figure(b, cx, cy, z, GOD_H, robed=True, raised=False, spear=False, tint=0.4)
+    _kithara(b, cx - 0.3 * s, cy + 0.2 * s, z + 0.78 * s, 0.62 * s, tint=0.42)
+    n = 14 if b.detail else 6  # the wreath round the head
+    ring = [(cx + 0.105 * s * math.cos(2 * math.pi * k / n), cy + 0.01 * s + 0.105 * s * math.sin(2 * math.pi * k / n), z + 1.6 * s)
+            for k in range(n + 1)]
+    b.tube_path(_T(ring), t(0.022 * s), "gilt_bronze", sides=6 if b.detail else 3, stage=0.93, tint=0.55)
+    b.solid_since("colossus", m)
+
+
+def muses(b, rng):
+    """The six sculptures (data/gods.json `sculptures`): marble Muses, robed, on pedestals; every second holds a
+    bronze kithara."""
+    for k, (x, y) in enumerate(MUSES):
+        z = MO.die(b, x, y, PAVE, 0.36, 0.9, meander=b.detail)
+        h = 1.8
+        s = h / 1.7
+        m = b.mark()
+        SC.figure(b, x, y, z, h, part="marble", robed=True, raised=False, spear=False, tint=0.62)
+        if k % 2 == 0:
+            _kithara(b, x - 0.3 * s, y + 0.2 * s, z + 0.78 * s, 0.6 * s, tint=0.45)
+        b.solid_since("muse %d" % (k + 1), m)
+
+
+def oracle(b, rng):
+    """On the west the oracle: a round marble platform; on it the omphalos, the egg-shaped navel stone in its carved
+    net on a square plinth, and behind it the Pythia's gilt tripod."""
+    cx, cy, r, h = ORACLE
+    b.solid("oracle platform", t(cx - r), t(cy - r), t(PAVE), t(cx + r), t(cy + r), t(PAVE + h))
+    b.lathe(t(cx), t(cy), t(PAVE), [(t(r), 0), (t(r), t(h - 0.04)), (t(r - 0.04), t(h)), (t(0.0), t(h))], "marble",
+            sides=40 if b.detail else 12, stage=0.3, tint=0.6)
+    z = PAVE + h
+    ox, oy = cx, cy + 0.9
+    b.solid("omphalos plinth", t(ox - 0.5), t(oy - 0.5), t(z), t(ox + 0.5), t(oy + 0.5), t(z + 0.32))
+    b.cbox(t(ox - 0.5), t(oy - 0.5), t(z), t(1.0), t(1.0), t(0.32), t(0.015), "stone_cool", stage=0.5, tint=0.5)
+    z += 0.32
+    eh, er = 1.0, 0.42
+    prof = [(t(er * 0.88), 0)] + [(t(er * math.cos(math.pi / 2 * k / 10) ** 0.8), t(eh * 0.42 + eh * 0.58 * math.sin(math.pi / 2 * k / 10)))
+                                  for k in range(11)]
+    b.solid("omphalos", t(ox - er), t(oy - er), t(z), t(ox + er), t(oy + er), t(z + eh))
+    b.lathe(t(ox), t(oy), t(z), [(t(er * 0.88), 0), (t(er), t(eh * 0.25))] + prof[1:], "marble", sides=24 if b.detail else 8,
+            stage=0.55, tint=0.7, smooth=2 if b.detail else 0)
+    if b.detail:  # the net carved on it: meridians and three rings, a little proud of the stone
+        for k in range(8):
+            a = 2 * math.pi * k / 8
+            pts = [(ox + (er * math.cos(math.pi / 2 * j / 8) ** 0.8 + 0.012) * math.cos(a),
+                    oy + (er * math.cos(math.pi / 2 * j / 8) ** 0.8 + 0.012) * math.sin(a),
+                    z + eh * 0.42 + eh * 0.58 * math.sin(math.pi / 2 * j / 8)) for j in range(8)]
+            b.tube_path(_T(pts), t(0.016), "marble", sides=4, stage=0.56, tint=0.5)
+        for j in (2, 4, 6):
+            rr = er * math.cos(math.pi / 2 * j / 8) ** 0.8 + 0.012
+            zz = z + eh * 0.42 + eh * 0.58 * math.sin(math.pi / 2 * j / 8)
+            b.tube_path(_T([(ox + rr * math.cos(2 * math.pi * k / 20), oy + rr * math.sin(2 * math.pi * k / 20), zz) for k in range(21)]),
+                        t(0.016), "marble", sides=4, stage=0.56, tint=0.5)
+    m = b.mark()
+    P.tripod(b, cx, cy - 1.1, PAVE + h)
+    b.solid_since("pythia tripod", m)
+
+
+@makes("plant", "soil")
+def laurels(b, rng):
+    """The god's laurel trees round the oracle, each in a round bed of earth in a marble kerb: a leaning trunk, a
+    loose crown of dark glossy leaves."""
+    g = random.Random(29)
+    for k, (x, y, h) in enumerate(LAURELS):
+        R = 0.55
+        b.solid("laurel bed %d" % (k + 1), t(x - R), t(y - R), t(PAVE), t(x + R), t(y + R), t(PAVE + 0.16))
+        b.lathe(t(x), t(y), t(PAVE), [(t(R), 0), (t(R), t(0.16)), (t(R - 0.1), t(0.16)), (t(R - 0.1), t(0.12)), (t(0.0), t(0.12))],
+                "marble", sides=20 if b.detail else 6, stage=0.3, tint=0.6)
+        b.lathe(t(x), t(y), t(PAVE + 0.12), [(t(R - 0.1), 0), (t(0.0), t(0.02))], "soil", sides=20 if b.detail else 6, stage=0.35,
+                tint=0.4)
+        z = PAVE + 0.13
+        cr = 0.28 * h
+        lean = (g.uniform(-0.15, 0.15), g.uniform(-0.15, 0.15))
+        top = (x + lean[0], y + lean[1], z + h - cr * 0.9)
+        b.prop("laurel %d" % (k + 1), t(x - cr - 0.25), t(y - cr - 0.25), t(PAVE + 0.16), t(x + cr + 0.25), t(y + cr + 0.25), t(z + h + 0.1))
+        with b.making("plant"):
+            b.log((t(x), t(y), t(z)), (t(top[0]), t(top[1]), t(top[2])), t(0.06 + 0.01 * h), sides=8 if b.detail else 4, stage=0.96,
+                  tint=0.45)
+            tint = g.uniform(0.3, 0.45)
+            lobes = [(0.0, 0.0, 0.05, 0.62)]  # an irregular crown of leaf clumps, wider than tall, on two forks
+            for j in range(7):
+                a = 2 * math.pi * j / 7 + g.uniform(-0.3, 0.3)
+                rad = g.uniform(0.45, 0.75)
+                lobes.append((rad * math.cos(a), rad * math.sin(a), g.uniform(-0.35, 0.15), g.uniform(0.38, 0.5)))
+            if b.detail:
+                for a in (0.8, 3.6):  # two forks from the trunk's top into the crown
+                    b.log((t(top[0]), t(top[1]), t(top[2] - 0.5 * cr)),
+                          (t(top[0] + 0.45 * cr * math.cos(a)), t(top[1] + 0.45 * cr * math.sin(a)), t(top[2] - 0.05 * cr)),
+                          t(0.04 + 0.006 * h), sides=6, stage=0.96, tint=0.45)
+            for j, (lx, ly, lz, lr) in enumerate(lobes):  # the far view keeps the clumps, coarser
+                rr = cr * lr
+                K.blob(b, (top[0] + lx * cr, top[1] + ly * cr, top[2] + lz * cr), (1, 0, 0), (0, 1, 0), (0, 0, 1),
+                       lambda u, v, w, rr=rr: rr * (1.0 - 0.25 * max(v, 0.0) ** 2), "leaves", rings=7 if b.detail else 4,
+                       segs=10 if b.detail else 6, stage=0.97, tint=tint + 0.05 * (j % 3))
+
+
+@makes("water")
+def spring(b, rng):
+    """On the east the sacred spring: a marble wall under a coping, a bronze spout in it pouring into a round marble
+    basin below; cypresses behind the wall."""
+    import bo_college as CO
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " spring wall")
+    x0, y0, x1, y1 = SPRING_WALL
+    h = SPRING_WALL_H - 0.16
+    _ashlar(b, g, x0, y0, x1 - x0, y1 - y0, PAVE, h, (0.2, 0.45), True, block="spring wall")
+    b.solid("spring wall coping", t(x0 - 0.06), t(y0 - 0.06), t(PAVE + h), t(x1 + 0.06), t(y1 + 0.06), t(PAVE + SPRING_WALL_H),
+            block="spring wall")
+    b.cbox(t(x0 - 0.06), t(y0 - 0.06), t(PAVE + h), t(x1 - x0 + 0.12), t(y1 - y0 + 0.12), t(0.16), t(0.015), "marble", stage=0.55,
+           tint=0.65)
+    cx, cy, r, rim = SPRING
+    A.basin(b, "spring", cx, cy, r, PAVE, rim, wall=0.12, part="marble", tint=0.6)
+    wz = PAVE + rim - 0.08
+    sx, sy, sz = cx, y1, PAVE + 1.5
+    b.prop("spring spout", t(sx - 0.14), t(y1), t(sz - 0.12), t(sx + 0.14), t(y1 + 0.42), t(sz + 0.14))
+    b.tube_path(_T([(sx, y1 - 0.02, sz), (sx, y1 + 0.3, sz), (sx, y1 + 0.38, sz - 0.04)]), t(0.05), "bronze",
+                sides=10 if b.detail else 4, stage=0.6, tint=0.45)
+    if b.detail:
+        b.lathe(t(sx), t(y1 + 0.005), t(sz), [(t(0.13), 0), (t(0.0), 0)], "bronze", sides=12, stage=0.6, tint=0.5)  # its boss
+    pts = CO._stream(b, (sx, y1 + 0.38, sz - 0.04), (0.0, 1.1, 0.0), wz, 0.022, n=10)
+    fall = pts[-1]
+    dist = math.hypot(fall[0] - cx, fall[1] - cy)
+    ang = math.atan2(fall[1] - cy, fall[0] - cx)
+    A.pool_face(b, cx, cy, r - 0.12, wz, n=32 if b.detail else 10, ripples=(1, dist, ang))
+    crng = random.Random(31)
+    for k in range(3):
+        with b.making("plant"):
+            P.cypress(b, crng, x0 + 0.6 + (x1 - x0 - 1.2) * k / 2, y0 - 1.4, z=PAVE, h=3.6 + crng.uniform(-0.3, 0.4))
+
+
+@makes("plant")
+def apollo_greens(b, rng):
+    """Laurels in pots by the porch's steps, cypresses at the plot's front corners."""
+    for px in (5.2 + TX, 14.8 + TX):
+        D.potted_plant(b, px, 10.9 + TY, scale=0.75, rng=rng, z=PAVE, name="laurel pot %.1f" % px, bloom=None)
+    crng = random.Random(37)
+    for x in (0.9, 31.1):
+        P.cypress(b, crng, x, 19.1, z=PAVE, h=3.6 + crng.uniform(-0.2, 0.3))
+
+
+def build_apollo(b, rng, room):
+    b.wonk = 0.16  # 16 tiles wide
+    paving(b, 32.0, 20.0, rng)
+    krepis(b, rng, dx=TX, dy=TY)
+    temple(b, rng, room, lambda bb, c: sun_relief(bb, c), dx=TX, dy=TY)
+    altar(b, rng, dx=TX, dy=TY, offering=libation_offering, ivy=False)
+    apollo_colossus(b, rng)
+    muses(b, rng)
+    oracle(b, rng)
+    laurels(b, rng)
+    spring(b, rng)
+    apollo_greens(b, rng)
+    x0, y0, x1, y1 = TEMPLE
+    gx, gy = ARTEMIS_GOD
+    scaffolds(b, [((x0 + TX, y0 + TY, x1 + TX, y1 + TY), 5.6), (SPRING_WALL, SPRING_WALL_H + 0.6),
+                  ((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + GOD_H + 0.6)])
+
+
 BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes, "sanctuary_aphrodite": build_aphrodite, "sanctuary_ares": build_ares,
          "sanctuary_hephaestus": build_hephaestus,
-         "sanctuary_artemis": build_artemis}
+         "sanctuary_artemis": build_artemis, "sanctuary_apollo": build_apollo}
