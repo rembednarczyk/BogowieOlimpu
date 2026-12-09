@@ -3580,10 +3580,401 @@ def build_poseidon(b, rng, room):
               bases=[PS_Z2] + [PS_Z1] * len(PS_STOAS) + [0.0])
 
 
+# The Sanctuary of Zeus (24 × 16 tiles, 48 × 32 m; data/gods.json: 22 sculptures, no special tiles): the god's
+# mountain in four levels. The forecourt at the ground, three terraces stepping up north, each 1.5 m over the one
+# below; one axis of stairs climbs them to the temple on the summit, the largest of the sanctuaries. In the
+# forecourt the god enthroned (ivory and gold, a Victory on his hand, his sceptre with the eagle), either side of him
+# a row of bronze statues of the god with his thunderbolt; on the summit eagles on columns at the corners, on the
+# second terrace winged Victories on columns, the oracle's oak ringed with bronze tripods (west) and a grove of
+# oaks (east); stoas and cypresses on the first.
+ZS_W, ZS_D = 48.0, 32.0
+ZS_Z1, ZS_Z2, ZS_Z3 = 1.5, 3.0, 4.5
+ZS_L1 = (3.0, 0.4, 45.0, 24.0)
+ZS_L2 = (8.0, 0.4, 40.0, 18.5)
+ZS_L3 = (13.0, 0.4, 35.0, 13.0)
+ZS_STAIRS1 = ((12.6, 17.4), (30.6, 35.4))  # the forecourt's twin stairs: from the first terrace's face (24.0) to 27.6
+ZS_STAIR2 = (20.0, 28.0)  # from the second terrace's face (18.5) to 22.1
+ZS_STAIR3 = (20.6, 27.4)  # from the summit's face (13.0) to 16.6
+ZS_TEMPLE = dict(TEMPLE=(17.4, 0.8, 30.6, 10.4), CELLA=(19.0, 1.8, 10.0, 5.2), _COL_Y=9.0, _FRONT=9.5, COL_R=0.36, WALL_H=5.0,
+                 RISE=1.2, OVER=0.5, DOOR_W=2.0, DOOR_H=3.8)
+ZS_ALTAR = (22.2, 11.3, 25.8, 12.2)
+ZS_GOD = (24.0, 28.6)  # the throne's pedestal's middle
+ZS_DIE = (2.3, 2.6, 1.2)  # its half width, half depth, height
+ZS_S = 3.6  # the enthroned god's scale (standing he would be 1.7 × it, 6.1 m)
+ZS_STOAS = ((3.6, 19.0, 11.8, 23.4), (36.2, 19.0, 44.4, 23.4))
+ZS_EAGLES = ((14.6, 4.0), (33.4, 4.0), (14.6, 11.6), (33.4, 11.6))  # on the summit
+ZS_EAGLE_COL = 3.2
+ZS_NIKAI = ((10.6, 17.0), (16.4, 17.0), (31.6, 17.0), (37.4, 17.0))  # on the second terrace
+ZS_NIKE_COL = 2.4
+ZS_ZANES = tuple((1.8 + 1.6 * k, 25.2) for k in range(7)) + tuple((46.2 - 1.6 * k, 25.2) for k in range(7))
+ZS_ZANE_H = 2.1
+ZS_ORACLE = (10.5, 6.0)  # the oracle's oak, on the second terrace's west strip (x 8-13)
+ZS_OAKS = ((37.5, 2.8), (37.5, 7.0), (37.5, 11.2))  # the grove on its east strip
+
+
+def _bolt(b, c, a, p, L, part="gilt_bronze", tint=0.6):
+    """A thunderbolt `L` long through `c` along the unit `a`, its prongs spread along `p`: a turned grip in the
+    middle; at each end three zig-zag prongs, the middle one straight on, the side ones flaring."""
+    sides = 6 if b.detail else 3
+
+    def P(u, v):
+        return tuple(c[i] + u * L * a[i] + v * L * p[i] for i in range(3))
+    b.tube_path(_T([P(-0.16, 0.0), P(0.16, 0.0)]), t(0.045 * L), part, sides=sides + 2, stage=0.92, tint=tint)
+    for e in (-1, 1):
+        b.tube_path(_T([P(0.14 * e, 0.0), P(0.18 * e, 0.0)]), t(0.07 * L), part, sides=sides + 2, stage=0.92, tint=tint)
+        b.tube_path(_T([P(0.17 * e, 0.0), P(0.3 * e, 0.035), P(0.38 * e, -0.03), P(0.5 * e, 0.0)]), t(0.026 * L), part, sides=sides,
+                    stage=0.92, tint=tint)
+        for f in (-1, 1):
+            b.tube_path(_T([P(0.17 * e, 0.02 * f), P(0.27 * e, 0.12 * f), P(0.33 * e, 0.09 * f), P(0.45 * e, 0.2 * f)]), t(0.02 * L),
+                        part, sides=sides, stage=0.92, tint=tint)
+
+
+def _eagle(b, x, y, z, s, part="gilt_bronze", tint=0.55):
+    """An eagle standing at (x, y, z) facing south, `s` its scale (1: 1.5 m across the wings): the body, the neck
+    and the head with its hooked beak, the wings raised in a V, the tail fanned down behind, the legs with their
+    talons."""
+    fine = b.detail
+    K.blob(b, (x, y, z + 0.3 * s), (1, 0, 0), (0, 1, 0), (0, 0, 1),
+           lambda u, v, w: 1.0 / math.sqrt((u / (0.12 * s)) ** 2 + (v / (0.24 * s)) ** 2 + (w / (0.14 * s)) ** 2), part,
+           rings=7 if fine else 3, segs=10 if fine else 5, stage=0.9, tint=tint)
+    b.tube_path(_T([(x, y + 0.14 * s, z + 0.36 * s), (x, y + 0.21 * s, z + 0.5 * s)]), t(0.06 * s), part, sides=8 if fine else 4,
+                stage=0.9, tint=tint)
+    K.blob(b, (x, y + 0.23 * s, z + 0.53 * s), (1, 0, 0), (0, 1, 0), (0, 0, 1),
+           lambda u, v, w: 1.0 / math.sqrt((u / (0.06 * s)) ** 2 + (v / (0.08 * s)) ** 2 + (w / (0.06 * s)) ** 2), part,
+           rings=5 if fine else 3, segs=8 if fine else 4, stage=0.9, tint=tint)
+    b.tube_path(_T([(x, y + 0.29 * s, z + 0.54 * s), (x, y + 0.34 * s, z + 0.53 * s), (x, y + 0.36 * s, z + 0.49 * s)]), t(0.018 * s),
+                part, sides=5 if fine else 3, stage=0.9, tint=tint + 0.1)  # the hooked beak
+    for e in (-1, 1):
+        wing = [(x + 0.06 * e * s, y + 0.06 * s, z + 0.42 * s), (x + 0.4 * e * s, y + 0.02 * s, z + 0.72 * s),
+                (x + 0.76 * e * s, y - 0.04 * s, z + 0.98 * s), (x + 0.72 * e * s, y - 0.08 * s, z + 0.8 * s),
+                (x + 0.66 * e * s, y - 0.1 * s, z + 0.66 * s), (x + 0.56 * e * s, y - 0.12 * s, z + 0.56 * s),
+                (x + 0.44 * e * s, y - 0.12 * s, z + 0.46 * s), (x + 0.28 * e * s, y - 0.1 * s, z + 0.36 * s),
+                (x + 0.1 * e * s, y - 0.06 * s, z + 0.3 * s)]
+        if not fine:
+            wing = wing[:3] + wing[5::2]
+        K.plate(b, wing, (0.0, 1.0, 0.2), 0.035 * s, part, stage=0.9, tint=tint)
+        b.tube_path(_T([(x + 0.06 * e * s, y + 0.04 * s, z + 0.2 * s), (x + 0.07 * e * s, y + 0.06 * s, z + 0.01)]), t(0.025 * s), part,
+                    sides=5 if fine else 3, stage=0.9, tint=tint)  # the leg
+        if fine:
+            for f in (-1, 0, 1):  # the talons
+                b.tube_path(_T([(x + 0.07 * e * s, y + 0.06 * s, z + 0.02), (x + (0.07 * e + 0.03 * f) * s, y + 0.12 * s, z + 0.01)]),
+                            t(0.012 * s), part, sides=4, stage=0.9, tint=tint)
+    K.plate(b, [(x - 0.07 * s, y - 0.2 * s, z + 0.26 * s), (x + 0.07 * s, y - 0.2 * s, z + 0.26 * s), (x + 0.15 * s, y - 0.48 * s, z + 0.12 * s),
+                (x, y - 0.5 * s, z + 0.1 * s), (x - 0.15 * s, y - 0.48 * s, z + 0.12 * s)], (0.0, 0.45, 1.0), 0.03 * s, part, stage=0.9,
+            tint=tint)  # the tail
+
+
+@D.finishing
+def bolt_relief(b, c):
+    """Zeus's thunderbolt across the pediment in gilt, an eagle either side of it."""
+    x, y, z = c
+    b.prop("pediment thunderbolt", t(x - 1.18), t(y), t(z - 0.48), t(x + 1.18), t(y + 0.24), t(z + 0.5))
+    _bolt(b, (x, y + 0.1, z + 0.02), (1.0, 0.0, 0.0), (0.0, 0.0, 1.0), 2.3)
+    if b.detail:
+        for e in (-1, 1):
+            b.prop("pediment eagle %d" % (e + 2), t(min(x + 1.2 * e, x + 2.02 * e)), t(y), t(z - 0.48), t(max(x + 1.2 * e, x + 2.02 * e)),
+                   t(y + 0.24), t(z + 0.06))
+            _eagle(b, x + 1.6 * e, y + 0.06, z - 0.46, 0.5)
+
+
+@makes("fire")
+def zeus_offering(b, rng, x0, y0, x1, y1, top):
+    """Zeus's: a fire burning on the altar over a heap of ash (his altar at the ancient sanctuaries was a hill of the
+    sacrifices' ash), a gilt libation bowl by it."""
+    cx, cy = (x0 + x1) / 2 - 0.3, (y0 + y1) / 2
+    b.prop("altar fire", t(cx - 0.55), t(cy - 0.32), t(top), t(cx + 0.55), t(cy + 0.32), t(top + 0.62))
+    b.lathe(t(cx), t(cy), t(top), [(t(0.5), 0), (t(0.36), t(0.08)), (t(0.15), t(0.16)), (t(0.0), t(0.18))], "embers",
+            sides=18 if b.detail else 6, stage=0.95, tint=0.55, shape=lambda a: 1.0 - 0.35 * abs(math.sin(a)))
+    _fire(b, cx, cy, top + 0.12, 0.26, 0.12, (0.25, 0.48), 9, "zeus altar")
+    px = x1 - 0.42
+    b.prop("altar phiale", t(px - 0.2), t(cy - 0.2), t(top), t(px + 0.2), t(cy + 0.2), t(top + 0.07))
+    b.lathe(t(px), t(cy), t(top), [(t(0.0), 0), (t(0.08), t(0.005)), (t(0.17), t(0.05)), (t(0.15), t(0.055)), (t(0.0), t(0.02))],
+            "gilt_bronze", sides=16 if b.detail else 6, stage=0.95, tint=0.6)
+
+
+def _enthroned(b, cx, cy, z, s):
+    """The god seated facing south, `s` his scale: the throne of black marble with gilt legs, arms and the crest of
+    its back, a gilt footstool; his flesh of ivory-white marble, the cloak of gold over his lap and his legs and
+    over the left shoulder; the hair, the beard and the olive wreath gilt; the right forearm held out with a gilt
+    Victory standing on the palm, the left hand raised on his sceptre with the eagle on its top. Returns nothing:
+    the caller makes it one solid."""
+    import bo_corral as CO
+    fine = b.detail
+    flesh, gold, ivory_t = "marble", "gilt_bronze", 0.78
+    tx0, tx1, ty0, ty1 = cx - 0.36 * s, cx + 0.36 * s, cy - 0.34 * s, cy + 0.2 * s
+    seat = z + 0.44 * s
+    # The throne: a body of black marble, the seat's slab gilt, four gilt legs on lion's paws, the arms, the back.
+    b.cbox(t(tx0 + 0.05 * s), t(ty0 + 0.05 * s), t(z), t(tx1 - tx0 - 0.1 * s), t(ty1 - ty0 - 0.05 * s), t(seat - z - 0.05 * s),
+           t(0.02), "black_marble", stage=0.6, tint=0.45)
+    b.cbox(t(tx0), t(ty0), t(seat - 0.05 * s), t(tx1 - tx0), t(ty1 - ty0), t(0.05 * s), t(0.015), gold, stage=0.62, tint=0.55)
+    for lx in (tx0 + 0.05 * s, tx1 - 0.05 * s):
+        for ly in (ty0 + 0.05 * s, ty1 - 0.03 * s):
+            b.lathe(t(lx), t(ly), t(z), [(t(0.07 * s), 0), (t(0.08 * s), t(0.04 * s)), (t(0.045 * s), t(0.1 * s)), (t(0.05 * s), t(0.3 * s)),
+                                       (t(0.06 * s), t(0.36 * s)), (t(0.045 * s), t(0.39 * s)), (t(0.0), t(0.39 * s))], gold,
+                    sides=12 if fine else 5, stage=0.62, tint=0.55)
+        b.cbox(t(lx - 0.05 * s), t(ty0 + 0.05 * s), t(seat + 0.2 * s), t(0.1 * s), t(ty1 - ty0 - 0.03 * s), t(0.05 * s), t(0.015), gold,
+               stage=0.63, tint=0.55)  # the arm
+        b.cbox(t(lx - 0.04 * s), t(ty0 + 0.08 * s), t(seat), t(0.08 * s), t(ty1 - ty0 - 0.18 * s), t(0.2 * s), t(0.015), "black_marble",
+               stage=0.63, tint=0.45)  # the arm's side panel
+        b.lathe(t(lx), t(ty1 - 0.03 * s), t(seat), [(t(0.04 * s), 0), (t(0.035 * s), t(0.15 * s)), (t(0.055 * s), t(0.22 * s)),
+                                                   (t(0.04 * s), t(0.3 * s)), (t(0.0), t(0.31 * s))], gold, sides=10 if fine else 4,
+                stage=0.63, tint=0.6)  # the arm's front post with its knob
+    back_top = seat + 0.8 * s
+    b.cbox(t(tx0 + 0.03 * s), t(ty0), t(seat), t(tx1 - tx0 - 0.06 * s), t(0.1 * s), t(back_top - seat), t(0.02), "black_marble",
+           stage=0.64, tint=0.42)
+    b.cbox(t(tx0), t(ty0 - 0.01 * s), t(back_top), t(tx1 - tx0), t(0.12 * s), t(0.05 * s), t(0.015), gold, stage=0.65, tint=0.55)
+    for e in (-1, 0, 1):  # the crest: gilt palmettes on the back's top
+        px = cx + 0.28 * e * s
+        b.lathe(t(px), t(ty0 + 0.05 * s), t(back_top + 0.05 * s), [(t(0.06 * s), 0), (t(0.08 * s), t(0.08 * s)), (t(0.03 * s), t(0.16 * s)),
+                (t(0.0), t(0.2 * s if e == 0 else 0.15 * s))], gold, sides=10 if fine else 4, stage=0.66, tint=0.6)
+    if fine:
+        D.meander(b, tx0 + 0.08 * s, ty1 - 0.0 + 0.005, tx1 - tx0 - 0.16 * s, seat - 0.2 * s, along_x=True, outward=1, unit=0.07,
+                  part="red_paint", stage=0.64)
+    fy0, fy1 = cy + 0.28 * s, cy + 0.62 * s  # the footstool
+    b.cbox(t(cx - 0.32 * s), t(fy0), t(z), t(0.64 * s), t(fy1 - fy0), t(0.07 * s), t(0.015), gold, stage=0.62, tint=0.52)
+    fz = z + 0.07 * s
+    # The god: the torso up a spine from the lap, as bo_sculptor.figure's.
+    hy = cy - 0.14 * s
+    lap = seat + 0.06 * s
+    W = ((0.0, 0.17), (0.3, 0.14), (0.55, 0.165), (0.8, 0.2), (1.0, 0.07))
+    Dp = ((0.0, 0.11), (0.3, 0.09), (0.55, 0.115), (0.8, 0.095), (1.0, 0.055))
+
+    def table(tab, f):
+        for (f0, v0), (f1, v1) in zip(tab, tab[1:]):
+            if f <= f1:
+                return v0 + (v1 - v0) * (f - f0) / (f1 - f0)
+        return tab[-1][1]
+    n = 10 if fine else 5
+    K.loft(b, [(cx, hy, lap - 0.04 * s + 0.7 * s * k / (n - 1)) for k in range(n)], (1.0, 0.0, 0.0), lambda f: table(W, f) * s,
+           lambda f: table(Dp, f) * s, lambda f: -0.012 * s * math.sin(math.pi * f), flesh, sides=14 if fine else 6, stage=0.9,
+           tint=ivory_t)
+    sh_z = lap + 0.6 * s
+    CO.limb(b, [(cx, hy, sh_z), (cx, hy + 0.01 * s, sh_z + 0.11 * s)], [0.055 * s, 0.05 * s], flesh, tint=ivory_t, fine=fine)
+    head = (cx, hy + 0.015 * s, sh_z + 0.2 * s)
+    K.blob(b, head, (1, 0, 0), (0, 0, 1), (0, 1, 0), lambda u, v, w: 0.095 * s / math.sqrt(u * u + (v / 1.2) ** 2 + (w / 1.05) ** 2), flesh,
+           rings=8 if fine else 4, segs=10 if fine else 5, tint=ivory_t)
+    K.blob(b, (head[0], head[1] - 0.012 * s, head[2] + 0.03 * s), (1, 0, 0), (0, 0, 1), (0, 1, 0),  # the hair, gilt, to the nape
+           lambda u, v, w: 0.104 * s / math.sqrt(u * u + v * v + w * w) * (1.0 if v > -0.25 else 0.6), gold,
+           rings=6 if fine else 3, segs=10 if fine else 5, tint=0.5)
+    K.blob(b, (head[0], head[1] + 0.07 * s, head[2] - 0.1 * s), (1, 0, 0), (0, 1, 0), (0, 0, 1),  # the beard, gilt
+           lambda u, v, w: 1.0 / math.sqrt((u / (0.08 * s)) ** 2 + (v / (0.055 * s)) ** 2 + (w / (0.12 * s)) ** 2), gold,
+           rings=6 if fine else 3, segs=8 if fine else 4, tint=0.5)
+    ring = [(head[0] + 0.105 * s * math.cos(a), head[1] + 0.105 * s * math.sin(a) - 0.01 * s, head[2] + 0.05 * s + 0.012 * s * math.sin(a))
+            for a in [2 * math.pi * k / 16 for k in range(17)]]
+    b.tube_path(_T(ring), t(0.014 * s), gold, sides=6 if fine else 3, stage=0.93, tint=0.65)  # the wreath
+    # The cloak of gold: round the hips, over the lap and the thighs to the knees, falling to the footstool; a
+    # fold from the right hip across the chest's foot and up over the left shoulder.
+    kn = cy + 0.3 * s
+    K.loft(b, [(cx, hy - 0.04 * s, lap + 0.02 * s), (cx, (hy + kn) / 2, lap + 0.03 * s), (cx, kn, lap + 0.0 * s)], (1.0, 0.0, 0.0),
+           lambda f: (0.25 - 0.02 * f) * s, lambda f: (0.12 - 0.03 * f) * s, lambda f: 0.0, gold, sides=12 if fine else 6, stage=0.9,
+           tint=0.55)
+    K.loft(b, [(cx, kn - 0.02 * s, fz), (cx, kn - 0.01 * s, (fz + lap) / 2), (cx, kn - 0.04 * s, lap + 0.04 * s)], (1.0, 0.0, 0.0),
+           lambda f: (0.27 - 0.03 * f) * s, lambda f: (0.11 - 0.02 * f) * s, lambda f: 0.0, gold, sides=12 if fine else 6, stage=0.9,
+           tint=0.52)  # the cloak falling from the knees
+    b.tube_path(_T([(cx + 0.16 * s, hy + 0.1 * s, lap + 0.08 * s), (cx, hy + 0.12 * s, lap + 0.2 * s), (cx - 0.14 * s, hy + 0.08 * s, lap + 0.46 * s),
+                    (cx - 0.2 * s, hy, sh_z + 0.03 * s), (cx - 0.18 * s, hy - 0.1 * s, lap + 0.3 * s)]), t(0.055 * s), gold,
+                sides=8 if fine else 4, stage=0.91, tint=0.55)
+    for e in (-1, 1):  # the feet out of the cloak's hem on the footstool
+        K.blob(b, (cx + 0.1 * e * s, kn + 0.12 * s, fz + 0.03 * s), (1, 0, 0), (0, 0, 1), (0, 1, 0),
+               lambda u, v, w: 0.1 * s / math.sqrt((u / 0.4) ** 2 + (v / 0.3) ** 2 + w * w), flesh, rings=4 if fine else 3,
+               segs=6 if fine else 4, tint=ivory_t)
+    # The arms: the right held out, a Victory on its palm; the left raised on the sceptre.
+    sh_r, el_r, wr_r = (cx + 0.19 * s, hy, sh_z), (cx + 0.27 * s, hy + 0.06 * s, lap + 0.32 * s), (cx + 0.28 * s, hy + 0.36 * s, lap + 0.36 * s)
+    CO.limb(b, [sh_r, el_r, wr_r], [0.062 * s, 0.047 * s, 0.035 * s], flesh, tint=ivory_t, fine=fine)
+    K.blob(b, (wr_r[0], wr_r[1] + 0.05 * s, wr_r[2] - 0.005 * s), (1, 0, 0), (0, 1, 0), (0, 0, 1),
+           lambda u, v, w: 1.0 / math.sqrt((u / (0.045 * s)) ** 2 + (v / (0.06 * s)) ** 2 + (w / (0.02 * s)) ** 2), flesh,
+           rings=4 if fine else 3, segs=6 if fine else 4, tint=ivory_t)  # the palm turned up
+    _nike(b, wr_r[0], wr_r[1] + 0.05 * s, wr_r[2] + 0.015 * s, 0.4 * s)
+    sh_l, el_l, wr_l = (cx - 0.19 * s, hy, sh_z), (cx - 0.35 * s, hy + 0.07 * s, lap + 0.48 * s), (cx - 0.42 * s, hy + 0.17 * s, lap + 0.72 * s)
+    CO.limb(b, [sh_l, el_l, wr_l], [0.062 * s, 0.047 * s, 0.035 * s], flesh, tint=ivory_t, fine=fine)
+    top = lap + 1.22 * s
+    b.tube_path(_T([(wr_l[0], wr_l[1], z), (wr_l[0], wr_l[1], top)]), t(0.022 * s), gold, sides=8 if fine else 4, stage=0.92, tint=0.5)
+    K.blob(b, (wr_l[0], wr_l[1], wr_l[2]), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.045 * s, flesh, rings=4 if fine else 3,
+           segs=6 if fine else 4, tint=ivory_t)  # the fist round it
+    _eagle(b, wr_l[0], wr_l[1], top, 0.16 * s)
+
+
+def _nike(b, x, y, z, h, part="gilt_bronze", tint=0.55):
+    """A winged Victory standing facing south, `h` tall: a robed figure (bo_sculptor.figure), her right hand raised
+    with a wreath, the wings spread up and back from her shoulders."""
+    s = h / 1.7
+    SC.figure(b, x, y, z, h, part=part, robed=True, raised=True, spear=False, tint=tint)
+    for e in (-1, 1):
+        wing = [(x + 0.08 * e * s, y - 0.07 * s, z + 1.42 * s), (x + 0.3 * e * s, y - 0.16 * s, z + 1.75 * s),
+                (x + 0.5 * e * s, y - 0.26 * s, z + 2.1 * s), (x + 0.52 * e * s, y - 0.25 * s, z + 1.8 * s),
+                (x + 0.44 * e * s, y - 0.22 * s, z + 1.45 * s), (x + 0.3 * e * s, y - 0.16 * s, z + 1.12 * s),
+                (x + 0.14 * e * s, y - 0.1 * s, z + 1.1 * s)]
+        K.plate(b, wing if b.detail else wing[::2], (0.0, 1.0, 0.25), 0.03 * s, part, stage=0.92, tint=tint)
+    if b.detail:
+        MO.wreath(b, (x + 0.33 * s, y + 0.02, z + 1.96 * s), (0, 1), 0.1 * s, part=part, leaves=10)
+
+
+def zeus_colossus(b, rng):
+    """The great Zeus enthroned in the forecourt on the axis, on a broad pedestal of blue-grey stone with marble
+    mouldings and a gilt wreath on its face, his back to the stairs."""
+    cx, cy = ZS_GOD
+    dw, dd, dh = ZS_DIE
+    x0, y0, x1, y1 = cx - dw, cy - dd, cx + dw, cy + dd
+    b.solid("colossus pedestal", t(x0), t(y0), t(PAVE), t(x1), t(y1), t(PAVE + dh))
+    b.cbox(t(x0), t(y0), t(PAVE), t(x1 - x0), t(y1 - y0), t(0.2), t(0.015), "black_marble", stage=0.5, tint=0.5)
+    b.cbox(t(x0 + 0.08), t(y0 + 0.08), t(PAVE + 0.2), t(x1 - x0 - 0.16), t(y1 - y0 - 0.16), t(dh - 0.36), t(0.015), "stone_cool", stage=0.52,
+           tint=0.55)
+    b.cbox(t(x0 - 0.05), t(y0 - 0.05), t(PAVE + dh - 0.16), t(x1 - x0 + 0.1), t(y1 - y0 + 0.1), t(0.16), t(0.015), "marble", stage=0.54,
+           tint=0.66)
+    if b.detail:
+        D.meander(b, x0 + 0.15, y1 - 0.08 + 0.005, x1 - x0 - 0.3, PAVE + dh - 0.36, along_x=True, outward=1, unit=0.08, part="red_paint",
+                  stage=0.56)
+        MO.wreath(b, (cx, y1 - 0.08, PAVE + dh * 0.45), (0, 1), 0.28, part="gilt_bronze", leaves=18)
+    m = b.mark()
+    _enthroned(b, cx, cy - 0.35, PAVE + dh, ZS_S)
+    b.solid_since("colossus", m)
+
+
+def eagle_columns(b, rng):
+    """Four of the 22 sculptures (data/gods.json): gilt eagles with their wings raised, each on an Ionic column on a
+    die, at the summit's corners round the temple."""
+    for k, (x, y) in enumerate(ZS_EAGLES):
+        z = MO.die(b, x, y, ZS_Z3, 0.5, 0.7, meander=False)
+        P.ionic(b, x, y, z, ZS_EAGLE_COL, 0.24, rng, group="eagle column %d" % (k + 1))
+        b.solid("eagle abacus %d" % (k + 1), t(x - 0.4), t(y - 0.4), t(z + ZS_EAGLE_COL), t(x + 0.4), t(y + 0.4), t(z + ZS_EAGLE_COL + 0.12))
+        b.cbox(t(x - 0.4), t(y - 0.4), t(z + ZS_EAGLE_COL), t(0.8), t(0.8), t(0.12), t(0.01), "marble", stage=0.6, tint=0.62)
+        m = b.mark()
+        _eagle(b, x, y + 0.08, z + ZS_EAGLE_COL + 0.12, 1.0)
+        b.solid_since("eagle %d" % (k + 1), m)
+
+
+def victories(b, rng):
+    """Four of the 22 sculptures: gilt winged Victories, each on an Ionic column on a die, on the second terrace
+    either side of the summit's stairs, holding up their wreaths."""
+    for k, (x, y) in enumerate(ZS_NIKAI):
+        z = MO.die(b, x, y, ZS_Z2, 0.45, 0.6, meander=False)
+        P.ionic(b, x, y, z, ZS_NIKE_COL, 0.22, rng, group="victory column %d" % (k + 1))
+        b.solid("victory abacus %d" % (k + 1), t(x - 0.36), t(y - 0.36), t(z + ZS_NIKE_COL), t(x + 0.36), t(y + 0.36),
+                t(z + ZS_NIKE_COL + 0.1))
+        b.cbox(t(x - 0.36), t(y - 0.36), t(z + ZS_NIKE_COL), t(0.72), t(0.72), t(0.1), t(0.01), "marble", stage=0.6, tint=0.62)
+        m = b.mark()
+        _nike(b, x, y, z + ZS_NIKE_COL + 0.1, 1.8)
+        b.solid_since("victory %d" % (k + 1), m)
+
+
+def bronze_zeuses(b, rng):
+    """Fourteen of the 22 sculptures: a row of bronze statues of the god on dies along the first terrace's face
+    either side of the twin stairs, each striding with the gilt thunderbolt raised in his right hand, bearded."""
+    for k, (x, y) in enumerate(ZS_ZANES):
+        z = MO.die(b, x, y, PAVE, 0.36, 0.9)
+        s = ZS_ZANE_H / 1.7
+        m = b.mark()
+        SC.figure(b, x, y, z, ZS_ZANE_H, robed=False, raised=True, spear=False, tint=0.34 + 0.02 * (k % 3))
+        K.blob(b, (x, y + 0.13 * s, z + 1.52 * s), (1, 0, 0), (0, 1, 0), (0, 0, 1),  # the beard
+               lambda u, v, w: 1.0 / math.sqrt((u / (0.075 * s)) ** 2 + (v / (0.05 * s)) ** 2 + (w / (0.11 * s)) ** 2), "bronze",
+               rings=5 if b.detail else 3, segs=7 if b.detail else 4, stage=0.92, tint=0.3)
+        _bolt(b, (x + 0.33 * s, y, z + 1.86 * s), (0.0, 0.0, 1.0), (1.0, 0.0, 0.0), 0.75)
+        b.solid_since("bronze zeus %d" % (k + 1), m)
+
+
+def _oak(b, x, y, z, h, R, name, foot=0.0):
+    """An oak: a stout trunk of grey bark flaring at its foot, limbs out from its top into the crown, the crown broad
+    and rounded in lobes of dark leaves; the same lobes far off (their outline). `foot`: how far up its trunk's
+    collision starts (over its bed's kerb)."""
+    g = random.Random(name)
+    cb, ct = z + 0.56 * h - 0.45 * R, z + 0.82 * h + 0.45 * R
+    b.prop(name + " crown", t(x - 1.12 * R), t(y - 1.12 * R), t(cb), t(x + 1.12 * R), t(y + 1.12 * R), t(ct))
+    b.prop(name + " trunk", t(x - 0.45), t(y - 0.45), t(z + foot), t(x + 0.45), t(y + 0.45), t(cb))
+    tr = 0.055 * h
+    b.lathe(t(x), t(y), t(max(z - 0.02, 0.0)), [(t(tr * 1.6), 0), (t(tr * 1.1), t(0.3)), (t(tr), t(cb - z - 0.6)), (t(tr * 0.9), t(cb - z + 0.4)),
+            (t(0.0), t(cb - z + 0.5))], "bark", sides=12 if b.detail else 5, stage=0.9, tint=0.4,
+            shape=(lambda a: 1.0 + 0.1 * math.sin(5 * a)) if b.detail else None)
+    if b.detail:
+        for k in range(5):  # the limbs up into the crown
+            a = 2 * math.pi * k / 5 + g.uniform(-0.3, 0.3)
+            b.tube_path(_T([(x, y, cb + 0.1), (x + 0.3 * R * math.cos(a), y + 0.3 * R * math.sin(a), cb + 0.6),
+                            (x + 0.55 * R * math.cos(a), y + 0.55 * R * math.sin(a), cb + 1.2)]), t(tr * 0.45), "bark", sides=6, stage=0.9,
+                        tint=0.38)
+    lobes = [(0.0, 0.0, 0.68, 0.6)] + [(0.55 * math.cos(a), 0.55 * math.sin(a), 0.58, 0.5) for a in
+                                       [2 * math.pi * k / 6 + g.uniform(-0.2, 0.2) for k in range(6)]] + \
+            [(0.3 * math.cos(a), 0.3 * math.sin(a), 0.82, 0.4) for a in [2 * math.pi * k / 3 + 0.5 for k in range(3)]]
+    for lx, ly, lz, r in lobes:
+        ph = g.uniform(0, 6.3)
+        K.blob(b, (x + lx * R, y + ly * R, z + lz * h), (1, 0, 0), (0, 1, 0), (0, 0, 1),
+               lambda u, v, w, rr=r * R, ph=ph: rr * (1.0 + 0.08 * math.sin(5 * u / rr + ph) * math.cos(4 * v / rr)) /
+               math.sqrt(u * u + v * v + (w / 0.85) ** 2 + 1e-9), "leaves", rings=7 if b.detail else 4, segs=10 if b.detail else 6,
+               stage=0.95, tint=g.uniform(0.15, 0.3))
+
+
+@makes("plant", "soil")
+def _oak_bed(b, x, y, z, r, name):
+    """A round bed of earth in a marble kerb for an oak."""
+    b.solid(name + " kerb", t(x - r), t(y - r), t(z - 0.17), t(x + r), t(y + r), t(z + 0.22))
+    b.lathe(t(x), t(y), t(z - 0.17), [(t(r), 0), (t(r), t(0.39)), (t(r - 0.16), t(0.39)), (t(r - 0.16), t(0.27)), (t(0.0), t(0.27))],
+            "marble", sides=28 if b.detail else 8, stage=0.4, tint=0.62)
+    b.lathe(t(x), t(y), t(z + 0.08), [(t(r - 0.16), 0), (t(r - 0.16), t(0.03)), (t(0.0), t(0.05))], "soil", sides=24 if b.detail else 8,
+            stage=0.42, tint=0.4)
+
+
+@makes("plant", "soil")
+def oracle_oak(b, rng):
+    """The oracle (data/gods.json: Zeus's benefit): the god's old oak on the second terrace in the west, whose
+    rustling the priests read; six gilt bronze tripod cauldrons ringing it (bo_palace.tripod), as at the oak oracle
+    of old, where one struck set the next ringing round the ring."""
+    x, y = ZS_ORACLE
+    _oak_bed(b, x, y, ZS_Z2, 1.15, "oracle oak bed")
+    _oak(b, x, y, ZS_Z2 + 0.1, 7.6, 2.3, "oracle oak", foot=0.12)
+    for k in range(6):
+        a = 2 * math.pi * (k + 0.5) / 6
+        m = b.mark()
+        P.tripod(b, x + 1.75 * math.cos(a), y + 1.75 * math.sin(a), ZS_Z2)
+        b.solid_since("oracle tripod %d" % (k + 1), m)
+
+
+@makes("plant", "soil")
+def oak_grove(b, rng):
+    """On the second terrace in the east three oaks of the god's grove, each in its kerbed bed; cypresses in rows
+    on the first terrace's strips either side."""
+    for k, (x, y) in enumerate(ZS_OAKS):
+        _oak_bed(b, x, y, ZS_Z2, 0.9, "grove oak bed %d" % (k + 1))
+        _oak(b, x, y, ZS_Z2 + 0.1, 6.2 + 0.4 * (k % 2), 1.75, "grove oak %d" % (k + 1), foot=0.12)
+    for e, cx in ((-1, 5.5), (1, 42.5)):
+        for k in range(7):
+            P.cypress(b, rng, cx + 0.5 * e * (k % 2), 2.2 + 2.4 * k, ZS_Z1, h=3.6 + 0.4 * ((k + (e > 0)) % 2))
+
+
+def build_zeus(b, rng, room):
+    b.wonk = 0.12
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " terraces")
+    paving(b, ZS_W, ZS_D, rng, (), bare=(ZS_L1,))
+    _terrace(b, g, ZS_L1, 0.0, ZS_Z1, "first terrace")
+    _terrace(b, g, ZS_L2, ZS_Z1, ZS_Z2, "second terrace")
+    _terrace(b, g, ZS_L3, ZS_Z2, ZS_Z3, "summit terrace")
+    for k, (sx0, sx1) in enumerate(ZS_STAIRS1):
+        _stair(b, g, sx0, sx1, ZS_L1[3], ZS_L1[3] + 3.6, PAVE, ZS_Z1, "forecourt stair %d" % (k + 1))
+    _stair(b, g, ZS_STAIR2[0], ZS_STAIR2[1], ZS_L2[3], ZS_L2[3] + 3.6, ZS_Z1, ZS_Z2, "second stair")
+    _stair(b, g, ZS_STAIR3[0], ZS_STAIR3[1], ZS_L3[3], ZS_L3[3] + 3.6, ZS_Z2, ZS_Z3, "summit stair")
+    with _level(PAVE=ZS_Z1):
+        stoas(b, rng, ZS_STOAS)
+    with _level(PAVE=ZS_Z3, **ZS_TEMPLE):
+        krepis(b, rng)
+        temple(b, rng, room, lambda bb, c: bolt_relief(bb, c))
+    with _level(PAVE=ZS_Z3, ALTAR=ZS_ALTAR):
+        altar(b, rng, offering=zeus_offering, ivy=False)
+    zeus_colossus(b, rng)
+    eagle_columns(b, rng)
+    victories(b, rng)
+    bronze_zeuses(b, rng)
+    oracle_oak(b, rng)
+    oak_grove(b, rng)
+    cx, cy = ZS_GOD
+    tx0, ty0, tx1, ty1 = ZS_TEMPLE["TEMPLE"]
+    top = ZS_Z3 + STEPS * STEP_H + ZS_TEMPLE["WALL_H"] + 1.8
+    scaffolds(b, [((tx0, ty0, tx1, ty1), top)] + [(r_, ZS_Z1 + STOA_H + 1.2) for r_ in ZS_STOAS] +
+              [((cx - 2.0, cy - 2.4, cx + 2.0, cy + 2.4), ZS_DIE[2] + 1.7 * ZS_S + 1.2)],
+              bases=[ZS_Z3] + [ZS_Z1] * len(ZS_STOAS) + [0.0])
+
+
 BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes, "sanctuary_aphrodite": build_aphrodite, "sanctuary_ares": build_ares,
          "sanctuary_hephaestus": build_hephaestus,
          "sanctuary_artemis": build_artemis, "sanctuary_apollo": build_apollo,
          "sanctuary_athena": build_athena, "sanctuary_atlas": build_atlas, "sanctuary_demeter": build_demeter,
          "sanctuary_hera": build_hera,
          "sanctuary_hades": build_hades,
-         "sanctuary_poseidon": build_poseidon}
+         "sanctuary_poseidon": build_poseidon,
+         "sanctuary_zeus": build_zeus}

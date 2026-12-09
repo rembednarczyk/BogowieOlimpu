@@ -10071,6 +10071,43 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, sanktuarium Posejdona (21 × 14) na trzech poziomach, woda spływa po nich: na górnym tarasie świątynia pod złotą dachówką ze złotym trójzębem i delfinami w tympanonie, przed nią ołtarz z tuńczykiem i konchą; z czoła górnego tarasu nurkujący delfin z brązu tryska do długiego kanału na środkowym tarasie, kanał przelewa się przez krawędź tarasu dziewięcioma strugami do wielkiego okrągłego basenu dziedzińca; w basenie na skale brązowy Posejdon z brodą i złotym trójzębem, wokół niego osiem skaczących delfinów z brązu; podwójne schody na każdy poziom, cztery konie z brązu na cokołach przy dolnych schodach; dwa portyki i dwa gaje pinii na środkowym tarasie"
  },
+ "sanctuary_zeus.glb": {
+  "building": "sanctuary_zeus",
+  "footprint": [
+   24,
+   16
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "sanktuarium Zeusa (24 × 16), góra boga na czterech poziomach: dziedziniec i trzy tarasy po 1,5 m, jedna oś schodów na szczyt; na szczycie największa świątynia pod złotą dachówką ze złotym piorunem i orłami w tympanonie, przed nią ołtarz z ogniem na kopcu popiołu i złotą fialą, w narożnikach cztery złote orły na kolumnach jońskich; na drugim tarasie cztery skrzydlate Nike na kolumnach, na zachodzie dąb wyroczni otoczony sześcioma złotymi trójnogami, na wschodzie gaj trzech dębów; na pierwszym dwa portyki i rzędy cyprysów; na dziedzińcu Zeus na tronie z kości słoniowej i złota (Nike na dłoni, berło z orłem), po bokach dwa rzędy po siedem posągów Zeusa z brązu z piorunem"
+ },
+ "sanctuary_zeus_lod1.glb": {
+  "building": "sanctuary_zeus",
+  "footprint": [
+   24,
+   16
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "sanktuarium Zeusa (24 × 16), góra boga na czterech poziomach: dziedziniec i trzy tarasy po 1,5 m, jedna oś schodów na szczyt; na szczycie największa świątynia pod złotą dachówką ze złotym piorunem i orłami w tympanonie, przed nią ołtarz z ogniem na kopcu popiołu i złotą fialą, w narożnikach cztery złote orły na kolumnach jońskich; na drugim tarasie cztery skrzydlate Nike na kolumnach, na zachodzie dąb wyroczni otoczony sześcioma złotymi trójnogami, na wschodzie gaj trzech dębów; na pierwszym dwa portyki i rzędy cyprysów; na dziedzińcu Zeus na tronie z kości słoniowej i złota (Nike na dłoni, berło z orłem), po bokach dwa rzędy po siedem posągów Zeusa z brązu z piorunem"
+ },
+ "sanctuary_zeus_ruin.glb": {
+  "building": "sanctuary_zeus",
+  "ruin": true,
+  "footprint": [
+   24,
+   16
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, sanktuarium Zeusa (24 × 16), góra boga na czterech poziomach: dziedziniec i trzy tarasy po 1,5 m, jedna oś schodów na szczyt; na szczycie największa świątynia pod złotą dachówką ze złotym piorunem i orłami w tympanonie, przed nią ołtarz z ogniem na kopcu popiołu i złotą fialą, w narożnikach cztery złote orły na kolumnach jońskich; na drugim tarasie cztery skrzydlate Nike na kolumnach, na zachodzie dąb wyroczni otoczony sześcioma złotymi trójnogami, na wschodzie gaj trzech dębów; na pierwszym dwa portyki i rzędy cyprysów; na dziedzińcu Zeus na tronie z kości słoniowej i złota (Nike na dłoni, berło z orłem), po bokach dwa rzędy po siedem posągów Zeusa z brązu z piorunem"
+ },
  "sculpture_studio.glb": {
   "building": "sculpture_studio",
   "footprint": [
