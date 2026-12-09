@@ -10034,6 +10034,43 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, schronienie Hermesa (sanktuarium 12 × 6): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku z tyłu na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty kaduceusz w tympanonie; po bokach portyki dla podróżnych z marmurowych ciosów, otwarte na południe na trzech kolumnach doryckich, z ławą, tobołkiem, amforą i laską; przed stopniami ołtarz z czarą do libacji i kadzielnicą, po bokach stopni dwie marmurowe hermy; przy wejściu brązowy Hermes w locie na wysokim cokole; kopiec kamieni podróżnych, laury w donicach"
  },
+ "sanctuary_poseidon.glb": {
+  "building": "sanctuary_poseidon",
+  "footprint": [
+   21,
+   14
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "sanktuarium Posejdona (21 × 14) na trzech poziomach, woda spływa po nich: na górnym tarasie świątynia pod złotą dachówką ze złotym trójzębem i delfinami w tympanonie, przed nią ołtarz z tuńczykiem i konchą; z czoła górnego tarasu nurkujący delfin z brązu tryska do długiego kanału na środkowym tarasie, kanał przelewa się przez krawędź tarasu dziewięcioma strugami do wielkiego okrągłego basenu dziedzińca; w basenie na skale brązowy Posejdon z brodą i złotym trójzębem, wokół niego osiem skaczących delfinów z brązu; podwójne schody na każdy poziom, cztery konie z brązu na cokołach przy dolnych schodach; dwa portyki i dwa gaje pinii na środkowym tarasie"
+ },
+ "sanctuary_poseidon_lod1.glb": {
+  "building": "sanctuary_poseidon",
+  "footprint": [
+   21,
+   14
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "sanktuarium Posejdona (21 × 14) na trzech poziomach, woda spływa po nich: na górnym tarasie świątynia pod złotą dachówką ze złotym trójzębem i delfinami w tympanonie, przed nią ołtarz z tuńczykiem i konchą; z czoła górnego tarasu nurkujący delfin z brązu tryska do długiego kanału na środkowym tarasie, kanał przelewa się przez krawędź tarasu dziewięcioma strugami do wielkiego okrągłego basenu dziedzińca; w basenie na skale brązowy Posejdon z brodą i złotym trójzębem, wokół niego osiem skaczących delfinów z brązu; podwójne schody na każdy poziom, cztery konie z brązu na cokołach przy dolnych schodach; dwa portyki i dwa gaje pinii na środkowym tarasie"
+ },
+ "sanctuary_poseidon_ruin.glb": {
+  "building": "sanctuary_poseidon",
+  "ruin": true,
+  "footprint": [
+   21,
+   14
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, sanktuarium Posejdona (21 × 14) na trzech poziomach, woda spływa po nich: na górnym tarasie świątynia pod złotą dachówką ze złotym trójzębem i delfinami w tympanonie, przed nią ołtarz z tuńczykiem i konchą; z czoła górnego tarasu nurkujący delfin z brązu tryska do długiego kanału na środkowym tarasie, kanał przelewa się przez krawędź tarasu dziewięcioma strugami do wielkiego okrągłego basenu dziedzińca; w basenie na skale brązowy Posejdon z brodą i złotym trójzębem, wokół niego osiem skaczących delfinów z brązu; podwójne schody na każdy poziom, cztery konie z brązu na cokołach przy dolnych schodach; dwa portyki i dwa gaje pinii na środkowym tarasie"
+ },
  "sculpture_studio.glb": {
   "building": "sculpture_studio",
   "footprint": [

@@ -3294,9 +3294,296 @@ def build_hades(b, rng, room):
               bases=[HD_Z2] + [HD_Z1] * len(HD_STOAS) + [0.0])
 
 
+# --- The sanctuary of Poseidon (21 x 14 tiles, 42 x 28 m) ----------------------------------------------------------
+# Poseidon (common knowledge): the lord of the sea and of earthquakes, Zeus's brother; his trident; the dolphins
+# and the sea's creatures his; the horse his gift and his animal (horse races in his honour); the pine wreath of
+# his games at the Isthmus; his temples on headlands over the sea; votive gifts from sailors. The game (Z:119,
+# data/gods.json): he sanctifies the fisheries, the urchin quays and the horse ranches, the kraken patrols the
+# city's waters; 12 sculptures. The plot (owner 2026-12-06, as Hades: grand, on several levels) rises in three
+# levels to the north, the water running down them: the temple on the upper terrace (4 m), the altar before it; a
+# bronze dolphin on the upper terrace's face spouting into a long channel on the middle terrace (2 m), the channel
+# brimming over the middle terrace's face in a fall of streams into the great round basin of the forecourt; in it
+# the bronze Poseidon on a rock, his trident raised, eight bronze dolphins leaping round him; twin stairs up each
+# level; four bronze horses on pedestals by the lower stairs (the 12 sculptures: the dolphins and the horses); two
+# stoas, groves of stone pines on the middle terrace.
+
+PS_W, PS_D = 42.0, 28.0
+PS_Z1, PS_Z2 = 2.0, 4.0
+PS_L1 = (4.0, 3.0, 38.0, 18.5)
+PS_L2 = (12.0, 0.6, 30.0, 12.4)
+PS_STAIRS1 = ((8.5, 13.5), (28.5, 33.5))  # the lower stairs' x spans: from the middle terrace's face (18.5) to 22.5
+PS_STAIRS2 = ((13.0, 16.6), (25.4, 29.0))  # the upper stairs: from the upper terrace's face (12.4) to 15.4
+PS_ALTAR = (19.6, 10.9, 22.4, 11.7)
+PS_CHANNEL = (19.0, 12.8, 23.0, 18.5)  # on the middle terrace: x0, y0, x1, its lip at the terrace's face
+PS_POOL = (21.0, 23.25, 4.2)  # the forecourt's basin: x, y, radius
+PS_GOD = (21.0, 23.25)
+PS_H = 5.0
+PS_STOAS = ((4.6, 3.6, 11.6, 8.8), (30.4, 3.6, 37.4, 8.8))
+PS_PINES = ((4.4, 9.6, 12.4, 17.8), (29.6, 9.6, 37.6, 17.8))
+HORSE_S = 1.9  # the bronze horses' size (bo_ranch.horse)
+PS_HORSES = ((7.2, 21.0), (14.8, 21.0), (27.2, 21.0), (34.8, 21.0))
+
+
+def _stone_pine(b, x, y, z, h, rng, name):
+    """A stone pine (the pine of Poseidon's games): a bare trunk of red-brown bark leaning and bending up, two limbs
+    out near its top, the crown a broad flat umbrella of dark needles in a few domed masses."""
+    lean = rng.uniform(0, 2 * math.pi)
+    ox, oy = 0.35 * math.cos(lean), 0.35 * math.sin(lean)
+    top = (x + ox, y + oy, z + h - 0.55)
+    R = min(0.36 * h, 2.0)
+    b.prop(name + " crown", t(top[0] - R - 0.1), t(top[1] - R - 0.1), t(top[2] - 0.35), t(top[0] + R + 0.1), t(top[1] + R + 0.1),
+           t(z + h + 0.25))
+    b.prop(name + " trunk", t(min(x, top[0]) - 0.2), t(min(y, top[1]) - 0.2), t(z), t(max(x, top[0]) + 0.2), t(max(y, top[1]) + 0.2),
+           t(top[2] - 0.35))
+    b.tube_path(_T([(x, y, z - 0.02), (x + 0.15 * ox, y + 0.15 * oy, z + 0.4 * h), (x + 0.7 * ox, y + 0.7 * oy, z + 0.7 * h),
+                    (top[0], top[1], top[2] - 0.3)]), t(0.11 * h / 4), "bark", sides=8 if b.detail else 4, stage=0.9, tint=0.55)
+    if b.detail:
+        for k in range(3):  # the limbs up into the crown
+            a = lean + 2.1 * k
+            b.tube_path(_T([(top[0], top[1], top[2] - 0.45), (top[0] + 0.55 * R * math.cos(a), top[1] + 0.55 * R * math.sin(a), top[2] + 0.05)]),
+                        t(0.05), "bark", sides=5, stage=0.9, tint=0.5)
+    n = 6
+    for k in range(n):  # the umbrella: a ring of flat domes round a middle one
+        if k == 0:
+            cx, cy, r, hh = top[0], top[1], 0.55 * R, 0.34 * R
+        else:
+            a = lean + 2 * math.pi * k / (n - 1)
+            cx, cy, r, hh = top[0] + 0.5 * R * math.cos(a), top[1] + 0.5 * R * math.sin(a), 0.5 * R, 0.26 * R
+        ph = rng.uniform(0, 6.3)
+        K.blob(b, (cx, cy, top[2] + 0.15), (1, 0, 0), (0, 1, 0), (0, 0, 1),
+               lambda u, v, w, r=r, hh=hh, ph=ph: (1.0 + 0.06 * math.sin(5 * u + ph) * math.cos(4 * v)) /
+               math.sqrt((u * u + v * v) / (r * r) + (w * w) / (hh * hh) + 1e-9) * (1.0 if w >= 0 else 0.7),
+               "leaves", rings=8 if b.detail else 4, segs=12 if b.detail else 7, stage=0.95, tint=rng.uniform(0.12, 0.3))
+
+
+@D.finishing
+def trident_relief(b, c):
+    """Poseidon's trident upright in gilt on the pediment, two gilt dolphins leaping toward it."""
+    import bo_baths as BA
+    x, y, z = c
+    b.prop("pediment trident", t(x - 0.75), t(y), t(z - 0.5), t(x + 0.75), t(y + 0.16), t(z + 0.5))
+    yy = y + 0.05
+    b.tube_path(_T([(x, yy, z - 0.45), (x, yy, z + 0.2)]), t(0.02), "gilt_bronze", sides=5 if b.detail else 3, stage=0.9, tint=0.55)
+    for k in (-1, 0, 1):
+        b.tube_path(_T([(x + 0.1 * k, yy, z + 0.12 + (0.0 if k == 0 else 0.03)), (x + 0.11 * k, yy, z + 0.42)]), t(0.016), "gilt_bronze",
+                    sides=4 if b.detail else 3, stage=0.9, tint=0.6)
+    b.tube_path(_T([(x - 0.11, yy, z + 0.14), (x + 0.11, yy, z + 0.14)]), t(0.016), "gilt_bronze", sides=4 if b.detail else 3, stage=0.9,
+                tint=0.6)
+    if b.detail:
+        for e in (-1, 1):
+            BA.dolphin(b, (x + 0.7 * e, yy + 0.02, z - 0.3), (x + 0.45 * e, yy + 0.02, z + 0.25), (x + 0.18 * e, yy + 0.02, z - 0.1), sc=0.3,
+                       part="gilt_bronze", prop=False)
+
+
+@makes("food")
+def sea_offering(b, rng, x0, y0, x1, y1, top):
+    """Poseidon's: a great tuna laid along the altar's top on a bed of sea-weed (grass), a conch shell beside it."""
+    import bo_fishery as FI
+    py = (y0 + y1) / 2
+    b.prop("altar tuna", t(x0 + 0.2), t(py - 0.3), t(top), t(x0 + 1.75), t(py + 0.3), t(top + 0.3))
+    FI.real_fish(b, x0 + 0.95, py, top + 0.12, 1.4, rng, pose="lie", yaw=0.0)
+    cx = x1 - 0.55
+    b.prop("altar conch", t(cx - 0.3), t(py - 0.2), t(top), t(cx + 0.3), t(py + 0.2), t(top + 0.22))
+    A.conch(b, (cx - 0.26, py, top + 0.1), (1.0, 0.0, 0.0), 0.5, rng=rng)
+
+
+def _rect_pool(b, name, rect, z0, rim, lip=None):
+    """A long basin of marble on a floor at z0: its walls 0.22 m thick to `rim`, its front (south) wall cut down to
+    `lip` (the water brims over it), a floor of blue-grey stone; the water's face 3 cm under the rim (at the lip
+    over the front wall). A solid. Returns the water's height."""
+    import bo_laboratory as LA
+    x0, y0, x1, y1 = rect
+    w = 0.22
+    lip = rim if lip is None else lip
+    b.solid(name, t(x0), t(y0), t(z0), t(x1), t(y1), t(rim))
+    for k, (ax, ay, aw, ad, top) in enumerate(((x0, y0, x1 - x0, w, rim), (x0, y0 + w, w, y1 - y0 - w, rim), (x1 - w, y0 + w, w, y1 - y0 - w, rim),
+                                               (x0 + w, y1 - w, x1 - x0 - 2 * w, w, lip))):
+        b.cbox(t(ax), t(ay), t(z0), t(aw), t(ad), t(top - z0), t(0.015), "marble", stage=0.45, tint=0.62)
+    b.box(t(x0 + w), t(y0 + w), t(z0), t(x1 - x0 - 2 * w), t(y1 - y0 - 2 * w), t(0.04), "stone_cool", stage=0.46, tint=0.4)
+    wz = lip + 0.02
+    LA._sheet(b, x0 + w, y0 + w, x1 - w, y1 + 0.03, wz, (((x0 + x1) / 2, y0 + 0.6), 1, 0.0, 0.0))
+    return wz
+
+
+@makes("water")
+def poseidon_waters(b, rng):
+    """The water's way down: a bronze dolphin on the upper terrace's face, diving, spouting into the channel on the
+    middle terrace; the channel brimming over its lip at the terrace's face in nine streams falling into the great
+    basin of the forecourt (a black-marble rim with a turquoise band)."""
+    import bo_baths as BA
+    import bo_laboratory as LA
+    cx, cy, r = PS_POOL
+    rim = PAVE + 0.55
+    A.basin(b, "great basin", cx, cy, r, PAVE, rim, wall=0.16, part="marble", tint=0.6)
+    wz0 = rim - 0.1
+    A.pool_face(b, cx, cy, r - 0.16, wz0, n=40 if b.detail else 12, ripples=(9, r - 1.0, 0.0))
+    x0, y0, x1, y1 = PS_CHANNEL
+    wz1 = _rect_pool(b, "channel", PS_CHANNEL, PS_Z1, PS_Z1 + 0.45, lip=PS_Z1 + 0.3)
+    # The spouting dolphin: diving down the upper terrace's face on a bronze bracket.
+    yf = PS_L2[3]
+    m = b.mark()
+    b.box(t(cx - 0.12), t(yf), t(PS_Z2 - 0.75), t(0.24), t(0.2), t(0.4), "bronze", stage=0.6, tint=0.35)
+    mouth, tg = BA.dolphin(b, (cx, yf + 0.2, PS_Z2 - 0.45), (cx, yf + 0.75, PS_Z2 - 0.95), (cx, yf + 0.55, PS_Z2 - 1.55), sc=1.1,
+                           part="bronze", prop=False)
+    b.solid_since("spout dolphin", m)
+    if b.detail:
+        LA._pour(b, mouth, tuple(0.6 * v for v in tg), wz1, 0.045, spray=12)
+    _curtain(b, x0 + 0.3, x1 - 0.3, (y1 + 0.03, wz1 - 0.005), 1.5, wz0)  # far off too: the fall is the sanctuary's face
+
+
+def _curtain(b, xa, xb, start, v, z_end):
+    """A sheet of water falling over a lip from xa to xb (m): it leaves the lip at `start` (y, z) at v m/s south and
+    falls free (bo_fountain.flight) to z_end, one band of faces from side to side, running as a stream (FLOW);
+    spray all along where it falls in."""
+    import bo_fountain as F
+    xm = (xa + xb) / 2
+    pts, times, speeds, T = F.flight((xm, start[0], start[1]), (0.0, v, 0.0), z_end, 10 if b.detail else 4)
+    faces = []
+    for k in range(len(pts) - 1):
+        p, q = pts[k], pts[k + 1]
+        faces += b.poly(_T([(xa, p[1], p[2]), (xb, p[1], p[2]), (xb, q[1], q[2]), (xa, q[1], q[2])]), "water", stage=0.99)
+    b.two_sided.update(faces)
+    base = F._along_time(pts, times)
+    b.water(faces, along=lambda x, y, z: base(t(xm), y, z), total=T)
+    g = random.Random(b.name + " curtain")
+    for k in range(6 if b.detail else 0):
+        sx = xa + (xb - xa) * (k + 0.5) / 6
+        b.spray((t(sx), t(pts[-1][1]), t(z_end + 0.004)), g, n=10, size=0.014)
+
+
+@makes("fire")
+def poseidon_colossus(b, rng):
+    """The great Poseidon in bronze on a rock in the basin: a heap of rough rocks rising out of the water to a
+    round marble plinth; the god standing, bearded, his right hand raised with the gilt trident, his left arm out."""
+    cx, cy = PS_GOD
+    g = random.Random("poseidon rock")
+    m = b.mark()
+    for k in range(9 if b.detail else 4):  # the rock
+        a = 2 * math.pi * k / (9 if b.detail else 4) + g.uniform(-0.2, 0.2)
+        rr = 0.75 + g.uniform(-0.1, 0.15)
+        K.blob(b, (cx + rr * math.cos(a), cy + rr * math.sin(a), PAVE + 0.72), (1, 0, 0), (0, 1, 0), (0, 0, 1),
+               lambda u, v, w, ph=g.uniform(0, 6): 0.62 * (1.0 + 0.12 * math.sin(4 * u + ph) * math.cos(3 * w)), "stone",
+               rings=5 if b.detail else 3, segs=7 if b.detail else 4, stage=0.55, tint=g.uniform(0.3, 0.5))
+    K.blob(b, (cx, cy, PAVE + 0.9), (1, 0, 0), (0, 1, 0), (0, 0, 1), lambda u, v, w: 0.85, "stone", rings=6 if b.detail else 3,
+           segs=8 if b.detail else 4, stage=0.55, tint=0.4)
+    z = PAVE + 1.45
+    b.lathe(t(cx), t(cy), t(z - 0.35), [(t(0.72), 0), (t(0.75), t(0.05)), (t(0.75), t(0.3)), (t(0.68), t(0.35)), (t(0.0), t(0.35))], "marble",
+            sides=24 if b.detail else 8, stage=0.6, tint=0.62)
+    s = PS_H / 1.7
+    SC.figure(b, cx, cy, z, PS_H, robed=False, raised=True, spear=False, tint=0.36)
+    K.blob(b, (cx, cy + 0.13 * s, z + 1.52 * s), (1, 0, 0), (0, 1, 0), (0, 0, 1),  # the beard
+           lambda u, v, w: 1.0 / math.sqrt((u / (0.075 * s)) ** 2 + (v / (0.05 * s)) ** 2 + (w / (0.11 * s)) ** 2), "bronze",
+           rings=5 if b.detail else 3, segs=7 if b.detail else 4, stage=0.92, tint=0.32)
+    hx, hy, hz = cx + 0.33 * s, cy, z + 1.84 * s
+    top = hz + 1.5
+    b.tube_path(_T([(hx, hy + 0.02, hz - 2.2), (hx, hy + 0.02, top)]), t(0.05), "bronze", sides=8 if b.detail else 4, stage=0.92, tint=0.42)
+    for k in (-1, 0, 1):  # the trident's three prongs, gilt
+        b.tube_path(_T([(hx, hy + 0.02, top - 0.05), (hx + 0.2 * k, hy + 0.02, top + 0.1), (hx + 0.21 * k, hy + 0.02, top + 0.7 + (0.1 if k == 0 else 0.0))]),
+                    t(0.04), "gilt_bronze", sides=6 if b.detail else 3, stage=0.93, tint=0.55)
+    b.tube_path(_T([(hx - 0.21, hy + 0.02, top + 0.1), (hx + 0.21, hy + 0.02, top + 0.1)]), t(0.04), "gilt_bronze", sides=6 if b.detail else 3,
+                stage=0.93, tint=0.55)
+    b.tube_path(_T([(cx - 0.2 * s, cy + 0.02 * s, z + 1.12 * s), (cx - 0.5 * s, cy + 0.12 * s, z + 1.0 * s)]), t(0.05 * s), "bronze",
+                sides=8 if b.detail else 4, stage=0.92, tint=0.36)  # the left arm held out over the water
+    b.solid_since("colossus", m)
+
+
+def leaping_dolphins(b, rng):
+    """Eight of the twelve sculptures (data/gods.json): bronze dolphins leaping out of the basin round the god, in
+    a ring, every other one the other way round."""
+    import bo_baths as BA
+    cx, cy, r = PS_POOL
+    wz = PAVE + 0.45
+    R = 2.75
+    for k in range(8):
+        a = 2 * math.pi * (k + 0.5) / 8
+        d = 0.33 * (1 if k % 2 else -1)
+        p0 = (cx + R * math.cos(a - d), cy + R * math.sin(a - d), wz + 0.02)
+        p1 = (cx + (R + 0.1) * math.cos(a), cy + (R + 0.1) * math.sin(a), wz + 0.95)
+        p2 = (cx + R * math.cos(a + d), cy + R * math.sin(a + d), wz + 0.08)
+        m = b.mark()
+        BA.dolphin(b, p0, p1, p2, sc=1.7, part="bronze", prop=False)
+        b.solid_since("leaping dolphin %d" % (k + 1), m)
+
+
+def bronze_horses(b, rng):
+    """Four of the twelve sculptures: bronze horses (bo_ranch.horse, all bronze) standing on long pedestals either
+    side of the lower stairs, facing south, the horse his gift."""
+    import bo_ranch as RA
+    for k, (x, y) in enumerate(PS_HORSES):
+        x0, y0, x1, y1, h = x - 0.6, y - 1.45, x + 0.6, y + 1.45, 1.0
+        b.solid("horse pedestal %d" % (k + 1), t(x0), t(y0), t(PAVE), t(x1), t(y1), t(PAVE + h))
+        b.cbox(t(x0), t(y0), t(PAVE), t(x1 - x0), t(y1 - y0), t(0.2), t(0.015), "black_marble", stage=0.5, tint=0.5)
+        b.cbox(t(x0 + 0.06), t(y0 + 0.06), t(PAVE + 0.2), t(x1 - x0 - 0.12), t(y1 - y0 - 0.12), t(h - 0.32), t(0.015), "marble", stage=0.52,
+               tint=0.6)
+        b.cbox(t(x0 - 0.04), t(y0 - 0.04), t(PAVE + h - 0.12), t(x1 - x0 + 0.08), t(y1 - y0 + 0.08), t(0.12), t(0.015), "marble", stage=0.54,
+               tint=0.66)
+        if b.detail:
+            D.meander(b, x0 + 0.12, y1 - 0.055, x1 - x0 - 0.24, PAVE + h - 0.3, along_x=True, outward=1, unit=0.06, part="blue_paint",
+                      stage=0.56)
+        m = b.mark()
+        RA.horse(b, x, y, PAVE + h, ang=math.pi / 2, s=HORSE_S, coat="bronze")
+        b.solid_since("bronze horse %d" % (k + 1), m)
+
+
+@makes("plant", "soil")
+def pine_groves(b, rng):
+    """On the middle terrace either side of the channel: three stone pines in a kerbed bed of earth with grass,
+    their umbrellas at three heights (3.8, 5.2 and 6.6 m), one over another."""
+    z = PS_Z1
+    for gi, (x0, y0, x1, y1) in enumerate(PS_PINES):
+        k = 0.2
+        for i, (ax, ay, w, d) in enumerate(((x0, y0, x1 - x0, k), (x0, y1 - k, x1 - x0, k), (x0, y0 + k, k, y1 - y0 - 2 * k),
+                                            (x1 - k, y0 + k, k, y1 - y0 - 2 * k))):
+            b.solid("pine kerb %d %d" % (gi + 1, i + 1), t(ax), t(ay), t(z - 0.17), t(ax + w), t(ay + d), t(z + 0.2), block="pines %d" % gi)
+            b.cbox(t(ax), t(ay), t(z - 0.17), t(w), t(d), t(0.37), t(0.012), "marble", stage=0.4, tint=0.62)
+        b.box(t(x0 + k), t(y0 + k), t(z - 0.17), t(x1 - x0 - 2 * k), t(y1 - y0 - 2 * k), t(0.25), "soil", stage=0.42, tint=0.4)
+        b.solid("pine earth %d" % (gi + 1), t(x0 + k), t(y0 + k), t(z - 0.17), t(x1 - k), t(y1 - k), t(z + 0.08))
+        g = random.Random("pines %d" % gi)
+        for n, (fx, fy) in enumerate(((0.27, 0.3), (0.73, 0.33), (0.5, 0.75))):
+            _stone_pine(b, x0 + (x1 - x0) * fx, y0 + (y1 - y0) * fy, z + 0.08, (3.8, 5.2, 6.6)[n] + g.uniform(-0.1, 0.1), g, "stone pine %d %d" % (gi + 1, n + 1))
+        if b.detail:
+            for n in range(160):
+                gx, gy = g.uniform(x0 + 0.35, x1 - 0.35), g.uniform(y0 + 0.35, y1 - 0.35)
+                for j in range(3):
+                    a = g.uniform(0, 2 * math.pi)
+                    b.strand((t(gx), t(gy), t(z + 0.08)), (t(gx + 0.05 * math.cos(a)), t(gy + 0.05 * math.sin(a)), t(z + 0.08 + g.uniform(0.12, 0.25))),
+                             t(0.025), "grass", stage=0.95, tint=g.uniform(0.3, 0.7))
+
+
+def build_poseidon(b, rng, room):
+    b.wonk = 0.12
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " terraces")
+    cx, cy, r = PS_POOL
+    paving(b, PS_W, PS_D, rng, (), bare=(PS_L1,))
+    _terrace(b, g, PS_L1, 0.0, PS_Z1, "middle terrace", bare=PS_PINES)
+    _terrace(b, g, PS_L2, PS_Z1, PS_Z2, "upper terrace")
+    for k, (sx0, sx1) in enumerate(PS_STAIRS1):
+        _stair(b, g, sx0, sx1, PS_L1[3], PS_L1[3] + 4.0, PAVE, PS_Z1, "lower stair %d" % (k + 1))
+    for k, (sx0, sx1) in enumerate(PS_STAIRS2):
+        _stair(b, g, sx0, sx1, PS_L2[3], PS_L2[3] + 3.0, PS_Z1, PS_Z2, "upper stair %d" % (k + 1))
+    with _level(PAVE=PS_Z1):
+        stoas(b, rng, PS_STOAS)
+    with _level(PAVE=PS_Z2, **HD_TEMPLE):
+        krepis(b, rng)
+        temple(b, rng, room, lambda bb, c: trident_relief(bb, c))
+    with _level(PAVE=PS_Z2, ALTAR=PS_ALTAR):
+        altar(b, rng, offering=sea_offering, ivy=False)
+    poseidon_waters(b, rng)
+    poseidon_colossus(b, rng)
+    leaping_dolphins(b, rng)
+    bronze_horses(b, rng)
+    pine_groves(b, rng)
+    tx0, ty0, tx1, ty1 = HD_TEMPLE["TEMPLE"]
+    top = PS_Z2 + STEPS * STEP_H + HD_TEMPLE["WALL_H"] + 1.6
+    scaffolds(b, [((tx0, ty0, tx1, ty1), top)] + [(r_, PS_Z1 + STOA_H + 1.2) for r_ in PS_STOAS] +
+              [((cx - 1.6, cy - 1.6, cx + 1.6, cy + 1.6), 1.45 + PS_H * 1.15 + 1.6)],
+              bases=[PS_Z2] + [PS_Z1] * len(PS_STOAS) + [0.0])
+
+
 BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes, "sanctuary_aphrodite": build_aphrodite, "sanctuary_ares": build_ares,
          "sanctuary_hephaestus": build_hephaestus,
          "sanctuary_artemis": build_artemis, "sanctuary_apollo": build_apollo,
          "sanctuary_athena": build_athena, "sanctuary_atlas": build_atlas, "sanctuary_demeter": build_demeter,
          "sanctuary_hera": build_hera,
-         "sanctuary_hades": build_hades}
+         "sanctuary_hades": build_hades,
+         "sanctuary_poseidon": build_poseidon}
