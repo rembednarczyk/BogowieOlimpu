@@ -10046,6 +10046,43 @@
   "license": "własny (R-017)",
   "note": "sanktuarium Posejdona (21 × 14) na trzech poziomach, woda spływa po nich: na górnym tarasie świątynia pod złotą dachówką ze złotym trójzębem i delfinami w tympanonie, przed nią ołtarz z tuńczykiem i konchą; z czoła górnego tarasu nurkujący delfin z brązu tryska do długiego kanału na środkowym tarasie, kanał przelewa się przez krawędź tarasu dziewięcioma strugami do wielkiego okrągłego basenu dziedzińca; w basenie na skale brązowy Posejdon z brodą i złotym trójzębem, wokół niego osiem skaczących delfinów z brązu; podwójne schody na każdy poziom, cztery konie z brązu na cokołach przy dolnych schodach; dwa portyki i dwa gaje pinii na środkowym tarasie"
  },
+ "sanctuary_poseidon_citadel.glb": {
+  "building": "sanctuary_poseidon_citadel",
+  "footprint": [
+   20,
+   20
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "cytadela Posejdona z dodatku (20 × 20), wyspa w pierścieniach wody i lądu: brukowany plac z fontannami w narożnikach, zewnętrzna fosa w marmurowym krawężniku z brązowym zwieńczeniem, pierścień tarasu na 1,8 m i wyspa na 3,6 m w warstwach białego, czarnego i czerwonego kamienia pod brązem i orichalkiem, wewnętrzna fosa; schody-mosty od południa; na wyspie okrągła świątynia z dwunastoma kolumnami, turkusowym dachem i kopułą z żebrami z orichalku, trójząb na latarni, ołtarz z tuńczykiem i konchą; przed świątynią Posejdon w rydwanie-muszli z orichalku zaprzężonym w cztery skrzydlate konie z brązu; na tarasie dwie Nereidy z delfinami z orichalku i strzyżone drzewka w turkusowych donicach"
+ },
+ "sanctuary_poseidon_citadel_lod1.glb": {
+  "building": "sanctuary_poseidon_citadel",
+  "footprint": [
+   20,
+   20
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "cytadela Posejdona z dodatku (20 × 20), wyspa w pierścieniach wody i lądu: brukowany plac z fontannami w narożnikach, zewnętrzna fosa w marmurowym krawężniku z brązowym zwieńczeniem, pierścień tarasu na 1,8 m i wyspa na 3,6 m w warstwach białego, czarnego i czerwonego kamienia pod brązem i orichalkiem, wewnętrzna fosa; schody-mosty od południa; na wyspie okrągła świątynia z dwunastoma kolumnami, turkusowym dachem i kopułą z żebrami z orichalku, trójząb na latarni, ołtarz z tuńczykiem i konchą; przed świątynią Posejdon w rydwanie-muszli z orichalku zaprzężonym w cztery skrzydlate konie z brązu; na tarasie dwie Nereidy z delfinami z orichalku i strzyżone drzewka w turkusowych donicach"
+ },
+ "sanctuary_poseidon_citadel_ruin.glb": {
+  "building": "sanctuary_poseidon_citadel",
+  "ruin": true,
+  "footprint": [
+   20,
+   20
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, cytadela Posejdona z dodatku (20 × 20), wyspa w pierścieniach wody i lądu: brukowany plac z fontannami w narożnikach, zewnętrzna fosa w marmurowym krawężniku z brązowym zwieńczeniem, pierścień tarasu na 1,8 m i wyspa na 3,6 m w warstwach białego, czarnego i czerwonego kamienia pod brązem i orichalkiem, wewnętrzna fosa; schody-mosty od południa; na wyspie okrągła świątynia z dwunastoma kolumnami, turkusowym dachem i kopułą z żebrami z orichalku, trójząb na latarni, ołtarz z tuńczykiem i konchą; przed świątynią Posejdon w rydwanie-muszli z orichalku zaprzężonym w cztery skrzydlate konie z brązu; na tarasie dwie Nereidy z delfinami z orichalku i strzyżone drzewka w turkusowych donicach"
+ },
  "sanctuary_poseidon_lod1.glb": {
   "building": "sanctuary_poseidon",
   "footprint": [

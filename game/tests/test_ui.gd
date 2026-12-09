@@ -928,6 +928,8 @@ func _process(_d: float) -> bool:
 		and game._model_name("sanctuary_poseidon", 0, 7) == "sanctuary_poseidon", "the sanctuary of Poseidon has a model")
 	check(game._model("sanctuary_zeus") != null and game._model("sanctuary_zeus_lod1") != null
 		and game._model_name("sanctuary_zeus", 0, 7) == "sanctuary_zeus", "the sanctuary of Zeus has a model")
+	check(game._model("sanctuary_poseidon_citadel") != null and game._model("sanctuary_poseidon_citadel_lod1") != null
+		and game._model_name("sanctuary_poseidon_citadel", 0, 7) == "sanctuary_poseidon_citadel", "the Citadel of Poseidon has a model")
 	check(is_equal_approx(game.sanctuary_build({"sanctuary_loads_total": 49, "sanctuary_loads_needed": 49}), game.SANCTUARY_FOUNDATION)
 		and game.sanctuary_build({"sanctuary_loads_total": 50, "sanctuary_loads_needed": 25}) > 0.55
 		and game.sanctuary_build({"sanctuary_loads_total": 50, "sanctuary_loads_needed": 25}) < 0.65

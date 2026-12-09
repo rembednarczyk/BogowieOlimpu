@@ -35,6 +35,7 @@ import bo_elite as EL
 import bo_growers as GR
 import bo_hermes as HE
 import bo_monuments as MO
+import bo_observatory as OB
 import bo_palace as P
 import bo_sculpt as K
 import bo_sculptor as SC
@@ -3970,6 +3971,383 @@ def build_zeus(b, rng, room):
               bases=[ZS_Z3] + [ZS_Z1] * len(ZS_STOAS) + [0.0])
 
 
+# The Citadel of Poseidon (the expansion's, Atlantean; 20 × 20 tiles, 40 × 40 m; data/gods.json: 2 sculptures, 16
+# loads of orichalc): the island city of the old story in rings of land and water round one middle. The paved ground
+# with fountains in its corners; an outer moat in a marble kerb with a bronze coping; the ring terrace (1.8 m) faced
+# in courses of white, black and red stone; an inner moat; the island (3.6 m) walled in the same courses under an
+# orichalc coping, and on it the round temple of the god under a turquoise dome. Stair bridges cross the moats from
+# the south: one wide on the axis over the outer moat, two over the inner one either side of the god's sea chariot.
+CT_W = 40.0
+CT_C = (20.0, 20.0)  # the rings' middle
+CT_Z1, CT_Z2 = 1.8, 3.6  # the ring terrace's and the island's tops
+CT_W1, CT_W2 = 0.55, 1.5  # the outer and the inner moat's water
+CT_ISLAND = 7.2
+CT_INNER = 9.6  # the inner moat from the island to the ring terrace
+CT_RING = 13.0  # the ring terrace's outer face
+CT_KERB = (16.0, 16.4)  # the outer moat's kerb
+CT_STAIR1 = (17.5, 22.5, 32.8, 36.6)  # x0, x1, the top's y, the foot's y
+CT_STAIRS2 = ((15.0, 17.2), (22.8, 25.0))  # the inner stair bridges' x spans, from y 25.2 to 29.4
+CT_TC = (20.0, 17.6)  # the temple's middle
+CT_PODIUM = ((4.0, 0.2), (3.75, 0.4), (3.5, 0.6))  # radius, top over the island
+CT_BASE = CT_Z2 + 0.6
+CT_COLS = (3.15, 12, 0.24)  # radius, number, column radius
+CT_COL_TOP = CT_BASE + 3.4
+CT_ARCH = (2.85, 3.45, CT_COL_TOP, CT_COL_TOP + 0.36)
+CT_DRUM = (2.2, 0.3, CT_COL_TOP + 1.6)  # radius, wall, top
+CT_DOME_TOP = CT_DRUM[2] + 1.9
+CT_CHARIOT = (20.0, 24.4)  # the chariot group's pedestal's middle
+CT_ALTAR = (23.6, 20.6, 26.4, 21.4)
+CT_NEREIDS = ((12.0, 28.0), (28.0, 28.0))  # on the ring terrace, south-west and south-east
+CT_FOUNTAINS = ((4.5, 4.5), (35.5, 4.5), (4.5, 35.5), (35.5, 35.5))
+
+
+def _wave_band(b, cx, cy, r, z, h, n):
+    """White waves curling round a ring (bo_baths._waves about any middle)."""
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        pts = []
+        for j in range(9):
+            f = j / 8
+            ang = a + (2 * math.pi / n) * (0.1 + 0.7 * f)
+            zz = z + h * math.sin(math.pi * min(1.0, f * 1.25))
+            if f > 0.8:
+                zz -= h * 0.5 * (f - 0.8) / 0.2
+            rr = r + 0.008
+            pts.append((t(cx + rr * math.cos(ang)), t(cy + rr * math.sin(ang)), t(zz)))
+        b.tube_path(pts, t(0.012), "white_paint", sides=4, stage=0.63, caps=False)
+
+
+def _round_wall(b, rng, cx, cy, r, z0, z1, coping, name, stage=0.1, inner=0.0):
+    """A round wall's face from z0 to z1: courses of squared blocks of white marble, black marble and red stone in
+    turn (the old story's three stones), the joints offset course on course, a mortar core behind; a coping of
+    `coping` metal over its top edge (`inner`: the core's inner radius, for a ring). The far view: the courses as
+    three bands."""
+    import bo_baths as BA
+    sides = 96 if b.detail else 28
+    parts = ("marble", "black_marble", "rose_stone")
+    courses = max(2, round((z1 - z0 - 0.12) / 0.45))
+    ch = (z1 - z0 - 0.12) / courses
+    if not b.detail:
+        for k in range(courses):
+            OB.band(b, t(cx), t(cy), t(z0 + k * ch), [(t(r), 0), (t(r), t(ch))], parts[k % 3], sides=sides, stage=stage + 0.05 * k,
+                    tint=0.55)
+    else:
+        hh = z1 - z0 - 0.12
+        OB.band(b, t(cx), t(cy), t(z0), [(t(r - 0.24), 0), (t(r - 0.24), t(hh)), (t(inner), t(hh)), (t(inner), 0), (t(r - 0.24), 0)],
+                "mortar", sides=48, stage=stage, tint=0.4)
+        n = max(12, int(2 * math.pi * r / 1.15))
+        for k in range(courses):
+            for i in range(n):
+                a0, a1 = 2 * math.pi * (i + 0.5 * (k % 2)) / n, 2 * math.pi * (i + 1 + 0.5 * (k % 2)) / n
+                gap = 0.006 / r
+                BA._sector(b, cx, cy, r - 0.25, r, a0 + gap, a1 - gap, z0 + k * ch + 0.003, z0 + (k + 1) * ch - 0.003, parts[k % 3],
+                           stage + 0.05 * k, rng.uniform(0.4, 0.68))
+    OB.band(b, t(cx), t(cy), t(z1 - 0.12), [(t(r - 0.32), 0), (t(r + 0.05), 0), (t(r + 0.07), t(0.06)), (t(r + 0.05), t(0.12)),
+                                            (t(r - 0.32), t(0.12)), (t(r - 0.32), 0)], coping, sides=sides, stage=stage + 0.3, tint=0.6)
+
+
+def _ring_paving(b, rng, cx, cy, r0, r1, z, stage=0.35):
+    """A ring's top paved with marble slabs in rings (the far view one band)."""
+    import bo_baths as BA
+    if not b.detail:
+        OB.band(b, t(cx), t(cy), t(z - 0.06), [(t(r0), 0), (t(r1), 0), (t(r1), t(0.06)), (t(r0), t(0.06)), (t(r0), 0)], "marble",
+                sides=28, stage=stage, tint=0.6)
+        return
+    rows = max(1, round((r1 - r0) / 0.9))
+    dr = (r1 - r0) / rows
+    for j in range(rows):
+        ra, rb = r0 + j * dr, r0 + (j + 1) * dr
+        n = max(8, int(2 * math.pi * rb / 0.85))
+        for i in range(n):
+            a0, a1 = 2 * math.pi * (i + 0.5 * (j % 2)) / n, 2 * math.pi * (i + 1 + 0.5 * (j % 2)) / n
+            gap = 0.006 / rb
+            BA._sector(b, cx, cy, ra + 0.005, rb - 0.005, a0 + gap, a1 - gap, z - 0.06, z, "marble" if (i + j) % 9 else "teal_stone",
+                       stage, rng.uniform(0.45, 0.72))
+
+
+@makes("water")
+def _water_ring(b, cx, cy, r0, r1, z):
+    """A moat's still water between two circles (a pool's face about the middle)."""
+    n = 72 if b.detail else 24
+    faces = []
+    for k in range(n):
+        a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
+        quad = [(t(cx + r0 * math.cos(a0)), t(cy + r0 * math.sin(a0)), t(z)), (t(cx + r1 * math.cos(a0)), t(cy + r1 * math.sin(a0)), t(z)),
+                (t(cx + r1 * math.cos(a1)), t(cy + r1 * math.sin(a1)), t(z)), (t(cx + r0 * math.cos(a1)), t(cy + r0 * math.sin(a1)), t(z))]
+        faces += b.poly(list(reversed(quad)), "water", stage=0.99)
+    b.two_sided.update(faces)
+    b.water(faces, pool=((t(cx), t(cy)), 0, 0.0, 0.0))
+
+
+def citadel_rings(b, rng):
+    """The rings: the outer moat in its kerb, the ring terrace, the inner moat, the island; their walls, copings,
+    tops and water."""
+    import bo_baths as BA
+    cx, cy = CT_C
+    k0, k1 = CT_KERB
+    BA._ring_solids(b, "outer kerb", cx, cy, k0, k1, 0.0, CT_W1 + 0.2, n=40)
+    sides = 96 if b.detail else 28
+    OB.band(b, t(cx), t(cy), t(PAVE - 0.02), [(t(k0), 0), (t(k1), 0), (t(k1), t(CT_W1 + 0.1 - PAVE)), (t(k0), t(CT_W1 + 0.1 - PAVE)),
+                                              (t(k0), 0)], "marble", sides=sides, stage=0.1, tint=0.62)
+    OB.band(b, t(cx), t(cy), t(PAVE + 0.2), [(t(k1 + 0.004), 0), (t(k1 + 0.004), t(0.08))], "teal_stone", sides=sides, stage=0.12,
+            tint=0.55)
+    OB.band(b, t(cx), t(cy), t(CT_W1 + 0.08), [(t(k0 - 0.04), 0), (t(k1 + 0.05), 0), (t(k1 + 0.05), t(0.12)), (t(k0 - 0.04), t(0.12)),
+                                                (t(k0 - 0.04), 0)], "bronze", sides=sides, stage=0.4, tint=0.5)  # the old story's brass
+    BA._ring_solids(b, "outer moat", cx, cy, CT_RING, k0, 0.0, CT_W1, n=40)
+    OB.band(b, t(cx), t(cy), t(PAVE - 0.01), [(t(CT_RING), 0), (t(k0), 0), (t(k0), t(0.02)), (t(CT_RING), t(0.02)), (t(CT_RING), 0)],
+            "stone_cool", sides=sides, stage=0.08, tint=0.35)  # the moat's floor
+    _water_ring(b, cx, cy, CT_RING, k0, CT_W1)
+    BA._ring_solids(b, "ring terrace", cx, cy, CT_INNER, CT_RING, 0.0, CT_Z1, n=40)
+    _round_wall(b, rng, cx, cy, CT_RING, 0.0, CT_Z1, "bronze", "ring terrace", inner=CT_INNER + 0.05)
+    OB.band(b, t(cx), t(cy), t(CT_W2 - 0.5), [(t(CT_INNER), 0), (t(CT_INNER), t(CT_Z1 - CT_W2 + 0.5))], "stone_cool", sides=sides,
+            stage=0.2, tint=0.45)  # its inner face over the inner moat
+    _ring_paving(b, rng, cx, cy, CT_INNER - 0.05, CT_RING - 0.3, CT_Z1)
+    BA._ring_solids(b, "inner moat", cx, cy, CT_ISLAND, CT_INNER, 0.0, CT_W2, n=40)
+    OB.band(b, t(cx), t(cy), t(CT_W2 - 0.45), [(t(CT_ISLAND), 0), (t(CT_INNER), 0), (t(CT_INNER), t(0.02)), (t(CT_ISLAND), t(0.02)),
+                                                (t(CT_ISLAND), 0)], "stone_cool", sides=sides, stage=0.2, tint=0.35)
+    _water_ring(b, cx, cy, CT_ISLAND, CT_INNER, CT_W2)
+    BA._disc_solids(b, "island", cx, cy, CT_ISLAND, 0.0, CT_Z2, n=40)
+    _round_wall(b, rng, cx, cy, CT_ISLAND, 0.0, CT_Z2, "orichalc", "island", stage=0.15)
+    OB.band(b, t(cx), t(cy), t(CT_Z2 - 0.08), [(t(0.0), 0), (t(2.0), 0), (t(2.0), t(0.08)), (t(0.0), t(0.08))], "marble", sides=24,
+            stage=0.3, tint=0.6)  # the island's middle under the temple
+    _ring_paving(b, rng, cx, cy, 2.0, CT_ISLAND - 0.3, CT_Z2)
+    if b.detail:
+        _wave_band(b, cx, cy, CT_ISLAND + 0.01, CT_Z2 - 0.42, 0.14, 56)  # waves under the island's coping
+
+
+def _temple_dome(b, rng):
+    """The round temple: three round steps, twelve Atlantean columns (none on the door's line), a ring architrave with
+    a band of waves, a turquoise ring roof up to the drum of the cella, the cella's drum in courses with its orichalc
+    door south, over it the dome of turquoise tiles with eight orichalc ribs, a marble lantern and the god's trident
+    of orichalc on its top."""
+    import bo_baths as BA
+    cx, cy = CT_TC
+    z = CT_Z2
+    for k, (r, top) in enumerate(CT_PODIUM):
+        BA._disc_solids(b, "temple podium", cx, cy, r, z, z + top, n=32)
+        zz = z + (CT_PODIUM[k - 1][1] if k else 0.0)
+        if not b.detail:
+            b.lathe(t(cx), t(cy), t(z), [(t(r), 0), (t(r), t(top)), (t(0.0), t(top))], "marble", sides=24, stage=0.3 + 0.02 * k, tint=0.6)
+            continue
+        b.lathe(t(cx), t(cy), t(z), [(t(r - 0.22), 0), (t(r - 0.22), t(top - 0.004)), (t(0.0), t(top - 0.004))], "mortar", sides=48,
+                stage=0.3 + 0.02 * k, tint=0.4)
+        n = int(2 * math.pi * r / 0.8)
+        for i in range(n):
+            a0, a1 = 2 * math.pi * (i + 0.5 * (k % 2)) / n, 2 * math.pi * (i + 1 + 0.5 * (k % 2)) / n
+            gap = 0.006 / r
+            BA._sector(b, cx, cy, r - 0.22, r, a0 + gap, a1 - gap, zz, z + top, "marble", 0.3 + 0.02 * k, rng.uniform(0.5, 0.72))
+    cr, cn, crr = CT_COLS
+    for k in range(cn):
+        a = 2 * math.pi * (k + 0.5) / cn
+        OB.column(b, cx + cr * math.cos(a), cy + cr * math.sin(a), CT_BASE, CT_COL_TOP - CT_BASE, crr, rng)
+    r0, r1, z0, z1 = CT_ARCH
+    BA._ring_solids(b, "architrave", cx, cy, r0, r1, z0, z1, n=24)
+    sides = 96 if b.detail else 24
+    OB.band(b, t(cx), t(cy), t(z0), [(t(r0), 0), (t(r1), 0), (t(r1), t(z1 - z0)), (t(r0), t(z1 - z0)), (t(r0), 0)], "marble", sides=sides,
+            stage=0.5, tint=0.62)
+    if b.detail:
+        OB.band(b, t(cx), t(cy), t(z0 + 0.08), [(t(r1 + 0.003), 0), (t(r1 + 0.003), t(0.16))], "blue_paint", sides=sides, stage=0.52,
+                tint=0.55)
+        _wave_band(b, cx, cy, r1, z0 + 0.09, 0.1, 40)
+    dr, dt, dtop = CT_DRUM
+    OB.band(b, t(cx), t(cy), t(z1 - 0.12), [(t(dr - 0.02), 0), (t(r0 + 0.02), 0), (t(r0 + 0.02), t(0.06)), (t(dr - 0.02), t(0.06)),
+                                            (t(dr - 0.02), 0)], "dark_wood", sides=sides, stage=0.55, tint=0.45)  # the ceiling
+    BA._ring_solids(b, "ceiling", cx, cy, dr, r0, z1 - 0.12, z1 - 0.06, n=24)
+    BA._disc_solids(b, "cella", cx, cy, dr, CT_BASE, dtop, n=32)
+    if not b.detail:
+        b.lathe(t(cx), t(cy), t(CT_BASE), [(t(dr), 0), (t(dr), t(dtop - CT_BASE)), (t(0.0), t(dtop - CT_BASE))], "marble", sides=24,
+                stage=0.4, tint=0.62)
+    else:
+        b.lathe(t(cx), t(cy), t(CT_BASE), [(t(dr - dt + 0.03), 0), (t(dr - dt + 0.03), t(dtop - CT_BASE)), (t(0.0), t(dtop - CT_BASE))],
+                "mortar", sides=48, stage=0.4, tint=0.45)
+        courses = 12
+        ch = (dtop - CT_BASE) / courses
+        n = 16
+        for k in range(courses):
+            for i in range(n):
+                a0, a1 = 2 * math.pi * (i + 0.5 * (k % 2)) / n, 2 * math.pi * (i + 1 + 0.5 * (k % 2)) / n
+                BA._sector(b, cx, cy, dr - dt, dr, a0 + 0.004, a1 - 0.004, CT_BASE + k * ch + 0.003, CT_BASE + (k + 1) * ch - 0.003,
+                           "marble", 0.4 + 0.25 * k / courses, rng.uniform(0.5, 0.72))
+    dw, dh = 1.3, 2.7  # the door: marble jambs and lintel, two orichalc leaves with panels, on the drum's south face
+    fy = cy + dr
+    for s in (-1, 1):
+        b.box(t(cx + s * (dw / 2 + 0.07) - 0.07), t(fy - 0.12), t(CT_BASE), t(0.14), t(0.2), t(dh), "marble", stage=0.5, tint=0.72)
+        b.box(t(cx + (s - 1) * dw / 4 + 0.006), t(fy - 0.03), t(CT_BASE + 0.03), t(dw / 2 - 0.012), t(0.08), t(dh - 0.03), "orichalc",
+              stage=0.85, tint=0.5)
+        if b.detail:
+            for zz, hh in ((0.3, 0.9), (1.4, 0.95)):
+                b.box(t(cx + (s - 1) * dw / 4 + 0.08), t(fy + 0.05), t(CT_BASE + zz), t(dw / 2 - 0.16), t(0.015), t(hh), "orichalc", stage=0.86,
+                      tint=0.75)
+    b.box(t(cx - dw / 2 - 0.14), t(fy - 0.12), t(CT_BASE + dh), t(dw + 0.28), t(0.2), t(0.24), "marble", stage=0.5, tint=0.72)
+    OB.ring_roof(b, rng, cx, cy, r1 + 0.26, z1 + 0.12, dr + 0.25, z1 + 0.8)
+    OB.band(b, t(cx), t(cy), t(dtop - 0.1), [(t(dr - 0.05), 0), (t(dr + 0.08), 0), (t(dr + 0.09), t(0.1)), (t(dr - 0.05), t(0.1)),
+                                             (t(dr - 0.05), 0)], "orichalc", sides=sides, stage=0.64, tint=0.6)
+    lr = 0.45
+    OB.ring_roof(b, rng, cx, cy, dr + 0.2, dtop + 0.02, lr + 0.05, CT_DOME_TOP, stage=(0.86, 0.94), bow=-0.55, dome=True)
+    if b.detail:
+        for k in range(8):  # the dome's orichalc ribs over its tiles
+            a = 2 * math.pi * (k + 0.5) / 8
+            pts = []
+            for j in range(13):
+                f = j / 12
+                r = dr + 0.2 - (dr + 0.2 - lr - 0.05) * f
+                zz = dtop + 0.02 + (CT_DOME_TOP - dtop - 0.02) * f + 0.55 * math.sin(math.pi * f) + 0.1
+                pts.append((cx + r * math.cos(a), cy + r * math.sin(a), zz))
+            b.tube_path(_T(pts), t(0.05), "orichalc", sides=6, stage=0.95, tint=0.6)
+    z_l = CT_DOME_TOP - 0.12
+    b.solid("lantern", t(cx - lr), t(cy - lr), t(dtop), t(cx + lr), t(cy + lr), t(z_l + 2.0))
+    b.lathe(t(cx), t(cy), t(z_l), [(t(lr), 0), (t(lr), t(0.5)), (t(lr + 0.08), t(0.55)), (t(lr + 0.08), t(0.6)), (t(0.0), t(0.6))],
+            "marble", sides=24 if b.detail else 8, stage=0.95, tint=0.66)
+    b.lathe(t(cx), t(cy), t(z_l + 0.6), [(t(lr + 0.06), 0), (t(0.25), t(0.2)), (t(0.07), t(0.32)), (t(0.0), t(0.33))], "orichalc",
+            sides=24 if b.detail else 8, stage=0.96, tint=0.6)
+    _trident(b, cx, cy, z_l + 0.9, 1.0, 0.035)
+
+
+def _trident(b, x, y, z0, L, r, part="orichalc"):
+    """The god's trident upright from z0: the shaft, the cross bar and three prongs, `L` the prongs' head."""
+    top = z0 + L * 0.4
+    b.tube_path(_T([(x, y, z0), (x, y, top)]), t(r), part, sides=8 if b.detail else 4, stage=0.96, tint=0.6)
+    for k in (-1, 0, 1):
+        b.tube_path(_T([(x, y, top - 0.04), (x + 0.2 * L * k, y, top + 0.1 * L), (x + 0.21 * L * k, y, top + (0.7 if k == 0 else 0.6) * L)]),
+                    t(r * 0.8), part, sides=6 if b.detail else 3, stage=0.96, tint=0.6)
+    b.tube_path(_T([(x - 0.21 * L, y, top + 0.1 * L), (x + 0.21 * L, y, top + 0.1 * L)]), t(r * 0.8), part, sides=6 if b.detail else 3,
+                stage=0.96, tint=0.6)
+
+
+def sea_chariot(b, rng):
+    """The great Poseidon in his sea chariot on the island before the temple's door, facing south over the stairs:
+    on a long pedestal of black marble with a band of sea-blue waves, four bronze horses abreast with orichalc wings
+    raised, a scallop shell of orichalc for the car on two orichalc wheels, the god standing in it, bearded, his
+    trident raised in the right hand, the reins in the left."""
+    import bo_ranch as RA
+    cx, cy = CT_CHARIOT
+    x0, y0, x1, y1, h = cx - 1.75, cy - 2.5, cx + 1.75, cy + 2.5, 0.55
+    z = CT_Z2
+    b.solid("chariot pedestal", t(x0), t(y0), t(z), t(x1), t(y1), t(z + h))
+    b.cbox(t(x0), t(y0), t(z), t(x1 - x0), t(y1 - y0), t(h - 0.1), t(0.015), "black_marble", stage=0.5, tint=0.5)
+    b.cbox(t(x0 - 0.04), t(y0 - 0.04), t(z + h - 0.1), t(x1 - x0 + 0.08), t(y1 - y0 + 0.08), t(0.1), t(0.015), "marble", stage=0.52,
+           tint=0.62)
+    for e in (-1, 1):  # orichalc bands on its cornice's long sides
+        b.box(t(x0 - 0.05 if e < 0 else x1 + 0.01), t(y0 + 0.1), t(z + h - 0.08), t(0.04), t(y1 - y0 - 0.2), t(0.06), "orichalc", stage=0.53,
+              tint=0.6)
+    if b.detail:
+        for side_y in (y1 + 0.004,):
+            b.box(t(x0 + 0.1), t(side_y - 0.004), t(z + 0.16), t(x1 - x0 - 0.2), t(0.01), t(0.18), "blue_paint", stage=0.53, tint=0.55)
+    zt = z + h
+    hy = cy + 0.75  # the horses' bodies' middle line
+    m = b.mark()
+    s_h = 1.45
+    for k, hx in enumerate((cx - 1.08, cx - 0.36, cx + 0.36, cx + 1.08)):
+        RA.horse(b, hx, hy, zt, ang=math.pi / 2, s=s_h, coat="bronze")
+        out = -1 if hx < cx else 1
+        for e in ((out,) if abs(hx - cx) < 0.5 else (-1, 1)):  # the wings: both on the outer horses, the outer one on the inner
+            wx, wy, wz = hx + 0.12 * e, hy + 0.35, zt + 1.55
+            wing = [(wx, wy, wz), (wx + 0.45 * e, wy - 0.2, wz + 0.6), (wx + 0.75 * e, wy - 0.5, wz + 1.35), (wx + 0.72 * e, wy - 0.7, wz + 1.0),
+                    (wx + 0.6 * e, wy - 0.85, wz + 0.65), (wx + 0.4 * e, wy - 0.85, wz + 0.3), (wx + 0.15 * e, wy - 0.55, wz - 0.05)]
+            K.plate(b, wing if b.detail else wing[::2], (0.0, 1.0, 0.3), 0.04, "orichalc", stage=0.92, tint=0.6)
+    b.solid_since("sea horses", m)
+    m = b.mark()
+    car_y = cy - 1.25
+    for e in (-1, 1):  # the wheels
+        wc = (cx + 0.72 * e, car_y - 0.25, zt + 0.5)
+        ring = [(wc[0], wc[1] + 0.48 * math.cos(a), wc[2] + 0.48 * math.sin(a)) for a in [2 * math.pi * k / 20 for k in range(21)]]
+        b.tube_path(_T(ring), t(0.04), "orichalc", sides=6 if b.detail else 3, stage=0.9, tint=0.55)
+        for k in range(6 if b.detail else 3):
+            a = math.pi * k / (6 if b.detail else 3)
+            b.tube_path(_T([(wc[0], wc[1] - 0.46 * math.cos(a), wc[2] - 0.46 * math.sin(a)), (wc[0], wc[1] + 0.46 * math.cos(a),
+                                                                                                wc[2] + 0.46 * math.sin(a))]),
+                        t(0.022), "orichalc", sides=4 if b.detail else 3, stage=0.9, tint=0.5)
+    b.tube_path(_T([(cx - 0.8, car_y - 0.25, zt + 0.5), (cx + 0.8, car_y - 0.25, zt + 0.5)]), t(0.04), "orichalc", sides=6, stage=0.9,
+                tint=0.5)  # the axle
+    b.cbox(t(cx - 0.6), t(car_y - 0.8), t(zt + 0.42), t(1.2), t(1.0), t(0.1), t(0.01), "orichalc", stage=0.9, tint=0.5)  # the floor
+    A.scallop(b, (cx, car_y + 0.25, zt + 0.45), 1.05, (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0), part="orichalc", tint=0.6)
+    b.tube_path(_T([(cx, car_y + 0.3, zt + 0.5), (cx, hy - 0.3, zt + 0.85 * s_h)]), t(0.04), "orichalc", sides=6, stage=0.9, tint=0.5)
+    b.tube_path(_T([(cx - 1.1, hy - 0.2, zt + 0.95 * s_h), (cx + 1.1, hy - 0.2, zt + 0.95 * s_h)]), t(0.035), "orichalc", sides=6,
+                stage=0.9, tint=0.5)  # the yoke over the withers
+    gz = zt + 0.52
+    gh = 2.9
+    s = gh / 1.7
+    gx, gy = cx, car_y - 0.35
+    SC.figure(b, gx, gy, gz, gh, robed=False, raised=True, spear=False, tint=0.36)
+    K.blob(b, (gx, gy + 0.13 * s, gz + 1.52 * s), (1, 0, 0), (0, 1, 0), (0, 0, 1),  # the beard
+           lambda u, v, w: 1.0 / math.sqrt((u / (0.075 * s)) ** 2 + (v / (0.05 * s)) ** 2 + (w / (0.11 * s)) ** 2), "bronze",
+           rings=5 if b.detail else 3, segs=7 if b.detail else 4, stage=0.92, tint=0.32)
+    hx_, hz_ = gx + 0.33 * s, gz + 1.84 * s
+    _trident(b, hx_, gy + 0.02, hz_ - 1.6, 1.0, 0.045)
+    lh = (gx - 0.245 * s, gy + 0.05 * s, gz + 0.9 * s)
+    for k, hx in enumerate((cx - 1.08, cx - 0.36, cx + 0.36, cx + 1.08)):  # the reins
+        b.tube_path(_T([lh, (hx, hy + 0.55, zt + 1.15 * s_h)]), t(0.012), "orichalc", sides=4 if b.detail else 3, stage=0.93, tint=0.5)
+    b.solid_since("sea chariot", m)
+
+
+def nereids(b, rng):
+    """The two sculptures (data/gods.json): on the ring terrace south-west and south-east, a Nereid of marble on a
+    turquoise pedestal, a conch held up in her right hand, an orichalc dolphin leaping by her."""
+    import bo_baths as BA
+    for k, (x, y) in enumerate(CT_NEREIDS):
+        z = MO.die(b, x, y, CT_Z1, 0.55, 0.8, meander=False, body="teal_stone")
+        m = b.mark()
+        SC.figure(b, x - 0.15, y, z, 2.0, part="marble", robed=True, raised=True, spear=False, tint=0.7)
+        s = 2.0 / 1.7
+        A.conch(b, (x - 0.15 + 0.33 * s, y + 0.02, z + 1.88 * s), (0.0, 0.3, 1.0), 0.34, part="orichalc", rng=rng)
+        e = 1 if x < CT_C[0] else -1
+        BA.dolphin(b, (x + 0.1, y + 0.45, z + 0.02), (x + 0.3, y, z + 0.9), (x + 0.12, y - 0.45, z + 0.3), sc=0.75, part="orichalc",
+                   prop=False)
+        b.solid_since("nereid %d" % (k + 1), m)
+
+
+@makes("plant", "soil")
+def citadel_greens(b, rng):
+    """Box trees clipped into balls and spirals in turquoise pots round the ring terrace (none by the stairs and the
+    Nereids); in each corner of the ground a round fountain basin with an orichalc conch on a marble post, two
+    spiral box trees by it."""
+    cx, cy = CT_C
+    r = 11.3
+    for k, deg in enumerate((0, 30, 150, 180, 210, 240, 270, 300, 330)):
+        a = math.radians(deg)
+        x, y = cx + r * math.cos(a), cy + r * math.sin(a)
+        if k % 2:
+            A._spiral_tree(b, x, y, CT_Z1, 2.3, 0.55, rng, "ring box %d" % (k + 1))
+        else:
+            A._tier_tree(b, x, y, CT_Z1, 2.2, 0.6, rng, "ring box %d" % (k + 1))
+    for k, (x, y) in enumerate(CT_FOUNTAINS):
+        A.basin(b, "corner fountain %d" % (k + 1), x, y, 1.5, PAVE, PAVE + 0.55)
+        A.pool_face(b, x, y, 1.43, PAVE + 0.47)
+        b.solid("fountain post %d" % (k + 1), t(x - 0.2), t(y - 0.2), t(PAVE + 0.55), t(x + 0.2), t(y + 0.2), t(PAVE + 1.25))
+        b.lathe(t(x), t(y), t(PAVE + 0.06), [(t(0.18), 0), (t(0.14), t(0.3)), (t(0.12), t(1.0)), (t(0.2), t(1.12)), (t(0.0), t(1.14))],
+                "marble", sides=16 if b.detail else 6, stage=0.55, tint=0.66)
+        b.prop("fountain conch %d" % (k + 1), t(x - 0.35), t(y - 0.35), t(PAVE + 1.25), t(x + 0.35), t(y + 0.35), t(PAVE + 1.9))
+        A.conch(b, (x, y, PAVE + 1.3), (0.0, 0.2, 1.0), 0.55, part="orichalc", rng=rng)
+        ex = 1 if x < cx else -1
+        ey = 1 if y < cy else -1
+        A._spiral_tree(b, x + 2.6 * ex, y, PAVE, 2.4, 0.55, rng, "corner box %d a" % (k + 1))
+        A._spiral_tree(b, x, y + 2.6 * ey, PAVE, 2.4, 0.55, rng, "corner box %d b" % (k + 1))
+
+
+def build_citadel(b, rng, room):
+    import bo_garden as G
+    b.wonk = 0.1
+    cx, cy = CT_C
+    G.irregular_paving(b, 0.0, 0.0, CT_W, CT_W, PAVE, rng, skip=lambda x, y: math.hypot(x - cx, y - cy) < CT_KERB[1] - 0.1,
+                       parts=A.PARTS)
+    citadel_rings(b, rng)
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " stairs")
+    sx0, sx1, yt, yf = CT_STAIR1
+    _stair(b, g, sx0, sx1, yt, yf, PAVE, CT_Z1, "outer stair bridge")
+    for k, (ax0, ax1) in enumerate(CT_STAIRS2):
+        _stair(b, g, ax0, ax1, 25.2, 29.4, CT_Z1, CT_Z2, "inner stair bridge %d" % (k + 1))
+    _temple_dome(b, rng)
+    with _level(PAVE=CT_Z2, ALTAR=CT_ALTAR):
+        altar(b, rng, offering=sea_offering, ivy=False)
+    sea_chariot(b, rng)
+    nereids(b, rng)
+    citadel_greens(b, rng)
+    tx, ty = CT_TC
+    scaffolds(b, [((tx - 4.2, ty - 4.2, tx + 4.2, ty + 4.2), CT_DOME_TOP + 2.2),
+                  ((CT_CHARIOT[0] - 1.9, CT_CHARIOT[1] - 2.6, CT_CHARIOT[0] + 1.9, CT_CHARIOT[1] + 2.6), CT_Z2 + 4.6)],
+              bases=[CT_Z2, CT_Z2])
+
+
 BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes, "sanctuary_aphrodite": build_aphrodite, "sanctuary_ares": build_ares,
          "sanctuary_hephaestus": build_hephaestus,
          "sanctuary_artemis": build_artemis, "sanctuary_apollo": build_apollo,
@@ -3977,4 +4355,5 @@ BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes,
          "sanctuary_hera": build_hera,
          "sanctuary_hades": build_hades,
          "sanctuary_poseidon": build_poseidon,
-         "sanctuary_zeus": build_zeus}
+         "sanctuary_zeus": build_zeus,
+         "sanctuary_poseidon_citadel": build_citadel}
