@@ -10,7 +10,7 @@ stone with a monument on top. Our own (common knowledge, public-domain antiquiti
 the octagonal marble tower of the winds of Athens (a clock and weather tower: eight faces, a conical roof, a vane on
 its point) for the tower; for the hall, a treasury hall with a portico and a dome, the marvels shown before it. The
 tiers, their stairs, scallops and topiary are the shrines' (bo_shrine.py, ch. 79), so the family stays one; they
-differ from the Atlantean observatory (a round rotunda, ch. 66) by their eight faces and from the shrines' domed
+differ from the Atlantean observatory (a round rotunda, ch. 41) by their eight faces and from the shrines' domed
 tholos by the hall's square body.
 """
 import math
@@ -45,8 +45,8 @@ def octagon(b, cx, cy, z, r_in, h, part, stage, tint=0.6, name=None, r_top=None,
     the square of its inner radius as a solid (the octagon lies inside it)."""
     R0 = r_in / OCT
     R1 = (r_top if r_top is not None else r_in) / OCT
-    b.lathe(t(cx), t(cy), t(z), [(t(R0), 0), (t(R1), t(h)), (t(0.0), t(h))], part, sides=32 if b.detail else 8,
-            stage=stage, tint=tint, shape=_flat8 if b.detail else None)
+    b.lathe(t(cx), t(cy), t(z), [(t(R0), 0), (t(R1), t(h)), (t(0.0), t(h))], part, sides=32 if b.detail else 16,
+            stage=stage, tint=tint, shape=_flat8)  # 16 sides: the corners and the faces' middles, an exact octagon
     if name:
         b.solid(name, t(cx - r_in), t(cy - r_in), t(z), t(cx + r_in), t(cy + r_in), t(z + h), block=block)
     return z + h
@@ -211,13 +211,16 @@ def hall(b, rng, z):
     prof = [(t(R * math.cos(math.pi / 2 * k / n)), t(0.85 * R * math.sin(math.pi / 2 * k / n))) for k in range(n + 1)]
     b.lathe(t(cx), t(cy), t(zd), prof, "teal_stone", sides=32 if b.detail else 10, stage=0.8, tint=0.55)
     b.solid("dome", t(cx - 0.6 * R), t(cy - 0.6 * R), t(zd), t(cx + 0.6 * R), t(cy + 0.6 * R), t(zd + 0.7 * R), block="hall")
+    ztop = zd + 0.85 * R
+    b.solid("dome top", t(cx - 0.25), t(cy - 0.25), t(zd + 0.7 * R), t(cx + 0.25), t(cy + 0.25), t(ztop - 0.05), block="hall")
     if b.detail:
+        mr = b.mark()
         for k in range(8):  # the orichalc ribs
             a = math.pi / 4 * k
             pts = [(cx + (R + 0.02) * math.cos(math.pi / 2 * j / 8) * math.cos(a), cy + (R + 0.02) * math.cos(math.pi / 2 * j / 8) * math.sin(a),
                     zd + (0.85 * R + 0.02) * math.sin(math.pi / 2 * j / 8)) for j in range(8)]
             b.tube_path(_T(pts), t(0.05), "orichalc", sides=6, stage=0.9, tint=0.6)
-    ztop = zd + 0.85 * R
+        b.solid_since("dome ribs", mr)
     m = b.mark()
     b.lathe(t(cx), t(cy), t(ztop - 0.05), [(t(0.3), 0), (t(0.12), t(0.25)), (t(0.2), t(0.45)), (t(0.0), t(0.85))], "orichalc",
             sides=12 if b.detail else 6, stage=0.93, tint=0.62)
@@ -236,7 +239,7 @@ def build_hall(b, rng):
     top = hall(b, rng, zs[1])
     y = 12.75  # the marvels on the lower tier's front, either side of the steps
     zd = MO.die(b, 3.4, y, zs[0], 0.5, 0.8, meander=False, body="teal_stone")
-    b.prop("great scallop", t(2.6), t(y - 0.5), t(zd), t(4.2), t(y + 0.5), t(zd + 1.3))
+    b.prop("great scallop", t(3.4 - 1.15), t(y - 0.5), t(zd), t(3.4 + 1.15), t(y + 0.5), t(zd + 1.3))
     A.scallop(b, (3.4, y, zd + 0.02), 1.1, (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0), part="orichalc", tint=0.62, amax=78)
     zd = MO.die(b, 12.6, y, zs[0], 0.5, 0.8, meander=False, body="teal_stone")
     m = b.mark()
