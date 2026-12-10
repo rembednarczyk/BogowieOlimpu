@@ -496,7 +496,9 @@ def _propylon(b, rng, gate, d, band, roof, gate_w, gate_d, col_h, z):
     b.solid("propylon beam", t(gx0 - 0.6), t(y0), t(zb), t(gx1 + 0.6), t(y1), t(zb + 0.5), block="propylon")
     b.cbox(t(gx0 - 0.6), t(y0), t(zb), t(gate_w + 1.2), t(gate_d), t(0.5), t(0.012), "marble", stage=0.5, tint=0.62)
     if b.detail:
-        D.meander(b, gx0 - 0.5, y1 + 0.004, gate_w + 1.0, zb + 0.12, along_x=True, outward=1, unit=0.08, part=band, stage=0.52)
+        import bo_materials as BM  # the meander is paint: the band's colour when it is a coat, else red
+        paint = band if BM.MATERIALS.get(band, {}).get("coat") else "red_paint"
+        D.meander(b, gx0 - 0.5, y1 + 0.004, gate_w + 1.0, zb + 0.12, along_x=True, outward=1, unit=0.08, part=paint, stage=0.52)
     o = min(0.3, gate_d / 4)
     D.tiled_roof(b, gx0 - 0.6 + o, y0 + o, gate_w + 1.2 - 2 * o, gate_d - 2 * o, zb + 0.5, 0.8, rng, along_x=False, overhang=o,
                  antefix=True, gable="marble", stage=(0.6, 0.7), tiles=roof)
