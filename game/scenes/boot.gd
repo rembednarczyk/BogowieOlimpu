@@ -740,7 +740,7 @@ func _add_building(e: Dictionary) -> void:
 			pm.set_meta("piece_model", piece[0])
 			node.add_child(pm)
 			_set_look(pm, {"age_days": e.get("age_days", 0)})
-	elif e.has("levels"):  # a monument going up layer by layer (P:26-28, L-128)
+	elif e.has("levels") and _model(e["building_type"]) == null:  # a monument without its model: layer by layer (P:26-28, L-128)
 		mat.albedo_color = BUILDING_COLORS.get(e["building_type"], Color(0.86, 0.82, 0.70))  # stone
 		_add_layers(node, e, mat)
 	elif e["building_type"] == "ruins" and _add_ruin(node, e):
@@ -1812,6 +1812,8 @@ func _add_layers(node: Node3D, e: Dictionary, mat: StandardMaterial3D) -> void:
 func _update_monuments() -> void:
 	for b in sim.get_buildings():
 		if not b.get("monument", false) or not building_nodes.has(b["id"]):
+			continue
+		if _model(b["type"]) != null:  # its model shows the loads built in as its building phase (sanctuary_build)
 			continue
 		var total: int = maxi(b["sanctuary_loads_total"], 1)
 		var levels: int = b["monument_levels"]

@@ -10461,6 +10461,117 @@
   "license": "własny (R-017)",
   "note": "niski obelisk 1 × 1: obelisk ok. 2 m na cokole ze stopniami, piramidion z orichalku; historia: fale: biały obelisk z pasem malowanych fal, szczyt z orichalku"
  },
+ "shrine_major.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wielka kaplica Atlantydy (8 × 8): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągła świątynia jak w cytadeli: trzy okrągłe stopnie, dziesięć kolumn, turkusowy dach pierścieniowy, bęben celli z drzwiami z orichalku, kopuła z żebrami z orichalku, latarnia z trójzębem; na narożach dolnego tarasu cztery brązowe posągi Posejdona na cokołach; muszle z orichalku, strzyżone spirale w donicach"
+ },
+ "shrine_major_lod1.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wielka kaplica Atlantydy (8 × 8): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągła świątynia jak w cytadeli: trzy okrągłe stopnie, dziesięć kolumn, turkusowy dach pierścieniowy, bęben celli z drzwiami z orichalku, kopuła z żebrami z orichalku, latarnia z trójzębem; na narożach dolnego tarasu cztery brązowe posągi Posejdona na cokołach; muszle z orichalku, strzyżone spirale w donicach"
+ },
+ "shrine_major_ruin.glb": {
+  "building": "shrine_major",
+  "ruin": true,
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, wielka kaplica Atlantydy (8 × 8): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągła świątynia jak w cytadeli: trzy okrągłe stopnie, dziesięć kolumn, turkusowy dach pierścieniowy, bęben celli z drzwiami z orichalku, kopuła z żebrami z orichalku, latarnia z trójzębem; na narożach dolnego tarasu cztery brązowe posągi Posejdona na cokołach; muszle z orichalku, strzyżone spirale w donicach"
+ },
+ "shrine_minor.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mała kaplica Atlantydy (3 × 3): taras 0,9 m z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędzią z orichalku i malowanym pasem fal, schody od południa; na nim okrągła otwarta świątynia z sześciu kolumn pod turkusową kopułą z żebrami z orichalku, latarnia z trójzębem; w środku brązowy Posejdon z trójzębem na cokole; muszle z orichalku na narożach tarasu, strzyżone spirale w turkusowych donicach"
+ },
+ "shrine_minor_lod1.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mała kaplica Atlantydy (3 × 3): taras 0,9 m z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędzią z orichalku i malowanym pasem fal, schody od południa; na nim okrągła otwarta świątynia z sześciu kolumn pod turkusową kopułą z żebrami z orichalku, latarnia z trójzębem; w środku brązowy Posejdon z trójzębem na cokole; muszle z orichalku na narożach tarasu, strzyżone spirale w turkusowych donicach"
+ },
+ "shrine_minor_ruin.glb": {
+  "building": "shrine_minor",
+  "ruin": true,
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, mała kaplica Atlantydy (3 × 3): taras 0,9 m z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędzią z orichalku i malowanym pasem fal, schody od południa; na nim okrągła otwarta świątynia z sześciu kolumn pod turkusową kopułą z żebrami z orichalku, latarnia z trójzębem; w środku brązowy Posejdon z trójzębem na cokole; muszle z orichalku na narożach tarasu, strzyżone spirale w turkusowych donicach"
+ },
+ "shrine_standard.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kaplica Atlantydy (6 × 6): dwa tarasy po 1,2 m z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym marmurowy Posejdon z trójzębem z orichalku na wysokim cokole z turkusowego kamienia; muszle z orichalku na narożach tarasów, strzyżone spirale w turkusowych donicach"
+ },
+ "shrine_standard_lod1.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kaplica Atlantydy (6 × 6): dwa tarasy po 1,2 m z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym marmurowy Posejdon z trójzębem z orichalku na wysokim cokole z turkusowego kamienia; muszle z orichalku na narożach tarasów, strzyżone spirale w turkusowych donicach"
+ },
+ "shrine_standard_ruin.glb": {
+  "building": "shrine_standard",
+  "ruin": true,
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, kaplica Atlantydy (6 × 6): dwa tarasy po 1,2 m z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym marmurowy Posejdon z trójzębem z orichalku na wysokim cokole z turkusowego kamienia; muszle z orichalku na narożach tarasów, strzyżone spirale w turkusowych donicach"
+ },
  "spring_cleft.glb": {
   "building": "spring",
   "footprint": [
