@@ -1497,7 +1497,8 @@ const BUILDING_STORIES := {"granary": ["timber", "stone", "crane"], "fountain": 
 # Buildings with no workers whose moving parts run while they stand: the palace's pennants fly while the city lives
 # (STYL-BUDOWLI ch. 49), the baths' water runs (ch. 68), the fish pond's face ripples (ch. 70), the Atlantean bird basin,
 # water garden, dolphins and spring run theirs and the orrery's stars turn (ch. 73-74).
-const ALWAYS_WORKING := ["palace", "baths", "fish_pond", "bird_bath", "water_park", "dolphin_sculpture", "orrery", "spring"]
+const ALWAYS_WORKING := ["palace", "baths", "fish_pond", "bird_bath", "water_park", "dolphin_sculpture", "orrery", "spring",
+	"pyramid_modest", "pyramid_standard", "pyramid_great", "pyramid_majestic"]  # the tombs' eternal fires
 const FARM_STORIES := ["old", "young", "wealthy"]
 const STALL_STORY_NAMES := ["family", "foreign", "festive"]
 

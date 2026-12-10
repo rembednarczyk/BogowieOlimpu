@@ -163,14 +163,17 @@ def finial(b, cx, cy, z, hw, h):
 @makes("fire")
 @D.finishing
 def brazier(b, x, y, z, h=1.1, r=0.3):
-    """An eternal fire bowl: a bronze stand on a round foot, its bowl heaped with glowing coals."""
-    b.solid("brazier %.1f %.1f" % (x, y), t(x - r), t(y - r), t(z), t(x + r), t(y + r), t(z + h + 0.06))
+    """An eternal fire bowl: a bronze stand on a round foot, its bowl heaped with glowing coals and a flame over them
+    (the game keeps the tombs working, `boot.gd` ALWAYS_WORKING, so the flame always burns)."""
+    import bo_foundry as FO
+    b.solid("brazier %.1f %.1f" % (x, y), t(x - r), t(y - r), t(z), t(x + r), t(y + r), t(z + h + 0.5))
     sides = 20 if b.detail else 8
     b.lathe(t(x), t(y), t(z), [(t(0.75 * r), 0), (t(0.72 * r), t(0.06)), (t(0.25 * r), t(0.16)), (t(0.14 * r), t(0.3)),
                                (t(0.12 * r), t(h - 0.32)), (t(0.25 * r), t(h - 0.26)), (t(0.9 * r), t(h - 0.06)), (t(r), t(h)),
                                (t(0.85 * r), t(h))], "bronze", sides=sides, stage=0.6, tint=0.45, smooth=2 if b.detail else 0)
     b.lathe(t(x), t(y), t(z + h - 0.12), [(t(0.86 * r), 0), (t(0.6 * r), t(0.12)), (t(0.25 * r), t(0.17)), (t(0.0), t(0.18))], "embers",
             sides=sides, stage=0.95, tint=0.7)
+    FO.flames(b, x, y, z + h - 0.02, 0.6 * r, 0.6 * r, (0.22, 0.4), 6, (None, None), "brazier %.1f %.1f" % (x, y))
 
 
 def tomb(b, g, rng, cx, yn, w, d, z, crepis, wall_h, eh, roof_h, roof_n, fin_h, porch=0.0, col_r=0.18):
