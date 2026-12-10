@@ -234,3 +234,12 @@ Reguły destylujemy ze źródeł (`09-ZRODLA.md`) i z decyzji autora. Reguła "o
 - Kontrola: przegląd oczami wśród domów (zestawienie z kamery gry), wysokość z pomiaru modelu.
 - Wpływ na: `tools/blender/bo_sanctuary.py`, `models.py`, modele 14 sanktuariów greckich; Cytadela Posejdona bez zmian (pierścienie wody i kopuła już ją wyróżniają).
 - Historia: 2026-12-10 utworzona
+
+### R-024 [ROZGRYWKA] Kaplica tylko dla boga z sanktuarium w mieście
+- Status: obowiązuje
+- Źródło: decyzja właściciela 2026-12-10 („Pytanie 28: kaplice można wybrać i postawić tylko dla bogów z posiadanych świątyń”), odpowiedź na pytanie 28; instrukcja P:28 („Shrine” dla konkretnego boga).
+- Treść: Każdą z trzech kaplic Atlantydy (mała, kaplica, wielka) gracz stawia dla jednego boga, wybranego spośród bogów, których sanktuarium stoi w mieście. Bez sanktuarium kaplicy postawić nie można. Bóg zostaje zapisany w budynku na stałe. [ZAŁOŻENIE] Sanktuarium w budowie już się liczy; utrata sanktuarium po postawieniu kaplicy jej nie usuwa.
+- Uzasadnienie: zgodność z grą referencyjną (R-001), kaplica czci boga, którego miasto już ma.
+- Kontrola: `core/tests/test_atlantis.cpp` („shrines: only for a god whose sanctuary the city has”), `game/tests/test_ui.gd` (przycisk boga).
+- Wpływ na: `data/buildings.json` (`for_god`), komenda `PlaceBuilding` (`god`, zapis v53), `core/src/sanctuary.cpp` `shrine_gods`, `core/src/simulation_world.cpp` `apply_place`, `Building.monument` (bóg kaplicy), gdext `get_shrine_gods`, `is_for_god`, `game/scenes/ui/build_ui.gd` (przycisk boga), `docs/STYL-BUDOWLI.md` rozdz. 79.
+- Historia: 2026-12-10 utworzona

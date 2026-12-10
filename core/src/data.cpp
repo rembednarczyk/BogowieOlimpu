@@ -95,6 +95,7 @@ void load_buildings(const json& buildings, const json& stats, DataCatalog& cat) 
         t.city_culture_bonus = o.value("city_culture_bonus", 0);
         t.tends = strings("tends");
         t.requires_building = o.value("requires_building", "");
+        t.for_god = o.value("for_god", false);
         t.footprint_text = o.value("footprint", "");
         const auto& res = o.value("resource", json());
         t.resource = res.is_string() ? res.get<std::string>() : "";

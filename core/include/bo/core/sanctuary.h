@@ -16,6 +16,9 @@ struct WorldState;
 std::string sanctuary_site_check(const CityState& city, const DataCatalog& catalog, const std::string& type);
 // Hold or resume a monument's building (P:26-28); a god's sanctuary cannot be held. Returns an error key or "".
 std::string pause_construction(WorldState& state, const DataCatalog& catalog, BuildingId site, bool on);
+// The gods a shrine can be placed for (P:28, R-024): those with a sanctuary in the city, finished or still being
+// built [ZAŁOŻENIE], sorted by id.
+std::vector<std::string> shrine_gods(const CityState& city, const DataCatalog& catalog);
 // Lays the foundation: takes the initial marble from storage and sets the materials still to build in.
 void lay_foundation(CityState& city, const DataCatalog& catalog, Building& b);
 

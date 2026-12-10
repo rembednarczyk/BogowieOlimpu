@@ -14,6 +14,7 @@
 #include "bo/core/adventure.h"
 #include "bo/core/culture.h"
 #include "bo/core/housing.h"
+#include "bo/core/sanctuary.h"
 #include "bo/core/military.h"
 #include "bo/core/hippodrome.h"
 #include "bo/core/migration.h"
@@ -555,11 +556,29 @@ namespace {
 bo::core::TilePos pos(int64_t x, int64_t y) { return {static_cast<std::int32_t>(x), static_cast<std::int32_t>(y)}; }
 }  // namespace
 
-void BoSimulation::place_building(const String& type, int64_t x, int64_t y, int64_t rotation) {
+void BoSimulation::place_building(const String& type, int64_t x, int64_t y, int64_t rotation, const String& god) {
     if (sim_ && rotation >= 0 && rotation <= 3) {
         const auto p = pos(x, y);
-        sim_->issue(bo::core::PlaceBuilding{to_std(type), p.x, p.y, static_cast<std::uint8_t>(rotation)});
+        sim_->issue(bo::core::PlaceBuilding{to_std(type), p.x, p.y, static_cast<std::uint8_t>(rotation), to_std(god)});
     }
+}
+
+PackedStringArray BoSimulation::get_shrine_gods() const {
+    PackedStringArray out;  // the gods a shrine can be placed for (P:28, R-024)
+    if (sim_) {
+        for (const auto& g : bo::core::shrine_gods(sim_->state().city, *catalog_)) {
+            out.append(String(g.c_str()));
+        }
+    }
+    return out;
+}
+
+bool BoSimulation::is_for_god(const String& type) const {
+    if (!catalog_) {
+        return false;
+    }
+    const auto t = catalog_->buildings.find(to_std(type));
+    return t != catalog_->buildings.end() && t->second.for_god;  // a shrine: placed for a god (P:28, R-024)
 }
 
 void BoSimulation::undo() {
@@ -1448,8 +1467,10 @@ void BoSimulation::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_employed"), &BoSimulation::get_employed);
     ClassDB::bind_method(D_METHOD("get_appeal", "x", "y"), &BoSimulation::get_appeal);
     ClassDB::bind_method(D_METHOD("get_overlay", "view"), &BoSimulation::get_overlay);
-    ClassDB::bind_method(D_METHOD("place_building", "type", "x", "y", "rotation"), &BoSimulation::place_building,
-                         DEFVAL(0));
+    ClassDB::bind_method(D_METHOD("place_building", "type", "x", "y", "rotation", "god"), &BoSimulation::place_building,
+                         DEFVAL(0), DEFVAL(String()));
+    ClassDB::bind_method(D_METHOD("get_shrine_gods"), &BoSimulation::get_shrine_gods);
+    ClassDB::bind_method(D_METHOD("is_for_god", "type"), &BoSimulation::is_for_god);
     ClassDB::bind_method(D_METHOD("undo"), &BoSimulation::undo);
     ClassDB::bind_method(D_METHOD("place_road", "x", "y"), &BoSimulation::place_road);
     ClassDB::bind_method(D_METHOD("place_roadblock", "x", "y"), &BoSimulation::place_roadblock);

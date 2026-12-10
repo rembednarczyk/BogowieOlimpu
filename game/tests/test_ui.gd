@@ -1450,6 +1450,18 @@ func _process(_d: float) -> bool:
 	check(atl.ui.buildings_by_tab["science"].has("bibliotheke"), "the science tab in place of culture (P:10-13)")
 	check(not atl.ui.buildings_by_tab.values().any(func(ids): return ids.has("theater")), "no Greek-only theater there")
 	check(not game.ui.buildings_by_tab.values().any(func(ids): return ids.has("bibliotheke")), "no Atlantean ones in Greece")
+	# A shrine is placed for a god with a sanctuary in the city (P:28, R-024): the god button, none at the start.
+	var sgods: PackedStringArray = atl.sim.get_shrine_gods()
+	atl.ui._select("shrine_minor")
+	check(atl.ui.god_btn.visible and atl.ui.shrine_god == (sgods[0] if not sgods.is_empty() else ""),
+		"the shrine's god button with the city's first god: '%s'" % atl.ui.shrine_god)
+	if sgods.is_empty():
+		atl.ui.tap(Vector2i(30, 10))
+		check(atl.ui.confirm_btn.disabled and atl.ui.hint.text.contains(tr("build.shrine_no_sanctuary")),
+			"no sanctuary, no shrine: Confirm off and the hint says why")
+	atl.ui._select("bibliotheke")
+	check(not atl.ui.god_btn.visible, "no god button for other buildings")
+	atl.ui.cancel()
 	# A crosswalk over a straight stade (P:14): the stade is drawn again with the crosswalk piece (ch. 66).
 	for p in [Vector2i(13, 23), Vector2i(17, 23), Vector2i(21, 23), Vector2i(21, 27), Vector2i(21, 31), Vector2i(17, 31),
 			Vector2i(13, 31), Vector2i(13, 27)]:  # where the demo's autopilot puts its ring

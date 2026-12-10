@@ -47,6 +47,8 @@ var flyout: PanelContainer
 var flyout_grid: GridContainer
 var confirm_btn: Button
 var rotate_btn: Button
+var god_btn: Button  # a shrine's god, one of those with a sanctuary in the city (P:28, R-024)
+var shrine_god := ""
 var cancel_btn: Button
 var demolish_btn: Button
 var hint: Label
@@ -169,7 +171,9 @@ func _build() -> void:
 	confirm_btn = _button("ui.confirm", _confirm, Vector2(104, CELL.y))
 	rotate_btn = _button("ui.rotate", func(): turn = (turn + 1) % 4; _refresh_preview(), Vector2(104, CELL.y))
 	cancel_btn = _button("ui.cancel", cancel, Vector2(104, CELL.y))
-	for btn in [confirm_btn, rotate_btn, cancel_btn]:
+	god_btn = _button("", _next_god, Vector2(104, CELL.y))
+	god_btn.visible = false
+	for btn in [confirm_btn, rotate_btn, god_btn, cancel_btn]:
 		actions.add_child(btn)
 	bottom.add_child(actions)
 
@@ -578,6 +582,8 @@ func _show_tab(tab: String) -> void:
 func _select(id: String) -> void:
 	selected = id
 	turn = 0
+	var gods: PackedStringArray = game.sim.get_shrine_gods() if game.sim.is_for_god(id) else PackedStringArray()
+	shrine_god = gods[0] if not gods.is_empty() else ""
 	flyout.visible = false
 	_set_mode("build")
 
@@ -592,11 +598,15 @@ func _set_mode(m: String) -> void:
 		flyout.visible = false  # demolishing clears any other choice
 	confirm_btn.disabled = true
 	rotate_btn.disabled = m != "build" or drag_kind() != ""
+	god_btn.visible = m == "build" and game.sim.is_for_god(selected)
+	god_btn.text = "god." + shrine_god if shrine_god != "" else "ui.no_god"
 	cancel_btn.disabled = m == "" and not flyout.visible
 	actions.visible = m != "" or flyout.visible
 	match m:
 		"build":
 			hint.text = tr("building." + selected) + ": " + tr("ui.drag_area" if drag_kind() != "" else "ui.tap_to_place")
+			if god_btn.visible and shrine_god == "":
+				hint.text = tr("building." + selected) + ": " + tr("build.shrine_no_sanctuary")
 		"demolish":
 			hint.text = tr("ui.tap_to_demolish")
 		"select", "deselect":
@@ -735,7 +745,19 @@ func _refresh_preview() -> void:
 		if not preview.is_empty() or origins.size() > 1:
 			hint.text = tr("building." + selected) + ": %d   " % preview.size() + tr("ui.cost") % cost
 	game.show_ghost(good, bad)
-	confirm_btn.disabled = preview.is_empty()
+	confirm_btn.disabled = preview.is_empty() or (god_btn.visible and shrine_god == "")
+	if god_btn.visible and shrine_god == "":
+		hint.text = tr("build.shrine_no_sanctuary")
+
+# The next god a shrine can be placed for (P:28, R-024): the button cycles through them like Rotate.
+func _next_god() -> void:
+	var gods: PackedStringArray = game.sim.get_shrine_gods()
+	if gods.is_empty():
+		shrine_god = ""
+	else:
+		shrine_god = gods[(gods.find(shrine_god) + 1) % gods.size()]
+	god_btn.text = "god." + shrine_god if shrine_god != "" else "ui.no_god"
+	_refresh_preview()
 
 func _confirm() -> void:
 	if preview.is_empty():
@@ -756,7 +778,7 @@ func _confirm() -> void:
 		elif selected == "clear_land":
 			game.sim.clear_land(t.x, t.y)
 		else:
-			game.sim.place_building(selected, t.x, t.y, turn)
+			game.sim.place_building(selected, t.x, t.y, turn, shrine_god if god_btn.visible else "")
 	preview = []
 	drag_from = Vector2i(-1, -1)
 	target = Vector2i(-1, -1)

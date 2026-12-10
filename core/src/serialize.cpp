@@ -70,6 +70,7 @@ void write_command(ByteWriter& w, const Command& c) {
                 w.i32(cmd.x);
                 w.i32(cmd.y);
                 w.u8(cmd.rotation);  // since v3
+                w.str(cmd.god);      // since v53: a shrine's god
             } else if constexpr (std::is_same_v<T, Undo> || std::is_same_v<T, BribeInvaders> ||
                                  std::is_same_v<T, Surrender>) {
                 // no payload
@@ -318,14 +319,8 @@ bool read_command(ByteReader& r, Command& out, std::uint32_t version) {
             }
             out = SetWageRate{static_cast<WageRate>(v)};
             return true;
-        case 2: {
-            PlaceBuilding pb;
-            if (!r.str(pb.type) || !r.i32(pb.x) || !r.i32(pb.y) || (version >= 3 && !r.u8(pb.rotation))) {
-                return false;
-            }
-            out = pb;
-            return true;
-        }
+        case 2:
+            return read_place_building(r, out, version);
         case 3:
             return read_xy<PlaceRoad>(r, out);
         case 4:

@@ -79,6 +79,8 @@ Atlantydzkie monumenty budowane jak sanktuaria (rzemieślnicy + materiały), zak
 | Observatory Kosmika | 1 | marmur, wood, orichalc |
 | Museum Atlantika | 1 | marmur, wood, orichalc |
 
+Kaplicę stawia się tylko dla boga, którego sanktuarium ma miasto; gracz wybiera boga przy stawianiu (decyzja właściciela 2026-12-10, R-024).
+
 [NIEJASNE: P:28 pisze "Major or Minor Shrine" wymaga rzeźby, a "Shrine" nie; przyjmujemy trzy rozmiary: Shrine (najmniejszy, bez rzeźby), Minor, Major]
 
 [LUKA: efekty piramid (atrakcyjność, inne bonusy), rozmiary, ilości materiałów]

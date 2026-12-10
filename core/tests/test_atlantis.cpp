@@ -6,6 +6,7 @@
 #include "bo/core/culture.h"
 #include "bo/core/hippodrome.h"
 #include "bo/core/housing.h"
+#include "bo/core/sanctuary.h"
 #include "bo/core/scenario.h"
 #include "bo/core/simulation.h"
 #include "doctest/doctest.h"
@@ -426,4 +427,38 @@ TEST_CASE("monuments: with the white marble stockpiled a pyramid takes black mar
     const auto& loads = s.sim.state().city.buildings.items.at(s.store).storage->loads;
     CHECK(loads.at("marble") == 30);        // kept
     CHECK(loads.at("black_marble") == 10);  // 20 went in
+}
+
+TEST_CASE("shrines: only for a god whose sanctuary the city has; the god is kept through a save (P:28, R-024, v53)") {
+    auto s = pyramid_site(false);
+    auto& sim = s.sim;
+    CHECK(shrine_gods(sim.state().city, bo::test::catalog_isolated()).empty());  // a pyramid has no god
+    CHECK(place(sim, "shrine_minor", 12, 17) == "build.shrine_no_sanctuary");
+    auto& loads = sim.mutable_state().city.buildings.items.at(s.store).storage->loads;
+    loads["marble"] = 60;
+    const auto h = bo::test::catalog_isolated().building_stats.at("sanctuary_hermes").footprint->height;
+    REQUIRE(place(sim, "sanctuary_hermes", 10, 20 - h) == "ok");  // being built: the god already the city's
+    CHECK(shrine_gods(sim.state().city, bo::test::catalog_isolated()) == std::vector<std::string>{"hermes"});
+    const auto put = [&sim](const std::string& type, const std::string& god, std::int32_t x) {
+        sim.drain_events();
+        sim.issue(PlaceBuilding{type, x, 21, 0, god});
+        sim.step(1);
+        for (const auto& e : sim.drain_events()) {
+            if (const auto* r = std::get_if<CommandRejected>(&e.event)) {
+                return r->reason_key;
+            }
+        }
+        return std::string("ok");
+    };
+    CHECK(put("shrine_minor", "zeus", 2) == "build.shrine_bad_god");
+    CHECK(put("shrine_minor", "", 2) == "build.shrine_bad_god");
+    REQUIRE(put("shrine_minor", "hermes", 2) == "ok");
+    const BuildingId shrine = sim.state().city.map.at({2, 21}).building;
+    CHECK(sim.state().city.buildings.items.at(shrine).monument == "hermes");  // its statue by it (STYL-BUDOWLI ch. 79)
+    CHECK(sim.state().city.buildings.items.at(s.pyramid).monument.empty());
+    std::string error;
+    auto loaded = Simulation::load(bo::test::catalog_isolated(), sim.save(), error);
+    REQUIRE_MESSAGE(loaded.has_value(), error);
+    CHECK(loaded->state().city.buildings.items.at(shrine).monument == "hermes");
+    CHECK(loaded->state_hash() == sim.state_hash());
 }

@@ -418,4 +418,17 @@ std::string pause_construction(WorldState& st, const DataCatalog& catalog, Build
     return {};
 }
 
+std::vector<std::string> shrine_gods(const CityState& city, const DataCatalog& catalog) {
+    std::vector<std::string> gods;
+    for (const auto& [id, b] : city.buildings.items) {
+        const auto p = catalog.sanctuaries.find(b.type);
+        if (p != catalog.sanctuaries.end() && !p->second.monument && !p->second.god.empty()) {
+            gods.push_back(p->second.god);
+        }
+    }
+    std::sort(gods.begin(), gods.end());
+    gods.erase(std::unique(gods.begin(), gods.end()), gods.end());
+    return gods;
+}
+
 }  // namespace bo::core

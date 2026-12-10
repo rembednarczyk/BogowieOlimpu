@@ -4,6 +4,13 @@ Pamięć projektu między sesjami. Nowe wpisy na górze sekcji. Nieaktualne ozna
 
 ## Produkt i zakres
 
+### 2026-12-10: Kaplica Atlantydy tylko dla boga posiadanego sanktuarium
+- Decyzja: kaplicę każdego rozmiaru gracz stawia dla boga wybranego spośród bogów, których sanktuarium ma miasto (R-024). Przy stawianiu przycisk boga obok „Obróć” przełącza bogów; bez sanktuarium potwierdzenie jest wyłączone, a podpowiedź mówi dlaczego.
+- Powód: odpowiedź na pytanie 28: „Pytanie 28: kaplice można wybrać i postawić tylko dla bogów z posiadanych świątyń”.
+- Wdrożone: bóg w komendzie `PlaceBuilding` (zapis v53, złoty hash zmieniony ręcznie), bóg w `Building.monument` (zapisywany od v52), kontrola w `apply_place`, gdext, `build_ui.gd`, testy rdzenia i interfejsu; `data_gods.h` wydzielony z `data.h` (limit 500 linii).
+- Założenia: sanktuarium w budowie się liczy; kaplica zostaje po utracie sanktuarium. Do potwierdzenia przez właściciela.
+- Niesprawdzone: model według boga (dziś każda kaplica pokazuje Posejdona), zrzut w grze.
+
 ### 2026-11-27: Modele budynków: stylizowany realizm, potem tekstury CC0; animacje z Mixamo; wiek i stan budynku
 - Decyzja: modele budujemy skryptami Blendera w stylizowanym realizmie (proporcje z architektury greckiej, kolor według części), tekstury CC0 jako drugi krok; tylko licencje z R-017; animacje postaci z Mixamo od właściciela w etapie 2, spis czynności z kodu eZeus i instrukcji; każdy budynek ma parametry wieku, budowy, uszkodzenia, pożaru i pracy (`ASSETY.md`), część budynków ruchome elementy (obserwatorium).
 - Powód: odpowiedzi właściciela „1a i później b, 2 tak CC0, 3 tak” i uwagi o animacjach Mixamo, budowlach interaktywnych i parametryzacji wieku i stanu. Assety oryginału nie są w repozytorium i nie powstaną z nich przeróbki (R-002).
