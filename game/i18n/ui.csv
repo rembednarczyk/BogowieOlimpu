@@ -47,6 +47,9 @@ build.sanctuary_needs_marble,Za mało marmuru w magazynach,Not enough marble in 
 build.too_many_sanctuaries,Najwyżej 4 sanktuaria,At most 4 sanctuaries
 build.no_hero_needed,Herosa nie trzeba wzywać,No hero is needed now
 build.no_monument_earned,Nie zdobyto pomnika,No monument has been earned
+build.shrine_no_sanctuary,Kaplicę stawia się bogu z sanktuarium w mieście,A shrine is built for a god with a sanctuary in the city
+build.shrine_bad_god,Ten bóg nie ma sanktuarium w mieście,This god has no sanctuary in the city
+ui.no_god,Brak boga,No god
 build.tower_needs_thick_wall,Wieża wymaga muru podwójnej grubości,A tower needs a wall two thick
 build.tower_needs_road_to_palace,Wieża wymaga drogi do pałacu,A tower needs a road to the Palace
 build.gate_needs_road,Brama musi stać na drodze,A gate must stand on a road

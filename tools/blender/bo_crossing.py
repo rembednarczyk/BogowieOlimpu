@@ -14,6 +14,7 @@ building_stats.json): no work loop, no ruin, no stories (its length is its varie
 """
 import math
 
+import bo_detail as D
 from bo_detail import t
 
 WATER = -0.3  # the water's face under the ground (boot.gd: water tiles 0.15 tiles down)
@@ -117,6 +118,7 @@ RING = 0.3  # the arch stones' depth
 END = 0.9  # the abutment at each end (m along it)
 PIER = 0.7  # between two arches
 PAVE = 0.1  # the paving's thickness on the deck
+ENDS = 0.36  # the end piers' reach along it, their plinths included (R-022)
 COURSE = 0.32  # the courses of the spandrels
 # the stones of each kind: the Greek in plain stone; the Atlantean (STYL-BUDOWLI ch. 6) white marble with arch
 # stones in turns of marble and turquoise and an orichalc keystone, as Atlantis's walls of many-coloured stone
@@ -191,7 +193,10 @@ def large(b, rng, n, kind="greek"):
     segs = 13 if b.detail else 7
     openings = arches(n, kind)
     rings = [_ring_points(n, y0, y1, segs, kind) for y0, y1 in openings]
-    b.solid("bridge", t(x0 - 0.05), 0, t(BED), t(x1 + 0.05), t(length), t(rise(n, kind) + PARAPET_H + 0.1), block="bridge")
+    end_z = deck_z(n, ENDS, kind)  # the deck's top where the end piers stand back from it
+    b.solid("bridge", t(x0 - 0.05), t(ENDS), t(BED), t(x1 + 0.05), t(length - ENDS), t(rise(n, kind) + PARAPET_H + 0.1), block="bridge")
+    for ya, yb in ((0.0, ENDS), (length - ENDS, length)):  # under the end piers (their own solids over it)
+        b.solid("bridge end", t(x0 - 0.05), t(ya), t(BED), t(x1 + 0.05), t(yb), t(end_z), block="bridge")
     # the piers and the abutments: from the bed to the springing, a plinth at the water
     solid_spans = [(0.0, openings[0][0])] + [(a[1], c[0]) for a, c in zip(openings, openings[1:])] + \
                   [(openings[-1][1], length)]
@@ -242,20 +247,29 @@ def large(b, rng, n, kind="greek"):
         stage = 0.65 + 0.1 * i / len(pave)
         _hexa(b, x0 + PARAPET, x1 - PARAPET, ya + 0.004, yb - 0.004, ta - PAVE, ta, tb - PAVE, tb, k_["pave"], stage,
               rng.uniform(0.45, 0.7))
+        ya, yb = max(ya, 0.08), min(yb, length - 0.08)  # the parapets end inside the end piers (R-022)
+        if yb <= ya:
+            continue
+        ta, tb = deck_z(n, ya, kind), deck_z(n, yb, kind)
         for px0, px1 in ((x0, x0 + PARAPET), (x1 - PARAPET, x1)):
             _hexa(b, px0, px1, ya + 0.003, yb - 0.003, ta - PAVE, ta + PARAPET_H, tb - PAVE, tb + PARAPET_H, k_["body"],
                   stage + 0.12, rng.uniform(0.4, 0.6))
             _hexa(b, px0 - 0.03, px1 + 0.03, ya, yb, ta + PARAPET_H, ta + PARAPET_H + 0.08, tb + PARAPET_H,
                   tb + PARAPET_H + 0.08, k_["coping"], stage + 0.2, 0.75)  # the coping, in the far view too
-    for y in (0.0, length - 0.32):  # the end posts, where the parapets meet the landing
-        for px in (x0 - 0.03, x1 - PARAPET - 0.03):
-            b.cbox(t(px), t(y), t(-PAVE), t(PARAPET + 0.06), t(0.32), t(PARAPET_H + 0.3 + PAVE), t(0.02), k_["post"],
-                   stage=0.9, tint=0.7)
-            if kind == "atlantean":  # an orichalc ball on each end post (held by the bridge's own solid)
-                rr = 0.09
-                b.lathe(t(px + PARAPET / 2 + 0.03), t(y + 0.16), t(PARAPET_H + 0.3), [(t(0.05), 0), (t(0.04), t(0.03))] +
-                        [(t(rr * math.sin(math.pi * q / 8)), t(0.03 + rr - rr * math.cos(math.pi * q / 8))) for q in range(1, 9)],
-                        "orichalc", sides=12, stage=0.97)
+    # the end piers, where the parapets meet the landing: a free end never ends bare (R-022, D.wall_end): 0.1 m past
+    # the parapet's inner face, 0.06 m past its outer one (the water under it), from the parapet's foot under the paving
+    # to 0.3 m over its coping; the Greek a stone pier under a marble urn, the Atlantean a marble pier under a
+    # turquoise cornice and an orichalc pine cone
+    cap_top = end_z + PARAPET_H + 0.08  # the coping's top at the piers' south (north) face
+    for k, y in enumerate((0.04, length - ENDS + 0.04)):
+        for j, (px0, px1) in enumerate(((x0 - 0.06, x0 + PARAPET + 0.1), (x1 - PARAPET - 0.1, x1 + 0.06))):
+            name = "end pier %d" % (2 * k + j + 1)
+            if kind == "atlantean":
+                D.wall_end(b, px0, y, px1 - px0, 0.28, -PAVE, cap_top + 0.3 + PAVE, finial="pine", name=name, part="marble",
+                           stage=0.85, tint=0.7, cap="teal_stone", metal="orichalc")
+            else:
+                D.wall_end(b, px0, y, px1 - px0, 0.28, -PAVE, cap_top + 0.3 + PAVE, finial="urn", name=name, part="stone",
+                           stage=0.85, tint=0.55)
     (paint_atlantean if kind == "atlantean" else paint)(b, n, rings, solid_spans)
 
 

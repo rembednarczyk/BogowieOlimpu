@@ -325,6 +325,15 @@ void remove_building(CityState& city, BuildingId id, std::vector<BuildingId>& re
             removed.push_back(stall);
         }
     }
+    std::vector<BuildingId> parts;  // a sanctuary's plants on its special tiles (blessings.cpp plant_grove)
+    for (const auto& [pid, part] : city.buildings.items) {
+        if (part.parent == id && std::find(b.slots.begin(), b.slots.end(), pid) == b.slots.end()) {
+            parts.push_back(pid);
+        }
+    }
+    for (const BuildingId part : parts) {
+        remove_building(city, part, removed);
+    }
     if (b.parent != kNoBuilding) {
         auto& slots = city.buildings.items.at(b.parent).slots;
         std::replace(slots.begin(), slots.end(), id, kNoBuilding);
@@ -349,7 +358,11 @@ BuildResult demolish(CityState& city, TilePos p) {
     }
     Tile& t = city.map.at(p);
     if (t.building != kNoBuilding) {
-        const Building& b = city.buildings.items.at(t.building);
+        const Building* own = &city.buildings.items.at(t.building);
+        if (own->parent != kNoBuilding && !own->tiles.empty()) {
+            own = &city.buildings.items.at(own->parent);  // a sanctuary's plant: the whole sanctuary (owner 2026-12-05)
+        }
+        const Building& b = *own;
         BuildingId target = b.id;
         for (std::size_t i = 0; i < b.slots.size(); ++i) {
             const TilePos s = b.slot_origins[i];

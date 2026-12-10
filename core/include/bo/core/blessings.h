@@ -18,15 +18,21 @@ std::int32_t blessed_attack(const WorldState& state, const DataCatalog& catalog,
 std::uint32_t blessed_trader_interval(const CityState& city, const DataCatalog& catalog, std::uint32_t days);
 std::int64_t blessed_speed(const CityState& city, const DataCatalog& catalog, std::int64_t speed_raw);
 
-// The grove of a sanctuary just completed (Athena: olive trees, Dionysus: vines): up to grove_plants on free land
-// next to it, the land turned to meadow. Returns the new buildings.
+// The map tiles of a sanctuary's special tiles (SanctuaryParams::special), turned with the sanctuary as the game
+// turns its model (boot.gd palace_turn: a quarter turn when the rotation is odd).
+std::vector<TilePos> sanctuary_special_tiles(const Building& sanctuary, const SanctuaryParams& params);
+
+// The grove of a sanctuary just completed (Athena: olive trees, Dionysus: vines, Hera: oranges): on the plot's
+// special tiles, freed from the sanctuary, each plant a building of the sanctuary (`parent`; owner 2026-12-05);
+// without special tiles up to grove_plants on free land next to it. The land turned to meadow. Returns the new
+// buildings.
 std::vector<BuildingId> plant_grove(CityState& city, const DataCatalog& catalog, Difficulty d, BuildingId sanctuary);
 
 // Daily: every dragon_every_days Ares's dragon eats an invader on the land, else a wolf (Z:121); true when it ate.
 bool feed_dragon(WorldState& state, const DataCatalog& catalog);
 
-// The land a sanctuary just completed changes (Hades: silver ore, Hephaestus: copper ore, Demeter: meadow);
-// returns the tiles changed.
+// The land a sanctuary just completed changes (Hades: silver ore, Hephaestus: copper ore, on the plot's special
+// tiles freed from the sanctuary, owner 2026-12-05; Demeter: meadow around); returns the tiles changed.
 std::vector<TilePos> bless_land(CityState& city, const DataCatalog& catalog, BuildingId sanctuary);
 
 // Daily, the other lasting gifts at work; the (god, kind) of each, for GodBlessing events: Zeus raises the

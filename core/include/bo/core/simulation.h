@@ -77,6 +77,7 @@ private:
     void execute_due_commands();
     void apply(const Command& command, std::uint32_t index);
     void apply_build(const BuildResult& r, std::uint32_t index, TilePos tile, bool tile_changed);
+    void apply_place(const PlaceBuilding& c, std::uint32_t index);
     void step_walkers();
     void apply_undo_command(std::uint32_t index);
 

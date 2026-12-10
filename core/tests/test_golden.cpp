@@ -90,7 +90,9 @@ TEST_CASE("golden hash") {
     // buildings' age for the presentation O-005.
     // 2026-12-05: save format v52 (the count of monument kinds, no buildings here), the commemorative monument's
     // model by what it was earned for (STYL-BUDOWLI ch. 75); no change of play.
-    const std::uint64_t kGolden = 0x6c9a9c9262643574ULL;
+    // 2026-12-10: save format v53 (version field; a god string in each saved PlaceBuilding command), a shrine
+    // only for a god with a sanctuary in the city P:28, R-024; no change of play here.
+    const std::uint64_t kGolden = 0x9a4cfa66927cbb5dULL;
     if (h.value() != kGolden) {
         std::printf("golden hash is 0x%016llx\n", static_cast<unsigned long long>(h.value()));
     }
@@ -256,7 +258,9 @@ TEST_CASE("golden hash: city with buildings and walkers") {
     // 2026-11-27: save format v51 (the day each building was placed), the buildings' age O-005; no change of play.
     // 2026-12-05: save format v52 (what each commemorative monument was earned for; none here), STYL-BUDOWLI
     // ch. 75; no change of play.
-    const std::uint64_t kGolden = 0xd2b5c8b81f5cc74bULL;
+    // 2026-12-10: save format v53 (a god string in each saved PlaceBuilding command; no shrine here), P:28,
+    // R-024; no change of play.
+    const std::uint64_t kGolden = 0x99ec39e81588db38ULL;
     if (h.value() != kGolden) {
         std::printf("golden city hash is 0x%016llx\n", static_cast<unsigned long long>(h.value()));
     }

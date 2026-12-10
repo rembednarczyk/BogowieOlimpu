@@ -115,7 +115,24 @@
   "url": "https://claude.ai/artifact/3gPuKegsPkGLaymBapdXaV",
   "ids": [
    "sanctuary_aphrodite",
-   "sanctuary_ares"
+   "sanctuary_ares",
+   "sanctuary_hephaestus",
+   "sanctuary_artemis",
+   "sanctuary_apollo",
+   "sanctuary_athena",
+   "sanctuary_atlas",
+   "sanctuary_demeter",
+   "sanctuary_hera",
+   "sanctuary_hades",
+   "sanctuary_poseidon"
+  ]
+ },
+ {
+  "title": "budynki 3",
+  "url": "https://claude.ai/artifact/5e7QKYc86bLy36U1ptLE23",
+  "ids": [
+   "sanctuary_zeus",
+   "sanctuary_poseidon_citadel"
   ]
  }
 ]

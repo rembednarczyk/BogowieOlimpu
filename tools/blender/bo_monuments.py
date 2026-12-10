@@ -252,7 +252,7 @@ def exedra(b, rng, cx, cy, z):
     import bo_palace as P
     oy = cy + 0.45  # the semicircle's middle
     n = 14 if b.detail else 7
-    r_in, r_seat, r_out = 1.0, 1.36, 1.5
+    r_in, r_seat, r_out = 1.0, 1.34, 1.46  # the back's outer face 0.09 m in from the platform's edge (1.55): room for the end piers
     for k in range(n):
         a0 = math.pi + math.pi * k / n
         a1 = math.pi + math.pi * (k + 1) / n
@@ -279,6 +279,13 @@ def exedra(b, rng, cx, cy, z):
             pts = [(x + side * 0.16 * math.sin(a) * (1 - a / 20), oy + 0.015, z + 0.24 + 0.16 * math.cos(a) * (1 - a / 20))
                    for a in [2.4 * math.pi * k / 20 for k in range(21)]]
             b.tube_path(_T(pts), t(0.025), "marble", sides=6, stage=0.46, caps=True)
+    # the back wall's two free ends (R-022): marble piers under a gilt palmette, 0.1 m past its inner face (over
+    # the seat's end), 0.05 m past its outer one (the platform's edge), 0.3 m over its coping; their south face flush
+    # with the seat's end, the scroll in front of it
+    for k, side in enumerate((-1, 1)):
+        a, c = cx + side * (r_seat - 0.1), cx + side * (r_out + 0.05)
+        D.wall_end(b, min(a, c), oy - 0.32, abs(c - a), 0.32, z, 1.41, finial="palmette", name="exedra end %d" % (k + 1),
+                   stage=0.47)
     # the benefactor on his pedestal at the semicircle's middle
     top = die(b, cx, oy - 0.45, z, 0.38, 1.15, meander=False)
     m = b.mark()

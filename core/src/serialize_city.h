@@ -22,6 +22,7 @@ bool read_goods_state(ByteReader& r, Building& b, std::uint32_t version);
 bool read_economy(ByteReader& r, WorldState& s, std::uint32_t version);
 void write_military(ByteWriter& w, const MilitaryState& m);
 bool read_military(ByteReader& r, MilitaryState& m, std::uint32_t version);
+bool read_place_building(ByteReader& r, Command& out, std::uint32_t version);  // command 2 (god since v53)
 bool read_ship_order(ByteReader& r, Command& out);     // command 30 (v39)
 bool read_help_request(ByteReader& r, Command& out);  // command 31 (v40)
 bool read_oracle(ByteReader& r, Command& out);        // command 32 (v41)

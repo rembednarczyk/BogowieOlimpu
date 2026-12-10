@@ -67,7 +67,10 @@ public:
     void set_wage_rate(int64_t rate);
 
     // Build commands (executed at the next tick; failures arrive as "command_rejected" events).
-    void place_building(const godot::String& type, int64_t x, int64_t y, int64_t rotation = 0);
+    void place_building(const godot::String& type, int64_t x, int64_t y, int64_t rotation = 0,
+                        const godot::String& god = godot::String());
+    godot::PackedStringArray get_shrine_gods() const;
+    bool is_for_god(const godot::String& type) const;
     void undo();
     void set_sector_priority(int64_t sector, int64_t priority);
     void set_industry_enabled(const godot::String& type, bool enabled);

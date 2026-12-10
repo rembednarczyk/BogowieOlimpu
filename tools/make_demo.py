@@ -484,12 +484,17 @@ put("avenue", 100, 35, rot=1, day=QUARTER + 1)
 put("park", 96, 33, day=QUARTER + 1); put("park", 97, 33, day=QUARTER + 1); put("bench", 98, 35, day=QUARTER + 1)
 put("fish_pond", 102, 32, day=QUARTER + 1)
 put("water_crossing", 106, 46, rot=2, day=QUARTER)  # from the first water tile southwards (Z:101)
-for x in (80, 86):
-    steps.append({"day": QUARTER, "road": [x, 46, x, 49]})
-    steps.append({"day": QUARTER, "roadblock": [x, 46]})
-    put("common_housing", x - 2, 48, day=QUARTER + 1); put("common_housing", x + 1, 48, day=QUARTER + 1)  # 3 tiles off the street (Z:84)
+# The west lane comes first, so its huts catch fire sooner (Z:87-90); the sea monster of year 6 wrecks them
+# (Z:127). In the east lane a maintenance office reached only from the lane keeps its hut standing, but no
+# watchman comes in: in the unrest below its crime counter is full and a criminal walks out (Z:88).
+for x, day in ((80, 1000), (86, QUARTER)):
+    steps.append({"day": day, "road": [x, 46, x, 49]})
+    steps.append({"day": day, "roadblock": [x, 46]})
+    put("common_housing", x - 2, 48, day=day + 1)  # 3 tiles off the street (Z:84)
+put("common_housing", 81, 48, day=1001)
+put("maintenance_office", 87, 48, day=QUARTER + 1)
 # Unrest (Z:159-160): after the victory taxes go outrageous and wages stop for three months; the city sours,
-# families leave, then the old rates and very high wages win it back.
+# families leave, criminals come out of the unhappy houses, then the old rates and very high wages win it back.
 steps.append({"day": 1350, "tax": 6}); steps.append({"day": 1350, "wage": 0})
 steps.append({"day": 1446, "tax": 4}); steps.append({"day": 1446, "wage": 5})
 

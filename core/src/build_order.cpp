@@ -83,7 +83,7 @@ void parse_step(const json& s, std::vector<BuildStep>& out) {
         for (std::int32_t i = 0; i < rep.at(0).get<std::int32_t>(); ++i) {
             add(PlaceBuilding{s.at("place").get<std::string>(), s.at("x").get<std::int32_t>() + i * rep.at(1).get<std::int32_t>(),
                               s.at("y").get<std::int32_t>() + i * rep.at(2).get<std::int32_t>(),
-                              s.value("rot", std::uint8_t{0})});
+                              s.value("rot", std::uint8_t{0}), s.value("god", std::string())});  // "god": a shrine's
         }
     } else if (s.contains("road")) {
         std::vector<Command> roads;

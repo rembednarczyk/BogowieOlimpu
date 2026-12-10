@@ -1,8 +1,19 @@
-// Commands added since v39, read by index (serialize.cpp read_command).
+// Commands read by index apart from serialize.cpp read_command for its size: placing a building, those since v39.
 #include "serialize_city.h"
 #include "bo/core/command.h"
 
 namespace bo::core {
+
+// Place a building (index 2): rotation since v3, a shrine's god since v53 (P:28, R-024).
+bool read_place_building(ByteReader& r, Command& out, std::uint32_t version) {
+    PlaceBuilding pb;
+    if (!r.str(pb.type) || !r.i32(pb.x) || !r.i32(pb.y) || (version >= 3 && !r.u8(pb.rotation)) ||
+        (version >= 53 && !r.str(pb.god))) {
+        return false;
+    }
+    out = pb;
+    return true;
+}
 
 // A trireme order (index 30, since v39, Z:142).
 bool read_ship_order(ByteReader& r, Command& out) {

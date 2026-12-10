@@ -240,7 +240,7 @@ func _restore_buildings() -> void:
 			"height": b["height"], "parent": b["parent"], "age_days": b.get("age_days", 0),
 			"placed_day": float(b.get("placed_day", 0)), "rotation": b.get("rotation", 0),
 			"house_level": b.get("house_level", 0), "population": b.get("population", 0),
-			"abandoned": b.get("abandoned", false)})
+			"abandoned": b.get("abandoned", false), "dedication": b.get("dedication", "")})
 
 # Demo script: the autopilot's commands for the days that passed; a line of progress for the overlay.
 func _demo_day() -> void:
@@ -740,7 +740,7 @@ func _add_building(e: Dictionary) -> void:
 			pm.set_meta("piece_model", piece[0])
 			node.add_child(pm)
 			_set_look(pm, {"age_days": e.get("age_days", 0)})
-	elif e.has("levels"):  # a monument going up layer by layer (P:26-28, L-128)
+	elif e.has("levels") and _model(e["building_type"]) == null:  # a monument without its model: layer by layer (P:26-28, L-128)
 		mat.albedo_color = BUILDING_COLORS.get(e["building_type"], Color(0.86, 0.82, 0.70))  # stone
 		_add_layers(node, e, mat)
 	elif e["building_type"] == "ruins" and _add_ruin(node, e):
@@ -766,6 +766,8 @@ func _add_building(e: Dictionary) -> void:
 			enc.transform = Transform3D(basis, centre - basis * Vector3(1.5, 0, 1.5))
 			node.add_child(enc)
 			_set_look(enc, {"age_days": e.get("age_days", 0)})
+		if e["building_type"] in SHRINES:  # the god on its pedestal, its own model (R-024)
+			_put_statue(node, mi, e["building_type"], String(e.get("dedication", "")))
 		if e["building_type"].begins_with("sanctuary_"):  # it goes up with its loads, not its age (sanctuary_build)
 			mi.set_instance_shader_parameter("build", SANCTUARY_FOUNDATION)
 		elif e.get("age_days", 0) < BUILD_VISUAL_DAYS:
@@ -1528,6 +1530,30 @@ static func building_story(type: String, id: int) -> String:
 	var stories: Array = BUILDING_STORIES.get(type, [])
 	return "" if stories.is_empty() else stories[(_house_bits(id) >> 5) % stories.size()]
 
+# The Atlantean shrines (STYL-BUDOWLI ch. 79): the god on the pedestal is a model of its own, one per god and size
+# (bo_shrine.statue_model), drawn over the shrine in its place; Poseidon for a shrine with no god (a save before v53).
+const SHRINES := ["shrine_minor", "shrine_standard", "shrine_major"]
+
+static func shrine_statue(type: String, god: String) -> String:
+	return type + "_statue_" + (god if god != "" else "poseidon")
+
+func _put_statue(node: Node3D, mi: MeshInstance3D, type: String, god: String) -> MeshInstance3D:
+	var name := shrine_statue(type, god)
+	var st: MeshInstance3D = node.get_node_or_null("Statue")
+	if _model(name) == null:
+		return st
+	if st == null:
+		st = MeshInstance3D.new()
+		st.name = "Statue"
+		node.add_child(st)
+	if str(st.get_meta("piece_model", "")) != name:  # piece_model: _apply_lod gives it the far view too
+		st.mesh = _view_mesh(name)
+		st.material_override = _model_material(name)
+		st.set_meta("piece_model", name)
+	st.transform = mi.transform
+	st.set_instance_shader_parameter("build", mi.get_instance_shader_parameter("build"))
+	return st
+
 func _model_name(type: String, house_level: int, id: int = 0, bull := false, house: Dictionary = {}) -> String:
 	if type == "elite_housing":  # its plot, level and story, or the ruin its family left (elite_model)
 		var elite := elite_model(house_level, int(house.get("population", 0)), bool(house.get("abandoned", false)), id)
@@ -1606,6 +1632,9 @@ func _grow(mi: MeshInstance3D, placed_day: float) -> float:
 	var enc := mi.get_parent().get_node_or_null("Enclosure") if mi.get_parent() != null else null
 	if enc != null:  # the horse ranch's enclosure goes up with it
 		enc.set_instance_shader_parameter("build", done)
+	var god := mi.get_parent().get_node_or_null("Statue") if mi.get_parent() != null else null
+	if god != null:  # a shrine's god goes up with it
+		god.set_instance_shader_parameter("build", done)
 	return done
 
 func _grow_young() -> void:
@@ -1786,6 +1815,10 @@ func _update_looks() -> void:
 		if enc != null:  # the horse ranch's enclosure: its state as the ranch's, the horses waiting in it
 			_set_look(enc, b)
 			enc.set_instance_shader_parameter("store", enclosure_slots(int(b.get("output_loads", 0))))
+		if b["type"] in SHRINES:  # its god (a save before v53 gets one only now) in the shrine's state
+			var god_mi := _put_statue(node, mi, b["type"], String(b.get("dedication", "")))
+			if god_mi != null:
+				_set_look(god_mi, b)
 		if young.has(b["id"]):
 			_grow(mi, young[b["id"]])  # the day's coarse phase gives way to the exact one
 
@@ -1812,6 +1845,8 @@ func _add_layers(node: Node3D, e: Dictionary, mat: StandardMaterial3D) -> void:
 func _update_monuments() -> void:
 	for b in sim.get_buildings():
 		if not b.get("monument", false) or not building_nodes.has(b["id"]):
+			continue
+		if _model(b["type"]) != null:  # its model shows the loads built in as its building phase (sanctuary_build)
 			continue
 		var total: int = maxi(b["sanctuary_loads_total"], 1)
 		var levels: int = b["monument_levels"]

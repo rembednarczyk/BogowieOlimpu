@@ -140,8 +140,8 @@ def straight(b, rng, gaps=(), whole=False):
             _straight_band(b, g, xa, xb, y0, y1, zt, "marble" if i == 0 else "stone_cool", True, name="row %d" % i)
         _straight_band(b, g, xa, xb, BACK[0], BACK[1], BACK_Z, "marble", False, piece=0.8, stage=0.12, name="back wall")
     _infield_x(b, rng, 0.0, S, gaps)
-    for xa, xb in _cuts(0.0, S, gaps):
-        _outside_x(b, xa, xb)
+    for xa, xb in _cuts(0.0, S, gaps):  # the band stops short of the piers at a gap (R-022)
+        _outside_x(b, xa + (PIER_OUT + 0.05 if xa > 0.0 else 0.0), xb - (PIER_OUT + 0.05 if xb < S else 0.0))
 
 
 BAND = (0.82, 1.2)  # the painted band on the back wall's outside
@@ -286,7 +286,8 @@ DECK_T = 0.18
 STAIR = 1.43  # each flight's run (y), from the plot's edge
 N_STEP = 11  # risers up to the deck's underside; the deck's edge is the last step
 PARAPET = 0.9
-NEWEL = 1.45  # the posts at the stairs' feet, over the sloping parapet's start
+NEWEL = 1.45  # the posts at the north stairs' feet, over the sloping parapet's start
+PIER_OUT = 0.17  # the back wall's piers at the south stairs' feet reach this far over its end (R-022)
 
 
 def deck_z(y):
@@ -365,12 +366,17 @@ def crosswalk(b, rng, k):
     for x0 in (xa, xb - p):  # the parapets: up the north stairs, along the deck, down the south stairs
         _side(b, g, x0, x0 + p, nw, y0, zn, DECK_Z, PARAPET, "parapet")
         _side(b, g, x0, x0 + p, y0, y1, DECK_Z, DECK_Z, PARAPET, "parapet")
-        _side(b, g, x0, x0 + p, y1, S - nw, DECK_Z, zn, PARAPET, "parapet")
-        for ya in (0.02, S - nw):
-            b.solid("newel", t(x0 - 0.02), t(ya), 0, t(x0 + p + 0.02), t(ya + nw - 0.02), t(NEWEL), block="bridge")
-            b.cbox(t(x0 - 0.02), t(ya), 0, t(p + 0.04), t(nw - 0.02), t(NEWEL - 0.06), t(0.01), "marble", stage=0.3, tint=0.62)
-            b.cbox(t(x0 - 0.04), t(ya), t(NEWEL - 0.06), t(p + 0.08), t(nw - 0.02), t(0.06), t(0.01), "teal_stone", stage=0.32,
-                   tint=0.55)
+        _side(b, g, x0, x0 + p, y1, BACK[0] - 0.02, DECK_Z, deck_z(BACK[0] - 0.02), PARAPET, "parapet")  # into the pier
+        ya = 0.02  # the newel at the north stairs' foot (the infield)
+        b.solid("newel", t(x0 - 0.02), t(ya), 0, t(x0 + p + 0.02), t(ya + nw - 0.02), t(NEWEL), block="bridge")
+        b.cbox(t(x0 - 0.02), t(ya), 0, t(p + 0.04), t(nw - 0.02), t(NEWEL - 0.06), t(0.01), "marble", stage=0.3, tint=0.62)
+        b.cbox(t(x0 - 0.04), t(ya), t(NEWEL - 0.06), t(p + 0.08), t(nw - 0.02), t(0.06), t(0.01), "teal_stone", stage=0.32,
+               tint=0.55)
+        # R-022: at the south stairs' foot the back wall ends; a marble pier closes it and the stairs' parapet, a
+        # turquoise cornice and an orichalc pine cone on top.
+        px = x0 - PIER_OUT if x0 < cx else x0
+        D.wall_end(b, px, BACK[0] - 0.02, p + PIER_OUT, S - 0.02 - BACK[0], 0.0, BACK_Z + 0.3, finial="pine",
+                   name="back wall pier %d" % (x0 > cx), part="marble", stage=0.3, tint=0.6, cap="teal_stone", metal="orichalc")
     if b.detail:  # the parapets' outsides over the track: a band of sea blue with a white meander
         for x, out in ((xa, -1), (xb, 1)):
             bx = x - 0.012 if out < 0 else x
@@ -379,7 +385,7 @@ def crosswalk(b, rng, k):
                       unit=0.1, part="white_paint", stage=0.36)
     sd = 16 if b.detail else 6
     for px in (xa + p / 2, xb - p / 2):  # orichalc balls on the newels and on the deck's parapets
-        for py, z in ((0.13, NEWEL), (S - 0.13, NEWEL), (S / 2 - 1.2, DECK_Z + PARAPET), (S / 2 + 1.2, DECK_Z + PARAPET)):
+        for py, z in ((0.13, NEWEL), (S / 2 - 1.2, DECK_Z + PARAPET), (S / 2 + 1.2, DECK_Z + PARAPET)):
             b.prop("finial", t(px - 0.08), t(py - 0.08), t(z), t(px + 0.08), t(py + 0.08), t(z + 0.16))
             b.lathe(t(px), t(py), t(z), [(t(0.03), 0), (t(0.05), t(0.03)), (t(0.075), t(0.08)), (t(0.05), t(0.14)), (t(0.0), t(0.16))],
                     "orichalc", sides=sd, stage=0.7, tint=0.65)

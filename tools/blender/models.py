@@ -322,17 +322,21 @@ def cabin(b, rng, story=None):
           windows=[("s", 2.3), ("e", "mid"), ("w", "mid")])
     ridge = D.tiled_roof(b, 0.4, 0.4, 3.2, 2.5, 2.5, 0.85, rng, along_x=True, overhang=0.3)
     D.chimney_pot(b, 2.75, 1.65, ridge(2.75), rng, scale=0.9)
-    for x, length in ((0.25, 1.1), (2.35, 1.4)):  # the yard's low wall, a gate between
+    for k, (x, length) in enumerate(((0.25, 1.1), (2.35, 1.4))):  # the yard's low wall, a gate between
         D.brick_wall(b, D.Wall(x, 3.55, length, "x", 0.0, 0.8, 0.28), rng, plaster="plaster", stage=(0.05, 0.4), both=True)
+        for j, px in enumerate((x, x + length - 0.32)):  # R-022: its four free ends (the gate's two and the outer
+            # two, short of the plot's edge) on plastered piers under a stone coping, a pot of herbs on each
+            D.wall_end(b, px, 3.5, 0.32, 0.38, 0.0, 1.1, finial="pot", name="yard wall pier %d" % (2 * k + j),
+                       part="plaster", stage=0.4, tint=0.55, cap="stone")
     with D.goods(b, "food"):
         D.sack(b, 0.6, 3.25, scale=0.7, rng=rng)
         D.basket(b, 1.0, 3.25, "figs", scale=0.8, rng=rng)
     if acc.get("pergola"):  # the gardeners' vine over the door: the jar steps aside, the herbs go to the beds
         D.hydria(b, 3.0, 3.25, scale=0.9, rng=rng)
-        D.pergola(b, 1.45, 2.94, 2.62, 3.5, 2.05, rng)
+        D.pergola(b, 1.45, 2.94, 2.62, 3.42, 2.05, rng)  # its posts clear of the wall's gate piers (R-022)
     else:
-        D.hydria(b, 2.6, 3.25, scale=0.9, rng=rng)
-        D.potted_plant(b, 3.3, 3.25, scale=0.8, rng=rng)
+        D.hydria(b, 2.6, 3.2, scale=0.9, rng=rng)  # 5 cm north, clear of the wall's piers (R-022)
+        D.potted_plant(b, 3.3, 3.2, scale=0.8, rng=rng)
     D.ivy(b, 3.6, 0.75, 0.8, 0.3, 1.9, rng, along_x=False, out=1)  # on the east wall, short of its window
     if story:
         S.slot(b, "north", 0.4, 0.02, 3.6, 0.33, "strip")
@@ -660,6 +664,7 @@ def granary(b, rng, story=None):
     b.solid("yard", t(0.4), t(2.85), 0, t(7.6), t(7.6), t(0.12), block="yard")
     b.box(t(0.4), t(2.85), 0, t(7.2), t(4.75), t(0.12), "stone", stage=0.05)
     aisle = (4.75, 5.55)
+    gate_pier = 0.36  # each gate's piers along the wall (R-022)
     for x0, y0, length, axis in ((0.4, 7.35, 7.2, "x"), (0.4, 2.85, aisle[0] - 2.85, "y"),
                                  (0.4, aisle[1], 7.35 - aisle[1], "y"), (7.35, 2.85, aisle[0] - 2.85, "y"),
                                  (7.35, aisle[1], 7.35 - aisle[1], "y")):
@@ -667,12 +672,21 @@ def granary(b, rng, story=None):
         D.brick_wall(b, D.Wall(x0, y0, length, axis, 0.12, wall_h, 0.25), rng, part="stone", block=(0.5, 0.28),
                      stage=(0.05, 0.35), both=True, group="yard")
         if story == "stone":  # crenellations along its top: a merlon every 0.6 m (the far view too)
-            n = max(1, int(length / 0.6))
+            lo = gate_pier if axis == "y" and abs(y0 - aisle[1]) < 1e-6 else 0.0  # clear of the gate's piers
+            hi = length - (gate_pier if axis == "y" and abs(y0 + length - aisle[0]) < 1e-6 else 0.0)
+            n = max(1, int((hi - lo) / 0.6))
             for k in range(n):
-                along = (k + 0.5) * length / n
+                along = lo + (k + 0.5) * (hi - lo) / n
                 mx, my = (x0 + along, y0 + 0.125) if axis == "x" else (x0 + 0.125, y0 + along)
                 b.cbox(t(mx - 0.15), t(my - 0.13), t(0.12 + wall_h), t(0.3), t(0.26), t(0.28), t(0.02), "stone",
                        stage=0.4)
+    # The gates' four free wall ends (R-022): stone piers under a marble urn, 0.1 m past the wall's outer face,
+    # 0.03 m past its inner one (the bins' curbs 4 cm inside it), 0.3 m over its top (over the merlons in "stone").
+    pier_h = wall_h + 0.3 + (0.28 if story == "stone" else 0.0)
+    for k, (px, py) in enumerate(((0.3, aisle[0] - gate_pier), (0.3, aisle[1]), (7.32, aisle[0] - gate_pier),
+                                  (7.32, aisle[1]))):
+        D.wall_end(b, px, py, 0.38, gate_pier, 0.12, pier_h, finial="urn", name="gate pier %d" % (k + 1), part="stone",
+                   stage=0.4, tint=0.55)
     pitch, x_in = (7.35 - 0.65) / 4, 0.65
     rows = ((3.0, aisle[0] - 0.05), (aisle[1] + 0.05, 7.3))
     for r, (y0, y1) in enumerate(rows):
@@ -1356,6 +1370,11 @@ def _farm_wall(b, rng):
         a, c = w.frame(-0.02, -0.02, h), w.frame(w.length + 0.02, th + 0.02, h)
         b.cbox(t(min(a[0], c[0])), t(min(a[1], c[1])), t(h), t(abs(c[0] - a[0])), t(abs(c[1] - a[1])), t(0.06),
                t(0.012), "stone", stage=0.42, tint=rng.uniform(0.4, 0.6))  # the coping
+    # R-022 (owner 2026-12-06: no wall ends bare): the west run's north end is free (the east run's meets the gate
+    # pillar), a stone pier as the gate's pillars with a pot of herbs, 0.26 m over the wall's coping; the wall's end
+    # in the pier, the pier 16 cm proud of its inner face, its outer face kept on the plot (the plinth at x 0).
+    D.wall_end(b, 0.04, y0 - 0.02, 0.28, 0.36, 0.0, h + 0.06 + 0.26, finial="pot", name="farm wall end", part="stone",
+               stage=0.42, tint=0.55, cap="stone")
 
 
 for _ftype, _crop in FARM_CROPS.items():
@@ -1769,22 +1788,107 @@ import bo_sanctuary as _SA
 
 @model("sanctuary_dionysus", "sanctuary_dionysus", "gaj Dionizosa (sanktuarium 10 × 6): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; z tyłu na trzech marmurowych stopniach świątynia: marmurowa cella pod złotą dachówką, szczytem na południe, portyk z czterema kolumnami jońskimi, belka z meandrem, złote grono w tympanonie, akroteria; po bokach pergole na dębowych słupach z winoroślą i gronami; przed stopniami długi ołtarz z kantarosem i gronami, po bokach stopni brązowe menady na cokołach; przy wejściu kolosalny brązowy Dionizos z tyrsem i kantarosem; brązowy krater wina i amfory, laury w donicach, bluszcz")
 def sanctuary_dionysus(b, rng):
-    _SA.build_dionysus(b, rng, _room)
+    _SA.BUILD["sanctuary_dionysus"](b, rng, _room)
 
 
 @model("sanctuary_hermes", "sanctuary_hermes", "schronienie Hermesa (sanktuarium 12 × 6): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku z tyłu na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty kaduceusz w tympanonie; po bokach portyki dla podróżnych z marmurowych ciosów, otwarte na południe na trzech kolumnach doryckich, z ławą, tobołkiem, amforą i laską; przed stopniami ołtarz z czarą do libacji i kadzielnicą, po bokach stopni dwie marmurowe hermy; przy wejściu brązowy Hermes w locie na wysokim cokole; kopiec kamieni podróżnych, laury w donicach")
 def sanctuary_hermes(b, rng):
-    _SA.build_hermes(b, rng, _room)
+    _SA.BUILD["sanctuary_hermes"](b, rng, _room)
 
 
 @model("sanctuary_aphrodite", "sanctuary_aphrodite", "sanktuarium Afrodyty (14 × 6): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku z tyłu na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złota muszla w tympanonie; od zachodu ogród różany w czterech podniesionych grządkach z mirtem i marmurowa czasza z gołębiami na skrzyżowaniu ścieżek; od wschodu okrągły basen z wodą i wielką marmurową muszlą przegrzebka, gołębie na brzegu; przed stopniami ołtarz z czarą płatków róż i kadzielnicą; sześć marmurowych Charyt na cokołach; przy wejściu brązowa Afrodyta ze złotym jabłkiem na wysokim cokole; marmurowa ława pod mirtami z gołębiami, mirty w donicach")
 def sanctuary_aphrodite(b, rng):
-    _SA.build_aphrodite(b, rng, _room)
+    _SA.BUILD["sanctuary_aphrodite"](b, rng, _room)
 
 
 @model("sanctuary_ares", "sanctuary_ares", "sanktuarium Aresa (13 × 8): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złota tarcza na skrzyżowanych włóczniach w tympanonie; od zachodu marmurowy mur z sześcioma brązowymi tarczami wotywnymi i przed nim tropajon ze zbroją, hełmem, tarczą i włóczniami; od wschodu na długim cokole brązowy zaprzęg boga: dwa konie przed rydwanem; przed stopniami ołtarz z hełmem z czerwonym grzebieniem i czarą do libacji; po bokach stopni dwaj brązowi hoplici z włócznią i tarczą; przy wejściu brązowy Ares w hełmie z włócznią i tarczą na wysokim cokole; laury w donicach, cyprysy w przednich narożnikach")
 def sanctuary_ares(b, rng):
-    _SA.build_ares(b, rng, _room)
+    _SA.BUILD["sanctuary_ares"](b, rng, _room)
+
+
+@model("sanctuary_hephaestus", "sanctuary_hephaestus", "sanktuarium Hefajstosa (13 × 8): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty młot i kleszcze w tympanonie; od zachodu kuźnia boga w portyku z marmurowych ciosów na trzech kolumnach doryckich: palenisko z żarem i płomieniami, miech ze skóry, kowadło na dębowym pniu z młotem i kleszczami, stos brązowych sztab; od wschodu trzy złocone trójnogi na długim cokole; przed stopniami ołtarz z ogniem i sztabą brązu; sześć złotych służebnic na cokołach; przy wejściu brązowy Hefajstos w czapce kowala z uniesionym młotem i kleszczami na wysokim cokole; laury w donicach, cyprysy w przednich narożnikach")
+def sanctuary_hephaestus(b, rng):
+    _SA.BUILD["sanctuary_hephaestus"](b, rng, _room)
+
+
+@model("sanctuary_artemis", "sanctuary_artemis", "sanktuarium Artemidy (16 × 10): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty sierp księżyca w tympanonie; od zachodu święty gaj cyprysów i mirtów w grządce z marmurowym obrzeżem; od wschodu marmurowy mur z trofeami łowów, głowami jeleni i dzików na deskach, cyprysy za nim; ołtarz między dwiema płonącymi pochodniami z brązu; sześć marmurowych łowczyń z brązowymi łukami i kołczanami na cokołach; przy wejściu brązowa Artemida z łukiem, kołczanem i złotym sierpem na czole na wysokim cokole; laury w donicach, cyprysy w przednich narożnikach")
+def sanctuary_artemis(b, rng):
+    _SA.BUILD["sanctuary_artemis"](b, rng, _room)
+
+
+@model("sanctuary_apollo", "sanctuary_apollo", "sanktuarium Apollina (16 × 10): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złote słońce w wieńcu laurowym w tympanonie; od zachodu wyrocznia: okrągła marmurowa platforma z omfalosem w rzeźbionej sieci i złotym trójnogiem, wokół pięć drzew laurowych w obrzeżonych grządkach; od wschodu święte źródło: marmurowy mur z brązowym wylotem, z którego woda leje się do okrągłego basenu, cyprysy za murem; przed stopniami ołtarz z czarą do libacji i kadzielnicą; sześć marmurowych Muz na cokołach, co druga z brązową kitarą; przy wejściu brązowy Apollo w długiej szacie z kitarą i złotym wieńcem laurowym na wysokim cokole; laury w donicach, cyprysy w przednich narożnikach")
+def sanctuary_apollo(b, rng):
+    _SA.BUILD["sanctuary_apollo"](b, rng, _room)
+
+
+@model("sanctuary_athena", "sanctuary_athena", "sanktuarium Ateny (16 × 12): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką, przednie narożniki wolne na gaj oliwny bogini; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złota sowa w tympanonie; od zachodu portyk dziewcząt: wysoki podest z marmurowych ciosów, tylna ściana, sześć marmurowych dziewcząt w długich szatach niesie na głowach belki i płaski dach z meandrem; od wschodu święta oliwka w niskim ogrodzeniu z ciosów z bramą od południa; przed stopniami ołtarz z czarą do libacji i kadzielnicą, po bokach dwie brązowe sowy na kolumnach doryckich; przy wejściu brązowa Atena w długiej szacie, w hełmie z grzebieniem, z uniesioną włócznią i tarczą ze złotą głową Gorgony na wysokim cokole; oliwki w donicach, cyprysy w tylnych narożnikach")
+def sanctuary_athena(b, rng):
+    _SA.BUILD["sanctuary_athena"](b, rng, _room)
+
+
+@model("sanctuary_atlas", "sanctuary_atlas", "sanktuarium Atlasa (14 × 14): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złota kula nieba z pasem zodiaku w tympanonie; po bokach z tyłu dwa portyki dla pielgrzymów; przed stopniami ołtarz z misą złotych jabłek i kadzielnicą, po bokach urny z kwiatami; przy wejściu brązowy Atlas na wysokim cokole dźwiga na uniesionych dłoniach niebieską kulę nieba ze złotymi gwiazdami, obręczą równika z orichalku i pasem zodiaku; od zachodu ogród Hesperyd w niskim murze z ciosów, brama między filarami ze złoconymi palmetami, drzewo złotych jabłek z brązowym wężem na pniu i cztery marmurowe Hesperydy na cokołach; od wschodu wotywny stos bloków białego i czarnego marmuru od kamieniarzy z bębnem kolumny i kapitelem; cyprysy i donice")
+def sanctuary_atlas(b, rng):
+    _SA.BUILD["sanctuary_atlas"](b, rng, _room)
+
+
+@model("sanctuary_demeter", "sanctuary_demeter", "sanktuarium Demeter (18 × 12): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty snop w tympanonie; po bokach z tyłu dwa portyki; przed stopniami ołtarz z glinianym kernosem z ziarnem w kubeczkach i snopem, po bokach urny z makami; od zachodu święte pole w marmurowym krawężniku z dojrzałą pszenicą w zagonach, makami na skrajach i snopami w narożnikach; od wschodu okrągłe klepisko z płyt w wieńcu kamieni ze stosem ziarna, drewnianą szuflą i dziesięcioma snopami; przy wejściu brązowa Demeter w długiej szacie z płonącą pochodnią w uniesionej ręce i złotymi kłosami w lewej na wysokim cokole; wzdłuż drogi do niej dziesięć marmurowych dziewcząt z koszami pierwocin na głowach; cyprysy")
+def sanctuary_demeter(b, rng):
+    _SA.BUILD["sanctuary_demeter"](b, rng, _room)
+
+
+@model("sanctuary_hera", "sanctuary_hera", "sanktuarium Hery (20 × 12): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką, przednie narożniki wolne na dwa gaje pomarańczy bogini; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty paw w tympanonie; po bokach z tyłu dwa portyki; przed stopniami ołtarz ze złożonym purpurowym peplosem i misą granatów, po bokach urny z białymi liliami; od zachodu na marmurowym podeście dach na czterech kolumnach doryckich nad wielkim krosnem z tkanym purpurowym peplosem, glinianymi ciężarkami, stołkiem i koszem wełny; od wschodu zagroda świętych krów Hery w niskim murze z bramą między filarami ze złotymi palmetami, żłób z sianem, trzy krowy i cielę; przy wejściu brązowa Hera w długiej szacie, w złotej koronie, z berłem zakończonym lotosem i kukułką i złotym granatem w dłoni na wysokim cokole; wzdłuż drogi do niej sześć malowanych marmurowych pawi z rozpostartymi ogonami; cyprysy")
+def sanctuary_hera(b, rng):
+    _SA.BUILD["sanctuary_hera"](b, rng, _room)
+
+
+@model("sanctuary_hades", "sanctuary_hades", "sanktuarium Hadesa (21 × 14) na trzech poziomach: przedni dziedziniec wyłożony marmurem z rombami i turkusową obwódką, przednie narożniki wolne na złoża srebra; szerokie marmurowe schody na środkowy taras z niebieskoszarych ciosów na cokole z czarnego marmuru, z marmurowym gzymsem i malowanym meandrem; na nim ołtarz z czarną misą granatów i srebrną misą oboli, dwa portyki, od zachodu łąka asfodeli i narcyzów, od wschodu trzy granatowce Persefony; drugie schody na górny taras ze świątynią większą od pozostałych, pod złotą dachówką, ze złotym bidentem i kluczem w tympanonie; na dziedzińcu brązowy Hades z brodą, z bidentem i złotym kluczem, obok niego siedzący trójgłowy Cerber w złotych obrożach, na szerokim cokole; od zachodu Styks: okrągła sadzawka w czarnym marmurze z łodzią przewoźnika, za nią w ścianie tarasu wylot groty z bladym oparem; od wschodu złoty róg obfitości z pierścieniami z orichalku sypiący srebro i złote monety; cztery pochodnionośne postacie z czarnego marmuru przy schodach, cyprysy")
+def sanctuary_hades(b, rng):
+    _SA.BUILD["sanctuary_hades"](b, rng, _room)
+
+
+@model("sanctuary_poseidon", "sanctuary_poseidon", "sanktuarium Posejdona (21 × 14) na trzech poziomach, woda spływa po nich: na górnym tarasie świątynia pod złotą dachówką ze złotym trójzębem i delfinami w tympanonie, przed nią ołtarz z tuńczykiem i konchą; z czoła górnego tarasu nurkujący delfin z brązu tryska do długiego kanału na środkowym tarasie, kanał przelewa się przez krawędź tarasu dziewięcioma strugami do wielkiego okrągłego basenu dziedzińca; w basenie na skale brązowy Posejdon z brodą i złotym trójzębem, wokół niego osiem skaczących delfinów z brązu; podwójne schody na każdy poziom, cztery konie z brązu na cokołach przy dolnych schodach; dwa portyki i dwa gaje pinii na środkowym tarasie")
+def sanctuary_poseidon(b, rng):
+    _SA.BUILD["sanctuary_poseidon"](b, rng, _room)
+
+
+@model("sanctuary_zeus", "sanctuary_zeus", "sanktuarium Zeusa (24 × 16), góra boga na czterech poziomach: dziedziniec i trzy tarasy po 1,5 m, jedna oś schodów na szczyt; na szczycie największa świątynia pod złotą dachówką ze złotym piorunem i orłami w tympanonie, przed nią ołtarz z ogniem na kopcu popiołu i złotą fialą, w narożnikach cztery złote orły na kolumnach jońskich; na drugim tarasie cztery skrzydlate Nike na kolumnach, na zachodzie dąb wyroczni otoczony sześcioma złotymi trójnogami, na wschodzie gaj trzech dębów; na pierwszym dwa portyki i rzędy cyprysów; na dziedzińcu Zeus na tronie z kości słoniowej i złota (Nike na dłoni, berło z orłem), po bokach dwa rzędy po siedem posągów Zeusa z brązu z piorunem")
+def sanctuary_zeus(b, rng):
+    _SA.BUILD["sanctuary_zeus"](b, rng, _room)
+
+
+@model("sanctuary_poseidon_citadel", "sanctuary_poseidon_citadel", "cytadela Posejdona z dodatku (20 × 20), wyspa w pierścieniach wody i lądu: brukowany plac z fontannami w narożnikach, zewnętrzna fosa w marmurowym krawężniku z brązowym zwieńczeniem, pierścień tarasu na 1,8 m i wyspa na 3,6 m w warstwach białego, czarnego i czerwonego kamienia pod brązem i orichalkiem, wewnętrzna fosa; schody-mosty od południa; na wyspie okrągła świątynia z dwunastoma kolumnami, turkusowym dachem i kopułą z żebrami z orichalku, trójząb na latarni, ołtarz z tuńczykiem i konchą; przed świątynią Posejdon w rydwanie-muszli z orichalku zaprzężonym w cztery skrzydlate konie z brązu; na tarasie dwie Nereidy z delfinami z orichalku i strzyżone drzewka w turkusowych donicach")
+def sanctuary_poseidon_citadel(b, rng):
+    _SA.BUILD["sanctuary_poseidon_citadel"](b, rng, _room)
+
+
+import bo_shrine as _SH
+
+
+@model("shrine_minor", "shrine_minor", "mała kaplica Atlantydy (3 × 3): taras 0,9 m z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędzią z orichalku i malowanym pasem fal, schody od południa; na nim okrągła otwarta świątynia z sześciu kolumn pod turkusową kopułą z żebrami z orichalku, latarnia z trójzębem; w środku cokół z turkusowego kamienia pod posąg boga (osobny model); muszle z orichalku na narożach tarasu, strzyżone spirale w turkusowych donicach")
+def shrine_minor(b, rng):
+    _SH.BUILD["shrine_minor"](b, rng)
+
+
+@model("shrine_standard", "shrine_standard", "kaplica Atlantydy (6 × 6): dwa tarasy po 1,2 m z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągły basen z wodą i wysoki cokół z turkusowego kamienia pod posąg boga (osobny model); muszle z orichalku na narożach tarasów, strzyżone spirale w turkusowych donicach")
+def shrine_standard(b, rng):
+    _SH.BUILD["shrine_standard"](b, rng)
+
+
+@model("shrine_major", "shrine_major", "wielka kaplica Atlantydy (8 × 8): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągła świątynia jak w cytadeli: trzy okrągłe stopnie, dziesięć kolumn, turkusowy dach pierścieniowy, bęben celli z drzwiami z orichalku, kopuła z żebrami z orichalku, latarnia z trójzębem; na narożach dolnego tarasu cztery cokoły pod posągi boga (osobne modele); muszle z orichalku, strzyżone spirale w donicach")
+def shrine_major(b, rng):
+    _SH.BUILD["shrine_major"](b, rng)
+
+
+_SHRINE_GOD_PL = {"zeus": "Zeus na tronie", "poseidon": "Posejdon z trójzębem", "hades": "Hades z dwuzębem i Cerberem",
+                  "hera": "Hera z berłem", "demeter": "Demeter ze snopem", "athena": "Atena z włócznią i tarczą",
+                  "artemis": "Artemida z łukiem", "apollo": "Apollo z kitarą", "atlas": "Atlas z kulą nieba",
+                  "ares": "Ares w zbroi", "hephaestus": "Hefajstos z młotem", "aphrodite": "Afrodyta",
+                  "hermes": "Hermes w locie", "dionysus": "Dionizos z tyrsem i kantarosem"}
+for _size in ("shrine_minor", "shrine_standard", "shrine_major"):
+    for _god in _SH.GODS:
+        MODELS[_size + "_statue_" + _god] = ((lambda b, rng, size=_size, god=_god: _SH.statue_model(b, rng, size, god)), _size,
+                                              "posąg boga kaplicy (R-024): " + _SHRINE_GOD_PL[_god] + ", kolos jego sanktuarium "
+                                              "w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy")
 
 import bo_heros_hall as _HH
 
@@ -2025,7 +2129,7 @@ RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_cra
     "horse_ranch_" + st for st in _RA.STORIES) + ("chariot_factory",) + tuple("chariot_factory_" + st for st in _CH.STORIES) + (
     "trireme_wharf",) + tuple("trireme_wharf_" + st for st in _WH.STORIES) + ("frigate_wharf",) + tuple(
     "frigate_wharf_" + st for st in _WH.FRIGATE_STORIES) + ("palace",) + tuple("palace_" + st for st in _PA.STORIES) + (
-    "tax_office",) + tuple("tax_office_" + st for st in _TX.STORIES) + ("pier",) + tuple("pier_" + st for st in _PI.STORIES) + ("trading_post",) + tuple("trading_post_" + st for st in _TP.STORIES) + ("college",) + tuple("college_" + st for st in _CL.STORIES) + ("podium",) + tuple("podium_" + st for st in _PD.STORIES) + ("gymnasium",) + tuple("gymnasium_" + st for st in _GY.STORIES) + ("drama_school",) + tuple("drama_school_" + st for st in _DR.STORIES) + ("theater",) + tuple("theater_" + st for st in _TH.STORIES) + ("stadium",) + tuple("stadium_" + st for st in _SD.STORIES) + ("bibliotheke",) + tuple("bibliotheke_" + st for st in _LB.STORIES) + ("university",) + tuple("university_" + st for st in _UN.STORIES) + ("laboratory",) + tuple("laboratory_" + st for st in _LA.STORIES) + ("inventors_workshop",) + tuple("inventors_workshop_" + st for st in _IW.STORIES) + ("museum",) + tuple("museum_" + st for st in _MU.STORIES) + ("heros_hall",) + tuple("heros_hall_" + st for st in _HH.STORIES) + ("sanctuary_dionysus", "sanctuary_hermes", "sanctuary_aphrodite", "sanctuary_ares") + tuple(
+    "tax_office",) + tuple("tax_office_" + st for st in _TX.STORIES) + ("pier",) + tuple("pier_" + st for st in _PI.STORIES) + ("trading_post",) + tuple("trading_post_" + st for st in _TP.STORIES) + ("college",) + tuple("college_" + st for st in _CL.STORIES) + ("podium",) + tuple("podium_" + st for st in _PD.STORIES) + ("gymnasium",) + tuple("gymnasium_" + st for st in _GY.STORIES) + ("drama_school",) + tuple("drama_school_" + st for st in _DR.STORIES) + ("theater",) + tuple("theater_" + st for st in _TH.STORIES) + ("stadium",) + tuple("stadium_" + st for st in _SD.STORIES) + ("bibliotheke",) + tuple("bibliotheke_" + st for st in _LB.STORIES) + ("university",) + tuple("university_" + st for st in _UN.STORIES) + ("laboratory",) + tuple("laboratory_" + st for st in _LA.STORIES) + ("inventors_workshop",) + tuple("inventors_workshop_" + st for st in _IW.STORIES) + ("museum",) + tuple("museum_" + st for st in _MU.STORIES) + ("heros_hall",) + tuple("heros_hall_" + st for st in _HH.STORIES) + ("sanctuary_dionysus", "sanctuary_hermes", "sanctuary_aphrodite", "sanctuary_ares", "sanctuary_hephaestus", "sanctuary_artemis", "sanctuary_apollo", "sanctuary_athena", "sanctuary_atlas", "sanctuary_demeter", "sanctuary_hera", "sanctuary_hades", "sanctuary_poseidon", "sanctuary_zeus", "sanctuary_poseidon_citadel", "shrine_minor", "shrine_standard", "shrine_major") + tuple(
     "elite_housing_%d_%s" % (lv, st) for lv in _EL.LEVELS for st in _EL.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
@@ -2040,7 +2144,7 @@ def main():
         w, h = (1, int(name.rsplit("_", 1)[1])) if building in ("water_crossing", "bridge") else A.footprint(building)  # 1 x its length
         if name == "column_arch":  # from the west column's middle to the east one's: over two plots
             w, h = 2, 1
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "podium", "gymnasium", "drama_school", "theater", "stadium", "bibliotheke", "university", "laboratory", "inventors_workshop", "museum", "baths", "heros_hall", "sanctuary_dionysus", "sanctuary_hermes", "sanctuary_aphrodite", "sanctuary_ares", "hippodrome", "elite_housing", "wall", "tower", "gatehouse", "column", "park", "bench", "flower_garden", "gazebo", "hedge_maze", "fish_pond", "boulevard", "avenue", "commemorative_monument", "bird_bath", "short_obelisk", "tall_obelisk", "water_park", "shell_garden", "sundial", "dolphin_sculpture", "orrery", "spring", "topiary", "stone_circle", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "podium", "gymnasium", "drama_school", "theater", "stadium", "bibliotheke", "university", "laboratory", "inventors_workshop", "museum", "baths", "heros_hall", "sanctuary_dionysus", "sanctuary_hermes", "sanctuary_aphrodite", "sanctuary_ares", "sanctuary_hephaestus", "sanctuary_artemis", "sanctuary_apollo", "sanctuary_athena", "sanctuary_atlas", "sanctuary_demeter", "sanctuary_hera", "sanctuary_hades", "sanctuary_poseidon", "sanctuary_zeus", "sanctuary_poseidon_citadel", "shrine_minor", "shrine_standard", "shrine_major", "hippodrome", "elite_housing", "wall", "tower", "gatehouse", "column", "park", "bench", "flower_garden", "gazebo", "hedge_maze", "fish_pond", "boulevard", "avenue", "commemorative_monument", "bird_bath", "short_obelisk", "tall_obelisk", "water_park", "shell_garden", "sundial", "dolphin_sculpture", "orrery", "spring", "topiary", "stone_circle", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             try:  # BO_KEEP_GOING=1: a violation is printed (FAIL) and the run goes on (the audit of all models)
                 A.reset()
@@ -2108,7 +2212,7 @@ def main():
         if os.environ.get("BO_AUDIT"):
             continue
         # The house of each level fallen (bo_collapse.py); a shelter by its own look (its tents differ).
-        if os.environ.get("BO_SKIP_RUINS"):  # the audit of all: ruins are not repeatable (B-031)
+        if os.environ.get("BO_SKIP_RUINS"):  # the audit of all: the ruins take long
             continue
         if re.fullmatch(r"common_housing_\d+", name) or re.fullmatch(r"common_housing_1_[a-z]+", name) \
                 or name in RUINED:

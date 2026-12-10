@@ -902,12 +902,49 @@ func _process(_d: float) -> bool:
 	# complete; the Grove of Dionysus has its model and far view, its front toward the camera as the palace's.
 	check(game._model("sanctuary_dionysus") != null and game._model("sanctuary_dionysus_lod1") != null, "the Grove of Dionysus has a model")
 	check(game._model_name("sanctuary_dionysus", 0, 7) == "sanctuary_dionysus", "the grove's model is its type's")
+	# The shrine's god (R-024, STYL-BUDOWLI ch. 79): a model per god and size over the shrine, in its place.
+	for size in game.SHRINES:
+		for god in ["zeus", "poseidon", "hades", "hera", "demeter", "athena", "artemis", "apollo", "atlas", "ares", "hephaestus",
+				"aphrodite", "hermes", "dionysus"]:
+			check(game._model(game.shrine_statue(size, god)) != null and game._model(game.shrine_statue(size, god) + "_lod1") != null,
+				"the god of the shrine: " + game.shrine_statue(size, god))
+	check(game.shrine_statue("shrine_minor", "") == "shrine_minor_statue_poseidon", "a shrine with no god (before v53): Poseidon")
+	var fake: Dictionary = game.sim.get_buildings()[0].duplicate()  # every key a building has, then a shrine's
+	fake.merge({"id": 999001, "building_type": "shrine_standard", "width": 6, "height": 6, "dedication": "hera", "parent": 0}, true)
+	game._add_building(fake)
+	var shrine_node: Node3D = game.building_nodes[999001]
+	check(shrine_node.has_node("Statue") and str(shrine_node.get_node("Statue").get_meta("piece_model")) == "shrine_standard_statue_hera"
+		and shrine_node.get_node("Statue").transform == shrine_node.get_node("Model").transform, "Hera on the shrine's pedestal, in its place")
+	game.building_nodes.erase(999001)
+	shrine_node.queue_free()
 	check(game._model("sanctuary_hermes") != null and game._model("sanctuary_hermes_lod1") != null
 		and game._model_name("sanctuary_hermes", 0, 7) == "sanctuary_hermes", "Hermes' Refuge has a model")
 	check(game._model("sanctuary_aphrodite") != null and game._model("sanctuary_aphrodite_lod1") != null
 		and game._model_name("sanctuary_aphrodite", 0, 7) == "sanctuary_aphrodite", "Aphrodite's sanctuary has a model")
 	check(game._model("sanctuary_ares") != null and game._model("sanctuary_ares_lod1") != null
 		and game._model_name("sanctuary_ares", 0, 7) == "sanctuary_ares", "the sanctuary of Ares has a model")
+	check(game._model("sanctuary_hephaestus") != null and game._model("sanctuary_hephaestus_lod1") != null
+		and game._model_name("sanctuary_hephaestus", 0, 7) == "sanctuary_hephaestus", "the sanctuary of Hephaestus has a model")
+	check(game._model("sanctuary_artemis") != null and game._model("sanctuary_artemis_lod1") != null
+		and game._model_name("sanctuary_artemis", 0, 7) == "sanctuary_artemis", "the sanctuary of Artemis has a model")
+	check(game._model("sanctuary_apollo") != null and game._model("sanctuary_apollo_lod1") != null
+		and game._model_name("sanctuary_apollo", 0, 7) == "sanctuary_apollo", "the sanctuary of Apollo has a model")
+	check(game._model("sanctuary_athena") != null and game._model("sanctuary_athena_lod1") != null
+		and game._model_name("sanctuary_athena", 0, 7) == "sanctuary_athena", "the sanctuary of Athena has a model")
+	check(game._model("sanctuary_atlas") != null and game._model("sanctuary_atlas_lod1") != null
+		and game._model_name("sanctuary_atlas", 0, 7) == "sanctuary_atlas", "the sanctuary of Atlas has a model")
+	check(game._model("sanctuary_demeter") != null and game._model("sanctuary_demeter_lod1") != null
+		and game._model_name("sanctuary_demeter", 0, 7) == "sanctuary_demeter", "the sanctuary of Demeter has a model")
+	check(game._model("sanctuary_hera") != null and game._model("sanctuary_hera_lod1") != null
+		and game._model_name("sanctuary_hera", 0, 7) == "sanctuary_hera", "the sanctuary of Hera has a model")
+	check(game._model("sanctuary_hades") != null and game._model("sanctuary_hades_lod1") != null
+		and game._model_name("sanctuary_hades", 0, 7) == "sanctuary_hades", "the sanctuary of Hades has a model")
+	check(game._model("sanctuary_poseidon") != null and game._model("sanctuary_poseidon_lod1") != null
+		and game._model_name("sanctuary_poseidon", 0, 7) == "sanctuary_poseidon", "the sanctuary of Poseidon has a model")
+	check(game._model("sanctuary_zeus") != null and game._model("sanctuary_zeus_lod1") != null
+		and game._model_name("sanctuary_zeus", 0, 7) == "sanctuary_zeus", "the sanctuary of Zeus has a model")
+	check(game._model("sanctuary_poseidon_citadel") != null and game._model("sanctuary_poseidon_citadel_lod1") != null
+		and game._model_name("sanctuary_poseidon_citadel", 0, 7) == "sanctuary_poseidon_citadel", "the Citadel of Poseidon has a model")
 	check(is_equal_approx(game.sanctuary_build({"sanctuary_loads_total": 49, "sanctuary_loads_needed": 49}), game.SANCTUARY_FOUNDATION)
 		and game.sanctuary_build({"sanctuary_loads_total": 50, "sanctuary_loads_needed": 25}) > 0.55
 		and game.sanctuary_build({"sanctuary_loads_total": 50, "sanctuary_loads_needed": 25}) < 0.65
@@ -1428,6 +1465,18 @@ func _process(_d: float) -> bool:
 	check(atl.ui.buildings_by_tab["science"].has("bibliotheke"), "the science tab in place of culture (P:10-13)")
 	check(not atl.ui.buildings_by_tab.values().any(func(ids): return ids.has("theater")), "no Greek-only theater there")
 	check(not game.ui.buildings_by_tab.values().any(func(ids): return ids.has("bibliotheke")), "no Atlantean ones in Greece")
+	# A shrine is placed for a god with a sanctuary in the city (P:28, R-024): the god button, none at the start.
+	var sgods: PackedStringArray = atl.sim.get_shrine_gods()
+	atl.ui._select("shrine_minor")
+	check(atl.ui.god_btn.visible and atl.ui.shrine_god == (sgods[0] if not sgods.is_empty() else ""),
+		"the shrine's god button with the city's first god: '%s'" % atl.ui.shrine_god)
+	if sgods.is_empty():
+		atl.ui.tap(Vector2i(30, 10))
+		check(atl.ui.confirm_btn.disabled and atl.ui.hint.text.contains(tr("build.shrine_no_sanctuary")),
+			"no sanctuary, no shrine: Confirm off and the hint says why")
+	atl.ui._select("bibliotheke")
+	check(not atl.ui.god_btn.visible, "no god button for other buildings")
+	atl.ui.cancel()
 	# A crosswalk over a straight stade (P:14): the stade is drawn again with the crosswalk piece (ch. 66).
 	for p in [Vector2i(13, 23), Vector2i(17, 23), Vector2i(21, 23), Vector2i(21, 27), Vector2i(21, 31), Vector2i(17, 31),
 			Vector2i(13, 31), Vector2i(13, 27)]:  # where the demo's autopilot puts its ring

@@ -131,7 +131,8 @@ def _ring_box(b, name, cx, cy, r0, r1, a0, a1, z0, z1, part, tint, stage, solid=
 
 def exedra(b, rng):
     """West of the path: a curved bench of stone round the north half of a circle, open to the south (to the
-    camera), a marble seat on it and a back with a marble coping; lion's feet of stone at its two ends."""
+    camera), a marble seat on it and a back with a marble coping; marble scrolls as arms at its two ends, a pier on
+    each end of the back."""
     cx, cy = EXEDRA
     r0, r1, r2 = EX_R
     n = 14 if b.detail else 6
@@ -148,6 +149,12 @@ def exedra(b, rng):
             ex = cx + s * (r0 + r1) / 2
             b.tube_path(_T([(ex, cy - 0.02, 0.42), (ex, cy + 0.03, 0.52), (ex, cy + 0.06, 0.48), (ex, cy + 0.05, 0.42)]),
                         t(0.05), "marble", sides=8, stage=0.36, caps=True)
+    # The back's two free ends (R-022): blue-grey piers under a marble cornice and a gilt palmette, 0.1 m past the
+    # back's faces (over the seat's end inside), 0.3 m over its coping; their south face on the bench's line.
+    for k, s in enumerate((-1, 1)):
+        a, c = cx + s * (r1 - 0.1), cx + s * (r2 + 0.1)
+        D.wall_end(b, min(a, c), cy - 0.32, abs(c - a), 0.32, 0.0, 0.94 + 0.3, finial="palmette",
+                   name="exedra end %d" % (k + 1), part="stone_cool", cap="marble", stage=0.37, tint=0.5)
 
 
 @makes("plant")

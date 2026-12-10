@@ -27,6 +27,7 @@ struct PlaceBuilding {
     std::int32_t x = 0;
     std::int32_t y = 0;
     std::uint8_t rotation = 0;  // see place_building in city.h
+    std::string god;  // a shrine's god (P:28, R-024; since v53); "" for every other building
 };
 
 struct PlaceRoad {

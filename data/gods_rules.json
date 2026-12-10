@@ -63,5 +63,114 @@
  "aphrodite_settlers_percent": 100,
  "aphrodite_src": "[ZAŁOŻENIE L-112] Z:122: więcej mieszkańców we wszystkich domach; domy zapełnione do pojemności",
  "hera_stall_units": 400,
- "hera_src": "[ZAŁOŻENIE L-112] P:20: Hera uzupełnia stoiska z obsadą; 4 ładunki towaru na stoisko"
+ "hera_src": "[ZAŁOŻENIE L-112] P:20: Hera uzupełnia stoiska z obsadą; 4 ładunki towaru na stoisko",
+ "sanctuary_special_tiles": {
+  "sanctuary_dionysus": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    9,
+    1
+   ],
+   [
+    9,
+    2
+   ]
+  ],
+  "sanctuary_hephaestus": [
+   [
+    0,
+    6
+   ],
+   [
+    0,
+    7
+   ],
+   [
+    12,
+    6
+   ],
+   [
+    12,
+    7
+   ]
+  ],
+  "sanctuary_athena": [
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    14,
+    11
+   ],
+   [
+    15,
+    11
+   ]
+  ],
+  "sanctuary_hades": [
+   [
+    0,
+    13
+   ],
+   [
+    1,
+    13
+   ],
+   [
+    19,
+    13
+   ],
+   [
+    20,
+    13
+   ]
+  ],
+  "sanctuary_hera": [
+   [
+    0,
+    10
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    19,
+    10
+   ],
+   [
+    19,
+    11
+   ],
+   [
+    18,
+    11
+   ],
+   [
+    17,
+    11
+   ]
+  ]
+ },
+ "sanctuary_special_tiles_src": "Właściciel 2026-12-05: winorośl Dionizosa, oliwki Ateny, pomarańcze Hery, srebro Hadesa i miedź Hefajstosa rosną i leżą wewnątrz sanktuarium (wzorzec S-008 sanctuaries/*.txt i esanctuary.cpp: pola specjalne w planie, w budowie zajęte, po ukończeniu złoże albo roślina). Liczby z gods.json benefits i blessings (4 rośliny gaju, 2 gaje Hery, 4 pola złoża); S-008 ma ich więcej (8 srebra, 16 oliwek, 8 winorośli, 18 pomarańczy). Położenie [ZAŁOŻENIE, L-131]: x wzdłuż szerokości działki, y w głąb, front to ostatni wiersz; każde pole na brzegu działki, żeby zbieracz i górnik podeszli z zewnątrz; plan dopasowany do modeli (STYL-BUDOWLI rozdz. 78)."
 }

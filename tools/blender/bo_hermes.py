@@ -510,11 +510,12 @@ def wing(b, fr, root, out, up, length, part="bronze", n=6, tint=0.4):
                 part, tint * 0.85, curve=0.04)
 
 
-def hermes(b, x, y, z, s=0.85, yaw=0.3, unfinished=False):
+def hermes(b, x, y, z, s=0.85, yaw=0.3, unfinished=False, bulk=1.0):
     """The statue: the round plinth, the wind's head, the figure, its cap, its wings, the caduceus. (x, y, z) the
     plinth's foot (plot metres); returns the statue's height over z. `unfinished` (owner 2026-12-01: "bez głowy i
     prawej ręki, dopiero w trakcie powstawania"): the head and the right arm not yet joined, their sockets cut flat
-    with a rim where they will be fitted."""
+    with a rim where they will be fitted. `bulk` (far view only): the tubes that much thicker and, over 1, the wind's
+    head as a lump under the foot, for a small statue whose far view stands alone (bo_shrine)."""
     UNFINISHED["on"] = unfinished
     PL = 0.09  # the plinth's height (m, not scaled)
     b.lathe(t(x), t(y), t(z), [(t(0.34 * s), 0), (t(0.345 * s), t(0.015)), (t(0.33 * s), t(0.03)), (t(0.325 * s), t(0.065)),
@@ -532,12 +533,14 @@ def hermes(b, x, y, z, s=0.85, yaw=0.3, unfinished=False):
                           ((j["shL"], j["elbowL"], j["wristL"]), (0.05, 0.04, 0.03))):
             if unfinished and chain[0] is j["shR"]:
                 continue
-            CO.limb(b, [T(p) for p in chain], [r * s for r in rr], "bronze", tint=0.35, fine=False)
+            CO.limb(b, [T(p) for p in chain], [r * s * bulk for r in rr], "bronze", tint=0.35, fine=False)
         if not unfinished:
             CO.limb(b, [fr(j["head"]), fr(_add(j["head"], (0.0, 0.0, 0.08)))], [0.1 * s, 0.09 * s], "bronze", tint=0.35,
                     fine=False)
         CO.limb(b, [fr((-0.27, 0.13, 0.94)), fr((-0.33, 0.1, 1.78))], [0.015 * s, 0.015 * s], "bronze", tint=0.3, fine=False)
-        CO.limb(b, [(x, y, z + PL), fr(j["toeL"])], [0.1 * s, 0.05 * s], "bronze", tint=0.3, fine=False)
+        CO.limb(b, [(x, y, z + PL), fr(j["toeL"])], [0.1 * s * bulk, 0.05 * s * bulk], "bronze", tint=0.3, fine=False)
+        if bulk > 1.0:  # the wind's head under the foot
+            CO.limb(b, [fr((-0.05, -0.075, -0.15)), fr((-0.05, 0.05, -0.05))], [0.22 * s, 0.18 * s], "bronze", tint=0.3, fine=False)
         return PL + (0.2 + 2.13) * s
     c = Clay(fr)
     body(c)

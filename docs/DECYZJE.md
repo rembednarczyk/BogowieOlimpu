@@ -4,6 +4,19 @@ Pamięć projektu między sesjami. Nowe wpisy na górze sekcji. Nieaktualne ozna
 
 ## Produkt i zakres
 
+### 2026-12-10: Kaplica Atlantydy tylko dla boga posiadanego sanktuarium
+- Decyzja: kaplicę każdego rozmiaru gracz stawia dla boga wybranego spośród bogów, których sanktuarium ma miasto (R-024). Przy stawianiu przycisk boga obok „Obróć” przełącza bogów; bez sanktuarium potwierdzenie jest wyłączone, a podpowiedź mówi dlaczego.
+- Powód: odpowiedź na pytanie 28: „Pytanie 28: kaplice można wybrać i postawić tylko dla bogów z posiadanych świątyń”.
+- Wdrożone: bóg w komendzie `PlaceBuilding` (zapis v53, złoty hash zmieniony ręcznie), bóg w `Building.monument` (zapisywany od v52), kontrola w `apply_place`, gdext, `build_ui.gd`, testy rdzenia i interfejsu; `data_gods.h` wydzielony z `data.h` (limit 500 linii).
+- Założenia: sanktuarium w budowie się liczy; kaplica zostaje po utracie sanktuarium. Do potwierdzenia przez właściciela.
+- Niesprawdzone: zrzut w grze.
+
+### 2026-12-10: Posąg kaplicy według boga
+- Decyzja: posąg na kaplicy pokazuje wybranego boga. Kaplica i bóg to dwa modele w jednym miejscu; bóg to kolos jego sanktuarium w skali kaplicy (STYL-BUDOWLI rozdz. 79 pkt 5).
+- Powód: odpowiedź właściciela „Tak zrób tak” na rekomendację z raportu o R-024.
+- Odrzucone: pełny model kaplicy na każdego boga (14 × 3 modele po 9-30 MB, kilkaset MB); osobne posągi rzeźbione od nowa (dwa wyglądy tego samego boga w grze).
+- Wdrożone: `bo_shrine.statue_model`, `models.py`, gdext `dedication`, `boot.gd` `_put_statue`, test w `test_ui.gd`.
+
 ### 2026-11-27: Modele budynków: stylizowany realizm, potem tekstury CC0; animacje z Mixamo; wiek i stan budynku
 - Decyzja: modele budujemy skryptami Blendera w stylizowanym realizmie (proporcje z architektury greckiej, kolor według części), tekstury CC0 jako drugi krok; tylko licencje z R-017; animacje postaci z Mixamo od właściciela w etapie 2, spis czynności z kodu eZeus i instrukcji; każdy budynek ma parametry wieku, budowy, uszkodzenia, pożaru i pracy (`ASSETY.md`), część budynków ruchome elementy (obserwatorium).
 - Powód: odpowiedzi właściciela „1a i później b, 2 tak CC0, 3 tak” i uwagi o animacjach Mixamo, budowlach interaktywnych i parametryzacji wieku i stanu. Assety oryginału nie są w repozytorium i nie powstaną z nich przeróbki (R-002).
@@ -824,6 +837,30 @@ Właściciel: „Ok następny budynek”. Z budynków bez modelu zostały sanktu
 
 Właściciel: „Lecimy dalej”. Drugie sanktuarium według wielkości, Schronienie Hermesa (12 × 6), z tego samego zestawu (`bo_sanctuary.py`, świątynia przesunięta parametrem `dx`). Kolos to istniejący latający Hermes (`bo_hermes.py`) w skali 1,8. Rusztowanie sanktuariów stoi tylko wokół świątyni (nowy parametr `area` w `Builder.scaffold`), bo na całej działce 20 × 12 m wyglądało jak płot (rekomendacja z raportu Gaju Dionizosa). STYL-BUDOWLI rozdz. 78 pkt 8-9.
 
+### 2026-12-05: Gaje i złoża bogów wewnątrz sanktuarium (R-021)
+
+Właściciel: „Odnośnie mojego wcześniejszego pytania o surowce na terenie świątyń - Zaimplementuj/zaplanuj” (Hades: srebro, Hefajstos: 4 złoża miedzi, Atena: gaj oliwny, Dionizos: 4 winorośle, Hera: 2 kępy pomarańczy przed frontem). Wzorzec S-008: plan sanktuarium ma pola specjalne, w budowie zajęte, po ukończeniu złoże albo roślina. Rdzeń: plan pól w `data/gods_rules.json` `sanctuary_special_tiles` (liczby jak dotąd: 4 rośliny gaju, Hera 2 × 4, 4 pola złoża); pole złoża wychodzi z sanktuarium jako goła skała, roślina jest budynkiem z `parent` = sanktuarium; obrót jak model w grze (ćwierć obrotu przy nieparzystym obrocie). Bez zmiany formatu zapisu (`parent` już zapisywany). Modele Dionizosa i Hefajstosa mają te pola bez posadzki; Atena, Hades i Hera dostaną je przy budowie modeli (STYL-BUDOWLI rozdz. 78 pkt 14). Dema po zmianie: w greckim kraken z roku 6 niszczył chatę, z której wychodził przestępca, więc zachodnia biedna uliczka powstaje w dniu 1000, a we wschodniej stoi urząd utrzymania z wejściem od uliczki (chata nie płonie, strażnik nie wchodzi); w demie Atlantydy modlitwa do Atlasa przesunięta na dzień 540 (wcześniej materiały cytadeli były już na placu i dar nie miał miejsca).
+
+### 2026-12-06: Święta oliwka, brama i murki z zakończeniem (R-022)
+
+Właściciel: „Popraw świętą oliwkę na bardziej szczegółową. Dodaj ozdobną bramkę do świętej oliwki. Z tego suchości reguła do gry: niech żaden murek nie kończy się ostro, tylko pięknym zdobieniem” (odczytane jako „zrób z tego regułę”). Oliwka: korzenie, trzy skręcone pnie z guzami, konary z gałązkami, 40 kęp z prześwitami, owoce, wstęgi pielgrzymów, marmurowy krąg. Brama: dwa filary, belka z meandrem, fronton z złotym wieńcem oliwnym, złocone palmety, otwarta krata z brązu. Reguła R-022 z funkcją `bo_detail.wall_end`; od razu na murach Aresa (palmety), Artemidy (szyszki) i Apollina (urny). Murki w modelach sprzed reguły: lista w BACKLOG. STYL-BUDOWLI rozdz. 3 pkt 13c, rozdz. 78 pkt 11, 13, 15, 16.
+
+### 2026-12-06: Sanktuarium Ateny
+
+Właściciel: „Oki robimy Atenę” (rekomendacja: Atena, 16 × 12, przed Atlasem 14 × 14, bo sprawdza pola specjalne gaju na modelu). Układ Artemidy z `dy` = 6 m (działka o 4 m głębsza). Przednie narożniki (4 pola gaju oliwnego, R-021) bez posadzki i bez rekwizytów, cyprysy przeniesione do tylnych narożników. Osiem rzeźb z danych (Z:120): sześć kariatyd portyku od zachodu i dwie brązowe sowy na kolumnach przy stopniach. Od wschodu święta oliwka w ogrodzeniu, obok gaju bogini (rośliny gaju rysuje gra). Kolos w hełmie z włócznią i tarczą z Gorgoną. STYL-BUDOWLI rozdz. 78 pkt 16.
+
+### 2026-12-06: Sanktuarium Apollina
+
+Właściciel: „Ok następna świątynia”. Następne według wielkości po Artemidzie: Apollo (16 × 10), w układzie Artemidy (`dx` = 6, `dy` = 4). Atrybuty z wiedzy powszechnej, bez nazw z gry referencyjnej: wyrocznia z omfalosem i trójnogiem wśród laurów od zachodu, święte źródło z basenem od wschodu, sześć Muz jako rzeźby (6 z danych, Z:120), kolos z kitarą. Pól specjalnych Apollo nie ma (R-021). Laury w widoku z daleka mają te same kępy co z bliska (rzadsza siatka): jedna bryła korony nie mieściła się w limicie `check_lod_fit`. STYL-BUDOWLI rozdz. 78 pkt 15.
+
+### 2026-12-05: Sanktuarium Artemidy
+
+Właściciel: „Zgodnie z rekomendacją” (rekomendacja: Artemida, 16 × 10, z gajem, łukiem i kołczanem). Gaj cyprysów od zachodu, mur z trofeami myśliwych od wschodu, pochodnie przy ołtarzu, sześć łowczyń jako rzeźby (6 z danych). Łania przy posągu odłożona: brak modelu całego jelenia, sylwetka z generatora bydła byłaby krową. STYL-BUDOWLI rozdz. 78 pkt 13.
+
+### 2026-12-05: Sanktuarium Hefajstosa; PR gałęzi roboczej
+
+Właściciel: „PR i merge. Kolejny budynek”. PR z modelami od mur do Aresa; Hefajstos (13 × 8, drugi z pary) w układzie Aresa: kuźnia w portyku od zachodu, trzy złocone trójnogi od wschodu, sześć złotych służebnic jako rzeźby (6 z danych), ogień na ołtarzu. STYL-BUDOWLI rozdz. 78 pkt 12.
+
 ### 2026-12-05: Sanktuarium Aresa
 
 Właściciel: „Ok kolejny budynek”. Następne według wielkości: Ares i Hefajstos (oba 13 × 8); najpierw Ares. Działka głębsza (16 m), więc zestaw dostał parametr `dy` (przesunięcie na południe); dawne sanktuaria bez zmian. Zaprzęg z brązu powstał z koni i rydwanu ranczo; rydwan odlany w brązie zmianą materiału po zbudowaniu (`_cast`), dyszel biegnie między końmi; jarzma na kłębach nie ma (wymagałoby osobnej uprzęży). STYL-BUDOWLI rozdz. 78 pkt 11.
@@ -835,3 +872,35 @@ Właściciel: „Hermy zostają jak są, robimy Afrodytę”. Trzecie sanktuariu
 ### 2026-12-05: Katalog budynków w częściach
 
 Właściciel: „przebuduj plik podgląd budynków” (wybór: jeden katalog z menu wszystkich budynków po kategoriach), potem: „Co do katalogu - dodaj kolejny jeśli poprzedni już się wypełnił”. Katalog to artefakt: każdy budynek w jednym wariancie (dom zwykły osobno na każdy poziom), z bliska, z daleka, ruina z upadkiem, suwaki stanu jak w grze. Część 1: https://claude.ai/artifact/Dj98S7LG2LBrrg1nTsBMG2, 105 budynków, 402 pliki, 233 MB. Jedna wersja artefaktu mieści 256 MB i 511 plików. Generator `tools/catalog/build_catalog.py` dokłada nowe budynki do ostatniej części do 240 MB i 500 plików, potem zakłada następną; części linkują do siebie (`tools/catalog/parts.json`, BUILD.md). Starsze przeglądarki warsztatów zostają bez zmian.
+
+### 2026-12-06: R-022 w zagrodzie, mównicy i hipodromie
+
+Właściciel: „Tak robimy zakończenia teraz”. Zagroda bydła: tynkowane filary pod kamienną nakrywą z donicą ziół przy bramie zagrody (murek skrócony o 6 cm, żeby filar nie wszedł w słupy bramy), przy przejściu dziedzińca i na północnych końcach murków dziedzińca (zachodni krótszy, 0,28 m, przez słup wiaty). Mównica: balustrada skrócona do x 0,9-3,1 m, na końcach marmurowe filary ze złoconą palmetą, lico tylne równo z krawędzią bemy. Hipodrom: słupki u stóp schodów kładki od ulicy zastąpione filarami, które zamykają mur tylny (turkusowy gzyms, szyszka z orichalku); balustrada schodów kończy się w filarze, niebieski pas muru tylnego kończy się przed filarem. `D.wall_end` ma nowe parametry `cap`, `metal` i zwieńczenie `"pot"`. STYL-BUDOWLI rozdz. 3 pkt 13c.
+
+### 2026-12-06: Przegląd R-022 we wszystkich modelach i sanktuarium Atlasa
+
+Właściciel: „Przejrzyj pozostałe modele”, potem „W międzyczasie rób następną świątynię”. Przegląd w czterech grupach (rendery z czterech stron, zbliżenia, kod): wolne końce murków miały lepianka (poziom 3, cztery filary z donicą), zamożne gospodarstwa (filar z donicą przy domu), spichlerz (cztery filary z urną przy bramach), lecznica (filary z donicą przy bramie zamiast słupków i na końcach murków bocznych), kolegium (końce oparcia eksedry, palmeta), eksedra pomnika pamiątkowego (palmeta; oparcie cieńsze, by cokół filara zmieścił się na platformie), przeprawa kamienna (urna) i most Atlantydy (szyszka z orichalku; bryła kolizji mostu podzielona przy końcach). Bez wolnych końców: pozostałe mieszkania, domy elity, agory, stoiska, gospodarstwa i warsztaty, budynki miejskie, ozdoby, sanktuaria Dionizosa, Hermesa, Afrodyty i Hefajstosa. Mur obronny bez zmian (to mur, nie murek; blanki obiegają koniec). Płoty, plecionki i żywopłoty nie podlegają regule. Sanktuarium Atlasa (14 × 14): kolos dźwigający kulę nieba, ogród Hesperyd z czterema Hesperydami (4 rzeźby z `data/gods.json`), wotywny stos kamieniarzy, dwa portyki; STYL-BUDOWLI rozdz. 78 pkt 17.
+
+### 2026-12-06: R-022, decyzje do przeglądu
+
+Właściciel: „Decyzje: 1.ok ; 2.ok”. 1: mur obronny (`wall_end_*`, `wall_post_*`) zostaje bez filara, reguła R-022 dotyczy murków. 2: na murku podwórza lepianki zostają cztery filary, także na końcach 0,25 m od brzegu działki (to wolne końce).
+
+### 2026-12-06: Ogród Demeter
+
+Właściciel: „Robimy Demeter i dodajemy atlasa”. Ogród Demeter (18 × 12, następny według wielkości): kolos z pochodnią i kłosami, 10 dziewcząt z koszami pierwocin wzdłuż drogi (10 rzeźb z `data/gods.json`), święte pole pszenicy od zachodu, klepisko z kopcem ziarna od wschodu, dwa portyki; STYL-BUDOWLI rozdz. 78 pkt 18. Sanktuaria Atlasa i Demeter dodane do tomu 2 katalogu modeli.
+
+### 2026-12-06: Sanktuarium Hery
+
+Właściciel: „Ok robimy według rekomendacji” (następne według wielkości: Hera, 20 × 12). Sześć rzeźb z `data/gods.json` to malowane marmurowe pawie wzdłuż drogi do kolosa. Od zachodu krosno peplosu, od wschodu zagroda świętych krów (Hera uświęca zagrody bydła, `data/buildings.json`). Przednie narożniki wolne na dwa gaje pomarańczy według planu pól specjalnych (STYL-BUDOWLI rozdz. 78 pkt 14). Przy okazji B-044 (ziemia za murkiem przykryta płytami posadzki) naprawiony także u Atlasa i Ateny. STYL-BUDOWLI rozdz. 78 pkt 19.
+
+Właściciel: „Zacznij od Hadesa: te trzy ostatnie zrób z rozmachem, wielopoziomowe”. Sanktuarium Hadesa ma trzy poziomy: dziedziniec z kolosem Hadesa i Cerberem, Styksem z łodzią i grotą oraz rogiem obfitości; środkowy taras 2 m z ołtarzem, portykami, łąką asfodeli i granatowcami Persefony; górny taras 4 m ze świątynią. Tarasy i schody to nowe funkcje (`_terrace`, `_stair`); świątynię, ołtarz i portyki na tarasie buduje ten sam kod co w innych sanktuariach z podmienionymi stałymi (`_level`), rusztowania stają na podłodze tarasu (`scaffold(base=...)`). Cztery rzeźby to postacie z pochodniami z czarnego marmuru przy schodach. Przednie narożniki wolne na srebro. Posejdon i Zeus według tego samego wzorca. STYL-BUDOWLI rozdz. 78 pkt 20.
+
+Właściciel po pierwszej wersji Hadesa: „popraw łódź, możesz użyć jako wzoru naszej łodzi rybackiej, oczywiście całej czarnej”, „czym jest to białe??”, „popraw róg obfitości”, „co to za kwiaty na piętrze?”. Łódź przewoźnika ma kadłub łodzi rybackiej (`bo_fishery.hull`) w czarnych smołowanych deskach. Biały opar z groty zastąpiony bramą z prętów z brązu (brama Hadesa). Róg obfitości przebudowany: leży na boku, wylot na podeście pełen srebra, ciało zawija się w górę do czubka, wstęgi z orichalku, skarb wysypuje się jęzorem. Kwiaty na środkowym tarasie: asfodele i narcyzy, bez zmian. STYL-BUDOWLI rozdz. 78 pkt 20.
+
+Właściciel: „Ok, następny budynek”. Sanktuarium Posejdona według wzorca Hadesa (trzy poziomy, te same funkcje tarasów, schodów i `_level`), z wodą spływającą po poziomach: delfin z brązu tryska do kanału na środkowym tarasie, kanał przelewa się taflą do wielkiego basenu z kolosem na skale. Dwanaście rzeźb z `data/gods.json` to osiem skaczących delfinów z brązu w basenie i cztery konie z brązu przy schodach (Posejdon uświęca stadniny). Nowe funkcje: `_rect_pool`, `_curtain` (przelew jako jedna tafla), `_stone_pine`. STYL-BUDOWLI rozdz. 78 pkt 21.
+
+Właściciel: „Tak” (na propozycję czterech poziomów dla Zeusa). Sanktuarium Zeusa ma dziedziniec i trzy tarasy po 1,5 m (te same funkcje co Hades i Posejdon) z jedną osią schodów na szczyt, gdzie stoi największa świątynia sanktuariów. Kolos to Zeus na tronie z kości słoniowej i złota z Nike na dłoni i berłem z orłem (nowa funkcja postaci siedzącej `_enthroned`). Dwadzieścia dwie rzeźby z `data/gods.json`: 4 orły na kolumnach, 4 Nike na kolumnach i 14 posągów Zeusa z brązu z piorunem. Wyrocznię (korzyść Zeusa w grze) pokazuje dąb otoczony sześcioma trójnogami. STYL-BUDOWLI rozdz. 78 pkt 22.
+
+Właściciel: „Tak” (Cytadela Posejdona jako ostatnie sanktuarium). Cytadela jest atlantydzka, więc dostała inny układ niż greckie: koncentryczne pierścienie lądu i wody wokół wyspy (wzór z opowieści Platona, wiedza powszechna), mury z trzech kamieni pod brązem i orichalkiem, okrągła świątynia pod kopułą, kolos w rydwanie-muszli ze skrzydlatymi końmi. Dwie rzeźby z `data/gods.json` to Nereidy z delfinami. Nowe funkcje: `_round_wall`, `_ring_paving`, `_water_ring`, `_temple_dome`, `sea_chariot`. STYL-BUDOWLI rozdz. 78 pkt 23.
+
+Właściciel: „Robimy przegląd sanktuariów. Zdecydowanie mają się wyróżniać na tle miasta”, potem wybór trzech środków (wysokość, kolor dachów, mur i brama) i próby na Hermesie, a po próbie „Tak” na przeniesienie na resztę. Zestawienie z kamery gry pokazało, że wśród domów poziomu 5-7 sanktuaria giną. Wszystkie 14 greckich dostały świątynię z kalenicą ok. 10,6 m (tarasowe już ją miały), posąg boga na filarze, dachówkę portyków i bramy w kolorze boga zamiast terakoty oraz mur temenosu z bramą od frontu (R-023, STYL-BUDOWLI rozdz. 78 pkt 25). Cytadela zostaje bez zmian.

@@ -22,7 +22,9 @@ inline constexpr std::uint32_t kSaveMagic = 0x564F5342;  // "BSOV" little-endian
 // v14: trade partners, trade buildings and orders. v15: immigrants on the way (house reservations).
 // v50: each trade partner's place on the world map and history of interactions (L-135, Z:171).
 // v51: the day each building was placed (presentation: its age, O-005).
-inline constexpr std::uint32_t kSaveFormatVersion = 52;
+// v52: what each commemorative monument was earned for. v53: a shrine's god in the PlaceBuilding command
+// (P:28, R-024; the building keeps it in its `monument`, already saved since v52).
+inline constexpr std::uint32_t kSaveFormatVersion = 53;
 
 class ByteWriter {
 public:

@@ -206,3 +206,40 @@ Reguły destylujemy ze źródeł (`09-ZRODLA.md`) i z decyzji autora. Reguła "o
 - Wpływ na: `tools/blender/bo_loop.py`, `bo_asset.py` (`loop`, `loop_anim`), `models.py`, `game/shaders/building.gdshader`, `game/scenes/boot.gd`.
 - Historia: 2026-11-28 utworzona
 
+### R-021 [ROZGRYWKA] Gaje i złoża bogów wewnątrz sanktuarium
+- Status: obowiązuje
+- Źródło: decyzja właściciela 2026-12-05 („Bramy Hadesa – wewnątrz sanktuarium znajdują się skały ze srebrem […] Kuźnia Hefajstosa – w obrębie świątyni umieszczone są 4 złoża rudy miedzi […] Gaj Ateny – na terenie świątyni rośnie mały gaj drzew oliwnych […] Gaj Dionizosa – wewnątrz kompleksu znajdują się 4 krzewy winorośli […] Sad Hery – przed frontem w obrębie sanktuarium wyrastają 2 kępy drzew pomarańczowych”); wzorzec S-008 (`sanctuaries/*.txt`, `esanctuary.cpp`: pola specjalne w planie sanktuarium).
+- Treść: Winorośl Dionizosa, oliwki Ateny, pomarańcze Hery, srebro Hadesa i miedź Hefajstosa leżą na polach specjalnych wewnątrz działki sanktuarium, na jej brzegu. W budowie pola należą do sanktuarium; po ukończeniu wychodzą z niego: pole złoża zostaje gołą skałą rudy, na polu gaju rośnie roślina, budynek należący do sanktuarium (`parent`), zbierana przez chatę zbieraczy jak każda inna. Rozbiórka rośliny burzy całe sanktuarium; rozbiórka sanktuarium zabiera jego rośliny, złoże zostaje. Łąka Demeter zostaje wokół sanktuarium.
+- Uzasadnienie: zgodność z grą referencyjną (R-001); dar boga jest częścią jego świątyni.
+- Kontrola: `core/tests/test_blessings.cpp` („The groves and the ore lie inside the sanctuary”, „A turned sanctuary turns its special tiles”).
+- Wpływ na: `data/gods_rules.json` `sanctuary_special_tiles`, `core/src/blessings.cpp`, `core/src/city.cpp` (rozbiórka), `tools/blender/bo_sanctuary.py` (`SPECIAL`, posadzka bez tych pól), `docs/STYL-BUDOWLI.md` rozdz. 78.
+- Historia: 2026-12-05 utworzona
+
+### R-022 [OPRAWA] Murek nie kończy się ostro
+- Status: obowiązuje
+- Źródło: decyzja właściciela 2026-12-06 („Z tego suchości reguła do gry: niech żaden murek nie kończy się ostro, tylko pięknym zdobieniem”, odczytane jako „zrób z tego regułę”, przy bramie świętej oliwki Ateny).
+- Treść: Każdy wolnostojący murek (ogrodzenie, mur z wotami, mur źródła, parapet, murek zagrody) kończy każdy wolny koniec zdobieniem: filarem z cokołem, gzymsem i rozetą, zwieńczonym palmetą, szyszką albo urną; przy przejściu filary niosą belkę bramy albo stoją po obu stronach z własnym zwieńczeniem. Koniec murka schodzący do ściany budynku, do wieży albo do drugiego murka (narożnik) nie jest wolny. Mury obronne z wieżami i blankami (rozdz. 69) mają własne zakończenia.
+- Uzasadnienie: ostro ucięty koniec ciosów wygląda na niedokończony; zakończenie zdobieniem to wzór greckich ogrodzeń, bram i ant.
+- Przewodnik: `docs/STYL-BUDOWLI.md` rozdz. 3 pkt 13c; funkcja `bo_detail.wall_end` (filar ze zwieńczeniem `palmette`, `pine`, `urn` albo bez, gdy niesie belkę), `bo_detail.palmette_plate`; w sanktuariach `bo_sanctuary._wall_ends`.
+- Kontrola: przegląd oczami (lista z rozdz. 3), modele sprzed reguły w `docs/BACKLOG.md`.
+- Wpływ na: `tools/blender/bo_detail.py`, `bo_sanctuary.py`, modele z murkami (`bo_corral.py`, `bo_podium.py` i inne z listy w BACKLOG).
+- Historia: 2026-12-06 utworzona
+
+### R-023 [OPRAWA] Sanktuarium wyróżnia się na tle miasta
+- Status: obowiązuje
+- Źródło: decyzja właściciela 2026-12-10 („Robimy przegląd sanktuariów. Zdecydowanie mają się wyróżniać na tle miasta”; wybór trzech środków: wysokość, kolor dachów, mur i brama; próba na Hermesie przyjęta: „Tak”).
+- Treść: (1) Kalenica świątyni sanktuarium leży co najmniej 10,5 m nad gruntem, ok. 1,4 raza dom poziomu 7 (7,4 m): w sanktuariach na płaskiej działce świątynia na krepidomie z czterech stopni po 0,4 m, ściany 7,4 m (`LOFTY`); w sanktuariach tarasowych wysokość daje taras. Posąg boga przy wejściu stoi na filarze (cokół 4,6 m, Hermes 5,2 m) i sięga ponad dachy domów. (2) W sanktuarium nie ma terakoty, dachówki domów: świątynia złota, portyki, kuźnia, brama w dachówce boga; mur ma pas w kolorze boga (`STYLE`). (3) Działkę otacza mur temenosu 2,0 m (ciosy, pas w kolorze boga, marmurowy gzyms, biały meander na licach od kamery) z bramą (propylonem) od frontu: dwa filary, dwie kolumny doryckie, belka, dach dwuspadowy w dachówce boga; filary kończą mur (R-022).
+- Uzasadnienie: zestawienie 15 sanktuariów w dwóch pierścieniach domów poziomu 5-7 z kamery gry: świątynie miały 4-6 m, portyki tę samą terakotę co domy, obrys zasłaniały domy; wyróżniała się tylko cytadela.
+- Przewodnik: `docs/STYL-BUDOWLI.md` rozdz. 78 pkt 25; `bo_sanctuary.LOFTY`, `STYLE`, `temenos`, `_propylon`.
+- Kontrola: przegląd oczami wśród domów (zestawienie z kamery gry), wysokość z pomiaru modelu.
+- Wpływ na: `tools/blender/bo_sanctuary.py`, `models.py`, modele 14 sanktuariów greckich; Cytadela Posejdona bez zmian (pierścienie wody i kopuła już ją wyróżniają).
+- Historia: 2026-12-10 utworzona
+
+### R-024 [ROZGRYWKA] Kaplica tylko dla boga z sanktuarium w mieście
+- Status: obowiązuje
+- Źródło: decyzja właściciela 2026-12-10 („Pytanie 28: kaplice można wybrać i postawić tylko dla bogów z posiadanych świątyń”), odpowiedź na pytanie 28; instrukcja P:28 („Shrine” dla konkretnego boga).
+- Treść: Każdą z trzech kaplic Atlantydy (mała, kaplica, wielka) gracz stawia dla jednego boga, wybranego spośród bogów, których sanktuarium stoi w mieście. Bez sanktuarium kaplicy postawić nie można. Bóg zostaje zapisany w budynku na stałe. Sanktuarium w budowie już się liczy; utrata sanktuarium po postawieniu kaplicy jej nie usuwa (właściciel 2026-12-10: „Tak, jest w porządku”).
+- Uzasadnienie: zgodność z grą referencyjną (R-001), kaplica czci boga, którego miasto już ma.
+- Kontrola: `core/tests/test_atlantis.cpp` („shrines: only for a god whose sanctuary the city has”), `game/tests/test_ui.gd` (przycisk boga).
+- Wpływ na: `data/buildings.json` (`for_god`), komenda `PlaceBuilding` (`god`, zapis v53), `core/src/sanctuary.cpp` `shrine_gods`, `core/src/simulation_world.cpp` `apply_place`, `Building.monument` (bóg kaplicy), gdext `get_shrine_gods`, `is_for_god`, `game/scenes/ui/build_ui.gd` (przycisk boga), posąg boga na kaplicy (`bo_shrine.statue_model`, 42 modele `shrine_<rozmiar>_statue_<bóg>`, `boot.gd` `_put_statue`, gdext `dedication`), `docs/STYL-BUDOWLI.md` rozdz. 79.
+- Historia: 2026-12-10 utworzona

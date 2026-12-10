@@ -80,18 +80,21 @@ def hall(b, rng, room):
 
 
 def yard_wall(b, rng):
-    """A low wall of dressed stone round the yard (1 m, both faces), two pillars at the gate."""
+    """A low wall of dressed stone round the yard (1 m, both faces), a pier on each free end (R-022)."""
     h = 1.0
-    runs = ((0.15, YARD, 7.85 - YARD, "y"), (7.6, YARD, 7.85 - YARD, "y"), (0.4, 7.6, GATE[0] - 0.4 - 0.2, "x"),
-            (GATE[1] + 0.2, 7.6, 7.6 - GATE[1] - 0.2, "x"))
+    runs = ((0.15, YARD, 7.85 - YARD, "y"), (7.6, YARD, 7.85 - YARD, "y"), (0.4, 7.6, GATE[0] - 0.4 - 0.25, "x"),
+            (GATE[1] + 0.25, 7.6, 7.6 - GATE[1] - 0.25, "x"))
     for x0, y0, length, axis in runs:
         D.brick_wall(b, D.Wall(x0, y0, length, axis, 0.0, h, 0.25), rng, part="stone", block=(0.5, 0.25),
                      stage=(0.05, 0.35), both=True, group="yard")
-    for gx in (GATE[0] - 0.2, GATE[1]):  # the gate's pillars, a pot on each
-        b.solid("gate pillar", t(gx - 0.03), t(7.52), 0, t(gx + 0.23), t(7.93), t(1.36), block="yard")
-        b.cbox(t(gx), t(7.55), 0, t(0.2), t(0.35), t(1.3), t(0.02), "stone_cool", stage=0.3, tint=0.5)
-        b.cbox(t(gx - 0.03), t(7.52), t(1.3), t(0.26), t(0.41), t(0.06), t(0.012), "stone", stage=0.31)
-        D.potted_plant(b, gx + 0.1, 7.725, scale=0.38, rng=rng, z=1.36, name="gate plant %d" % int(gx * 10))
+    # Its free ends (R-022): the gate's piers and the side walls' ends at the portico's front, blue-grey piers
+    # under a stone coping and a pot with a healing herb, 0.1 m past both faces, 0.3 m over the wall.
+    for k, gx in enumerate((GATE[0] - 0.3, GATE[1])):
+        D.wall_end(b, gx, 7.5, 0.3, 0.45, 0.0, h + 0.3, finial="pot", name="gate pier %d" % (k + 1), part="stone_cool",
+                   stage=0.3, tint=0.5, cap="stone")
+    for k, wx in enumerate((0.15, 7.6)):
+        D.wall_end(b, wx - 0.1, YARD + 0.04, 0.45, 0.32, 0.0, h + 0.3, finial="pot", name="yard wall end %d" % (k + 1),
+                   part="stone_cool", stage=0.3, tint=0.5, cap="stone")
     # The path from the gate to the portico's steps: slabs 11 cm (R-019).
     b.solid("path", t(GATE[0] + 0.05), t(PORTICO[1] + 0.22), 0, t(GATE[1] - 0.05), t(7.95), t(0.11), block="path")
     g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " path")
