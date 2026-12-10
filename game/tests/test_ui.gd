@@ -917,6 +917,21 @@ func _process(_d: float) -> bool:
 		and shrine_node.get_node("Statue").transform == shrine_node.get_node("Model").transform, "Hera on the shrine's pedestal, in its place")
 	game.building_nodes.erase(999001)
 	shrine_node.queue_free()
+	# The sky pillars (STYL-BUDOWLI ch. 80): a model, its far view and its ruin for each size; placed, the monument
+	# shows its model (its building phase from the loads built in, sanctuary_build), not the layers of bare blocks.
+	var sky_w := {"monument_to_the_sky_small": 5, "monument_to_the_sky_standard": 6, "monument_to_the_sky_grand": 8}
+	for size in sky_w:
+		check(game._model(size) != null and game._model(size + "_lod1") != null and game._model(size + "_ruin") != null
+			and game._model_name(size, 0, 7) == size, "the sky pillar has its model, far view and ruin: " + size)
+	var sky: Dictionary = game.sim.get_buildings()[0].duplicate()
+	sky.merge({"id": 999002, "building_type": "monument_to_the_sky_grand", "width": 8, "height": 8, "levels": 3, "built": 1,
+		"parent": 0}, true)
+	game._add_building(sky)
+	var sky_node: Node3D = game.building_nodes[999002]
+	check(sky_node.has_node("Model") and str(sky_node.get_node("Model").get_meta("piece_model", "")) in ["", "monument_to_the_sky_grand"]
+		and sky_node.get_meta("levels_shown", -1) == -1, "the great sky pillar shows its model, not the layers")
+	game.building_nodes.erase(999002)
+	sky_node.queue_free()
 	check(game._model("sanctuary_hermes") != null and game._model("sanctuary_hermes_lod1") != null
 		and game._model_name("sanctuary_hermes", 0, 7) == "sanctuary_hermes", "Hermes' Refuge has a model")
 	check(game._model("sanctuary_aphrodite") != null and game._model("sanctuary_aphrodite_lod1") != null

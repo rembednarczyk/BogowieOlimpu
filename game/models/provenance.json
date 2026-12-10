@@ -7918,6 +7918,117 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, mennica: mały dom z niebieskoszarego kamienia pod brązową dachówką z portykiem czterech kolumn od strony kamery; pod portykiem kowadło z matrycą i stemplem, młot bije w pętli pracy, kociołek srebra na żarze, stół z krążkami i monetami, gdy mennica ma srebro na bicie; przed portykiem kosze rudy srebra według zapasu; historia: waga: stół z wagą szalkową, odważniki i stos monet do zważenia"
  },
+ "monument_to_the_sky_grand.glb": {
+  "building": "monument_to_the_sky_grand",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wielka kolumna nieba Atlantydy (8 × 8): trzy tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym basen z cokołem i czterema nurkującymi delfinami, kolumna 7,2 m z czterema pierścieniami z orichalku, na niej sfera armilarna z orichalku (południk, równik, zodiak, oś) wokół kuli nieba; na narożach środkowego tarasu cztery małe kolumny z kulami z orichalku w turkusowych pasach; muszle z orichalku, strzyżone spirale w donicach"
+ },
+ "monument_to_the_sky_grand_lod1.glb": {
+  "building": "monument_to_the_sky_grand",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "wielka kolumna nieba Atlantydy (8 × 8): trzy tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym basen z cokołem i czterema nurkującymi delfinami, kolumna 7,2 m z czterema pierścieniami z orichalku, na niej sfera armilarna z orichalku (południk, równik, zodiak, oś) wokół kuli nieba; na narożach środkowego tarasu cztery małe kolumny z kulami z orichalku w turkusowych pasach; muszle z orichalku, strzyżone spirale w donicach"
+ },
+ "monument_to_the_sky_grand_ruin.glb": {
+  "building": "monument_to_the_sky_grand",
+  "ruin": true,
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, wielka kolumna nieba Atlantydy (8 × 8): trzy tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym basen z cokołem i czterema nurkującymi delfinami, kolumna 7,2 m z czterema pierścieniami z orichalku, na niej sfera armilarna z orichalku (południk, równik, zodiak, oś) wokół kuli nieba; na narożach środkowego tarasu cztery małe kolumny z kulami z orichalku w turkusowych pasach; muszle z orichalku, strzyżone spirale w donicach"
+ },
+ "monument_to_the_sky_small.glb": {
+  "building": "monument_to_the_sky_small",
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mała kolumna nieba Atlantydy (5 × 5): dwa tarasy z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędziami z orichalku i pasami fal, schody od południa; na górnym cokół z turkusowego kamienia i marmurowa kolumna 4,6 m z dwoma pierścieniami z orichalku, na niej w czaszy z orichalku błękitna kula nieba ze złoconymi gwiazdami; muszle z orichalku na narożach, strzyżone spirale w turkusowych donicach"
+ },
+ "monument_to_the_sky_small_lod1.glb": {
+  "building": "monument_to_the_sky_small",
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "mała kolumna nieba Atlantydy (5 × 5): dwa tarasy z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędziami z orichalku i pasami fal, schody od południa; na górnym cokół z turkusowego kamienia i marmurowa kolumna 4,6 m z dwoma pierścieniami z orichalku, na niej w czaszy z orichalku błękitna kula nieba ze złoconymi gwiazdami; muszle z orichalku na narożach, strzyżone spirale w turkusowych donicach"
+ },
+ "monument_to_the_sky_small_ruin.glb": {
+  "building": "monument_to_the_sky_small",
+  "ruin": true,
+  "footprint": [
+   5,
+   5
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, mała kolumna nieba Atlantydy (5 × 5): dwa tarasy z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędziami z orichalku i pasami fal, schody od południa; na górnym cokół z turkusowego kamienia i marmurowa kolumna 4,6 m z dwoma pierścieniami z orichalku, na niej w czaszy z orichalku błękitna kula nieba ze złoconymi gwiazdami; muszle z orichalku na narożach, strzyżone spirale w turkusowych donicach"
+ },
+ "monument_to_the_sky_standard.glb": {
+  "building": "monument_to_the_sky_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kolumna nieba Atlantydy (6 × 6): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągły basen z wodą, w nim cokół z czterema brązowymi delfinami nurkującymi do wody i kolumna 5,6 m z trzema pierścieniami z orichalku, na niej kula nieba w czaszy; muszle z orichalku, strzyżone spirale w donicach"
+ },
+ "monument_to_the_sky_standard_lod1.glb": {
+  "building": "monument_to_the_sky_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "kolumna nieba Atlantydy (6 × 6): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągły basen z wodą, w nim cokół z czterema brązowymi delfinami nurkującymi do wody i kolumna 5,6 m z trzema pierścieniami z orichalku, na niej kula nieba w czaszy; muszle z orichalku, strzyżone spirale w donicach"
+ },
+ "monument_to_the_sky_standard_ruin.glb": {
+  "building": "monument_to_the_sky_standard",
+  "ruin": true,
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, kolumna nieba Atlantydy (6 × 6): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągły basen z wodą, w nim cokół z czterema brązowymi delfinami nurkującymi do wody i kolumna 5,6 m z trzema pierścieniami z orichalku, na niej kula nieba w czaszy; muszle z orichalku, strzyżone spirale w donicach"
+ },
  "museum.glb": {
   "building": "museum",
   "footprint": [
