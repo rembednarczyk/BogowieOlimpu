@@ -258,6 +258,8 @@ def peripteros(b, rng, z):
             OB.column(b, x, y, zs, ch, cr, rng)
     _door(b, (cx0 + cx1) / 2, cy1, zs, *TE_DOOR)
     zr = PY._frieze(b, TE_STYL, zw, TE_ENT, stage=0.55)
+    # the cornice's 8 cm projection as a solid: the orichalc edges on its faces rest on it (the tomb's lie under its roof)
+    b.solid("cornice", t(x0 - 0.08), t(y0 - 0.08), t(zw + 0.8 * TE_ENT), t(x1 + 0.08), t(y1 + 0.08), t(zr), block="temple")
     w, d = x1 - x0, y1 - y0
     ridge = D.tiled_roof(b, x0, y0, w, d, zr, TE_RISE, rng, along_x=False, overhang=OVERHANG, antefix=True, tiles="roof_turquoise",
                          gable="marble", stage=(0.66, 0.94))

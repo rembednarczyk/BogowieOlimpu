@@ -1634,6 +1634,29 @@ Mechanika bez zmian (P:26-28, `docs/gameplay/12-estetyka.md` „Piramidy”, `da
 9. Kolizje (rozdz. 20): tarasy, schody, stopnie, ściany, anty, belkowanie i każda warstwa dachu to bryły; kolumny jak w obserwatorium; płomień bryłą z własnych wierzchołków (`solid_since`) na płycie dachu; drzwi z muszlą i krawędzie gzymsu z orichalku to pudełka rekwizytów; znicz bryłą.
 10. Odbiór (rozdz. 3): obrys z danych, kolizje i podparcie bez naruszeń za pierwszym eksportem, materiał według rzeczy (nowych materiałów brak; żar w `@makes("fire")`, bukszpan jako roślina), widok z daleka w limicie `check_lod_fit` bez wpisów w bazie, ruina z upadkiem, spis materiałów (rozdz. 27). Bez murków (13c nie dotyczy), drzwi grobowca od południa wolne (znicze po bokach, 13b), bez pętli pracy (rozdz. 15: pomnik bez pracy).
 
+## 82. Ołtarz olimpijski Atlantydy (2026-12-10)
+
+Mechanika bez zmian (P:26-28, `docs/gameplay/12-estetyka.md` „Piramidy”, `data/pyramids.json` `altar_of_olympus`: marmur 236, orichalk 60; L-128 (pomniki dodatku)): budują rzemieślnicy gildii, efekt tylko atrakcyjność po ukończeniu (25, zasięg 5, `data/building_stats.json`). Rozmiar 8 × 8 (16 × 16 m), trzy poziomy. Wzorzec jak w rozdz. 79-81. Nasze kształty (wiedza powszechna): wielkie ołtarze sanktuariów greckich, długie i szerokie, na szerokich schodach, z ogniem, którego nie gasi się nigdy, i ołtarz dwunastu bogów. Właściciel 2026-12-10: „Rób budowle Olimpu”.
+
+1. Moduł `tools/blender/bo_olympus.py` (wspólny z rozdz. 83). Trzy niskie i szerokie tarasy kaplic (`bo_shrine.tier`, 1,0, 0,9 i 0,8 m), szerokie schody od południa (6,0, 4,8 i 3,6 m), muszle z orichalku na narożach, bukszpan w donicach. Ołtarz w sylwetce płaski i szeroki (wys. 5,5 m), w przeciwieństwie do świątyni.
+2. Na górnym tarasie długi ołtarz sanktuariów (`bo_sanctuary.altar`) wydłużony do 4,8 m na dwóch marmurowych stopniach (`bo_pyramid._crepis`), pas białych fal od południa i wschodu; na nim wieczny ogień: kopiec żaru na całej długości i 14 języków płomienia (`eternal_fire`, `@makes("fire")`).
+3. Wokół ołtarza dwunastu bogów olimpijskich ze złoconego brązu (1,5 m) na turkusowych cokołach: cztery od północy (Hera, Zeus z piorunem, Posejdon z trójzębem, Demeter), po trzy z boków, dwóch przy schodach (`olympian`: `bo_sculptor.figure` z pozą według boga, Posejdon z `bo_shrine.god`).
+4. Złocone trójnogi (`bo_palace.tripod`) po bokach górnych schodów, znicze z płomieniem (`bo_pyramid.brazier`) po bokach środkowych.
+5. Ogień pali się stale: `altar_of_olympus` w `ALWAYS_WORKING` (`boot.gd`), jak grobowce (rozdz. 81 pkt 3).
+6. Budowa (rozdz. 13): tarasy od 0,05 co 0,05, stopnie ołtarza i ołtarz jak w sanktuariach, żar i ogień 0,95, znicze w wykończeniu; rusztowanie wokół ołtarza. Gra jak rozdz. 79-81 (`sanctuary_build`).
+7. Kolizje (rozdz. 20): tarasy, schody, stopnie, ołtarz, cokoły bryłami; posągi i trójnogi bryłami z własnych wierzchołków (`solid_since`); ogień pudełkiem rekwizytu.
+
+## 83. Świątynia olimpijska Atlantydy (2026-12-10)
+
+Mechanika bez zmian (`data/pyramids.json` `temple_of_olympus`: marmur 205, orichalk 48, drewno 5; atrakcyjność 30, zasięg 6; L-128). Rozmiar 8 × 8 (16 × 16 m), dwa poziomy. Nasze kształty (wiedza powszechna): świątynia peripteros, cella otoczona kolumnami ze wszystkich stron pod dachem dwuspadowym ze złoconym tympanonem.
+
+1. Dwa wysokie tarasy kaplic (1,7 i 1,6 m) ze schodami od południa, muszle, bukszpan. Świątynia wysoka i okazała (wys. 12,8 m), druga po królewskim grobowcu (17,4 m na 9 × 9).
+2. Świątynia: trzy marmurowe stopnie (stylobat 6,4 × 8,4 m), cella z marmurowych ciosów z pierwszą warstwą z czarnego marmuru (`bo_pyramid._ashlar`), od południa drzwi z cedru (drewno z danych, `dark_wood`) nabijane orichalkiem z muszlą nad nadprożem; wokół 24 kolumny Atlantydy (6 × 8, `bo_observatory.column`, 4,4 m); belkowanie z pasem fal i krawędzią z orichalku (`bo_pyramid._frieze`); dach z turkusowej dachówki (`D.tiled_roof`) szczytem na południe; złocony tympanon z piorunem i dwoma orłami z orichalku (`olympus_relief`); złocone palmety na wierzchołkach i narożach.
+3. Przy górnych schodach dwie złocone Nike na kolumnach Atlantydy (`bo_sanctuary._nike`), przed świątynią dwa złocone trójnogi na turkusowych cokołach.
+4. Budowa (rozdz. 13): tarasy 0,05-0,1, stopnie 0,3, cella i kolumny według ich funkcji, belkowanie 0,55, dach 0,66-0,94, tympanon 0,88, drzwi 0,965; rusztowanie wokół świątyni.
+5. Kolizje (rozdz. 20): tarasy, stopnie, cella, belkowanie bryłami; gzyms wysunięty o 8 cm ma własną bryłę (`cornice`), bo krawędzie z orichalku na jego licach nie dotykały niczego (w grobowcach leżą pod dachem); pierwszy eksport padł na „cornice edge floats”.
+6. Odbiór (rozdz. 3) obu: obrys z danych, kolizje i podparcie bez naruszeń, materiały bez nowych pozycji (spis w rozdz. 27), widok z daleka w limicie `check_lod_fit` bez wpisów w bazie, ruina z upadkiem; bez murków i pętli pracy.
+
 ## 27. Spis materiałów budynków (przyjęte 2026-11-29)
 
 Zasada właściciela: każdy budynek ma spisane materiały. Tabela poniżej ma wiersz na budynek z każdym materiałem, którego używają jego modele z bliska (wszystkie historie), odczytanym z palety w plikach `game/models/*.glb`. `check_models.py` porównuje ją z modelami i pada przy różnicy; po zmianie modelu tabelę odświeża `python3 tools/checks/check_models.py . --write-materials`. Rozdziały kategorii opisują, z czego są poszczególne elementy; ta tabela jest pełnym spisem.
@@ -1641,6 +1664,7 @@ Zasada właściciela: każdy budynek ma spisane materiały. Tabela poniżej ma w
 <!-- materials:begin -->
 | Budynek | Materiały (z modeli z bliska, wszystkie historie) |
 |---|---|
+| `altar_of_olympus` | `bark`, `black_marble`, `blue_paint`, `bronze`, `embers`, `end_grain`, `flame`, `gilt_bronze`, `leaves`, `marble`, `mortar`, `orichalc`, `stone`, `stone_cool`, `teal_stone`, `white_paint`, `wood` |
 | `armory` | `bark`, `bronze`, `charcoal`, `cloth`, `dark_wood`, `embers`, `end_grain`, `flame`, `flower_ochre`, `flower_red`, `flower_white`, `flower_yellow`, `grass`, `hide`, `hot_metal`, `iron`, `leaves`, `linen`, `marble`, `metal_paint`, `mortar`, `purple_cloth`, `roof_brown`, `saffron_cloth`, `scarlet_cloth`, `sky_cloth`, `stone`, `stone_cool`, `thatch`, `water`, `wood` |
 | `arms_vendor_stall` | `bark`, `black_cloth`, `bronze`, `bronze_cloth`, `cloth`, `dark_cloth`, `dark_wood`, `end_grain`, `flower_red`, `flower_yellow`, `hide`, `iron`, `leaves`, `linen`, `metal_paint`, `purple_cloth`, `roof_tile`, `rope`, `saffron_cloth`, `scarlet_cloth`, `sky_cloth`, `wood` |
 | `artisans_guild` | `bark`, `black_paint`, `blue_paint`, `bronze`, `cloth`, `dark_wood`, `end_grain`, `flower_ochre`, `flower_red`, `flower_white`, `flower_yellow`, `grass`, `iron`, `leaves`, `marble`, `mortar`, `painted_wood`, `painted_wood_ochre`, `plaster`, `roof_brown`, `roof_tile`, `rope`, `stone`, `thatch`, `wood` |
@@ -1748,6 +1772,7 @@ Zasada właściciela: każdy budynek ma spisane materiały. Tabela poniżej ma w
 | `sundial` | `bronze`, `dark_wood`, `flower_ochre`, `flower_red`, `flower_white`, `flower_yellow`, `leaves`, `marble`, `mortar`, `orichalc`, `roof_tile`, `stone`, `stone_cool`, `teal_stone` |
 | `tall_obelisk` | `blue_paint`, `dark_wood`, `flower_ochre`, `flower_red`, `flower_white`, `flower_yellow`, `leaves`, `marble`, `mortar`, `orichalc`, `roof_tile`, `stone`, `stone_cool`, `teal_stone`, `white_paint` |
 | `tax_office` | `bark`, `black_glaze`, `black_marble`, `black_paint`, `bronze`, `cloth`, `dark_wood`, `end_grain`, `flower_ochre`, `flower_red`, `flower_white`, `flower_yellow`, `gilt_bronze`, `grass`, `iron`, `leaves`, `marble`, `mortar`, `ochre`, `painted_wood`, `painted_wood_ochre`, `plaster`, `red_paint`, `roof_slate`, `roof_tile`, `rope`, `rose_stone`, `silver`, `stone`, `stone_cool`, `wood` |
+| `temple_of_olympus` | `bark`, `black_marble`, `blue_paint`, `dark_wood`, `end_grain`, `gilt_bronze`, `leaves`, `marble`, `mortar`, `orichalc`, `roof_tile`, `roof_turquoise`, `rose_stone`, `stone`, `stone_cool`, `teal_stone`, `white_paint`, `wood` |
 | `theater` | `bark`, `black_glaze`, `black_paint`, `bronze`, `dark_wood`, `end_grain`, `flower_ochre`, `flower_red`, `flower_white`, `flower_yellow`, `grape`, `grass`, `iron`, `leaves`, `linen`, `marble`, `mortar`, `ochre`, `oil`, `painted_wood`, `painted_wood_blue`, `painted_wood_green`, `painted_wood_ochre`, `painted_wood_white`, `pitched_wood`, `red_paint`, `roof_slate`, `roof_tile`, `rope`, `sand`, `scarlet_cloth`, `stone`, `stone_cool`, `white_paint`, `wood` |
 | `timber_mill` | `antler`, `bark`, `dark_wood`, `end_grain`, `flower_ochre`, `flower_red`, `flower_white`, `flower_yellow`, `grass`, `iron`, `lath`, `leaves`, `marble`, `mortar`, `mudbrick`, `painted_wood`, `painted_wood_ochre`, `plaster`, `roof_brown`, `stone`, `stone_cool`, `wood` |
 | `topiary` | `bark`, `black_marble`, `flower_red`, `flower_white`, `flower_yellow`, `grass`, `leaves`, `marble`, `mortar`, `ochre`, `soil`, `stone`, `stone_cool`, `teal_stone` |

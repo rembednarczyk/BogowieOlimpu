@@ -1,4 +1,41 @@
 {
+ "altar_of_olympus.glb": {
+  "building": "altar_of_olympus",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ołtarz olimpijski Atlantydy (8 × 8): trzy niskie i szerokie tarasy z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędziami z orichalku i pasami fal, szerokie schody od południa; na górnym długi ołtarz na dwóch marmurowych stopniach z wiecznym ogniem na całej długości, wokół dwanaście złoconych posągów bogów olimpijskich na turkusowych cokołach (Zeus z piorunem, Posejdon z trójzębem, Atena i Ares z włóczniami); złocone trójnogi przy górnych schodach, brązowe znicze z żarem przy środkowych; muszle z orichalku na narożach, strzyżone spirale w turkusowych donicach"
+ },
+ "altar_of_olympus_lod1.glb": {
+  "building": "altar_of_olympus",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ołtarz olimpijski Atlantydy (8 × 8): trzy niskie i szerokie tarasy z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędziami z orichalku i pasami fal, szerokie schody od południa; na górnym długi ołtarz na dwóch marmurowych stopniach z wiecznym ogniem na całej długości, wokół dwanaście złoconych posągów bogów olimpijskich na turkusowych cokołach (Zeus z piorunem, Posejdon z trójzębem, Atena i Ares z włóczniami); złocone trójnogi przy górnych schodach, brązowe znicze z żarem przy środkowych; muszle z orichalku na narożach, strzyżone spirale w turkusowych donicach"
+ },
+ "altar_of_olympus_ruin.glb": {
+  "building": "altar_of_olympus",
+  "ruin": true,
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, ołtarz olimpijski Atlantydy (8 × 8): trzy niskie i szerokie tarasy z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędziami z orichalku i pasami fal, szerokie schody od południa; na górnym długi ołtarz na dwóch marmurowych stopniach z wiecznym ogniem na całej długości, wokół dwanaście złoconych posągów bogów olimpijskich na turkusowych cokołach (Zeus z piorunem, Posejdon z trójzębem, Atena i Ares z włóczniami); złocone trójnogi przy górnych schodach, brązowe znicze z żarem przy środkowych; muszle z orichalku na narożach, strzyżone spirale w turkusowych donicach"
+ },
  "armory.glb": {
   "building": "armory",
   "footprint": [
@@ -12570,6 +12607,43 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, urząd podatkowy: mały dom z niebieskoszarych ciosów pod dachówką łupkową, frontem jak świątynka: przedsionek między przedłużonymi ścianami, dwie jońskie kolumny, belka z meandrem, brązowa moneta we frontonie, złocone akroteria; pod przedsionkiem stół z tabliczkami woskowymi; na podwórzu waga belkowa ważąca monety w pętli pracy i otwarta skrzynia z monetami"
+ },
+ "temple_of_olympus.glb": {
+  "building": "temple_of_olympus",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "świątynia olimpijska Atlantydy (8 × 8): dwa wysokie tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym świątynia otoczona kolumnadą (6 × 8 kolumn Atlantydy) na trzech marmurowych stopniach, cella z marmurowych ciosów z cedrowymi drzwiami nabijanymi orichalkiem, belkowanie z pasem fal, dach z turkusowej dachówki, złocony tympanon z piorunem i orłami z orichalku, złocone palmety; złocone Nike na kolumnach przy górnych schodach, złocone trójnogi przed świątynią; muszle z orichalku, strzyżone spirale w donicach"
+ },
+ "temple_of_olympus_lod1.glb": {
+  "building": "temple_of_olympus",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "świątynia olimpijska Atlantydy (8 × 8): dwa wysokie tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym świątynia otoczona kolumnadą (6 × 8 kolumn Atlantydy) na trzech marmurowych stopniach, cella z marmurowych ciosów z cedrowymi drzwiami nabijanymi orichalkiem, belkowanie z pasem fal, dach z turkusowej dachówki, złocony tympanon z piorunem i orłami z orichalku, złocone palmety; złocone Nike na kolumnach przy górnych schodach, złocone trójnogi przed świątynią; muszle z orichalku, strzyżone spirale w donicach"
+ },
+ "temple_of_olympus_ruin.glb": {
+  "building": "temple_of_olympus",
+  "ruin": true,
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, świątynia olimpijska Atlantydy (8 × 8): dwa wysokie tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym świątynia otoczona kolumnadą (6 × 8 kolumn Atlantydy) na trzech marmurowych stopniach, cella z marmurowych ciosów z cedrowymi drzwiami nabijanymi orichalkiem, belkowanie z pasem fal, dach z turkusowej dachówki, złocony tympanon z piorunem i orłami z orichalku, złocone palmety; złocone Nike na kolumnach przy górnych schodach, złocone trójnogi przed świątynią; muszle z orichalku, strzyżone spirale w donicach"
  },
  "theater.glb": {
   "building": "theater",
