@@ -902,6 +902,19 @@ func _process(_d: float) -> bool:
 	# complete; the Grove of Dionysus has its model and far view, its front toward the camera as the palace's.
 	check(game._model("sanctuary_dionysus") != null and game._model("sanctuary_dionysus_lod1") != null, "the Grove of Dionysus has a model")
 	check(game._model_name("sanctuary_dionysus", 0, 7) == "sanctuary_dionysus", "the grove's model is its type's")
+	# The shrine's god (R-024, STYL-BUDOWLI ch. 79): a model per god and size over the shrine, in its place.
+	for size in game.SHRINES:
+		for god in ["zeus", "poseidon", "hades", "hera", "demeter", "athena", "artemis", "apollo", "atlas", "ares", "hephaestus",
+				"aphrodite", "hermes", "dionysus"]:
+			check(game._model(game.shrine_statue(size, god)) != null and game._model(game.shrine_statue(size, god) + "_lod1") != null,
+				"the god of the shrine: " + game.shrine_statue(size, god))
+	check(game.shrine_statue("shrine_minor", "") == "shrine_minor_statue_poseidon", "a shrine with no god (before v53): Poseidon")
+	game._add_building({"id": 999001, "building_type": "shrine_standard", "x": 2, "y": 2, "width": 6, "height": 6, "dedication": "hera"})
+	var shrine_node: Node3D = game.building_nodes[999001]
+	check(shrine_node.has_node("Statue") and str(shrine_node.get_node("Statue").get_meta("piece_model")) == "shrine_standard_statue_hera"
+		and shrine_node.get_node("Statue").transform == shrine_node.get_node("Model").transform, "Hera on the shrine's pedestal, in its place")
+	game.building_nodes.erase(999001)
+	shrine_node.queue_free()
 	check(game._model("sanctuary_hermes") != null and game._model("sanctuary_hermes_lod1") != null
 		and game._model_name("sanctuary_hermes", 0, 7) == "sanctuary_hermes", "Hermes' Refuge has a model")
 	check(game._model("sanctuary_aphrodite") != null and game._model("sanctuary_aphrodite_lod1") != null

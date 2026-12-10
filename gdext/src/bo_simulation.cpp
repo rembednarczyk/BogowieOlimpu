@@ -1110,6 +1110,8 @@ Array BoSimulation::get_buildings() const {
         d["burning_days"] = b.burning_days;  // the fire's phase (O-005)
         d["placed_day"] = b.placed_day;      // the building's age for its look (docs/ASSETY.md, since v51)
         d["monument"] = String(b.monument.c_str());  // what a commemorative monument was earned for (since v52)
+        d["dedication"] = String(b.monument.c_str());  // the same, kept for monuments ("monument" is their flag below);
+                                                       // a shrine's god (R-024, v53)
         if (b.type == "heros_hall") {  // the hero living in the hall, for its statue (docs/STYL-BUDOWLI.md ch. 77)
             String hero;
             for (const auto& h : sim_->state().heroes) {
@@ -1333,6 +1335,7 @@ Array BoSimulation::drain_events() {
                 if (it != items.end()) {
                     d["placed_day"] = it->second.placed_day;
                     d["monument"] = String(it->second.monument.c_str());
+                    d["dedication"] = String(it->second.monument.c_str());  // a shrine's god (R-024)
                     d["age_days"] = today - static_cast<int64_t>(it->second.placed_day);
                 }
             }

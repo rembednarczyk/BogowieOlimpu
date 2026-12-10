@@ -12,9 +12,14 @@ square stepped terraces faced in courses of three stones (white and black marble
 island's three stones), orichalc on their edges, a band of waves painted along the front; the round open temple
 (monopteros) and the round temple with a dome (tholos); the god in bronze or marble with his attribute.
 
-The god: the game does not yet keep which god a shrine is for (docs/11-OTWARTE-PYTANIA.md); Poseidon, the island's
-god, until it does.
+The god (R-024): the player picks it among the gods with a sanctuary in the city; the core keeps it in the building's
+`monument`. Each size is two models: the shrine with its pedestals and no god (`BUILD`), and the god on them
+(`statue_model`, one per god and size: shrine_<size>_statue_<god>), which the game puts over it in the same place
+(boot.gd `shrine_statue`). The gods are the colossi of their sanctuaries (bo_sanctuary.py), built at their own
+size on the shrine's pedestal and scaled down to the shrine's, then fitted under the dome and inside the pedestal's
+room; Poseidon is this module's `god`.
 """
+import contextlib
 import math
 import random
 
@@ -27,6 +32,7 @@ import bo_observatory as OB
 import bo_sanctuary as SA
 import bo_sculpt as K
 import bo_sculptor as SC
+import bmesh
 from bo_asset import makes
 from bo_detail import t
 
@@ -239,10 +245,10 @@ def build_minor(b, rng):
     cx, cy = 3.0, 2.5
     zb = monopteros(b, rng, cx, cy, z1, 1.45, 6, 3.0, 0.15)
     zt = MO.die(b, cx, cy, zb, 0.32, 0.55, meander=False, body="teal_stone")
-    god(b, cx, cy, zt, 1.75, trident=0.75)
     topiary_pots(b, rng, ((1.2, 5.25), (4.8, 5.25)), h=1.3, r=0.33)
     b.scaffold(height=t(7.2), area=(t(0.5), t(0.25), t(5.5), t(4.75)), base=0.0)
     D.grass(b, rng, n=24)
+    return [(cx, cy, zt, 1.75, 1.1, zb + 3.0 + 0.32 - 0.06 - 0.12)]  # inside the columns, under the dome's ceiling
 
 
 def build_standard(b, rng):
@@ -265,11 +271,11 @@ def build_standard(b, rng):
     A.basin(b, "basin", cx, cy, 2.0, z2, z2 + 0.5, wall=0.14)
     A.pool_face(b, cx, cy, 1.87, z2 + 0.42, n=40 if b.detail else 12, ripples=(1, 0.8, math.pi / 2))
     zt = MO.die(b, cx, cy, z2 + 0.06, 0.72, 1.75, body="teal_stone")
-    god(b, cx, cy, zt, 4.4, part="marble", tint=0.62)
     topiary_pots(b, rng, ((2.05, 9.05), (9.95, 9.05), (2.05, 1.35), (9.95, 1.35)), z=z1, h=1.6, r=0.38)
     topiary_pots(b, rng, ((3.7, 11.2), (8.3, 11.2)), h=1.4, r=0.35)
     b.scaffold(height=t(z2 + 1.8 + 4.4 * 1.25), area=(t(cx - 1.2), t(cy - 1.2), t(cx + 1.2), t(cy + 1.2)), base=t(z2))
     D.grass(b, rng, n=40)
+    return [(cx, cy, zt, 4.4, 1.8, None)]  # over the basin's water, inside its rim
 
 
 def build_major(b, rng):
@@ -299,12 +305,97 @@ def build_major(b, rng):
         SA._temple_dome(b, rng)
     fy = tc[1] + 1.9  # the drum's face: the door's orichalc panels just before it
     b.prop("temple door", t(tc[0] - 0.66), t(fy + 0.005), t(base + 0.02), t(tc[0] + 0.66), t(fy + 0.075), t(base + 2.68))
+    spots = []
     for x, y in ((2.1, 1.85), (13.9, 1.85), (2.1, 12.35), (13.9, 12.35)):
         zt = MO.die(b, x, y, z1, 0.42, 0.9, body="teal_stone")
-        god(b, x, y, zt, 2.0, trident=0.8)
+        spots.append((x, y, zt, 2.0, 0.65, None))  # clear of the upper tier and of the corner's scallop
     topiary_pots(b, rng, ((5.3, 15.2), (10.7, 15.2)), h=1.5, r=0.38)
     b.scaffold(height=t(drum_top + 3.0), area=(t(tc[0] - 3.7), t(tc[1] - 3.7), t(tc[0] + 3.7), t(tc[1] + 3.7)), base=t(z2))
     D.grass(b, rng, n=50)
+    return spots
 
 
 BUILD = {"shrine_minor": build_minor, "shrine_standard": build_standard, "shrine_major": build_major}
+
+# The gods (data/gods.json) and their colossi: the function, its standing height (m) and the module constants it
+# reads for its place, its pedestal and its height (bo_sanctuary.py). Poseidon and Zeus are built here.
+GODS = ("zeus", "poseidon", "hades", "hera", "demeter", "athena", "artemis", "apollo", "atlas", "ares", "hephaestus",
+        "aphrodite", "hermes", "dionysus")
+COLOSSI = {"dionysus": ("colossus", 3.4, "GOD", "GOD_DIE"), "hermes": ("hermes_colossus", 3.1, "GOD", "GOD_DIE"),
+           "aphrodite": ("aphrodite_colossus", 3.4, "GOD", "GOD_DIE"), "ares": ("ares_colossus", 3.4, "ARES_GOD", "GOD_DIE"),
+           "hephaestus": ("heph_colossus", 3.4, "HEPH_GOD", "GOD_DIE"), "artemis": ("artemis_colossus", 3.4, "ARTEMIS_GOD", "GOD_DIE"),
+           "apollo": ("apollo_colossus", 3.4, "ARTEMIS_GOD", "GOD_DIE"), "athena": ("athena_colossus", 3.4, "ATHENA_GOD", "GOD_DIE"),
+           "atlas": ("atlas_colossus", 4.2, "ATLAS_GOD", "ATLAS_DIE"), "demeter": ("demeter_colossus", 3.8, "DEM_GOD", "DEM_DIE"),
+           "hera": ("hera_colossus", 4.0, "HERA_GOD", "HERA_DIE"), "hades": ("hades_colossus", 4.6, "HD_GOD", "HD_DIE")}
+POSEIDON_H = 3.4  # this module's Poseidon, built at the colossi's size like them
+ZEUS_S = 3.0  # the enthroned Zeus's scale (bo_sanctuary._enthroned); seated he stands about 1.35 x it high
+
+
+@contextlib.contextmanager
+def _no_pedestal():
+    """The colossus on the shrine's pedestal: its own pedestal (bo_monuments.die) and the wreath on it left out."""
+    die, wreath = MO.die, MO.wreath
+    MO.die = lambda b, cx, cy, z, dw, dh, **kw: z + dh
+    MO.wreath = lambda *a, **kw: None
+    try:
+        yield
+    finally:
+        MO.die, MO.wreath = die, wreath
+
+
+def _native(b, rng, god_id, cx, cy, z):
+    """The god at its colossus's size standing on (cx, cy, z). Returns its standing height (m)."""
+    if god_id == "poseidon":
+        globals()["god"](b, cx, cy, z, POSEIDON_H)
+        return POSEIDON_H
+    if god_id == "zeus":
+        m = b.mark()
+        SA._enthroned(b, cx, cy - 0.1 * ZEUS_S, z, ZEUS_S)
+        b.solid_since("god", m)
+        return 1.35 * ZEUS_S
+    fn, h, at, die = COLOSSI[god_id]
+    at_xy = (cx - 0.3, cy) if god_id == "hermes" else (cx, cy)  # Hermes stands 0.3 east of GOD
+    with _no_pedestal(), SA._level(PAVE=z, **{at: at_xy, die: (0.3, 0.0)}):
+        getattr(SA, fn)(b, rng)
+    return h
+
+
+def _scale_since(b, mark, solids, props, o, f):
+    """Everything built since `mark` (faces) and `solids`, `props` (counts) scaled by f about o (x, y, z in m)."""
+    ox, oy, oz = t(o[0]), t(o[1]), t(o[2])
+    b.bm.faces.ensure_lookup_table()
+    vs = {v for i in range(mark, len(b.bm.faces)) for v in b.bm.faces[i].verts}
+    for v in vs:
+        v.co.x, v.co.y, v.co.z = ox + f * (v.co.x - ox), -oy + f * (v.co.y + oy), oz + f * (v.co.z - oz)
+    box = lambda a: (ox + f * (a[0] - ox), oy + f * (a[1] - oy), oz + f * (a[2] - oz), ox + f * (a[3] - ox), oy + f * (a[4] - oy),
+                     oz + f * (a[5] - oz))
+    b.solids[solids:] = [(n, box(a), blk) for n, a, blk in b.solids[solids:]]
+    b.props[props:] = [(n, box(a)) for n, a in b.props[props:]]
+
+
+def statue(b, rng, god_id, cx, cy, z, h, room, ceiling):
+    """The god standing h m high on the pedestal's top (cx, cy, z): its colossus scaled down, then further if it
+    reaches more than `room` m out from the axis or over `ceiling` (m over the ground)."""
+    m, ns, np_ = b.mark(), len(b.solids), len(b.props)
+    f = h / _native(b, rng, god_id, cx, cy, z)
+    b.bm.faces.ensure_lookup_table()
+    vs = [v.co for i in range(m, len(b.bm.faces)) for v in b.bm.faces[i].verts]
+    reach = max(math.hypot(v.x - t(cx), -v.y - t(cy)) for v in vs) / t(1.0)
+    top = max(v.z for v in vs) / t(1.0) - z
+    f = min(f, room / reach) if reach > 0 else f
+    if ceiling is not None and top > 0:
+        f = min(f, (ceiling - z) / top)
+    _scale_since(b, m, ns, np_, (cx, cy, z), f)
+
+
+def statue_model(b, rng, size, god_id):
+    """The god of a shrine of `size` alone: the shrine is built for its pedestals, collisions and supports, then its
+    faces taken away, the god's kept (the game draws the shrine and the god as two models in one place)."""
+    spots = BUILD[size](b, rng)
+    m = b.mark()
+    for x, y, z, h, room, ceiling in spots:
+        statue(b, random.Random("shrine god %s %.1f %.1f" % (god_id, x, y)), god_id, x, y, z, h, room, ceiling)
+    b.bm.faces.ensure_lookup_table()
+    bmesh.ops.delete(b.bm, geom=[b.bm.faces[i] for i in range(m)], context="FACES")
+    b.roof_spans = [(a - m, e - m, own) for a, e, own in b.roof_spans if a >= m]  # face ranges: the god's now first
+    b.bodies = [{f for f in body if f.is_valid} for body in b.bodies]

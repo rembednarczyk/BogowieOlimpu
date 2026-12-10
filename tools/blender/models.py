@@ -1864,19 +1864,31 @@ def sanctuary_poseidon_citadel(b, rng):
 import bo_shrine as _SH
 
 
-@model("shrine_minor", "shrine_minor", "mała kaplica Atlantydy (3 × 3): taras 0,9 m z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędzią z orichalku i malowanym pasem fal, schody od południa; na nim okrągła otwarta świątynia z sześciu kolumn pod turkusową kopułą z żebrami z orichalku, latarnia z trójzębem; w środku brązowy Posejdon z trójzębem na cokole; muszle z orichalku na narożach tarasu, strzyżone spirale w turkusowych donicach")
+@model("shrine_minor", "shrine_minor", "mała kaplica Atlantydy (3 × 3): taras 0,9 m z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędzią z orichalku i malowanym pasem fal, schody od południa; na nim okrągła otwarta świątynia z sześciu kolumn pod turkusową kopułą z żebrami z orichalku, latarnia z trójzębem; w środku cokół z turkusowego kamienia pod posąg boga (osobny model); muszle z orichalku na narożach tarasu, strzyżone spirale w turkusowych donicach")
 def shrine_minor(b, rng):
     _SH.BUILD["shrine_minor"](b, rng)
 
 
-@model("shrine_standard", "shrine_standard", "kaplica Atlantydy (6 × 6): dwa tarasy po 1,2 m z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym marmurowy Posejdon z trójzębem z orichalku na wysokim cokole z turkusowego kamienia; muszle z orichalku na narożach tarasów, strzyżone spirale w turkusowych donicach")
+@model("shrine_standard", "shrine_standard", "kaplica Atlantydy (6 × 6): dwa tarasy po 1,2 m z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągły basen z wodą i wysoki cokół z turkusowego kamienia pod posąg boga (osobny model); muszle z orichalku na narożach tarasów, strzyżone spirale w turkusowych donicach")
 def shrine_standard(b, rng):
     _SH.BUILD["shrine_standard"](b, rng)
 
 
-@model("shrine_major", "shrine_major", "wielka kaplica Atlantydy (8 × 8): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągła świątynia jak w cytadeli: trzy okrągłe stopnie, dziesięć kolumn, turkusowy dach pierścieniowy, bęben celli z drzwiami z orichalku, kopuła z żebrami z orichalku, latarnia z trójzębem; na narożach dolnego tarasu cztery brązowe posągi Posejdona na cokołach; muszle z orichalku, strzyżone spirale w donicach")
+@model("shrine_major", "shrine_major", "wielka kaplica Atlantydy (8 × 8): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągła świątynia jak w cytadeli: trzy okrągłe stopnie, dziesięć kolumn, turkusowy dach pierścieniowy, bęben celli z drzwiami z orichalku, kopuła z żebrami z orichalku, latarnia z trójzębem; na narożach dolnego tarasu cztery cokoły pod posągi boga (osobne modele); muszle z orichalku, strzyżone spirale w donicach")
 def shrine_major(b, rng):
     _SH.BUILD["shrine_major"](b, rng)
+
+
+_SHRINE_GOD_PL = {"zeus": "Zeus na tronie", "poseidon": "Posejdon z trójzębem", "hades": "Hades z dwuzębem i Cerberem",
+                  "hera": "Hera z berłem", "demeter": "Demeter ze snopem", "athena": "Atena z włócznią i tarczą",
+                  "artemis": "Artemida z łukiem", "apollo": "Apollo z kitarą", "atlas": "Atlas z kulą nieba",
+                  "ares": "Ares w zbroi", "hephaestus": "Hefajstos z młotem", "aphrodite": "Afrodyta",
+                  "hermes": "Hermes w locie", "dionysus": "Dionizos z tyrsem i kantarosem"}
+for _size in ("shrine_minor", "shrine_standard", "shrine_major"):
+    for _god in _SH.GODS:
+        MODELS[_size + "_statue_" + _god] = ((lambda b, rng, size=_size, god=_god: _SH.statue_model(b, rng, size, god)), _size,
+                                              "posąg boga kaplicy (R-024): " + _SHRINE_GOD_PL[_god] + ", kolos jego sanktuarium "
+                                              "w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy")
 
 import bo_heros_hall as _HH
 

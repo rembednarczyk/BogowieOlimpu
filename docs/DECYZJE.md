@@ -9,7 +9,13 @@ Pamięć projektu między sesjami. Nowe wpisy na górze sekcji. Nieaktualne ozna
 - Powód: odpowiedź na pytanie 28: „Pytanie 28: kaplice można wybrać i postawić tylko dla bogów z posiadanych świątyń”.
 - Wdrożone: bóg w komendzie `PlaceBuilding` (zapis v53, złoty hash zmieniony ręcznie), bóg w `Building.monument` (zapisywany od v52), kontrola w `apply_place`, gdext, `build_ui.gd`, testy rdzenia i interfejsu; `data_gods.h` wydzielony z `data.h` (limit 500 linii).
 - Założenia: sanktuarium w budowie się liczy; kaplica zostaje po utracie sanktuarium. Do potwierdzenia przez właściciela.
-- Niesprawdzone: model według boga (dziś każda kaplica pokazuje Posejdona), zrzut w grze.
+- Niesprawdzone: zrzut w grze.
+
+### 2026-12-10: Posąg kaplicy według boga
+- Decyzja: posąg na kaplicy pokazuje wybranego boga. Kaplica i bóg to dwa modele w jednym miejscu; bóg to kolos jego sanktuarium w skali kaplicy (STYL-BUDOWLI rozdz. 79 pkt 5).
+- Powód: odpowiedź właściciela „Tak zrób tak” na rekomendację z raportu o R-024.
+- Odrzucone: pełny model kaplicy na każdego boga (14 × 3 modele po 9-30 MB, kilkaset MB); osobne posągi rzeźbione od nowa (dwa wyglądy tego samego boga w grze).
+- Wdrożone: `bo_shrine.statue_model`, `models.py`, gdext `dedication`, `boot.gd` `_put_statue`, test w `test_ui.gd`.
 
 ### 2026-11-27: Modele budynków: stylizowany realizm, potem tekstury CC0; animacje z Mixamo; wiek i stan budynku
 - Decyzja: modele budujemy skryptami Blendera w stylizowanym realizmie (proporcje z architektury greckiej, kolor według części), tekstury CC0 jako drugi krok; tylko licencje z R-017; animacje postaci z Mixamo od właściciela w etapie 2, spis czynności z kodu eZeus i instrukcji; każdy budynek ma parametry wieku, budowy, uszkodzenia, pożaru i pracy (`ASSETY.md`), część budynków ruchome elementy (obserwatorium).
