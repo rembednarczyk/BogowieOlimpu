@@ -1890,6 +1890,74 @@ for _size in ("shrine_minor", "shrine_standard", "shrine_major"):
                                               "posąg boga kaplicy (R-024): " + _SHRINE_GOD_PL[_god] + ", kolos jego sanktuarium "
                                               "w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy")
 
+import bo_sky as _SK
+
+
+@model("monument_to_the_sky_small", "monument_to_the_sky_small", "mała kolumna nieba Atlantydy (5 × 5): dwa tarasy z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędziami z orichalku i pasami fal, schody od południa; na górnym cokół z turkusowego kamienia i marmurowa kolumna 4,6 m z dwoma pierścieniami z orichalku, na niej w czaszy z orichalku błękitna kula nieba ze złoconymi gwiazdami; muszle z orichalku na narożach, strzyżone spirale w turkusowych donicach")
+def monument_to_the_sky_small(b, rng):
+    _SK.BUILD["monument_to_the_sky_small"](b, rng)
+
+
+@model("monument_to_the_sky_standard", "monument_to_the_sky_standard", "kolumna nieba Atlantydy (6 × 6): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągły basen z wodą, w nim cokół z czterema brązowymi delfinami nurkującymi do wody i kolumna 5,6 m z trzema pierścieniami z orichalku, na niej kula nieba w czaszy; muszle z orichalku, strzyżone spirale w donicach")
+def monument_to_the_sky_standard(b, rng):
+    _SK.BUILD["monument_to_the_sky_standard"](b, rng)
+
+
+@model("monument_to_the_sky_grand", "monument_to_the_sky_grand", "wielka kolumna nieba Atlantydy (8 × 8): trzy tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym basen z cokołem i czterema nurkującymi delfinami, kolumna 7,2 m z czterema pierścieniami z orichalku, na niej sfera armilarna z orichalku (południk, równik, zodiak, oś) wokół kuli nieba; na narożach środkowego tarasu cztery małe kolumny z kulami z orichalku w turkusowych pasach; muszle z orichalku, strzyżone spirale w donicach")
+def monument_to_the_sky_grand(b, rng):
+    _SK.BUILD["monument_to_the_sky_grand"](b, rng)
+
+import bo_pyramid as _PY
+
+
+@model("pyramid_modest", "pyramid_modest", "mały grobowiec schodkowy Atlantydy (3 × 3): dwa tarasy z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędziami z orichalku i pasami fal, jedne schody na osi od południa; na szczycie grobowiec z marmurowych ciosów na stopniu, drzwi z orichalku nabijane guzami z muszlą nad nadprożem, fryz fal, schodkowy dach z turkusowego kamienia i wieczny płomień z orichalku na wierzchołku; muszle z orichalku na narożach, strzyżone spirale w turkusowych donicach")
+def pyramid_modest(b, rng):
+    _PY.BUILD["pyramid_modest"](b, rng)
+
+
+@model("pyramid_standard", "pyramid_standard", "grobowiec schodkowy Atlantydy (5 × 5): trzy tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody na osi od południa; na szczycie grobowiec na dwóch stopniach, drzwi z orichalku, fryz fal, schodkowy turkusowy dach z płomieniem z orichalku; po bokach drzwi dwa brązowe znicze z żarem; muszle z orichalku, strzyżone spirale w donicach")
+def pyramid_standard(b, rng):
+    _PY.BUILD["pyramid_standard"](b, rng)
+
+
+@model("pyramid_great", "pyramid_great", "wielki grobowiec schodkowy Atlantydy (7 × 7): cztery tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody na osi od południa; na szczycie grobowiec na trzech stopniach z przedsionkiem dwóch kolumn Atlantydy, drzwi z orichalku, fryz fal, schodkowy turkusowy dach z płomieniem z orichalku; znicze z żarem przy przedsionku i przy drugich schodach; muszle z orichalku, strzyżone spirale w donicach")
+def pyramid_great(b, rng):
+    _PY.BUILD["pyramid_great"](b, rng)
+
+
+@model("pyramid_majestic", "pyramid_majestic", "królewski grobowiec schodkowy Atlantydy (9 × 9), najwyższy pomnik Atlantydy: pięć tarasów z trzech kamieni z krawędziami z orichalku i pasami fal, schody na osi od południa; na szczycie grobowiec na trzech stopniach z przedsionkiem dwóch kolumn, drzwi z orichalku, fryz fal, schodkowy turkusowy dach z dwunastu warstw i płomień z orichalku; sześć zniczy z żarem wzdłuż drogi na szczyt; muszle z orichalku, strzyżone spirale w donicach")
+def pyramid_majestic(b, rng):
+    _PY.BUILD["pyramid_majestic"](b, rng)
+
+import bo_olympus as _OL
+
+
+@model("altar_of_olympus", "altar_of_olympus", "ołtarz olimpijski Atlantydy (8 × 8): trzy niskie i szerokie tarasy z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędziami z orichalku i pasami fal, szerokie schody od południa; na górnym długi ołtarz na dwóch marmurowych stopniach z wiecznym ogniem na całej długości, wokół dwanaście złoconych posągów bogów olimpijskich na turkusowych cokołach (Zeus z piorunem, Posejdon z trójzębem, Atena i Ares z włóczniami); złocone trójnogi przy górnych schodach, brązowe znicze z żarem przy środkowych; muszle z orichalku na narożach, strzyżone spirale w turkusowych donicach")
+def altar_of_olympus(b, rng):
+    _OL.BUILD["altar_of_olympus"](b, rng)
+
+
+@model("temple_of_olympus", "temple_of_olympus", "świątynia olimpijska Atlantydy (8 × 8): dwa wysokie tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym świątynia otoczona kolumnadą (6 × 8 kolumn Atlantydy) na trzech marmurowych stopniach, cella z marmurowych ciosów z cedrowymi drzwiami nabijanymi orichalkiem, belkowanie z pasem fal, dach z turkusowej dachówki, złocony tympanon z piorunem i orłami z orichalku, złocone palmety; złocone Nike na kolumnach przy górnych schodach, złocone trójnogi przed świątynią; muszle z orichalku, strzyżone spirale w donicach")
+def temple_of_olympus(b, rng):
+    _OL.BUILD["temple_of_olympus"](b, rng)
+
+
+@model("pyramid_of_the_pantheon", "pyramid_of_the_pantheon", "grobowiec wszystkich bogów Atlantydy (11 × 9): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym szeroki grobowiec z marmurowych ciosów z przedsionkiem dwóch kolumn, drzwiami z orichalku, fryzem fal, schodkowym turkusowym dachem i płomieniem z orichalku; wokół czternastu bogów (kolosy sanktuariów w skali 1,8 m) na turkusowych cokołach: Zeus i Hera przy przedsionku, dwunastu na dolnym tarasie; muszle, bukszpan")
+def pyramid_of_the_pantheon(b, rng):
+    _OL.BUILD["pyramid_of_the_pantheon"](b, rng)
+
+import bo_wonders as _WO
+
+
+@model("observatory_kosmika", "observatory_kosmika", "wieża niebios Atlantydy (9 × 9): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym ośmioboczna marmurowa wieża na ośmiobocznym stopniu: dolna kondygnacja z czarną stopą, drzwiami z orichalku i pasem fal, gzyms z krawędzią z orichalku, węższa górna kondygnacja z zegarem słonecznym od południa, stożkowy dach z turkusowego kamienia, na szczycie gwiazda niebios z orichalku; złocone trójnogi przy drzwiach; muszle, bukszpan")
+def observatory_kosmika(b, rng):
+    _WO.BUILD["observatory_kosmika"](b, rng)
+
+
+@model("museum_atlantika", "museum_atlantika", "sala cudów Atlantydy (8 × 8): dwa tarasy z trzech kamieni, schody od południa; na górnym sala z marmurowych ciosów z portykiem czterech kolumn Atlantydy, drzwiami z orichalku, fryzem fal, płaskim dachem i turkusową kopułą z żebrami z orichalku; przed nią na turkusowych cokołach cuda: wielka muszla z orichalku, globus nieba, dwie wielkie amfory; muszle, bukszpan")
+def museum_atlantika(b, rng):
+    _WO.BUILD["museum_atlantika"](b, rng)
+
 import bo_heros_hall as _HH
 
 
@@ -2129,7 +2197,7 @@ RUINED = ("storehouse", "storehouse_timber", "storehouse_stone", "storehouse_cra
     "horse_ranch_" + st for st in _RA.STORIES) + ("chariot_factory",) + tuple("chariot_factory_" + st for st in _CH.STORIES) + (
     "trireme_wharf",) + tuple("trireme_wharf_" + st for st in _WH.STORIES) + ("frigate_wharf",) + tuple(
     "frigate_wharf_" + st for st in _WH.FRIGATE_STORIES) + ("palace",) + tuple("palace_" + st for st in _PA.STORIES) + (
-    "tax_office",) + tuple("tax_office_" + st for st in _TX.STORIES) + ("pier",) + tuple("pier_" + st for st in _PI.STORIES) + ("trading_post",) + tuple("trading_post_" + st for st in _TP.STORIES) + ("college",) + tuple("college_" + st for st in _CL.STORIES) + ("podium",) + tuple("podium_" + st for st in _PD.STORIES) + ("gymnasium",) + tuple("gymnasium_" + st for st in _GY.STORIES) + ("drama_school",) + tuple("drama_school_" + st for st in _DR.STORIES) + ("theater",) + tuple("theater_" + st for st in _TH.STORIES) + ("stadium",) + tuple("stadium_" + st for st in _SD.STORIES) + ("bibliotheke",) + tuple("bibliotheke_" + st for st in _LB.STORIES) + ("university",) + tuple("university_" + st for st in _UN.STORIES) + ("laboratory",) + tuple("laboratory_" + st for st in _LA.STORIES) + ("inventors_workshop",) + tuple("inventors_workshop_" + st for st in _IW.STORIES) + ("museum",) + tuple("museum_" + st for st in _MU.STORIES) + ("heros_hall",) + tuple("heros_hall_" + st for st in _HH.STORIES) + ("sanctuary_dionysus", "sanctuary_hermes", "sanctuary_aphrodite", "sanctuary_ares", "sanctuary_hephaestus", "sanctuary_artemis", "sanctuary_apollo", "sanctuary_athena", "sanctuary_atlas", "sanctuary_demeter", "sanctuary_hera", "sanctuary_hades", "sanctuary_poseidon", "sanctuary_zeus", "sanctuary_poseidon_citadel", "shrine_minor", "shrine_standard", "shrine_major") + tuple(
+    "tax_office",) + tuple("tax_office_" + st for st in _TX.STORIES) + ("pier",) + tuple("pier_" + st for st in _PI.STORIES) + ("trading_post",) + tuple("trading_post_" + st for st in _TP.STORIES) + ("college",) + tuple("college_" + st for st in _CL.STORIES) + ("podium",) + tuple("podium_" + st for st in _PD.STORIES) + ("gymnasium",) + tuple("gymnasium_" + st for st in _GY.STORIES) + ("drama_school",) + tuple("drama_school_" + st for st in _DR.STORIES) + ("theater",) + tuple("theater_" + st for st in _TH.STORIES) + ("stadium",) + tuple("stadium_" + st for st in _SD.STORIES) + ("bibliotheke",) + tuple("bibliotheke_" + st for st in _LB.STORIES) + ("university",) + tuple("university_" + st for st in _UN.STORIES) + ("laboratory",) + tuple("laboratory_" + st for st in _LA.STORIES) + ("inventors_workshop",) + tuple("inventors_workshop_" + st for st in _IW.STORIES) + ("museum",) + tuple("museum_" + st for st in _MU.STORIES) + ("heros_hall",) + tuple("heros_hall_" + st for st in _HH.STORIES) + ("sanctuary_dionysus", "sanctuary_hermes", "sanctuary_aphrodite", "sanctuary_ares", "sanctuary_hephaestus", "sanctuary_artemis", "sanctuary_apollo", "sanctuary_athena", "sanctuary_atlas", "sanctuary_demeter", "sanctuary_hera", "sanctuary_hades", "sanctuary_poseidon", "sanctuary_zeus", "sanctuary_poseidon_citadel", "shrine_minor", "shrine_standard", "shrine_major", "monument_to_the_sky_small", "monument_to_the_sky_standard", "monument_to_the_sky_grand", "pyramid_modest", "pyramid_standard", "pyramid_great", "pyramid_majestic", "altar_of_olympus", "temple_of_olympus", "pyramid_of_the_pantheon", "observatory_kosmika", "museum_atlantika") + tuple(
     "elite_housing_%d_%s" % (lv, st) for lv in _EL.LEVELS for st in _EL.STORIES)  # buildings beyond the houses with a full model, so with a ruin (R-018 point 10)
 
 
@@ -2144,7 +2212,7 @@ def main():
         w, h = (1, int(name.rsplit("_", 1)[1])) if building in ("water_crossing", "bridge") else A.footprint(building)  # 1 x its length
         if name == "column_arch":  # from the west column's middle to the east one's: over two plots
             w, h = 2, 1
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "podium", "gymnasium", "drama_school", "theater", "stadium", "bibliotheke", "university", "laboratory", "inventors_workshop", "museum", "baths", "heros_hall", "sanctuary_dionysus", "sanctuary_hermes", "sanctuary_aphrodite", "sanctuary_ares", "sanctuary_hephaestus", "sanctuary_artemis", "sanctuary_apollo", "sanctuary_athena", "sanctuary_atlas", "sanctuary_demeter", "sanctuary_hera", "sanctuary_hades", "sanctuary_poseidon", "sanctuary_zeus", "sanctuary_poseidon_citadel", "shrine_minor", "shrine_standard", "shrine_major", "hippodrome", "elite_housing", "wall", "tower", "gatehouse", "column", "park", "bench", "flower_garden", "gazebo", "hedge_maze", "fish_pond", "boulevard", "avenue", "commemorative_monument", "bird_bath", "short_obelisk", "tall_obelisk", "water_park", "shell_garden", "sundial", "dolphin_sculpture", "orrery", "spring", "topiary", "stone_circle", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "podium", "gymnasium", "drama_school", "theater", "stadium", "bibliotheke", "university", "laboratory", "inventors_workshop", "museum", "baths", "heros_hall", "sanctuary_dionysus", "sanctuary_hermes", "sanctuary_aphrodite", "sanctuary_ares", "sanctuary_hephaestus", "sanctuary_artemis", "sanctuary_apollo", "sanctuary_athena", "sanctuary_atlas", "sanctuary_demeter", "sanctuary_hera", "sanctuary_hades", "sanctuary_poseidon", "sanctuary_zeus", "sanctuary_poseidon_citadel", "shrine_minor", "shrine_standard", "shrine_major", "monument_to_the_sky_small", "monument_to_the_sky_standard", "monument_to_the_sky_grand", "pyramid_modest", "pyramid_standard", "pyramid_great", "pyramid_majestic", "altar_of_olympus", "temple_of_olympus", "pyramid_of_the_pantheon", "observatory_kosmika", "museum_atlantika", "hippodrome", "elite_housing", "wall", "tower", "gatehouse", "column", "park", "bench", "flower_garden", "gazebo", "hedge_maze", "fish_pond", "boulevard", "avenue", "commemorative_monument", "bird_bath", "short_obelisk", "tall_obelisk", "water_park", "shell_garden", "sundial", "dolphin_sculpture", "orrery", "spring", "topiary", "stone_circle", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             try:  # BO_KEEP_GOING=1: a violation is printed (FAIL) and the run goes on (the audit of all models)
                 A.reset()

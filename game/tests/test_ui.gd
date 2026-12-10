@@ -917,6 +917,41 @@ func _process(_d: float) -> bool:
 		and shrine_node.get_node("Statue").transform == shrine_node.get_node("Model").transform, "Hera on the shrine's pedestal, in its place")
 	game.building_nodes.erase(999001)
 	shrine_node.queue_free()
+	# The sky pillars (STYL-BUDOWLI ch. 80): a model, its far view and its ruin for each size; placed, the monument
+	# shows its model (its building phase from the loads built in, sanctuary_build), not the layers of bare blocks.
+	var sky_w := {"monument_to_the_sky_small": 5, "monument_to_the_sky_standard": 6, "monument_to_the_sky_grand": 8}
+	for size in sky_w:
+		check(game._model(size) != null and game._model(size + "_lod1") != null and game._model(size + "_ruin") != null
+			and game._model_name(size, 0, 7) == size, "the sky pillar has its model, far view and ruin: " + size)
+	var sky: Dictionary = game.sim.get_buildings()[0].duplicate()
+	sky.merge({"id": 999002, "building_type": "monument_to_the_sky_grand", "width": 8, "height": 8, "levels": 3, "built": 1,
+		"parent": 0}, true)
+	game._add_building(sky)
+	var sky_node: Node3D = game.building_nodes[999002]
+	check(sky_node.has_node("Model") and str(sky_node.get_node("Model").get_meta("piece_model", "")) in ["", "monument_to_the_sky_grand"]
+		and sky_node.get_meta("levels_shown", -1) == -1, "the great sky pillar shows its model, not the layers")
+	game.building_nodes.erase(999002)
+	sky_node.queue_free()
+	# The stepped tombs (STYL-BUDOWLI ch. 81): a model, its far view and its ruin for each size; placed, the monument
+	# shows its model (its building phase from the loads built in, sanctuary_build), not the layers of bare blocks.
+	var pyr_w := {"pyramid_modest": 3, "pyramid_standard": 5, "pyramid_great": 7, "pyramid_majestic": 9}
+	for size in pyr_w:
+		check(game._model(size) != null and game._model(size + "_lod1") != null and game._model(size + "_ruin") != null
+			and game._model_name(size, 0, 7) == size, "the stepped tomb has its model, far view and ruin: " + size)
+	var pyr: Dictionary = game.sim.get_buildings()[0].duplicate()
+	pyr.merge({"id": 999003, "building_type": "pyramid_majestic", "width": 9, "height": 9, "levels": 5, "built": 1,
+		"parent": 0}, true)
+	game._add_building(pyr)
+	var pyr_node: Node3D = game.building_nodes[999003]
+	check(pyr_node.has_node("Model") and str(pyr_node.get_node("Model").get_meta("piece_model", "")) in ["", "pyramid_majestic"]
+		and pyr_node.get_meta("levels_shown", -1) == -1, "the royal stepped tomb shows its model, not the layers")
+	game.building_nodes.erase(999003)
+	pyr_node.queue_free()
+	for oly in ["altar_of_olympus", "temple_of_olympus", "pyramid_of_the_pantheon", "observatory_kosmika",
+			"museum_atlantika"]:  # STYL-BUDOWLI ch. 82-86
+		check(game._model(oly) != null and game._model(oly + "_lod1") != null and game._model(oly + "_ruin") != null
+			and game._model_name(oly, 0, 7) == oly, "the monument of Olympus has its model, far view and ruin: " + oly)
+	check("altar_of_olympus" in game.ALWAYS_WORKING, "the altar of Olympus: its eternal fire always burns")
 	check(game._model("sanctuary_hermes") != null and game._model("sanctuary_hermes_lod1") != null
 		and game._model_name("sanctuary_hermes", 0, 7) == "sanctuary_hermes", "Hermes' Refuge has a model")
 	check(game._model("sanctuary_aphrodite") != null and game._model("sanctuary_aphrodite_lod1") != null
@@ -1556,6 +1591,14 @@ func _process(_d: float) -> bool:
 			held = b["construction_paused"] and b["monument_levels"] == 2
 	check(held, "held from the card; two layers for a modest pyramid")
 	agods._update_monuments()
-	check(agods.building_nodes[pid].get_meta("levels_shown", -1) == 0, "a bare site draws its foundation only")
+	# The modest stepped tomb has its model (STYL-BUDOWLI ch. 81): a bare site shows it at its first building phase
+	# (sanctuary_build), not the layers of bare blocks.
+	var site: Dictionary = {}
+	for b in agods.sim.get_buildings():
+		if b["id"] == pid:
+			site = b
+	var pnode: Node3D = agods.building_nodes[pid]
+	check(pnode.has_node("Model") and pnode.get_meta("levels_shown", -1) == -1 and agods.sanctuary_build(site) <= agods.SANCTUARY_FOUNDATION + 0.01,
+		"a bare site shows the tomb's model at its first building phase")
 	finish("UI TESTS PASSED")
 	return true
