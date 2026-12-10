@@ -1586,6 +1586,14 @@ func _process(_d: float) -> bool:
 			held = b["construction_paused"] and b["monument_levels"] == 2
 	check(held, "held from the card; two layers for a modest pyramid")
 	agods._update_monuments()
-	check(agods.building_nodes[pid].get_meta("levels_shown", -1) == 0, "a bare site draws its foundation only")
+	# The modest stepped tomb has its model (STYL-BUDOWLI ch. 81): a bare site shows it at its first building phase
+	# (sanctuary_build), not the layers of bare blocks.
+	var site: Dictionary = {}
+	for b in agods.sim.get_buildings():
+		if b["id"] == pid:
+			site = b
+	var pnode: Node3D = agods.building_nodes[pid]
+	check(pnode.has_node("Model") and pnode.get_meta("levels_shown", -1) == -1 and agods.sanctuary_build(site) <= agods.SANCTUARY_FOUNDATION + 0.01,
+		"a bare site shows the tomb's model at its first building phase")
 	finish("UI TESTS PASSED")
 	return true
