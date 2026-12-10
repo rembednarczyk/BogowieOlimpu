@@ -1543,7 +1543,8 @@ func _process(_d: float) -> bool:
 	var ad: Dictionary = gods.sim.get_adventure()
 	check(ad.get("id", "") == "demo_gods" and ad["steps"] == 3 and not ad["in_colony"], "the gods' adventure starts in the parent city")
 	check(gods.sim.get_map_width() == 92 and gods._build_order().ends_with("demo_gods_build.json"), "its map and autopilot")
-	check(gods.DEMO_ORDER == ["greek", "atlantis", "gods", "atlantis_army", "atlantis_gods", "atlantis_elite", "heroes"], "the demo button goes through all seven")
+	check(gods.DEMO_ORDER == ["greek", "atlantis", "gods", "atlantis_army", "atlantis_gods", "atlantis_elite", "heroes",
+		"atlantis_wonders"], "the demo button goes through all eight")
 	# The Atlantean army demo (P:15-19): its own city by the sea, Atlantean.
 	var army = (load("res://scenes/boot.tscn") as PackedScene).instantiate()
 	army.use_save = false
@@ -1555,6 +1556,29 @@ func _process(_d: float) -> bool:
 	agods.demo = "atlantis_gods"
 	root.add_child(agods)
 	check(agods.sim.get_map_width() == 64 and agods._build_order().ends_with("demo_atlantis_gods_build.json"), "the Atlantean gods demo's map and autopilot")
+	# The wonders' demo (owner, 2026-12-10): every building type with a model is placed by some demo's autopilot.
+	var wonders = (load("res://scenes/boot.tscn") as PackedScene).instantiate()
+	wonders.use_save = false
+	wonders.demo = "atlantis_wonders"
+	root.add_child(wonders)
+	check(wonders.sim.get_map_height() == 100 and wonders._build_order().ends_with("demo_atlantis_wonders_build.json"), "the wonders demo's map and autopilot")
+	var placed := {}
+	for id in wonders.DEMOS:
+		for i in range(1, wonders.DEMOS[id].size()):
+			var path: String = wonders.DEMOS[id][i]
+			if not path.ends_with("_build.json"):
+				continue
+			for step in (JSON.parse_string(FileAccess.get_file_as_string(path)) as Dictionary)["steps"]:
+				if step.has("place"):
+					placed[step["place"]] = true
+				if step.has("roadblock"):
+					placed["roadblock"] = true
+	var unplaced := []
+	for b in JSON.parse_string(FileAccess.get_file_as_string("res://data/buildings.json")):
+		if ResourceLoader.exists("res://models/%s.glb" % b["id"]) and not placed.has(b["id"]):
+			unplaced.append(b["id"])
+	check(unplaced.is_empty(), "every building type with a model is in a demo (missing: %s)" % [unplaced])
+	wonders.queue_free()
 	# The thin ink outline is on in the normal view (owner, 2026-11-28) and off over a special view's columns.
 	var ink_on: bool = agods.outline.visible and agods.outline_level == agods.OUTLINE_DEFAULT
 	# Special views (See ..., docs/gameplay/16): a column over each house in the water view, the rest flat.
