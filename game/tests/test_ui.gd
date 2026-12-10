@@ -947,7 +947,7 @@ func _process(_d: float) -> bool:
 		and pyr_node.get_meta("levels_shown", -1) == -1, "the royal stepped tomb shows its model, not the layers")
 	game.building_nodes.erase(999003)
 	pyr_node.queue_free()
-	for oly in ["altar_of_olympus", "temple_of_olympus"]:  # STYL-BUDOWLI ch. 82, 83
+	for oly in ["altar_of_olympus", "temple_of_olympus", "pyramid_of_the_pantheon"]:  # STYL-BUDOWLI ch. 82-84
 		check(game._model(oly) != null and game._model(oly + "_lod1") != null and game._model(oly + "_ruin") != null
 			and game._model_name(oly, 0, 7) == oly, "the monument of Olympus has its model, far view and ruin: " + oly)
 	check("altar_of_olympus" in game.ALWAYS_WORKING, "the altar of Olympus: its eternal fire always burns")

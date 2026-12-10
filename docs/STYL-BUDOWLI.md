@@ -1657,6 +1657,17 @@ Mechanika bez zmian (`data/pyramids.json` `temple_of_olympus`: marmur 205, orich
 5. Kolizje (rozdz. 20): tarasy, stopnie, cella, belkowanie bryłami; gzyms wysunięty o 8 cm ma własną bryłę (`cornice`), bo krawędzie z orichalku na jego licach nie dotykały niczego (w grobowcach leżą pod dachem); pierwszy eksport padł na „cornice edge floats”.
 6. Odbiór (rozdz. 3) obu: obrys z danych, kolizje i podparcie bez naruszeń, materiały bez nowych pozycji (spis w rozdz. 27), widok z daleka w limicie `check_lod_fit` bez wpisów w bazie, ruina z upadkiem; bez murków i pętli pracy.
 
+## 84. Grobowiec wszystkich bogów Atlantydy (2026-12-10)
+
+Mechanika bez zmian (`data/pyramids.json` `pyramid_of_the_pantheon`: marmur 217, orichalk 44, 14 rzeźb; atrakcyjność 30, zasięg 6; obracany, Z:24-25; L-128). Rozmiar 11 × 9 (22 × 18 m), dwa poziomy. Nasze kształty (wiedza powszechna): grobowiec rodziny z grobowców schodkowych (rozdz. 81) jako miejsce czci wszystkich bogów, z ich posągami wokół.
+
+1. Moduł `tools/blender/bo_olympus.py` (`build_pantheon`). Grunt z płyt kamieni Atlantydy na całej prostokątnej działce (`bo_garden.irregular_paving`), dwa tarasy kaplic po 1,3 m (21 × 15,2 m i 16 × 10 m), jeden ciąg schodów 3,2 m od południa, muszle na narożach obu tarasów, bukszpan przy schodach.
+2. Na górnym tarasie szeroki grobowiec z rozdz. 81 (`bo_pyramid.tomb`): 9,0 × 6,4 m na dwóch stopniach, przedsionek 1,6 m z dwiema kolumnami Atlantydy, ściany 3,6 m z pierwszą warstwą z czarnego marmuru, drzwi z orichalku, fryz fal, schodkowy turkusowy dach z 10 warstw, płomień z orichalku 1,4 m; wys. całości 12,0 m.
+3. Czternastu bogów (14 rzeźb z danych), każdy jako kolos swojego sanktuarium przeskalowany do 1,8 m (`bo_shrine.statue`, jak posągi kaplic w rozdz. 79 pkt 5, zasięg 0,85 m od osi), na turkusowych cokołach 0,6 m: Zeus na tronie i Hera po bokach przedsionka na górnym tarasie; na dolnym od frontu po trzech z każdej strony schodów (Posejdon, Atena, Apollo; Hades, Demeter, Artemida), po bokach po trzech (Ares, Hefajstos, Atlas; Afrodyta, Hermes, Dionizos).
+4. Bez ognia (płomień na dachu jest z orichalku), więc nie w `ALWAYS_WORKING`.
+5. Budowa (rozdz. 13): tarasy 0,05 i 0,1, grobowiec jak w rozdz. 81 pkt 8, posągi kolosów ze swoimi fazami; rusztowanie wokół grobowca. Gra jak rozdz. 79-83 (`sanctuary_build`); obrót robi gra.
+6. Odbiór (rozdz. 3): obrys 11 × 9 z danych, kolizje i podparcie bez naruszeń za pierwszym eksportem, materiały bez nowych pozycji, widok z daleka w limicie `check_lod_fit` bez wpisów w bazie, ruina z upadkiem.
+
 ## 27. Spis materiałów budynków (przyjęte 2026-11-29)
 
 Zasada właściciela: każdy budynek ma spisane materiały. Tabela poniżej ma wiersz na budynek z każdym materiałem, którego używają jego modele z bliska (wszystkie historie), odczytanym z palety w plikach `game/models/*.glb`. `check_models.py` porównuje ją z modelami i pada przy różnicy; po zmianie modelu tabelę odświeża `python3 tools/checks/check_models.py . --write-materials`. Rozdziały kategorii opisują, z czego są poszczególne elementy; ta tabela jest pełnym spisem.
@@ -1740,6 +1751,7 @@ Zasada właściciela: każdy budynek ma spisane materiały. Tabela poniżej ma w
 | `pyramid_great` | `bark`, `black_marble`, `blue_paint`, `bronze`, `embers`, `end_grain`, `flame`, `leaves`, `marble`, `mortar`, `orichalc`, `rose_stone`, `stone`, `stone_cool`, `teal_stone`, `white_paint`, `wood` |
 | `pyramid_majestic` | `bark`, `black_marble`, `blue_paint`, `bronze`, `embers`, `end_grain`, `flame`, `leaves`, `marble`, `mortar`, `orichalc`, `rose_stone`, `stone`, `stone_cool`, `teal_stone`, `white_paint`, `wood` |
 | `pyramid_modest` | `bark`, `black_marble`, `blue_paint`, `end_grain`, `leaves`, `marble`, `mortar`, `orichalc`, `stone`, `stone_cool`, `teal_stone`, `white_paint`, `wood` |
+| `pyramid_of_the_pantheon` | `bark`, `black_marble`, `blue_paint`, `bronze`, `end_grain`, `flame`, `gilt_bronze`, `iron`, `leaves`, `marble`, `mortar`, `orichalc`, `red_paint`, `rose_stone`, `stone`, `stone_cool`, `teal_stone`, `white_paint`, `wine`, `wood` |
 | `pyramid_standard` | `bark`, `black_marble`, `blue_paint`, `bronze`, `embers`, `end_grain`, `flame`, `leaves`, `marble`, `mortar`, `orichalc`, `stone`, `stone_cool`, `teal_stone`, `white_paint`, `wood` |
 | `refinery` | `bark`, `blue_paint`, `brick`, `bronze`, `charcoal`, `dark_wood`, `embers`, `end_grain`, `flame`, `flower_ochre`, `flower_red`, `flower_white`, `flower_yellow`, `grass`, `hide`, `iron`, `leaves`, `marble`, `molten_orichalc`, `mortar`, `ore_rock`, `orichalc`, `painted_wood`, `painted_wood_ochre`, `plaster`, `roof_brown`, `roof_tile`, `rope`, `smoke`, `stone`, `stone_cool`, `thatch`, `wood` |
 | `roadblock` | `bark`, `cloth`, `end_grain`, `iron`, `ochre`, `rope`, `stone`, `wood` |

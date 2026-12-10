@@ -9590,6 +9590,43 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, mały grobowiec schodkowy Atlantydy (3 × 3): dwa tarasy z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędziami z orichalku i pasami fal, jedne schody na osi od południa; na szczycie grobowiec z marmurowych ciosów na stopniu, drzwi z orichalku nabijane guzami z muszlą nad nadprożem, fryz fal, schodkowy dach z turkusowego kamienia i wieczny płomień z orichalku na wierzchołku; muszle z orichalku na narożach, strzyżone spirale w turkusowych donicach"
  },
+ "pyramid_of_the_pantheon.glb": {
+  "building": "pyramid_of_the_pantheon",
+  "footprint": [
+   11,
+   9
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "grobowiec wszystkich bogów Atlantydy (11 × 9): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym szeroki grobowiec z marmurowych ciosów z przedsionkiem dwóch kolumn, drzwiami z orichalku, fryzem fal, schodkowym turkusowym dachem i płomieniem z orichalku; wokół czternastu bogów (kolosy sanktuariów w skali 1,8 m) na turkusowych cokołach: Zeus i Hera przy przedsionku, dwunastu na dolnym tarasie; muszle, bukszpan"
+ },
+ "pyramid_of_the_pantheon_lod1.glb": {
+  "building": "pyramid_of_the_pantheon",
+  "footprint": [
+   11,
+   9
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "grobowiec wszystkich bogów Atlantydy (11 × 9): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym szeroki grobowiec z marmurowych ciosów z przedsionkiem dwóch kolumn, drzwiami z orichalku, fryzem fal, schodkowym turkusowym dachem i płomieniem z orichalku; wokół czternastu bogów (kolosy sanktuariów w skali 1,8 m) na turkusowych cokołach: Zeus i Hera przy przedsionku, dwunastu na dolnym tarasie; muszle, bukszpan"
+ },
+ "pyramid_of_the_pantheon_ruin.glb": {
+  "building": "pyramid_of_the_pantheon",
+  "ruin": true,
+  "footprint": [
+   11,
+   9
+  ],
+  "lod": 0,
+  "source": "tools/blender/bo_collapse.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ruina po zawaleniu, grobowiec wszystkich bogów Atlantydy (11 × 9): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym szeroki grobowiec z marmurowych ciosów z przedsionkiem dwóch kolumn, drzwiami z orichalku, fryzem fal, schodkowym turkusowym dachem i płomieniem z orichalku; wokół czternastu bogów (kolosy sanktuariów w skali 1,8 m) na turkusowych cokołach: Zeus i Hera przy przedsionku, dwunastu na dolnym tarasie; muszle, bukszpan"
+ },
  "pyramid_standard.glb": {
   "building": "pyramid_standard",
   "footprint": [
