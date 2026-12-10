@@ -10471,7 +10471,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "wielka kaplica Atlantydy (8 × 8): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągła świątynia jak w cytadeli: trzy okrągłe stopnie, dziesięć kolumn, turkusowy dach pierścieniowy, bęben celli z drzwiami z orichalku, kopuła z żebrami z orichalku, latarnia z trójzębem; na narożach dolnego tarasu cztery brązowe posągi Posejdona na cokołach; muszle z orichalku, strzyżone spirale w donicach"
+  "note": "wielka kaplica Atlantydy (8 × 8): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągła świątynia jak w cytadeli: trzy okrągłe stopnie, dziesięć kolumn, turkusowy dach pierścieniowy, bęben celli z drzwiami z orichalku, kopuła z żebrami z orichalku, latarnia z trójzębem; na narożach dolnego tarasu cztery cokoły pod posągi boga (osobne modele); muszle z orichalku, strzyżone spirale w donicach"
  },
  "shrine_major_lod1.glb": {
   "building": "shrine_major",
@@ -10483,7 +10483,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "wielka kaplica Atlantydy (8 × 8): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągła świątynia jak w cytadeli: trzy okrągłe stopnie, dziesięć kolumn, turkusowy dach pierścieniowy, bęben celli z drzwiami z orichalku, kopuła z żebrami z orichalku, latarnia z trójzębem; na narożach dolnego tarasu cztery brązowe posągi Posejdona na cokołach; muszle z orichalku, strzyżone spirale w donicach"
+  "note": "wielka kaplica Atlantydy (8 × 8): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągła świątynia jak w cytadeli: trzy okrągłe stopnie, dziesięć kolumn, turkusowy dach pierścieniowy, bęben celli z drzwiami z orichalku, kopuła z żebrami z orichalku, latarnia z trójzębem; na narożach dolnego tarasu cztery cokoły pod posągi boga (osobne modele); muszle z orichalku, strzyżone spirale w donicach"
  },
  "shrine_major_ruin.glb": {
   "building": "shrine_major",
@@ -10496,7 +10496,343 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, wielka kaplica Atlantydy (8 × 8): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągła świątynia jak w cytadeli: trzy okrągłe stopnie, dziesięć kolumn, turkusowy dach pierścieniowy, bęben celli z drzwiami z orichalku, kopuła z żebrami z orichalku, latarnia z trójzębem; na narożach dolnego tarasu cztery brązowe posągi Posejdona na cokołach; muszle z orichalku, strzyżone spirale w donicach"
+  "note": "ruina po zawaleniu, wielka kaplica Atlantydy (8 × 8): dwa tarasy z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągła świątynia jak w cytadeli: trzy okrągłe stopnie, dziesięć kolumn, turkusowy dach pierścieniowy, bęben celli z drzwiami z orichalku, kopuła z żebrami z orichalku, latarnia z trójzębem; na narożach dolnego tarasu cztery cokoły pod posągi boga (osobne modele); muszle z orichalku, strzyżone spirale w donicach"
+ },
+ "shrine_major_statue_aphrodite.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Afrodyta, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_aphrodite_lod1.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Afrodyta, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_apollo.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Apollo z kitarą, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_apollo_lod1.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Apollo z kitarą, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_ares.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Ares w zbroi, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_ares_lod1.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Ares w zbroi, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_artemis.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Artemida z łukiem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_artemis_lod1.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Artemida z łukiem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_athena.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Atena z włócznią i tarczą, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_athena_lod1.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Atena z włócznią i tarczą, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_atlas.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Atlas z kulą nieba, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_atlas_lod1.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Atlas z kulą nieba, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_demeter.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Demeter ze snopem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_demeter_lod1.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Demeter ze snopem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_dionysus.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Dionizos z tyrsem i kantarosem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_dionysus_lod1.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Dionizos z tyrsem i kantarosem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_hades.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hades z dwuzębem i Cerberem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_hades_lod1.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hades z dwuzębem i Cerberem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_hephaestus.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hefajstos z młotem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_hephaestus_lod1.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hefajstos z młotem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_hera.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hera z berłem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_hera_lod1.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hera z berłem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_hermes.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hermes w locie, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_hermes_lod1.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hermes w locie, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_poseidon.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Posejdon z trójzębem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_poseidon_lod1.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Posejdon z trójzębem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_zeus.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Zeus na tronie, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_major_statue_zeus_lod1.glb": {
+  "building": "shrine_major",
+  "footprint": [
+   8,
+   8
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Zeus na tronie, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
  },
  "shrine_minor.glb": {
   "building": "shrine_minor",
@@ -10508,7 +10844,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "mała kaplica Atlantydy (3 × 3): taras 0,9 m z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędzią z orichalku i malowanym pasem fal, schody od południa; na nim okrągła otwarta świątynia z sześciu kolumn pod turkusową kopułą z żebrami z orichalku, latarnia z trójzębem; w środku brązowy Posejdon z trójzębem na cokole; muszle z orichalku na narożach tarasu, strzyżone spirale w turkusowych donicach"
+  "note": "mała kaplica Atlantydy (3 × 3): taras 0,9 m z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędzią z orichalku i malowanym pasem fal, schody od południa; na nim okrągła otwarta świątynia z sześciu kolumn pod turkusową kopułą z żebrami z orichalku, latarnia z trójzębem; w środku cokół z turkusowego kamienia pod posąg boga (osobny model); muszle z orichalku na narożach tarasu, strzyżone spirale w turkusowych donicach"
  },
  "shrine_minor_lod1.glb": {
   "building": "shrine_minor",
@@ -10520,7 +10856,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "mała kaplica Atlantydy (3 × 3): taras 0,9 m z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędzią z orichalku i malowanym pasem fal, schody od południa; na nim okrągła otwarta świątynia z sześciu kolumn pod turkusową kopułą z żebrami z orichalku, latarnia z trójzębem; w środku brązowy Posejdon z trójzębem na cokole; muszle z orichalku na narożach tarasu, strzyżone spirale w turkusowych donicach"
+  "note": "mała kaplica Atlantydy (3 × 3): taras 0,9 m z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędzią z orichalku i malowanym pasem fal, schody od południa; na nim okrągła otwarta świątynia z sześciu kolumn pod turkusową kopułą z żebrami z orichalku, latarnia z trójzębem; w środku cokół z turkusowego kamienia pod posąg boga (osobny model); muszle z orichalku na narożach tarasu, strzyżone spirale w turkusowych donicach"
  },
  "shrine_minor_ruin.glb": {
   "building": "shrine_minor",
@@ -10533,7 +10869,343 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, mała kaplica Atlantydy (3 × 3): taras 0,9 m z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędzią z orichalku i malowanym pasem fal, schody od południa; na nim okrągła otwarta świątynia z sześciu kolumn pod turkusową kopułą z żebrami z orichalku, latarnia z trójzębem; w środku brązowy Posejdon z trójzębem na cokole; muszle z orichalku na narożach tarasu, strzyżone spirale w turkusowych donicach"
+  "note": "ruina po zawaleniu, mała kaplica Atlantydy (3 × 3): taras 0,9 m z trzech kamieni (czarny i biały marmur, czerwony kamień) z krawędzią z orichalku i malowanym pasem fal, schody od południa; na nim okrągła otwarta świątynia z sześciu kolumn pod turkusową kopułą z żebrami z orichalku, latarnia z trójzębem; w środku cokół z turkusowego kamienia pod posąg boga (osobny model); muszle z orichalku na narożach tarasu, strzyżone spirale w turkusowych donicach"
+ },
+ "shrine_minor_statue_aphrodite.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Afrodyta, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_aphrodite_lod1.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Afrodyta, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_apollo.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Apollo z kitarą, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_apollo_lod1.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Apollo z kitarą, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_ares.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Ares w zbroi, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_ares_lod1.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Ares w zbroi, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_artemis.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Artemida z łukiem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_artemis_lod1.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Artemida z łukiem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_athena.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Atena z włócznią i tarczą, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_athena_lod1.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Atena z włócznią i tarczą, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_atlas.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Atlas z kulą nieba, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_atlas_lod1.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Atlas z kulą nieba, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_demeter.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Demeter ze snopem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_demeter_lod1.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Demeter ze snopem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_dionysus.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Dionizos z tyrsem i kantarosem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_dionysus_lod1.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Dionizos z tyrsem i kantarosem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_hades.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hades z dwuzębem i Cerberem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_hades_lod1.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hades z dwuzębem i Cerberem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_hephaestus.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hefajstos z młotem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_hephaestus_lod1.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hefajstos z młotem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_hera.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hera z berłem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_hera_lod1.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hera z berłem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_hermes.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hermes w locie, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_hermes_lod1.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hermes w locie, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_poseidon.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Posejdon z trójzębem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_poseidon_lod1.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Posejdon z trójzębem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_zeus.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Zeus na tronie, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_minor_statue_zeus_lod1.glb": {
+  "building": "shrine_minor",
+  "footprint": [
+   3,
+   3
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Zeus na tronie, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
  },
  "shrine_standard.glb": {
   "building": "shrine_standard",
@@ -10545,7 +11217,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "kaplica Atlantydy (6 × 6): dwa tarasy po 1,2 m z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym marmurowy Posejdon z trójzębem z orichalku na wysokim cokole z turkusowego kamienia; muszle z orichalku na narożach tarasów, strzyżone spirale w turkusowych donicach"
+  "note": "kaplica Atlantydy (6 × 6): dwa tarasy po 1,2 m z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągły basen z wodą i wysoki cokół z turkusowego kamienia pod posąg boga (osobny model); muszle z orichalku na narożach tarasów, strzyżone spirale w turkusowych donicach"
  },
  "shrine_standard_lod1.glb": {
   "building": "shrine_standard",
@@ -10557,7 +11229,7 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "kaplica Atlantydy (6 × 6): dwa tarasy po 1,2 m z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym marmurowy Posejdon z trójzębem z orichalku na wysokim cokole z turkusowego kamienia; muszle z orichalku na narożach tarasów, strzyżone spirale w turkusowych donicach"
+  "note": "kaplica Atlantydy (6 × 6): dwa tarasy po 1,2 m z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągły basen z wodą i wysoki cokół z turkusowego kamienia pod posąg boga (osobny model); muszle z orichalku na narożach tarasów, strzyżone spirale w turkusowych donicach"
  },
  "shrine_standard_ruin.glb": {
   "building": "shrine_standard",
@@ -10570,7 +11242,343 @@
   "source": "tools/blender/bo_collapse.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ruina po zawaleniu, kaplica Atlantydy (6 × 6): dwa tarasy po 1,2 m z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym marmurowy Posejdon z trójzębem z orichalku na wysokim cokole z turkusowego kamienia; muszle z orichalku na narożach tarasów, strzyżone spirale w turkusowych donicach"
+  "note": "ruina po zawaleniu, kaplica Atlantydy (6 × 6): dwa tarasy po 1,2 m z trzech kamieni z krawędziami z orichalku i pasami fal, schody od południa; na górnym okrągły basen z wodą i wysoki cokół z turkusowego kamienia pod posąg boga (osobny model); muszle z orichalku na narożach tarasów, strzyżone spirale w turkusowych donicach"
+ },
+ "shrine_standard_statue_aphrodite.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Afrodyta, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_aphrodite_lod1.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Afrodyta, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_apollo.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Apollo z kitarą, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_apollo_lod1.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Apollo z kitarą, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_ares.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Ares w zbroi, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_ares_lod1.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Ares w zbroi, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_artemis.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Artemida z łukiem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_artemis_lod1.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Artemida z łukiem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_athena.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Atena z włócznią i tarczą, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_athena_lod1.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Atena z włócznią i tarczą, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_atlas.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Atlas z kulą nieba, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_atlas_lod1.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Atlas z kulą nieba, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_demeter.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Demeter ze snopem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_demeter_lod1.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Demeter ze snopem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_dionysus.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Dionizos z tyrsem i kantarosem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_dionysus_lod1.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Dionizos z tyrsem i kantarosem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_hades.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hades z dwuzębem i Cerberem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_hades_lod1.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hades z dwuzębem i Cerberem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_hephaestus.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hefajstos z młotem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_hephaestus_lod1.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hefajstos z młotem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_hera.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hera z berłem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_hera_lod1.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hera z berłem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_hermes.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hermes w locie, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_hermes_lod1.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Hermes w locie, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_poseidon.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Posejdon z trójzębem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_poseidon_lod1.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Posejdon z trójzębem, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_zeus.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Zeus na tronie, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
+ },
+ "shrine_standard_statue_zeus_lod1.glb": {
+  "building": "shrine_standard",
+  "footprint": [
+   6,
+   6
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "posąg boga kaplicy (R-024): Zeus na tronie, kolos jego sanktuarium w skali kaplicy, na jej cokole; rysowany przez grę nad modelem kaplicy"
  },
  "spring_cleft.glb": {
   "building": "spring",

@@ -909,7 +909,9 @@ func _process(_d: float) -> bool:
 			check(game._model(game.shrine_statue(size, god)) != null and game._model(game.shrine_statue(size, god) + "_lod1") != null,
 				"the god of the shrine: " + game.shrine_statue(size, god))
 	check(game.shrine_statue("shrine_minor", "") == "shrine_minor_statue_poseidon", "a shrine with no god (before v53): Poseidon")
-	game._add_building({"id": 999001, "building_type": "shrine_standard", "x": 2, "y": 2, "width": 6, "height": 6, "dedication": "hera"})
+	var fake: Dictionary = game.sim.get_buildings()[0].duplicate()  # every key a building has, then a shrine's
+	fake.merge({"id": 999001, "building_type": "shrine_standard", "width": 6, "height": 6, "dedication": "hera", "parent": 0}, true)
+	game._add_building(fake)
 	var shrine_node: Node3D = game.building_nodes[999001]
 	check(shrine_node.has_node("Statue") and str(shrine_node.get_node("Statue").get_meta("piece_model")) == "shrine_standard_statue_hera"
 		and shrine_node.get_node("Statue").transform == shrine_node.get_node("Model").transform, "Hera on the shrine's pedestal, in its place")

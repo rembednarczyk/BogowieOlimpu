@@ -27,6 +27,7 @@ import bo_atlantis_ae as A
 import bo_baths as BA
 import bo_detail as D
 import bo_garden as G
+import bo_hermes as HE
 import bo_monuments as MO
 import bo_observatory as OB
 import bo_sanctuary as SA
@@ -353,6 +354,11 @@ def _native(b, rng, god_id, cx, cy, z):
         SA._enthroned(b, cx, cy - 0.1 * ZEUS_S, z, ZEUS_S)
         b.solid_since("god", m)
         return 1.35 * ZEUS_S
+    if god_id == "hermes" and not b.detail:  # his far view thicker: it stands alone, not among a sanctuary's parts
+        m = b.mark()
+        HE.hermes(b, cx, cy, z, s=1.8, yaw=0.5, bulk=2.0)
+        b.solid_since("colossus", m)
+        return COLOSSI["hermes"][1]
     fn, h, at, die = COLOSSI[god_id]
     at_xy = (cx - 0.3, cy) if god_id == "hermes" else (cx, cy)  # Hermes stands 0.3 east of GOD
     with _no_pedestal(), SA._level(PAVE=z, **{at: at_xy, die: (0.3, 0.0)}):
