@@ -40,14 +40,14 @@ Priorytet = ważność × zasięg / koszt. S1 zawsze pierwsze.
 - Test "co dziś pada": `tools/checks/test_check_lod_fit.py` (w CI): wierzchołki o fazie 0,975-0,995 muszą wejść do porównania, rusztowanie, dzika trawa i dobra warunkowe nie; pada przy progu 0,99.
 - Przyczyna: próg ustawiony przed wprowadzeniem wykończenia (B-040); dzika trawa dzieliła fazę z wykończeniem. Poprawka: próg 0,999; trawa ma własną fazę `GROUND_COVER` 0,997 (`bo_asset.py`, `_tag` jej nie przelicza), którą kontrola pomija; drzewo oliwne z daleka ma wszystkie kępy korony. Zapadka `tools/checks/lod_fit_baseline.json` (widok z listy nie może urosnąć, naprawiony musi z niej zejść) jest po poprawce pusta.
 
-### B-031 [S3] Ruina tego samego modelu wychodzi inna przy każdym eksporcie
-- Status: otwarte (znalezione 2026-11-29 przy kolizjach; nie naprawiane, żeby nie zmieniać wszystkich ruin w tej zmianie)
-- Miejsce i liczba wystąpień: `tools/blender/bo_collapse.py` (`ruin`); każda ruina: `common_housing_2_ruin.glb` z niezmienionego modelu ma przy każdym eksporcie te same 7 863 072 bajty, ale inną zawartość (trzy eksporty, trzy różne sumy SHA-256).
-- Dowód: `blender -b --factory-startup --python tools/blender/models.py -- <katalog> common_housing_2` dwa razy: inne `common_housing_2_ruin.glb`; `common_housing_2.glb` za każdym razem ten sam.
-- Test "co dziś pada": do napisania: dwa eksporty jednej ruiny, ta sama suma.
-- Przyczyna (do sprawdzenia): kolejność wierzchołków brana ze zbioru (`list({v for f in faces ...})`) zależy od adresów w pamięci; środek kawałka i dalsze losowanie idą w innej kolejności. Rekomendacja: sortować po indeksie wierzchołka, jedna zmiana wszystkich ruin w osobnym commicie.
-
 ## Naprawione
+
+### B-031 [S3] Ruina tego samego modelu wychodzi inna przy każdym eksporcie
+- Status: naprawione (2026-12-10; znalezione 2026-11-29 przy kolizjach)
+- Miejsce i liczba wystąpień: `tools/blender/bo_collapse.py` (`ruin`); każda ruina z wytłoczonymi kawałkami: `common_housing_2_ruin.glb` z niezmienionego modelu miał przy każdym eksporcie te same 10 441 788 bajtów i inną sumę SHA-256. Upadek (`_ruin.bin`) był za każdym razem ten sam.
+- Dowód: dwa eksporty `common_housing_2` do dwóch katalogów: te same pozycje, normalne, UV i kolory wierzchołków, te same trójkąty (99 193), inna kolejność 36 702 z nich w buforze indeksów. Po poprawce obie sumy równe (`2ef2875ace96…`).
+- Test "co dziś pada": `tools/blender/test_checks.py`, `ruin_twice`: dwór 14 cienkich paneli z tynku i cegieł, ruina dwa razy, pliki muszą być identyczne; na starym `bo_collapse.py` trzy uruchomienia, trzy razy różne pliki.
+- Przyczyna: `bmesh.ops.extrude_face_region` dokłada nowe ściany w kolejności, której bmesh nie trzyma między uruchomieniami; przypuszczenie ze zbiorem wierzchołków (`list({...})`) nie było przyczyną (upadek się nie zmieniał), ale też zamienione na kolejność ścian (`dict.fromkeys`). Poprawka: przed zapisem ściany ruiny sortowane po indeksach swoich wierzchołków. Ruiny w repo zmienią sumę przy najbliższym eksporcie danego modelu (tylko kolejność trójkątów, wygląd i upadek bez zmian).
 
 ### B-044 [S3] Ziemia za murkiem w sanktuariach przykryta płytami posadzki
 - Status: naprawione (2026-12-06, znalezione przy sanktuarium Hery)

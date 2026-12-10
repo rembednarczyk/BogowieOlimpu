@@ -429,5 +429,33 @@ if slabs_in(()) == 0:
     failures.append("B-044: the paving lays no slabs where it should (the test sees none)")
 if slabs_in(((2.0, 2.0, 6.0, 6.0),)):
     failures.append("B-044: slabs under a walled patch of earth: %d faces" % slabs_in(((2.0, 2.0, 6.0, 6.0),)))
+
+
+def ruin_twice():
+    """B-031: the same ruin twice from the same model. A small yard of thin plastered panels (each extruded to its
+    material's thickness by the ruin) and bricks; the two files must be the same, byte for byte."""
+    import hashlib
+    import random
+    import tempfile
+    import bo_collapse as C
+    sums = []
+    for run in range(2):
+        A.reset()
+        b = A.Builder("sp_b31", 2, 2)
+        g = random.Random(5)
+        for k in range(14):
+            x, y = 0.3 + 0.24 * k, 0.4 + 0.2 * (k % 5)
+            b.solid("panel %d" % k, x * M, -(y + 0.02) * M, 0, (x + 0.2) * M, -y * M, 1.6 * M)
+            b.box(x * M, -(y + 0.01) * M, 0, 0.2 * M, 0.01 * M, 1.6 * M, "plaster", stage=0.3, tint=g.uniform(0.4, 0.6))
+            b.box(x * M, -(y + 1.6) * M, 0, 0.2 * M, 0.1 * M, 0.08 * M, "brick", stage=0.2, tint=0.5)
+        with tempfile.TemporaryDirectory(prefix="sp_b31_") as d:
+            A.export(C.ruin(b, d, "sp_b31"), pathlib.Path(d) / "sp_b31_ruin.glb")
+            sums.append(hashlib.sha256((pathlib.Path(d) / "sp_b31_ruin.glb").read_bytes()).hexdigest())
+    return sums
+
+
+_r = ruin_twice()
+if _r[0] != _r[1]:
+    failures.append("B-031: the same ruin twice came out different (%s, %s)" % (_r[0][:12], _r[1][:12]))
 print("\n".join(failures) or "test_checks: all passed")
 sys.exit(1 if failures else 0)

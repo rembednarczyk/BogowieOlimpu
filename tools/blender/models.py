@@ -2200,7 +2200,7 @@ def main():
         if os.environ.get("BO_AUDIT"):
             continue
         # The house of each level fallen (bo_collapse.py); a shelter by its own look (its tents differ).
-        if os.environ.get("BO_SKIP_RUINS"):  # the audit of all: ruins are not repeatable (B-031)
+        if os.environ.get("BO_SKIP_RUINS"):  # the audit of all: the ruins take long
             continue
         if re.fullmatch(r"common_housing_\d+", name) or re.fullmatch(r"common_housing_1_[a-z]+", name) \
                 or name in RUINED:

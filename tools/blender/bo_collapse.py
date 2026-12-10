@@ -141,7 +141,7 @@ def ruin(b, out_dir, name):
             if f.is_valid:
                 animal_of[f] = i
     for faces in _islands(bm):
-        vs = list({v for f in faces for v in f.verts})
+        vs = list(dict.fromkeys(v for f in faces for v in f.verts))  # in the faces' order, not by address (B-031)
         c = sum((v.co for v in vs), Vector()) / len(vs)
         k = kind(faces[0])
         if faces[0] in animal_of:
@@ -213,7 +213,7 @@ def ruin(b, out_dir, name):
     bodies = []
     for key in sorted(chunks, key=str):
         faces = chunks[key]
-        vs = list({v for f in faces for v in f.verts})
+        vs = list(dict.fromkeys(v for f in faces for v in f.verts))  # in the faces' order, not by address (B-031)
         c0, he, axes = _obb(vs)
         # A piece the model shows as a surface (a plastered gable, a shutter, a sheet of thatch) gets its
         # material's thickness (bo_asset.THICKNESS), backwards, into the house, where nothing sees it yet.
@@ -238,9 +238,9 @@ def ruin(b, out_dir, name):
                 v.co.x = min(max(v.co.x, 0.0), W)
                 v.co.y = min(max(v.co.y, -H), 0.0)
                 v.co.z = max(v.co.z, 0.0)
-            faces = faces + list({f for v in new_v for f in v.link_faces if f not in have})
+            faces = faces + list(dict.fromkeys(f for v in new_v for f in v.link_faces if f not in have))  # B-031
             chunks[key] = faces
-            vs = list({v for f in faces for v in f.verts})
+            vs = list(dict.fromkeys(v for f in faces for v in f.verts))  # in the faces' order, not by address (B-031)
             c0, he, axes = _obb(vs)
         bodies.append({"faces": faces, "c0": c0, "he": he, "axes": axes, "mat": MATERIALS[key[0]], "kind": key[0],
                        "density": M.MATERIALS[heavy]["density"],
@@ -257,6 +257,12 @@ def ruin(b, out_dir, name):
                 loop[b.pivot].uv = (float(i), 0.0)
     frames = _fall(bodies, statics, W, H, rng)
     _write_bin(pathlib.Path(out_dir) / (name + "_ruin.bin"), frames, len(bodies) + 1)
+    # The faces in an order of their own (B-031): the extrusions append their new faces in an order bmesh does not
+    # keep from run to run, so the same ruin came out with its triangles shuffled; sorted by their vertices' indices
+    # (the vertices are in a fixed order), each export of an unchanged model gives the same file.
+    bm.verts.index_update()
+    rank = {f: i for i, f in enumerate(sorted(bm.faces, key=lambda f: tuple(v.index for v in f.verts)))}
+    bm.faces.sort(key=lambda f: rank[f])  # bmesh sorts by a number only
     return b.finish_mesh()
 
 
