@@ -68,7 +68,7 @@ DOOR_W, DOOR_H = 1.4, 2.6
 ALTAR = (8.9, 8.5, 11.1, 9.3)  # x0, y0, x1, y1
 ALTAR_H = 1.0
 GOD = (2.7, 9.3)  # the colossus's pedestal's middle
-GOD_DIE = (0.62, 1.4)  # its half width, its height
+GOD_DIE = (0.7, 4.6)  # its half width, its height: a pillar over the town's roofs (owner 2026-12-10; 1.4 m until then)
 GOD_H = 3.4
 MAENADS = (6.1, 13.9)  # x of their pedestals either side of the steps
 MAENAD_Y = 8.3
@@ -397,7 +397,9 @@ def krater(b, rng):
 def greens(b, rng):
     """Ivy on the cella's east wall, laurels in pots by the porch's steps."""
     if b.detail:
-        D.ivy(b, CELLA[0] + CELLA[2], CELLA[1] + 0.3, CELLA[3] - 0.6, STYL, STYL + 2.6, rng, along_x=False, out=1)
+        cx, cy, cw, cd = LOFTY["CELLA"]
+        st = PAVE + LOFTY["STEPS"] * LOFTY["STEP_H"]
+        D.ivy(b, cx + cw, cy + 0.3, cd - 0.6, st, st + 2.6, rng, along_x=False, out=1)
     for px in (5.2, 14.8):
         D.potted_plant(b, px, 10.9, scale=0.75, rng=rng, z=PAVE, name="laurel %.1f" % px, bloom=None)
 
@@ -405,15 +407,17 @@ def greens(b, rng):
 def build_dionysus(b, rng, room):
     b.wonk = 0.25  # the hand-made swell grows with the distance from the middle (bo_asset._wonk): 10 tiles wide, as the stadium
     paving(b, 20.0, 12.0, rng, SPECIAL["sanctuary_dionysus"])
-    krepis(b, rng)
-    temple(b, rng, room, lambda bb, c: grapes_relief(bb, c))
+    with _level(**LOFTY):
+        krepis(b, rng)
+        temple(b, rng, room, lambda bb, c: grapes_relief(bb, c))
     altar(b, rng, offering=wine_offering)
     colossus(b, rng)
     maenads(b, rng)
     pergolas(b, rng)
     krater(b, rng)
     greens(b, rng)
-    scaffolds(b, [(TEMPLE, 5.6)] + [(pg, PERGOLA_H + 0.6) for pg in PERGOLAS]
+    temenos(b, rng, 20.0, 12.0)
+    scaffolds(b, [(LOFTY["TEMPLE"], LOFTY_H)] + [(pg, PERGOLA_H + 0.6) for pg in PERGOLAS]
               + [((GOD[0] - 0.9, GOD[1] - 0.9, GOD[0] + 0.9, GOD[1] + 0.9), GOD_DIE[1] + GOD_H + 0.4)])
 
 
@@ -426,38 +430,60 @@ def scaffolds(b, parts, dx=0.0, bases=None):
 
 
 
+# The god's colours in the sanctuary (owner 2026-12-10): no terracotta, the houses' roof, anywhere in it; the temple
+# gold, the stoas, the porticoes and the gateway in the god's tiles, the precinct's wall with a band of his colour.
+ROOF, BAND = "roof_tile", "blue_paint"  # set for each sanctuary by `STYLE` (BUILD)
+STYLE = {"sanctuary_dionysus": ("roof_patina", "porphyry"), "sanctuary_hermes": ("roof_patina", "blue_paint"),
+         "sanctuary_aphrodite": ("roof_turquoise", "rose_stone"), "sanctuary_ares": ("roof_brown", "red_paint"),
+         "sanctuary_hephaestus": ("roof_slate", "porphyry"), "sanctuary_artemis": ("roof_slate", "teal_stone"),
+         "sanctuary_apollo": ("roof_gold", "rose_stone"), "sanctuary_athena": ("roof_patina", "green_stone"),
+         "sanctuary_atlas": ("roof_turquoise", "orichalc"), "sanctuary_demeter": ("roof_brown", "ochre"),
+         "sanctuary_hera": ("roof_turquoise", "teal_stone"), "sanctuary_hades": ("roof_slate", "black_marble"),
+         "sanctuary_poseidon": ("roof_turquoise", "blue_paint"), "sanctuary_zeus": ("roof_slate", "blue_paint"),
+         "sanctuary_poseidon_citadel": ("roof_turquoise", "blue_paint")}
 TEMENOS_H = 2.0  # the sacred precinct's wall over the paving (owner 2026-12-10: the sanctuaries stand out of the town)
 TEMENOS_T = 0.45
 
 
-def temenos(b, rng, w, d, band, gate, roof, gate_w=3.2, gate_d=1.9, col_h=4.2, z=None):
+def temenos(b, rng, w, d, gate=None, band=None, roof=None, gate_w=3.2, gate_d=1.9, col_h=4.2, z=None):
     """The wall of the sacred precinct (temenos, owner 2026-12-10: "zdecydowanie mają się wyróżniać na tle miasta")
-    round the plot's edge: courses of marble blocks, a course painted in the god's colour (`band`) under a marble
-    coping with a white meander on it, outward; in the south wall the gateway (propylon) on the plot's axis at x
-    `gate`: two marble piers ending the wall, two Doric columns between them under a beam, its gable south roofed
-    in the god's tiles (`roof`), inside the plot. `z` the wall's foot (the paving)."""
+    round the plot's edge: courses of marble blocks, a course painted in the god's colour (`band`, STYLE) under a
+    marble coping with a white meander on it, outward; in the south wall the gateway (propylon) on the plot's axis,
+    or at each x of `gate` (a tuple): two marble piers ending the wall, two Doric columns between them under a beam,
+    its gable south roofed in the god's tiles (`roof`), `gate_d` deep into the plot. `z` the wall's foot."""
     z = PAVE if z is None else z
+    gates = (w / 2,) if gate is None else (gate if isinstance(gate, tuple) else (gate,))
+    band, roof = band or BAND, roof or ROOF
     g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " temenos")
     th, h = TEMENOS_T, TEMENOS_H
     hb = h - 0.42  # the ashlar under the band and the coping
-    gx0, gx1 = gate - gate_w / 2, gate + gate_w / 2
-    runs = [(0.0, 0.0, w, th, True), (0.0, th, th, d - th, False), (w - th, th, th, d - th, False),
-            (th, d - th, gx0 - 0.6 - th, th, True), (gx1 + 0.6, d - th, w - th - gx1 - 0.6, th, True)]
-    for k, (x, y, rw, rd, along) in enumerate(runs):
+    runs = [(0.0, 0.0, w, th, True, False), (0.0, th, th, d - th, False, False), (w - th, th, th, d - th, False, True)]
+    x = th
+    for gx in sorted(gates):  # the south wall between the gateways' piers
+        runs.append((x, d - th, gx - gate_w / 2 - 0.6 - x, th, True, True))
+        x = gx + gate_w / 2 + 0.6
+    runs.append((x, d - th, w - th - x, th, True, True))
+    for x, y, rw, rd, along, seen in runs:
         _ashlar(b, g, x, y, rw, rd, z, hb, (0.04, 0.1), along, block="temenos")
         b.solid("temenos band", t(x), t(y), t(z + hb), t(x + rw), t(y + rd), t(z + h), block="temenos")
         b.cbox(t(x), t(y), t(z + hb), t(rw), t(rd), t(0.28), t(0.01), band, stage=0.11, tint=0.55)
         b.cbox(t(x - (0.04 if x > 0 else 0)), t(y - (0.04 if y > 0 else 0)), t(z + hb + 0.28),
                t(rw + (0.04 if x > 0 else 0) + (0.04 if x + rw < w else 0)), t(rd + (0.04 if y > 0 else 0) + (0.04 if y + rd < d else 0)),
                t(0.14), t(0.01), "marble", stage=0.12, tint=0.65)
-        if b.detail and k in (2, 3, 4):  # the meander on the faces the camera sees: east, south
+        if b.detail and seen:  # the meander on the faces the camera sees: east, south
             if along:
                 D.meander(b, x + 0.08, y + rd + 0.004, rw - 0.16, z + hb + 0.06, along_x=True, outward=1, unit=0.07,
                           part="white_paint", stage=0.12)
             else:
                 D.meander(b, x + rw + 0.004, y + 0.08, rd - 0.16, z + hb + 0.06, along_x=False, outward=1, unit=0.07,
                           part="white_paint", stage=0.12)
-    # the gateway
+    for gate in gates:
+        _propylon(b, rng, gate, d, band, roof, gate_w, gate_d, col_h, z)
+
+
+def _propylon(b, rng, gate, d, band, roof, gate_w, gate_d, col_h, z):
+    """A gateway of the precinct's wall (temenos)."""
+    gx0, gx1 = gate - gate_w / 2, gate + gate_w / 2
     y1, y0 = d, d - gate_d
     for px in (gx0 - 0.6, gx1):  # the piers, as deep as the gateway
         b.solid("propylon pier", t(px), t(y0), t(z), t(px + 0.6), t(y1), t(z + col_h + 0.5), block="propylon")
@@ -465,13 +491,13 @@ def temenos(b, rng, w, d, band, gate, roof, gate_w=3.2, gate_d=1.9, col_h=4.2, z
         b.cbox(t(px - 0.03), t(y0 - 0.03), t(z + col_h - 0.3), t(0.66), t(gate_d + 0.03), t(0.3), t(0.012), band, stage=0.42,
                tint=0.55)
     for cx in (gate - gate_w / 6, gate + gate_w / 6):
-        D.doric_column(b, cx, y1 - 0.45, z, col_h, radius=0.24, stage=0.45, group="propylon")
+        D.doric_column(b, cx, y1 - min(0.45, gate_d / 2), z, col_h, radius=0.24, stage=0.45, group="propylon")
     zb = z + col_h
     b.solid("propylon beam", t(gx0 - 0.6), t(y0), t(zb), t(gx1 + 0.6), t(y1), t(zb + 0.5), block="propylon")
     b.cbox(t(gx0 - 0.6), t(y0), t(zb), t(gate_w + 1.2), t(gate_d), t(0.5), t(0.012), "marble", stage=0.5, tint=0.62)
     if b.detail:
         D.meander(b, gx0 - 0.5, y1 + 0.004, gate_w + 1.0, zb + 0.12, along_x=True, outward=1, unit=0.08, part=band, stage=0.52)
-    o = 0.3
+    o = min(0.3, gate_d / 4)
     D.tiled_roof(b, gx0 - 0.6 + o, y0 + o, gate_w + 1.2 - 2 * o, gate_d - 2 * o, zb + 0.5, 0.8, rng, along_x=False, overhang=o,
                  antefix=True, gable="marble", stage=(0.6, 0.7), tiles=roof)
     if b.detail:
@@ -578,7 +604,7 @@ def _wall_ends(b, x0, y0, x1, y1, height, finial, name):
         D.wall_end(b, px, y0 - 0.1, w, dd, PAVE, height + 0.3, finial=finial, name="%s end %d" % (name, k + 1))
 
 
-def stoas(b, rng, rects=None, tiles="roof_tile"):
+def stoas(b, rng, rects=None, tiles=None):
     """A stoa for travellers either side of the temple: marble walls north, west and east, open to the south on
     three Doric columns under a beam, a tiled roof with its ridge along x, a boarded ceiling; a marble bench along
     the back wall."""
@@ -598,7 +624,7 @@ def stoas(b, rng, rects=None, tiles="roof_tile"):
         if b.detail:
             D.meander(b, x0 + 0.1, y1 + 0.005, w - 0.2, z1 - 0.28, along_x=True, outward=1, unit=0.07, part="red_paint", stage=0.62)
         D.tiled_roof(b, x0, y0, w, d, z1, 0.6, rng, along_x=True, overhang=0.3, antefix=True, gable="marble", stage=(0.7, 0.95),
-                     tiles=tiles)
+                     tiles=tiles or ROOF)
         b.solid("stoa bench", t(x0 + 0.6), t(y0 + th), t(PAVE), t(x1 - 0.6), t(y0 + th + 0.45), t(PAVE + 0.45))
         b.cbox(t(x0 + 0.6), t(y0 + th), t(PAVE + 0.33), t(w - 1.2), t(0.45), t(0.12), t(0.012), "marble", stage=0.65, tint=0.62)
         for lx in (x0 + 0.75, (x0 + x1) / 2, x1 - 0.95):
@@ -653,7 +679,7 @@ def hermes_greens(b, rng):
 # the paving, half again a house of the seventh level (7.4 m); the colossus on a pillar over the town's roofs.
 LOFTY = dict(STEPS=4, STEP_H=0.4, TEMPLE=(5.1, 0.5, 14.9, 7.8), CELLA=(6.3, 1.6, 7.4, 3.3), WALL_H=7.4, BEAM=0.7, COL_R=0.4,
              _COL_Y=6.1, _FRONT=6.6, RISE=0.95, OVER=0.5, DOOR_W=2.2, DOOR_H=4.4)
-HERMES_ROOF, HERMES_BAND = "roof_patina", "blue_paint"
+LOFTY_H = 11.2  # the lofty temple's scaffold: its ridge (about 10.6 m) and a little
 
 
 def build_hermes(b, rng, room):
@@ -668,10 +694,10 @@ def build_hermes(b, rng, room):
         hermes_colossus(b, rng)
         gdie = GOD_DIE
     herms(b, rng)
-    stoas(b, rng, tiles=HERMES_ROOF)
+    stoas(b, rng)
     cairn(b, rng)
     hermes_greens(b, rng)
-    temenos(b, rng, 24.0, 12.0, HERMES_BAND, 12.0, HERMES_ROOF)
+    temenos(b, rng, 24.0, 12.0)
     gx, gy = GOD[0] + 0.3, GOD[1]
     x0, y0, x1, y1 = LOFTY["TEMPLE"]
     scaffolds(b, [((x0 + HX, y0, x1 + HX, y1), ridge + 0.6)] + [(st, STOA_H + 1.0) for st in STOAS]
@@ -833,16 +859,18 @@ def aphrodite_greens(b, rng):
 def build_aphrodite(b, rng, room):
     b.wonk = 0.2  # the hand-made swell grows with the distance from the middle (bo_asset._wonk): 14 tiles wide
     paving(b, 28.0, 12.0, rng)
-    krepis(b, rng, dx=AX)
-    temple(b, rng, room, lambda bb, c: shell_relief(bb, c), dx=AX)
+    with _level(**LOFTY):
+        krepis(b, rng, dx=AX)
+        temple(b, rng, room, lambda bb, c: shell_relief(bb, c), dx=AX)
     altar(b, rng, dx=AX, offering=rose_offering, ivy=False)
     aphrodite_colossus(b, rng)
     graces(b, rng)
     rose_garden(b, rng)
     shell_pool(b, rng)
     aphrodite_greens(b, rng)
-    x0, y0, x1, y1 = TEMPLE
-    scaffolds(b, [((x0 + AX, y0, x1 + AX, y1), 5.6)]
+    x0, y0, x1, y1 = LOFTY["TEMPLE"]
+    temenos(b, rng, 28.0, 12.0)
+    scaffolds(b, [((x0 + AX, y0, x1 + AX, y1), LOFTY_H)]
               + [((GOD[0] - 0.9, GOD[1] - 0.9, GOD[0] + 0.9, GOD[1] + 0.9), GOD_DIE[1] + GOD_H + 0.4)])
 
 
@@ -1024,8 +1052,9 @@ def ares_greens(b, rng):
 def build_ares(b, rng, room):
     b.wonk = 0.2  # the hand-made swell grows with the distance from the middle (bo_asset._wonk): 13 tiles wide
     paving(b, 26.0, 16.0, rng)
-    krepis(b, rng, dx=RX, dy=RY)
-    temple(b, rng, room, lambda bb, c: ares_relief(bb, c), dx=RX, dy=RY)
+    with _level(**LOFTY):
+        krepis(b, rng, dx=RX, dy=RY)
+        temple(b, rng, room, lambda bb, c: ares_relief(bb, c), dx=RX, dy=RY)
     altar(b, rng, dx=RX, dy=RY, offering=arms_offering, ivy=False)
     ares_colossus(b, rng)
     hoplites(b, rng)
@@ -1033,9 +1062,10 @@ def build_ares(b, rng, room):
     trophy(b, rng)
     team(b, rng)
     ares_greens(b, rng)
-    x0, y0, x1, y1 = TEMPLE
+    x0, y0, x1, y1 = LOFTY["TEMPLE"]
     gx, gy = ARES_GOD
-    scaffolds(b, [((x0 + RX, y0 + RY, x1 + RX, y1 + RY), 5.6), (SHIELD_WALL, SHIELD_WALL_H + 0.6), (TEAM, TEAM_H + 2.4),
+    temenos(b, rng, 26.0, 16.0)
+    scaffolds(b, [((x0 + RX, y0 + RY, x1 + RX, y1 + RY), LOFTY_H), (SHIELD_WALL, SHIELD_WALL_H + 0.6), (TEAM, TEAM_H + 2.4),
                   ((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + GOD_H + 0.6)])
 
 
@@ -1160,7 +1190,8 @@ def forge(b, rng):
     b.box(t(x0 + th), t(y0 + th), t(z1 - 0.1), t(w - 2 * th), t(d - th - 0.5), t(0.1), "dark_wood", stage=0.62, tint=0.4)
     if b.detail:
         D.meander(b, x0 + 0.1, y1 + 0.005, w - 0.2, z1 - 0.28, along_x=True, outward=1, unit=0.07, part="red_paint", stage=0.62)
-    D.tiled_roof(b, x0, y0, w, d, z1, 0.6, rng, along_x=True, overhang=0.3, antefix=True, gable="marble", stage=(0.7, 0.95))
+    D.tiled_roof(b, x0, y0, w, d, z1, 0.6, rng, along_x=True, overhang=0.3, antefix=True, gable="marble", stage=(0.7, 0.95),
+                 tiles=ROOF)
     # The hearth: a block of stone at working height, a kerb round its top, coals heaped on it, flames.
     hx0, hy0, hx1, hy1 = F_HEARTH
     hz = PAVE + 0.72
@@ -1239,17 +1270,19 @@ def heph_greens(b, rng):
 def build_hephaestus(b, rng, room):
     b.wonk = 0.2  # 13 tiles wide, as Ares's
     paving(b, 26.0, 16.0, rng, SPECIAL["sanctuary_hephaestus"])
-    krepis(b, rng, dx=RX, dy=RY)
-    temple(b, rng, room, lambda bb, c: tools_relief(bb, c), dx=RX, dy=RY)
+    with _level(**LOFTY):
+        krepis(b, rng, dx=RX, dy=RY)
+        temple(b, rng, room, lambda bb, c: tools_relief(bb, c), dx=RX, dy=RY)
     altar(b, rng, dx=RX, dy=RY, offering=fire_offering, ivy=False)
     heph_colossus(b, rng)
     maidens(b, rng)
     forge(b, rng)
     tripods(b, rng)
     heph_greens(b, rng)
-    x0, y0, x1, y1 = TEMPLE
+    x0, y0, x1, y1 = LOFTY["TEMPLE"]
     gx, gy = HEPH_GOD
-    scaffolds(b, [((x0 + RX, y0 + RY, x1 + RX, y1 + RY), 5.6), (FORGE, FORGE_H + 1.2), (TRIPODS, TRIPODS_H + 1.8),
+    temenos(b, rng, 26.0, 16.0)
+    scaffolds(b, [((x0 + RX, y0 + RY, x1 + RX, y1 + RY), LOFTY_H), (FORGE, FORGE_H + 1.2), (TRIPODS, TRIPODS_H + 1.8),
                   ((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + GOD_H + 0.8)])
 
 
@@ -1417,17 +1450,19 @@ def artemis_greens(b, rng):
 def build_artemis(b, rng, room):
     b.wonk = 0.16  # 16 tiles wide
     paving(b, 32.0, 20.0, rng)
-    krepis(b, rng, dx=TX, dy=TY)
-    temple(b, rng, room, lambda bb, c: crescent_relief(bb, c), dx=TX, dy=TY)
+    with _level(**LOFTY):
+        krepis(b, rng, dx=TX, dy=TY)
+        temple(b, rng, room, lambda bb, c: crescent_relief(bb, c), dx=TX, dy=TY)
     altar(b, rng, dx=TX, dy=TY, offering=torches, ivy=False)
     artemis_colossus(b, rng)
     huntresses(b, rng)
     sacred_grove(b, rng)
     trophy_wall(b, rng)
     artemis_greens(b, rng)
-    x0, y0, x1, y1 = TEMPLE
+    x0, y0, x1, y1 = LOFTY["TEMPLE"]
     gx, gy = ARTEMIS_GOD
-    scaffolds(b, [((x0 + TX, y0 + TY, x1 + TX, y1 + TY), 5.6), (TROPHY_WALL, TROPHY_WALL_H + 0.6),
+    temenos(b, rng, 32.0, 20.0)
+    scaffolds(b, [((x0 + TX, y0 + TY, x1 + TX, y1 + TY), LOFTY_H), (TROPHY_WALL, TROPHY_WALL_H + 0.6),
                   ((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + GOD_H + 0.6)])
 
 
@@ -1638,8 +1673,9 @@ def apollo_greens(b, rng):
 def build_apollo(b, rng, room):
     b.wonk = 0.16  # 16 tiles wide
     paving(b, 32.0, 20.0, rng)
-    krepis(b, rng, dx=TX, dy=TY)
-    temple(b, rng, room, lambda bb, c: sun_relief(bb, c), dx=TX, dy=TY)
+    with _level(**LOFTY):
+        krepis(b, rng, dx=TX, dy=TY)
+        temple(b, rng, room, lambda bb, c: sun_relief(bb, c), dx=TX, dy=TY)
     altar(b, rng, dx=TX, dy=TY, offering=libation_offering, ivy=False)
     apollo_colossus(b, rng)
     muses(b, rng)
@@ -1647,9 +1683,10 @@ def build_apollo(b, rng, room):
     laurels(b, rng)
     spring(b, rng)
     apollo_greens(b, rng)
-    x0, y0, x1, y1 = TEMPLE
+    x0, y0, x1, y1 = LOFTY["TEMPLE"]
     gx, gy = ARTEMIS_GOD
-    scaffolds(b, [((x0 + TX, y0 + TY, x1 + TX, y1 + TY), 5.6), (SPRING_WALL, SPRING_WALL_H + 0.6),
+    temenos(b, rng, 32.0, 20.0)
+    scaffolds(b, [((x0 + TX, y0 + TY, x1 + TX, y1 + TY), LOFTY_H), (SPRING_WALL, SPRING_WALL_H + 0.6),
                   ((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + GOD_H + 0.6)])
 
 
@@ -1948,18 +1985,20 @@ def athena_greens(b, rng):
 def build_athena(b, rng, room):
     b.wonk = 0.16  # 16 tiles wide
     paving(b, 32.0, 24.0, rng, SPECIAL["sanctuary_athena"], bare=(ENCLOSURE,))
-    krepis(b, rng, dx=TX, dy=AY)
-    temple(b, rng, room, lambda bb, c: owl_relief(bb, c), dx=TX, dy=AY)
+    with _level(**LOFTY):
+        krepis(b, rng, dx=TX, dy=AY)
+        temple(b, rng, room, lambda bb, c: owl_relief(bb, c), dx=TX, dy=AY)
     altar(b, rng, dx=TX, dy=AY, offering=libation_offering, ivy=False)
     athena_colossus(b, rng)
     owl_columns(b, rng)
     top = maidens_porch(b, rng)
     sacred_olive(b, rng)
     athena_greens(b, rng)
-    x0, y0, x1, y1 = TEMPLE
+    x0, y0, x1, y1 = LOFTY["TEMPLE"]
     gx, gy = ATHENA_GOD
     mid = (ENCLOSURE[0] + ENCLOSURE[2]) / 2
-    scaffolds(b, [((x0 + TX, y0 + AY, x1 + TX, y1 + AY), 5.6), (PORCH, top - PAVE + 0.6),
+    temenos(b, rng, 32.0, 24.0)
+    scaffolds(b, [((x0 + TX, y0 + AY, x1 + TX, y1 + AY), LOFTY_H), (PORCH, top - PAVE + 0.6),
                   ((mid - ENCLOSURE_GATE / 2 - 0.2, ENCLOSURE[3] - 0.6, mid + ENCLOSURE_GATE / 2 + 0.2, ENCLOSURE[3] + 0.2), GATE_H + 1.4),
                   ((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + GOD_H + 0.6)])
 
@@ -2208,17 +2247,19 @@ def build_atlas(b, rng, room):
     b.wonk = 0.16  # 14 tiles wide
     paving(b, 28.0, 28.0, rng, bare=(GARDEN,))
     stoas(b, rng, ATLAS_STOAS)
-    krepis(b, rng, dx=LX, dy=LY)
-    temple(b, rng, room, lambda bb, c: globe_relief(bb, c), dx=LX, dy=LY)
+    with _level(**LOFTY):
+        krepis(b, rng, dx=LX, dy=LY)
+        temple(b, rng, room, lambda bb, c: globe_relief(bb, c), dx=LX, dy=LY)
     altar(b, rng, dx=LX, dy=LY, offering=apples_offering, ivy=False)
     atlas_colossus(b, rng)
     hesperides_garden(b, rng)
     votive_stones(b, rng)
     atlas_greens(b, rng)
-    x0, y0, x1, y1 = TEMPLE
+    x0, y0, x1, y1 = LOFTY["TEMPLE"]
     gx, gy = ATLAS_GOD
     mid = (GARDEN[0] + GARDEN[2]) / 2
-    scaffolds(b, [((x0 + LX, y0 + LY, x1 + LX, y1 + LY), 5.6)] + [(r_, STOA_H + 1.2) for r_ in ATLAS_STOAS] +
+    temenos(b, rng, 28.0, 28.0)
+    scaffolds(b, [((x0 + LX, y0 + LY, x1 + LX, y1 + LY), LOFTY_H)] + [(r_, STOA_H + 1.2) for r_ in ATLAS_STOAS] +
               [((mid - GARDEN_GATE / 2 - 0.7, GARDEN[3] - 0.7, mid + GARDEN_GATE / 2 + 0.7, GARDEN[3] + 0.2), GARDEN_H + 1.4),
                ((gx - 1.2, gy - 1.2, gx + 1.2, gy + 1.2), ATLAS_DIE[1] + ATLAS_H * 1.13 + 2 * GLOBE_R + 0.4)])
 
@@ -2462,17 +2503,19 @@ def build_demeter(b, rng, room):
     b.wonk = 0.14  # 18 tiles wide
     paving(b, 36.0, 24.0, rng)
     stoas(b, rng, DEM_STOAS)
-    krepis(b, rng, dx=DMX, dy=DMY)
-    temple(b, rng, room, lambda bb, c: sheaf_relief(bb, c), dx=DMX, dy=DMY)
+    with _level(**LOFTY):
+        krepis(b, rng, dx=DMX, dy=DMY)
+        temple(b, rng, room, lambda bb, c: sheaf_relief(bb, c), dx=DMX, dy=DMY)
     altar(b, rng, dx=DMX, dy=DMY, offering=kernos_offering, ivy=False)
     demeter_colossus(b, rng)
     basket_bearers(b, rng)
     sacred_field(b, rng)
     threshing_floor(b, rng)
     demeter_greens(b, rng)
-    x0, y0, x1, y1 = TEMPLE
+    x0, y0, x1, y1 = LOFTY["TEMPLE"]
     gx, gy = DEM_GOD
-    scaffolds(b, [((x0 + DMX, y0 + DMY, x1 + DMX, y1 + DMY), 5.6)] + [(r_, STOA_H + 1.2) for r_ in DEM_STOAS] +
+    temenos(b, rng, 36.0, 24.0)
+    scaffolds(b, [((x0 + DMX, y0 + DMY, x1 + DMX, y1 + DMY), LOFTY_H)] + [(r_, STOA_H + 1.2) for r_ in DEM_STOAS] +
               [((gx - 1.1, gy - 1.1, gx + 1.1, gy + 1.1), DEM_DIE[1] + DEM_H * 1.15 + 1.0)])
 
 
@@ -2799,18 +2842,20 @@ def build_hera(b, rng, room):
     b.wonk = 0.12  # 20 tiles wide
     paving(b, 40.0, 24.0, rng, SPECIAL["sanctuary_hera"], bare=(HERD_PEN,))
     stoas(b, rng, HERA_STOAS)
-    krepis(b, rng, dx=HR_X, dy=HR_Y)
-    temple(b, rng, room, lambda bb, c: peacock_relief(bb, c), dx=HR_X, dy=HR_Y)
+    with _level(**LOFTY):
+        krepis(b, rng, dx=HR_X, dy=HR_Y)
+        temple(b, rng, room, lambda bb, c: peacock_relief(bb, c), dx=HR_X, dy=HR_Y)
     altar(b, rng, dx=HR_X, dy=HR_Y, offering=peplos_offering, ivy=False)
     hera_colossus(b, rng)
     peacocks(b, rng)
     loom_hall(b, rng)
     herd_pen(b, rng)
     hera_greens(b, rng)
-    x0, y0, x1, y1 = TEMPLE
+    x0, y0, x1, y1 = LOFTY["TEMPLE"]
     gx, gy = HERA_GOD
     mid = (HERD_PEN[0] + HERD_PEN[2]) / 2
-    scaffolds(b, [((x0 + HR_X, y0 + HR_Y, x1 + HR_X, y1 + HR_Y), 5.6), (LOOM_HALL, LOOM_HALL_H + 1.4)] +
+    temenos(b, rng, 40.0, 24.0)
+    scaffolds(b, [((x0 + HR_X, y0 + HR_Y, x1 + HR_X, y1 + HR_Y), LOFTY_H), (LOOM_HALL, LOOM_HALL_H + 1.4)] +
               [(r_, STOA_H + 1.2) for r_ in HERA_STOAS] +
               [((mid - HERD_GATE / 2 - 0.7, HERD_PEN[3] - 0.7, mid + HERD_GATE / 2 + 0.7, HERD_PEN[3] + 0.2), HERD_WALL_H + 1.4),
                ((gx - 1.1, gy - 1.1, gx + 1.1, gy + 1.1), HERA_DIE[1] + HERA_H * 1.15 + 1.4)])
@@ -3353,6 +3398,7 @@ def build_hades(b, rng, room):
     pomegranate_grove(b, rng)
     horn_of_plenty(b, rng)
     hades_greens(b, rng)
+    temenos(b, rng, HADES_W, HADES_D, gate_d=1.6)
     tx0, ty0, tx1, ty1 = HD_TEMPLE["TEMPLE"]
     gx, gy = HD_GOD
     top = HD_Z2 + STEPS * STEP_H + HD_TEMPLE["WALL_H"] + 1.6
@@ -3640,6 +3686,7 @@ def build_poseidon(b, rng, room):
     leaping_dolphins(b, rng)
     bronze_horses(b, rng)
     pine_groves(b, rng)
+    temenos(b, rng, PS_W, PS_D, gate=(11.0, 31.0))  # a gateway before each lower stair, the basin on the axis
     tx0, ty0, tx1, ty1 = HD_TEMPLE["TEMPLE"]
     top = PS_Z2 + STEPS * STEP_H + HD_TEMPLE["WALL_H"] + 1.6
     scaffolds(b, [((tx0, ty0, tx1, ty1), top)] + [(r_, PS_Z1 + STOA_H + 1.2) for r_ in PS_STOAS] +
@@ -3665,7 +3712,7 @@ ZS_STAIR3 = (20.6, 27.4)  # from the summit's face (13.0) to 16.6
 ZS_TEMPLE = dict(TEMPLE=(17.4, 0.8, 30.6, 10.4), CELLA=(19.0, 1.8, 10.0, 5.2), _COL_Y=9.0, _FRONT=9.5, COL_R=0.36, WALL_H=5.0,
                  RISE=1.2, OVER=0.5, DOOR_W=2.0, DOOR_H=3.8)
 ZS_ALTAR = (22.2, 11.3, 25.8, 12.2)
-ZS_GOD = (24.0, 28.6)  # the throne's pedestal's middle
+ZS_GOD = (24.0, 27.8)  # the throne's pedestal's middle (28.6 until the precinct's gateway, 2026-12-10)
 ZS_DIE = (2.3, 2.6, 1.2)  # its half width, half depth, height
 ZS_S = 3.6  # the enthroned god's scale (standing he would be 1.7 × it, 6.1 m)
 ZS_STOAS = ((3.6, 19.0, 11.8, 23.4), (36.2, 19.0, 44.4, 23.4))
@@ -4029,6 +4076,7 @@ def build_zeus(b, rng, room):
     bronze_zeuses(b, rng)
     oracle_oak(b, rng)
     oak_grove(b, rng)
+    temenos(b, rng, ZS_W, ZS_D, gate_d=1.4)
     cx, cy = ZS_GOD
     tx0, ty0, tx1, ty1 = ZS_TEMPLE["TEMPLE"]
     top = ZS_Z3 + STEPS * STEP_H + ZS_TEMPLE["WALL_H"] + 1.8
@@ -4423,3 +4471,16 @@ BUILD = {"sanctuary_dionysus": build_dionysus, "sanctuary_hermes": build_hermes,
          "sanctuary_poseidon": build_poseidon,
          "sanctuary_zeus": build_zeus,
          "sanctuary_poseidon_citadel": build_citadel}
+
+
+def _styled(name, build):
+    """The sanctuary built in its god's colours (STYLE)."""
+    def run(b, rng, room):
+        roof, band = STYLE[name]
+        with _level(ROOF=roof, BAND=band):
+            build(b, rng, room)
+    run.__doc__ = build.__doc__
+    return run
+
+
+BUILD = {k: _styled(k, f) for k, f in BUILD.items()}

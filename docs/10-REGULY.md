@@ -224,3 +224,13 @@ Reguły destylujemy ze źródeł (`09-ZRODLA.md`) i z decyzji autora. Reguła "o
 - Kontrola: przegląd oczami (lista z rozdz. 3), modele sprzed reguły w `docs/BACKLOG.md`.
 - Wpływ na: `tools/blender/bo_detail.py`, `bo_sanctuary.py`, modele z murkami (`bo_corral.py`, `bo_podium.py` i inne z listy w BACKLOG).
 - Historia: 2026-12-06 utworzona
+
+### R-023 [OPRAWA] Sanktuarium wyróżnia się na tle miasta
+- Status: obowiązuje
+- Źródło: decyzja właściciela 2026-12-10 („Robimy przegląd sanktuariów. Zdecydowanie mają się wyróżniać na tle miasta”; wybór trzech środków: wysokość, kolor dachów, mur i brama; próba na Hermesie przyjęta: „Tak”).
+- Treść: (1) Kalenica świątyni sanktuarium leży co najmniej 10,5 m nad gruntem, ok. 1,4 raza dom poziomu 7 (7,4 m): w sanktuariach na płaskiej działce świątynia na krepidomie z czterech stopni po 0,4 m, ściany 7,4 m (`LOFTY`); w sanktuariach tarasowych wysokość daje taras. Posąg boga przy wejściu stoi na filarze (cokół 4,6 m, Hermes 5,2 m) i sięga ponad dachy domów. (2) W sanktuarium nie ma terakoty, dachówki domów: świątynia złota, portyki, kuźnia, brama w dachówce boga; mur ma pas w kolorze boga (`STYLE`). (3) Działkę otacza mur temenosu 2,0 m (ciosy, pas w kolorze boga, marmurowy gzyms, biały meander na licach od kamery) z bramą (propylonem) od frontu: dwa filary, dwie kolumny doryckie, belka, dach dwuspadowy w dachówce boga; filary kończą mur (R-022).
+- Uzasadnienie: zestawienie 15 sanktuariów w dwóch pierścieniach domów poziomu 5-7 z kamery gry: świątynie miały 4-6 m, portyki tę samą terakotę co domy, obrys zasłaniały domy; wyróżniała się tylko cytadela.
+- Przewodnik: `docs/STYL-BUDOWLI.md` rozdz. 78 pkt 25; `bo_sanctuary.LOFTY`, `STYLE`, `temenos`, `_propylon`.
+- Kontrola: przegląd oczami wśród domów (zestawienie z kamery gry), wysokość z pomiaru modelu.
+- Wpływ na: `tools/blender/bo_sanctuary.py`, `models.py`, modele 14 sanktuariów greckich; Cytadela Posejdona bez zmian (pierścienie wody i kopuła już ją wyróżniają).
+- Historia: 2026-12-10 utworzona

@@ -1788,77 +1788,77 @@ import bo_sanctuary as _SA
 
 @model("sanctuary_dionysus", "sanctuary_dionysus", "gaj Dionizosa (sanktuarium 10 × 6): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; z tyłu na trzech marmurowych stopniach świątynia: marmurowa cella pod złotą dachówką, szczytem na południe, portyk z czterema kolumnami jońskimi, belka z meandrem, złote grono w tympanonie, akroteria; po bokach pergole na dębowych słupach z winoroślą i gronami; przed stopniami długi ołtarz z kantarosem i gronami, po bokach stopni brązowe menady na cokołach; przy wejściu kolosalny brązowy Dionizos z tyrsem i kantarosem; brązowy krater wina i amfory, laury w donicach, bluszcz")
 def sanctuary_dionysus(b, rng):
-    _SA.build_dionysus(b, rng, _room)
+    _SA.BUILD["sanctuary_dionysus"](b, rng, _room)
 
 
 @model("sanctuary_hermes", "sanctuary_hermes", "schronienie Hermesa (sanktuarium 12 × 6): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku z tyłu na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty kaduceusz w tympanonie; po bokach portyki dla podróżnych z marmurowych ciosów, otwarte na południe na trzech kolumnach doryckich, z ławą, tobołkiem, amforą i laską; przed stopniami ołtarz z czarą do libacji i kadzielnicą, po bokach stopni dwie marmurowe hermy; przy wejściu brązowy Hermes w locie na wysokim cokole; kopiec kamieni podróżnych, laury w donicach")
 def sanctuary_hermes(b, rng):
-    _SA.build_hermes(b, rng, _room)
+    _SA.BUILD["sanctuary_hermes"](b, rng, _room)
 
 
 @model("sanctuary_aphrodite", "sanctuary_aphrodite", "sanktuarium Afrodyty (14 × 6): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku z tyłu na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złota muszla w tympanonie; od zachodu ogród różany w czterech podniesionych grządkach z mirtem i marmurowa czasza z gołębiami na skrzyżowaniu ścieżek; od wschodu okrągły basen z wodą i wielką marmurową muszlą przegrzebka, gołębie na brzegu; przed stopniami ołtarz z czarą płatków róż i kadzielnicą; sześć marmurowych Charyt na cokołach; przy wejściu brązowa Afrodyta ze złotym jabłkiem na wysokim cokole; marmurowa ława pod mirtami z gołębiami, mirty w donicach")
 def sanctuary_aphrodite(b, rng):
-    _SA.build_aphrodite(b, rng, _room)
+    _SA.BUILD["sanctuary_aphrodite"](b, rng, _room)
 
 
 @model("sanctuary_ares", "sanctuary_ares", "sanktuarium Aresa (13 × 8): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złota tarcza na skrzyżowanych włóczniach w tympanonie; od zachodu marmurowy mur z sześcioma brązowymi tarczami wotywnymi i przed nim tropajon ze zbroją, hełmem, tarczą i włóczniami; od wschodu na długim cokole brązowy zaprzęg boga: dwa konie przed rydwanem; przed stopniami ołtarz z hełmem z czerwonym grzebieniem i czarą do libacji; po bokach stopni dwaj brązowi hoplici z włócznią i tarczą; przy wejściu brązowy Ares w hełmie z włócznią i tarczą na wysokim cokole; laury w donicach, cyprysy w przednich narożnikach")
 def sanctuary_ares(b, rng):
-    _SA.build_ares(b, rng, _room)
+    _SA.BUILD["sanctuary_ares"](b, rng, _room)
 
 
 @model("sanctuary_hephaestus", "sanctuary_hephaestus", "sanktuarium Hefajstosa (13 × 8): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty młot i kleszcze w tympanonie; od zachodu kuźnia boga w portyku z marmurowych ciosów na trzech kolumnach doryckich: palenisko z żarem i płomieniami, miech ze skóry, kowadło na dębowym pniu z młotem i kleszczami, stos brązowych sztab; od wschodu trzy złocone trójnogi na długim cokole; przed stopniami ołtarz z ogniem i sztabą brązu; sześć złotych służebnic na cokołach; przy wejściu brązowy Hefajstos w czapce kowala z uniesionym młotem i kleszczami na wysokim cokole; laury w donicach, cyprysy w przednich narożnikach")
 def sanctuary_hephaestus(b, rng):
-    _SA.build_hephaestus(b, rng, _room)
+    _SA.BUILD["sanctuary_hephaestus"](b, rng, _room)
 
 
 @model("sanctuary_artemis", "sanctuary_artemis", "sanktuarium Artemidy (16 × 10): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty sierp księżyca w tympanonie; od zachodu święty gaj cyprysów i mirtów w grządce z marmurowym obrzeżem; od wschodu marmurowy mur z trofeami łowów, głowami jeleni i dzików na deskach, cyprysy za nim; ołtarz między dwiema płonącymi pochodniami z brązu; sześć marmurowych łowczyń z brązowymi łukami i kołczanami na cokołach; przy wejściu brązowa Artemida z łukiem, kołczanem i złotym sierpem na czole na wysokim cokole; laury w donicach, cyprysy w przednich narożnikach")
 def sanctuary_artemis(b, rng):
-    _SA.build_artemis(b, rng, _room)
+    _SA.BUILD["sanctuary_artemis"](b, rng, _room)
 
 
 @model("sanctuary_apollo", "sanctuary_apollo", "sanktuarium Apollina (16 × 10): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złote słońce w wieńcu laurowym w tympanonie; od zachodu wyrocznia: okrągła marmurowa platforma z omfalosem w rzeźbionej sieci i złotym trójnogiem, wokół pięć drzew laurowych w obrzeżonych grządkach; od wschodu święte źródło: marmurowy mur z brązowym wylotem, z którego woda leje się do okrągłego basenu, cyprysy za murem; przed stopniami ołtarz z czarą do libacji i kadzielnicą; sześć marmurowych Muz na cokołach, co druga z brązową kitarą; przy wejściu brązowy Apollo w długiej szacie z kitarą i złotym wieńcem laurowym na wysokim cokole; laury w donicach, cyprysy w przednich narożnikach")
 def sanctuary_apollo(b, rng):
-    _SA.build_apollo(b, rng, _room)
+    _SA.BUILD["sanctuary_apollo"](b, rng, _room)
 
 
 @model("sanctuary_athena", "sanctuary_athena", "sanktuarium Ateny (16 × 12): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką, przednie narożniki wolne na gaj oliwny bogini; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złota sowa w tympanonie; od zachodu portyk dziewcząt: wysoki podest z marmurowych ciosów, tylna ściana, sześć marmurowych dziewcząt w długich szatach niesie na głowach belki i płaski dach z meandrem; od wschodu święta oliwka w niskim ogrodzeniu z ciosów z bramą od południa; przed stopniami ołtarz z czarą do libacji i kadzielnicą, po bokach dwie brązowe sowy na kolumnach doryckich; przy wejściu brązowa Atena w długiej szacie, w hełmie z grzebieniem, z uniesioną włócznią i tarczą ze złotą głową Gorgony na wysokim cokole; oliwki w donicach, cyprysy w tylnych narożnikach")
 def sanctuary_athena(b, rng):
-    _SA.build_athena(b, rng, _room)
+    _SA.BUILD["sanctuary_athena"](b, rng, _room)
 
 
 @model("sanctuary_atlas", "sanctuary_atlas", "sanktuarium Atlasa (14 × 14): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złota kula nieba z pasem zodiaku w tympanonie; po bokach z tyłu dwa portyki dla pielgrzymów; przed stopniami ołtarz z misą złotych jabłek i kadzielnicą, po bokach urny z kwiatami; przy wejściu brązowy Atlas na wysokim cokole dźwiga na uniesionych dłoniach niebieską kulę nieba ze złotymi gwiazdami, obręczą równika z orichalku i pasem zodiaku; od zachodu ogród Hesperyd w niskim murze z ciosów, brama między filarami ze złoconymi palmetami, drzewo złotych jabłek z brązowym wężem na pniu i cztery marmurowe Hesperydy na cokołach; od wschodu wotywny stos bloków białego i czarnego marmuru od kamieniarzy z bębnem kolumny i kapitelem; cyprysy i donice")
 def sanctuary_atlas(b, rng):
-    _SA.build_atlas(b, rng, _room)
+    _SA.BUILD["sanctuary_atlas"](b, rng, _room)
 
 
 @model("sanctuary_demeter", "sanctuary_demeter", "sanktuarium Demeter (18 × 12): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty snop w tympanonie; po bokach z tyłu dwa portyki; przed stopniami ołtarz z glinianym kernosem z ziarnem w kubeczkach i snopem, po bokach urny z makami; od zachodu święte pole w marmurowym krawężniku z dojrzałą pszenicą w zagonach, makami na skrajach i snopami w narożnikach; od wschodu okrągłe klepisko z płyt w wieńcu kamieni ze stosem ziarna, drewnianą szuflą i dziesięcioma snopami; przy wejściu brązowa Demeter w długiej szacie z płonącą pochodnią w uniesionej ręce i złotymi kłosami w lewej na wysokim cokole; wzdłuż drogi do niej dziesięć marmurowych dziewcząt z koszami pierwocin na głowach; cyprysy")
 def sanctuary_demeter(b, rng):
-    _SA.build_demeter(b, rng, _room)
+    _SA.BUILD["sanctuary_demeter"](b, rng, _room)
 
 
 @model("sanctuary_hera", "sanctuary_hera", "sanktuarium Hery (20 × 12): cała działka wyłożona marmurem z rombami z porfiru i różowego kamienia i turkusową obwódką, przednie narożniki wolne na dwa gaje pomarańczy bogini; pośrodku na trzech marmurowych stopniach świątynia pod złotą dachówką, portyk z czterema kolumnami jońskimi, złoty paw w tympanonie; po bokach z tyłu dwa portyki; przed stopniami ołtarz ze złożonym purpurowym peplosem i misą granatów, po bokach urny z białymi liliami; od zachodu na marmurowym podeście dach na czterech kolumnach doryckich nad wielkim krosnem z tkanym purpurowym peplosem, glinianymi ciężarkami, stołkiem i koszem wełny; od wschodu zagroda świętych krów Hery w niskim murze z bramą między filarami ze złotymi palmetami, żłób z sianem, trzy krowy i cielę; przy wejściu brązowa Hera w długiej szacie, w złotej koronie, z berłem zakończonym lotosem i kukułką i złotym granatem w dłoni na wysokim cokole; wzdłuż drogi do niej sześć malowanych marmurowych pawi z rozpostartymi ogonami; cyprysy")
 def sanctuary_hera(b, rng):
-    _SA.build_hera(b, rng, _room)
+    _SA.BUILD["sanctuary_hera"](b, rng, _room)
 
 
 @model("sanctuary_hades", "sanctuary_hades", "sanktuarium Hadesa (21 × 14) na trzech poziomach: przedni dziedziniec wyłożony marmurem z rombami i turkusową obwódką, przednie narożniki wolne na złoża srebra; szerokie marmurowe schody na środkowy taras z niebieskoszarych ciosów na cokole z czarnego marmuru, z marmurowym gzymsem i malowanym meandrem; na nim ołtarz z czarną misą granatów i srebrną misą oboli, dwa portyki, od zachodu łąka asfodeli i narcyzów, od wschodu trzy granatowce Persefony; drugie schody na górny taras ze świątynią większą od pozostałych, pod złotą dachówką, ze złotym bidentem i kluczem w tympanonie; na dziedzińcu brązowy Hades z brodą, z bidentem i złotym kluczem, obok niego siedzący trójgłowy Cerber w złotych obrożach, na szerokim cokole; od zachodu Styks: okrągła sadzawka w czarnym marmurze z łodzią przewoźnika, za nią w ścianie tarasu wylot groty z bladym oparem; od wschodu złoty róg obfitości z pierścieniami z orichalku sypiący srebro i złote monety; cztery pochodnionośne postacie z czarnego marmuru przy schodach, cyprysy")
 def sanctuary_hades(b, rng):
-    _SA.build_hades(b, rng, _room)
+    _SA.BUILD["sanctuary_hades"](b, rng, _room)
 
 
 @model("sanctuary_poseidon", "sanctuary_poseidon", "sanktuarium Posejdona (21 × 14) na trzech poziomach, woda spływa po nich: na górnym tarasie świątynia pod złotą dachówką ze złotym trójzębem i delfinami w tympanonie, przed nią ołtarz z tuńczykiem i konchą; z czoła górnego tarasu nurkujący delfin z brązu tryska do długiego kanału na środkowym tarasie, kanał przelewa się przez krawędź tarasu dziewięcioma strugami do wielkiego okrągłego basenu dziedzińca; w basenie na skale brązowy Posejdon z brodą i złotym trójzębem, wokół niego osiem skaczących delfinów z brązu; podwójne schody na każdy poziom, cztery konie z brązu na cokołach przy dolnych schodach; dwa portyki i dwa gaje pinii na środkowym tarasie")
 def sanctuary_poseidon(b, rng):
-    _SA.build_poseidon(b, rng, _room)
+    _SA.BUILD["sanctuary_poseidon"](b, rng, _room)
 
 
 @model("sanctuary_zeus", "sanctuary_zeus", "sanktuarium Zeusa (24 × 16), góra boga na czterech poziomach: dziedziniec i trzy tarasy po 1,5 m, jedna oś schodów na szczyt; na szczycie największa świątynia pod złotą dachówką ze złotym piorunem i orłami w tympanonie, przed nią ołtarz z ogniem na kopcu popiołu i złotą fialą, w narożnikach cztery złote orły na kolumnach jońskich; na drugim tarasie cztery skrzydlate Nike na kolumnach, na zachodzie dąb wyroczni otoczony sześcioma złotymi trójnogami, na wschodzie gaj trzech dębów; na pierwszym dwa portyki i rzędy cyprysów; na dziedzińcu Zeus na tronie z kości słoniowej i złota (Nike na dłoni, berło z orłem), po bokach dwa rzędy po siedem posągów Zeusa z brązu z piorunem")
 def sanctuary_zeus(b, rng):
-    _SA.build_zeus(b, rng, _room)
+    _SA.BUILD["sanctuary_zeus"](b, rng, _room)
 
 
 @model("sanctuary_poseidon_citadel", "sanctuary_poseidon_citadel", "cytadela Posejdona z dodatku (20 × 20), wyspa w pierścieniach wody i lądu: brukowany plac z fontannami w narożnikach, zewnętrzna fosa w marmurowym krawężniku z brązowym zwieńczeniem, pierścień tarasu na 1,8 m i wyspa na 3,6 m w warstwach białego, czarnego i czerwonego kamienia pod brązem i orichalkiem, wewnętrzna fosa; schody-mosty od południa; na wyspie okrągła świątynia z dwunastoma kolumnami, turkusowym dachem i kopułą z żebrami z orichalku, trójząb na latarni, ołtarz z tuńczykiem i konchą; przed świątynią Posejdon w rydwanie-muszli z orichalku zaprzężonym w cztery skrzydlate konie z brązu; na tarasie dwie Nereidy z delfinami z orichalku i strzyżone drzewka w turkusowych donicach")
 def sanctuary_poseidon_citadel(b, rng):
-    _SA.build_citadel(b, rng, _room)
+    _SA.BUILD["sanctuary_poseidon_citadel"](b, rng, _room)
 
 import bo_heros_hall as _HH
 
