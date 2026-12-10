@@ -124,3 +124,16 @@ Potrzebne do zamknięcia pozostałych luk P0 (`docs/gameplay/99-luki.md`: L-001,
 - Typ: model 3D (glTF, 687 tys. trójkątów), skan marmurowej grupy z Museo Archeologico Nazionale di Napoli (inw. 84835), autor skanu Ancient World 3D, Sketchfab; licencja CC BY-NC-SA 4.0 (zapis w pliku).
 - Decyzja właściciela 2026-12-03: tylko jako wzór. Licencja NC wyklucza użycie komercyjne, SA narzuciłaby tę licencję naszemu modelowi; pliku nie ma w repo ani w grze.
 - Użycie: obejrzany w folderze roboczym poza repo; wnioski tylko słowami w `docs/STYL-BUDOWLI.md` rozdz. 49 pkt 7 (pomnik fundatora pałacu): mocne barki i naramienne, grube ramię i przedramię przy łokciu, szeroka płaska pierś z wyraźną dolną krawędzią, zębate na boku żeber, gruba szyja z czworobocznym. Siatka nasza (`tools/blender/bo_palace.py`, `statue`).
+
+### S-015: Paczki animacji Mixamo od właściciela (2026-12-10)
+- Typ: klipy FBX z Mixamo (Adobe) na Dysku Google właściciela: Farming, Sword and Shield (zwykła i Pro), Longbow (4 paczki), Pro Melee Axe, Magic Spell, Gestures Basic, Female Basic Locomotion, Female Locomotion, Male Drunk, Male Injured, Action Adventure oraz pojedyncze klipy (śmierci, wspinaczka, ciosy). Klipy bez siatki, szkielet `mixamorig` (65 kości), 30 kl./s, chód z ruchem korzenia (ok. 1,65 m na cykl). Postać X Bot w paczkach jest w FBX 6100, którego Blender 4.5 nie wczytuje.
+- Licencja: R-017 (do gry tylko w postaci wypieczonej, surowe pliki poza repo).
+- Użycie: przejrzane 2026-12-10 w folderze roboczym poza repo (Farming, Sword and Shield, Female Basic Locomotion); kandydat na animacje spacerujących.
+
+### S-016: Quaternius, Ultimate Animated Animals (od właściciela, 2026-12-10)
+- Typ: 12 zwierząt FBX (m.in. byk, krowa, koń, osioł, jeleń, wilk, lis, alpaka), 2000-2400 trójkątów, kolor z materiałów bez tekstur, szkielet `AnimalArmature` (56-65 kości), 12-13 klipów: Walk, Gallop, Idle, Eating, Death, ataki. Licencja CC0 (Quaternius).
+- Użycie: przejrzane 2026-12-10 poza repo; kandydat na zwierzęta w ruchu (wilk, jeleń, koń, osioł). Paczek Universal Base Characters i Universal Animation Library nie dało się pobrać przez łącznik Dysku (limit 10 MB na plik).
+
+### S-017: Modele „Handpaint Tex ... Ancient Greek” z Sketchfab (od właściciela, 2026-12-10)
+- Typ: glTF, autor EMHUYPINK, licencja CC BY 4.0 (zapis w pliku): kowal 21 tys. trójkątów, uczony 35 tys., po kilka tekstur 1024², bez szkieletu. Pozostałe GLB z tego folderu (hoplita, hoplici spartańscy, Polibiusz, Dyskobol, ceramika, popiersie Meduzy) mają ponad 10 MB i nie zostały pobrane ani sprawdzone.
+- Użycie: tylko wzór stroju i proporcji; R-017 nie dopuszcza CC BY w repo. Wnioski słowami, plików nie ma w repo ani w grze.
