@@ -490,10 +490,21 @@ function stageFor(e, box) {
   DUST.cx = cx; DUST.cz = cz; DUST.r = Math.max(1, Math.min(w, d) / 2);
 }
 
-async function fetchGz(url) {
+async function fetchPart(url) {
   const r = await fetch(url);
   if (!r.ok) throw new Error(r.status);
-  const bytes = new Uint8Array(await r.arrayBuffer());
+  return new Uint8Array(await r.arrayBuffer());
+}
+async function fetchGz(url) {
+  // a file over 14 MB is published in pieces: <name>.gz.wasm, <name>.p1.gz.wasm, ... (CAT.split)
+  const n = (CAT.split || {})[url.replace(/^models\//, "")] || 1;
+  const urls = [url].concat(Array.from({length: n - 1}, (_, k) => url.replace(/\.gz\.wasm$/, ".p" + (k + 1) + ".gz.wasm")));
+  const got = await Promise.all(urls.map(fetchPart));
+  let bytes = got[0];
+  if (got.length > 1) {
+    bytes = new Uint8Array(got.reduce((s, b) => s + b.length, 0));
+    let o = 0; for (const b of got) { bytes.set(b, o); o += b.length; }
+  }
   if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return bytes.buffer;
   return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
 }

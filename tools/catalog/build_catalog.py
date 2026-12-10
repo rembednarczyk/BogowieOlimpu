@@ -107,9 +107,21 @@ for b, ns in groups.items():
 entries.sort(key=lambda e: (ORDER.index(e["tab"]), e["id"] if e["tab"] == "population" else e["name"]))
 
 # Files of each entry and their size.
+# A file over CHUNK goes up in pieces (an artifact takes at most 15 MB per binary file): <name>.gz.wasm holds the first
+# piece, <name>.pK.gz.wasm the rest; the page joins them (CAT.split: file -> number of pieces).
+CHUNK = 14_000_000
+split = {}
+for f in sorted(os.listdir(STAGE)):
+    if not f.endswith(".gz.wasm") or ".p" in f[:-8].rsplit("_", 1)[-1]: continue
+    d = open(os.path.join(STAGE, f), "rb").read()
+    if len(d) <= CHUNK: continue
+    pieces = [d[i:i + CHUNK] for i in range(0, len(d), CHUNK)]
+    for k, piece in enumerate(pieces):
+        open(os.path.join(STAGE, f if k == 0 else f[:-8] + ".p%d.gz.wasm" % k), "wb").write(piece)
+    split[f] = len(pieces)
 def files_of(e):
     fs = [e["model"]] + [e["model"] + s for s, k in (("_lod1", "far"), ("_ruin", "ruin"), ("_ruin_fall", "ruin"), ("_loop", "loop")) if e.get(k)]
-    return [f + ".gz.wasm" for f in fs]
+    return [f + ".gz.wasm" for f in fs] + [f + ".p%d.gz.wasm" % k for f in fs for k in range(1, split.get(f + ".gz.wasm", 1))]
 size = {e["id"]: sum(os.path.getsize(os.path.join(STAGE, f)) for f in files_of(e)) for e in entries}
 
 # Volumes: earlier placements stay, new buildings fill the last volume, then a new one.
@@ -139,7 +151,8 @@ for k, p in enumerate(parts):
     mine = [e for e in entries if placed[e["id"]] == k]
     for e in mine:
         for f in files_of(e): shutil.copyfile(os.path.join(STAGE, f), os.path.join(d, "models", f))
-    data = json.dumps({"tabs": TABS, "entries": mine, "part": k, "parts": links}, ensure_ascii=False).replace("</", "<\\/")
+    mine_split = {f: n for f, n in split.items() if any(f in files_of(e) for e in mine)}
+    data = json.dumps({"tabs": TABS, "entries": mine, "part": k, "parts": links, "split": mine_split}, ensure_ascii=False).replace("</", "<\\/")
     page = template.replace("/*CATALOG*/", data)
     if len(parts) > 1:
         page = page.replace("<title>Katalog budynków</title>", "<title>Katalog budynków %d</title>" % (k + 1), 1)

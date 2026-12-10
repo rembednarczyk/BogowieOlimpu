@@ -124,7 +124,13 @@
    "sanctuary_demeter",
    "sanctuary_hera",
    "sanctuary_hades",
-   "sanctuary_poseidon",
+   "sanctuary_poseidon"
+  ]
+ },
+ {
+  "title": "budynki 3",
+  "url": "https://claude.ai/artifact/5e7QKYc86bLy36U1ptLE23",
+  "ids": [
    "sanctuary_zeus",
    "sanctuary_poseidon_citadel"
   ]
