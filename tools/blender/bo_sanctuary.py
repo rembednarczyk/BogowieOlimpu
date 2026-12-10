@@ -426,6 +426,59 @@ def scaffolds(b, parts, dx=0.0, bases=None):
 
 
 
+TEMENOS_H = 2.0  # the sacred precinct's wall over the paving (owner 2026-12-10: the sanctuaries stand out of the town)
+TEMENOS_T = 0.45
+
+
+def temenos(b, rng, w, d, band, gate, roof, gate_w=3.2, gate_d=1.9, col_h=4.2, z=None):
+    """The wall of the sacred precinct (temenos, owner 2026-12-10: "zdecydowanie mają się wyróżniać na tle miasta")
+    round the plot's edge: courses of marble blocks, a course painted in the god's colour (`band`) under a marble
+    coping with a white meander on it, outward; in the south wall the gateway (propylon) on the plot's axis at x
+    `gate`: two marble piers ending the wall, two Doric columns between them under a beam, its gable south roofed
+    in the god's tiles (`roof`), inside the plot. `z` the wall's foot (the paving)."""
+    z = PAVE if z is None else z
+    g = random.Random(b.name.replace("_lod1", "").replace("_ruin", "") + " temenos")
+    th, h = TEMENOS_T, TEMENOS_H
+    hb = h - 0.42  # the ashlar under the band and the coping
+    gx0, gx1 = gate - gate_w / 2, gate + gate_w / 2
+    runs = [(0.0, 0.0, w, th, True), (0.0, th, th, d - th, False), (w - th, th, th, d - th, False),
+            (th, d - th, gx0 - 0.6 - th, th, True), (gx1 + 0.6, d - th, w - th - gx1 - 0.6, th, True)]
+    for k, (x, y, rw, rd, along) in enumerate(runs):
+        _ashlar(b, g, x, y, rw, rd, z, hb, (0.04, 0.1), along, block="temenos")
+        b.solid("temenos band", t(x), t(y), t(z + hb), t(x + rw), t(y + rd), t(z + h), block="temenos")
+        b.cbox(t(x), t(y), t(z + hb), t(rw), t(rd), t(0.28), t(0.01), band, stage=0.11, tint=0.55)
+        b.cbox(t(x - (0.04 if x > 0 else 0)), t(y - (0.04 if y > 0 else 0)), t(z + hb + 0.28),
+               t(rw + (0.04 if x > 0 else 0) + (0.04 if x + rw < w else 0)), t(rd + (0.04 if y > 0 else 0) + (0.04 if y + rd < d else 0)),
+               t(0.14), t(0.01), "marble", stage=0.12, tint=0.65)
+        if b.detail and k in (2, 3, 4):  # the meander on the faces the camera sees: east, south
+            if along:
+                D.meander(b, x + 0.08, y + rd + 0.004, rw - 0.16, z + hb + 0.06, along_x=True, outward=1, unit=0.07,
+                          part="white_paint", stage=0.12)
+            else:
+                D.meander(b, x + rw + 0.004, y + 0.08, rd - 0.16, z + hb + 0.06, along_x=False, outward=1, unit=0.07,
+                          part="white_paint", stage=0.12)
+    # the gateway
+    y1, y0 = d, d - gate_d
+    for px in (gx0 - 0.6, gx1):  # the piers, as deep as the gateway
+        b.solid("propylon pier", t(px), t(y0), t(z), t(px + 0.6), t(y1), t(z + col_h + 0.5), block="propylon")
+        b.cbox(t(px), t(y0), t(z), t(0.6), t(gate_d), t(col_h), t(0.012), "marble", stage=0.4, tint=0.6)
+        b.cbox(t(px - 0.03), t(y0 - 0.03), t(z + col_h - 0.3), t(0.66), t(gate_d + 0.03), t(0.3), t(0.012), band, stage=0.42,
+               tint=0.55)
+    for cx in (gate - gate_w / 6, gate + gate_w / 6):
+        D.doric_column(b, cx, y1 - 0.45, z, col_h, radius=0.24, stage=0.45, group="propylon")
+    zb = z + col_h
+    b.solid("propylon beam", t(gx0 - 0.6), t(y0), t(zb), t(gx1 + 0.6), t(y1), t(zb + 0.5), block="propylon")
+    b.cbox(t(gx0 - 0.6), t(y0), t(zb), t(gate_w + 1.2), t(gate_d), t(0.5), t(0.012), "marble", stage=0.5, tint=0.62)
+    if b.detail:
+        D.meander(b, gx0 - 0.5, y1 + 0.004, gate_w + 1.0, zb + 0.12, along_x=True, outward=1, unit=0.08, part=band, stage=0.52)
+    o = 0.3
+    D.tiled_roof(b, gx0 - 0.6 + o, y0 + o, gate_w + 1.2 - 2 * o, gate_d - 2 * o, zb + 0.5, 0.8, rng, along_x=False, overhang=o,
+                 antefix=True, gable="marble", stage=(0.6, 0.7), tiles=roof)
+    if b.detail:
+        D.acroteria(b, gx0 - 0.6 + o, y0 + o, gate_w + 1.2 - 2 * o, gate_d - 2 * o, zb + 0.5, 0.8 * D.ROOF_STEEP, o, size=0.3,
+                    along_x=False)
+
+
 # --- Hermes' Refuge (12 x 6 tiles, 24 x 12 m) --------------------------------------------------------------------
 # Hermes (common knowledge): the messenger, the god of roads, travellers, merchants and herdsmen; the caduceus
 # (a herald's staff with two snakes and wings), the winged cap and sandals; the herms (square pillars with his
@@ -474,15 +527,15 @@ def libation_offering(b, rng, x0, y0, x1, y1, top):
             sides=16 if b.detail else 6, stage=0.95, tint=0.45)
 
 
-def hermes_colossus(b, rng):
-    """The great Hermes in flight in bronze (bo_hermes.py, twice life size) on the tall pedestal at the entrance."""
+def hermes_colossus(b, rng, s=1.8):
+    """The great Hermes in flight in bronze (bo_hermes.py, `s` times life size) on the tall pedestal at the entrance."""
     cx, cy = GOD[0] + 0.3, GOD[1]
     dw, dh = GOD_DIE
     z = MO.die(b, cx, cy, PAVE, dw, dh)
     if b.detail:
         MO.wreath(b, (cx, cy + dw, PAVE + dh * 0.5), (0, 1), 0.24, part="bronze", leaves=18)
     m = b.mark()
-    HE.hermes(b, cx, cy, z, s=1.8, yaw=0.5)
+    HE.hermes(b, cx, cy, z, s=s, yaw=0.5)
     b.solid_since("colossus", m)
 
 
@@ -525,7 +578,7 @@ def _wall_ends(b, x0, y0, x1, y1, height, finial, name):
         D.wall_end(b, px, y0 - 0.1, w, dd, PAVE, height + 0.3, finial=finial, name="%s end %d" % (name, k + 1))
 
 
-def stoas(b, rng, rects=None):
+def stoas(b, rng, rects=None, tiles="roof_tile"):
     """A stoa for travellers either side of the temple: marble walls north, west and east, open to the south on
     three Doric columns under a beam, a tiled roof with its ridge along x, a boarded ceiling; a marble bench along
     the back wall."""
@@ -544,7 +597,8 @@ def stoas(b, rng, rects=None):
         b.box(t(x0 + th), t(y0 + th), t(z1 - 0.1), t(w - 2 * th), t(d - th - 0.5), t(0.1), "dark_wood", stage=0.62, tint=0.45)
         if b.detail:
             D.meander(b, x0 + 0.1, y1 + 0.005, w - 0.2, z1 - 0.28, along_x=True, outward=1, unit=0.07, part="red_paint", stage=0.62)
-        D.tiled_roof(b, x0, y0, w, d, z1, 0.6, rng, along_x=True, overhang=0.3, antefix=True, gable="marble", stage=(0.7, 0.95))
+        D.tiled_roof(b, x0, y0, w, d, z1, 0.6, rng, along_x=True, overhang=0.3, antefix=True, gable="marble", stage=(0.7, 0.95),
+                     tiles=tiles)
         b.solid("stoa bench", t(x0 + 0.6), t(y0 + th), t(PAVE), t(x1 - 0.6), t(y0 + th + 0.45), t(PAVE + 0.45))
         b.cbox(t(x0 + 0.6), t(y0 + th), t(PAVE + 0.33), t(w - 1.2), t(0.45), t(0.12), t(0.012), "marble", stage=0.65, tint=0.62)
         for lx in (x0 + 0.75, (x0 + x1) / 2, x1 - 0.95):
@@ -595,21 +649,33 @@ def hermes_greens(b, rng):
         D.potted_plant(b, px, 10.9, scale=0.75, rng=rng, z=PAVE, name="laurel %.1f" % px, bloom=None)
 
 
+# The lofty temple (owner 2026-12-10): on a krepis of four 0.4 m steps, its walls 7.4 m, its ridge about 10.6 m over
+# the paving, half again a house of the seventh level (7.4 m); the colossus on a pillar over the town's roofs.
+LOFTY = dict(STEPS=4, STEP_H=0.4, TEMPLE=(5.1, 0.5, 14.9, 7.8), CELLA=(6.3, 1.6, 7.4, 3.3), WALL_H=7.4, BEAM=0.7, COL_R=0.4,
+             _COL_Y=6.1, _FRONT=6.6, RISE=0.95, OVER=0.5, DOOR_W=2.2, DOOR_H=4.4)
+HERMES_ROOF, HERMES_BAND = "roof_patina", "blue_paint"
+
+
 def build_hermes(b, rng, room):
     b.wonk = 0.25  # the hand-made swell grows with the distance from the middle (bo_asset._wonk): 12 tiles wide
     paving(b, 24.0, 12.0, rng)
-    krepis(b, rng, dx=HX)
-    temple(b, rng, room, lambda bb, c: caduceus_relief(bb, c), dx=HX)
+    with _level(**LOFTY):
+        krepis(b, rng, dx=HX)
+        temple(b, rng, room, lambda bb, c: caduceus_relief(bb, c), dx=HX)
+        ridge = TOP + RISE * D.ROOF_STEEP
     altar(b, rng, dx=HX, offering=libation_offering, ivy=False)
-    hermes_colossus(b, rng)
+    with _level(GOD_DIE=(0.8, 5.2)):  # a pillar, as the victories set up on columns
+        hermes_colossus(b, rng)
+        gdie = GOD_DIE
     herms(b, rng)
-    stoas(b, rng)
+    stoas(b, rng, tiles=HERMES_ROOF)
     cairn(b, rng)
     hermes_greens(b, rng)
+    temenos(b, rng, 24.0, 12.0, HERMES_BAND, 12.0, HERMES_ROOF)
     gx, gy = GOD[0] + 0.3, GOD[1]
-    x0, y0, x1, y1 = TEMPLE
-    scaffolds(b, [((x0 + HX, y0, x1 + HX, y1), 5.6)] + [(st, STOA_H + 1.0) for st in STOAS]
-              + [((gx - 0.9, gy - 0.9, gx + 0.9, gy + 0.9), GOD_DIE[1] + 4.7)])
+    x0, y0, x1, y1 = LOFTY["TEMPLE"]
+    scaffolds(b, [((x0 + HX, y0, x1 + HX, y1), ridge + 0.6)] + [(st, STOA_H + 1.0) for st in STOAS]
+              + [((gx - 1.0, gy - 1.0, gx + 1.0, gy + 1.0), gdie[1] + 4.7)])
 
 
 # --- Aphrodite's Haven (14 x 6 tiles, 28 x 12 m) -----------------------------------------------------------------
@@ -2421,7 +2487,7 @@ def build_demeter(b, rng, room):
 # pomegranate on the great pedestal at the front, the six sculptures (data/gods.json) painted marble peacocks with
 # their tails spread lining the way to her.
 
-HX, HY = 10.0, 5.0
+HR_X, HR_Y = 10.0, 5.0
 HERA_STOAS = ((1.0, 1.0, 10.0, 6.4), (30.0, 1.0, 39.0, 6.4))
 HERA_GOD = (20.0, 19.6)  # the colossus's pedestal's middle
 HERA_DIE = (1.0, 1.6)
@@ -2721,9 +2787,9 @@ def herd_pen(b, rng):
 @makes("plant", "soil")
 def hera_greens(b, rng):
     """Urns of white lilies by the steps, cypresses at the back between the stoas and the temple and by the groves."""
-    for px in (MAENADS[0] + HX, MAENADS[1] + HX):
-        zz = MO.die(b, px, MAENAD_Y + HY, PAVE, 0.32, 0.6, meander=b.detail)
-        AE._urn(b, px, MAENAD_Y + HY, zz, s=1.1, flowers="flower_white", rng=rng, name="urn %.1f" % px)
+    for px in (MAENADS[0] + HR_X, MAENADS[1] + HR_X):
+        zz = MO.die(b, px, MAENAD_Y + HR_Y, PAVE, 0.32, 0.6, meander=b.detail)
+        AE._urn(b, px, MAENAD_Y + HR_Y, zz, s=1.1, flowers="flower_white", rng=rng, name="urn %.1f" % px)
     crng = random.Random(53)
     for x, y in ((12.4, 1.3), (27.6, 1.3), (8.4, 22.9), (31.6, 22.9)):
         P.cypress(b, crng, x, y, z=PAVE, h=3.6 + crng.uniform(-0.2, 0.3))
@@ -2733,9 +2799,9 @@ def build_hera(b, rng, room):
     b.wonk = 0.12  # 20 tiles wide
     paving(b, 40.0, 24.0, rng, SPECIAL["sanctuary_hera"], bare=(HERD_PEN,))
     stoas(b, rng, HERA_STOAS)
-    krepis(b, rng, dx=HX, dy=HY)
-    temple(b, rng, room, lambda bb, c: peacock_relief(bb, c), dx=HX, dy=HY)
-    altar(b, rng, dx=HX, dy=HY, offering=peplos_offering, ivy=False)
+    krepis(b, rng, dx=HR_X, dy=HR_Y)
+    temple(b, rng, room, lambda bb, c: peacock_relief(bb, c), dx=HR_X, dy=HR_Y)
+    altar(b, rng, dx=HR_X, dy=HR_Y, offering=peplos_offering, ivy=False)
     hera_colossus(b, rng)
     peacocks(b, rng)
     loom_hall(b, rng)
@@ -2744,7 +2810,7 @@ def build_hera(b, rng, room):
     x0, y0, x1, y1 = TEMPLE
     gx, gy = HERA_GOD
     mid = (HERD_PEN[0] + HERD_PEN[2]) / 2
-    scaffolds(b, [((x0 + HX, y0 + HY, x1 + HX, y1 + HY), 5.6), (LOOM_HALL, LOOM_HALL_H + 1.4)] +
+    scaffolds(b, [((x0 + HR_X, y0 + HR_Y, x1 + HR_X, y1 + HR_Y), 5.6), (LOOM_HALL, LOOM_HALL_H + 1.4)] +
               [(r_, STOA_H + 1.2) for r_ in HERA_STOAS] +
               [((mid - HERD_GATE / 2 - 0.7, HERD_PEN[3] - 0.7, mid + HERD_GATE / 2 + 0.7, HERD_PEN[3] + 0.2), HERD_WALL_H + 1.4),
                ((gx - 1.1, gy - 1.1, gx + 1.1, gy + 1.1), HERA_DIE[1] + HERA_H * 1.15 + 1.4)])
@@ -2792,8 +2858,8 @@ def _level(**kw):
     """The Grove's temple, altar and stoas built on a terrace or larger: the module's constants they read (PAVE their
     floor, the temple's plan and heights) set for the time of the call, then put back."""
     g = globals()
-    if "PAVE" in kw:
-        kw.setdefault("STYL", kw["PAVE"] + STEPS * STEP_H)
+    if "PAVE" in kw or "STEPS" in kw or "STEP_H" in kw:
+        kw.setdefault("STYL", kw.get("PAVE", PAVE) + kw.get("STEPS", STEPS) * kw.get("STEP_H", STEP_H))
     if "WALL_H" in kw or "STYL" in kw:
         kw.setdefault("TOP", kw.get("STYL", STYL) + kw.get("WALL_H", WALL_H))
     old = {k: g[k] for k in kw}
