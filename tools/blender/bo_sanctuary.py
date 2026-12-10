@@ -1477,7 +1477,7 @@ def build_artemis(b, rng, room):
 # with a bronze kithara; the bronze Apollo with his kithara and a gilt laurel wreath on the great pedestal.
 
 ORACLE = (5.2, 6.6, 2.8, 0.24)  # the platform: centre x, y, radius, height
-LAURELS = ((1.5, 2.0, 3.6), (4.6, 1.4, 4.1), (7.8, 1.7, 3.8), (9.6, 4.4, 3.4), (1.2, 6.2, 3.3))  # x, y, height
+LAURELS = ((1.75, 2.2, 3.6), (4.8, 1.9, 4.1), (7.8, 1.9, 3.8), (9.6, 4.6, 3.4), (1.43, 6.4, 2.5))  # x, y, height (inside the precinct wall since 2026-12-10)
 MUSES = ((MAENADS[0] + TX, MAENAD_Y + TY), (MAENADS[1] + TX, MAENAD_Y + TY), (2.6, 11.6), (7.8, 11.6), (24.0, 9.6),
          (30.0, 9.6))
 SPRING = (27.0, 5.8, 2.2, 0.45)  # the basin: centre x, y, radius, rim height
