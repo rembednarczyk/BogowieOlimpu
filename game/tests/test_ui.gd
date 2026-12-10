@@ -932,6 +932,21 @@ func _process(_d: float) -> bool:
 		and sky_node.get_meta("levels_shown", -1) == -1, "the great sky pillar shows its model, not the layers")
 	game.building_nodes.erase(999002)
 	sky_node.queue_free()
+	# The stepped tombs (STYL-BUDOWLI ch. 81): a model, its far view and its ruin for each size; placed, the monument
+	# shows its model (its building phase from the loads built in, sanctuary_build), not the layers of bare blocks.
+	var pyr_w := {"pyramid_modest": 3, "pyramid_standard": 5, "pyramid_great": 7, "pyramid_majestic": 9}
+	for size in pyr_w:
+		check(game._model(size) != null and game._model(size + "_lod1") != null and game._model(size + "_ruin") != null
+			and game._model_name(size, 0, 7) == size, "the stepped tomb has its model, far view and ruin: " + size)
+	var pyr: Dictionary = game.sim.get_buildings()[0].duplicate()
+	pyr.merge({"id": 999003, "building_type": "pyramid_majestic", "width": 9, "height": 9, "levels": 5, "built": 1,
+		"parent": 0}, true)
+	game._add_building(pyr)
+	var pyr_node: Node3D = game.building_nodes[999003]
+	check(pyr_node.has_node("Model") and str(pyr_node.get_node("Model").get_meta("piece_model", "")) in ["", "pyramid_majestic"]
+		and pyr_node.get_meta("levels_shown", -1) == -1, "the royal stepped tomb shows its model, not the layers")
+	game.building_nodes.erase(999003)
+	pyr_node.queue_free()
 	check(game._model("sanctuary_hermes") != null and game._model("sanctuary_hermes_lod1") != null
 		and game._model_name("sanctuary_hermes", 0, 7) == "sanctuary_hermes", "Hermes' Refuge has a model")
 	check(game._model("sanctuary_aphrodite") != null and game._model("sanctuary_aphrodite_lod1") != null
