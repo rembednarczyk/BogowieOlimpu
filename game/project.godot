@@ -13,6 +13,16 @@ window/handheld/orientation=4
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[importer_defaults]
+
+; Building models (docs/DECYZJE.md 2026-12-10): no tangents (the building shader has no normal maps), no
+; engine LODs (each model has its own far view, <name>_lod1) and no shadow meshes; the APK halves.
+scene={
+"meshes/create_shadow_meshes": false,
+"meshes/ensure_tangents": false,
+"meshes/generate_lods": false
+}
+
 [internationalization]
 locale/translations=PackedStringArray("res://i18n/ui.pl.translation", "res://i18n/ui.en.translation", "res://i18n/buildings.pl.translation", "res://i18n/buildings.en.translation")
 locale/fallback="pl"
