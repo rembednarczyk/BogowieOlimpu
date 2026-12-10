@@ -1,6 +1,7 @@
 """The Atlantean monuments of Olympus (P:26-28; docs/gameplay/12-estetyka.md "Piramidy"; data/building_stats.json,
-data/pyramids.json, data/monuments.json `altar_of_olympus`, `temple_of_olympus`; docs/STYL-BUDOWLI.md ch. 82, 83):
-two great monuments to all the gods of Olympus, 8 x 8 tiles each, built like the other monuments by artisans from
+data/pyramids.json, data/monuments.json `altar_of_olympus`, `temple_of_olympus`, `pyramid_of_the_pantheon`;
+docs/STYL-BUDOWLI.md ch. 82-84): the great monuments to all the gods, the altar and the temple 8 x 8 tiles each, the
+tomb of all the gods 11 x 9, built like the other monuments by artisans from
 marble and orichalc (the temple also from wood; data/pyramids.json).
 
 Mechanics unchanged (core sanctuary.cpp, L-128): the game shows the share of the loads built in as the model's
@@ -307,4 +308,54 @@ def build_temple(b, rng):
     D.grass(b, rng, n=50)
 
 
-BUILD = {"altar_of_olympus": build_altar, "temple_of_olympus": build_temple}
+# --- the tomb of all the gods (pyramid of the pantheon) -------------------------------------------------------------
+
+PA_W, PA_D = 22.0, 18.0  # 11 x 9 tiles
+PA_RECTS = ((0.5, 0.4, 21.5, 15.6), (3.0, 1.4, 19.0, 11.4))
+PA_HS = (1.3, 1.3)
+PA_STAIR = (9.4, 12.6)
+PA_TOMB = (11.0, 2.4, 9.0, 6.4)  # cx, its north face, width, depth (with the porch)
+PA_GOD_H = 1.8
+# The fourteen gods (data/pyramids.json: 14 sculptures), each his sanctuary's colossus on a turquoise pedestal: the
+# king and queen either side of the tomb's porch on the upper tier, six along the lower tier's front either side of
+# the steps, three down each of its sides.
+PA_GODS = (("zeus", 7.6, 10.1, 1), ("hera", 14.4, 10.1, 1),
+           ("poseidon", 7.2, 14.2, 0), ("athena", 4.6, 14.2, 0), ("apollo", 2.0, 14.2, 0),
+           ("hades", 14.8, 14.2, 0), ("demeter", 17.4, 14.2, 0), ("artemis", 20.0, 14.2, 0),
+           ("ares", 1.75, 10.6, 0), ("hephaestus", 1.75, 7.0, 0), ("atlas", 1.75, 3.4, 0),
+           ("aphrodite", 20.25, 10.6, 0), ("hermes", 20.25, 7.0, 0), ("dionysus", 20.25, 3.4, 0))
+
+
+def build_pantheon(b, rng):
+    """The tomb of all the gods (11 x 9 tiles, 22 x 18 m; two levels): two tiers (1.3 m each) with one flight up the
+    south face; on the upper the broad tomb house of the stepped tombs (bo_pyramid.tomb) with a porch of two
+    columns, the orichalc door, the frieze of waves, the stepped turquoise roof and the orichalc flame; round it the
+    fourteen gods, each the colossus of his sanctuary scaled to 1.8 m (bo_shrine.statue), on turquoise pedestals:
+    Zeus and Hera by the porch, twelve on the lower tier's front and sides; scallops, topiary."""
+    b.wonk = 0.2
+    g = random.Random("olympus pantheon")
+    import bo_garden as G
+    G.irregular_paving(b, 0.0, 0.0, PA_W, PA_D, PAVE, rng, parts=A.PARTS)
+    zs = []
+    z = PAVE
+    for k, (rect, h) in enumerate(zip(PA_RECTS, PA_HS)):
+        top = h if k == 0 else z + h
+        SH.tier(b, g, rect, z, top, "tier %d" % (k + 1), stage=0.05 + 0.05 * k, stair=PA_STAIR)
+        z = top
+        zs.append(z)
+    SA._stair(b, g, PA_STAIR[0], PA_STAIR[1], PA_RECTS[0][3], PA_D - 0.35, PAVE, zs[0], "stairs 1")
+    SA._stair(b, g, PA_STAIR[0], PA_STAIR[1], PA_RECTS[1][3], PA_RECTS[0][3] - 0.3, zs[0], zs[1], "stairs 2")
+    for k, R in enumerate((0.4, 0.42)):
+        SH.corner_shells(b, PA_RECTS[k], zs[k], R=R)
+    cx, yn, w, d = PA_TOMB
+    top = PY.tomb(b, random.Random("olympus pantheon tomb"), rng, cx, yn, w, d, zs[1], 2, 3.6, 0.6, 3.0, 10, 1.4, porch=1.6,
+                  col_r=0.22)
+    for god, x, y, k in PA_GODS:
+        zt = MO.die(b, x, y, zs[k], 0.32, 0.6, meander=False, body="teal_stone")
+        SH.statue(b, random.Random("pantheon god " + god), god, x, y, zt, PA_GOD_H, 0.85, None)
+    SH.topiary_pots(b, rng, ((2.0, 16.9), (20.0, 16.9)), h=1.5, r=0.38)
+    b.scaffold(height=t(top + 0.5), area=(t(cx - w / 2 - 0.6), t(yn - 0.6), t(cx + w / 2 + 0.6), t(yn + d + 0.6)), base=t(zs[1]))
+    D.grass(b, rng, n=70)
+
+
+BUILD = {"altar_of_olympus": build_altar, "temple_of_olympus": build_temple, "pyramid_of_the_pantheon": build_pantheon}
