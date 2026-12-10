@@ -1823,6 +1823,31 @@ func _build_view() -> void:
 			node.cam_target = Vector3(6.5, 0, 36.0)
 			node.cam.size = 9.0
 			node._place_camera()
+	elif build_view == 91:  # the water bearer's trial on the Quaternius body (bo_people.water_bearer_q): the row in
+		# front the trial, the row behind the current one, the same eight points of the walk
+		node.ui.visible = false
+		for i in 16:
+			var wm: String = "walker_water_bearer_q" if i < 8 else "walker_water_bearer"
+			var pm := MeshInstance3D.new()
+			pm.mesh = node._model(wm)
+			pm.material_override = node._model_material(wm)
+			var b := Basis(Vector3.UP, node.boat_heading(1))
+			var spot := Vector3(2.0 + (i % 8) * 1.1, 0, 38.0 if i < 8 else 36.0)
+			pm.transform = Transform3D(b, spot - b * Vector3(node.WALKER_MIDDLE, 0, node.WALKER_MIDDLE))
+			pm.set_instance_shader_parameter("build", 1.0)
+			pm.set_instance_shader_parameter("working", 1.0)
+			pm.set_instance_shader_parameter("loop_at", node.WALKER_CYCLE[wm] * (i % 8) / 8.0)
+			node.add_child(pm)
+		var fm := MeshInstance3D.new()
+		fm.mesh = node._model("fountain")
+		fm.material_override = node._model_material("fountain")
+		fm.position = Vector3(2.0, 0, 33.0)
+		node.add_child(fm)
+		node._set_look(fm, {"age_days": 40, "workers": 100, "type": "fountain"})
+		if zoom == 0.0:
+			node.cam_target = Vector3(6.5, 0, 36.5)
+			node.cam.size = 7.0
+			node._place_camera()
 	elif build_view == 1:
 		node.ui._show_tab("husbandry")
 	else:

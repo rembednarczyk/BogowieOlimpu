@@ -307,3 +307,199 @@ def water_bearer(b, rng):
     b.animation = "Mixamo, Action Adventure Pack, walking (S-015): wypieczona do pętli, surowy klip poza repo (R-017)"
     b.stride = fig.clip.stride * fig.s * A.M  # tiles a cycle (boot.gd WALKER_STRIDE)
     print("WALKER", b.name, "cycle %.3f s, stride %.3f tiles" % (seconds, b.stride))
+
+
+# --- Trial (owner, 2026-12-10: "zrób szybką próbę"): the same water bearer on the Quaternius Universal Base
+# Characters male body (S-016, CC0), read from BO_QUATERNIUS (the pack unpacked, outside the repository). The body
+# is decimated and cut into rigid pieces, one per bone (the bone with the most weight on the face); the Mixamo walk
+# moves the pieces by a rotation retarget: each UBC bone turns as its Mixamo bone does (world rotation from the
+# rest pose), after a fixed turn C taking the UBC bone's rest direction to the Mixamo one; the joints follow by
+# forward kinematics down the UBC skeleton, the hips by the Mixamo hips' motion scaled by the hip heights.
+UBC_FILE = "Base Characters/Godot - UE/Superhero_Male_FullBody.gltf"
+UBC_MAP = {"pelvis": "Hips", "spine_01": "Spine", "spine_02": "Spine1", "spine_03": "Spine2", "neck_01": "Neck",
+           "Head": "Head"}
+for _s, _S in (("l", "Left"), ("r", "Right")):
+    UBC_MAP.update({"upperarm_" + _s: _S + "Arm", "lowerarm_" + _s: _S + "ForeArm", "hand_" + _s: _S + "Hand",
+                    "thigh_" + _s: _S + "UpLeg", "calf_" + _s: _S + "Leg", "foot_" + _s: _S + "Foot",
+                    "ball_" + _s: _S + "ToeBase"})
+UBC_PARENT = {"spine_01": "pelvis", "spine_02": "spine_01", "spine_03": "spine_02", "neck_01": "spine_03",
+              "Head": "neck_01"}
+for _s in ("l", "r"):
+    UBC_PARENT.update({"upperarm_" + _s: "spine_03", "lowerarm_" + _s: "upperarm_" + _s,
+                       "hand_" + _s: "lowerarm_" + _s, "thigh_" + _s: "pelvis", "calf_" + _s: "thigh_" + _s,
+                       "foot_" + _s: "calf_" + _s, "ball_" + _s: "foot_" + _s})
+UBC_ORDER = ("pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "Head", "upperarm_l", "lowerarm_l", "hand_l",
+             "upperarm_r", "lowerarm_r", "hand_r", "thigh_l", "calf_l", "foot_l", "ball_l", "thigh_r", "calf_r",
+             "foot_r", "ball_r")
+UBC_TORSO = ("pelvis", "spine_01", "spine_02", "spine_03")  # under the chiton: painted linen
+UBC_TOP = 1.81  # m, the top of the head (measured 2026-12-10, the helper Icosphere left out)
+
+
+def quaternius_dir():
+    d = os.environ.get("BO_QUATERNIUS")
+    if not d or not pathlib.Path(d).is_dir():
+        raise RuntimeError("BO_QUATERNIUS: the Universal Base Characters pack unpacked (S-016); it stays outside the "
+                           "repository")
+    return pathlib.Path(d)
+
+
+def _ubc_bone(name):
+    """A UBC bone's rigid piece: the fingers go with the hand, the clavicle with the chest, the leaves with theirs."""
+    for f in ("thumb", "index", "middle", "ring", "pinky"):
+        if name.startswith(f):
+            return "hand_" + name[-1]
+    if name.startswith("clavicle"):
+        return "spine_03"
+    if name.startswith("ball"):
+        return "ball_" + name[-1]
+    return name if name in UBC_MAP else "pelvis"
+
+
+def _ubc_load(ratio):
+    """The UBC male body: rest joints (bone heads and tails, metres) and the decimated mesh's triangles, each with
+    its bone; the pack's objects removed again."""
+    before = set(bpy.data.objects)
+    meshes, mats, imgs = set(bpy.data.meshes), set(bpy.data.materials), set(bpy.data.images)
+    bpy.ops.import_scene.gltf(filepath=str(quaternius_dir() / UBC_FILE))
+    new = [o for o in bpy.data.objects if o not in before]
+    arm = next(o for o in new if o.type == "ARMATURE")
+    joints = {n: (arm.matrix_world @ arm.data.bones[n].head_local, arm.matrix_world @ arm.data.bones[n].tail_local)
+              for n in UBC_MAP}
+    body = next(o for o in new if o.type == "MESH" and o.name.startswith("SuperHero"))
+    for m in list(body.modifiers):
+        body.modifiers.remove(m)
+    dec = body.modifiers.new("dec", "DECIMATE")
+    dec.ratio = ratio
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev = body.evaluated_get(dg)
+    me = ev.to_mesh()
+    names = {g.index: g.name for g in body.vertex_groups}
+    mw = body.matrix_world
+    verts = [mw @ v.co for v in me.vertices]
+    lift = Vector((0.0, 0.0, 0.01))  # the soles 9.5 mm under the ground in the pack (measured 2026-12-10)
+    verts = [v + lift for v in verts]
+    joints = {n: (h + lift, t + lift) for n, (h, t) in joints.items()}
+    weights = [{names[g.group]: g.weight for g in v.groups} for v in me.vertices]
+    tris = []
+    for p in me.polygons:
+        acc = {}
+        for i in p.vertices:
+            for n, w in weights[i].items():
+                bone = _ubc_bone(n)
+                acc[bone] = acc.get(bone, 0.0) + w
+        tris.append((tuple(p.vertices), max(acc, key=acc.get)))
+    ev.to_mesh_clear()
+    for o in new:
+        bpy.data.objects.remove(o, do_unlink=True)
+    for coll, old in ((bpy.data.meshes, meshes), (bpy.data.materials, mats), (bpy.data.images, imgs)):
+        for x in [x for x in coll if x not in old]:
+            coll.remove(x)
+    for a in list(bpy.data.armatures):
+        bpy.data.armatures.remove(a)
+    return joints, verts, tris
+
+
+@A.makes("person", "cloth", "hide")
+def ubc_body(fig, joints, verts, tris):
+    """The UBC body as rigid pieces: skin, the torso painted linen (the chiton), the hair painted on the head;
+    a skirt and a belt round the hips, sandal soles under the feet."""
+    b = fig.b
+    d = b.detail
+    made = {}
+
+    def v(i):
+        if i not in made:
+            q = fig.place(verts[i])
+            made[i] = b.bm.verts.new((q[0], -q[1], q[2]))
+        return made[i]
+
+    for bone in UBC_ORDER:
+        with fig.on(bone):
+            for idx, owner in tris:
+                if owner != bone:
+                    continue
+                c = sum((verts[i] for i in idx), Vector()) / len(idx)
+                if bone.startswith("thigh") and c.z > 0.64:  # under the skirt, out through it in the stride
+                    continue
+                part = "skin"
+                if bone in UBC_TORSO:
+                    part = "linen"
+                elif bone == "Head" and c.z > 1.6875 - 0.575 * c.y:  # the hairline: low at the back, high in front
+                    part = "hair"
+                try:
+                    f = b.bm.faces.new([v(i) for i in idx])
+                except ValueError:  # a face the decimation left twice
+                    continue
+                b._tag([f], part, A.WALLS, False, False, A.STILL, (0, 0))
+                b.smooth.add(f)
+    # The joints: a round of skin on the child piece over the crack the rigid pieces open when the limb bends.
+    with fig.on("neck_01"):
+        fig.ellipsoid(joints["neck_01"][0], (0, 0, 1), 0.055, 0.05, 0.05, "skin", rings=6, segs=8)
+    for bone, r in (("upperarm", 0.065), ("lowerarm", 0.04), ("hand", 0.03), ("calf", 0.058), ("foot", 0.045)):
+        for side in ("l", "r"):
+            with fig.on(bone + "_" + side):
+                fig.ellipsoid(joints[bone + "_" + side][0], (0, 0, 1), r, r, r, "skin", rings=6, segs=8)
+    s = fig.s * A.M
+    with fig.on("pelvis"):
+        c = fig.place((0.0, 0.03, 0.0))
+        prof = [(0.13 * s, 0.56 * s), (0.27 * s, 0.6 * s), (0.235 * s, 0.78 * s), (0.2 * s, 0.97 * s),
+                (0.165 * s, 1.09 * s)]
+        b.lathe(c[0], c[1], 0.0, prof, "linen", sides=16 if d else 8, smooth=4 if d else 0)
+    with fig.on("spine_01"):
+        c = fig.place((0.0, 0.0, 0.0))
+        b.lathe(c[0], c[1], 0.0, [(0.152 * s, 1.07 * s), (0.162 * s, 1.08 * s), (0.162 * s, 1.11 * s),
+                                  (0.152 * s, 1.12 * s)], "hide", sides=16 if d else 8)  # the belt
+    for side in ("l", "r"):
+        x = joints["foot_" + side][0].x
+        with fig.on("foot_" + side):
+            fig.ellipsoid((x, 0.03, 0.007), (0, -1, 0), 0.05, 0.1, 0.006, "hide", rings=4, segs=8)
+        with fig.on("ball_" + side):
+            fig.ellipsoid((x, -0.14, 0.007), (0, -1, 0), 0.05, 0.08, 0.006, "hide", rings=4, segs=8)
+
+
+def _ubc_pose(fig, joints):
+    """The loop: per UBC bone, T(joint now) @ R(Mixamo bone) @ C @ T(-joint at rest), in the builder's space."""
+    clip = fig.clip
+    W = fig.to_bm()
+    Wi = W.inverted()
+    C = {}
+    for n, m in UBC_MAP.items():
+        if n in ("pelvis", "Head"):
+            C[n] = Quaternion()
+        else:
+            h, t = joints[n]
+            mh, mt = clip.rest[m]
+            C[n] = _q_between(t - h, mt - mh)
+    mix_hips = clip.rest["Hips"][0]
+    k = joints["pelvis"][0].z / mix_hips.z
+    groups = dict(fig.groups)
+
+    def pose(time):
+        Q = {n: clip.at(time, m).to_quaternion() @ C[n] for n, m in UBC_MAP.items()}
+        J = {"pelvis": joints["pelvis"][0] + (clip.at(time, "Hips") @ mix_hips - mix_hips) * k}
+        for n in UBC_ORDER[1:]:
+            p = UBC_PARENT[n]
+            J[n] = J[p] + Q[p] @ (joints[n][0] - joints[p][0])
+        out = {}
+        for n, g in groups.items():
+            M = Matrix.Translation(J[n]) @ Q[n].to_matrix().to_4x4() @ Matrix.Translation(-joints[n][0])
+            out[g] = W @ M @ Wi
+        return out
+    return clip.seconds, pose, k
+
+
+def water_bearer_q(b, rng):
+    fig = _figure(b, JAR_HOLD)
+    fig.s = HEIGHT / UBC_TOP
+    joints, verts, tris = _ubc_load(0.25 if b.detail else 0.08)
+    ubc_body(fig, joints, verts, tris)
+    hydria(fig, UBC_TOP + 0.003)
+    s = fig.s * A.M
+    b.prop("water_bearer", MIDDLE[0] - 0.4, MIDDLE[1] - 0.4, 0.0, MIDDLE[0] + 0.4, MIDDLE[1] + 0.4, 2.3 * s)
+    seconds, pose, k = _ubc_pose(fig, joints)
+    b.loop_anim = (seconds, pose)
+    b.loop_allow = ("water_bearer",)
+    b.animation = ("Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC "
+                   "(S-016), wypieczona do pętli; surowe pliki poza repo (R-017)")
+    b.stride = fig.clip.stride * k * fig.s * A.M
+    print("WALKER", b.name, "cycle %.3f s, stride %.3f tiles" % (seconds, b.stride))

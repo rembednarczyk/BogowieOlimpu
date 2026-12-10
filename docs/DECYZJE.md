@@ -910,6 +910,11 @@ Właściciel: „Robimy przegląd sanktuariów. Zdecydowanie mają się wyróżn
 - Powód: polecenie właściciela z 2026-12-10 („Dodaj wszystkie modele do dem i zbuduj apk”). Koszt pomników (ok. 2800 marmuru) przekracza zapas każdego z istniejących dem.
 - Bez modelu w żadnym demie zostają typy rysowane inaczej: `road`, `clear_land`, `bridge`, `sanctuary`, `abandoned_residence`, `ruins`.
 
+### 2026-12-10: Próba ciała Quaternius dla nosiwody
+- Decyzja: obok nosiwody z naszych brył powstaje próba `walker_water_bearer_q` na ciele Quaternius UBC (S-016, CC0) z chodem Mixamo przeniesionym obrotami kości; obecny model zostaje w grze do werdyktu właściciela.
+- Powód: właściciel „zrób szybką próbę” po porównaniu renderów; pakiet okazał się dostępny przez publiczny link Dysku.
+- Skutek: `bo_people.water_bearer_q`, zmienna `BO_QUATERNIUS`, zrzut `build_view=91`, STYL-BUDOWLI rozdz. 87 pkt 8.
+
 ### 2026-12-10: Pierwszy spacerujący z ciałem: nosiwoda
 - Decyzja: ludzi budujemy jak budynki, skryptem z naszych brył, ale na szkielecie Mixamo; każda kość to sztywna część, ruch klipu Mixamo wypiekamy do pętli pracy w formacie budynków (`_loop.bin`), bez nowego shadera. Sekunda pętli w grze wynika z przebytej drogi. Klipy czytamy z folderu właściciela poza repo (`BO_MIXAMO`), do repo trafia tylko pętla (R-017). Paczki Quaternius z postaciami nie przeszły przez łącznik Dysku (limit 10 MB), modele z Sketchfab (CC BY) tylko jako wzór.
 - Powód: właściciel „zrób nosiwodę” po przeglądzie paczek (S-015..S-017); sztywne części pozwalają użyć gotowego potoku, kontroli i shadera; krótki chiton zakrywa biodra, więc sztywność nie razi. Długie szaty (kobiety, kapłani) będą wymagać skórowania wierzchołków (osobny format VAT, prototyp E4).

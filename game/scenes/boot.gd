@@ -2201,8 +2201,8 @@ const SAIL_UNFURL_S := 2.5
 # (WALKER_STRIDE tiles a cycle of WALKER_CYCLE seconds, both printed by bo_people.water_bearer), so the feet do
 # not slide; the model's middle lies at 1 tile (the 2 x 2 plot it is built on).
 const PEOPLE_WALKERS := {"water_bearer": "walker_water_bearer"}
-const WALKER_STRIDE := {"walker_water_bearer": 0.882}
-const WALKER_CYCLE := {"walker_water_bearer": 1.033}
+const WALKER_STRIDE := {"walker_water_bearer": 0.882, "walker_water_bearer_q": 0.820}
+const WALKER_CYCLE := {"walker_water_bearer": 1.033, "walker_water_bearer_q": 1.033}
 const WALKER_MIDDLE := 1.0
 
 # The second of a person's walk after `walked` tiles: one cycle per stride.

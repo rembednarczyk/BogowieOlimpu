@@ -1522,6 +1522,11 @@ def walker_water_bearer(b, rng):
     _PE.water_bearer(b, rng)
 
 
+@model("walker_water_bearer_q", "walker", "nosiwoda, próba ciała Quaternius UBC (S-016, CC0): to samo co nosiwoda, ciało z pakietu zdziesiątkowane i pocięte na sztywne części, chód Mixamo przeniesiony obrotami kości")
+def walker_water_bearer_q(b, rng):
+    _PE.water_bearer_q(b, rng)
+
+
 @model("fishery_boat", "fishery", "łódź rybacka na połowie (spacerujący rybak): kadłub, maszt z reją, żagiel rozwijany pasami i wypełniany wiatrem w pętli")
 def fishery_boat(b, rng):
     _FI.fishing_boat(b, rng)
@@ -2217,6 +2222,9 @@ def main():
     provenance = json.loads(provenance_path.read_text()) if provenance_path.exists() else {}
     for name in names:
         fn, building, note = MODELS[name]
+        if name.endswith("_q") and building == "walker" and not os.environ.get("BO_QUATERNIUS"):
+            print("SKIP", name, "(BO_QUATERNIUS not set: the Quaternius pack stays outside the repository)")
+            continue
         if building == "walker" and not os.environ.get("BO_MIXAMO"):  # a person's walk needs the owner's clips (R-017)
             print("SKIP", name, "(BO_MIXAMO not set: the Mixamo clips stay outside the repository; the model in game/models stays)")
             continue
