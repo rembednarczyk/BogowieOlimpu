@@ -13908,6 +13908,32 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, nabrzeże jeżowców: chata pod strzechą, nabrzeże ze schodami do wody, kosze jeżowców według zapasu, stół do oczyszczania, kosz płukany w morzu w pętli pracy; historia: gąbki: gąbki suszone na sznurze, kosz gąbek"
  },
+ "walker_water_bearer.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "nosiwoda (spacerujący `water_bearer`): młody mężczyzna w krótkim przepasanym chitonie i sandałach, hydria na głowie na zwiniętej szmatce, lewa ręka ją podtrzymuje; ciało nasze na szkielecie Mixamo, chód Mixamo „walking” (S-015, R-017) wypieczony do pętli",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): wypieczona do pętli, surowy klip poza repo (R-017)"
+ },
+ "walker_water_bearer_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "nosiwoda (spacerujący `water_bearer`): młody mężczyzna w krótkim przepasanym chitonie i sandałach, hydria na głowie na zwiniętej szmatce, lewa ręka ją podtrzymuje; ciało nasze na szkielecie Mixamo, chód Mixamo „walking” (S-015, R-017) wypieczony do pętli",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): wypieczona do pętli, surowy klip poza repo (R-017)"
+ },
  "wall_corner_ivy.glb": {
   "building": "wall",
   "footprint": [

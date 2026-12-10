@@ -768,6 +768,18 @@ func _process(_d: float) -> bool:
 		and game._model_material("trade_ship").get_shader_parameter("loop_len") == 72, "the merchant ship, her far view, her sail in 72 frames")
 	check(game.BOAT_WALKERS.get("trade_ship", "") == "trade_ship" and game.BOAT_MIDDLE["trade_ship"] == 2.0
 		and "trade_ship" in game.WHOLE_BOATS, "the trade ship walker sails whole as her model, her middle on the 4 x 4 plot's")
+	# The water bearer (docs/STYL-BUDOWLI.md ch. 87): his model and his walk (25 frames, 1.033 s at 24 a second),
+	# played by the distance walked: half a stride is half the cycle, a whole stride the start again.
+	var wbm: String = game.PEOPLE_WALKERS.get("water_bearer", "")
+	check(wbm == "walker_water_bearer" and game._model(wbm) != null
+		and game._model_material(wbm).get_shader_parameter("loop_len") == 25, "the water bearer: his model, his walk in 25 frames")
+	check(is_equal_approx(game.walk_second(wbm, game.WALKER_STRIDE[wbm] * 0.5), game.WALKER_CYCLE[wbm] * 0.5)
+		and is_equal_approx(game.walk_second(wbm, game.WALKER_STRIDE[wbm] * 3.0), 0.0), "his walk follows the distance walked")
+	game._add_walker(987654, "water_bearer")
+	var wbn: MeshInstance3D = game.walker_nodes[987654]
+	check(wbn.mesh == game._model(wbm) and wbn.has_meta("person"), "a water bearer walks as his model, not a capsule")
+	wbn.queue_free()
+	game.walker_nodes.erase(987654)
 	# The trading post (ch. 54): three stories, each with its far view and ruin; the steelyard weighs in 240 frames; it
 	# does not turn (its yard and bays to the camera, as the storehouse); its bays as the pier's.
 	check(game.BUILDING_STORIES["trading_post"] == ["horse", "rugs", "kerykeion"], "the trading post's three stories")

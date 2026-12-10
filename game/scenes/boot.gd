@@ -2196,6 +2196,19 @@ const BOAT_MIDDLE := {"fishery_boat": 1.0, "trireme": 1.5, "frigate": 1.5, "trad
 const WHOLE_BOATS := ["trireme", "frigate", "trade_ship"]
 const SAIL_UNFURL_S := 2.5
 
+# People with a body (tools/blender/bo_people.py, docs/STYL-BUDOWLI.md ch. 87): the model faces +x as a boat does
+# and turns to the heading; its walk is the model's work loop, held at the second that matches the distance walked
+# (WALKER_STRIDE tiles a cycle of WALKER_CYCLE seconds, both printed by bo_people.water_bearer), so the feet do
+# not slide; the model's middle lies at 1 tile (the 2 x 2 plot it is built on).
+const PEOPLE_WALKERS := {"water_bearer": "walker_water_bearer"}
+const WALKER_STRIDE := {"walker_water_bearer": 0.882}
+const WALKER_CYCLE := {"walker_water_bearer": 1.033}
+const WALKER_MIDDLE := 1.0
+
+# The second of a person's walk after `walked` tiles: one cycle per stride.
+static func walk_second(model: String, walked: float) -> float:
+	return fposmod(walked / WALKER_STRIDE[model], 1.0) * WALKER_CYCLE[model]
+
 func _add_walker(id: int, type: String) -> void:
 	if BOAT_WALKERS.has(type) and _model(BOAT_WALKERS[type]) != null:
 		var boat := MeshInstance3D.new()
@@ -2208,6 +2221,17 @@ func _add_walker(id: int, type: String) -> void:
 		boat.set_meta("middle", BOAT_MIDDLE[BOAT_WALKERS[type]])
 		add_child(boat)
 		walker_nodes[id] = boat
+		return
+	if PEOPLE_WALKERS.has(type) and _model(PEOPLE_WALKERS[type]) != null:
+		var person := MeshInstance3D.new()
+		person.mesh = _model(PEOPLE_WALKERS[type])
+		person.material_override = _model_material(PEOPLE_WALKERS[type])
+		person.set_instance_shader_parameter("build", 1.0)
+		person.set_instance_shader_parameter("working", 1.0)
+		person.set_meta("person", PEOPLE_WALKERS[type])
+		person.set_meta("walked", 0.0)
+		add_child(person)
+		walker_nodes[id] = person
 		return
 	var node := MeshInstance3D.new()
 	var capsule := CapsuleMesh.new()
@@ -2242,6 +2266,15 @@ func _sync_walkers() -> void:
 			if int(node.get_meta("boat")) >= 0:
 				var since := (Time.get_ticks_msec() - int(node.get_meta("boat"))) / 1000.0
 				node.set_instance_shader_parameter("build", sail_build(since))
+			continue
+		if node.has_meta("person"):  # facing its heading, its middle at the point, its walk by the distance
+			var pb := Basis(Vector3.UP, boat_heading(int(w["dir"])))
+			var here := Vector3(p.x, crossing_height(p), p.y)
+			if node.has_meta("at"):
+				node.set_meta("walked", float(node.get_meta("walked")) + minf((here - node.get_meta("at")).length(), 1.0))
+			node.set_meta("at", here)
+			node.transform = Transform3D(pb, here - pb * Vector3(WALKER_MIDDLE, 0, WALKER_MIDDLE))
+			node.set_instance_shader_parameter("loop_at", walk_second(node.get_meta("person"), node.get_meta("walked")))
 			continue
 		node.position = Vector3(p.x, 0.35 + crossing_height(p), p.y)
 

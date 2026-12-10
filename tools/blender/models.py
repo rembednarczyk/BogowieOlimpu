@@ -1514,6 +1514,14 @@ def trade_ship(b, rng):
     _PI.trade_ship(b, rng)
 
 
+import bo_people as _PE
+
+
+@model("walker_water_bearer", "walker", "nosiwoda (spacerujący `water_bearer`): młody mężczyzna w krótkim przepasanym chitonie i sandałach, hydria na głowie na zwiniętej szmatce, lewa ręka ją podtrzymuje; ciało nasze na szkielecie Mixamo, chód Mixamo „walking” (S-015, R-017) wypieczony do pętli")
+def walker_water_bearer(b, rng):
+    _PE.water_bearer(b, rng)
+
+
 @model("fishery_boat", "fishery", "łódź rybacka na połowie (spacerujący rybak): kadłub, maszt z reją, żagiel rozwijany pasami i wypełniany wiatrem w pętli")
 def fishery_boat(b, rng):
     _FI.fishing_boat(b, rng)
@@ -2209,10 +2217,13 @@ def main():
     provenance = json.loads(provenance_path.read_text()) if provenance_path.exists() else {}
     for name in names:
         fn, building, note = MODELS[name]
-        w, h = (1, int(name.rsplit("_", 1)[1])) if building in ("water_crossing", "bridge") else A.footprint(building)  # 1 x its length
+        if building == "walker" and not os.environ.get("BO_MIXAMO"):  # a person's walk needs the owner's clips (R-017)
+            print("SKIP", name, "(BO_MIXAMO not set: the Mixamo clips stay outside the repository; the model in game/models stays)")
+            continue
+        w, h = (1, int(name.rsplit("_", 1)[1])) if building in ("water_crossing", "bridge") else (2, 2) if building == "walker" else A.footprint(building)  # 1 x its length; a person on a 2 x 2 plot (bo_people.MIDDLE)
         if name == "column_arch":  # from the west column's middle to the east one's: over two plots
             w, h = 2, 1
-        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "podium", "gymnasium", "drama_school", "theater", "stadium", "bibliotheke", "university", "laboratory", "inventors_workshop", "museum", "baths", "heros_hall", "sanctuary_dionysus", "sanctuary_hermes", "sanctuary_aphrodite", "sanctuary_ares", "sanctuary_hephaestus", "sanctuary_artemis", "sanctuary_apollo", "sanctuary_athena", "sanctuary_atlas", "sanctuary_demeter", "sanctuary_hera", "sanctuary_hades", "sanctuary_poseidon", "sanctuary_zeus", "sanctuary_poseidon_citadel", "shrine_minor", "shrine_standard", "shrine_major", "monument_to_the_sky_small", "monument_to_the_sky_standard", "monument_to_the_sky_grand", "pyramid_modest", "pyramid_standard", "pyramid_great", "pyramid_majestic", "altar_of_olympus", "temple_of_olympus", "pyramid_of_the_pantheon", "observatory_kosmika", "museum_atlantika", "hippodrome", "elite_housing", "wall", "tower", "gatehouse", "column", "park", "bench", "flower_garden", "gazebo", "hedge_maze", "fish_pond", "boulevard", "avenue", "commemorative_monument", "bird_bath", "short_obelisk", "tall_obelisk", "water_park", "shell_garden", "sundial", "dolphin_sculpture", "orrery", "spring", "topiary", "stone_circle", "water_crossing", "bridge") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
+        views = ((True, ""), (False, "_lod1")) if building in ("common_housing", "granary", "fountain", "storehouse", "roadblock", "common_agora", "grand_agora", "maintenance_office", "watchpost", "infirmary", "boar_hunters_lodge", "hunting_lodge", "fishery", "urchin_quay", "orange_tenders_lodge", "orange_tree", "growers_lodge", "olive_tree", "grapevine", "olive_press", "winery", "carding_shed", "sheep", "dairy", "goat", "corral", "cattle", "masonry_shop", "timber_mill", "foundry", "mint", "sculpture_studio", "armory", "observatory", "artisans_guild", "black_marble_workshop", "refinery", "horse_ranch", "horse_ranch_enclosure", "chariot_factory", "trireme_wharf", "frigate_wharf", "palace", "tax_office", "pier", "trading_post", "college", "podium", "gymnasium", "drama_school", "theater", "stadium", "bibliotheke", "university", "laboratory", "inventors_workshop", "museum", "baths", "heros_hall", "sanctuary_dionysus", "sanctuary_hermes", "sanctuary_aphrodite", "sanctuary_ares", "sanctuary_hephaestus", "sanctuary_artemis", "sanctuary_apollo", "sanctuary_athena", "sanctuary_atlas", "sanctuary_demeter", "sanctuary_hera", "sanctuary_hades", "sanctuary_poseidon", "sanctuary_zeus", "sanctuary_poseidon_citadel", "shrine_minor", "shrine_standard", "shrine_major", "monument_to_the_sky_small", "monument_to_the_sky_standard", "monument_to_the_sky_grand", "pyramid_modest", "pyramid_standard", "pyramid_great", "pyramid_majestic", "altar_of_olympus", "temple_of_olympus", "pyramid_of_the_pantheon", "observatory_kosmika", "museum_atlantika", "hippodrome", "elite_housing", "wall", "tower", "gatehouse", "column", "park", "bench", "flower_garden", "gazebo", "hedge_maze", "fish_pond", "boulevard", "avenue", "commemorative_monument", "bird_bath", "short_obelisk", "tall_obelisk", "water_park", "shell_garden", "sundial", "dolphin_sculpture", "orrery", "spring", "topiary", "stone_circle", "water_crossing", "bridge", "walker") or building in _M.STALLS or building in FARM_CROPS else ((True, ""),)
         for detail, suffix in views:  # the close view and, for the houses, the far view
             try:  # BO_KEEP_GOING=1: a violation is printed (FAIL) and the run goes on (the audit of all models)
                 A.reset()
@@ -2273,6 +2284,8 @@ def main():
                                                       "source": "tools/blender/models.py",
                                                       "author": "Bogowie Olimpu (model ze skryptu)",
                                                       "license": "własny (R-017)", "note": note}
+                if getattr(b, "animation", None):  # a person's walk: the motion is Mixamo's (bo_people.py)
+                    provenance[name + suffix + ".glb"]["animation"] = b.animation
             except ValueError as e:
                 if not os.environ.get("BO_KEEP_GOING"):
                     raise

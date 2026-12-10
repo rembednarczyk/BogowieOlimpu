@@ -61,7 +61,7 @@ def parts_used(path, names, size):
 
 
 def footprint(root, building, entry=None):
-    if building in ("water_crossing", "bridge"):  # 1 x its length, one model per length (tools/blender/bo_crossing.py)
+    if building in ("water_crossing", "bridge", "walker"):  # 1 x its length, one model per length (tools/blender/bo_crossing.py); a person on a 2 x 2 plot (bo_people.py)
         return tuple(entry["footprint"])
     if building == "common_housing":
         return 2, 2

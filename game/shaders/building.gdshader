@@ -43,7 +43,7 @@ mat4 baked(sampler2D frames, int c, int f0, int f1, float w) {
 }
 
 const int PALETTE_SIZE = 128;  // the UV slots (tools/blender/bo_asset.py); PALETTE holds the colours in use
-const vec3 PALETTE[116] = vec3[116](
+const vec3 PALETTE[118] = vec3[118](
 	vec3(0.96, 0.91, 0.80),  // plaster
 	vec3(0.82, 0.77, 0.66),  // stone
 	vec3(0.82, 0.40, 0.26),  // roof_tile
@@ -159,7 +159,9 @@ const vec3 PALETTE[116] = vec3[116](
 	vec3(0.90, 0.82, 0.62), // papyrus
 	vec3(0.91, 0.84, 0.66), // sand
 	vec3(0.95, 0.94, 0.90), // white_paint
-	vec3(0.90, 0.90, 0.89)  // light_smoke
+	vec3(0.90, 0.90, 0.89), // light_smoke
+	vec3(0.72, 0.47, 0.33), // skin
+	vec3(0.17, 0.11, 0.07)  // hair
 );
 const int STONE = 1;
 const int WATER = 6;

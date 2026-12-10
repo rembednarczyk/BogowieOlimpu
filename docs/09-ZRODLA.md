@@ -128,7 +128,7 @@ Potrzebne do zamknięcia pozostałych luk P0 (`docs/gameplay/99-luki.md`: L-001,
 ### S-015: Paczki animacji Mixamo od właściciela (2026-12-10)
 - Typ: klipy FBX z Mixamo (Adobe) na Dysku Google właściciela: Farming, Sword and Shield (zwykła i Pro), Longbow (4 paczki), Pro Melee Axe, Magic Spell, Gestures Basic, Female Basic Locomotion, Female Locomotion, Male Drunk, Male Injured, Action Adventure oraz pojedyncze klipy (śmierci, wspinaczka, ciosy). Klipy bez siatki, szkielet `mixamorig` (65 kości), 30 kl./s, chód z ruchem korzenia (ok. 1,65 m na cykl). Postać X Bot w paczkach jest w FBX 6100, którego Blender 4.5 nie wczytuje.
 - Licencja: R-017 (do gry tylko w postaci wypieczonej, surowe pliki poza repo).
-- Użycie: przejrzane 2026-12-10 w folderze roboczym poza repo (Farming, Sword and Shield, Female Basic Locomotion); kandydat na animacje spacerujących.
+- Użycie: przejrzane 2026-12-10 w folderze roboczym poza repo (Farming, Sword and Shield, Female Basic Locomotion, Action Adventure); chód „walking” z Action Adventure wypieczony do pętli nosiwody (`game/models/walker_water_bearer_loop.bin`, STYL-BUDOWLI rozdz. 87).
 
 ### S-016: Quaternius, Ultimate Animated Animals (od właściciela, 2026-12-10)
 - Typ: 12 zwierząt FBX (m.in. byk, krowa, koń, osioł, jeleń, wilk, lis, alpaka), 2000-2400 trójkątów, kolor z materiałów bez tekstur, szkielet `AnimalArmature` (56-65 kości), 12-13 klipów: Walk, Gallop, Idle, Eating, Death, ataki. Licencja CC0 (Quaternius).

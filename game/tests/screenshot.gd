@@ -1795,6 +1795,34 @@ func _build_view() -> void:
 				node.cam_target = Vector3(13, 0, 37)
 				node.cam.size = 26.0
 				node._place_camera()
+	elif build_view == 90:  # the water bearer (docs/STYL-BUDOWLI.md ch. 87): eight points of his walk in a row
+		# going east, then the four headings, by a fountain and a house for the scale
+		node.ui.visible = false
+		var wm: String = node.PEOPLE_WALKERS["water_bearer"]
+		for i in 12:
+			var pm := MeshInstance3D.new()
+			pm.mesh = node._model(wm)
+			pm.material_override = node._model_material(wm)
+			var dir: int = 1 if i < 8 else i - 8
+			var b := Basis(Vector3.UP, node.boat_heading(dir))
+			var spot := Vector3(2.0 + i * 1.1, 0, 36.5) if i < 8 else Vector3(4.0 + (i - 8) * 1.6, 0, 38.5)
+			pm.transform = Transform3D(b, spot - b * Vector3(node.WALKER_MIDDLE, 0, node.WALKER_MIDDLE))
+			pm.set_instance_shader_parameter("build", 1.0)
+			pm.set_instance_shader_parameter("working", 1.0)
+			pm.set_instance_shader_parameter("loop_at", node.WALKER_CYCLE[wm] * (i % 8) / 8.0 if i < 8 else 0.25)
+			node.add_child(pm)
+		for k in 2:  # a fountain and a house behind them
+			var fm := MeshInstance3D.new()
+			var fname: String = ["fountain", "common_housing_3"][k]
+			fm.mesh = node._model(fname)
+			fm.material_override = node._model_material(fname) if k == 0 else node._building_material()
+			fm.position = Vector3(2.0 + k * 3.0, 0, 33.0)
+			node.add_child(fm)
+			node._set_look(fm, {"age_days": 40, "workers": 100, "type": fname})
+		if zoom == 0.0:
+			node.cam_target = Vector3(6.5, 0, 36.0)
+			node.cam.size = 9.0
+			node._place_camera()
 	elif build_view == 1:
 		node.ui._show_tab("husbandry")
 	else:
