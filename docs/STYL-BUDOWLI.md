@@ -407,6 +407,11 @@ Zasady kształtu:
 | `light_smoke` (jasny dym z drewna nad kominem, rzednie wraz z wysokością, tylko w czasie pracy; łaźnie, właściciel 2026-12-05: „jaśniejszy”) | ciecz | brak | 1 | nie |
 | `skin` (skóra człowieka opalona słońcem: twarz, szyja, ręce, nogi; spacerujący, nosiwoda, 2026-12-10) | ciało | 1 cm | 1050 | nie |
 | `hair` (ciemne włosy człowieka; spacerujący, nosiwoda, 2026-12-10) | ciało | 1 cm | 1050 | nie |
+| `skin_light` (jaśniejsza skóra człowieka; generator postaci, STYL-POSTACI rozdz. 12, 2026-12-11) | ciało | 1 cm | 1050 | nie |
+| `skin_dark` (ciemniejsza, ogorzała skóra człowieka; generator postaci, 2026-12-11) | ciało | 1 cm | 1050 | nie |
+| `hair_brown` (brązowe włosy człowieka; generator postaci, 2026-12-11) | ciało | 1 cm | 1050 | nie |
+| `hair_grey` (siwe włosy starszego człowieka; generator postaci, 2026-12-11) | ciało | 1 cm | 1050 | nie |
+| `wool_grey` (niebarwiona szarobrązowa wełna: ubranie ubogich; generator postaci, 2026-12-11) | miękki | 0,4 cm | 500 | nie |
 | `molten_bronze` (płynny brąz w rynnie i formie, świeci, tylko w czasie pracy; odlewnia, 2026-11-30) | ciecz | brak | 8700 | nie |
 | `hot_metal` (miecz rozgrzany do czerwoności na kowadle, świeci i mieni się, tylko w czasie pracy; zbrojownia, 2026-12-01) | metal | brak | 7800 | nie |
 | `molten_orichalc` (płynny orichalk w rynnie i formie, świeci na czerwono, tylko w czasie pracy; rafineria, 2026-12-02) | ciecz | brak | 8900 | nie |
