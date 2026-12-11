@@ -175,10 +175,10 @@ def line(name, prop, rec):
                                                             f("depth"), f("fist"), wrap)
 
 
-def shot(b, rec, path, size=300):
+def shot(b, rec, path, size=300, dist=0.5):
     """A close-up of the hand holding the piece at rec's worst depth frame (or the walk's first): the whole model
     posed by its loop (two bones a skinned vertex), the prop brown, the rest grey; three views round the grip in a
-    row, rendered with the workbench (needs a display: xvfb-run)."""
+    row from `dist` metres (3 shows the whole figure), rendered with the workbench (needs a display: xvfb-run)."""
     import bpy
     pp = b.grip_person
     part, sec = rec["depth"][1] or rec["gap"][1] or ("walk", 0.0)
@@ -237,7 +237,7 @@ def shot(b, rec, path, size=300):
     for k, d in enumerate((out + Vector((0.0, 0.0, 0.2)), front + out * 0.6 + Vector((0.0, 0.0, 0.2)),
                            out * 0.5 - front * 0.5 + Vector((0.0, 0.0, 0.9)))):
         dv = Vector(d).normalized()
-        cam.location = target + dv * 0.5 * A.M
+        cam.location = target + dv * dist * A.M
         cam.rotation_euler = (-dv).to_track_quat("-Z", "Y").to_euler()
         sc.render.filepath = "%s_%d.png" % (path, k)
         bpy.ops.render.render(write_still=True)

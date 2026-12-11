@@ -483,9 +483,13 @@ def sandals(fig, joints):
 BEND = {"spine_01": 0.4}  # the share of a stoop each bone takes (the rest above spine_01: all of it)
 
 
-def _ubc_pose(fig, joints, bend=0.0):
+def _ubc_pose(fig, joints, bend=0.0, reach=None):
     """The loop: per UBC bone, T(joint now) @ R(Mixamo bone) @ C @ T(-joint at rest), in the builder's space.
-    bend: degrees the body stoops forward from the waist up (the sick, the old), on top of the clip."""
+    bend: degrees the body stoops forward from the waist up (the sick, the old), on top of the clip. reach: (side,
+    at, turn): that hand's joint kept on the head, `at` from the head's joint in its rest frame, the hand turned `turn`
+    from the head; the upper arm and the forearm bend to it (two bones, the elbow in the clip's plane), so a hand on
+    a jar on the head stays on it whatever the neck does (STYL-POSTACI ch. 6 pkt 9). The returned pose has `qj`:
+    time -> (turns, joints) in the body's metres, before the builder's space."""
     clip = fig.clip
     W = fig.to_bm()
     Wi = W.inverted()
@@ -505,7 +509,7 @@ def _ubc_pose(fig, joints, bend=0.0):
     stoop = {n: Quaternion((1.0, 0.0, 0.0), math.radians(bend) * BEND.get(n, 1.0)) for n in UBC_MAP
              if n not in lower}  # a turn about +X tips the top towards -Y, the front
 
-    def pose(time):
+    def qj(time):
         Q = {n: clip.at(time, m).to_quaternion() @ C[n] for n, m in UBC_MAP.items()}
         if bend:
             Q = {n: stoop[n] @ q if n in stoop else q for n, q in Q.items()}
@@ -513,12 +517,60 @@ def _ubc_pose(fig, joints, bend=0.0):
         for n in UBC_ORDER[1:]:
             p = UBC_PARENT[n]
             J[n] = J[p] + Q[p] @ (joints[n][0] - joints[p][0])
+        if reach:
+            _reach(Q, J, joints, *reach)
+        return Q, J
+
+    def pose(time):
+        Q, J = qj(time)
         out = {}
         for n, g in groups.items():
             M = Matrix.Translation(J[n]) @ Q[n].to_matrix().to_4x4() @ Matrix.Translation(-joints[n][0])
             out[g] = W @ M @ Wi
         return out
+    pose.qj = qj
     return clip.seconds, pose, k
+
+
+def _reach(Q, J, joints, side, at, turn):
+    """Two-bone reach (the law of cosines): the hand's joint to `at` from the head's joint (its rest frame), the elbow kept in
+    the plane of shoulder, elbow and target as the clip has them; the hand turned `turn` from the head."""
+    up, lo, ha = "upperarm_" + side, "lowerarm_" + side, "hand_" + side
+    s = J[up]
+    target = J["Head"] + Q["Head"] @ Vector(at)
+    a = (joints[lo][0] - joints[up][0]).length
+    b = (joints[ha][0] - joints[lo][0]).length
+    to = target - s
+    d = min(max(to.length, abs(a - b) + 1e-4), a + b - 1e-4)
+    u = to.normalized()
+    v = (J[lo] - s) - u * (J[lo] - s).dot(u)
+    if v.length < 1e-6:
+        v = Vector((0.0, 0.0, -1.0)) - u * -u.z
+    v.normalize()
+    cos_a = (a * a + d * d - b * b) / (2 * a * d)
+    elbow = s + u * a * cos_a + v * a * math.sqrt(max(0.0, 1.0 - cos_a * cos_a))
+    Q[up] = _q_between(Q[up] @ (joints[lo][0] - joints[up][0]), elbow - s) @ Q[up]
+    J[lo] = elbow
+    Q[lo] = _q_between(Q[lo] @ (joints[ha][0] - joints[lo][0]), s + u * d - elbow) @ Q[lo]
+    J[ha] = s + u * d
+    Q[ha] = Q["Head"] @ turn
+
+
+def reach_ref(pose, seconds, side, n=24):
+    """The mean hand on the head over a loop (for _ubc_pose's reach): the hand's joint from the head's in the head's rest
+    frame, and the hand's turn from the head."""
+    at, acc, q0 = Vector(), Vector((0.0, 0.0, 0.0, 0.0)), None
+    for i in range(n):
+        Q, J = pose.qj(seconds * i / n)
+        hq = Q["Head"].inverted()
+        at += hq @ (J["hand_" + side] - J["Head"])
+        q = hq @ Q["hand_" + side]
+        if q0 is None:
+            q0 = q
+        if q.dot(q0) < 0:
+            q.negate()
+        acc += Vector(q)
+    return at / n, Quaternion(tuple(acc)).normalized()
 
 
 # The straw hat (the grower's and the tender's, bo_person.headwear): wzorzec (wiedza ogólna, domena publiczna):

@@ -140,6 +140,10 @@ def hands_of(card):
                  for sd in "lr")
 
 
+# The water bearer's left hand from where it is on average in the walk to on the jar (body metres in the head's
+# rest frame, +x her left, -y forward; P._ubc_pose reach), set by bo_grips (STYL-POSTACI ch. 6 pkt 9).
+JAR_REACH = (-0.058, 0.0, 0.0)
+
 # The prop's hold (HOLDS key, or "jar": the water bearer's, in the head's frame) and the clip it needs.
 PROP_HOLD = {"hydria": "jar", "shoulder_amphora": "shoulder_r", "pickaxe": "shoulder_r", "axe": "shoulder_r",
              "bundle": "shoulder_r", "tablets": "forward_l", "phiale": "forward_l", "scroll": "forward_l",
@@ -1004,6 +1008,11 @@ def build(b, card):
     hair(pp)
     headwear(pp)
     seconds, pose, k = P._ubc_pose(fig, pp.joints, bend=card["bend"])
+    reach = None
+    if pp.hold_frame == "Head":  # the hand on the jar: kept where it is on average in the walk, moved by JAR_REACH
+        at, turn = P.reach_ref(pose, seconds, "l")
+        reach = ("l", at + Vector(JAR_REACH), turn)
+        seconds, pose, k = P._ubc_pose(fig, pp.joints, bend=card["bend"], reach=reach)
     pp.pose, pp.seconds = pose, seconds
     first_face = len(b.bm.faces)
     prop(pp)
@@ -1033,7 +1042,7 @@ def build(b, card):
     walk_clip = fig.clip
     fig.clip = _clip(pp.idle_file, pp.hold, pp.hold_frame, turns_of=walk_clip,  # the held arm as in the walk
                      world=PROP_HOLD.get(card["prop"]) == "staff_r")  # a staff upright
-    idle_seconds, idle_pose, _ = P._ubc_pose(fig, pp.joints, bend=card["bend"])
+    idle_seconds, idle_pose, _ = P._ubc_pose(fig, pp.joints, bend=card["bend"], reach=reach)
     work = WORK.get(card["role"])
     if work:  # the stroke at the target, made on the idle (its legs), the tool in the hands
         fig.clip = _clip(pp.idle_file, None, "Spine2", work=work)

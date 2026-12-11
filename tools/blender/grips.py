@@ -19,11 +19,12 @@ import bo_person as PS  # noqa: E402
 # Limits (STYL-POSTACI ch. 6 point 8): the hand off the thing, the thing through the hand, the grip point outside
 # a handle, a handle the hand closes less than WRAP_MIN round. BASE: the count of each at the first measurement
 # (2026-12-11, 98 people, 112 held pieces: 16, 39, 30, 37), then after the curled fingers and the props' handles
-# through the fist (the same day, 104 pieces: only those riding a hand, or an open hand's); a ratchet: it only goes
+# through the fist (the same day, 104 pieces: only those riding a hand, or an open hand's), then the water
+# bearer's hand kept on the jar (bo_people._reach); a ratchet: it only goes
 # down, the run fails above it.
 LIMITS = {"gap": 0.010, "depth": 0.015, "fist": 0.015}
 WRAP_MIN = 200.0
-BASE = {"gap": 2, "depth": 5, "fist": 0, "wrap": 5}
+BASE = {"gap": 0, "depth": 3, "fist": 0, "wrap": 5}
 
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 rows = []
@@ -36,7 +37,8 @@ for card in PG.cards():
         rows.append(dict(model=card["model"], prop=card["prop"], **rec))
         if os.environ.get("BO_GRIPS_SHOTS"):  # close-ups of each held piece (xvfb-run for the workbench)
             import bo_grips as G
-            G.shot(b, rec, os.path.join(os.environ["BO_GRIPS_SHOTS"], "%s_%d" % (card["model"], rec["piece"])))
+            G.shot(b, rec, os.path.join(os.environ["BO_GRIPS_SHOTS"], "%s_%d" % (card["model"], rec["piece"])),
+                   dist=float(os.environ.get("BO_GRIPS_DIST", "0.5")))
 count = {k: sum(r[k][0] > v for r in rows) for k, v in LIMITS.items()}
 count["wrap"] = sum(r["wrap"][0] is not None and r["wrap"][0] < WRAP_MIN for r in rows)
 print("GRIPS %d held pieces; gap > 10 mm: %d; depth > 15 mm: %d; fist > 15 mm: %d; wrap < %.0f deg: %d" % (
