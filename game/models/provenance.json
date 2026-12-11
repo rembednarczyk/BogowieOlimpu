@@ -13908,6 +13908,32 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, nabrzeże jeżowców: chata pod strzechą, nabrzeże ze schodami do wody, kosze jeżowców według zapasu, stół do oczyszczania, kosz płukany w morzu w pętli pracy; historia: gąbki: gąbki suszone na sznurze, kosz gąbek"
  },
+ "walker_grower.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ogrodnik (spacerujący `grower`, z chaty ogrodników do gaju oliwnego): mężczyzna w krótkim przepasanym chitonie, sandałach i szerokim słomkowym kapeluszu, w prawej ręce okrągły kosz z trzciny pełen oliwek; ciało Quaternius UBC (S-016, CC0) ze skórowaniem na dwie kości, chód Mixamo „holding walk” (S-015, R-017) przeniesiony na jego szkielet i wypieczony do pętli",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017)"
+ },
+ "walker_grower_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "ogrodnik (spacerujący `grower`, z chaty ogrodników do gaju oliwnego): mężczyzna w krótkim przepasanym chitonie, sandałach i szerokim słomkowym kapeluszu, w prawej ręce okrągły kosz z trzciny pełen oliwek; ciało Quaternius UBC (S-016, CC0) ze skórowaniem na dwie kości, chód Mixamo „holding walk” (S-015, R-017) przeniesiony na jego szkielet i wypieczony do pętli",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017)"
+ },
  "walker_water_bearer.glb": {
   "building": "walker",
   "footprint": [
