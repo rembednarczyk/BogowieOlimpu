@@ -1,16 +1,18 @@
 """People walking the streets (owner, 2026-12-10: "nosiwoda", the first walker with a body; docs/ASSETY.md
-"Animacje postaci", STYL-BUDOWLI ch. 87). The body is ours: sculpted pieces (bo_sculpt.blob) laid on the bones of
-a Mixamo skeleton in its rest pose, each piece rigid on one bone. The motion is Mixamo's (S-015, R-017): a clip
-read from the owner's files outside the repository (BO_MIXAMO, a folder of the packs unpacked), sampled per bone
-and baked into the work loop (bo_loop.py, the same "BORU" file as the buildings' loops: one 3 x 4 matrix per
-bone a frame). Only the baked loop enters the repository; the raw clips never do.
+"Animacje postaci", STYL-BUDOWLI ch. 87). The body is the Quaternius Universal Base Characters male (S-016, CC0),
+read from the owner's pack outside the repository (BO_QUATERNIUS), decimated, skinned to two bones a vertex; the
+clothes, the hair, the sandals and what a walker carries are ours. The motion is Mixamo's (S-015, R-017): a clip
+read from the owner's files outside the repository (BO_MIXAMO, a folder of the packs unpacked), sampled per bone,
+retargeted to the UBC skeleton and baked into the work loop (bo_loop.py, the same "BORU" file as the buildings'
+loops: one 3 x 4 matrix per bone a frame; building.gdshader blends a vertex's two bones). Only the baked loop and
+the built model enter the repository; the raw packs never do.
 
 The clip walks forward (root motion); the bake takes the drift out (a straight line through the hips over the
 cycle) and keeps the bob and the sway, so the figure walks on the spot and the game moves it: boot.gd sets the
 loop's second from the distance walked (STRIDE tiles a cycle), so the feet do not slide.
 
-Units: the clip in metres, facing -Y, its left +X; the model faces +x (east, as the boats: boot.gd boat_heading),
-its middle at the plot's middle, the soles on the ground.
+Units: the clip and the body in metres, facing -Y, their left +X; the model faces +x (east, as the boats: boot.gd
+boat_heading), its middle at the plot's middle, the soles on the ground.
 """
 import math
 import os
@@ -207,69 +209,6 @@ def _figure(b, hold):
     return Figure(b, clip, HEIGHT, MIDDLE)
 
 
-def _rest_tail(fig, bone):
-    """Where a held bone's tail lies in the rest pose's own space: the pieces are built in the rest pose, so a
-    held arm is built along the straight T-pose line and moved by the clip."""
-    return fig.clip.rest[bone]
-
-
-@A.makes("person", "cloth", "hide")
-def body(fig, rng):
-    """A young man's body on the clip's skeleton (rest pose, metres): skin, a short chiton to above the knees,
-    a leather belt, sandals."""
-    R = fig.clip.rest
-    d = fig.b.detail
-    segs = 12 if d else 6
-    with fig.on("Hips"):
-        fig.ellipsoid((0.0, 0.01, 1.0), (0, 0, 1), 0.165, 0.12, 0.115, "linen", segs=segs)
-        # the skirt: wide enough round the thighs at their full swing (25 degrees at the knee)
-        c = fig.place((0.0, 0.015, 0.0))
-        s = fig.s * A.M
-        prof = [(0.12 * s, 0.56 * s), (0.215 * s, 0.6 * s), (0.2 * s, 0.75 * s), (0.17 * s, 0.95 * s), (0.15 * s, 1.07 * s)]
-        fig.b.lathe(c[0], c[1], 0.0, prof, "linen", sides=16 if d else 8, smooth=4 if d else 0)
-        fig.b.lathe(c[0], c[1], 0.0, [(0.152 * s, 1.04 * s), (0.158 * s, 1.06 * s), (0.158 * s, 1.09 * s),
-                                      (0.15 * s, 1.11 * s)], "hide", sides=16 if d else 8)  # the belt
-    with fig.on("Spine1"):
-        fig.ellipsoid((0.0, 0.03, 1.31), (0, 0, 1), 0.165, 0.2, 0.105, "linen", segs=segs)
-    with fig.on("Spine2"):
-        fig.ellipsoid((0.0, 0.04, 1.42), (0, 0, 1), 0.185, 0.08, 0.1, "linen", segs=segs)  # the shoulders' cloth
-    with fig.on("Neck"):
-        fig.limb(R["Neck"][0], R["Neck"][1], 0.05, 0.048, "skin", segs=segs)
-    with fig.on("Head"):
-        h0, h1 = R["Head"]
-        fig.ellipsoid((0.0, 0.02, 1.71), (0, 0, 1), 0.08, 0.11, 0.095, "skin", segs=segs)
-        fig.ellipsoid((0.0, -0.07, 1.705), (0, 0, 1), 0.016, 0.03, 0.025, "skin", rings=6, segs=6)  # the nose
-        fig.ellipsoid((0.0, 0.035, 1.745), (0, 0.3, 1), 0.088, 0.1, 0.092, "hair", segs=segs)  # short hair
-    for side in ("Left", "Right"):
-        with fig.on(side + "Arm"):
-            a, c = R[side + "Arm"]
-            fig.ellipsoid(a, (1, 0, 0), 0.06, 0.07, 0.06, "skin", segs=segs)  # the shoulder's round
-            fig.limb(a, c, 0.048, 0.037, "skin", segs=segs)
-        with fig.on(side + "ForeArm"):
-            a, c = R[side + "ForeArm"]
-            fig.ellipsoid(a, (1, 0, 0), 0.037, 0.037, 0.037, "skin", rings=6, segs=8)  # the elbow
-            fig.limb(a, c, 0.036, 0.026, "skin", segs=segs)
-        with fig.on(side + "Hand"):
-            a, c = R[side + "Hand"]
-            mid = (a + (c - a) * 0.9)
-            fig.ellipsoid(mid, tuple(c - a), 0.045, 0.06, 0.02, "skin", rings=6, segs=8)
-        with fig.on(side + "UpLeg"):
-            a, c = R[side + "UpLeg"]
-            fig.limb(a, c, 0.075, 0.05, "skin", segs=segs)
-        with fig.on(side + "Leg"):
-            a, c = R[side + "Leg"]
-            fig.ellipsoid(a, (0, 0, 1), 0.05, 0.05, 0.05, "skin", rings=6, segs=8)  # the knee
-            fig.limb(a, c, 0.048, 0.032, "skin", segs=segs)
-        with fig.on(side + "Foot"):
-            a, c = R[side + "Foot"]
-            fig.ellipsoid((a.x, a.y - 0.02, 0.045), (0, -1, 0), 0.036, 0.09, 0.04, "skin", rings=6, segs=8)
-            fig.ellipsoid((a.x, a.y - 0.06, 0.008), (0, -1, 0), 0.045, 0.14, 0.009, "hide", rings=4, segs=8)  # sole
-        with fig.on(side + "ToeBase"):
-            a, c = R[side + "ToeBase"]
-            fig.ellipsoid((a.x, a.y - 0.035, 0.022), (0, -1, 0), 0.04, 0.05, 0.022, "skin", rings=6, segs=8)
-            fig.ellipsoid((a.x, a.y - 0.04, 0.006), (0, -1, 0), 0.046, 0.06, 0.007, "hide", rings=4, segs=8)
-
-
 @A.makes("cloth")
 def hydria(fig, z):
     """A water jar standing on the head (on the Head bone): a ring of cloth, then the jar, its foot on the ring."""
@@ -294,27 +233,13 @@ def hydria(fig, z):
             fig.b.tube_path(pts, 0.012 * s, "orange_clay", sides=6)
 
 
-def water_bearer(b, rng):
-    fig = _figure(b, JAR_HOLD)
-    top = max(fig.clip.rest["Head"][1].z, 1.8)
-    body(fig, rng)
-    hydria(fig, 1.83 + 0.005)
-    s = fig.s * A.M
-    b.prop("water_bearer", MIDDLE[0] - 0.4, MIDDLE[1] - 0.4, 0.0, MIDDLE[0] + 0.4, MIDDLE[1] + 0.4, 2.3 * s)
-    seconds, pose = fig.loop_anim()
-    b.loop_anim = (seconds, pose)
-    b.loop_allow = ("water_bearer",)
-    b.animation = "Mixamo, Action Adventure Pack, walking (S-015): wypieczona do pętli, surowy klip poza repo (R-017)"
-    b.stride = fig.clip.stride * fig.s * A.M  # tiles a cycle (boot.gd WALKER_STRIDE)
-    print("WALKER", b.name, "cycle %.3f s, stride %.3f tiles" % (seconds, b.stride))
-
-
-# --- Trial (owner, 2026-12-10: "zrób szybką próbę"): the same water bearer on the Quaternius Universal Base
-# Characters male body (S-016, CC0), read from BO_QUATERNIUS (the pack unpacked, outside the repository). The body
-# is decimated and cut into rigid pieces, one per bone (the bone with the most weight on the face); the Mixamo walk
-# moves the pieces by a rotation retarget: each UBC bone turns as its Mixamo bone does (world rotation from the
-# rest pose), after a fixed turn C taking the UBC bone's rest direction to the Mixamo one; the joints follow by
-# forward kinematics down the UBC skeleton, the hips by the Mixamo hips' motion scaled by the hip heights.
+# The body (owner, 2026-12-10: "zrób szybką próbę", then "przejść na Quaternius"): the Quaternius Universal Base
+# Characters male body (S-016, CC0), read from BO_QUATERNIUS (the pack unpacked, outside the repository), decimated.
+# Each vertex follows its two bones of most weight (linear blend; the pack's weights, the fingers merged into the
+# hand, the clavicle into the chest), so the body bends at the joints without cracks. The Mixamo walk moves the
+# bones by a rotation retarget: each UBC bone turns as its Mixamo bone does (world rotation from the rest pose),
+# after a fixed turn C taking the UBC bone's rest direction to the Mixamo one; the joints follow by forward
+# kinematics down the UBC skeleton, the hips by the Mixamo hips' motion scaled by the hip heights.
 UBC_FILE = "Base Characters/Godot - UE/Superhero_Male_FullBody.gltf"
 UBC_MAP = {"pelvis": "Hips", "spine_01": "Spine", "spine_02": "Spine1", "spine_03": "Spine2", "neck_01": "Neck",
            "Head": "Head"}
@@ -331,8 +256,10 @@ for _s in ("l", "r"):
 UBC_ORDER = ("pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "Head", "upperarm_l", "lowerarm_l", "hand_l",
              "upperarm_r", "lowerarm_r", "hand_r", "thigh_l", "calf_l", "foot_l", "ball_l", "thigh_r", "calf_r",
              "foot_r", "ball_r")
-UBC_TORSO = ("pelvis", "spine_01", "spine_02", "spine_03")  # under the chiton: painted linen
+UBC_TORSO = ("pelvis", "spine_01", "spine_02", "spine_03")  # under the chiton's bodice
 UBC_TOP = 1.81  # m, the top of the head (measured 2026-12-10, the helper Icosphere left out)
+SKIN_MIN = 0.02  # a second bone with less of the two weights than this is left out (building.gdshader reads
+# the second bone and its weight from UV2.y as bone + weight, the weight at most 0.5)
 
 
 def quaternius_dir():
@@ -380,6 +307,16 @@ def _ubc_load(ratio):
     verts = [v + lift for v in verts]
     joints = {n: (h + lift, t + lift) for n, (h, t) in joints.items()}
     weights = [{names[g.group]: g.weight for g in v.groups} for v in me.vertices]
+    normals = [(mw.to_3x3() @ v.normal).normalized() for v in me.vertices]
+    skin = []
+    for wv in weights:
+        acc = {}
+        for n, w in wv.items():
+            bone = _ubc_bone(n)
+            acc[bone] = acc.get(bone, 0.0) + w
+        top = sorted(acc.items(), key=lambda kv: (-kv[1], kv[0]))[:2] or [("pelvis", 1.0)]
+        w2 = top[1][1] / (top[0][1] + top[1][1]) if len(top) > 1 and top[0][1] + top[1][1] > 0 else 0.0
+        skin.append((top[0][0], top[1][0], w2) if w2 >= SKIN_MIN else (top[0][0], None, 0.0))
     tris = []
     for p in me.polygons:
         acc = {}
@@ -396,59 +333,143 @@ def _ubc_load(ratio):
             coll.remove(x)
     for a in list(bpy.data.armatures):
         bpy.data.armatures.remove(a)
-    return joints, verts, tris
+    return joints, verts, normals, tris, skin
 
 
-@A.makes("person", "cloth", "hide")
-def ubc_body(fig, joints, verts, tris):
-    """The UBC body as rigid pieces: skin, the torso painted linen (the chiton), the hair painted on the head;
-    a skirt and a belt round the hips, sandal soles under the feet."""
+def _bones_of(fig, b1, b2, w2):
+    """A corner's UV2 for a skinned vertex: its first group, and its second group + that one's weight (0.5 at
+    most: the first bone is the heavier)."""
+    if b2 is None or w2 < SKIN_MIN:
+        return (float(fig.group(b1)), 0.0)
+    return (float(fig.group(b1)), fig.group(b2) + min(w2, 0.5))
+
+
+def _skin_faces(fig, faces, bones_at):
+    """Sets each corner of `faces` to its vertex's bones: bones_at(vertex) -> (b1, b2, w2)."""
+    piv = fig.b.pivot
+    for f in faces:
+        for loop in f.loops:
+            loop[piv].uv = _bones_of(fig, *bones_at(loop.vert))
+
+
+def _metres(fig, co):
+    """A builder vertex (tiles, y north) back to the body's metres (facing -Y): Figure.place inverted."""
+    s = fig.s * A.M
+    return Vector(((fig.middle[1] + co.y) / s, (fig.middle[0] - co.x) / s, co.z / s))
+
+
+@A.makes("person")
+def ubc_body(fig, verts, tris, skin):
+    """The whole UBC body, skinned to two bones a vertex: skin, the hair painted on the head. Nothing cut away:
+    the clothes go over it (owner, 2026-12-11: first the whole figure, then its clothes, so the model has no gaps)."""
+    b = fig.b
+    made = {}
+    for bone in UBC_ORDER:
+        fig.group(bone)
+
+    def v(i):
+        if i not in made:
+            q = fig.place(verts[i])
+            made[i] = b.bm.verts.new((q[0], -q[1], q[2]))
+            made[made[i]] = i
+        return made[i]
+
+    faces = []
+    for idx, owner in tris:
+        c = sum((verts[i] for i in idx), Vector()) / len(idx)
+        part = "hair" if owner == "Head" and c.z > 1.6875 - 0.575 * c.y else "skin"  # the hairline: low behind
+        try:
+            f = b.bm.faces.new([v(i) for i in idx])
+        except ValueError:  # a face the decimation left twice
+            continue
+        with fig.on(owner):
+            b._tag([f], part, A.WALLS, False, False, A.STILL, (0, 0))
+        faces.append(f)
+        b.smooth.add(f)
+    _skin_faces(fig, faces, lambda vert: skin[made[vert]])
+
+
+CHITON_GAP = 0.012  # m, the chiton's bodice off the skin
+
+
+@A.makes("cloth", "hide")
+def chiton(fig, joints, verts, normals, tris, skin):
+    """The clothes over the body: the chiton's bodice a shell of the chest and the back (the torso's faces above
+    the belt, CHITON_GAP out along the skin's normals, on the same bones), a belt, and the skirt, a tube open at
+    the hem, its vertices on the hips and, the lower and the further out, on the thigh of their side, so it
+    swings with the legs."""
     b = fig.b
     d = b.detail
     made = {}
 
     def v(i):
         if i not in made:
-            q = fig.place(verts[i])
+            q = fig.place(verts[i] + normals[i] * CHITON_GAP)
             made[i] = b.bm.verts.new((q[0], -q[1], q[2]))
+            made[made[i]] = i
         return made[i]
 
-    for bone in UBC_ORDER:
-        with fig.on(bone):
-            for idx, owner in tris:
-                if owner != bone:
-                    continue
-                c = sum((verts[i] for i in idx), Vector()) / len(idx)
-                if bone.startswith("thigh") and c.z > 0.64:  # under the skirt, out through it in the stride
-                    continue
-                part = "skin"
-                if bone in UBC_TORSO:
-                    part = "linen"
-                elif bone == "Head" and c.z > 1.6875 - 0.575 * c.y:  # the hairline: low at the back, high in front
-                    part = "hair"
-                try:
-                    f = b.bm.faces.new([v(i) for i in idx])
-                except ValueError:  # a face the decimation left twice
-                    continue
-                b._tag([f], part, A.WALLS, False, False, A.STILL, (0, 0))
-                b.smooth.add(f)
-    # The joints: a round of skin on the child piece over the crack the rigid pieces open when the limb bends.
-    with fig.on("neck_01"):
-        fig.ellipsoid(joints["neck_01"][0], (0, 0, 1), 0.055, 0.05, 0.05, "skin", rings=6, segs=8)
-    for bone, r in (("upperarm", 0.065), ("lowerarm", 0.04), ("hand", 0.03), ("calf", 0.058), ("foot", 0.045)):
-        for side in ("l", "r"):
-            with fig.on(bone + "_" + side):
-                fig.ellipsoid(joints[bone + "_" + side][0], (0, 0, 1), r, r, r, "skin", rings=6, segs=8)
+    faces = []
+    for idx, owner in tris:
+        c = sum((verts[i] for i in idx), Vector()) / len(idx)
+        if owner not in UBC_TORSO or c.z < 1.03:
+            continue
+        try:
+            f = b.bm.faces.new([v(i) for i in idx])
+        except ValueError:
+            continue
+        with fig.on(owner):
+            b._tag([f], "linen", A.WALLS, False, False, A.STILL, (0, 0))
+        faces.append(f)
+        b.smooth.add(f)
+    _skin_faces(fig, faces, lambda vert: skin[made[vert]])
     s = fig.s * A.M
-    with fig.on("pelvis"):
-        c = fig.place((0.0, 0.03, 0.0))
-        prof = [(0.13 * s, 0.56 * s), (0.27 * s, 0.6 * s), (0.235 * s, 0.78 * s), (0.2 * s, 0.97 * s),
-                (0.165 * s, 1.09 * s)]
-        b.lathe(c[0], c[1], 0.0, prof, "linen", sides=16 if d else 8, smooth=4 if d else 0)
     with fig.on("spine_01"):
         c = fig.place((0.0, 0.0, 0.0))
-        b.lathe(c[0], c[1], 0.0, [(0.152 * s, 1.07 * s), (0.162 * s, 1.08 * s), (0.162 * s, 1.11 * s),
-                                  (0.152 * s, 1.12 * s)], "hide", sides=16 if d else 8)  # the belt
+        b.lathe(c[0], c[1], 0.0, [(0.156 * s, 1.03 * s), (0.166 * s, 1.04 * s), (0.166 * s, 1.08 * s),
+                                  (0.156 * s, 1.09 * s)], "hide", sides=16 if d else 8)  # the belt
+    # the skirt: from under the belt to above the knees, open at the hem, two-sided (the inside seen from below)
+    cx, cy = 0.0, 0.02
+    prof = [(0.25, 0.58), (0.245, 0.66), (0.225, 0.8), (0.19, 0.95), (0.15, 1.05)]
+    sides = 20 if d else 10
+    rings = [[Vector((cx + r * math.cos(2 * math.pi * k / sides), cy + r * math.sin(2 * math.pi * k / sides), z))
+              for k in range(sides)] for r, z in prof]
+    hip = joints["thigh_l"][0].z
+    knee = joints["calf_l"][0].z
+
+    def bones_at(vert):
+        p = _metres(fig, vert.co)
+        side = "l" if p.x > 0 else "r"
+        down = min(max((hip - p.z) / (hip - knee), 0.0), 1.0)
+        w = down * (0.3 + 0.5 * min(abs(p.x) / 0.15, 1.0))
+        return ("thigh_" + side, "pelvis", 1.0 - w) if w > 0.5 else ("pelvis", "thigh_" + side, w)
+
+    def ring_verts(inset):
+        out = []
+        for ring in rings:
+            out.append([])
+            for p in ring:
+                rad = Vector((p.x - cx, p.y - cy, 0.0)).normalized() * inset
+                q = fig.place(p - rad)
+                out[-1].append(b.bm.verts.new((q[0], -q[1], q[2])))
+        return out
+    outer, inner = ring_verts(0.0), ring_verts(0.003)  # the inside 3 mm in: the cloth's own back
+    faces = []
+    for k in range(sides):
+        k1 = (k + 1) % sides
+        for r0, r1 in zip(outer, outer[1:]):
+            faces.append(b.bm.faces.new((r0[k], r0[k1], r1[k1], r1[k])))
+        for r0, r1 in zip(inner, inner[1:]):
+            faces.append(b.bm.faces.new((r1[k], r1[k1], r0[k1], r0[k])))
+        faces.append(b.bm.faces.new((inner[0][k], inner[0][k1], outer[0][k1], outer[0][k])))  # the hem's edge
+    with fig.on("pelvis"):
+        b._tag(faces, "linen", A.WALLS, False, False, A.STILL, (0, 0))
+    b.smooth.update(faces)
+    _skin_faces(fig, faces, bones_at)
+
+
+@A.makes("hide")
+def sandals(fig, joints):
     for side in ("l", "r"):
         x = joints["foot_" + side][0].x
         with fig.on("foot_" + side):
@@ -488,11 +509,13 @@ def _ubc_pose(fig, joints):
     return clip.seconds, pose, k
 
 
-def water_bearer_q(b, rng):
+def water_bearer(b, rng):
     fig = _figure(b, JAR_HOLD)
     fig.s = HEIGHT / UBC_TOP
-    joints, verts, tris = _ubc_load(0.25 if b.detail else 0.08)
-    ubc_body(fig, joints, verts, tris)
+    joints, verts, normals, tris, skin = _ubc_load(0.25 if b.detail else 0.08)
+    ubc_body(fig, verts, tris, skin)  # first the whole body, then its clothes over it
+    chiton(fig, joints, verts, normals, tris, skin)
+    sandals(fig, joints)
     hydria(fig, UBC_TOP + 0.003)
     s = fig.s * A.M
     b.prop("water_bearer", MIDDLE[0] - 0.4, MIDDLE[1] - 0.4, 0.0, MIDDLE[0] + 0.4, MIDDLE[1] + 0.4, 2.3 * s)
@@ -500,6 +523,6 @@ def water_bearer_q(b, rng):
     b.loop_anim = (seconds, pose)
     b.loop_allow = ("water_bearer",)
     b.animation = ("Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC "
-                   "(S-016), wypieczona do pętli; surowe pliki poza repo (R-017)")
+                   "(S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017)")
     b.stride = fig.clip.stride * k * fig.s * A.M
     print("WALKER", b.name, "cycle %.3f s, stride %.3f tiles" % (seconds, b.stride))

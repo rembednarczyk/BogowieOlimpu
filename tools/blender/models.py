@@ -1517,14 +1517,9 @@ def trade_ship(b, rng):
 import bo_people as _PE
 
 
-@model("walker_water_bearer", "walker", "nosiwoda (spacerujący `water_bearer`): młody mężczyzna w krótkim przepasanym chitonie i sandałach, hydria na głowie na zwiniętej szmatce, lewa ręka ją podtrzymuje; ciało nasze na szkielecie Mixamo, chód Mixamo „walking” (S-015, R-017) wypieczony do pętli")
+@model("walker_water_bearer", "walker", "nosiwoda (spacerujący `water_bearer`): młody mężczyzna w krótkim przepasanym chitonie i sandałach, hydria na głowie na zwiniętej szmatce, lewa ręka ją podtrzymuje; ciało Quaternius UBC (S-016, CC0) ze skórowaniem na dwie kości, chód Mixamo „walking” (S-015, R-017) przeniesiony na jego szkielet i wypieczony do pętli")
 def walker_water_bearer(b, rng):
     _PE.water_bearer(b, rng)
-
-
-@model("walker_water_bearer_q", "walker", "nosiwoda, próba ciała Quaternius UBC (S-016, CC0): to samo co nosiwoda, ciało z pakietu zdziesiątkowane i pocięte na sztywne części, chód Mixamo przeniesiony obrotami kości")
-def walker_water_bearer_q(b, rng):
-    _PE.water_bearer_q(b, rng)
 
 
 @model("fishery_boat", "fishery", "łódź rybacka na połowie (spacerujący rybak): kadłub, maszt z reją, żagiel rozwijany pasami i wypełniany wiatrem w pętli")
@@ -2222,11 +2217,8 @@ def main():
     provenance = json.loads(provenance_path.read_text()) if provenance_path.exists() else {}
     for name in names:
         fn, building, note = MODELS[name]
-        if name.endswith("_q") and building == "walker" and not os.environ.get("BO_QUATERNIUS"):
-            print("SKIP", name, "(BO_QUATERNIUS not set: the Quaternius pack stays outside the repository)")
-            continue
-        if building == "walker" and not os.environ.get("BO_MIXAMO"):  # a person's walk needs the owner's clips (R-017)
-            print("SKIP", name, "(BO_MIXAMO not set: the Mixamo clips stay outside the repository; the model in game/models stays)")
+        if building == "walker" and not (os.environ.get("BO_MIXAMO") and os.environ.get("BO_QUATERNIUS")):  # a person needs the owner's clips and the body pack (R-017)
+            print("SKIP", name, "(BO_MIXAMO or BO_QUATERNIUS not set: the packs stay outside the repository; the model in game/models stays)")
             continue
         w, h = (1, int(name.rsplit("_", 1)[1])) if building in ("water_crossing", "bridge") else (2, 2) if building == "walker" else A.footprint(building)  # 1 x its length; a person on a 2 x 2 plot (bo_people.MIDDLE)
         if name == "column_arch":  # from the west column's middle to the east one's: over two plots

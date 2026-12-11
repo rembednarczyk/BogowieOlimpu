@@ -910,6 +910,11 @@ Właściciel: „Robimy przegląd sanktuariów. Zdecydowanie mają się wyróżn
 - Powód: polecenie właściciela z 2026-12-10 („Dodaj wszystkie modele do dem i zbuduj apk”). Koszt pomników (ok. 2800 marmuru) przekracza zapas każdego z istniejących dem.
 - Bez modelu w żadnym demie zostają typy rysowane inaczej: `road`, `clear_land`, `bridge`, `sanctuary`, `abandoned_residence`, `ruins`.
 
+### 2026-12-11: Nosiwoda na ciele Quaternius, skórowanie na dwie kości
+- Decyzja: nosiwoda w grze ma ciało Quaternius UBC (S-016, CC0); ciało z naszych brył usunięte. Wierzchołek idzie za dwiema kośćmi o największej wadze (mieszanie liniowe macierzy w `building.gdshader`); druga kość i jej waga w UV2.y (`1 - UV2.y` = kość + waga, waga do 0,5), więc plik pętli i shader zostają te same, bez formatu VAT. Próba `walker_water_bearer_q` i zrzut `build_view=91` usunięte.
+- Powód: właściciel „Tak przejść na Quaternius” po zrzucie porównawczym; sztywne części dawały szczeliny na stawach i poszarpany bark.
+- Skutek: `bo_people.water_bearer` na UBC, `models.py` wymaga `BO_MIXAMO` i `BO_QUATERNIUS` dla spacerujących, `WALKER_STRIDE` 0,820 pola, STYL-BUDOWLI rozdz. 87.
+
 ### 2026-12-10: Próba ciała Quaternius dla nosiwody
 - Decyzja: obok nosiwody z naszych brył powstaje próba `walker_water_bearer_q` na ciele Quaternius UBC (S-016, CC0) z chodem Mixamo przeniesionym obrotami kości; obecny model zostaje w grze do werdyktu właściciela.
 - Powód: właściciel „zrób szybką próbę” po porównaniu renderów; pakiet okazał się dostępny przez publiczny link Dysku.

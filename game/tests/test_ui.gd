@@ -775,6 +775,20 @@ func _process(_d: float) -> bool:
 		and game._model_material(wbm).get_shader_parameter("loop_len") == 25, "the water bearer: his model, his walk in 25 frames")
 	check(is_equal_approx(game.walk_second(wbm, game.WALKER_STRIDE[wbm] * 0.5), game.WALKER_CYCLE[wbm] * 0.5)
 		and is_equal_approx(game.walk_second(wbm, game.WALKER_STRIDE[wbm] * 3.0), 0.0), "his walk follows the distance walked")
+	# His body is skinned (bo_people.py): vertices that follow a second bone carry it and its weight in UV2.y
+	# (1 - UV2.y = bone + weight, the weight at most 0.5), read by building.gdshader.
+	var blended := 0
+	var bad_skin := 0
+	var wmesh: Mesh = game._model(wbm)
+	for si in wmesh.get_surface_count():
+		var uv2s: PackedVector2Array = wmesh.surface_get_arrays(si)[Mesh.ARRAY_TEX_UV2]
+		for uv in uv2s:
+			var second := 1.0 - uv.y
+			if second > 0.5:
+				blended += 1
+				if second - floor(second) > 0.505 or floor(second) < 1.0:
+					bad_skin += 1
+	check(blended > 500 and bad_skin == 0, "the water bearer's body bends at the joints: %d vertices on two bones" % blended)
 	game._add_walker(987654, "water_bearer")
 	var wbn: MeshInstance3D = game.walker_nodes[987654]
 	check(wbn.mesh == game._model(wbm) and wbn.has_meta("person"), "a water bearer walks as his model, not a capsule")

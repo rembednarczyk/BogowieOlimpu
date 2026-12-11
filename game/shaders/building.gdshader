@@ -25,7 +25,8 @@ uniform sampler2D ruin_frames : filter_nearest;
 uniform int ruin_len = 0;
 uniform float ruin_fps = 24.0;
 // A work loop (R-020, tools/blender/bo_loop.py): its groups' transforms per frame, as a ruin's; the group in
-// UV2.x of the parts marked LOOP (alpha 0.25); played while the building works, from a point of its own.
+// UV2.x of the parts marked LOOP (alpha 0.25); played while the building works, from a point of its own. A skinned
+// vertex (a person, tools/blender/bo_people.py) also follows a second group: 1 - UV2.y = that group + its weight.
 uniform sampler2D loop_frames : filter_nearest;
 uniform int loop_len = 0;
 uniform float loop_fps = 24.0;
@@ -250,6 +251,11 @@ void vertex() {
 			: (working > 0.5 ? mod(TIME * loop_fps + phase, float(loop_len)) : 0.0);
 		int f0 = int(floor(f));
 		mat4 m = baked(loop_frames, int(round(UV2.x)), f0, (f0 + 1) % loop_len, f - float(f0));
+		float second = 1.0 - UV2.y;  // a skinned vertex (bo_people.py): its second group + its weight (at most 0.5)
+		if (second > 0.5) {
+			mat4 m2 = baked(loop_frames, int(floor(second)), f0, (f0 + 1) % loop_len, f - float(f0));
+			m = m * (1.0 - fract(second)) + m2 * fract(second);
+		}
 		VERTEX = (m * vec4(VERTEX, 1.0)).xyz;
 		NORMAL = normalize(mat3(m) * NORMAL + vec3(0.0, 1e-6, 0.0));
 	}
