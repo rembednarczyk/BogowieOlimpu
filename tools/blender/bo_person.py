@@ -121,6 +121,25 @@ HOLDS = {
     "staff_r": {"RightArm": (-0.1, -0.05, -0.99), "RightForeArm": (-0.05, -0.85, -0.5),
                 "RightHand": (-0.05, -0.8, -0.6)},  # the hand still in front of the hip: a pole stays upright
 }
+# The hands closed in a fist round what they hold by a handle, a pole, a strap or a rim (bo_people.CURLS; STYLE-
+# POSTACI ch. 6 point 9), by prop: the sides. The other hands rest a little bent; an open hand under a bowl, on a
+# jar or flat on a tablet stays so.
+FIST = {"pickaxe": "r", "axe": "r", "bundle": "r", "staff": "r", "staff_bag": "r", "rod": "r", "stick": "r",
+        "crook": "r", "spear_torch": "lr", "javelin": "r", "spear_shield": "lr", "spear_small_shield": "lr",
+        "shield_spears": "lr", "club": "r", "club_wicker": "lr", "hammer_chisel": "lr", "toolbox": "r", "wheel": "r",
+        "armillary": "r", "olive_basket": "r", "orange_basket": "r", "urchin_basket": "r", "ore_basket": "r",
+        "bread_basket": "r", "net_basket": "lr", "bridle": "r", "oil_amphora": "r", "wine_jug": "r",
+        "shoulder_amphora": "r", "bow_quiver": "l", "wool_bale": "r", "mask": "r", "scroll": "l", "scrolls": "l"}
+OPEN = {"hydria": "l", "phiale": "l", "tablet": "l", "tablets": "l", "discus": "r", "hip_basket": "l"}
+
+
+def hands_of(card):
+    """The left and right hand's bo_people.CURLS for a card's prop."""
+    prop = card["prop"] or ""
+    return tuple("fist" if sd in FIST.get(prop, "") else "open" if sd in OPEN.get(prop, "") else "relaxed"
+                 for sd in "lr")
+
+
 # The prop's hold (HOLDS key, or "jar": the water bearer's, in the head's frame) and the clip it needs.
 PROP_HOLD = {"hydria": "jar", "shoulder_amphora": "shoulder_r", "pickaxe": "shoulder_r", "axe": "shoulder_r",
              "bundle": "shoulder_r", "tablets": "forward_l", "phiale": "forward_l", "scroll": "forward_l",
@@ -165,7 +184,7 @@ class Person:
         self.fig.s = card["height"] / self.top
         self.s = self.fig.s * A.M
         self.joints, self.verts, self.normals, self.tris, self.skin = P._ubc_load(
-            0.22 if b.detail else 0.06, self.sex)
+            0.22 if b.detail else 0.06, self.sex, hands_of(card))
         self.hz = self.joints["Head"][0].z
         self.dz = HEAD_DZ[self.sex]
         self.cy = CENTRE_Y[self.sex]
@@ -283,11 +302,13 @@ class Person:
         return self.mean(bone) @ self.bm(r)
 
     def grip(self, side):
-        """The middle of the hand's grip, a rest point (body metres): along the forearm past the wrist."""
+        """The middle of the hand's grip, a rest point (body metres): along the forearm past the wrist, under the palm
+        where the fist closes round a handle of 16 mm radius (bo_people.CURLS: the palm's skin 21 mm under the hand's
+        joint at the rest pose, measured 2026-12-11)."""
         hand = self.joints["hand_" + side][0]
         arm = self.joints["lowerarm_" + side][0]
         hs = 1.0 if self.sex == "m" else 0.92
-        return hand + (hand - arm).normalized() * 0.094 * hs + Vector((0.0, -0.02, -0.026)) * hs
+        return hand + (hand - arm).normalized() * 0.094 * hs + Vector((0.0, -0.02, -0.037)) * hs
 
     def piece(self, bone, frame, build, mean=True):
         """Builds `build()` round the bm origin (its axis +z), puts it at `frame` (bm), rides on `bone`: built
@@ -484,6 +505,28 @@ def _hang_grip(pp, side):
     return g, Matrix.Translation(g)
 
 
+def _hole(pp, side):
+    """The axis of the fist's hole through the grip (bm, the posed mean): the fingers curl round body y at the rest
+    pose (bo_people.CURLS), so a handle held in the fist runs along this."""
+    h, g = "hand_" + side, pp.grip(side)
+    return (pp.posed(h, g + Vector((0.0, 0.05, 0.0))) - pp.posed(h, g)).normalized()
+
+
+def _bail(b, s, half, z_end, r, part, sides):
+    """A carrying handle round the frame's origin: a straight bar along +x through the fist (+-0.045 m), then
+    down to its ends at (+-half, 0, z_end) (metres)."""
+    pts = [(-half * s, 0.0, z_end * s), (-half * s, 0.0, z_end * 0.45 * s), (-0.07 * s, 0.0, -0.012 * s),
+           (-0.045 * s, 0.0, 0.0), (0.045 * s, 0.0, 0.0), (0.07 * s, 0.0, -0.012 * s),
+           (half * s, 0.0, z_end * 0.45 * s), (half * s, 0.0, z_end * s)]
+    b.tube_path(pts, r * s, part, sides=sides)
+
+
+def _bail_frame(pp, side, drop=0.0):
+    """The grip with +x along the fist's hole, +z up (a bail's frame); drop: metres lower."""
+    g, _ = _hang_grip(pp, side)
+    return g, _frame(g - Vector((0.0, 0.0, drop * pp.s)), (0.0, 0.0, 1.0), _hole(pp, side))
+
+
 def _forearm(pp, side):
     """The forearm's direction (bm, the posed mean): elbow to wrist."""
     e = pp.posed("lowerarm_" + side, pp.joints["lowerarm_" + side][0])
@@ -498,7 +541,7 @@ def basket(pp, side, fill, r=0.12, h=0.18):
     import bo_growers as GR
     b, s = pp.b, pp.s
     d = b.detail
-    g, f = _hang_grip(pp, side)
+    g, f = _bail_frame(pp, side)
     heap = {"olive": "olive_ripe", "orange": "orange_fruit", "urchin": "urchin", "ore": "ore_rock",
             "bread": "bread", "fish": "fish", "goods": "onion"}[fill]
     rng = random.Random("basket %s" % fill)
@@ -511,9 +554,7 @@ def basket(pp, side, fill, r=0.12, h=0.18):
                 tint=0.45)
         b.lathe(0.0, 0.0, z0 + (h - 0.04) * s, [(r * 0.83 * s, 0.0), (r * 0.6 * s, 0.035 * s), (0.0, 0.05 * s)],
                 heap, sides=14 if d else 5, tint=0.45, shape=lambda a: 1.0 + 0.05 * math.sin(7 * a))
-        arc = [(0.93 * r * s * math.cos(math.pi * k / 8), 0.0, top + 0.15 * s * math.sin(math.pi * k / 8))
-               for k in range(9)]
-        b.tube_path(arc, 0.008 * s, "thatch", sides=6 if d else 3)
+        _bail(b, s, 0.93 * r, top / s, 0.01, "thatch", 6 if d else 3)
         if not d:
             return
         zc = z0 + (h - 0.04) * s
@@ -620,6 +661,24 @@ def _disc(pp, bone, radius, part, rim=None, boss=None, out=0.07, thick=0.025, ce
         if boss and d:
             b.lathe(0.0, 0.0, thick * 1.5 * s, [(radius * 0.18 * s, 0.0), (0.0, 0.05 * s)], boss, sides=10)
     pp.piece(bone if bone.startswith("lower") else "lowerarm_" + side, f, build)
+    return mid + n * (out - thick) * s, n
+
+
+def _shield_grip(pp, side, back, n, part="hide"):
+    """The hand grip on a shield's back (back: a point of the back face, n: its normal, bm): a bar along the fist's
+    hole through the grip, two stays from its ends to the back."""
+    b, s = pp.b, pp.s
+    g, f = _bail_frame(pp, side)
+    nl = f.to_3x3().inverted() @ n  # the normal in the bar's frame
+
+    def build():
+        sides = 5 if b.detail else 3
+        b.tube_path([(-0.06 * s, 0.0, 0.0), (0.06 * s, 0.0, 0.0)], 0.008 * s, part, sides=sides)
+        for k in (-1, 1):
+            e = Vector((k * 0.055 * s, 0.0, 0.0))
+            far = (f.inverted() @ back - e).dot(nl)
+            b.tube_path([tuple(e), tuple(e + nl * far)], 0.007 * s, part, sides=sides)
+    pp.piece("hand_" + side, f, build)
 
 
 @A.makes("cloth", "food", "reed", "fire", "hide", "wool", "straw")
@@ -637,11 +696,15 @@ def prop(pp):
         basket(pp, "r", name.split("_")[0])
     elif name == "net_basket":
         basket(pp, "r", "fish")
-        g, f = _hang_grip(pp, "l")  # the net, bundled, in the left hand
-        pp.piece("hand_l", f, lambda: _blob(b, (0.0, 0.0, -0.13 * s / A.M), (0, 0, 1), 0.09 * fig.s, 0.14 * fig.s,
-                                            0.07 * fig.s, "rope", rings=6, segs=8))
+        g, f = _bail_frame(pp, "l")  # the net, bundled, by its cord in the left hand
+
+        def net():
+            _blob(b, (0.0, 0.0, -0.24 * s / A.M), (0, 0, 1), 0.09 * fig.s, 0.14 * fig.s, 0.07 * fig.s, "rope",
+                  rings=6, segs=8)
+            _bail(b, s, 0.05, -0.12, 0.006, "rope", 5 if d else 3)
+        pp.piece("hand_l", f, net)
     elif name == "hip_basket":  # on the left hip under the arm, wide and low
-        c = pp.bm((0.27, pp.cy - 0.02, 0.9))
+        c = pp.bm((0.285, pp.cy - 0.02, 0.885))
 
         def build():
             b.lathe(0.0, 0.0, 0.0, [(0.11 * s, 0.0), (0.15 * s, 0.09 * s), (0.135 * s, 0.09 * s),
@@ -674,14 +737,15 @@ def prop(pp):
     elif name in ("spear_shield", "spear_small_shield"):
         big = name == "spear_shield"
         _pole(pp, "r", 1.0, 1.25 if big else 1.0, 0.015, "wood", top="point")
-        _disc(pp, "lowerarm_l", 0.45 if big else 0.3, "bronze" if big else "hide", rim="bronze", boss="bronze")
+        _shield_grip(pp, "l", *_disc(pp, "lowerarm_l", 0.45 if big else 0.3, "bronze" if big else "hide",
+                                     rim="bronze", boss="bronze"))
     elif name == "club_wicker":
         _along_forearm(pp, "r", lambda: b.tube_path([(0.0, 0.0, -0.08 * s), (0.0, 0.0, 0.5 * s)],
-                                                    lambda t: (0.018 + 0.03 * t) * s, "dark_wood", sides=7 if d else 4))
-        _disc(pp, "lowerarm_l", 0.34, "thatch")
+                                                    lambda t: (0.015 + 0.03 * t * t) * s, "dark_wood", sides=7 if d else 4))
+        _shield_grip(pp, "l", *_disc(pp, "lowerarm_l", 0.34, "thatch"), part="thatch")
     elif name == "club":
         _along_forearm(pp, "r", lambda: b.tube_path([(0.0, 0.0, -0.08 * s), (0.0, 0.0, 0.55 * s)],
-                                                    lambda t: (0.018 + 0.032 * t) * s, "dark_wood", sides=7 if d else 4))
+                                                    lambda t: (0.015 + 0.032 * t * t) * s, "dark_wood", sides=7 if d else 4))
     elif name == "hammer_chisel":
         def hammer():
             b.tube_path([(0.0, 0.0, -0.06 * s), (0.0, 0.0, 0.3 * s)], 0.014 * s, "wood", sides=6 if d else 3)
@@ -696,7 +760,7 @@ def prop(pp):
         def shield():
             b.lathe(0.0, 0.0, 0.0, [(0.33 * s, 0.0), (0.34 * s, 0.012 * s), (0.3 * s, 0.025 * s), (0.0, 0.04 * s)],
                     "bronze", sides=20 if d else 8)
-        pp.piece("hand_l", _frame(g + Vector((0.0, 0.03 * s, -0.31 * s)), out, (0.0, 0.0, 1.0)), shield)
+        pp.piece("hand_l", _frame(g + Vector((0.0, -0.006 * s, -0.335 * s)), out, (0.0, 0.0, 1.0)), shield)  # its rim
         for k, dx in enumerate((-0.04, 0.0, 0.04)):
             gg, _ = _hang_grip(pp, "r")
 
@@ -717,8 +781,8 @@ def prop(pp):
                             sides=5)
                 b.box(-0.15 * s, -0.04 * s, -0.17 * s, 0.18 * s, 0.006 * s, 0.05 * s, "iron")
         pp.piece("hand_r", f, build)
-    elif name in ("oil_amphora", "wine_jug"):
-        g, f = _hang_grip(pp, "r")
+    elif name in ("oil_amphora", "wine_jug"):  # the amphora by a cord tied round its neck, the jug by its handle
+        g, f = _bail_frame(pp, "r")
         jug = name == "wine_jug"
         prof = ([(0.045, 0.0), (0.06, 0.02), (0.11, 0.12), (0.1, 0.2), (0.045, 0.26), (0.05, 0.3), (0.035, 0.32)]
                 if jug else
@@ -726,40 +790,62 @@ def prop(pp):
                  (0.05, 0.53)])
         hgt = prof[-1][1]
 
-        def build():
-            z0 = -hgt * s - 0.02 * s
-            b.lathe(0.0, 0.0, z0, [(r * s, h * s) for r, h in prof], "orange_clay" if not jug else "purple_clay",
-                    sides=14 if d else 6, smooth=2 if d else 0)
-            ys = (-1, 1) if not jug else (1,)
-            for k in ys:  # handles up to the hand
-                b.tube_path([(0.0, k * 0.04 * s, z0 + (hgt - 0.12) * s), (0.0, k * 0.06 * s, -0.005 * s),
-                             (0.0, k * 0.03 * s, z0 + (hgt - 0.03) * s)], 0.009 * s,
-                            "orange_clay" if not jug else "purple_clay", sides=5 if d else 3)
-        pp.piece("hand_r", f, build)
-    elif name == "wool_bale":
-        g, f = _hang_grip(pp, "r")
+        part = "orange_clay" if not jug else "purple_clay"
+        cx = 0.17 if jug else 0.0  # the jug beside the fist, its handle's top through it
 
         def build():
-            _blob(b, (0.0, 0.0, -0.17 * s / A.M), (1, 0, 0), 0.12 * fig.s, 0.2 * fig.s, 0.13 * fig.s, "wool",
+            z0 = -hgt * s - (0.03 if jug else 0.11) * s
+            b.lathe(cx * s, 0.0, z0, [(r * s, h * s) for r, h in prof], part, sides=14 if d else 6,
+                    smooth=2 if d else 0)
+            if jug:
+                b.tube_path([(0.125 * s, 0.0, -0.05 * s), (0.11 * s, 0.0, -0.01 * s), (0.075 * s, 0.0, 0.0),
+                             (-0.06 * s, 0.0, 0.0), (-0.085 * s, 0.0, -0.035 * s), (-0.07 * s, 0.0, -0.11 * s),
+                             (0.08 * s, 0.0, -0.17 * s)], 0.009 * s, part, sides=5 if d else 3)
+                return
+            for k in (-1, 1):  # the two handles, and the cord from the neck up to the hand
+                b.tube_path([(k * 0.04 * s, 0.0, z0 + (hgt - 0.12) * s), (k * 0.07 * s, 0.0, z0 + (hgt - 0.06) * s),
+                             (k * 0.04 * s, 0.0, z0 + (hgt - 0.03) * s)], 0.009 * s, part, sides=5 if d else 3)
+            _bail(b, s, 0.042, (z0 / s + hgt - 0.05), 0.009, "rope", 5 if d else 3)
+        pp.piece("hand_r", f, build)
+    elif name == "wool_bale":  # by the cords tied round it, gathered in the fist
+        g, f = _bail_frame(pp, "r")
+
+        def build():
+            zc = -0.27
+            _blob(b, (0.0, 0.0, zc * s / A.M), (1, 0, 0), 0.12 * fig.s, 0.2 * fig.s, 0.13 * fig.s, "wool",
                   rings=6, segs=8)
             for x in (-0.08, 0.08):
-                b.tube_path([(x * s, 0.0, -0.31 * s), (x * s, 0.13 * s, -0.17 * s), (x * s, 0.0, -0.03 * s),
-                             (x * s, -0.13 * s, -0.17 * s), (x * s, 0.0, -0.31 * s)], 0.008 * s, "rope",
+                b.tube_path([(x * s, 0.0, (zc - 0.14) * s), (x * s, 0.13 * s, zc * s), (x * s, 0.0, (zc + 0.14) * s),
+                             (x * s, -0.13 * s, zc * s), (x * s, 0.0, (zc - 0.14) * s)], 0.008 * s, "rope",
                             sides=4 if d else 3)
+            _bail(b, s, 0.08, zc + 0.135, 0.007, "rope", 5 if d else 3)
         pp.piece("hand_r", f, build)
-    elif name == "bridle":
-        g, f = _hang_grip(pp, "r")
+    elif name == "bridle":  # by the crown strap, across the fist, the cheek straps and the bit hanging
+        g, f = _bail_frame(pp, "r")
 
         def build():
-            loop = [(0.06 * s * math.sin(2 * math.pi * k / 10), 0.0, -0.17 * s - 0.17 * s * math.cos(2 * math.pi * k / 10))
-                    for k in range(11)]
+            loop = [(0.06 * s * math.sin(2 * math.pi * k / 10), 0.0,
+                     -0.23 * s - 0.15 * s * math.cos(2 * math.pi * k / 10)) for k in range(11)]
             b.tube_path(loop, 0.007 * s, "hide", sides=4 if d else 3)
-            b.tube_path([(0.0, 0.0, 0.0), (0.02 * s, 0.0, -0.18 * s), (0.0, 0.0, -0.36 * s)], 0.007 * s, "hide",
+            _bail(b, s, 0.08, -0.085, 0.009, "hide", 6 if d else 3)
+            b.tube_path([(0.0, 0.0, -0.08 * s), (0.02 * s, 0.0, -0.22 * s), (0.0, 0.0, -0.36 * s)], 0.007 * s, "hide",
                         sides=4 if d else 3)
             b.tube_path([(0.0, -0.06 * s, -0.34 * s), (0.0, 0.06 * s, -0.34 * s)], 0.008 * s, "bronze",
                         sides=5 if d else 3)
         pp.piece("hand_r", f, build)
-    elif name in ("phiale", "scroll", "scrolls", "tablet", "tablets"):  # held out in the left hand
+    elif name in ("scroll", "scrolls"):  # held out in the left fist, one roll through it or a tied bundle by its cord
+        g, f = _bail_frame(pp, "l")
+
+        def build():
+            if name == "scroll":
+                b.tube_path([(-0.14 * s, 0.0, 0.0), (0.14 * s, 0.0, 0.0)], 0.016 * s, "papyrus", sides=8 if d else 4)
+                return
+            for k, (y, z) in enumerate(((-0.025, -0.125), (0.025, -0.125), (0.0, -0.085))):
+                b.tube_path([(-0.14 * s, y * s, z * s), (0.14 * s, y * s, z * s)], 0.022 * s, "papyrus",
+                            sides=8 if d else 4)
+            _bail(b, s, 0.06, -0.085, 0.006, "rope", 5 if d else 3)
+        pp.piece("hand_l", f, build)
+    elif name in ("phiale", "tablet", "tablets"):  # held out on the open left hand
         g, _ = _hang_grip(pp, "l")
         a = _forearm(pp, "l")
         up = Vector((0.0, 0.0, 1.0))
@@ -768,13 +854,6 @@ def prop(pp):
             if name == "phiale":
                 b.lathe(0.0, 0.0, 0.0, [(0.0, 0.0), (0.06 * s, 0.006 * s), (0.11 * s, 0.03 * s), (0.105 * s, 0.032 * s),
                                         (0.05 * s, 0.012 * s), (0.0, 0.016 * s)], "gilt_bronze", sides=16 if d else 6)
-            elif name in ("scroll", "scrolls"):
-                n = 1 if name == "scroll" else 3
-                for k in range(n):
-                    y = (k - (n - 1) / 2) * 0.05 * s
-                    b.tube_path([(-0.14 * s, y, 0.03 * s + (k % 2) * 0.035 * s), (0.14 * s, y, 0.03 * s +
-                                                                                   (k % 2) * 0.035 * s)],
-                                0.025 * s, "papyrus", sides=8 if d else 4)
             else:
                 n = 1 if name == "tablet" else 3
                 for k in range(n):
@@ -783,17 +862,17 @@ def prop(pp):
                         b.box(-0.075 * s, -0.05 * s, (0.031 + 0.022 * k) * s, 0.15 * s, 0.1 * s, 0.002 * s,
                               "black_paint")  # the dark wax, a coat in the frame
         pp.piece("hand_l", _frame(g, up, (a.x, a.y, 0.0)), build)
-    elif name == "mask":  # in the right hand at the side, its face out
+    elif name == "mask":  # in the right hand at the side by its cord, its face out
         import bo_drama
-        g, _ = _hang_grip(pp, "r")
-        f = _frame(g + Vector((0.0, -0.03 * s, -0.12 * s)), (0.0, 0.0, 1.0))
+        g, f = _bail_frame(pp, "r")
 
         def build():
             # facing south (bm -y): the figure's right, outwards
             detail, b.detail = b.detail, False  # the mask's plain face: its features cost 1 000-1 400 triangles
-            bo_drama.mask(b, 0.0, 0.0, 0.0, ("tragic", "comic", "satyr")[pp.card["k"] % 3], s=fig.s, part="linen",
-                          stage=A.WALLS)
+            bo_drama.mask(b, 0.0, -0.03 * fig.s, -0.27 * fig.s, ("tragic", "comic", "satyr")[pp.card["k"] % 3],
+                          s=fig.s, part="linen", stage=A.WALLS)
             b.detail = detail
+            _bail(b, s, 0.06, -0.15, 0.005, "rope", 5 if d else 3)
         pp.piece("hand_r", f, build)
     elif name == "discus":
         g, _ = _hang_grip(pp, "r")
@@ -801,7 +880,7 @@ def prop(pp):
         n = a.cross(Vector((0.0, 0.0, 1.0)))
         if n.length < 1e-3:
             n = Vector((0.0, 1.0, 0.0))
-        pp.piece("hand_r", _frame(g + a * 0.04 * s, n, a), lambda: b.lathe(
+        pp.piece("hand_r", _frame(g + a * 0.055 * s, n, a), lambda: b.lathe(
             0.0, 0.0, -0.022 * s, [(0.0, 0.0), (0.08 * s, 0.006 * s), (0.11 * s, 0.022 * s), (0.08 * s, 0.038 * s),
                                    (0.0, 0.044 * s)], "bronze", sides=16 if d else 6))
     elif name in ("pickaxe", "axe", "bundle"):  # over the right shoulder, the hand at its front
@@ -825,21 +904,26 @@ def prop(pp):
                       pp.card["colours"][1], rings=6, segs=8)
         pp.piece("hand_r" if pp.card["role"] in WORK else "spine_03", f, build)  # the hand swings it at work
     elif name == "shoulder_amphora":
-        g, _ = _hang_grip(pp, "r")
+        g, _ = _hang_grip(pp, "r")  # on the shoulder, the hand round its near handle, the neck forward
         sh = pp.posed("upperarm_r", j["upperarm_r"][0])
-        c = sh + Vector((0.0, -0.1 * s, 0.12 * s))  # over the shoulder, out of the head's way
-        along = Vector((math.cos(0.45), 0.0, -math.sin(0.45)))  # the neck forward and down to the hand
-        f = _frame(c - along * 0.28 * s, along, (0.0, 0.0, 1.0))
+        along = _hole(pp, "r")
+        if (sh - g).dot(along) > 0:
+            along = -along
+        f = _frame(Vector((0.0, 0.0, 0.0)), along, (0.0, 0.0, 1.0))
+        y = f.col[1].xyz
+        k = 1 if y.z < 0 else -1  # the jar's axis above the handle in the hand
+        f = _frame(g - along * 0.47 * s - y * k * 0.095 * s, along, (0.0, 0.0, 1.0))
         prof = [(0.0, 0.0), (0.035, 0.035), (0.11, 0.17), (0.125, 0.3), (0.085, 0.43), (0.04, 0.48), (0.04, 0.56),
                 (0.05, 0.57)]
 
         def build():
             b.lathe(0.0, 0.0, 0.0, [(r * s, h * s) for r, h in prof], "orange_clay", sides=14 if d else 6,
                     smooth=2 if d else 0)
-            for k in (-1, 1):
-                b.tube_path([(0.0, k * 0.04 * s, 0.53 * s), (0.0, k * 0.09 * s, 0.51 * s), (0.0, k * 0.08 * s, 0.43 * s)],
+            for kk in (-1, 1):
+                b.tube_path([(0.0, kk * 0.04 * s, 0.53 * s), (0.0, kk * 0.095 * s, 0.51 * s),
+                             (0.0, kk * 0.095 * s, 0.43 * s), (0.0, kk * 0.075 * s, 0.39 * s)],
                             0.012 * s, "orange_clay", sides=5 if d else 3)
-        pp.piece("spine_03", f, build)
+        pp.piece("hand_r", f, build)
     elif name == "javelin":
         fwd = Vector((0.45, 0.0, 0.9))
         _pole(pp, "r", 0.8, 0.8, 0.011, "wood", top="point", tilt=fwd)
@@ -876,7 +960,7 @@ def prop(pp):
         def build():
             rim = [(r * s * math.cos(2 * math.pi * k / n), r * s * math.sin(2 * math.pi * k / n), 0.0)
                    for k in range(n + 1)]
-            b.tube_path(rim, 0.025 * s, "wood", sides=6 if d else 3, caps=False)
+            b.tube_path(rim, 0.02 * s, "wood", sides=6 if d else 3, caps=False)
             b.lathe(0.0, 0.0, -0.08 * s, [(0.05 * s, 0.0), (0.05 * s, 0.16 * s)], "dark_wood", sides=8 if d else 4)
             for k in range(6):
                 a = math.pi * k / 3
@@ -888,9 +972,9 @@ def prop(pp):
         g, _ = _hang_grip(pp, "l")
 
         def bow():
-            pts = [(0.06 * s * math.sin(math.pi * k / 8) - 0.03 * s, 0.0, (-0.55 + 1.1 * k / 8) * s) for k in range(9)]
+            pts = [(0.06 * s * math.sin(math.pi * k / 8) - 0.06 * s, 0.0, (-0.55 + 1.1 * k / 8) * s) for k in range(9)]
             b.tube_path(pts, lambda t: (0.008 + 0.006 * math.sin(math.pi * t)) * s, "dark_wood", sides=5 if d else 3)
-            b.tube_path([(-0.03 * s, 0.0, -0.55 * s), (-0.03 * s, 0.0, 0.55 * s)], 0.002 * s, "rope", sides=3)
+            b.tube_path([(-0.06 * s, 0.0, -0.55 * s), (-0.06 * s, 0.0, 0.55 * s)], 0.002 * s, "rope", sides=3)
         pp.piece("hand_l", _frame(g, (0.0, 0.0, 1.0)), bow)
         c = pp.bm((-0.02, 0.2 + pp.cy, 1.22 if pp.sex == "m" else 1.18))
         f = _frame(c, pp.fig.to_bm().to_3x3() @ Vector((-0.35, 0.0, 0.94)))
@@ -978,7 +1062,12 @@ def build(b, card):
     b.loop_allow = (card["model"][len("walker_"):],)
     if b.detail and held:  # the grip over the loop (STYL-POSTACI ch. 6), printed and kept for grips.py
         import bo_grips as G
-        b.grips = G.measure(pp, fig.hand_rest, [(g, pts, polys) for g, (pts, polys, _) in sorted(held.items())])
+        hands = hands_of(card)
+        b.grips = G.measure(pp, fig.hand_rest, [(g, pts, polys) for g, (pts, polys, _) in sorted(held.items())],
+                            fists="".join(sd for sd, h in zip("lr", hands) if h == "fist"),
+                            rests="".join(sd for sd, h in zip("lr", hands) if h == "open"))
+        b.grip_person = pp  # for grips.py's close-ups (bo_grips.shot)
+        b.grip_faces = [f for f in b.bm.faces[first_face:]]
         for rec in b.grips:
             print(G.line(b.name, card["prop"], rec))
     b.animation = ("Mixamo, %s (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało "

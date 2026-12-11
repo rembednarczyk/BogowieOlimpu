@@ -100,9 +100,11 @@ def _wrap(tree, faces, hand, c):
     return 360.0 - max(gaps)
 
 
-def measure(pp, hands, pieces):
+def measure(pp, hands, pieces, fists="lr", rests=""):
     """hands: {side: [rest bm points]}; pieces: [(group, [rest bm points], [polygons])]. Returns one dict per held
-    piece: the hand holding it (the nearer over the loop), gap, depth, fist (m) and their worst frames."""
+    piece: the hand holding it (the nearer over the loop), gap, depth, fist (m) and their worst frames. fists: the
+    sides whose fingers close (bo_people.CURLS), the only ones whose fist and wrap count; rests: the sides that hold
+    a thing riding another bone (an open hand steadying a jar on the head), the only hands measured against it."""
     b = pp.b
     total, pose = b.loop_anim
     grip = {s: pp.bm(pp.grip(s)) for s in hands}
@@ -114,6 +116,9 @@ def measure(pp, hands, pieces):
         best = None
         for side, hv in hands.items():
             gh = hand_g[side]
+            if g not in hand_g.values() and side not in rests:
+                continue  # a thing on the body (a flask at the hip, a shield on the forearm): no hand holds it
+            closed = side in fists
             rec = {"piece": k, "side": side, "gap": (0.0, None), "depth": (0.0, None), "fist": (-1e9, None),
                    "wrap": (None, None)}
             gaps = []
@@ -123,7 +128,7 @@ def measure(pp, hands, pieces):
                 ds = [_signed(tree, rel @ v) for v in hv]
                 gap = max(min(ds), 0.0) / A.M
                 depth = max(-min(ds), 0.0) / A.M
-                fist = _signed(tree, rel @ grip[side]) / A.M
+                fist = _signed(tree, rel @ grip[side]) / A.M if closed else 0.0
                 gaps.append(gap)
                 if gap > rec["gap"][0]:
                     rec["gap"] = (gap, at)
@@ -131,7 +136,7 @@ def measure(pp, hands, pieces):
                     rec["depth"] = (depth, at)
                 if fist > rec["fist"][0]:
                     rec["fist"] = (fist, at)
-                if part == "walk" or rec["wrap"][1] is None or rec["wrap"][1][0] != "walk":  # the least closed
+                if closed and (part == "walk" or rec["wrap"][1] is None or rec["wrap"][1][0] != "walk"):  # least closed
                     wr = _wrap(tree, faces, [rel @ v for v in hv], rel @ grip[side])
                     if wr is not None and (rec["wrap"][0] is None or wr < rec["wrap"][0]):
                         rec["wrap"] = (wr, at)
@@ -168,3 +173,76 @@ def line(name, prop, rec):
     wrap = "wrap %3.0f deg (%s %.2f s)" % (wr, *at) if wr is not None else "wrap   - (not a handle)"
     return "GRIP %-28s %-18s %s piece %d  %s  %s  %s  %s" % (name, prop, rec["side"], rec["piece"], f("gap"),
                                                             f("depth"), f("fist"), wrap)
+
+
+def shot(b, rec, path, size=300):
+    """A close-up of the hand holding the piece at rec's worst depth frame (or the walk's first): the whole model
+    posed by its loop (two bones a skinned vertex), the prop brown, the rest grey; three views round the grip in a
+    row, rendered with the workbench (needs a display: xvfb-run)."""
+    import bpy
+    pp = b.grip_person
+    part, sec = rec["depth"][1] or rec["gap"][1] or ("walk", 0.0)
+    n, m = b.walk_frames, b.idle_frames
+    f = {"walk": sec * 24.0, "idle": n + 1 + sec / max(b.idle, 1e-6) * m,
+         "work": n + m + 2 + sec / max(getattr(b, "work", 1.0), 1e-6) * getattr(b, "work_frames", 0)}[part]
+    M = b.loop_anim[1](round(f) / 24.0)
+    prop_faces = set(b.grip_faces)
+    bm = b.bm
+    verts, faces, cols = [], [], []
+    for face in bm.faces:
+        idx = []
+        for loop in face.loops:
+            g1, y = loop[b.pivot].uv
+            anim = loop[b.col][3]
+            co = loop.vert.co
+            if abs(anim - A.LOOP) < 0.01 and int(round(g1)) in M:
+                g2 = int(math.floor(y))
+                w = y - g2 if g2 in M else 0.0
+                p = M[int(round(g1))] @ co * (1.0 - w) + (M[g2] @ co * w if w else Vector())
+            else:
+                p = co.copy()
+            idx.append(len(verts))
+            verts.append(p)
+        faces.append(idx)
+        cols.append(face in prop_faces)
+    me = bpy.data.meshes.new("shot")
+    me.from_pydata([tuple(v) for v in verts], [], faces)
+    grey = bpy.data.materials.new("grey")
+    grey.diffuse_color = (0.75, 0.72, 0.7, 1.0)
+    brown = bpy.data.materials.new("brown")
+    brown.diffuse_color = (0.65, 0.35, 0.1, 1.0)
+    me.materials.append(grey)
+    me.materials.append(brown)
+    for poly, c in zip(me.polygons, cols):
+        poly.material_index = 1 if c else 0
+    ob = bpy.data.objects.new("shot", me)
+    sc = bpy.context.scene
+    sc.collection.objects.link(ob)
+    target = M[pp.fig.group("hand_" + rec["side"])] @ pp.bm(pp.grip(rec["side"]))
+    sc.render.engine = "BLENDER_WORKBENCH"
+    sc.render.resolution_x = sc.render.resolution_y = size
+    sc.display.shading.light = "STUDIO"
+    sc.display.shading.color_type = "MATERIAL"
+    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
+    sc.collection.objects.link(cam)
+    sc.camera = cam
+    cam.data.lens = 85
+    cam.data.clip_start = 0.01
+    files = []
+    hips = M[pp.fig.group("pelvis")] @ pp.bm(pp.joints["pelvis"][0])
+    out = target - hips
+    out.z = 0.0
+    out = out.normalized() if out.length > 1e-6 else Vector((0.0, 1.0, 0.0))
+    front = Vector((1.0, 0.0, 0.0))  # the figure faces +x in the builder's space
+    for k, d in enumerate((out + Vector((0.0, 0.0, 0.2)), front + out * 0.6 + Vector((0.0, 0.0, 0.2)),
+                           out * 0.5 - front * 0.5 + Vector((0.0, 0.0, 0.9)))):
+        dv = Vector(d).normalized()
+        cam.location = target + dv * 0.5 * A.M
+        cam.rotation_euler = (-dv).to_track_quat("-Z", "Y").to_euler()
+        sc.render.filepath = "%s_%d.png" % (path, k)
+        bpy.ops.render.render(write_still=True)
+        files.append(sc.render.filepath)
+    bpy.data.objects.remove(ob, do_unlink=True)
+    bpy.data.objects.remove(cam, do_unlink=True)
+    bpy.data.meshes.remove(me)
+    return files

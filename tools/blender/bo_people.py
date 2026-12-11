@@ -324,11 +324,34 @@ def _ubc_bone(name):
 _UBC_CACHE = {}
 
 
-def _ubc_load(ratio, sex="m"):
+# The fingers (STYL-POSTACI ch. 6 point 9): bent at the rest pose before the body is decimated, each joint of the
+# four fingers (01 the knuckle, 02, 03) and the thumb turned about its bone's x axis (+ closes towards the palm, the
+# same sign both hands, the rig being mirrored), in degrees. They ride on the hand rigidly, so the hand keeps its
+# shape: a fist round a handle of about 16 mm radius whose axis lies 37 mm under the hand's joint (Person.grip),
+# or a hand at rest a little bent. Angles fitted 2026-12-11 against a cylinder through the grip (sp_curl, by eye
+# on four views): 50/60/40 closes the fingers round it without going in.
+CURLS = {"fist": ((50.0, 60.0, 40.0), (10.0, 25.0, 20.0)), "relaxed": ((15.0, 20.0, 12.0), (0.0, 5.0, 5.0)),
+         "open": ((0.0, 0.0, 0.0), (0.0, 0.0, 0.0))}
+
+
+def _curl(arm, side, mode):
+    fingers, thumb = CURLS[mode]
+    for f in ("index", "middle", "ring", "pinky"):
+        for k, a in enumerate(fingers, 1):
+            pb = arm.pose.bones["%s_0%d_%s" % (f, k, side)]
+            pb.rotation_mode = "QUATERNION"
+            pb.rotation_quaternion = Quaternion((1.0, 0.0, 0.0), math.radians(a))
+    for k, a in enumerate(thumb, 1):
+        pb = arm.pose.bones["thumb_0%d_%s" % (k, side)]
+        pb.rotation_mode = "QUATERNION"
+        pb.rotation_quaternion = Quaternion((1.0, 0.0, 0.0), math.radians(a))
+
+
+def _ubc_load(ratio, sex="m", hands=("open", "open")):
     """The UBC body (male or female): rest joints (bone heads and tails, metres) and the decimated mesh's triangles, each with
-    its bone; the pack's objects removed again."""
-    if (ratio, sex) in _UBC_CACHE:  # the same import for every person of a sex and view (a fresh copy each time)
-        joints, verts, normals, tris, skin = _UBC_CACHE[ratio, sex]
+    its bone; the pack's objects removed again. hands: the left and right hand's CURLS."""
+    if (ratio, sex, hands) in _UBC_CACHE:  # the same import for every person of a sex and view (a fresh copy each time)
+        joints, verts, normals, tris, skin = _UBC_CACHE[ratio, sex, hands]
         return (dict(joints), [v.copy() for v in verts], [n.copy() for n in normals], list(tris), list(skin))
     before = set(bpy.data.objects)
     meshes, mats, imgs = set(bpy.data.meshes), set(bpy.data.materials), set(bpy.data.images)
@@ -338,8 +361,12 @@ def _ubc_load(ratio, sex="m"):
     joints = {n: (arm.matrix_world @ arm.data.bones[n].head_local, arm.matrix_world @ arm.data.bones[n].tail_local)
               for n in UBC_MAP}
     body = next(o for o in new if o.type == "MESH" and o.name.lower().startswith("superhero"))
-    for m in list(body.modifiers):
-        body.modifiers.remove(m)
+    for m in list(body.modifiers):  # the armature stays: it bends the fingers, nothing else (only they are posed)
+        if m.type != "ARMATURE":
+            body.modifiers.remove(m)
+    _curl(arm, "l", hands[0])
+    _curl(arm, "r", hands[1])
+    bpy.context.view_layer.update()
     dec = body.modifiers.new("dec", "DECIMATE")
     dec.ratio = ratio
     dg = bpy.context.evaluated_depsgraph_get()
@@ -378,8 +405,8 @@ def _ubc_load(ratio, sex="m"):
             coll.remove(x)
     for a in list(bpy.data.armatures):
         bpy.data.armatures.remove(a)
-    _UBC_CACHE[ratio, sex] = (joints, verts, normals, tris, skin)
-    return _ubc_load(ratio, sex)
+    _UBC_CACHE[ratio, sex, hands] = (joints, verts, normals, tris, skin)
+    return _ubc_load(ratio, sex, hands)
 
 
 def _bones_of(fig, b1, b2, w2):
