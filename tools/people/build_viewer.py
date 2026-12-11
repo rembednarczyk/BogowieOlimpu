@@ -3,13 +3,17 @@ catalogue): one artifact page with every walker that has a body (game/models, pr
 its close and far views and its walk loop played as the game plays it (building.gdshader: two bones a vertex),
 and the roster of the walkers still to make, read from docs/STYL-POSTACI.md ("Spis postaci").
 
-The models go into the page itself (base64), so the page is one file: a figure is about 0.5 MB.
+Without a third argument the models go into the page itself (base64): one file, about 0.4 MB a figure. With
+<files dir> they go next to the page as files (m/<model>.txt: base64 of the close view, far view and loop packed in one file,
+written into that dir) and the page fetches them: 98 people are about 40 MB, over a page's 16 MB, so the published viewer uses
+this and publishes the files with the page.
 
-Use: python3 tools/people/build_viewer.py <repo> <out.html>; then publish <out.html> (BUILD.md).
+Use: python3 tools/people/build_viewer.py <repo> <out.html> [<files dir>]; then publish <out.html> (BUILD.md).
 """
-import base64, json, re, struct, sys, os
+import base64, json, re, shutil, struct, sys, os
 
 R, OUT = sys.argv[1], sys.argv[2]
+FILES = sys.argv[3] if len(sys.argv) > 3 else None
 M = os.path.join(R, "game/models")
 P = json.load(open(os.path.join(M, "provenance.json"), encoding="utf-8"))
 boot = open(os.path.join(R, "game/scenes/boot.gd"), encoding="utf-8").read()
@@ -71,6 +75,17 @@ def look(c):
     return "; ".join(parts)
 
 
+def ship(model):
+    """Packs the model's close view, far view and loop into FILES/m/<model>.txt (base64 of three little-endian
+    uint32 lengths, then the three files) and gives the page the path: one file a figure keeps a publish under 255."""
+    os.makedirs(os.path.join(FILES, "m"), exist_ok=True)
+    parts = [open(os.path.join(M, model + suffix), "rb").read() for suffix in (".glb", "_lod1.glb", "_loop.bin")]
+    with open(os.path.join(FILES, "m", model + ".txt"), "w", encoding="ascii") as out:  # base64: pages serve text
+        out.write(base64.b64encode(struct.pack("<3I", *map(len, parts)) + b"".join(parts)).decode("ascii"))
+    path = "m/" + model + ".txt"
+    return {"glb": path + "#0", "far": path + "#1", "loop": path + "#2"}
+
+
 figures = []
 for walker, persons in people.items():
     r = next((x for x in roster if x["id"] == walker), {})
@@ -87,10 +102,11 @@ for walker, persons in people.items():
                         "tris": tris(f), "tris_far": tris(os.path.join(M, model + "_lod1.glb")),
                         "frames": frames, "groups": chunks - 1, "fps": fps,
                         "cycle": person["cycle"], "stride": person["stride"],
-                        "glb": b64(f), "far": b64(os.path.join(M, model + "_lod1.glb")),
-                        "loop": base64.b64encode(loop).decode("ascii")})
+                        **(ship(model) if FILES else {
+                            "glb": b64(f), "far": b64(os.path.join(M, model + "_lod1.glb")),
+                            "loop": base64.b64encode(loop).decode("ascii")})})
 
-data = json.dumps({"figures": figures, "roster": roster, "palette": palette}, ensure_ascii=False).replace("</", "<\\/")
+data = json.dumps({"files": bool(FILES), "figures": figures, "roster": roster, "palette": palette}, ensure_ascii=False).replace("</", "<\\/")
 page = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "viewer.template.html"), encoding="utf-8").read()
 open(OUT, "w", encoding="utf-8").write(page.replace("/*PEOPLE*/", data))
 print("%s: %d figures, %d in the roster, %.1f MB" % (OUT, len(figures), len(roster), os.path.getsize(OUT) / 1e6))

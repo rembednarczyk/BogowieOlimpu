@@ -910,6 +910,11 @@ Właściciel: „Robimy przegląd sanktuariów. Zdecydowanie mają się wyróżn
 - Powód: polecenie właściciela z 2026-12-10 („Dodaj wszystkie modele do dem i zbuduj apk”). Koszt pomników (ok. 2800 marmuru) przekracza zapas każdego z istniejących dem.
 - Bez modelu w żadnym demie zostają typy rysowane inaczej: `road`, `clear_land`, `bridge`, `sanctuary`, `abandoned_residence`, `ruins`.
 
+### 2026-12-11: Osoby z generatora kart, 98 spacerujących
+- Decyzja: każdy spacerujący z ciałem to osoba z karty deterministycznego generatora (`tools/blender/bo_people_gen.py`): płeć, wiek, wzrost, status, wygląd (skóra, włosy, broda, kolory stroju, obuwie) i historia z SHA-256 napisu rola:numer. 49 ról ze spisu po 2 osoby; model z karty buduje `bo_person.build` na ciele mężczyzny lub kobiety UBC. Gra wybiera osobę po id spacerującego (`people.json`, `boot.gd person_model`); symulacja bez zmian. Skrót kart pilnuje `check_people.py` w CI.
+- Powód: właściciel „rób resztę - proponuję, aby postacie te tworzył deterministyczny generator - z ich historią, wyglądem, płcią, wiekiem i statusem społecznym”.
+- Skutek: modele `walker_<rola>_<k>` (98, ok. 30 MB) w miejsce `walker_water_bearer` i `walker_grower`; `game/models/people.json`; `boot.gd` bez `PEOPLE_WALKERS`, `WALKER_STRIDE`, `WALKER_CYCLE`; materiał `bread`; przeglądarka postaci z modelami w plikach obok strony; STYL-POSTACI rozdz. 10 i 12. Historie poza grą do czasu przeniesienia do katalogów języków.
+
 ### 2026-12-11: Ogrodnik, druga postać; poprawka chitonu
 - Decyzja: na prośbę „Zrób rolnika” powstał ogrodnik (`grower`, robotnik gaju oliwnego; w spisie nie ma wiersza „rolnik”, ogrodnik jest jego odpowiednikiem): ciało UBC, chiton, słomkowy kapelusz, kosz oliwek w prawej dłoni, klip Mixamo „holding walk”. Kosz zbudowany wiszący według średniej macierzy dłoni w cyklu. Wyższy krok klipu odsłonił skórę biodra i uda przy spódnicy oraz tkaninę przez pas; chiton dostał owalną górę spódnicy, większe wagi ud, pas owalny na miednicy. Poprawka objęła nosiwodę (wspólna funkcja).
 - Powód: wiersz spisu przyjęty przez właściciela; lista odbioru STYL-POSTACI rozdz. 9.

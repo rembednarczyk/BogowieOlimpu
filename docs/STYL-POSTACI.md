@@ -18,8 +18,9 @@ Czytamy rozdziały 1-3 i 8-9 przed każdą nową postacią, rozdz. 4 dla jej wie
 | Wielkość | Wartość | Źródło |
 |---|---|---|
 | Pole gry | 2 m (`A.M = 0.5`) | `tools/blender/bo_asset.py` |
-| Wzrost mężczyzny | 1,75 m do czubka głowy (UBC 1,81 m × 0,967) | `bo_people.HEIGHT`, `UBC_TOP` |
-| Wzrost kobiety | 1,65 m `[ZAŁOŻENIE]` do pomiaru ciała kobiety | do ustalenia przy pierwszej postaci kobiecej |
+| Wzrost mężczyzny | 1,64-1,80 m według karty (ciało UBC 1,81 m skalowane do wzrostu) | `bo_people_gen.person`, `bo_people.UBC_TOPS` |
+| Wzrost kobiety | 1,54-1,68 m według karty (ciało UBC 1,767 m; staw głowy 5 cm niżej niż u mężczyzny) | `bo_person.HEAD_DZ` |
+| Wiek 60+ | 3 cm niżej, plecy pochylone o 8° | `bo_people_gen.person` (`bend`) |
 | Działka modelu | 2 × 2 pola, środek postaci w (1, 1) | `bo_people.MIDDLE`, `boot.gd WALKER_MIDDLE` |
 | Kierunek | twarzą w +x (wschód); gra obraca jak łodzie (`boat_heading`) | `boot.gd _sync_walkers` |
 | Podeszwy | na ziemi: ciało UBC podniesione o 10 mm (w pakiecie stopy 9,5 mm pod ziemią) | `_ubc_load` |
@@ -27,7 +28,7 @@ Czytamy rozdziały 1-3 i 8-9 przed każdą nową postacią, rozdz. 4 dla jej wie
 
 ## 3. Kroki budowy
 
-Kod: `tools/blender/bo_people.py`, model w `tools/blender/models.py` z budynkiem `"walker"` (działka 2 × 2, widok z daleka `_lod1`).
+Kod: karta osoby z generatora `tools/blender/bo_people_gen.py` (rozdz. 12), budowa z karty w `tools/blender/bo_person.py` (`build`), ciało, pętla i chwyty w `tools/blender/bo_people.py`; modele w `tools/blender/models.py` z budynkiem `"walker"` (działka 2 × 2, widok z daleka `_lod1`), po jednym na kartę.
 
 1. **Ciało** (`_ubc_load`): wczytanie glTF z `BO_QUATERNIUS`, bez obiektu pomocniczego `Icosphere`, brwi i oczu; dziesiątkowanie do 25% trójkątów (z bliska) i 8% (z daleka); podniesienie o 10 mm.
 2. **Wagi** (`_ubc_bone`, `skin`): wagi pakietu zsumowane po naszych kościach (palce do dłoni, obojczyk do klatki, `ball_leaf` do `ball`), dwie największe, druga zapisana, gdy ma co najmniej 2% (`SKIN_MIN`).
@@ -36,65 +37,65 @@ Kod: `tools/blender/bo_people.py`, model w `tools/blender/models.py` z budynkiem
 5. **Włosy dłuższe, broda, nakrycie głowy**: bryły na kości `Head`, sztywne (głowa nie zgina się wewnątrz).
 6. **Rekwizyt** (rozdz. 6): sztywny na kości, która go niesie (`Head`, `hand_l`, `hand_r`, `spine_03` dla tego, co na plecach).
 7. **Ruch** (rozdz. 7): klip Mixamo, ewentualne trzymanie (`hold`), przeniesienie na UBC (`_ubc_pose`), pętla przez `b.loop_anim`, `b.stride`.
-8. **Gra**: wpis w `boot.gd` `PEOPLE_WALKERS` (spacerujący → model), `WALKER_STRIDE` i `WALKER_CYCLE` z liczb wydrukowanych przez eksport (`WALKER ... cycle 1.033 s, stride 0.820 tiles`).
-9. **Eksport i kontrole**: `BO_MIXAMO=<paczki> BO_QUATERNIUS=<pakiet> blender -b --factory-startup --python tools/blender/models.py -- game/models walker_<rola>`, potem `check_models.py . --write-materials`, `check_lod_fit.py .`, `test_ui.gd`, `test_shaders.gd`.
-10. **Obejrzenie**: przeglądarka postaci (rozdz. 11) i zrzut w grze `screenshot.gd ... build_view=90` (dla nowej postaci własny widok z 8 fazami kroku i 4 kierunkami).
+8. **Gra**: eksport do `game/models` zapisuje `people.json` (rola → lista osób z modelem, krokiem, cyklem i kartą). `boot.gd` czyta go raz (`load_people`), wybiera osobę po id spacerującego (`person_model`: `id mod liczba osób roli`) i bierze krok i cykl modelu (`walker_stride`, `walker_cycle`).
+9. **Eksport i kontrole**: `BO_MIXAMO=<paczki> BO_QUATERNIUS=<pakiet> blender -b --factory-startup --python tools/blender/models.py -- game/models walker_<rola>_<k> ...` (wszystkie 98 w ok. 30 s; `BO_KEEP_GOING=1` nie zatrzymuje się na pierwszym błędzie), potem `check_models.py . --write-materials`, `check_lod_fit.py .`, `check_people.py .`, `test_ui.gd`, `test_shaders.gd`.
+10. **Obejrzenie**: przeglądarka postaci (rozdz. 11) i zrzut w grze `screenshot.gd ... build_view=90` (wszystkie osoby z `people.json` w rzędach po 14, twarzą na wschód, w 8 fazach kroku).
 
 ## 4. Spis postaci
 
-Ludzie z `data/walkers.json`. Wygląd i rekwizyt to nasz projekt z wiedzy ogólnej o strojach greckich (domena publiczna); spis przyjęty przez właściciela 2026-12-11 („Akceptuję spis”). Zmiana wiersza przy budowie postaci wymaga zgody właściciela. Klip to plik z paczek S-015 (`mx_action`, `mx_farm`, `mx_fem`, `mx_sword`). Przeglądarka postaci czyta tę tabelę (kolumny w tej kolejności).
+Ludzie z `data/walkers.json`. Wygląd i rekwizyt to nasz projekt z wiedzy ogólnej o strojach greckich (domena publiczna); spis przyjęty przez właściciela 2026-12-11 („Akceptuję spis”). Zmiana wiersza przy budowie postaci wymaga zgody właściciela. Klip to plik z paczek S-015 (`mx_action`, `mx_farm`, `mx_fem`, `mx_sword`). Przeglądarka postaci czyta tę tabelę (kolumny w tej kolejności). Wiersz opisuje rolę; konkretne osoby roli (płeć, wiek, kolory, wzrost) daje generator (rozdz. 12), więc role kobiece i mieszane mają osoby obu płci według szansy w `ROLES`. Od 2026-12-11 wszystkie 49 ról ma po 2 osoby.
 
 | Spacerujący | Rola | Wygląd | Rekwizyt | Klip | Stan |
 |---|---|---|---|---|---|
 | `water_bearer` | Nosiwoda | młody mężczyzna, krótki chiton z pasem, sandały | hydria na głowie na zwiniętej szmatce | mx_action/walking, lewa ręka przy dzbanie | gotowa |
-| `athlete` | Atleta | młody mężczyzna, przepaska na biodrach, nagi tors | strigil i aryballos przy pasie | mx_action/running | do zrobienia |
-| `clerk` | Poborca | starszy mężczyzna z brodą, długi chiton, himation | woskowe tabliczki w lewej ręce | mx_action/walking | do zrobienia |
-| `disgruntled_citizen` | Niezadowolony mieszkaniec | mężczyzna w szarej, łatanej exomis | – | mx_action/walking | do zrobienia |
-| `healer` | Uzdrowiciel | mężczyzna z brodą, długi jasny chiton | laska i torba z ziołami | mx_action/walking | do zrobienia |
-| `nobleman` | Arystokrata | mężczyzna z brodą, barwny himation z obszyciem | laska | mx_action/walking | do zrobienia |
-| `outlaw` | Rabuś | ciemna exomis, filcowa czapka pilos, boso | pałka | mx_action/running | do zrobienia |
-| `peddler` | Handlarka | kobieta, peplos, chusta na głowie | kosz na biodrze | mx_fem/walking | do zrobienia |
-| `superintendent` | Nadzorca | krótki chiton, kapelusz petasos | pręt miarowy | mx_action/walking | do zrobienia |
-| `watchman` | Strażnik | krótki chiton, skórzany pancerz | włócznia, pochodnia | mx_action/walking | do zrobienia |
-| `arms_vendor` | Sprzedawca broni | krótki chiton, fartuch | tarcza i włócznie w ramionach | mx_farm/holding walk | do zrobienia |
-| `artisan` | Rzemieślnik | krótki chiton, skórzany fartuch, pilos | skrzynka z narzędziami | mx_farm/holding walk | do zrobienia |
-| `deliveryman` | Tragarz | exomis | amfora na ramieniu | mx_farm/holding walk | do zrobienia |
-| `food_vendor` | Sprzedawca żywności | krótki chiton | kosz z chlebem | mx_farm/holding walk | do zrobienia |
-| `fleece_vendor` | Sprzedawca runa | krótki chiton | bela wełny | mx_farm/holding walk | do zrobienia |
-| `goatherd` | Kozopas | exomis z koziej skóry | kij pasterski | mx_action/walking | do zrobienia |
+| `athlete` | Atleta | młody mężczyzna, przepaska na biodrach, nagi tors | strigil i aryballos przy pasie | mx_action/running | gotowa |
+| `clerk` | Poborca | starszy mężczyzna z brodą, długi chiton, himation | woskowe tabliczki w lewej ręce | mx_action/walking | gotowa |
+| `disgruntled_citizen` | Niezadowolony mieszkaniec | mężczyzna w szarej, łatanej exomis | – | mx_action/walking | gotowa |
+| `healer` | Uzdrowiciel | mężczyzna z brodą, długi jasny chiton | laska i torba z ziołami | mx_action/walking | gotowa |
+| `nobleman` | Arystokrata | mężczyzna z brodą, barwny himation z obszyciem | laska | mx_action/walking | gotowa |
+| `outlaw` | Rabuś | ciemna exomis, filcowa czapka pilos, boso | pałka | mx_action/running | gotowa |
+| `peddler` | Handlarka | kobieta, peplos, chusta na głowie | kosz na biodrze | mx_fem/walking | gotowa |
+| `superintendent` | Nadzorca | krótki chiton, kapelusz petasos | pręt miarowy | mx_action/walking | gotowa |
+| `watchman` | Strażnik | krótki chiton, skórzany pancerz | włócznia, pochodnia | mx_action/walking | gotowa |
+| `arms_vendor` | Sprzedawca broni | krótki chiton, fartuch | tarcza i włócznie w ramionach | mx_farm/holding walk | gotowa |
+| `artisan` | Rzemieślnik | krótki chiton, skórzany fartuch, pilos | skrzynka z narzędziami | mx_farm/holding walk | gotowa |
+| `deliveryman` | Tragarz | exomis | amfora na ramieniu | mx_farm/holding walk | gotowa |
+| `food_vendor` | Sprzedawca żywności | krótki chiton | kosz z chlebem | mx_farm/holding walk | gotowa |
+| `fleece_vendor` | Sprzedawca runa | krótki chiton | bela wełny | mx_farm/holding walk | gotowa |
+| `goatherd` | Kozopas | exomis z koziej skóry | kij pasterski | mx_action/walking | gotowa |
 | `grower` | Ogrodnik | krótki chiton, słomkowy kapelusz | kosz z oliwkami | mx_farm/holding walk | gotowa |
-| `horse_trainer` | Sprzedawca koni | krótki chiton, petasos | uzda | mx_action/walking | do zrobienia |
-| `oil_vendor` | Sprzedawca oliwy | krótki chiton | amfora z oliwą | mx_farm/holding walk | do zrobienia |
-| `shepherd` | Pasterz | wełniany himation, petasos | kij pasterski | mx_action/walking | do zrobienia |
-| `wine_vendor` | Sprzedawca wina | krótki chiton | dzban wina | mx_farm/holding walk | do zrobienia |
-| `priest` | Kapłan | długi biały chiton, wieniec | czara ofiarna | mx_action/walking | do zrobienia |
-| `philosopher` | Filozof | himation bez chitonu, broda | zwój | mx_action/walking | do zrobienia |
-| `actor` | Aktor | barwny długi chiton | maska w dłoni | mx_action/walking | do zrobienia |
-| `competitor` | Zawodnik | przepaska na biodrach | dysk | mx_action/running | do zrobienia |
-| `stonecutter` | Kamieniarz | exomis, fartuch | młot i dłuto | mx_action/walking | do zrobienia |
-| `miner` | Górnik | przepaska, czapka | kilof na ramieniu | mx_action/walking | do zrobienia |
-| `lumberjack` | Drwal | exomis | topór na ramieniu | mx_action/walking | do zrobienia |
-| `hunter` | Myśliwy | krótki chiton, petasos, owijacze na łydkach | oszczep | mx_action/walking | do zrobienia |
-| `fisherman` | Rybak | przepaska, pilos | sieć i kosz | mx_farm/holding walk | do zrobienia |
-| `urchin_gatherer` | Zbieracz jeżowców | przepaska | kosz | mx_farm/holding walk | do zrobienia |
-| `sentry` | Wartownik pałacu | lniany pancerz, hełm | włócznia i tarcza | mx_sword/sword and shield walk | do zrobienia |
-| `scholar` | Uczony | himation, broda | zwoje pod pachą | mx_action/walking | do zrobienia |
-| `astronomer` | Astronom | ciemny himation | mała sfera armilarna | mx_farm/holding walk | do zrobienia |
-| `inventor` | Wynalazca | krótki chiton, fartuch | koło zębate | mx_farm/holding walk | do zrobienia |
-| `curator` | Kustosz | długi chiton | tabliczka | mx_action/walking | do zrobienia |
-| `rancher` | Hodowca bydła | exomis, petasos | kij | mx_action/walking | do zrobienia |
-| `metallurgist` | Hutnik | skórzany fartuch | kosz rudy | mx_farm/holding walk | do zrobienia |
-| `tender` | Sadownik | krótki chiton, słomkowy kapelusz | kosz pomarańczy | mx_farm/holding walk | do zrobienia |
-| `hippodrome_handler` | Stajenny hipodromu | krótki chiton | uzda | mx_action/walking | do zrobienia |
-| `hostler` | Stajenny | krótki chiton | uzda | mx_action/walking | do zrobienia |
-| `chariot_vendor` | Sprzedawca rydwanów | krótki chiton | koło rydwanu | mx_farm/holding walk | do zrobienia |
-| `plagued_citizen` | Chory mieszkaniec | szara szata, pochylony | – | mx_action/walking, głowa i ramiona opuszczone | do zrobienia |
-| `immigrant` | Przybysz | podróżny himation, petasos | tobołek na kiju | mx_action/walking | do zrobienia |
-| `emigrant` | Wychodźca | podróżny himation | tobołek na kiju | mx_action/walking | do zrobienia |
-| `rabble` | Pospolite ruszenie | exomis | pałka i tarcza z wikliny | mx_sword/sword and shield walk | do zrobienia |
-| `hoplite` | Hoplita | lniany pancerz, hełm z grzebieniem, nagolenniki | włócznia, okrągła tarcza | mx_sword/sword and shield walk | do zrobienia |
-| `archer` | Łucznik | krótki chiton, czapka | łuk, kołczan na plecach | mx_action/walking | do zrobienia |
-| `spearman` | Włócznik | lekki pancerz | włócznia, mała tarcza | mx_sword/sword and shield walk | do zrobienia |
+| `horse_trainer` | Sprzedawca koni | krótki chiton, petasos | uzda | mx_action/walking | gotowa |
+| `oil_vendor` | Sprzedawca oliwy | krótki chiton | amfora z oliwą | mx_farm/holding walk | gotowa |
+| `shepherd` | Pasterz | wełniany himation, petasos | kij pasterski | mx_action/walking | gotowa |
+| `wine_vendor` | Sprzedawca wina | krótki chiton | dzban wina | mx_farm/holding walk | gotowa |
+| `priest` | Kapłan | długi biały chiton, wieniec | czara ofiarna | mx_action/walking | gotowa |
+| `philosopher` | Filozof | himation bez chitonu, broda | zwój | mx_action/walking | gotowa |
+| `actor` | Aktor | barwny długi chiton | maska w dłoni | mx_action/walking | gotowa |
+| `competitor` | Zawodnik | przepaska na biodrach | dysk | mx_action/running | gotowa |
+| `stonecutter` | Kamieniarz | exomis, fartuch | młot i dłuto | mx_action/walking | gotowa |
+| `miner` | Górnik | przepaska, czapka | kilof na ramieniu | mx_action/walking | gotowa |
+| `lumberjack` | Drwal | exomis | topór na ramieniu | mx_action/walking | gotowa |
+| `hunter` | Myśliwy | krótki chiton, petasos, owijacze na łydkach | oszczep | mx_action/walking | gotowa |
+| `fisherman` | Rybak | przepaska, pilos | sieć i kosz | mx_farm/holding walk | gotowa |
+| `urchin_gatherer` | Zbieracz jeżowców | przepaska | kosz | mx_farm/holding walk | gotowa |
+| `sentry` | Wartownik pałacu | lniany pancerz, hełm | włócznia i tarcza | mx_sword/sword and shield walk | gotowa |
+| `scholar` | Uczony | himation, broda | zwoje pod pachą | mx_action/walking | gotowa |
+| `astronomer` | Astronom | ciemny himation | mała sfera armilarna | mx_farm/holding walk | gotowa |
+| `inventor` | Wynalazca | krótki chiton, fartuch | koło zębate | mx_farm/holding walk | gotowa |
+| `curator` | Kustosz | długi chiton | tabliczka | mx_action/walking | gotowa |
+| `rancher` | Hodowca bydła | exomis, petasos | kij | mx_action/walking | gotowa |
+| `metallurgist` | Hutnik | skórzany fartuch | kosz rudy | mx_farm/holding walk | gotowa |
+| `tender` | Sadownik | krótki chiton, słomkowy kapelusz | kosz pomarańczy | mx_farm/holding walk | gotowa |
+| `hippodrome_handler` | Stajenny hipodromu | krótki chiton | uzda | mx_action/walking | gotowa |
+| `hostler` | Stajenny | krótki chiton | uzda | mx_action/walking | gotowa |
+| `chariot_vendor` | Sprzedawca rydwanów | krótki chiton | koło rydwanu | mx_farm/holding walk | gotowa |
+| `plagued_citizen` | Chory mieszkaniec | szara szata, pochylony | – | mx_action/walking, głowa i ramiona opuszczone | gotowa |
+| `immigrant` | Przybysz | podróżny himation, petasos | tobołek na kiju | mx_action/walking | gotowa |
+| `emigrant` | Wychodźca | podróżny himation | tobołek na kiju | mx_action/walking | gotowa |
+| `rabble` | Pospolite ruszenie | exomis | pałka i tarcza z wikliny | mx_sword/sword and shield walk | gotowa |
+| `hoplite` | Hoplita | lniany pancerz, hełm z grzebieniem, nagolenniki | włócznia, okrągła tarcza | mx_sword/sword and shield walk | gotowa |
+| `archer` | Łucznik | krótki chiton, czapka | łuk, kołczan na plecach | mx_action/walking | gotowa |
+| `spearman` | Włócznik | lekki pancerz | włócznia, mała tarcza | mx_sword/sword and shield walk | gotowa |
 
 Poza tym przewodnikiem (zwierzę lub pojazd w głównej roli): `horseman`, `charioteer`, `ox_cart`, `trade_caravan`, `trade_ship` (gotowy jako łódź), `wolf`. Jeździec i woźnica dostaną ciało z tego przewodnika, gdy powstaną modele koni.
 
@@ -119,14 +120,18 @@ Zasady:
 2. Spódnica i szata są otwarte u dołu. Zamknięte denko przecina nogi w kroku (rozdz. 8, błąd 3).
 3. Brzeg tkaniny od strony skóry prowadzimy po trójkątach ciała, nie po malowaniu: po dziesiątkowaniu granica malowania jest poszarpana.
 4. Kolory stroju z palety (`bo_asset.PALETTE`); nowy kolor to nowy materiał z wierszem w `bo_materials.py`, w palecie `building.gdshader` (`PALETTE[N]`) i w rozdz. 12 `STYL-BUDOWLI.md` (materiał według rzeczy, pkt 8a).
+5. Budowa w kodzie (`bo_person.clothes`): powłoki (`Person.shell`) to trójkąty ciała odsunięte wzdłuż normalnych, na kościach skóry; rury (`Person.tube`) to pierścienie wokół bioder według profilu płci (`PROFILE`: kobiece biodra 3 cm szersze), z wagami do miednicy i uda swojej strony. Fartuch to wycinek rury z przodu, łaty to trzy ściany spódnicy w drugim kolorze, himation to powłoka ukośna (`z < 1,325 + 0,875·x`) i spódnica.
+6. Włosy dłuższe: powłoka nad głową według fryzury, kok jako elipsoida, długie włosy jako bryła na `Head`; pod hełmem, czapką, chustą i pilosem bez powłoki włosów (`COVERS`). Broda to powłoka dolnej części twarzy.
 
 ## 6. Rekwizyty
 
 1. Rekwizyt jest sztywny na jednej kości: na głowie `Head`, w ręce `hand_l` lub `hand_r`, na plecach `spine_03`, na ramieniu kość ramienia.
 2. Rekwizyt niesiony w opuszczonej dłoni (kosz ogrodnika) budujemy wiszący pionowo tam, gdzie dłoń jest średnio w cyklu, i cofamy go do pozy spoczynkowej przez średnią macierz dłoni (`_mean_matrix`); wtedy wisi i kołysze się z dłonią.
 3. Ręka trzymająca rekwizyt dostaje trzymanie (`hold`: kierunki ramienia, przedramienia i dłoni w układzie kości nadrzędnej, np. `JAR_HOLD` w układzie głowy), więc ręka idzie za tym, co trzyma.
-4. Wymiary z rzeczy prawdziwej: hydria 0,4 m wysokości, brzusiec r = 0,155 m; włócznia hoplity ok. 2,5 m; tarcza ok. 0,9 m średnicy `[ZAŁOŻENIE]` do potwierdzenia przy hoplicie.
+4. Wymiary z rzeczy prawdziwej: hydria 0,4 m wysokości, brzusiec r = 0,155 m; włócznia hoplity ok. 2,25 m (1,0 m pod dłonią, 1,25 m nad nią); tarcza hoplity 0,9 m średnicy (`_disc` promień 0,45 m), tarcza lekka 0,6 m `[ZAŁOŻENIE]` z wiedzy ogólnej o hoplonie.
 5. Rekwizyt ma pudełko (`b.prop`) i jest w `loop_allow` postaci; pętla nie wchodzi w cudze pudełka (`bo_loop.check`).
+6. Chwyty (`bo_person.HOLDS`, kierunki w układzie `Spine2`; przypisanie rekwizytu do chwytu: `PROP_HOLD`): `shoulder_r` (dłoń przy prawym barku: amfora, kilof, topór, wiązka), `forward_l` (przedramię wysunięte w talii: tabliczki, czara, zwoje), `hip_l` (ramię wokół kosza na lewym biodrze), `staff_r` (dłoń nieruchomo przed biodrem, kij pionowo: laska, pręt, kij pasterski, włócznia z pochodnią, oszczep), `jar` (nosiwoda, w układzie głowy). Rekwizyt bez chwytu wisi w dłoni, która macha (kosz, wiadro, pałka).
+7. Kij długi trzymany w machającej dłoni przechyla się z ręką do ok. 45°; każdy kij stojący pionowo dostaje chwyt `staff_r` (rozdz. 8, błąd 15).
 
 ## 7. Ruch
 
@@ -150,6 +155,11 @@ Zasady:
 | 8 | `face already exists` przy budowie | ściana wewnętrzna na tych samych wierzchołkach co zewnętrzna | osobne wierzchołki spodu, 3 mm głębiej |
 | 9 | Skóra biodra między pasem a spódnicą, udo przez przód spódnicy (ogrodnik, wyższy krok) | okrągła, ciasna góra spódnicy na owalnej talii; za małe wagi uda | owalna góra spódnicy, wagi uda do 90%, szerszy dół (0,27 m) |
 | 10 | Tkanina wychodzi przez pas | pas sztywny na `spine_01`, spódnica pod nim na `pelvis`; góra chitonu za blisko pasa | pas na `pelvis`, 17 mm nad górą chitonu, dolny brzeg góry chitonu pod pasem |
+| 11 | Rekwizyt niewidoczny albo odrzucony daleko od dłoni (włócznie, tarcze) | `mathutils`: `Vector(4D).normalized()` pomija w, średni kwaternion skalowany ok. ×188 | `_mean_matrix` normalizuje `Quaternion(...)`; po poprawce kosz starego ogrodnika minimalnie przesunięty |
+| 12 | „Farba z materiału litego” w `check_models` (drzewce włóczni, wosk tabliczek) | rura tylko z pierścieniami końcowymi stykającymi się z grotem i okuciem; wosk 2 mm z drewna | pierścień środkowy w `_pole`; wosk z `black_paint` |
+| 13 | Budżet trójkątów przekroczony (aktor z bliska 6 502 i 7 389, imigrant z daleka 2 044) | maska z pełnym detalem; 10 boków rury z daleka | maska bez detalu, 8 boków rury z daleka, ciało z daleka 6% trójkątów |
+| 14 | Dłoń tragarza przy twarzy, amfora na głowie | przedramię chwytu `shoulder_r` zbyt w górę; amfora w osi barku | przedramię (0,3; -0,9; 0,3), amfora 0,1 m na zewnątrz, 0,12 m w górę, stałe pochylenie 0,45 rad |
+| 15 | Kije, laski i włócznia strażnika kołyszą się do ok. 45° | kij w dłoni, która macha w klipie chodu | chwyt `staff_r` dla kijów (rozdz. 6 pkt 6) |
 
 ## 9. Lista odbioru
 
@@ -162,46 +172,42 @@ Każda postać, punkt po punkcie, wynik w raporcie:
 5. Rola czytelna z kamery gry (zasada 6): zrzut `build_view` z postacią obok domu i fontanny.
 6. Rekwizyt na kości, ręka trzyma go we wszystkich fazach kroku.
 7. Podeszwy na ziemi, nic pod ziemią (`check_models.py`: 0 naruszeń).
-8. Budżet: z bliska do 6 000 trójkątów, z daleka do 2 000 (nosiwoda: 5 805 i 1 848, ogrodnik: 5 629 i 1 888).
+8. Budżet: z bliska do 6 000 trójkątów, z daleka do 2 000; eksport przerywa budowę przy przekroczeniu (`bo_person.BUDGET`). Przykłady: atleta 3 691 i 1 371, poborca 5 199 i 1 996, hoplita 5 571 z bliska.
 9. Widok z daleka (`_lod1`) z tymi samymi warstwami, mniej ścian; `check_lod_fit.py`: 0 naruszeń.
 10. Materiały według rzeczy, `@makes` dla domen, spis materiałów `check_models.py . --write-materials`.
-11. Pętla: krok i cykl w `boot.gd` równe wydrukowi eksportu; w przeglądarce w trybie „Po polach” stopy stoją na polach bez ślizgania.
+11. Pętla: krok i cykl w `people.json` równe wydrukowi eksportu (`test_ui.gd`: sekunda pętli z drogi, długość pętli równa cyklowi × 24); w przeglądarce w trybie „Po polach” stopy stoją na polach bez ślizgania.
 12. Źródła w rejestrze pochodzenia (`provenance.json`: `note`, `animation`), surowe pliki poza repo.
 13. `test_ui.gd` i `test_shaders.gd` przechodzą.
-14. Postać dopisana w rozdz. 4 ze stanem „gotowa” i w historii (rozdz. 10).
+14. Rola w rozdz. 4 ze stanem „gotowa”; karty zgodne z generatorem (`check_people.py`: skrót kart, każda karta ma model).
 
 ## 10. Postacie gotowe
 
-### Nosiwoda (`water_bearer`, model `walker_water_bearer`)
+Od 2026-12-11 wszystkie postacie pochodzą z kart generatora (rozdz. 12): 49 ról po 2 osoby, 98 modeli `walker_<rola>_<k>` (z bliska, z daleka, pętla). Opis osoby (imię, wiek, wygląd, historia) jest w karcie (`game/models/people.json`) i w przeglądarce postaci; tu zostaje historia budowy.
 
-Mechanika: z fontanny, wędrowny, 27 pól zasięgu, 54,4 pola na miesiąc (Z:26, Z:91; `data/walkers.json`). Wzorzec rzeczywisty (wiedza ogólna, domena publiczna): attyckie hydrie z VI w. p.n.e. ze scenami przy miejskiej studni; dzban noszony na głowie na zwiniętej szmatce.
+- 2026-12-10: nosiwoda z naszych brył na szkielecie Mixamo; próba ciała Quaternius pociętego na sztywne części (błąd 1).
+- 2026-12-11: przejście na Quaternius ze skórowaniem, ciało w całości z ubraniem warstwami (błąd 2); ogrodnik („Zrób rolnika”) pokazał błędy 9 i 10.
+- 2026-12-11: właściciel „rób resztę, proponuję, aby postacie te tworzył deterministyczny generator, z ich historią, wyglądem, płcią, wiekiem i statusem społecznym”. Generator kart, ciało kobiety, budowa z karty (`bo_person.py`), 98 osób; błędy 11-15. Modele `walker_water_bearer` i `walker_grower` zastąpione przez osoby z kart.
 
-- Ciało: mężczyzna UBC, 1,75 m, skóra `skin`, krótkie włosy malowane `hair`.
-- Ubranie: góra chitonu powłoką 12 mm nad tułowiem od 1,05 m, owalny pas 1,02-1,09 m na biodrach, spódnica do 0,58 m z wagami do ud, sandały.
-- Rekwizyt: szmatka w wałek (`linen`) i hydria (`orange_clay`, 0,4 m, dwa uchwyty boczne i tylny) na `Head`; lewa ręka trzyma dzban (`JAR_HOLD`).
-- Ruch: mx_action/walking, cykl 1,033 s, krok 0,820 pola (1,64 m).
-- Trójkąty: 5 805 z bliska, 1 848 z daleka (po poprawkach chitonu z ogrodnikiem 2026-12-11).
-- Odbiór: punkty 1-13 spełnione (2026-12-11; kontrole: `check_models` 0, `check_lod_fit` 0, `test_ui` i `test_shaders` przechodzą); punkt 5 na zrzucie `build_view=90`.
-- Historia: 2026-12-10 ciało z naszych brył na szkielecie Mixamo; próba ciała Quaternius pociętego na sztywne części (szczeliny, błąd 1); 2026-12-11 przejście na Quaternius ze skórowaniem; to samo dnia ciało w całości z ubraniem warstwami (błąd 2).
-
-### Ogrodnik (`grower`, model `walker_grower`)
-
-Mechanika: z chaty ogrodników do drzew oliwnych i z powrotem, poza drogami, 54,4 pola na miesiąc (Z:26, Z:42; `data/walkers.json`). Wzorzec rzeczywisty (wiedza ogólna, domena publiczna): zbiór oliwek na wazach attyckich VI w. p.n.e., kosze i kapelusze od słońca; kosz taki jak w chacie ogrodników (`bo_growers.basket`).
-
-- Ciało: mężczyzna UBC, 1,75 m, jak nosiwoda.
-- Ubranie: chiton jak u nosiwody (wspólna funkcja `chiton`), szeroki kapelusz słomkowy (`straw`, rondo 0,22 m, na `Head`), sandały.
-- Rekwizyt: okrągły kosz z trzciny (`thatch`, 0,12 m promienia, 0,18 m wysokości) z kopcem oliwek (`olive_ripe`, `olive`), z kabłąkiem w prawej dłoni (`hand_r`), wiszący według średniej macierzy dłoni (rozdz. 6 pkt 2).
-- Ruch: mx_farm/holding walk (ręce nisko po bokach, jak przy ciężarze w obu dłoniach), cykl 1,367 s, krok 0,752 pola (1,50 m).
-- Trójkąty: 5 629 z bliska, 1 888 z daleka.
-- Odbiór: zob. raport 2026-12-11 (rozdz. 9 punkt po punkcie).
-- Historia: 2026-12-11 pierwsza postać po nosiwodzie („Zrób rolnika”; rolnikiem w spisie jest ogrodnik). Wyższy krok klipu pokazał błędy 9 i 10; poprawki chitonu objęły też nosiwodę.
+Przegląd 98 osób na arkuszach z boku i z przodu (2026-12-11, okiem): dzbany, kosze, kapelusze, peplos z chustą, himation, hoplici z włócznią, tarczą, grzebieniem i nagolennikami, kilof i topór na barku, amfora, koło, sfera armilarna, łuk i kołczan, wieńce, pochylony chory. Poprawiony po przeglądzie: kij w machającej dłoni (błąd 15).
 
 ## 11. Przeglądarka postaci
 
 Osobna strona dla postaci, obok katalogu budynków (`tools/catalog`). Pokazuje każdą gotową postać: z bliska i z daleka, chód w miejscu albo po polach (siatka przesuwa się o krok na cykl), kamerę z boku, z przodu i jak w grze, barwy albo kości, oraz spis postaci do zrobienia z rozdz. 4.
 
 ```
-python3 tools/people/build_viewer.py . <wyjście>/postacie.html
+python3 tools/people/build_viewer.py . <wyjście>/postacie.html <wyjście>
 ```
 
-Strona jest jednym plikiem z modelami w środku (ok. 0,7 MB na postać). Publikujemy ją jako artefakt pod stałym adresem (zapisany w `tools/people/README.md`) po każdej nowej lub zmienionej postaci.
+Lista po lewej to osoby (rola i imię), karta pokazuje wygląd słowami i historię osoby. Z trzecim argumentem modele idą obok strony jako pliki `m/<model>.txt` (base64 z widoku z bliska, z daleka i pętli w jednym pliku, ok. 0,4 MB na osobę): 98 osób to ok. 38 MB, ponad limit strony 16 MB, a artefakt serwuje tylko pliki tekstowe. Bez trzeciego argumentu modele są w stronie (do podglądu kilku osób). Publikujemy stronę z plikami `m/` jako artefakt pod stałym adresem (zapisany w `tools/people/README.md`) po każdej nowej lub zmienionej postaci.
+
+## 12. Generator osób
+
+Właściciel 2026-12-11: „proponuję, aby postacie te tworzył deterministyczny generator, z ich historią, wyglądem, płcią, wiekiem i statusem społecznym”. Kod: `tools/blender/bo_people_gen.py` (czyste dane, bez Blendera).
+
+1. **Rola** (`ROLES`, 49 ról ze spisu rozdz. 4): szansa kobiety `f`, wiek od-do, szanse statusu (biedny, zwykły, zamożny), ubiór (męski; kobiecy z `WOMAN_WEAR`), nakrycia głowy do wyboru, rekwizyt, klip (`walk`, `hold`, `run`, `march`), zajęcie do historii i znaczniki: `beard`, `patched`, `dark`, `barefoot`, `white`, `plain`, `bright`, `grey`, `bend`.
+2. **Osoba** (`person(role, k)`, `k` = 0..`VARIANTS`-1, dziś 2): każdy wybór to liczba z SHA-256 napisu `"<rola>:<k>:<co>"`, nigdy z zegara ani ziarna procesu. Wybory: płeć, wiek (pasmo młody do 25, dorosły do 45, stary), status, kolor skóry (3), włosy (czarne, brązowe, siwe od wieku), fryzura (kobiety kok lub długie, mężczyźni krótkie, z przedziałkiem, krótko ścięte), broda (szansa według wieku), kolory stroju według statusu (`COLOURS`), boso (biedni w 60%), wzrost (kobiety 1,54-1,68 m, mężczyźni 1,64-1,80 m, wiedza ogólna o szkieletach z Grecji klasycznej: mężczyźni ok. 1,70 m, kobiety ok. 1,57 m), imię z list imion greckich (domena publiczna), historia z czterech części (zajęcie, pochodzenie, życie według statusu, marzenie), z formami według płci.
+3. **Stałość**: `check_people.py` trzyma skrót SHA-256 wszystkich kart (`GOLDEN`) i porównuje `people.json` z kartami generatora. Zmiana generatora zmienia skrót; nowy skrót wpisujemy ręcznie z powodem w commicie.
+4. **Gra**: osoba roli to `people[rola][id mod liczba]` (`boot.gd person_model`), więc ten sam spacerujący wygląda tak samo po wczytaniu zapisu; symulacja niczego nie wie o osobach (zasada 5).
+5. **Teksty**: historie i imiona są dla przeglądarki i dokumentów. Pokazane graczowi przejdą do katalogów języków (CLAUDE.md, zasada 7).
+6. **Wynik 2026-12-11**: 98 osób, 83 mężczyzn i 15 kobiet (role z kobietami: handlarka, sprzedawcy, imigranci i inne według `f`), 41 biednych, 41 zwykłych, 16 zamożnych, wiek 17-70 lat.
+7. **Rozmiar**: ok. 0,3 MB na osobę w `game/models` (z bliska, z daleka, pętla), 30 MB dla 98 osób w paczce gry.

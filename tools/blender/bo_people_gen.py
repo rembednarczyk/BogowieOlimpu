@@ -5,7 +5,7 @@ A card for each person: the walker's role (docs/STYL-POSTACI.md ch. 4, the roste
 k pick, from a seed of the two, the sex, the age, the social standing, the looks (skin, hair, beard, the colours of
 the clothes, the footwear) and a short story. The same role and number give the same person on every machine and in
 every run: the picks come from SHA-256 of "<role>:<k>:<what>", never from a clock or the process's hash seed. The
-cards are pure data (no Blender): bo_people.build_person builds a model from one, tools/people/build_viewer.py shows
+cards are pure data (no Blender): bo_person.build builds a model from one, tools/people/build_viewer.py shows
 them, tools/checks/check_people.py keeps their hash (a change of the generator is a change of the golden hash, made by
 hand with the reason).
 
