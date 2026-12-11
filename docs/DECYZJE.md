@@ -913,6 +913,7 @@ Właściciel: „Robimy przegląd sanktuariów. Zdecydowanie mają się wyróżn
 ### 2026-12-11: Osobny przewodnik i przeglądarka postaci
 - Decyzja: postacie mają własny przewodnik `docs/STYL-POSTACI.md` (reguła R-025: najpierw całe ciało, potem ubranie warstwami) ze spisem 49 ludzi spacerujących, rozdziałem ubrań, rekwizytów, ruchu, znanych błędów i listą odbioru, oraz własną przeglądarkę `tools/people` (artefakt: chód po polach i w miejscu, z bliska i z daleka, widok kości). Katalog budynków pomija modele `walker`. Rozdział 87 STYL-BUDOWLI odsyła do nowego przewodnika.
 - Powód: właściciel „Zrób oddzielną przeglądarkę dla modeli i oddzielny styl modelowania z przewodnikiem wypracowany dla reszty modeli”.
+- Spis postaci (wygląd, rekwizyt, klip 49 ludzi) przyjęty przez właściciela 2026-12-11: „Akceptuję spis”.
 - Skutek: `docs/STYL-POSTACI.md`, `docs/10-REGULY.md` R-025, `tools/people/` (`build_viewer.py`, `viewer.template.html`, `README.md`), `tools/catalog/build_catalog.py`, CLAUDE.md, BUILD.md.
 
 ### 2026-12-11: Nosiwoda na ciele Quaternius, skórowanie na dwie kości

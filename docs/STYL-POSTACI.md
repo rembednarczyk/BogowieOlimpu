@@ -42,7 +42,7 @@ Kod: `tools/blender/bo_people.py`, model w `tools/blender/models.py` z budynkiem
 
 ## 4. Spis postaci
 
-Ludzie z `data/walkers.json`. Wygląd i rekwizyt to nasz projekt z wiedzy ogólnej o strojach greckich (domena publiczna), do zatwierdzenia przez właściciela przy każdej postaci. Klip to plik z paczek S-015 (`mx_action`, `mx_farm`, `mx_fem`, `mx_sword`). Przeglądarka postaci czyta tę tabelę (kolumny w tej kolejności).
+Ludzie z `data/walkers.json`. Wygląd i rekwizyt to nasz projekt z wiedzy ogólnej o strojach greckich (domena publiczna); spis przyjęty przez właściciela 2026-12-11 („Akceptuję spis”). Zmiana wiersza przy budowie postaci wymaga zgody właściciela. Klip to plik z paczek S-015 (`mx_action`, `mx_farm`, `mx_fem`, `mx_sword`). Przeglądarka postaci czyta tę tabelę (kolumny w tej kolejności).
 
 | Spacerujący | Rola | Wygląd | Rekwizyt | Klip | Stan |
 |---|---|---|---|---|---|
