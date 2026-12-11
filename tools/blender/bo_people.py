@@ -47,9 +47,13 @@ class Clip:
     the chest turns), the clip's own motion of those bones replaced. `hold_turns` = {bone: quaternion}: the held bones turned whole (their
     roll too) as in another clip, relative to `hold_frame` (the idle's arm as the walk's: a staff upright in both);
     `self.held` gives this clip's, at its first frame; with `turns_in_world` they are the world's turns instead (a
-    staff stays upright when the chest leans: the march leans forward, the idle stands up)."""
+    staff stays upright when the chest leans: the march leans forward, the idle stands up). `swing(u)` (u from 0 to
+    1 over one stroke) gives (bend, {bone: direction}): the spine bent forward `bend` radians and the arms held as
+    `hold` at that moment; the clip plays a whole number of strokes of about `swing_seconds` (a work clip made on the
+    idle: the legs and hips the idle's, the stroke our own)."""
 
-    def __init__(self, path, bones, hold=None, hold_frame="Spine2", hold_turns=None, turns_in_world=False):
+    def __init__(self, path, bones, hold=None, hold_frame="Spine2", hold_turns=None, turns_in_world=False,
+                 swing=None, swing_seconds=1.4):
         before = set(bpy.data.objects)
         bpy.ops.import_scene.fbx(filepath=str(path))
         new = [o for o in bpy.data.objects if o not in before]
@@ -69,8 +73,20 @@ class Clip:
         hips = []
         posed = []
         self.held = {}
+        strokes = max(1, round(self.frames / CLIP_FPS / swing_seconds))
         for f in range(first, last + 1):
             scene.frame_set(f)
+            if swing:
+                bend, hold = swing(((f - first) * strokes / self.frames) % 1.0)
+                pb = arm.pose.bones[PREFIX + "Spine"]
+                turn = (mw @ arm.pose.bones[PREFIX + "Hips"].matrix).to_quaternion() @ \
+                    (mw @ arm.data.bones[PREFIX + "Hips"].matrix_local).to_quaternion().inverted()
+                side = turn @ Vector((1.0, 0.0, 0.0))  # the hips' left in the rest axes (-y the front)
+                head = mw @ pb.head  # bent forward about it
+                world = Matrix.Translation(head) @ Quaternion(side, bend).to_matrix().to_4x4() @ \
+                    Matrix.Translation(-head) @ (mw @ pb.matrix)
+                pb.matrix = mw.inverted() @ world
+                bpy.context.view_layer.update()
             for n, q in (hold_turns or {}).items():  # in chain order: the parent first
                 pb = arm.pose.bones[PREFIX + n]
                 frame_q = Quaternion() if turns_in_world else \

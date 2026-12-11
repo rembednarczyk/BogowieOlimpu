@@ -1523,7 +1523,8 @@ import bo_person as _PS  # noqa: E402
 
 def _write_people(provenance):
     """game/models/people.json: per walker role its people built (model, tiles a cycle, the cycle in seconds,
-    the walk's frames in the loop, where the idle part starts, its length in seconds and its frames, the card), read by boot.gd (a walker takes one by its id) and the people viewer."""
+    the walk's frames in the loop, where the idle part starts, its length in seconds and its frames, the work part
+    the same way when the role works at a target, the card), read by boot.gd (a walker takes one by its id) and the people viewer."""
     people = {}
     for card in _PG.cards():
         walk = provenance.get(card["model"] + ".glb", {}).get("walk")
@@ -1531,7 +1532,8 @@ def _write_people(provenance):
             people.setdefault(card["role"], []).append(dict(
                 model=card["model"], stride=walk["stride"], cycle=walk["cycle"], frames=walk.get("frames", 0),
                 idle_at=walk.get("idle_at", 0.0), idle=walk.get("idle", 0.0),
-                idle_frames=walk.get("idle_frames", 0), card=card))
+                idle_frames=walk.get("idle_frames", 0), **({k: walk[k] for k in ("work_at", "work", "work_frames")}
+                                                           if "work_frames" in walk else {}), card=card))
     (A.REPO / "game" / "models" / "people.json").write_text(json.dumps(people, ensure_ascii=False, indent=1) + "\n")
 
 
@@ -2317,6 +2319,9 @@ def main():
                         provenance[name + suffix + ".glb"]["walk"].update(
                             frames=b.walk_frames, idle_at=round(b.idle_at, 6), idle=round(b.idle, 6),
                             idle_frames=b.idle_frames)
+                    if getattr(b, "work_frames", None):  # the work part after the idle (bo_person WORK)
+                        provenance[name + suffix + ".glb"]["walk"].update(
+                            work_at=round(b.work_at, 6), work=round(b.work, 6), work_frames=b.work_frames)
             except ValueError as e:
                 if not os.environ.get("BO_KEEP_GOING"):
                     raise

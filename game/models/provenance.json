@@ -15687,14 +15687,17 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "Timon (spacerujący `lumberjack`): Timon, 36 lat, ścina drzewa w lesie. Urodził się w tym mieście. Mieszka w domu z małym podwórzem. Wieczorami słucha rapsodów na agorze.",
-  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle; praca: własny zamach (bo_person.SWINGS chop) na nogach postoju",
   "walk": {
    "stride": 0.805,
    "cycle": 1.033,
    "frames": 25,
    "idle_at": 1.083333,
    "idle": 8.333333,
-   "idle_frames": 100
+   "idle_frames": 100,
+   "work_at": 5.291667,
+   "work": 8.333333,
+   "work_frames": 200
   }
  },
  "walker_lumberjack_0_lod1.glb": {
@@ -15708,7 +15711,7 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "Timon (spacerujący `lumberjack`): Timon, 36 lat, ścina drzewa w lesie. Urodził się w tym mieście. Mieszka w domu z małym podwórzem. Wieczorami słucha rapsodów na agorze.",
-  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle"
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle; praca: własny zamach (bo_person.SWINGS chop) na nogach postoju"
  },
  "walker_lumberjack_1.glb": {
   "building": "walker",
@@ -15721,14 +15724,17 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "Theron (spacerujący `lumberjack`): Theron, 46 lat, ścina drzewa w lesie. Wychował się w porcie. Dzieli izbę z bratem i jego rodziną. Zawsze ma przy sobie amulet od matki.",
-  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle; praca: własny zamach (bo_person.SWINGS chop) na nogach postoju",
   "walk": {
    "stride": 0.809,
    "cycle": 1.033,
    "frames": 25,
    "idle_at": 1.083333,
    "idle": 8.333333,
-   "idle_frames": 100
+   "idle_frames": 100,
+   "work_at": 5.291667,
+   "work": 8.333333,
+   "work_frames": 200
   }
  },
  "walker_lumberjack_1_lod1.glb": {
@@ -15742,7 +15748,7 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "Theron (spacerujący `lumberjack`): Theron, 46 lat, ścina drzewa w lesie. Wychował się w porcie. Dzieli izbę z bratem i jego rodziną. Zawsze ma przy sobie amulet od matki.",
-  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle"
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle; praca: własny zamach (bo_person.SWINGS chop) na nogach postoju"
  },
  "walker_metallurgist_0.glb": {
   "building": "walker",
@@ -15823,14 +15829,17 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "Glaukos (spacerujący `miner`): Glaukos, 44 lata, kopie rudę w kopalni. Przyszedł tu za pracą. Spłaca dług u kupca zboża. Nie opuścił żadnego święta od lat.",
-  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle; praca: własny zamach (bo_person.SWINGS pick) na nogach postoju",
   "walk": {
    "stride": 0.805,
    "cycle": 1.033,
    "frames": 25,
    "idle_at": 1.083333,
    "idle": 8.333333,
-   "idle_frames": 100
+   "idle_frames": 100,
+   "work_at": 5.291667,
+   "work": 8.333333,
+   "work_frames": 200
   }
  },
  "walker_miner_0_lod1.glb": {
@@ -15844,7 +15853,7 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "Glaukos (spacerujący `miner`): Glaukos, 44 lata, kopie rudę w kopalni. Przyszedł tu za pracą. Spłaca dług u kupca zboża. Nie opuścił żadnego święta od lat.",
-  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle"
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle; praca: własny zamach (bo_person.SWINGS pick) na nogach postoju"
  },
  "walker_miner_1.glb": {
   "building": "walker",
@@ -15857,14 +15866,17 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "Nikias (spacerujący `miner`): Nikias, 49 lat, kopie rudę w kopalni. Pochodzi z górskiej wioski. Żyje z dnia na dzień. Zawsze ma przy sobie amulet od matki.",
-  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle; praca: własny zamach (bo_person.SWINGS pick) na nogach postoju",
   "walk": {
    "stride": 0.809,
    "cycle": 1.033,
    "frames": 25,
    "idle_at": 1.083333,
    "idle": 8.333333,
-   "idle_frames": 100
+   "idle_frames": 100,
+   "work_at": 5.291667,
+   "work": 8.333333,
+   "work_frames": 200
   }
  },
  "walker_miner_1_lod1.glb": {
@@ -15878,7 +15890,7 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "Nikias (spacerujący `miner`): Nikias, 49 lat, kopie rudę w kopalni. Pochodzi z górskiej wioski. Żyje z dnia na dzień. Zawsze ma przy sobie amulet od matki.",
-  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle"
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle; praca: własny zamach (bo_person.SWINGS pick) na nogach postoju"
  },
  "walker_nobleman_0.glb": {
   "building": "walker",
@@ -16775,14 +16787,17 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "Hippon (spacerujący `stonecutter`): Hippon, 23 lata, łupie marmur w kamieniołomie. Wychował się w porcie. Oszczędza na własny warsztat. Chodzi co rano do fontanny przed świtem.",
-  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle; praca: własny zamach (bo_person.SWINGS hammer) na nogach postoju",
   "walk": {
    "stride": 0.79,
    "cycle": 1.033,
    "frames": 25,
    "idle_at": 1.083333,
    "idle": 8.333333,
-   "idle_frames": 100
+   "idle_frames": 100,
+   "work_at": 5.291667,
+   "work": 8.333333,
+   "work_frames": 200
   }
  },
  "walker_stonecutter_0_lod1.glb": {
@@ -16796,7 +16811,7 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "Hippon (spacerujący `stonecutter`): Hippon, 23 lata, łupie marmur w kamieniołomie. Wychował się w porcie. Oszczędza na własny warsztat. Chodzi co rano do fontanny przed świtem.",
-  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle"
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle; praca: własny zamach (bo_person.SWINGS hammer) na nogach postoju"
  },
  "walker_stonecutter_1.glb": {
   "building": "walker",
@@ -16809,14 +16824,17 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "Ariston (spacerujący `stonecutter`): Ariston, 27 lat, łupie marmur w kamieniołomie. Pochodzi z górskiej wioski. Zimą sypia przy piecu piekarza. Chodzi co rano do fontanny przed świtem.",
-  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle; praca: własny zamach (bo_person.SWINGS hammer) na nogach postoju",
   "walk": {
    "stride": 0.795,
    "cycle": 1.033,
    "frames": 25,
    "idle_at": 1.083333,
    "idle": 8.333333,
-   "idle_frames": 100
+   "idle_frames": 100,
+   "work_at": 5.291667,
+   "work": 8.333333,
+   "work_frames": 200
   }
  },
  "walker_stonecutter_1_lod1.glb": {
@@ -16830,7 +16848,7 @@
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
   "note": "Ariston (spacerujący `stonecutter`): Ariston, 27 lat, łupie marmur w kamieniołomie. Pochodzi z górskiej wioski. Zimą sypia przy piecu piekarza. Chodzi co rano do fontanny przed świtem.",
-  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle"
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py); postój: Female Locomotion Pack, idle; praca: własny zamach (bo_person.SWINGS hammer) na nogach postoju"
  },
  "walker_superintendent_0.glb": {
   "building": "walker",

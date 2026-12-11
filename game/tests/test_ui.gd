@@ -784,7 +784,8 @@ func _process(_d: float) -> bool:
 		for person in game.people[role]:
 			n_people += 1
 			var wbm: String = person["model"]
-			var frames: int = int(person["frames"]) + int(person["idle_frames"]) + 2
+			var frames: int = int(person["frames"]) + int(person["idle_frames"]) + 2 \
+				+ (int(person["work_frames"]) + 1 if person.has("work_frames") else 0)
 			if game._model(wbm) == null or game._model(wbm + "_lod1") == null \
 					or game._model_material(wbm).get_shader_parameter("loop_len") != frames:
 				people_bad.append(wbm)
@@ -800,6 +801,13 @@ func _process(_d: float) -> bool:
 					and game.idle_second(wbm, float(person["idle"]) * 0.999, 5) < idle_end
 					and is_equal_approx(game.idle_second(wbm, 1.0, 5), game.idle_second(wbm, 1.0 + float(person["idle"]), 5))):
 				people_bad.append(wbm + " idle")
+			if person.has("work_frames"):  # the work after the idle and its closing frame (bo_person WORK)
+				var work_at := float(person["work_at"])
+				var work_end := work_at + int(person["work_frames"]) / 24.0
+				if not (is_equal_approx(work_at, idle_end + 1.0 / 24.0) and game.walker_work.has(wbm)
+						and game.work_second(wbm, 0.0, 5) >= work_at and game.work_second(wbm, 0.0, 5) < work_end
+						and is_equal_approx(game.work_second(wbm, 1.0, 5), game.work_second(wbm, 1.0 + float(person["work"]), 5))):
+					people_bad.append(wbm + " work")
 			# The body is skinned (bo_people.py): vertices that follow a second bone carry it and its weight in
 			# UV2.y (1 - UV2.y = bone + weight, the weight at most 0.5), read by building.gdshader.
 			var blended := 0
@@ -828,6 +836,27 @@ func _process(_d: float) -> bool:
 	check(game.person_second(wb1, 0.25, 0.1, 987654) == game.walk_second(wb1, 0.25)
 		and still_at == game.idle_second(wb1, 5.0 - game.WALKER_STILL, 987654)
 		and still_at >= float(game.walker_idle[wb1][0]), "a standing walker plays the idle part of its loop")
+	# Work at a target (STYL-POSTACI ch. 7 point 6): a miner, lumberjack or stonecutter standing at its rock or tree
+	# (WalkerPhase::AtTarget) plays its stroke; the water bearer has none and stands; walking it walks.
+	var works: Array = []
+	for role in game.people:
+		for person in game.people[role]:
+			if game.walker_work.has(person["model"]):
+				works.append(role)
+	var mn: String = game.person_model("miner", 987654)
+	check(works == ["stonecutter", "stonecutter", "miner", "miner", "lumberjack", "lumberjack"] or (works.size() == 6
+			and works.count("miner") == 2 and works.count("lumberjack") == 2 and works.count("stonecutter") == 2),
+		"the miners, lumberjacks and stonecutters, and no others, have a work part (%s)" % [works])
+	check(game.person_second(mn, 0.25, 5.0, 987654, game.PHASE_AT_TARGET) == game.work_second(mn, 5.0 - game.WALKER_STILL, 987654)
+		and game.person_second(mn, 0.25, 5.0, 987654, 0) == game.idle_second(mn, 5.0 - game.WALKER_STILL, 987654)
+		and game.person_second(mn, 0.25, 0.1, 987654, game.PHASE_AT_TARGET) == game.walk_second(mn, 0.25)
+		and game.person_second(wb1, 0.25, 5.0, 987654, game.PHASE_AT_TARGET) == still_at,
+		"a miner at its rock swings, standing elsewhere it idles; a water bearer at a target idles")
+	check(is_equal_approx(game.work_heading(Vector2(1, 0)), game.boat_heading(1))
+		and is_equal_approx(game.work_heading(Vector2(0, -1)), game.boat_heading(0))
+		and is_equal_approx(game.work_heading(Vector2(0, 1)), game.boat_heading(2))
+		and is_equal_approx(absf(game.work_heading(Vector2(-1, 0))), absf(game.boat_heading(3))),
+		"a worker faces its rock or tree as a walker faces its heading")
 	wbn.queue_free()
 	game.walker_nodes.erase(987654)
 	# The trading post (ch. 54): three stories, each with its far view and ruin; the steelyard weighs in 240 frames; it

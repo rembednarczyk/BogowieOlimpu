@@ -1128,6 +1128,10 @@ const COAST_MODELS := ["fishery", "urchin_quay", "trireme_wharf", "frigate_wharf
 static func boat_heading(dir: int) -> float:
 	return [PI / 2.0, 0.0, -PI / 2.0, PI][clampi(dir, 0, 3)]
 
+# The heading (as boat_heading) towards a map offset: east 0, north PI/2 (the map's -y).
+static func work_heading(to: Vector2) -> float:
+	return atan2(-to.y, to.x) if to.length() > 0.0 else 0.0
+
 # Her sail's build after she sets out: 0.9 furled, 1 set; its 5 strips (stages 0.91 ... 0.99) come one by one.
 static func sail_build(seconds: float) -> float:
 	return 0.9 + 0.1 * clampf(seconds / SAIL_UNFURL_S, 0.0, 1.0)
@@ -2208,12 +2212,15 @@ static var walker_stride := {}  # model -> tiles a cycle
 static var walker_cycle := {}  # model -> seconds of the walk's frames in its loop
 static var walker_idle := {}  # model -> [the loop's second where standing starts, its real seconds, its frames]
 const WALKER_STILL := 0.3  # s without a step before a walker stands (STYL-POSTACI ch. 7 point 5)
+static var walker_work := {}  # model -> [the loop's second where the work starts, its real seconds, its frames]
+const PHASE_AT_TARGET := 5  # WalkerPhase::AtTarget (core walker.h): a miner at the rock, a lumberjack at the tree
 
 static func load_people(dir: String) -> void:
 	people = {}
 	walker_stride = {}
 	walker_cycle = {}
 	walker_idle = {}
+	walker_work = {}
 	var f := FileAccess.open(dir + "people.json", FileAccess.READ)
 	if f == null:
 		return
@@ -2229,6 +2236,8 @@ static func load_people(dir: String) -> void:
 			walker_cycle[p["model"]] = frames / 24.0 if frames > 0 else float(p["cycle"])
 			if float(p.get("idle", 0.0)) > 0.0:
 				walker_idle[p["model"]] = [float(p["idle_at"]), float(p["idle"]), int(p["idle_frames"])]
+			if float(p.get("work", 0.0)) > 0.0:  # the work at a target after the idle (bo_person WORK)
+				walker_work[p["model"]] = [float(p["work_at"]), float(p["work"]), int(p["work_frames"])]
 
 # The model of walker `id` of a role ("" if the role has no body yet).
 static func person_model(type: String, id: int) -> String:
@@ -2246,8 +2255,17 @@ static func idle_second(model: String, still: float, id: int) -> float:
 	var part := fposmod(still / idle[1] + float(posmod(id * 7919, 1000)) / 1000.0, 1.0)
 	return idle[0] + part * idle[2] / 24.0
 
-# The second of a person's loop: the walk by the distance, or the idle after WALKER_STILL seconds without a step.
-static func person_second(model: String, walked: float, still: float, id: int) -> float:
+# The second of the work part: the stroke at full speed, each walker at its own point of it.
+static func work_second(model: String, still: float, id: int) -> float:
+	var work: Array = walker_work[model]
+	var part := fposmod(still / work[1] + float(posmod(id * 7919, 1000)) / 1000.0, 1.0)
+	return work[0] + part * work[2] / 24.0
+
+# The second of a person's loop: the walk by the distance, the work when it stands at its target (a miner at the
+# rock) and has a work part, or the idle after WALKER_STILL seconds without a step.
+static func person_second(model: String, walked: float, still: float, id: int, phase: int = 0) -> float:
+	if still > WALKER_STILL and phase == PHASE_AT_TARGET and walker_work.has(model):
+		return work_second(model, still - WALKER_STILL, id)
 	if still > WALKER_STILL and walker_idle.has(model):
 		return idle_second(model, still - WALKER_STILL, id)
 	return walk_second(model, walked)
@@ -2315,6 +2333,8 @@ func _sync_walkers() -> void:
 			continue
 		if node.has_meta("person"):  # facing its heading, its middle at the point, its walk by the distance
 			var pb := Basis(Vector3.UP, boat_heading(int(w["dir"])))
+			if int(w["phase"]) == PHASE_AT_TARGET and w.has("work_x"):  # facing the rock or tree it works
+				pb = Basis(Vector3.UP, work_heading(Vector2(w["work_x"] - w["x"], w["work_y"] - w["y"])))
 			var here := Vector3(p.x, crossing_height(p), p.y)
 			var pm: String = node.get_meta("person")
 			var now := Time.get_ticks_msec() / 1000.0
@@ -2325,7 +2345,7 @@ func _sync_walkers() -> void:
 			node.set_meta("at", here)
 			node.transform = Transform3D(pb, here - pb * Vector3(WALKER_MIDDLE, 0, WALKER_MIDDLE))
 			node.set_instance_shader_parameter("loop_at", person_second(pm, node.get_meta("walked"),
-				now - float(node.get_meta("moved")), int(w["id"])))
+				now - float(node.get_meta("moved")), int(w["id"]), int(w["phase"])))
 			continue
 		node.position = Vector3(p.x, 0.35 + crossing_height(p), p.y)
 

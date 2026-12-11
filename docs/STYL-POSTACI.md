@@ -140,7 +140,7 @@ Zasady:
 3. **Ruch korzenia zdjęty**: prosta przez biodra od pierwszej do ostatniej klatki; kołysanie i podskok zostają. Krok na cykl (`b.stride`) idzie do `boot.gd WALKER_STRIDE`.
 4. **Pętla**: 24 kl./s, jedna macierz 3 × 4 na kość na klatkę (`_loop.bin`, „BORU”); wierzchołek z drugą kością miesza dwie macierze.
 5. **Postój** (2026-12-11): pętla osoby to chód (n klatek), jego pierwsza klatka jeszcze raz, postój (m klatek co 2/24 s, `IDLE_STEP`) i jego pierwsza klatka jeszcze raz; każda część gra w swoich klatkach, więc mieszanie dwóch klatek nie przechodzi z chodu w postój. Klip postoju według klipu chodu (`bo_person.IDLE_CLIPS`): `mx_fem/idle` (8,3 s; stopy 0,21 m, tułów skręca się o 3°, pasuje też do ciała mężczyzny) dla chodu, biegu i marszu, `mx_farm/holding idle` (6 s) dla niosących. Postoje z paczek Action i Sword to postawy bojowe (ciało bokiem, ugięte kolana, stopy 0,5-0,9 m) i nie nadają się do miasta. Ręka z chwytem stoi w postoju tak jak w chodzie: pełny obrót kości (z obrotem wokół własnej osi) względem klatki piersiowej, a dla kijów (`staff_r`) względem świata, bo marsz pochyla tułów. `people.json` podaje `frames`, `idle_at`, `idle`, `idle_frames`. Gra (`boot.gd person_second`): po 0,3 s bez ruchu (`WALKER_STILL`, także w pauzie) spacerujący gra postój, każdy od innego miejsca (`idle_second`).
-6. **Praca** (do zrobienia): klip pracy przy celu (np. czerpanie wody) jako trzecia część pętli.
+6. **Praca** (2026-12-11): trzecia część pętli po postoju (`bo_person.WORK`), klatki co 1/24 s (`WORK_STEP`), na nogach i biodrach klipu postoju `mx_fem/idle`, z ramionami i pochyleniem kręgosłupa z naszego zamachu (`bo_person.SWINGS`, `bo_people.Clip(swing=...)`): kierunki kości ramion w kluczach (dół, wznos, góra z odchyleniem w tył, cios, dół) z wygładzeniem między nimi. Żaden klip Mixamo z paczek S-015 nie zamachuje się kilofem ani siekierą (cięcia z paczki Sword obracają tułów o 120-250° i robią krok, pomiar 2026-12-11). Zamachy: `pick` górnik (1,4 s, grot w ziemi krok przed stopami), `chop` drwal (1,3 s, ostrze w pniu na wysokości pasa), `hammer` kamieniarz (0,8 s, pochylony, lewa dłoń trzyma dłuto, prawa bije młotkiem). Trzonek kilofa i siekiery leży ok. 50° nad kierunkiem dłoni (tak jest zbudowany na barku), stąd klucze dłoni niżej, niż wskazuje grot. Kilof i siekiera jadą na dłoni (`hand_r`), nie na klatce: w chodzie i postoju dłoń trzyma je na barku jak wcześniej. Pracę ma tylko rola, którą symulacja zatrzymuje przy celu: `WalkerJob::Extract` (górnik, drwal, kamieniarz stoją obok skały lub drzewa `work_days_per_trip` dni, `core/src/extraction.cpp`). Nosiwoda nie staje (spacerujący po drogach), więc nie ma klipu pracy. `people.json` podaje `work_at`, `work`, `work_frames`; gdext `get_walkers` podaje kafel celu (`work_x`, `work_y`) przy wydobyciu. Gra (`boot.gd person_second`): faza `AtTarget` (5) i 0,3 s bez ruchu daje pracę (`work_second`), postać obrócona do skały lub drzewa (`work_heading`); w innej fazie stojący gra postój.
 
 ## 8. Znane błędy
 
@@ -163,6 +163,7 @@ Zasady:
 | 15 | Kije, laski i włócznia strażnika kołyszą się do ok. 45° | kij w dłoni, która macha w klipie chodu | chwyt `staff_r` dla kijów (rozdz. 6 pkt 6) |
 | 16 | Postój jak do walki: ciało bokiem, szeroki rozkrok, przysiad z tarczą | postoje z paczek Action i Sword (S-015) to postawy bojowe | `mx_fem/idle` i `holding idle`, wybrane pomiarem 11 postojów (stopy, skręt tułowia, ruch bioder) i okiem (rozdz. 7 pkt 5) |
 | 17 | Kij i włócznia ukośnie w postoju | chwyt ustawia kierunek kości, obrót dłoni wokół osi i pochylenie tułowia biorą się z klipu | w postoju pełny obrót kości ręki z chodu: względem klatki piersiowej, dla kijów względem świata |
+| 18 | Kilof górnika kończy cios poziomo na wysokości pasa | trzonek leży ok. 50° nad kierunkiem dłoni, klucz ciosu ustawiał dłoń jak trzonek | dłoń w ciosie prawie pionowo w dół (`_PICK`); poziomy cios został drwalowi (`_CHOP`, ostrze w pniu) |
 
 ## 9. Lista odbioru
 
@@ -178,7 +179,7 @@ Każda postać, punkt po punkcie, wynik w raporcie:
 8. Budżet: z bliska do 6 000 trójkątów, z daleka do 2 000; eksport przerywa budowę przy przekroczeniu (`bo_person.BUDGET`). Przykłady: atleta 3 691 i 1 371, poborca 5 199 i 1 996, hoplita 5 571 z bliska.
 9. Widok z daleka (`_lod1`) z tymi samymi warstwami, mniej ścian; `check_lod_fit.py`: 0 naruszeń.
 10. Materiały według rzeczy, `@makes` dla domen, spis materiałów `check_models.py . --write-materials`.
-11. Pętla: krok i cykl w `people.json` równe wydrukowi eksportu (`test_ui.gd`: sekunda pętli z drogi, długość pętli równa cyklowi × 24); w przeglądarce w trybie „Po polach” stopy stoją na polach bez ślizgania.
+11. Pętla: krok i cykl w `people.json` równe wydrukowi eksportu; postój i praca (jeśli rola ją ma) w swoich klatkach (`test_ui.gd`); praca w przeglądarce w trybie „Praca” bez rekwizytu w ciele w kluczach zamachu (`test_ui.gd`: sekunda pętli z drogi, długość pętli równa cyklowi × 24); w przeglądarce w trybie „Po polach” stopy stoją na polach bez ślizgania.
 12. Źródła w rejestrze pochodzenia (`provenance.json`: `note`, `animation`), surowe pliki poza repo.
 13. `test_ui.gd` i `test_shaders.gd` przechodzą.
 14. Rola w rozdz. 4 ze stanem „gotowa”; karty zgodne z generatorem (`check_people.py`: skrót kart, każda karta ma model).
@@ -191,11 +192,13 @@ Od 2026-12-11 wszystkie postacie pochodzą z kart generatora (rozdz. 12): 49 ró
 - 2026-12-11: przejście na Quaternius ze skórowaniem, ciało w całości z ubraniem warstwami (błąd 2); ogrodnik („Zrób rolnika”) pokazał błędy 9 i 10.
 - 2026-12-11: właściciel „rób resztę, proponuję, aby postacie te tworzył deterministyczny generator, z ich historią, wyglądem, płcią, wiekiem i statusem społecznym”. Generator kart, ciało kobiety, budowa z karty (`bo_person.py`), 98 osób; błędy 11-15. Modele `walker_water_bearer` i `walker_grower` zastąpione przez osoby z kart.
 
+- 2026-12-11: właściciel „Tak” na klip pracy przy celu. Zamachy górnika, drwala i kamieniarza (rozdz. 7 pkt 6, błąd 18); nosiwoda bez pracy, bo symulacja go nie zatrzymuje.
+
 Przegląd 98 osób na arkuszach z boku i z przodu (2026-12-11, okiem): dzbany, kosze, kapelusze, peplos z chustą, himation, hoplici z włócznią, tarczą, grzebieniem i nagolennikami, kilof i topór na barku, amfora, koło, sfera armilarna, łuk i kołczan, wieńce, pochylony chory. Poprawiony po przeglądzie: kij w machającej dłoni (błąd 15).
 
 ## 11. Przeglądarka postaci
 
-Osobna strona dla postaci, obok katalogu budynków (`tools/catalog`). Pokazuje każdą gotową postać: z bliska i z daleka, chód w miejscu albo po polach, postój (siatka przesuwa się o krok na cykl), kamerę z boku, z przodu i jak w grze, barwy albo kości, oraz spis postaci do zrobienia z rozdz. 4.
+Osobna strona dla postaci, obok katalogu budynków (`tools/catalog`). Pokazuje każdą gotową postać: z bliska i z daleka, chód w miejscu albo po polach, postój, pracę przy celu (górnik, drwal, kamieniarz; siatka przesuwa się o krok na cykl), kamerę z boku, z przodu i jak w grze, barwy albo kości, oraz spis postaci do zrobienia z rozdz. 4.
 
 ```
 python3 tools/people/build_viewer.py . <wyjście>/postacie.html <wyjście>

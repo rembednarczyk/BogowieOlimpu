@@ -43,6 +43,61 @@ IDLE_CLIPS = {("walk", "m"): "mx_fem/idle.fbx", ("walk", "f"): "mx_fem/idle.fbx"
 # Chosen 2026-12-11 from the packs' 11 idles by their motion and a look: only the Female Locomotion idle (feet
 # 0.21 m apart, the chest turning 3 degrees) and the Farm holding idle stand calmly; the Action and Sword packs'
 # idles are fighting stances (the body side on, knees bent, feet 0.5-0.9 m apart). The female idle suits a man too.
+WORK_STEP = 1  # the work's frames every 1/24 s: a stroke at full speed (boot.gd work_second)
+
+
+def _swing(keys):
+    """A stroke from keys (u, bend in degrees, {bone: direction}), u from 0 to 1, the last key the first again: the
+    bend and each arm bone eased (smoothstep) from key to key (bo_people.Clip swing)."""
+    def at(u):
+        for (u0, b0, d0), (u1, b1, d1) in zip(keys, keys[1:]):
+            if u0 <= u <= u1:
+                w = (u - u0) / (u1 - u0)
+                w = w * w * (3.0 - 2.0 * w)
+                dirs = {n: tuple((Vector(d0[n]).normalized().lerp(Vector(d1[n]).normalized(), w)).normalized())
+                        for n in d0}
+                return math.radians(b0 + (b1 - b0) * w), dirs
+        return math.radians(keys[0][1]), dict(keys[0][2])
+    return at
+
+
+# Our own strokes (no Mixamo clip swings a pick or an axe: the sword packs' slashes turn the chest 120-250 degrees
+# and step, measured 2026-12-11): the arms in the chest's rest axes (-y the front, +x the left, +z up) as HOLDS.
+# The tool rides on the right hand, its shaft about 50 degrees above the hand's direction (the shoulder carry it is
+# built in): the hand back over the shoulder raises it, forward strikes. Keys: low, lift, top (leaning back),
+# strike, low. The chop ends with the shaft level (an axe in a trunk at the waist), the pick's with the head on the
+# ground a stride ahead.
+_TOP = {"RightArm": (-0.25, -0.25, 0.93), "RightForeArm": (-0.05, 0.5, 0.86), "RightHand": (0.0, 0.85, 0.52),
+        "LeftArm": (0.1, -0.45, 0.89), "LeftForeArm": (-0.45, 0.25, 0.86), "LeftHand": (-0.35, 0.6, 0.72)}
+_CHOP = {"RightArm": (-0.12, -0.8, -0.58), "RightForeArm": (0.0, -0.75, -0.66), "RightHand": (0.05, -0.62, -0.78),
+         "LeftArm": (0.02, -0.82, -0.57), "LeftForeArm": (-0.45, -0.65, -0.6), "LeftHand": (-0.5, -0.5, -0.7)}
+_PICK = {"RightArm": (-0.1, -0.7, -0.7), "RightForeArm": (0.0, -0.55, -0.83), "RightHand": (0.05, -0.2, -0.98),
+         "LeftArm": (0.02, -0.72, -0.69), "LeftForeArm": (-0.45, -0.5, -0.74), "LeftHand": (-0.45, -0.25, -0.86)}
+
+
+def _lift(low):
+    return {n: tuple((Vector(low[n]).normalized() + Vector(_TOP[n]).normalized() * 1.4 + Vector((0.0, -0.6, 0.3)))
+                     .normalized()) for n in low}
+
+
+_HAMMER_LOW = {"RightArm": (-0.2, -0.75, -0.62), "RightForeArm": (0.2, -0.85, -0.5), "RightHand": (0.25, -0.8, -0.55),
+               "LeftArm": (0.15, -0.75, -0.65), "LeftForeArm": (-0.15, -0.6, -0.78), "LeftHand": (-0.1, -0.2, -0.97)}
+_HAMMER_UP = dict(_HAMMER_LOW, RightArm=(-0.35, -0.55, -0.2), RightForeArm=(0.1, -0.3, 0.95),
+                  RightHand=(0.05, 0.1, 0.99))
+SWINGS = {
+    # an axe in both hands, over the right shoulder and into a trunk at the waist
+    "chop": _swing([(0.0, 22.0, _CHOP), (0.3, 6.0, _lift(_CHOP)), (0.55, -6.0, _TOP), (0.7, 26.0, _CHOP),
+                    (1.0, 22.0, _CHOP)]),
+    # a pick in both hands, over the right shoulder and down into the ground
+    "pick": _swing([(0.0, 32.0, _PICK), (0.3, 8.0, _lift(_PICK)), (0.55, -6.0, _TOP), (0.7, 38.0, _PICK),
+                    (1.0, 32.0, _PICK)]),
+    # a hammer on a chisel: bent over the stone, the left hand holding the chisel down in front, the right striking
+    "hammer": _swing([(0.0, 38.0, _HAMMER_LOW), (0.45, 34.0, _HAMMER_UP), (0.62, 40.0, _HAMMER_LOW),
+                      (1.0, 38.0, _HAMMER_LOW)]),
+}
+# The work at a target the simulation keeps a walker at (WalkerJob::Extract: core/src/extraction.cpp), by role:
+# the stroke and its seconds. The others have none (the water bearer never stops: a roaming walker).
+WORK = {"miner": ("pick", 1.4), "lumberjack": ("chop", 1.3), "stonecutter": ("hammer", 0.8)}
 IDLE_STEP = 2  # the idle's frames every 2/24 s: a slow motion, half the file (boot.gd idle_second)
 CLIP_NAMES = {"mx_action/idle (5).fbx": "Action Adventure Pack, idle (5)", "mx_fem/idle.fbx": "Female Locomotion Pack, idle",
               "mx_farm/holding idle.fbx": "Farm Pack, holding idle",
@@ -266,14 +321,17 @@ def _frame(o, z, x=(1.0, 0.0, 0.0)):
 _CLIPS = {}
 
 
-def _clip(name, hold, frame, turns_of=None, world=False):
+def _clip(name, hold, frame, turns_of=None, world=False, work=None):
     """A clip, cached; turns_of: another clip whose held bones' turns this one keeps (the idle as the walk), relative
-    to the chest or (world) to the world."""
-    key = (name, repr(sorted((hold or {}).items())), frame, turns_of and id(turns_of), world)
+    to the chest or (world) to the world; work: a WORK entry, its stroke made on this clip (the idle)."""
+    key = (name, repr(sorted((hold or {}).items())), frame, turns_of and id(turns_of), world, work)
     if key not in _CLIPS:
         turns = (turns_of.held_world if world else turns_of.held) if turns_of and turns_of.held else None
-        _CLIPS[key] = P.Clip(P.mixamo_dir() / name, P.WALK_BONES, hold=hold, hold_frame=frame, hold_turns=turns,
-                             turns_in_world=world)
+        if work:
+            _CLIPS[key] = P.Clip(P.mixamo_dir() / name, P.WALK_BONES, swing=SWINGS[work[0]], swing_seconds=work[1])
+        else:
+            _CLIPS[key] = P.Clip(P.mixamo_dir() / name, P.WALK_BONES, hold=hold, hold_frame=frame, hold_turns=turns,
+                                 turns_in_world=world)
     return _CLIPS[key]
 
 
@@ -765,7 +823,7 @@ def prop(pp):
             else:
                 _blob(b, (0.0, 0.0, (tail - 0.06) * s / A.M), (0, 0, 1), 0.14 * fig.s, 0.14 * fig.s, 0.12 * fig.s,
                       pp.card["colours"][1], rings=6, segs=8)
-        pp.piece("spine_03", f, build)
+        pp.piece("hand_r" if pp.card["role"] in WORK else "spine_03", f, build)  # the hand swings it at work
     elif name == "shoulder_amphora":
         g, _ = _hang_grip(pp, "r")
         sh = pp.posed("upperarm_r", j["upperarm_r"][0])
@@ -877,27 +935,41 @@ def build(b, card):
     fig.clip = _clip(pp.idle_file, pp.hold, pp.hold_frame, turns_of=walk_clip,  # the held arm as in the walk
                      world=PROP_HOLD.get(card["prop"]) == "staff_r")  # a staff upright
     idle_seconds, idle_pose, _ = P._ubc_pose(fig, pp.joints, bend=card["bend"])
+    work = WORK.get(card["role"])
+    if work:  # the stroke at the target, made on the idle (its legs), the tool in the hands
+        fig.clip = _clip(pp.idle_file, None, "Spine2", work=work)
+        work_seconds, work_pose, _ = P._ubc_pose(fig, pp.joints, bend=card["bend"])
+        fig.clip = walk_clip
+        r = int(round(work_seconds * LOOP_FPS / WORK_STEP))  # the whole clip: the idle's legs come round too
     fig.clip = walk_clip
     n = int(round(seconds * LOOP_FPS))
     m = int(round(idle_seconds * LOOP_FPS / IDLE_STEP))
 
-    def both(t):
+    def parts(t):
         f = int(round(t * LOOP_FPS))
         if f < n:
             return pose(f / LOOP_FPS)
         if f == n:
             return pose(0.0)
-        return idle_pose(((f - n - 1) % m) * IDLE_STEP / LOOP_FPS)
+        if f <= n + m + 1:
+            return idle_pose(((f - n - 1) % m) * IDLE_STEP / LOOP_FPS)
+        return work_pose(((f - n - m - 2) % r) * WORK_STEP / LOOP_FPS)  # the work, its first frame again last
 
-    b.loop_anim = ((n + m + 2) / LOOP_FPS, both)
+    total = n + m + 2 + (r + 1 if work else 0)
+    b.loop_anim = (total / LOOP_FPS, parts)
     b.walk_frames, b.idle_at, b.idle, b.idle_frames = n, (n + 1) / LOOP_FPS, m * IDLE_STEP / LOOP_FPS, m
+    if work:
+        b.work_at, b.work, b.work_frames = (n + m + 2) / LOOP_FPS, r * WORK_STEP / LOOP_FPS, r
     b.loop_allow = (card["model"][len("walker_"):],)
     b.animation = ("Mixamo, %s (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało "
                    "Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci "
-                   "(bo_people_gen.py); postój: %s" % (CLIP_NAMES[pp.clip_file], CLIP_NAMES[pp.idle_file]))
+                   "(bo_people_gen.py); postój: %s%s" % (CLIP_NAMES[pp.clip_file], CLIP_NAMES[pp.idle_file],
+                                                       "; praca: własny zamach (bo_person.SWINGS %s) na nogach postoju"
+                                                       % work[0] if work else ""))
     b.stride = fig.clip.stride * k * fig.s * A.M
     b.cycle = seconds
-    print("WALKER", b.name, "cycle %.3f s, stride %.3f tiles, idle %.3f s" % (seconds, b.stride, b.idle))
+    print("WALKER", b.name, "cycle %.3f s, stride %.3f tiles, idle %.3f s%s" % (
+        seconds, b.stride, b.idle, ", work %.3f s" % b.work if work else ""))
 
 
 def note(card):

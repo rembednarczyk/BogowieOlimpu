@@ -103,7 +103,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
         <h3>Ruch</h3>
         <button class="play" id="play">Zatrzymaj</button>
         <div class="seg" role="group" aria-label="Tryb">
-          <button data-mode="walk" aria-pressed="true">Po polach</button><button data-mode="spot">W miejscu</button><button data-mode="idle">Postój</button>
+          <button data-mode="walk" aria-pressed="true">Po polach</button><button data-mode="spot">W miejscu</button><button data-mode="idle">Postój</button><button data-mode="work">Praca</button>
         </div>
         <div class="ctl"><label for="t">Chwila kroku</label><output id="tOut"></output><input type="range" id="t" min="0" max="1" step="0.001" value="0"></div>
         <div class="ctl"><label for="speed">Tempo</label><output id="speedOut">1×</output><input type="range" id="speed" min="0.1" max="1.5" step="0.05" value="1"></div>
@@ -234,8 +234,9 @@ async function loopTexture(f) {
   return { tex, fr, ch, fps };
 }
 
-// Seconds of the part shown: the walk's frames, or the idle (standing) part.
-const period = f => state.mode === "idle" && f.idle > 0 ? f.idle : f.walk_frames / 24;
+// Seconds of the part shown: the walk's frames, the idle (standing) part or the work at a target.
+const period = f => state.mode === "idle" && f.idle > 0 ? f.idle : state.mode === "work" && f.work > 0 ? f.work
+  : f.walk_frames / 24;
 const state = { fig: 0, lod: "near", paint: "color", mode: "walk", cam: "side", playing: true, t: 0, speed: 1 };
 let current = null;
 
@@ -266,7 +267,7 @@ async function show() {
   const facts = [
     ["Trójkąty z bliska", num(f.tris, 0)], ["Trójkąty z daleka", num(f.tris_far, 0)], ["Kości (grupy pętli)", f.groups],
     ["Cykl chodu", num(f.cycle, 3) + " s"], ["Krok na cykl", num(f.stride, 3) + " pola (" + num(f.stride * 2, 2) + " m)"],
-    ["Prędkość marszu", num(f.stride * 2 / f.cycle, 2) + " m/s"], ["Postój", f.idle > 0 ? num(f.idle, 2) + " s" : "brak"], ["Klatki pętli", f.frames + " przy " + f.fps + " kl./s"]];
+    ["Prędkość marszu", num(f.stride * 2 / f.cycle, 2) + " m/s"], ["Postój", f.idle > 0 ? num(f.idle, 2) + " s" : "brak"], ["Praca przy celu", f.work > 0 ? num(f.work, 2) + " s" : "brak"], ["Klatki pętli", f.frames + " przy " + f.fps + " kl./s"]];
   $("facts").innerHTML = facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
   $("anim").textContent = f.animation;
   $("t").max = period(f);
@@ -296,8 +297,9 @@ function frame(now) {
     const { f, L } = current;
     const T = period(f);
     if (state.playing) state.t = (state.t + dt * state.speed) % T;
-    // the loop holds the walk's frames, then the idle's (bo_person.build): each part plays inside its own frames
-    uni.uF.value = state.mode === "idle" ? f.idle_at * L.fps + (state.t / f.idle) * f.idle_frames
+    // the loop holds the walk's frames, then the idle's, then the work's (bo_person.build): each part plays inside its own frames
+    uni.uF.value = state.mode === "idle" && f.idle > 0 ? f.idle_at * L.fps + (state.t / f.idle) * f.idle_frames
+      : state.mode === "work" && f.work > 0 ? f.work_at * L.fps + (state.t / f.work) * f.work_frames
       : (state.t / T) * f.walk_frames;
     gUni.uOff.value = state.mode === "walk" ? (state.t / T) * f.stride : 0;
     $("t").max = T;

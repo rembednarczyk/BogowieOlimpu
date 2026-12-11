@@ -1970,6 +1970,9 @@
    "idle_at": 1.083333,
    "idle": 8.333333,
    "idle_frames": 100,
+   "work_at": 5.291667,
+   "work": 8.333333,
+   "work_frames": 200,
    "card": {
     "role": "stonecutter",
     "k": 0,
@@ -2009,6 +2012,9 @@
    "idle_at": 1.083333,
    "idle": 8.333333,
    "idle_frames": 100,
+   "work_at": 5.291667,
+   "work": 8.333333,
+   "work_frames": 200,
    "card": {
     "role": "stonecutter",
     "k": 1,
@@ -2050,6 +2056,9 @@
    "idle_at": 1.083333,
    "idle": 8.333333,
    "idle_frames": 100,
+   "work_at": 5.291667,
+   "work": 8.333333,
+   "work_frames": 200,
    "card": {
     "role": "miner",
     "k": 0,
@@ -2088,6 +2097,9 @@
    "idle_at": 1.083333,
    "idle": 8.333333,
    "idle_frames": 100,
+   "work_at": 5.291667,
+   "work": 8.333333,
+   "work_frames": 200,
    "card": {
     "role": "miner",
     "k": 1,
@@ -2128,6 +2140,9 @@
    "idle_at": 1.083333,
    "idle": 8.333333,
    "idle_frames": 100,
+   "work_at": 5.291667,
+   "work": 8.333333,
+   "work_frames": 200,
    "card": {
     "role": "lumberjack",
     "k": 0,
@@ -2166,6 +2181,9 @@
    "idle_at": 1.083333,
    "idle": 8.333333,
    "idle_frames": 100,
+   "work_at": 5.291667,
+   "work": 8.333333,
+   "work_frames": 200,
    "card": {
     "role": "lumberjack",
     "k": 1,

@@ -1280,6 +1280,10 @@ Array BoSimulation::get_walkers() const {
         d["phase"] = static_cast<int64_t>(w.phase);
         d["progress"] = static_cast<double>(w.step_accum_raw) / kStepsPerTileRaw;
         d["home"] = static_cast<int64_t>(w.home);  // a ship's wharf: her Atlantean Fire (boot.gd, presentation only)
+        if (w.job == bo::core::WalkerJob::Extract) {  // the rock or tree worked: a person faces it (boot.gd)
+            d["work_x"] = static_cast<int64_t>(w.resource.x);
+            d["work_y"] = static_cast<int64_t>(w.resource.y);
+        }
         out.push_back(d);
     }
     return out;

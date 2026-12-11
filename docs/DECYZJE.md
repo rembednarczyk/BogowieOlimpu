@@ -910,6 +910,12 @@ Właściciel: „Robimy przegląd sanktuariów. Zdecydowanie mają się wyróżn
 - Powód: polecenie właściciela z 2026-12-10 („Dodaj wszystkie modele do dem i zbuduj apk”). Koszt pomników (ok. 2800 marmuru) przekracza zapas każdego z istniejących dem.
 - Bez modelu w żadnym demie zostają typy rysowane inaczej: `road`, `clear_land`, `bridge`, `sanctuary`, `abandoned_residence`, `ruins`.
 
+### 2026-12-11: Praca spacerujących przy celu
+- Decyzja: górnik, drwal i kamieniarz stojący przy skale lub drzewie (faza `AtTarget`, `WalkerJob::Extract`) grają zamach narzędziem, obróceni do celu. Zamach jest nasz (kierunki kości w kluczach, `bo_person.SWINGS`) na nogach klipu postoju, bo paczki Mixamo nie mają pracy kilofem ani siekierą. Trzecia część pętli osoby. Symulacja bez zmian; gdext podaje kafel celu do obrotu (tylko prezentacja).
+- Powód: właściciel „Tak” na propozycję klipu pracy przy celu (przykład z propozycji: czerpanie wody przez nosiwodę).
+- Odstępstwo od przykładu: nosiwoda nie dostał pracy, bo symulacja nigdy go nie zatrzymuje (spacerujący po drogach). Praca przy studni wymagałaby zmiany symulacji.
+- Skutek: `bo_people.Clip(swing=...)`, `bo_person.WORK`, `SWINGS`, `WORK_STEP`; kilof i siekiera na dłoni; `people.json` z `work_at`, `work`, `work_frames`; `get_walkers` z `work_x`, `work_y`; `boot.gd work_second`, `work_heading`, `PHASE_AT_TARGET`; przeglądarka z trybem „Praca”; STYL-POSTACI rozdz. 7 pkt 6, błąd 18.
+
 ### 2026-12-11: Postój spacerujących
 - Decyzja: stojący spacerujący (0,3 s bez ruchu, także w pauzie) gra klip postoju zamiast zastygać w pół kroku. Postój to druga część pętli osoby (po chodzie), klatki co 2/24 s; klipy `mx_fem/idle` i `mx_farm/holding idle` (S-015), ręka z rekwizytem ustawiona jak w chodzie. Symulacja bez zmian.
 - Powód: właściciel „Tak” na propozycję klipu postoju po zrobieniu 98 osób.
