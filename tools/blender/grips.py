@@ -24,7 +24,7 @@ import bo_person as PS  # noqa: E402
 # down, the run fails above it.
 LIMITS = {"gap": 0.010, "depth": 0.015, "fist": 0.015}
 WRAP_MIN = 200.0
-BASE = {"gap": 0, "depth": 3, "fist": 0, "wrap": 5}
+BASE = {"gap": 0, "depth": 1, "fist": 0, "wrap": 0}
 
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 rows = []
@@ -39,6 +39,9 @@ for card in PG.cards():
             import bo_grips as G
             G.shot(b, rec, os.path.join(os.environ["BO_GRIPS_SHOTS"], "%s_%d" % (card["model"], rec["piece"])),
                    dist=float(os.environ.get("BO_GRIPS_DIST", "0.5")))
+free = [(r["model"], r["prop"], r["side"]) for r in rows if r.get("task") == "free"]
+for m, prop, side in free:  # a hand holding a piece has a task for it (bo_person.HANDS, STYL-POSTACI ch. 6 point 10)
+    print("GRIPS FAIL %s: the %s hand holds %s with no task in bo_person.HANDS" % (m, side, prop))
 count = {k: sum(r[k][0] > v for r in rows) for k, v in LIMITS.items()}
 count["wrap"] = sum(r["wrap"][0] is not None and r["wrap"][0] < WRAP_MIN for r in rows)
 print("GRIPS %d held pieces; gap > 10 mm: %d; depth > 15 mm: %d; fist > 15 mm: %d; wrap < %.0f deg: %d" % (
@@ -46,6 +49,8 @@ print("GRIPS %d held pieces; gap > 10 mm: %d; depth > 15 mm: %d; fist > 15 mm: %
 if os.environ.get("BO_GRIPS_JSON"):
     with open(os.environ["BO_GRIPS_JSON"], "w") as fh:
         json.dump(rows, fh, indent=1)
+if free:
+    sys.exit(1)
 if not args:  # the whole set: the ratchet
     worse = {k: (count[k], BASE[k]) for k in BASE if count[k] > BASE[k]}
     if worse:

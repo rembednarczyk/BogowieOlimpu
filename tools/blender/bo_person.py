@@ -25,6 +25,7 @@ import random
 from mathutils import Matrix, Vector
 
 import bo_asset as A
+import bo_hands as H
 import bo_people as P
 import bo_people_gen as G
 
@@ -121,28 +122,44 @@ HOLDS = {
     "staff_r": {"RightArm": (-0.1, -0.05, -0.99), "RightForeArm": (-0.05, -0.85, -0.5),
                 "RightHand": (-0.05, -0.8, -0.6)},  # the hand still in front of the hip: a pole stays upright
 }
-# The hands closed in a fist round what they hold by a handle, a pole, a strap or a rim (bo_people.CURLS; STYLE-
-# POSTACI ch. 6 point 9), by prop: the sides. The other hands rest a little bent; an open hand under a bowl, on a
-# jar or flat on a tablet stays so.
-FIST = {"pickaxe": "r", "axe": "r", "bundle": "r", "staff": "r", "staff_bag": "r", "rod": "r", "stick": "r",
-        "crook": "r", "spear_torch": "lr", "javelin": "r", "spear_shield": "lr", "spear_small_shield": "lr",
-        "shield_spears": "lr", "club": "r", "club_wicker": "lr", "hammer_chisel": "lr", "toolbox": "r", "wheel": "r",
-        "armillary": "r", "olive_basket": "r", "orange_basket": "r", "urchin_basket": "r", "ore_basket": "r",
-        "bread_basket": "r", "net_basket": "lr", "bridle": "r", "oil_amphora": "r", "wine_jug": "r",
-        "shoulder_amphora": "r", "bow_quiver": "l", "wool_bale": "r", "mask": "r", "scroll": "l", "scrolls": "l"}
-OPEN = {"hydria": "l", "phiale": "l", "tablet": "l", "tablets": "l", "discus": "r", "hip_basket": "l"}
+# What each hand does with the prop (bo_hands.TASKS, STYL-POSTACI ch. 6 point 10): the task picks the grasp, the
+# grasp the fingers and where the thing sits in the hand. wield: a handle in the fist (power grip); carry: a weight
+# hanging from the bent fingers (hook grip); steady: the hand lying on a thing carried otherwise, the fingers bent
+# to its curvature (radius, m); present: the open hand under it; a hand not named is free (relaxed). A prop whose
+# piece rides on a hand must name that hand (grips.py checks it).
+W, C = ("wield",), ("carry",)
+HANDS = {
+    "pickaxe": {"r": W}, "axe": {"r": W}, "bundle": {"r": W}, "staff": {"r": W}, "staff_bag": {"r": W},
+    "rod": {"r": W}, "stick": {"r": W}, "crook": {"r": W}, "spear_torch": {"l": W, "r": W}, "javelin": {"r": W},
+    "spear_shield": {"l": W, "r": W}, "spear_small_shield": {"l": W, "r": W}, "club": {"r": W},
+    "club_wicker": {"l": W, "r": W}, "hammer_chisel": {"l": W, "r": W}, "wheel": {"r": W}, "armillary": {"r": W},
+    "shoulder_amphora": {"r": W}, "bow_quiver": {"l": W}, "scroll": {"l": W},
+    "shield_spears": {"l": C, "r": W}, "toolbox": {"r": C}, "olive_basket": {"r": C}, "orange_basket": {"r": C},
+    "urchin_basket": {"r": C}, "ore_basket": {"r": C}, "bread_basket": {"r": C}, "net_basket": {"l": C, "r": C},
+    "bridle": {"r": C}, "oil_amphora": {"r": C}, "wine_jug": {"r": C}, "wool_bale": {"r": C}, "mask": {"r": C},
+    "scrolls": {"l": C}, "gear": {"r": C},
+    "hydria": {"l": ("steady", 0.155)},  # on the jar's belly, its widest round (bo_people.hydria r 0.155 m)
+    "hip_basket": {"l": ("steady", 0.15)}, "discus": {"r": ("steady", 0.11)},
+    "phiale": {"l": ("present",)}, "tablet": {"l": ("present",)}, "tablets": {"l": ("present",)},
+}
 
 
 def hands_of(card):
-    """The left and right hand's bo_people.CURLS for a card's prop."""
-    prop = card["prop"] or ""
-    return tuple("fist" if sd in FIST.get(prop, "") else "open" if sd in OPEN.get(prop, "") else "relaxed"
-                 for sd in "lr")
+    """The left and right hand's task for a card's prop: (task,) or (task, radius)."""
+    h = HANDS.get(card["prop"] or "", {})
+    return tuple(h.get(sd, ("free",)) for sd in "lr")
 
 
-# The water bearer's left hand from where it is on average in the walk to on the jar (body metres in the head's
-# rest frame, +x her left, -y forward; P._ubc_pose reach), set by bo_grips (STYL-POSTACI ch. 6 pkt 9).
-JAR_REACH = (-0.058, 0.0, 0.0)
+def grasps_of(card):
+    """The left and right hand's (fingers, thumb) bends (bo_hands.grasp), for the body's load."""
+    return tuple(H.grasp(*task)[1:] for task in hands_of(card))
+
+
+# A steadying hand on a thing that another bone carries (bo_hands "steady"): the side, the bone and how far the
+# hand moves from where it is on average in the walk to lie on it (body metres in the bone's rest frame, +x the
+# left, -y forward; P._ubc_pose reach), set by bo_grips (STYL-POSTACI ch. 6 points 9 and 10). The water bearer's
+# hand lies on the jar's belly in front of its lifting handle.
+STEADY_ON = {"hydria": ("l", "Head", (-0.05, -0.03, 0.0)), "hip_basket": ("l", "pelvis", (0.0, 0.0, 0.0))}
 
 # The prop's hold (HOLDS key, or "jar": the water bearer's, in the head's frame) and the clip it needs.
 PROP_HOLD = {"hydria": "jar", "shoulder_amphora": "shoulder_r", "pickaxe": "shoulder_r", "axe": "shoulder_r",
@@ -188,7 +205,8 @@ class Person:
         self.fig.s = card["height"] / self.top
         self.s = self.fig.s * A.M
         self.joints, self.verts, self.normals, self.tris, self.skin = P._ubc_load(
-            0.22 if b.detail else 0.06, self.sex, hands_of(card))
+            0.22 if b.detail else 0.06, self.sex, grasps_of(card))
+        self.hands = dict(zip("lr", hands_of(card)))
         self.hz = self.joints["Head"][0].z
         self.dz = HEAD_DZ[self.sex]
         self.cy = CENTRE_Y[self.sex]
@@ -306,13 +324,14 @@ class Person:
         return self.mean(bone) @ self.bm(r)
 
     def grip(self, side):
-        """The middle of the hand's grip, a rest point (body metres): along the forearm past the wrist, under the palm
-        where the fist closes round a handle of 16 mm radius (bo_people.CURLS: the palm's skin 21 mm under the hand's
-        joint at the rest pose, measured 2026-12-11)."""
+        """The middle of what the hand holds, a rest point (body metres): along the forearm past the wrist and under
+        the hand as its task's grasp has it (bo_hands.middle): in the fist under the palm (a handle of 16 mm radius,
+        the palm's skin 21 mm under the hand's joint) or in the hook of the fingers past the knuckles."""
         hand = self.joints["hand_" + side][0]
         arm = self.joints["lowerarm_" + side][0]
         hs = 1.0 if self.sex == "m" else 0.92
-        return hand + (hand - arm).normalized() * 0.094 * hs + Vector((0.0, -0.02, -0.037)) * hs
+        along, down = H.middle(self.hands[side][0])
+        return hand + (hand - arm).normalized() * along * hs + Vector((0.0, -0.02, -down)) * hs
 
     def piece(self, bone, frame, build, mean=True):
         """Builds `build()` round the bm origin (its axis +z), puts it at `frame` (bm), rides on `bone`: built
@@ -511,7 +530,7 @@ def _hang_grip(pp, side):
 
 def _hole(pp, side):
     """The axis of the fist's hole through the grip (bm, the posed mean): the fingers curl round body y at the rest
-    pose (bo_people.CURLS), so a handle held in the fist runs along this."""
+    pose (bo_hands), so a handle held in the fist or the hook runs along this."""
     h, g = "hand_" + side, pp.grip(side)
     return (pp.posed(h, g + Vector((0.0, 0.05, 0.0))) - pp.posed(h, g)).normalized()
 
@@ -884,7 +903,7 @@ def prop(pp):
         n = a.cross(Vector((0.0, 0.0, 1.0)))
         if n.length < 1e-3:
             n = Vector((0.0, 1.0, 0.0))
-        pp.piece("hand_r", _frame(g + a * 0.055 * s, n, a), lambda: b.lathe(
+        pp.piece("hand_r", _frame(g + a * 0.055 * s + n * 0.004 * s, n, a), lambda: b.lathe(
             0.0, 0.0, -0.022 * s, [(0.0, 0.0), (0.08 * s, 0.006 * s), (0.11 * s, 0.022 * s), (0.08 * s, 0.038 * s),
                                    (0.0, 0.044 * s)], "bronze", sides=16 if d else 6))
     elif name in ("pickaxe", "axe", "bundle"):  # over the right shoulder, the hand at its front
@@ -1009,9 +1028,10 @@ def build(b, card):
     headwear(pp)
     seconds, pose, k = P._ubc_pose(fig, pp.joints, bend=card["bend"])
     reach = None
-    if pp.hold_frame == "Head":  # the hand on the jar: kept where it is on average in the walk, moved by JAR_REACH
-        at, turn = P.reach_ref(pose, seconds, "l")
-        reach = ("l", at + Vector(JAR_REACH), turn)
+    if card["prop"] in STEADY_ON:  # the steadying hand stays on the thing: where it is on average in the walk, moved
+        side, bone, off = STEADY_ON[card["prop"]]
+        at, turn = P.reach_ref(pose, seconds, side, bone)
+        reach = (side, bone, at + Vector(off), turn)
         seconds, pose, k = P._ubc_pose(fig, pp.joints, bend=card["bend"], reach=reach)
     pp.pose, pp.seconds = pose, seconds
     first_face = len(b.bm.faces)
@@ -1071,10 +1091,12 @@ def build(b, card):
     b.loop_allow = (card["model"][len("walker_"):],)
     if b.detail and held:  # the grip over the loop (STYL-POSTACI ch. 6), printed and kept for grips.py
         import bo_grips as G
-        hands = hands_of(card)
+        grasp = {sd: H.TASKS[task[0]] for sd, task in pp.hands.items()}
         b.grips = G.measure(pp, fig.hand_rest, [(g, pts, polys) for g, (pts, polys, _) in sorted(held.items())],
-                            fists="".join(sd for sd, h in zip("lr", hands) if h == "fist"),
-                            rests="".join(sd for sd, h in zip("lr", hands) if h == "open"))
+                            fists="".join(sd for sd in "lr" if grasp[sd] in H.CLOSED),
+                            rests="".join(sd for sd in "lr" if grasp[sd] in ("support", "palm")))
+        for rec in b.grips:  # a hand holding a piece has a task for it (STYL-POSTACI ch. 6 point 10)
+            rec["task"] = pp.hands[rec["side"]][0]
         b.grip_person = pp  # for grips.py's close-ups (bo_grips.shot)
         b.grip_faces = [f for f in b.bm.faces[first_face:]]
         for rec in b.grips:

@@ -137,3 +137,7 @@ Potrzebne do zamknięcia pozostałych luk P0 (`docs/gameplay/99-luki.md`: L-001,
 ### S-017: Modele „Handpaint Tex ... Ancient Greek” z Sketchfab (od właściciela, 2026-12-10)
 - Typ: glTF, autor EMHUYPINK, licencja CC BY 4.0 (zapis w pliku): kowal 21 tys. trójkątów, uczony 35 tys., po kilka tekstur 1024², bez szkieletu. Pozostałe GLB z tego folderu (hoplita, hoplici spartańscy, Polibiusz, Dyskobol, ceramika, popiersie Meduzy) mają ponad 10 MB i nie zostały pobrane ani sprawdzone.
 - Użycie: tylko wzór stroju i proporcji; R-017 nie dopuszcza CC BY w repo. Wnioski słowami, plików nie ma w repo ani w grze.
+
+### S-018: Anatomia chwytu dłoni (wiedza ogólna, literatura, 2026-12-11)
+- Typ: literatura naukowa, cytowana z wiedzy ogólnej, bez pobierania: J. R. Napier, „The prehensile movements of the human hand”, J. Bone Joint Surg. 38-B (1956), podział na chwyt siłowy i precyzyjny według zadania; M. R. Cutkosky, „On grasp choice, grasp models, and the design of hands for manufacturing tasks”, IEEE Trans. Robotics and Automation 5(3) (1989), drzewo chwytów (siłowy cylindryczny, hakowy, płaska dłoń, podparcie); zakresy zgięcia stawów palców (MCP do ok. 90°, PIP do ok. 110°, DIP do ok. 80°) z podręcznikowej anatomii.
+- Użycie: `tools/blender/bo_hands.py` (zadanie dłoni, chwyt, zgięcie palców), STYL-POSTACI rozdz. 6 pkt 10. Liczby kątów i środków chwytu dopasowane sondą do ciała UBC (S-016), nie z literatury.

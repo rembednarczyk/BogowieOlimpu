@@ -103,7 +103,7 @@ def _wrap(tree, faces, hand, c):
 def measure(pp, hands, pieces, fists="lr", rests=""):
     """hands: {side: [rest bm points]}; pieces: [(group, [rest bm points], [polygons])]. Returns one dict per held
     piece: the hand holding it (the nearer over the loop), gap, depth, fist (m) and their worst frames. fists: the
-    sides whose fingers close (bo_people.CURLS), the only ones whose fist and wrap count; rests: the sides that hold
+    sides whose fingers close (bo_hands.CLOSED), the only ones whose fist and wrap count; rests: the sides that hold
     a thing riding another bone (an open hand steadying a jar on the head), the only hands measured against it."""
     b = pp.b
     total, pose = b.loop_anim

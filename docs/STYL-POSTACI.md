@@ -147,6 +147,26 @@ Zasady:
    - Dłoń nosiwody na dzbanie: kierunki ręki w układzie głowy (`JAR_HOLD`) nie trzymały dłoni na dzbanie, bo bark jest na tułowiu, a głowa kiwa się w chodzie i w postoju inaczej (dłoń odchodziła na 67 mm albo wchodziła w dzban na 60 mm). Teraz staw dłoni stoi w stałym miejscu względem głowy (średnie położenie z chodu przesunięte o `JAR_REACH`, 58 mm ku dzbanowi), a ramię i przedramię zginają się do niego dwiema kośćmi z prawa cosinusów, łokieć w płaszczyźnie z klipu (`bo_people._reach`, `reach_ref`). Dłoń płasko na boku dzbana w każdej klatce: `gap` 5 mm, `depth` 8 mm.
    - Wynik (104 mierzone części): `gap` 0, `depth` 3, `fist` 0, `wrap` 5 (baza w `grips.py`). Zostały: dłoń przy koszu u biodra (`depth` 15-16 mm), dysk (`depth` 15 mm), wędzidło u 5 z 6 osób (`wrap` 180°: pasek 9 mm w pięści o otworze 16 mm, na zbliżeniach pięść zamknięta).
    - Zbliżenia do oceny okiem: `BO_GRIPS_SHOTS=<katalog> xvfb-run -a blender -b --factory-startup --python tools/blender/grips.py -- <model> ...` (trzy widoki wokół chwytu w najgorszej chwili, rekwizyt brązowy, reszta szara; `BO_GRIPS_DIST=<m>` odległość kamery, domyślnie 0,5).
+   - Od pkt 10 palce i miejsce rzeczy w dłoni wynikają z zadania dłoni: `CURLS`, `FIST`, `OPEN` i `JAR_REACH` zastąpiły `bo_hands.GRASPS`, `bo_person.HANDS` i `STEADY_ON`.
+10. **Zadanie dłoni, chwyt, palce, miejsce** (2026-12-11, właściciel: „Do generatora modeli dodaj jeszcze prawidłową fizjonomię człowieka - jak poprawnie trzyma przedmioty” i „Zastanów się jak człowiek opiera dłoń i trzyma dzban, po co człowiekowi dłoń”; moduł `tools/blender/bo_hands.py`, źródło S-018):
+   - Dłoń ustawiamy według tego, co ma zrobić z rzeczą. Zadanie wybiera chwyt, chwyt wybiera zgięcie palców i miejsce rzeczy w dłoni. Wygląd rzeczy nie decyduje: ten sam dzban niesiony za ucho wisi w haku palców, ten sam dzban na głowie dłoń tylko podpiera.
+   - Wzorzec: dwa wzorce chwytu dłoni, siłowy i precyzyjny (Napier 1956), i podział chwytów według zadania i przedmiotu (Cutkosky 1989), z nich też chwyt hakowy i płaska dłoń.
+   - Pięć zadań (`bo_hands.TASKS`):
+
+     | Zadanie | Chwyt | Palce (MCP, PIP, DIP; kciuk) | Zasada |
+     |---|---|---|---|
+     | `wield` (narzędzie, broń, kij) | siłowy `power` | 50°, 60°, 40°; kciuk 10°, 25°, 20° | trzonek w poprzek dłoni, cztery palce wokół, kciuk zamyka; otwór r 16 mm, 94 mm za stawem dłoni, 37 mm pod nim; skóra wokół trzonka 296° |
+     | `carry` (ciężar wiszący: kosz, dzban za ucho, bela) | hakowy `hook` | 25°, 100°, 70°; kciuk 0°, 5°, 5° | kabłąk na zgiętych palcach za kłykciami, kciuk poza nim, ręka prosta, ciężar pod barkiem; kabłąk r 8 mm, 133 mm za stawem, 34 mm pod nim; 278° |
+     | `steady` (rzecz niesiona przez inną kość: dzban na głowie, kosz na biodrze, dysk przy nodze) | podparcie `support` | według krzywizny rzeczy | dłoń leży na rzeczy po stronie, w którą by się przechyliła; palce i dłoń wzdłuż powierzchni; dłoń nie bierze ciężaru, pilnuje, żeby nie spadła |
+     | `present` (czara, tabliczki) | otwarta dłoń `palm` | proste | rzecz na dłoni, ciężar na środku dłoni |
+     | `free` | rozluźniona `relaxed` | 15°, 20°, 12° | dłoń lekko zgięta, macha w chodzie |
+
+   - Podparcie: każdy paliczek jest cięciwą okręgu, którego dotyka skóra (promień rzeczy + 8,5 mm od kości do skóry), staw zgina się o połowę łuków dwóch paliczków, które łączy (`bo_hands.conform`); kciuk o połowę mniej, rozłożony obok palców. Dzban nosiwody r 155 mm: palce 6,6°, 11,9°, 10,6°; kosz u biodra r 150 mm: 6,8°, 12,2°, 11,0°; dysk r 110 mm: 9,1°, 16,4°, 14,7°.
+   - Ułożenia dopasowane na walcu przez środek chwytu (2026-12-11): najszerszy łuk skóry wokół walca przy skórze w środku poniżej 1,5 mm. Pięść siłowa dla innych promieni (12 i 20 mm) dała tylko 125° i 90°, więc jest jedna pięść r 16 mm i rzeczy dopasowujemy do niej (rozdz. 6 pkt 9).
+   - Tabela rekwizytów: `bo_person.HANDS` (rekwizyt → strona → zadanie, dla podparcia z promieniem). Dłoń bez wpisu jest wolna. Część rekwizytu na kości dłoni bez zadania tej dłoni: `grips.py` drukuje `GRIPS FAIL` i kończy błędem.
+   - Dłoń podpierająca rzecz na innej kości zostaje na rzeczy w każdej klatce: staw dłoni stoi w stałym miejscu w układzie tej kości (średnie położenie z chodu przesunięte o wpis `bo_person.STEADY_ON`: strona, kość, przesunięcie), ramię i przedramię dochodzą do niego dwiema kośćmi (`bo_people._reach`, rozdz. 6 pkt 9). Dzban nosiwody: `Head`, (-50, -30, 0) mm, dłoń na brzuścu przed uchem do podnoszenia (z przesunięciem -58 mm w bok dłoń wchodziła w ucho na 35 mm). Kosz u biodra: `pelvis`, bez przesunięcia (dłoń w układzie `Spine2` odchodziła od kosza na miednicy na 11 mm i wchodziła w niego na 12 mm).
+   - `fist` i `wrap` mierzymy dla chwytów zamkniętych (`bo_hands.CLOSED`: siłowy i hakowy), `gap` i `depth` dla wszystkich; rzecz na innej kości tylko z dłonią podpierającą lub otwartą.
+   - Wynik (104 mierzone części, 40 rekwizytów): `gap` 0, `depth` 1, `fist` 0, `wrap` 0, najmniejsze objęcie 209° (baza w `grips.py`). Zostało: dysk zawodnika `depth` 13-15 mm na granicy (przesunięty o 4 mm od dłoni).
 
 ## 7. Ruch
 
@@ -190,7 +210,7 @@ Każda postać, punkt po punkcie, wynik w raporcie:
 3. Ubranie warstwami (rozdz. 5), bez skóry przebijającej tkaninę w żadnej z 8 faz kroku.
 4. Spódnice i szaty otwarte u dołu, ruszają się z nogami.
 5. Rola czytelna z kamery gry (zasada 6): zrzut `build_view` z postacią obok domu i fontanny.
-6. Rekwizyt na kości, ręka trzyma go we wszystkich fazach kroku; `grips.py` bez wzrostu ponad bazę (rozdz. 6 pkt 8).
+6. Rekwizyt na kości, ręka trzyma go we wszystkich fazach kroku; `grips.py` bez wzrostu ponad bazę (rozdz. 6 pkt 8). Każda dłoń przy rekwizycie ma zadanie w `bo_person.HANDS` (wield, carry, steady, present), palce według chwytu zadania, rzecz w miejscu chwytu (rozdz. 6 pkt 10); na zbliżeniach `BO_GRIPS_SHOTS` trzonek w pięści, kabłąk w haku palców, dłoń podpierająca płasko na rzeczy.
 7. Podeszwy na ziemi, nic pod ziemią (`check_models.py`: 0 naruszeń).
 8. Budżet: z bliska do 6 000 trójkątów, z daleka do 2 000; eksport przerywa budowę przy przekroczeniu (`bo_person.BUDGET`). Przykłady: atleta 3 691 i 1 371, poborca 5 199 i 1 996, hoplita 5 571 z bliska.
 9. Widok z daleka (`_lod1`) z tymi samymi warstwami, mniej ścian; `check_lod_fit.py`: 0 naruszeń.
@@ -210,6 +230,7 @@ Od 2026-12-11 wszystkie postacie pochodzą z kart generatora (rozdz. 12): 49 ró
 
 - 2026-12-11: właściciel „Tak” na klip pracy przy celu. Zamachy górnika, drwala i kamieniarza (rozdz. 7 pkt 6, błąd 18); nosiwoda bez pracy, bo symulacja go nie zatrzymuje.
 - 2026-12-11: właściciel „W modelach należy poprawić chwyt przedmiotów, opracuj wydajny sposób na mierzenie tego”, potem „Tak” na zgięte palce. Pomiar `grips.py` (rozdz. 6 pkt 8), pięści i ucha przez pięść (rozdz. 6 pkt 9, błąd 19); 98 osób wyeksportowanych ponownie.
+- 2026-12-11: właściciel „Do generatora modeli dodaj jeszcze prawidłową fizjonomię człowieka - jak poprawnie trzyma przedmioty” i „Zastanów się jak człowiek opiera dłoń i trzyma dzban, po co człowiekowi dłoń”. Zadanie dłoni wybiera chwyt (`bo_hands.py`, rozdz. 6 pkt 10); 98 osób wyeksportowanych ponownie.
 
 Przegląd 98 osób na arkuszach z boku i z przodu (2026-12-11, okiem): dzbany, kosze, kapelusze, peplos z chustą, himation, hoplici z włócznią, tarczą, grzebieniem i nagolennikami, kilof i topór na barku, amfora, koło, sfera armilarna, łuk i kołczan, wieńce, pochylony chory. Poprawiony po przeglądzie: kij w machającej dłoni (błąd 15).
 

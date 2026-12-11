@@ -4,6 +4,12 @@ Pamięć projektu między sesjami. Nowe wpisy na górze sekcji. Nieaktualne ozna
 
 ## Produkt i zakres
 
+### 2026-12-11: Dłoń postaci ustawiana według zadania
+- Decyzja: generator postaci ustawia dłoń według tego, co ma zrobić z rzeczą: `wield` (chwyt siłowy, trzonek w poprzek dłoni), `carry` (chwyt hakowy, ciężar wisi na zgiętych palcach pod barkiem), `steady` (dłoń leży na rzeczy niesionej przez inną kość, palce według jej krzywizny, staw dłoni trzymany na tej kości przez dogięcie ręki), `present` (otwarta dłoń pod rzeczą), `free` (rozluźniona). Zadanie wybiera chwyt, chwyt zgięcie palców i miejsce rzeczy w dłoni (`tools/blender/bo_hands.py`, tabela `bo_person.HANDS`, `STEADY_ON`).
+- Powód: właściciel „Do generatora modeli dodaj jeszcze prawidłową fizjonomię człowieka - jak poprawnie trzyma przedmioty” i „Zastanów się jak człowiek opiera dłoń i trzyma dzban, po co człowiekowi dłoń - to również trafia do generatora”. Wzorzec: chwyt siłowy i precyzyjny (Napier 1956), podział chwytów według zadania (Cutkosky 1989), S-018.
+- Odrzucone: pięść siłowa dopasowana do promienia trzonka (12 i 20 mm dały 125° i 90° objęcia), więc jedna pięść r 16 mm i trzonki dopasowane do niej.
+- Wdrożone: `bo_hands.py`, `bo_people._curl`, `_reach` i `reach_ref` dla dowolnej kości, `bo_person.HANDS`, `STEADY_ON`, `grips.py` (dłoń przy rekwizycie bez zadania to błąd, baza 0/1/0/0), STYL-POSTACI rozdz. 6 pkt 10 i rozdz. 9 pkt 6; 98 osób wyeksportowanych ponownie.
+
 ### 2026-12-10: Kaplica Atlantydy tylko dla boga posiadanego sanktuarium
 - Decyzja: kaplicę każdego rozmiaru gracz stawia dla boga wybranego spośród bogów, których sanktuarium ma miasto (R-024). Przy stawianiu przycisk boga obok „Obróć” przełącza bogów; bez sanktuarium potwierdzenie jest wyłączone, a podpowiedź mówi dlaczego.
 - Powód: odpowiedź na pytanie 28: „Pytanie 28: kaplice można wybrać i postawić tylko dla bogów z posiadanych świątyń”.

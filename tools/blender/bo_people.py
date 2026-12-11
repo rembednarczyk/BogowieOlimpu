@@ -324,18 +324,12 @@ def _ubc_bone(name):
 _UBC_CACHE = {}
 
 
-# The fingers (STYL-POSTACI ch. 6 point 9): bent at the rest pose before the body is decimated, each joint of the
-# four fingers (01 the knuckle, 02, 03) and the thumb turned about its bone's x axis (+ closes towards the palm, the
-# same sign both hands, the rig being mirrored), in degrees. They ride on the hand rigidly, so the hand keeps its
-# shape: a fist round a handle of about 16 mm radius whose axis lies 37 mm under the hand's joint (Person.grip),
-# or a hand at rest a little bent. Angles fitted 2026-12-11 against a cylinder through the grip (sp_curl, by eye
-# on four views): 50/60/40 closes the fingers round it without going in.
-CURLS = {"fist": ((50.0, 60.0, 40.0), (10.0, 25.0, 20.0)), "relaxed": ((15.0, 20.0, 12.0), (0.0, 5.0, 5.0)),
-         "open": ((0.0, 0.0, 0.0), (0.0, 0.0, 0.0))}
-
-
-def _curl(arm, side, mode):
-    fingers, thumb = CURLS[mode]
+# The fingers (STYL-POSTACI ch. 6 points 9 and 10): bent at the rest pose before the body is decimated, each joint of
+# the four fingers (01 the knuckle, 02, 03) and the thumb turned about its bone's x axis (+ closes towards the palm,
+# the same sign both hands, the rig being mirrored), in degrees, as bo_hands gives them for the hand's task. They
+# ride on the hand rigidly, so the hand keeps its shape over the loop.
+def _curl(arm, side, angles):
+    fingers, thumb = angles
     for f in ("index", "middle", "ring", "pinky"):
         for k, a in enumerate(fingers, 1):
             pb = arm.pose.bones["%s_0%d_%s" % (f, k, side)]
@@ -347,9 +341,13 @@ def _curl(arm, side, mode):
         pb.rotation_quaternion = Quaternion((1.0, 0.0, 0.0), math.radians(a))
 
 
-def _ubc_load(ratio, sex="m", hands=("open", "open")):
+OPEN_HANDS = (((0.0, 0.0, 0.0), (0.0, 0.0, 0.0)),) * 2
+
+
+def _ubc_load(ratio, sex="m", hands=OPEN_HANDS):
     """The UBC body (male or female): rest joints (bone heads and tails, metres) and the decimated mesh's triangles, each with
-    its bone; the pack's objects removed again. hands: the left and right hand's CURLS."""
+    its bone; the pack's objects removed again. hands: the left and right hand's (fingers, thumb) bends
+    (bo_hands.grasp)."""
     if (ratio, sex, hands) in _UBC_CACHE:  # the same import for every person of a sex and view (a fresh copy each time)
         joints, verts, normals, tris, skin = _UBC_CACHE[ratio, sex, hands]
         return (dict(joints), [v.copy() for v in verts], [n.copy() for n in normals], list(tris), list(skin))
@@ -486,9 +484,10 @@ BEND = {"spine_01": 0.4}  # the share of a stoop each bone takes (the rest above
 def _ubc_pose(fig, joints, bend=0.0, reach=None):
     """The loop: per UBC bone, T(joint now) @ R(Mixamo bone) @ C @ T(-joint at rest), in the builder's space.
     bend: degrees the body stoops forward from the waist up (the sick, the old), on top of the clip. reach: (side,
-    at, turn): that hand's joint kept on the head, `at` from the head's joint in its rest frame, the hand turned `turn`
-    from the head; the upper arm and the forearm bend to it (two bones, the elbow in the clip's plane), so a hand on
-    a jar on the head stays on it whatever the neck does (STYL-POSTACI ch. 6 pkt 9). The returned pose has `qj`:
+    bone, at, turn): that hand's joint kept on `bone`, `at` from the bone's joint in its rest frame, the hand turned
+    `turn` from the bone; the upper arm and the forearm bend to it (two bones, the elbow in the clip's plane), so a
+    hand steadying a thing that another bone carries (a jar on the head, a basket on the hip) stays on it whatever
+    that bone does (STYL-POSTACI ch. 6 points 9 and 10). The returned pose has `qj`:
     time -> (turns, joints) in the body's metres, before the builder's space."""
     clip = fig.clip
     W = fig.to_bm()
@@ -532,12 +531,12 @@ def _ubc_pose(fig, joints, bend=0.0, reach=None):
     return clip.seconds, pose, k
 
 
-def _reach(Q, J, joints, side, at, turn):
-    """Two-bone reach (the law of cosines): the hand's joint to `at` from the head's joint (its rest frame), the elbow kept in
-    the plane of shoulder, elbow and target as the clip has them; the hand turned `turn` from the head."""
+def _reach(Q, J, joints, side, bone, at, turn):
+    """Two-bone reach (the law of cosines): the hand's joint to `at` from `bone`'s joint (its rest frame), the elbow
+    kept in the plane of shoulder, elbow and target as the clip has them; the hand turned `turn` from the bone."""
     up, lo, ha = "upperarm_" + side, "lowerarm_" + side, "hand_" + side
     s = J[up]
-    target = J["Head"] + Q["Head"] @ Vector(at)
+    target = J[bone] + Q[bone] @ Vector(at)
     a = (joints[lo][0] - joints[up][0]).length
     b = (joints[ha][0] - joints[lo][0]).length
     to = target - s
@@ -553,17 +552,17 @@ def _reach(Q, J, joints, side, at, turn):
     J[lo] = elbow
     Q[lo] = _q_between(Q[lo] @ (joints[ha][0] - joints[lo][0]), s + u * d - elbow) @ Q[lo]
     J[ha] = s + u * d
-    Q[ha] = Q["Head"] @ turn
+    Q[ha] = Q[bone] @ turn
 
 
-def reach_ref(pose, seconds, side, n=24):
-    """The mean hand on the head over a loop (for _ubc_pose's reach): the hand's joint from the head's in the head's rest
-    frame, and the hand's turn from the head."""
+def reach_ref(pose, seconds, side, bone, n=24):
+    """The mean hand on `bone` over a loop (for _ubc_pose's reach): the hand's joint from the bone's in the bone's rest
+    frame, and the hand's turn from the bone."""
     at, acc, q0 = Vector(), Vector((0.0, 0.0, 0.0, 0.0)), None
     for i in range(n):
         Q, J = pose.qj(seconds * i / n)
-        hq = Q["Head"].inverted()
-        at += hq @ (J["hand_" + side] - J["Head"])
+        hq = Q[bone].inverted()
+        at += hq @ (J["hand_" + side] - J[bone])
         q = hq @ Q["hand_" + side]
         if q0 is None:
             q0 = q
