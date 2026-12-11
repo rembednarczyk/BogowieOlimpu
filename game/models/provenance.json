@@ -13908,7 +13908,7 @@
   "license": "własny (R-017)",
   "note": "ruina po zawaleniu, nabrzeże jeżowców: chata pod strzechą, nabrzeże ze schodami do wody, kosze jeżowców według zapasu, stół do oczyszczania, kosz płukany w morzu w pętli pracy; historia: gąbki: gąbki suszone na sznurze, kosz gąbek"
  },
- "walker_grower.glb": {
+ "walker_actor_0.glb": {
   "building": "walker",
   "footprint": [
    2,
@@ -13918,10 +13918,14 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ogrodnik (spacerujący `grower`, z chaty ogrodników do gaju oliwnego): mężczyzna w krótkim przepasanym chitonie, sandałach i szerokim słomkowym kapeluszu, w prawej ręce okrągły kosz z trzciny pełen oliwek; ciało Quaternius UBC (S-016, CC0) ze skórowaniem na dwie kości, chód Mixamo „holding walk” (S-015, R-017) przeniesiony na jego szkielet i wypieczony do pętli",
-  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017)"
+  "note": "Xanthos (spacerujący `actor`): Xanthos, 50 lat, gra w teatrze. Urodził się w tym mieście. Ma dom z dziedzińcem blisko agory. Chce, żeby syn uczył się w kolegium.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.786,
+   "cycle": 1.033
+  }
  },
- "walker_grower_lod1.glb": {
+ "walker_actor_0_lod1.glb": {
   "building": "walker",
   "footprint": [
    2,
@@ -13931,10 +13935,10 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "ogrodnik (spacerujący `grower`, z chaty ogrodników do gaju oliwnego): mężczyzna w krótkim przepasanym chitonie, sandałach i szerokim słomkowym kapeluszu, w prawej ręce okrągły kosz z trzciny pełen oliwek; ciało Quaternius UBC (S-016, CC0) ze skórowaniem na dwie kości, chód Mixamo „holding walk” (S-015, R-017) przeniesiony na jego szkielet i wypieczony do pętli",
-  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017)"
+  "note": "Xanthos (spacerujący `actor`): Xanthos, 50 lat, gra w teatrze. Urodził się w tym mieście. Ma dom z dziedzińcem blisko agory. Chce, żeby syn uczył się w kolegium.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
  },
- "walker_water_bearer.glb": {
+ "walker_actor_1.glb": {
   "building": "walker",
   "footprint": [
    2,
@@ -13944,10 +13948,14 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "nosiwoda (spacerujący `water_bearer`): młody mężczyzna w krótkim przepasanym chitonie i sandałach, hydria na głowie na zwiniętej szmatce, lewa ręka ją podtrzymuje; ciało Quaternius UBC (S-016, CC0) ze skórowaniem na dwie kości, chód Mixamo „walking” (S-015, R-017) przeniesiony na jego szkielet i wypieczony do pętli",
-  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017)"
+  "note": "Pasion (spacerujący `actor`): Pasion, 31 lat, gra w teatrze. Urodził się w tym mieście. Co miesiąc odkłada obola na ofiarę. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.775,
+   "cycle": 1.033
+  }
  },
- "walker_water_bearer_lod1.glb": {
+ "walker_actor_1_lod1.glb": {
   "building": "walker",
   "footprint": [
    2,
@@ -13957,8 +13965,2888 @@
   "source": "tools/blender/models.py",
   "author": "Bogowie Olimpu (model ze skryptu)",
   "license": "własny (R-017)",
-  "note": "nosiwoda (spacerujący `water_bearer`): młody mężczyzna w krótkim przepasanym chitonie i sandałach, hydria na głowie na zwiniętej szmatce, lewa ręka ją podtrzymuje; ciało Quaternius UBC (S-016, CC0) ze skórowaniem na dwie kości, chód Mixamo „walking” (S-015, R-017) przeniesiony na jego szkielet i wypieczony do pętli",
-  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017)"
+  "note": "Pasion (spacerujący `actor`): Pasion, 31 lat, gra w teatrze. Urodził się w tym mieście. Co miesiąc odkłada obola na ofiarę. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_archer_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Sostratos (spacerujący `archer`): Sostratos, 25 lat, strzela z łuku w oddziale. Urodził się w tym mieście. Co miesiąc odkłada obola na ofiarę. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.832,
+   "cycle": 1.033
+  }
+ },
+ "walker_archer_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Sostratos (spacerujący `archer`): Sostratos, 25 lat, strzela z łuku w oddziale. Urodził się w tym mieście. Co miesiąc odkłada obola na ofiarę. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_archer_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Demos (spacerujący `archer`): Demos, 27 lat, strzela z łuku w oddziale. Przybył tu z wybrzeża. Zimą sypia przy piecu piekarza. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.801,
+   "cycle": 1.033
+  }
+ },
+ "walker_archer_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Demos (spacerujący `archer`): Demos, 27 lat, strzela z łuku w oddziale. Przybył tu z wybrzeża. Zimą sypia przy piecu piekarza. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_arms_vendor_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Menon (spacerujący `arms_vendor`): Menon, 47 lat, sprzedaje broń na agorze. Urodził się w tym mieście. Utrzymuje kilka rodzin z dzierżawy ziemi. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.755,
+   "cycle": 1.367
+  }
+ },
+ "walker_arms_vendor_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Menon (spacerujący `arms_vendor`): Menon, 47 lat, sprzedaje broń na agorze. Urodził się w tym mieście. Utrzymuje kilka rodzin z dzierżawy ziemi. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_arms_vendor_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Timon (spacerujący `arms_vendor`): Timon, 27 lat, sprzedaje broń na agorze. Przybył tu z bogatego miasta na wybrzeżu. Finansuje chór na święto. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.732,
+   "cycle": 1.367
+  }
+ },
+ "walker_arms_vendor_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Timon (spacerujący `arms_vendor`): Timon, 27 lat, sprzedaje broń na agorze. Przybył tu z bogatego miasta na wybrzeżu. Finansuje chór na święto. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_artisan_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Philon (spacerujący `artisan`): Philon, 24 lata, naprawia i stawia budynki. Urodził się w tym mieście. Zimą sypia przy piecu piekarza. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.722,
+   "cycle": 1.367
+  }
+ },
+ "walker_artisan_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Philon (spacerujący `artisan`): Philon, 24 lata, naprawia i stawia budynki. Urodził się w tym mieście. Zimą sypia przy piecu piekarza. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_artisan_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Philon (spacerujący `artisan`): Philon, 59 lat, naprawia i stawia budynki. Jest z rodziny osadników z wyspy. Żyje z dnia na dzień. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.764,
+   "cycle": 1.367
+  }
+ },
+ "walker_artisan_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Philon (spacerujący `artisan`): Philon, 59 lat, naprawia i stawia budynki. Jest z rodziny osadników z wyspy. Żyje z dnia na dzień. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_astronomer_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Philon (spacerujący `astronomer`): Philon, 44 lata, liczy ruchy gwiazd w obserwatorium. Jest z rodziny osadników z wyspy. Finansuje chór na święto. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.758,
+   "cycle": 1.367
+  }
+ },
+ "walker_astronomer_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Philon (spacerujący `astronomer`): Philon, 44 lata, liczy ruchy gwiazd w obserwatorium. Jest z rodziny osadników z wyspy. Finansuje chór na święto. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_astronomer_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Xanthos (spacerujący `astronomer`): Xanthos, 56 lat, liczy ruchy gwiazd w obserwatorium. Jest z rodziny osadników z wyspy. Finansuje chór na święto. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.763,
+   "cycle": 1.367
+  }
+ },
+ "walker_astronomer_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Xanthos (spacerujący `astronomer`): Xanthos, 56 lat, liczy ruchy gwiazd w obserwatorium. Jest z rodziny osadników z wyspy. Finansuje chór na święto. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_athlete_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Theron (spacerujący `athlete`): Theron, 22 lata, trenuje w gimnazjonie. Pochodzi z rodu właścicieli winnic. Ma dom z dziedzińcem blisko agory. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Action Adventure Pack, running (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 1.502,
+   "cycle": 0.7
+  }
+ },
+ "walker_athlete_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Theron (spacerujący `athlete`): Theron, 22 lata, trenuje w gimnazjonie. Pochodzi z rodu właścicieli winnic. Ma dom z dziedzińcem blisko agory. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Action Adventure Pack, running (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_athlete_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Zenon (spacerujący `athlete`): Zenon, 27 lat, trenuje w gimnazjonie. Wychował się w porcie. Zimą sypia przy piecu piekarza. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Action Adventure Pack, running (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 1.386,
+   "cycle": 0.7
+  }
+ },
+ "walker_athlete_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Zenon (spacerujący `athlete`): Zenon, 27 lat, trenuje w gimnazjonie. Wychował się w porcie. Zimą sypia przy piecu piekarza. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Action Adventure Pack, running (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_chariot_vendor_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Straton (spacerujący `chariot_vendor`): Straton, 36 lat, sprzedaje rydwany. Przyszedł tu za pracą. Oszczędza na własny warsztat. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.764,
+   "cycle": 1.367
+  }
+ },
+ "walker_chariot_vendor_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Straton (spacerujący `chariot_vendor`): Straton, 36 lat, sprzedaje rydwany. Przyszedł tu za pracą. Oszczędza na własny warsztat. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_chariot_vendor_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Sostratos (spacerujący `chariot_vendor`): Sostratos, 38 lat, sprzedaje rydwany. Urodził się w tym mieście. Co miesiąc odkłada obola na ofiarę. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.718,
+   "cycle": 1.367
+  }
+ },
+ "walker_chariot_vendor_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Sostratos (spacerujący `chariot_vendor`): Sostratos, 38 lat, sprzedaje rydwany. Urodził się w tym mieście. Co miesiąc odkłada obola na ofiarę. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_clerk_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Xanthos (spacerujący `clerk`): Xanthos, 63 lata, ściąga podatki dla urzędu. Przybył tu z wybrzeża. Co miesiąc odkłada obola na ofiarę. Chce, żeby syn uczył się w kolegium.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.807,
+   "cycle": 1.033
+  }
+ },
+ "walker_clerk_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Xanthos (spacerujący `clerk`): Xanthos, 63 lata, ściąga podatki dla urzędu. Przybył tu z wybrzeża. Co miesiąc odkłada obola na ofiarę. Chce, żeby syn uczył się w kolegium.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_clerk_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Myron (spacerujący `clerk`): Myron, 47 lat, ściąga podatki dla urzędu. Jest z rodziny osadników z wyspy. Jego ród od trzech pokoleń zasiada w radzie. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.797,
+   "cycle": 1.033
+  }
+ },
+ "walker_clerk_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Myron (spacerujący `clerk`): Myron, 47 lat, ściąga podatki dla urzędu. Jest z rodziny osadników z wyspy. Jego ród od trzech pokoleń zasiada w radzie. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_competitor_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Hippon (spacerujący `competitor`): Hippon, 28 lat, startuje w igrzyskach. Przybył tu z wybrzeża. Żyje z dnia na dzień. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Action Adventure Pack, running (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 1.487,
+   "cycle": 0.7
+  }
+ },
+ "walker_competitor_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Hippon (spacerujący `competitor`): Hippon, 28 lat, startuje w igrzyskach. Przybył tu z wybrzeża. Żyje z dnia na dzień. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Action Adventure Pack, running (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_competitor_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Zenon (spacerujący `competitor`): Zenon, 23 lata, startuje w igrzyskach. Przybył tu z bogatego miasta na wybrzeżu. Ma dom z dziedzińcem blisko agory. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Action Adventure Pack, running (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 1.424,
+   "cycle": 0.7
+  }
+ },
+ "walker_competitor_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Zenon (spacerujący `competitor`): Zenon, 23 lata, startuje w igrzyskach. Przybył tu z bogatego miasta na wybrzeżu. Ma dom z dziedzińcem blisko agory. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Action Adventure Pack, running (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_curator_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Hippon (spacerujący `curator`): Hippon, 50 lat, opiekuje się zbiorami muzeum. Jest z rodziny osadników z wyspy. Ma żonę i dwoje dzieci. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.801,
+   "cycle": 1.033
+  }
+ },
+ "walker_curator_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Hippon (spacerujący `curator`): Hippon, 50 lat, opiekuje się zbiorami muzeum. Jest z rodziny osadników z wyspy. Ma żonę i dwoje dzieci. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_curator_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Phila (spacerujący `curator`): Phila, 47 lat, opiekuje się zbiorami muzeum. Wychowała się w porcie. Ma męża i troje dzieci. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Female Locomotion Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.684,
+   "cycle": 0.967
+  }
+ },
+ "walker_curator_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Phila (spacerujący `curator`): Phila, 47 lat, opiekuje się zbiorami muzeum. Wychowała się w porcie. Ma męża i troje dzieci. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Female Locomotion Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_deliveryman_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Timon (spacerujący `deliveryman`): Timon, 21 lat, nosi towar z magazynów na agorę. Przyszedł tu za pracą. Mieszka w domu z małym podwórzem. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.771,
+   "cycle": 1.033
+  }
+ },
+ "walker_deliveryman_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Timon (spacerujący `deliveryman`): Timon, 21 lat, nosi towar z magazynów na agorę. Przyszedł tu za pracą. Mieszka w domu z małym podwórzem. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_deliveryman_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Dion (spacerujący `deliveryman`): Dion, 28 lat, nosi towar z magazynów na agorę. Urodził się w tym mieście. Żyje z dnia na dzień. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.827,
+   "cycle": 1.033
+  }
+ },
+ "walker_deliveryman_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Dion (spacerujący `deliveryman`): Dion, 28 lat, nosi towar z magazynów na agorę. Urodził się w tym mieście. Żyje z dnia na dzień. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_disgruntled_citizen_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Eirene (spacerujący `disgruntled_citizen`): Eirene, 28 lat, ma dość wysokich cen i pustych spichrzy. Wychowała się w porcie. Zimą sypia przy piecu piekarza. Chce, żeby syn uczył się w kolegium.",
+  "animation": "Mixamo, Female Locomotion Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.686,
+   "cycle": 0.967
+  }
+ },
+ "walker_disgruntled_citizen_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Eirene (spacerujący `disgruntled_citizen`): Eirene, 28 lat, ma dość wysokich cen i pustych spichrzy. Wychowała się w porcie. Zimą sypia przy piecu piekarza. Chce, żeby syn uczył się w kolegium.",
+  "animation": "Mixamo, Female Locomotion Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_disgruntled_citizen_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Iole (spacerujący `disgruntled_citizen`): Iole, 40 lat, ma dość wysokich cen i pustych spichrzy. Urodziła się w tym mieście. Spłaca dług u kupca zboża. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Female Locomotion Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.656,
+   "cycle": 0.967
+  }
+ },
+ "walker_disgruntled_citizen_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Iole (spacerujący `disgruntled_citizen`): Iole, 40 lat, ma dość wysokich cen i pustych spichrzy. Urodziła się w tym mieście. Spłaca dług u kupca zboża. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Female Locomotion Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_emigrant_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Philon (spacerujący `emigrant`): Philon, 23 lata, opuszcza miasto. Pochodzi z górskiej wioski. Żyje z dnia na dzień. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.821,
+   "cycle": 1.033
+  }
+ },
+ "walker_emigrant_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Philon (spacerujący `emigrant`): Philon, 23 lata, opuszcza miasto. Pochodzi z górskiej wioski. Żyje z dnia na dzień. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_emigrant_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Charmides (spacerujący `emigrant`): Charmides, 44 lata, opuszcza miasto. Wychował się w porcie. Spłaca dług u kupca zboża. Chce, żeby syn uczył się w kolegium.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.809,
+   "cycle": 1.033
+  }
+ },
+ "walker_emigrant_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Charmides (spacerujący `emigrant`): Charmides, 44 lata, opuszcza miasto. Wychował się w porcie. Spłaca dług u kupca zboża. Chce, żeby syn uczył się w kolegium.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_fisherman_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Xanthos (spacerujący `fisherman`): Xanthos, 57 lat, łowi ryby z łodzi. Urodził się w tym mieście. Ma żonę i dwoje dzieci. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.732,
+   "cycle": 1.367
+  }
+ },
+ "walker_fisherman_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Xanthos (spacerujący `fisherman`): Xanthos, 57 lat, łowi ryby z łodzi. Urodził się w tym mieście. Ma żonę i dwoje dzieci. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_fisherman_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Kleon (spacerujący `fisherman`): Kleon, 47 lat, łowi ryby z łodzi. Jest z rodziny osadników z wyspy. Spłaca dług u kupca zboża. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.726,
+   "cycle": 1.367
+  }
+ },
+ "walker_fisherman_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Kleon (spacerujący `fisherman`): Kleon, 47 lat, łowi ryby z łodzi. Jest z rodziny osadników z wyspy. Spłaca dług u kupca zboża. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_fleece_vendor_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Melissa (spacerujący `fleece_vendor`): Melissa, 33 lata, sprzedaje runo na agorze. Urodziła się w tym mieście. Oszczędza na własny warsztat. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.676,
+   "cycle": 1.367
+  }
+ },
+ "walker_fleece_vendor_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Melissa (spacerujący `fleece_vendor`): Melissa, 33 lata, sprzedaje runo na agorze. Urodziła się w tym mieście. Oszczędza na własny warsztat. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_fleece_vendor_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Chloe (spacerujący `fleece_vendor`): Chloe, 34 lata, sprzedaje runo na agorze. Jest z rodziny osadników z wyspy. Mieszka w domu z małym podwórzem. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.67,
+   "cycle": 1.367
+  }
+ },
+ "walker_fleece_vendor_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Chloe (spacerujący `fleece_vendor`): Chloe, 34 lata, sprzedaje runo na agorze. Jest z rodziny osadników z wyspy. Mieszka w domu z małym podwórzem. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_food_vendor_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Chloe (spacerujący `food_vendor`): Chloe, 32 lata, sprzedaje chleb i jedzenie na agorze. Przyszła tu za pracą. Spłaca dług u kupca zboża. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.673,
+   "cycle": 1.367
+  }
+ },
+ "walker_food_vendor_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Chloe (spacerujący `food_vendor`): Chloe, 32 lata, sprzedaje chleb i jedzenie na agorze. Przyszła tu za pracą. Spłaca dług u kupca zboża. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_food_vendor_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Korinna (spacerujący `food_vendor`): Korinna, 52 lata, sprzedaje chleb i jedzenie na agorze. Przybyła tu z wybrzeża. Mieszka w domu z małym podwórzem. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.707,
+   "cycle": 1.367
+  }
+ },
+ "walker_food_vendor_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Korinna (spacerujący `food_vendor`): Korinna, 52 lata, sprzedaje chleb i jedzenie na agorze. Przybyła tu z wybrzeża. Mieszka w domu z małym podwórzem. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_goatherd_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Glykera (spacerujący `goatherd`): Glykera, 19 lat, pasie kozy na zboczach. Wychowała się w porcie. Zimą sypia przy piecu piekarza. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Female Locomotion Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.68,
+   "cycle": 0.967
+  }
+ },
+ "walker_goatherd_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Glykera (spacerujący `goatherd`): Glykera, 19 lat, pasie kozy na zboczach. Wychowała się w porcie. Zimą sypia przy piecu piekarza. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Female Locomotion Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_goatherd_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Theron (spacerujący `goatherd`): Theron, 17 lat, pasie kozy na zboczach. Jest z rodziny osadników z wyspy. Dzieli izbę z bratem i jego rodziną. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.79,
+   "cycle": 1.033
+  }
+ },
+ "walker_goatherd_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Theron (spacerujący `goatherd`): Theron, 17 lat, pasie kozy na zboczach. Jest z rodziny osadników z wyspy. Dzieli izbę z bratem i jego rodziną. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_grower_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Theron (spacerujący `grower`): Theron, 43 lata, zbiera oliwki w gaju za miastem. Pochodzi z górskiej wioski. Spłaca dług u kupca zboża. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.726,
+   "cycle": 1.367
+  }
+ },
+ "walker_grower_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Theron (spacerujący `grower`): Theron, 43 lata, zbiera oliwki w gaju za miastem. Pochodzi z górskiej wioski. Spłaca dług u kupca zboża. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_grower_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Thrasyllos (spacerujący `grower`): Thrasyllos, 29 lat, zbiera oliwki w gaju za miastem. Pochodzi z górskiej wioski. Spłaca dług u kupca zboża. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.734,
+   "cycle": 1.367
+  }
+ },
+ "walker_grower_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Thrasyllos (spacerujący `grower`): Thrasyllos, 29 lat, zbiera oliwki w gaju za miastem. Pochodzi z górskiej wioski. Spłaca dług u kupca zboża. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_healer_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Thaleia (spacerujący `healer`): Thaleia, 63 lata, leczy ziołami i chodzi do chorych. Przybyła tu z wybrzeża. Co miesiąc odkłada obola na ofiarę. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Female Locomotion Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.628,
+   "cycle": 0.967
+  }
+ },
+ "walker_healer_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Thaleia (spacerujący `healer`): Thaleia, 63 lata, leczy ziołami i chodzi do chorych. Przybyła tu z wybrzeża. Co miesiąc odkłada obola na ofiarę. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Female Locomotion Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_healer_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Nikias (spacerujący `healer`): Nikias, 49 lat, leczy ziołami i chodzi do chorych. Wychował się w porcie. Ma żonę i dwoje dzieci. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.805,
+   "cycle": 1.033
+  }
+ },
+ "walker_healer_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Nikias (spacerujący `healer`): Nikias, 49 lat, leczy ziołami i chodzi do chorych. Wychował się w porcie. Ma żonę i dwoje dzieci. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_hippodrome_handler_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Charmides (spacerujący `hippodrome_handler`): Charmides, 37 lat, prowadzi konie na hipodrom. Urodził się w tym mieście. Spłaca dług u kupca zboża. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.829,
+   "cycle": 1.033
+  }
+ },
+ "walker_hippodrome_handler_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Charmides (spacerujący `hippodrome_handler`): Charmides, 37 lat, prowadzi konie na hipodrom. Urodził się w tym mieście. Spłaca dług u kupca zboża. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_hippodrome_handler_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Philon (spacerujący `hippodrome_handler`): Philon, 26 lat, prowadzi konie na hipodrom. Przyszedł tu za pracą. Co miesiąc odkłada obola na ofiarę. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.839,
+   "cycle": 1.033
+  }
+ },
+ "walker_hippodrome_handler_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Philon (spacerujący `hippodrome_handler`): Philon, 26 lat, prowadzi konie na hipodrom. Przyszedł tu za pracą. Co miesiąc odkłada obola na ofiarę. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_hoplite_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Theron (spacerujący `hoplite`): Theron, 32 lata, walczy w szyku hoplitów. Pochodzi z rodu właścicieli winnic. Utrzymuje kilka rodzin z dzierżawy ziemi. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Sword and Shield Pack, sword and shield walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.706,
+   "cycle": 1.1
+  }
+ },
+ "walker_hoplite_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Theron (spacerujący `hoplite`): Theron, 32 lata, walczy w szyku hoplitów. Pochodzi z rodu właścicieli winnic. Utrzymuje kilka rodzin z dzierżawy ziemi. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Sword and Shield Pack, sword and shield walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_hoplite_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Lysias (spacerujący `hoplite`): Lysias, 31 lat, walczy w szyku hoplitów. Przybył tu z wybrzeża. Mieszka w domu z małym podwórzem. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Sword and Shield Pack, sword and shield walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.73,
+   "cycle": 1.1
+  }
+ },
+ "walker_hoplite_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Lysias (spacerujący `hoplite`): Lysias, 31 lat, walczy w szyku hoplitów. Przybył tu z wybrzeża. Mieszka w domu z małym podwórzem. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Sword and Shield Pack, sword and shield walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_horse_trainer_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Polemon (spacerujący `horse_trainer`): Polemon, 40 lat, ujeżdża i sprzedaje konie. Pochodzi z górskiej wioski. Ma żonę i dwoje dzieci. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.799,
+   "cycle": 1.033
+  }
+ },
+ "walker_horse_trainer_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Polemon (spacerujący `horse_trainer`): Polemon, 40 lat, ujeżdża i sprzedaje konie. Pochodzi z górskiej wioski. Ma żonę i dwoje dzieci. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_horse_trainer_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Thrasyllos (spacerujący `horse_trainer`): Thrasyllos, 35 lat, ujeżdża i sprzedaje konie. Wychował się w porcie. Mieszka w domu z małym podwórzem. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.776,
+   "cycle": 1.033
+  }
+ },
+ "walker_horse_trainer_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Thrasyllos (spacerujący `horse_trainer`): Thrasyllos, 35 lat, ujeżdża i sprzedaje konie. Wychował się w porcie. Mieszka w domu z małym podwórzem. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_hostler_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Pasion (spacerujący `hostler`): Pasion, 37 lat, dogląda koni w stajni. Urodził się w tym mieście. Żyje z dnia na dzień. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.812,
+   "cycle": 1.033
+  }
+ },
+ "walker_hostler_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Pasion (spacerujący `hostler`): Pasion, 37 lat, dogląda koni w stajni. Urodził się w tym mieście. Żyje z dnia na dzień. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_hostler_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Glaukos (spacerujący `hostler`): Glaukos, 26 lat, dogląda koni w stajni. Wychował się w porcie. Żyje z dnia na dzień. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.834,
+   "cycle": 1.033
+  }
+ },
+ "walker_hostler_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Glaukos (spacerujący `hostler`): Glaukos, 26 lat, dogląda koni w stajni. Wychował się w porcie. Żyje z dnia na dzień. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_hunter_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Sostratos (spacerujący `hunter`): Sostratos, 29 lat, poluje na zwierzynę. Urodził się w tym mieście. Zimą sypia przy piecu piekarza. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.78,
+   "cycle": 1.033
+  }
+ },
+ "walker_hunter_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Sostratos (spacerujący `hunter`): Sostratos, 29 lat, poluje na zwierzynę. Urodził się w tym mieście. Zimą sypia przy piecu piekarza. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_hunter_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Polemon (spacerujący `hunter`): Polemon, 38 lat, poluje na zwierzynę. Przybył tu z wybrzeża. Żyje z dnia na dzień. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.799,
+   "cycle": 1.033
+  }
+ },
+ "walker_hunter_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Polemon (spacerujący `hunter`): Polemon, 38 lat, poluje na zwierzynę. Przybył tu z wybrzeża. Żyje z dnia na dzień. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_immigrant_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Thaleia (spacerujący `immigrant`): Thaleia, 31 lat, przybywa szukać pracy w mieście. Urodziła się w tym mieście. Co miesiąc odkłada obola na ofiarę. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Female Locomotion Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.681,
+   "cycle": 0.967
+  }
+ },
+ "walker_immigrant_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Thaleia (spacerujący `immigrant`): Thaleia, 31 lat, przybywa szukać pracy w mieście. Urodziła się w tym mieście. Co miesiąc odkłada obola na ofiarę. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Female Locomotion Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_immigrant_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Thaleia (spacerujący `immigrant`): Thaleia, 35 lat, przybywa szukać pracy w mieście. Pochodzi z górskiej wioski. Spłaca dług u kupca zboża. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Female Locomotion Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.659,
+   "cycle": 0.967
+  }
+ },
+ "walker_immigrant_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Thaleia (spacerujący `immigrant`): Thaleia, 35 lat, przybywa szukać pracy w mieście. Pochodzi z górskiej wioski. Spłaca dług u kupca zboża. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Female Locomotion Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_inventor_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Xanthos (spacerujący `inventor`): Xanthos, 37 lat, buduje maszyny w warsztacie. Pochodzi z górskiej wioski. Oszczędza na własny warsztat. Chce, żeby syn uczył się w kolegium.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.739,
+   "cycle": 1.367
+  }
+ },
+ "walker_inventor_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Xanthos (spacerujący `inventor`): Xanthos, 37 lat, buduje maszyny w warsztacie. Pochodzi z górskiej wioski. Oszczędza na własny warsztat. Chce, żeby syn uczył się w kolegium.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_inventor_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Demos (spacerujący `inventor`): Demos, 32 lata, buduje maszyny w warsztacie. Urodził się w tym mieście. Jego ród od trzech pokoleń zasiada w radzie. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.744,
+   "cycle": 1.367
+  }
+ },
+ "walker_inventor_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Demos (spacerujący `inventor`): Demos, 32 lata, buduje maszyny w warsztacie. Urodził się w tym mieście. Jego ród od trzech pokoleń zasiada w radzie. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_lumberjack_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Timon (spacerujący `lumberjack`): Timon, 36 lat, ścina drzewa w lesie. Urodził się w tym mieście. Mieszka w domu z małym podwórzem. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.805,
+   "cycle": 1.033
+  }
+ },
+ "walker_lumberjack_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Timon (spacerujący `lumberjack`): Timon, 36 lat, ścina drzewa w lesie. Urodził się w tym mieście. Mieszka w domu z małym podwórzem. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_lumberjack_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Theron (spacerujący `lumberjack`): Theron, 46 lat, ścina drzewa w lesie. Wychował się w porcie. Dzieli izbę z bratem i jego rodziną. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.809,
+   "cycle": 1.033
+  }
+ },
+ "walker_lumberjack_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Theron (spacerujący `lumberjack`): Theron, 46 lat, ścina drzewa w lesie. Wychował się w porcie. Dzieli izbę z bratem i jego rodziną. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_metallurgist_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Philon (spacerujący `metallurgist`): Philon, 35 lat, wytapia metal w rafinerii. Jest z rodziny osadników z wyspy. Spłaca dług u kupca zboża. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.771,
+   "cycle": 1.367
+  }
+ },
+ "walker_metallurgist_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Philon (spacerujący `metallurgist`): Philon, 35 lat, wytapia metal w rafinerii. Jest z rodziny osadników z wyspy. Spłaca dług u kupca zboża. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_metallurgist_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Timon (spacerujący `metallurgist`): Timon, 42 lata, wytapia metal w rafinerii. Przyszedł tu za pracą. Dzieli izbę z bratem i jego rodziną. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.728,
+   "cycle": 1.367
+  }
+ },
+ "walker_metallurgist_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Timon (spacerujący `metallurgist`): Timon, 42 lata, wytapia metal w rafinerii. Przyszedł tu za pracą. Dzieli izbę z bratem i jego rodziną. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_miner_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Glaukos (spacerujący `miner`): Glaukos, 44 lata, kopie rudę w kopalni. Przyszedł tu za pracą. Spłaca dług u kupca zboża. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.805,
+   "cycle": 1.033
+  }
+ },
+ "walker_miner_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Glaukos (spacerujący `miner`): Glaukos, 44 lata, kopie rudę w kopalni. Przyszedł tu za pracą. Spłaca dług u kupca zboża. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_miner_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Nikias (spacerujący `miner`): Nikias, 49 lat, kopie rudę w kopalni. Pochodzi z górskiej wioski. Żyje z dnia na dzień. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.809,
+   "cycle": 1.033
+  }
+ },
+ "walker_miner_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Nikias (spacerujący `miner`): Nikias, 49 lat, kopie rudę w kopalni. Pochodzi z górskiej wioski. Żyje z dnia na dzień. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_nobleman_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Dion (spacerujący `nobleman`): Dion, 39 lat, zasiada w radzie miasta. Pochodzi z rodu właścicieli winnic. Finansuje chór na święto. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.783,
+   "cycle": 1.033
+  }
+ },
+ "walker_nobleman_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Dion (spacerujący `nobleman`): Dion, 39 lat, zasiada w radzie miasta. Pochodzi z rodu właścicieli winnic. Finansuje chór na święto. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_nobleman_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Glaukos (spacerujący `nobleman`): Glaukos, 53 lata, zasiada w radzie miasta. Pochodzi z rodu właścicieli winnic. Utrzymuje kilka rodzin z dzierżawy ziemi. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.823,
+   "cycle": 1.033
+  }
+ },
+ "walker_nobleman_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Glaukos (spacerujący `nobleman`): Glaukos, 53 lata, zasiada w radzie miasta. Pochodzi z rodu właścicieli winnic. Utrzymuje kilka rodzin z dzierżawy ziemi. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_oil_vendor_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Xanthos (spacerujący `oil_vendor`): Xanthos, 28 lat, sprzedaje oliwę na agorze. Wychował się w porcie. Oszczędza na własny warsztat. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.734,
+   "cycle": 1.367
+  }
+ },
+ "walker_oil_vendor_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Xanthos (spacerujący `oil_vendor`): Xanthos, 28 lat, sprzedaje oliwę na agorze. Wychował się w porcie. Oszczędza na własny warsztat. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_oil_vendor_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Dion (spacerujący `oil_vendor`): Dion, 55 lat, sprzedaje oliwę na agorze. Jest z rodziny osadników z wyspy. Oszczędza na własny warsztat. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.707,
+   "cycle": 1.367
+  }
+ },
+ "walker_oil_vendor_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Dion (spacerujący `oil_vendor`): Dion, 55 lat, sprzedaje oliwę na agorze. Jest z rodziny osadników z wyspy. Oszczędza na własny warsztat. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_outlaw_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Menon (spacerujący `outlaw`): Menon, 25 lat, napada na spichrze i kupców. Przybył tu z wybrzeża. Zimą sypia przy piecu piekarza. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Action Adventure Pack, running (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 1.419,
+   "cycle": 0.7
+  }
+ },
+ "walker_outlaw_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Menon (spacerujący `outlaw`): Menon, 25 lat, napada na spichrze i kupców. Przybył tu z wybrzeża. Zimą sypia przy piecu piekarza. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Action Adventure Pack, running (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_outlaw_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Euthymos (spacerujący `outlaw`): Euthymos, 31 lat, napada na spichrze i kupców. Pochodzi z górskiej wioski. Zimą sypia przy piecu piekarza. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Action Adventure Pack, running (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 1.48,
+   "cycle": 0.7
+  }
+ },
+ "walker_outlaw_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Euthymos (spacerujący `outlaw`): Euthymos, 31 lat, napada na spichrze i kupców. Pochodzi z górskiej wioski. Zimą sypia przy piecu piekarza. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Action Adventure Pack, running (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_peddler_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Theano (spacerujący `peddler`): Theano, 25 lat, obnosi towar od domu do domu. Wychowała się w porcie. Żyje z dnia na dzień. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Female Locomotion Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.69,
+   "cycle": 0.967
+  }
+ },
+ "walker_peddler_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Theano (spacerujący `peddler`): Theano, 25 lat, obnosi towar od domu do domu. Wychowała się w porcie. Żyje z dnia na dzień. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Female Locomotion Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_peddler_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Kleo (spacerujący `peddler`): Kleo, 31 lat, obnosi towar od domu do domu. Jest z rodziny osadników z wyspy. Oszczędza na własny warsztat. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Female Locomotion Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.648,
+   "cycle": 0.967
+  }
+ },
+ "walker_peddler_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Kleo (spacerujący `peddler`): Kleo, 31 lat, obnosi towar od domu do domu. Jest z rodziny osadników z wyspy. Oszczędza na własny warsztat. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Female Locomotion Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_philosopher_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Bion (spacerujący `philosopher`): Bion, 39 lat, naucza na podium. Urodził się w tym mieście. Jego ród od trzech pokoleń zasiada w radzie. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.775,
+   "cycle": 1.033
+  }
+ },
+ "walker_philosopher_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Bion (spacerujący `philosopher`): Bion, 39 lat, naucza na podium. Urodził się w tym mieście. Jego ród od trzech pokoleń zasiada w radzie. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_philosopher_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Straton (spacerujący `philosopher`): Straton, 56 lat, naucza na podium. Jest z rodziny osadników z wyspy. Ma żonę i dwoje dzieci. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.834,
+   "cycle": 1.033
+  }
+ },
+ "walker_philosopher_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Straton (spacerujący `philosopher`): Straton, 56 lat, naucza na podium. Jest z rodziny osadników z wyspy. Ma żonę i dwoje dzieci. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_plagued_citizen_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Eudoros (spacerujący `plagued_citizen`): Eudoros, 37 lat, choruje i szuka pomocy. Urodził się w tym mieście. Co miesiąc odkłada obola na ofiarę. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.817,
+   "cycle": 1.033
+  }
+ },
+ "walker_plagued_citizen_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Eudoros (spacerujący `plagued_citizen`): Eudoros, 37 lat, choruje i szuka pomocy. Urodził się w tym mieście. Co miesiąc odkłada obola na ofiarę. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_plagued_citizen_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Iole (spacerujący `plagued_citizen`): Iole, 31 lat, choruje i szuka pomocy. Przybyła tu z wybrzeża. Zimą sypia przy piecu piekarza. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Female Locomotion Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.675,
+   "cycle": 0.967
+  }
+ },
+ "walker_plagued_citizen_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Iole (spacerujący `plagued_citizen`): Iole, 31 lat, choruje i szuka pomocy. Przybyła tu z wybrzeża. Zimą sypia przy piecu piekarza. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Female Locomotion Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_priest_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Thrasyllos (spacerujący `priest`): Thrasyllos, 30 lat, składa ofiary w sanktuarium. Pochodzi z rodu właścicieli winnic. Finansuje chór na święto. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.783,
+   "cycle": 1.033
+  }
+ },
+ "walker_priest_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Thrasyllos (spacerujący `priest`): Thrasyllos, 30 lat, składa ofiary w sanktuarium. Pochodzi z rodu właścicieli winnic. Finansuje chór na święto. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_priest_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Theron (spacerujący `priest`): Theron, 57 lat, składa ofiary w sanktuarium. Przybył tu z bogatego miasta na wybrzeżu. Ma dom z dziedzińcem blisko agory. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.807,
+   "cycle": 1.033
+  }
+ },
+ "walker_priest_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Theron (spacerujący `priest`): Theron, 57 lat, składa ofiary w sanktuarium. Przybył tu z bogatego miasta na wybrzeżu. Ma dom z dziedzińcem blisko agory. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_rabble_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Zenon (spacerujący `rabble`): Zenon, 17 lat, stanął do obrony miasta. Przybył tu z wybrzeża. Spłaca dług u kupca zboża. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Sword and Shield Pack, sword and shield walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.696,
+   "cycle": 1.1
+  }
+ },
+ "walker_rabble_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Zenon (spacerujący `rabble`): Zenon, 17 lat, stanął do obrony miasta. Przybył tu z wybrzeża. Spłaca dług u kupca zboża. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Sword and Shield Pack, sword and shield walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_rabble_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Dion (spacerujący `rabble`): Dion, 26 lat, stanął do obrony miasta. Jest z rodziny osadników z wyspy. Zimą sypia przy piecu piekarza. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Sword and Shield Pack, sword and shield walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.719,
+   "cycle": 1.1
+  }
+ },
+ "walker_rabble_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Dion (spacerujący `rabble`): Dion, 26 lat, stanął do obrony miasta. Jest z rodziny osadników z wyspy. Zimą sypia przy piecu piekarza. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Sword and Shield Pack, sword and shield walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_rancher_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Kritias (spacerujący `rancher`): Kritias, 37 lat, hoduje bydło w zagrodzie. Urodził się w tym mieście. Dzieli izbę z bratem i jego rodziną. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.777,
+   "cycle": 1.033
+  }
+ },
+ "walker_rancher_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Kritias (spacerujący `rancher`): Kritias, 37 lat, hoduje bydło w zagrodzie. Urodził się w tym mieście. Dzieli izbę z bratem i jego rodziną. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_rancher_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Kritias (spacerujący `rancher`): Kritias, 21 lat, hoduje bydło w zagrodzie. Przybył tu z wybrzeża. Mieszka w domu z małym podwórzem. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.796,
+   "cycle": 1.033
+  }
+ },
+ "walker_rancher_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Kritias (spacerujący `rancher`): Kritias, 21 lat, hoduje bydło w zagrodzie. Przybył tu z wybrzeża. Mieszka w domu z małym podwórzem. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_scholar_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Nikias (spacerujący `scholar`): Nikias, 70 lat, pisze i uczy na uniwersytecie. Jest z rodziny osadników z wyspy. Ma żonę i dwoje dzieci. Chce, żeby syn uczył się w kolegium.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.764,
+   "cycle": 1.033
+  }
+ },
+ "walker_scholar_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Nikias (spacerujący `scholar`): Nikias, 70 lat, pisze i uczy na uniwersytecie. Jest z rodziny osadników z wyspy. Ma żonę i dwoje dzieci. Chce, żeby syn uczył się w kolegium.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_scholar_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Bion (spacerujący `scholar`): Bion, 62 lata, pisze i uczy na uniwersytecie. Urodził się w tym mieście. Ma dom z dziedzińcem blisko agory. Chce, żeby syn uczył się w kolegium.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.804,
+   "cycle": 1.033
+  }
+ },
+ "walker_scholar_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Bion (spacerujący `scholar`): Bion, 62 lata, pisze i uczy na uniwersytecie. Urodził się w tym mieście. Ma dom z dziedzińcem blisko agory. Chce, żeby syn uczył się w kolegium.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_sentry_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Kallias (spacerujący `sentry`): Kallias, 31 lat, strzeże pałacu. Jest z rodziny osadników z wyspy. Co miesiąc odkłada obola na ofiarę. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Sword and Shield Pack, sword and shield walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.703,
+   "cycle": 1.1
+  }
+ },
+ "walker_sentry_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Kallias (spacerujący `sentry`): Kallias, 31 lat, strzeże pałacu. Jest z rodziny osadników z wyspy. Co miesiąc odkłada obola na ofiarę. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Sword and Shield Pack, sword and shield walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_sentry_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Dion (spacerujący `sentry`): Dion, 35 lat, strzeże pałacu. Przybył tu z wybrzeża. Oszczędza na własny warsztat. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Sword and Shield Pack, sword and shield walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.751,
+   "cycle": 1.1
+  }
+ },
+ "walker_sentry_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Dion (spacerujący `sentry`): Dion, 35 lat, strzeże pałacu. Przybył tu z wybrzeża. Oszczędza na własny warsztat. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Sword and Shield Pack, sword and shield walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_shepherd_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Hippon (spacerujący `shepherd`): Hippon, 33 lata, pasie owce i strzyże je wiosną. Przyszedł tu za pracą. Ma żonę i dwoje dzieci. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.793,
+   "cycle": 1.033
+  }
+ },
+ "walker_shepherd_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Hippon (spacerujący `shepherd`): Hippon, 33 lata, pasie owce i strzyże je wiosną. Przyszedł tu za pracą. Ma żonę i dwoje dzieci. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_shepherd_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Theron (spacerujący `shepherd`): Theron, 27 lat, pasie owce i strzyże je wiosną. Przyszedł tu za pracą. Zimą sypia przy piecu piekarza. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.843,
+   "cycle": 1.033
+  }
+ },
+ "walker_shepherd_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Theron (spacerujący `shepherd`): Theron, 27 lat, pasie owce i strzyże je wiosną. Przyszedł tu za pracą. Zimą sypia przy piecu piekarza. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_spearman_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Kallias (spacerujący `spearman`): Kallias, 27 lat, walczy włócznią w oddziale. Jest z rodziny osadników z wyspy. Mieszka w domu z małym podwórzem. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Sword and Shield Pack, sword and shield walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.75,
+   "cycle": 1.1
+  }
+ },
+ "walker_spearman_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Kallias (spacerujący `spearman`): Kallias, 27 lat, walczy włócznią w oddziale. Jest z rodziny osadników z wyspy. Mieszka w domu z małym podwórzem. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Sword and Shield Pack, sword and shield walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_spearman_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Sostratos (spacerujący `spearman`): Sostratos, 36 lat, walczy włócznią w oddziale. Jest z rodziny osadników z wyspy. Mieszka w domu z małym podwórzem. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Sword and Shield Pack, sword and shield walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.691,
+   "cycle": 1.1
+  }
+ },
+ "walker_spearman_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Sostratos (spacerujący `spearman`): Sostratos, 36 lat, walczy włócznią w oddziale. Jest z rodziny osadników z wyspy. Mieszka w domu z małym podwórzem. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Sword and Shield Pack, sword and shield walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_stonecutter_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Hippon (spacerujący `stonecutter`): Hippon, 23 lata, łupie marmur w kamieniołomie. Wychował się w porcie. Oszczędza na własny warsztat. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.79,
+   "cycle": 1.033
+  }
+ },
+ "walker_stonecutter_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Hippon (spacerujący `stonecutter`): Hippon, 23 lata, łupie marmur w kamieniołomie. Wychował się w porcie. Oszczędza na własny warsztat. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_stonecutter_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Ariston (spacerujący `stonecutter`): Ariston, 27 lat, łupie marmur w kamieniołomie. Pochodzi z górskiej wioski. Zimą sypia przy piecu piekarza. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.795,
+   "cycle": 1.033
+  }
+ },
+ "walker_stonecutter_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Ariston (spacerujący `stonecutter`): Ariston, 27 lat, łupie marmur w kamieniołomie. Pochodzi z górskiej wioski. Zimą sypia przy piecu piekarza. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_superintendent_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Euthymos (spacerujący `superintendent`): Euthymos, 56 lat, pilnuje stanu budynków i dróg. Pochodzi z górskiej wioski. Oszczędza na własny warsztat. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.802,
+   "cycle": 1.033
+  }
+ },
+ "walker_superintendent_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Euthymos (spacerujący `superintendent`): Euthymos, 56 lat, pilnuje stanu budynków i dróg. Pochodzi z górskiej wioski. Oszczędza na własny warsztat. Zawsze ma przy sobie amulet od matki.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_superintendent_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Kleon (spacerujący `superintendent`): Kleon, 57 lat, pilnuje stanu budynków i dróg. Urodził się w tym mieście. Oszczędza na własny warsztat. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.822,
+   "cycle": 1.033
+  }
+ },
+ "walker_superintendent_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Kleon (spacerujący `superintendent`): Kleon, 57 lat, pilnuje stanu budynków i dróg. Urodził się w tym mieście. Oszczędza na własny warsztat. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_tender_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Agathon (spacerujący `tender`): Agathon, 26 lat, zbiera pomarańcze w sadzie. Pochodzi z górskiej wioski. Ma żonę i dwoje dzieci. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.714,
+   "cycle": 1.367
+  }
+ },
+ "walker_tender_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Agathon (spacerujący `tender`): Agathon, 26 lat, zbiera pomarańcze w sadzie. Pochodzi z górskiej wioski. Ma żonę i dwoje dzieci. Nie opuścił żadnego święta od lat.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_tender_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Korinna (spacerujący `tender`): Korinna, 55 lat, zbiera pomarańcze w sadzie. Wychowała się w porcie. Spłaca dług u kupca zboża. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.704,
+   "cycle": 1.367
+  }
+ },
+ "walker_tender_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Korinna (spacerujący `tender`): Korinna, 55 lat, zbiera pomarańcze w sadzie. Wychowała się w porcie. Spłaca dług u kupca zboża. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_urchin_gatherer_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Euthymos (spacerujący `urchin_gatherer`): Euthymos, 44 lata, wyławia jeżowce przy brzegu. Pochodzi z górskiej wioski. Zimą sypia przy piecu piekarza. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.738,
+   "cycle": 1.367
+  }
+ },
+ "walker_urchin_gatherer_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Euthymos (spacerujący `urchin_gatherer`): Euthymos, 44 lata, wyławia jeżowce przy brzegu. Pochodzi z górskiej wioski. Zimą sypia przy piecu piekarza. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_urchin_gatherer_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Kleon (spacerujący `urchin_gatherer`): Kleon, 43 lata, wyławia jeżowce przy brzegu. Pochodzi z górskiej wioski. Żyje z dnia na dzień. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.711,
+   "cycle": 1.367
+  }
+ },
+ "walker_urchin_gatherer_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Kleon (spacerujący `urchin_gatherer`): Kleon, 43 lata, wyławia jeżowce przy brzegu. Pochodzi z górskiej wioski. Żyje z dnia na dzień. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_watchman_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Menon (spacerujący `watchman`): Menon, 22 lata, gasi pożary i pilnuje porządku. Pochodzi z górskiej wioski. Ma żonę i dwoje dzieci. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.79,
+   "cycle": 1.033
+  }
+ },
+ "walker_watchman_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Menon (spacerujący `watchman`): Menon, 22 lata, gasi pożary i pilnuje porządku. Pochodzi z górskiej wioski. Ma żonę i dwoje dzieci. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_watchman_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Charmides (spacerujący `watchman`): Charmides, 43 lata, gasi pożary i pilnuje porządku. Jest z rodziny osadników z wyspy. Zimą sypia przy piecu piekarza. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.803,
+   "cycle": 1.033
+  }
+ },
+ "walker_watchman_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Charmides (spacerujący `watchman`): Charmides, 43 lata, gasi pożary i pilnuje porządku. Jest z rodziny osadników z wyspy. Zimą sypia przy piecu piekarza. Zna każdą plotkę z agory.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_water_bearer_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Theron (spacerujący `water_bearer`): Theron, 25 lat, nosi wodę z fontanny do domów. Jest z rodziny osadników z wyspy. Żyje z dnia na dzień. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.792,
+   "cycle": 1.033
+  }
+ },
+ "walker_water_bearer_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Theron (spacerujący `water_bearer`): Theron, 25 lat, nosi wodę z fontanny do domów. Jest z rodziny osadników z wyspy. Żyje z dnia na dzień. Marzy o podróży do wyroczni.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_water_bearer_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Polemon (spacerujący `water_bearer`): Polemon, 28 lat, nosi wodę z fontanny do domów. Przybył tu z wybrzeża. Oszczędza na własny warsztat. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.772,
+   "cycle": 1.033
+  }
+ },
+ "walker_water_bearer_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Polemon (spacerujący `water_bearer`): Polemon, 28 lat, nosi wodę z fontanny do domów. Przybył tu z wybrzeża. Oszczędza na własny warsztat. Wieczorami słucha rapsodów na agorze.",
+  "animation": "Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_wine_vendor_0.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Ariston (spacerujący `wine_vendor`): Ariston, 41 lat, sprzedaje wino na agorze. Wychował się w porcie. Ma żonę i dwoje dzieci. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.747,
+   "cycle": 1.367
+  }
+ },
+ "walker_wine_vendor_0_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Ariston (spacerujący `wine_vendor`): Ariston, 41 lat, sprzedaje wino na agorze. Wychował się w porcie. Ma żonę i dwoje dzieci. Chodzi co rano do fontanny przed świtem.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
+ },
+ "walker_wine_vendor_1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 0,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Ariston (spacerujący `wine_vendor`): Ariston, 34 lata, sprzedaje wino na agorze. Przybył tu z wybrzeża. Ma żonę i dwoje dzieci. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)",
+  "walk": {
+   "stride": 0.732,
+   "cycle": 1.367
+  }
+ },
+ "walker_wine_vendor_1_lod1.glb": {
+  "building": "walker",
+  "footprint": [
+   2,
+   2
+  ],
+  "lod": 1,
+  "source": "tools/blender/models.py",
+  "author": "Bogowie Olimpu (model ze skryptu)",
+  "license": "własny (R-017)",
+  "note": "Ariston (spacerujący `wine_vendor`): Ariston, 34 lata, sprzedaje wino na agorze. Przybył tu z wybrzeża. Ma żonę i dwoje dzieci. Kłóci się z sąsiadem o miedzę.",
+  "animation": "Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci (bo_people_gen.py)"
  },
  "wall_corner_ivy.glb": {
   "building": "wall",

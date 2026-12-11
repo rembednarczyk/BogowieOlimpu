@@ -1,0 +1,3466 @@
+{
+ "water_bearer": [
+  {
+   "model": "walker_water_bearer_0",
+   "stride": 0.792,
+   "cycle": 1.033,
+   "card": {
+    "role": "water_bearer",
+    "k": 0,
+    "model": "walker_water_bearer_0",
+    "name": "Theron",
+    "sex": "m",
+    "age": 25,
+    "band": "young",
+    "height": 1.69,
+    "status": "poor",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "parted",
+    "beard": false,
+    "colours": [
+     "wool_grey",
+     "wool_grey"
+    ],
+    "barefoot": false,
+    "prop": "hydria",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Theron, 25 lat, nosi wodę z fontanny do domów. Jest z rodziny osadników z wyspy. Żyje z dnia na dzień. Marzy o podróży do wyroczni."
+   }
+  },
+  {
+   "model": "walker_water_bearer_1",
+   "stride": 0.772,
+   "cycle": 1.033,
+   "card": {
+    "role": "water_bearer",
+    "k": 1,
+    "model": "walker_water_bearer_1",
+    "name": "Polemon",
+    "sex": "m",
+    "age": 28,
+    "band": "adult",
+    "height": 1.647,
+    "status": "common",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "",
+    "skin": "skin_dark",
+    "hair": "hair",
+    "style": "short",
+    "beard": false,
+    "colours": [
+     "cloth",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "hydria",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Polemon, 28 lat, nosi wodę z fontanny do domów. Przybył tu z wybrzeża. Oszczędza na własny warsztat. Wieczorami słucha rapsodów na agorze."
+   }
+  }
+ ],
+ "grower": [
+  {
+   "model": "walker_grower_0",
+   "stride": 0.726,
+   "cycle": 1.367,
+   "card": {
+    "role": "grower",
+    "k": 0,
+    "model": "walker_grower_0",
+    "name": "Theron",
+    "sex": "m",
+    "age": 43,
+    "band": "adult",
+    "height": 1.689,
+    "status": "poor",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "straw_hat",
+    "skin": "skin",
+    "hair": "hair_grey",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "linen",
+     "wool_grey"
+    ],
+    "barefoot": false,
+    "prop": "olive_basket",
+    "clip": "hold",
+    "bend": 0,
+    "patched": true,
+    "story": "Theron, 43 lata, zbiera oliwki w gaju za miastem. Pochodzi z górskiej wioski. Spłaca dług u kupca zboża. Zawsze ma przy sobie amulet od matki."
+   }
+  },
+  {
+   "model": "walker_grower_1",
+   "stride": 0.734,
+   "cycle": 1.367,
+   "card": {
+    "role": "grower",
+    "k": 1,
+    "model": "walker_grower_1",
+    "name": "Thrasyllos",
+    "sex": "m",
+    "age": 29,
+    "band": "adult",
+    "height": 1.708,
+    "status": "poor",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "straw_hat",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "short",
+    "beard": false,
+    "colours": [
+     "linen",
+     "wool_grey"
+    ],
+    "barefoot": false,
+    "prop": "olive_basket",
+    "clip": "hold",
+    "bend": 0,
+    "patched": true,
+    "story": "Thrasyllos, 29 lat, zbiera oliwki w gaju za miastem. Pochodzi z górskiej wioski. Spłaca dług u kupca zboża. Nie opuścił żadnego święta od lat."
+   }
+  }
+ ],
+ "athlete": [
+  {
+   "model": "walker_athlete_0",
+   "stride": 1.502,
+   "cycle": 0.7,
+   "card": {
+    "role": "athlete",
+    "k": 0,
+    "model": "walker_athlete_0",
+    "name": "Theron",
+    "sex": "m",
+    "age": 22,
+    "band": "young",
+    "height": 1.778,
+    "status": "wealthy",
+    "wear": [
+     "loincloth"
+    ],
+    "head": "",
+    "skin": "skin_dark",
+    "hair": "hair",
+    "style": "parted",
+    "beard": false,
+    "colours": [
+     "sky_cloth",
+     "sky_cloth"
+    ],
+    "barefoot": false,
+    "prop": "strigil",
+    "clip": "run",
+    "bend": 0,
+    "patched": false,
+    "story": "Theron, 22 lata, trenuje w gimnazjonie. Pochodzi z rodu właścicieli winnic. Ma dom z dziedzińcem blisko agory. Chodzi co rano do fontanny przed świtem."
+   }
+  },
+  {
+   "model": "walker_athlete_1",
+   "stride": 1.386,
+   "cycle": 0.7,
+   "card": {
+    "role": "athlete",
+    "k": 1,
+    "model": "walker_athlete_1",
+    "name": "Zenon",
+    "sex": "m",
+    "age": 27,
+    "band": "adult",
+    "height": 1.641,
+    "status": "poor",
+    "wear": [
+     "loincloth"
+    ],
+    "head": "",
+    "skin": "skin_light",
+    "hair": "hair_brown",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "wool_grey",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "strigil",
+    "clip": "run",
+    "bend": 0,
+    "patched": true,
+    "story": "Zenon, 27 lat, trenuje w gimnazjonie. Wychował się w porcie. Zimą sypia przy piecu piekarza. Nie opuścił żadnego święta od lat."
+   }
+  }
+ ],
+ "clerk": [
+  {
+   "model": "walker_clerk_0",
+   "stride": 0.807,
+   "cycle": 1.033,
+   "card": {
+    "role": "clerk",
+    "k": 0,
+    "model": "walker_clerk_0",
+    "name": "Xanthos",
+    "sex": "m",
+    "age": 63,
+    "band": "old",
+    "height": 1.721,
+    "status": "common",
+    "wear": [
+     "chiton_long",
+     "himation"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair_grey",
+    "style": "parted",
+    "beard": true,
+    "colours": [
+     "sky_cloth",
+     "sky_cloth"
+    ],
+    "barefoot": false,
+    "prop": "tablets",
+    "clip": "walk",
+    "bend": 8,
+    "patched": false,
+    "story": "Xanthos, 63 lata, ściąga podatki dla urzędu. Przybył tu z wybrzeża. Co miesiąc odkłada obola na ofiarę. Chce, żeby syn uczył się w kolegium."
+   }
+  },
+  {
+   "model": "walker_clerk_1",
+   "stride": 0.797,
+   "cycle": 1.033,
+   "card": {
+    "role": "clerk",
+    "k": 1,
+    "model": "walker_clerk_1",
+    "name": "Myron",
+    "sex": "m",
+    "age": 47,
+    "band": "old",
+    "height": 1.701,
+    "status": "wealthy",
+    "wear": [
+     "chiton_long",
+     "himation"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair_grey",
+    "style": "parted",
+    "beard": true,
+    "colours": [
+     "purple_cloth",
+     "purple_cloth"
+    ],
+    "barefoot": false,
+    "prop": "tablets",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Myron, 47 lat, ściąga podatki dla urzędu. Jest z rodziny osadników z wyspy. Jego ród od trzech pokoleń zasiada w radzie. Wieczorami słucha rapsodów na agorze."
+   }
+  }
+ ],
+ "disgruntled_citizen": [
+  {
+   "model": "walker_disgruntled_citizen_0",
+   "stride": 0.686,
+   "cycle": 0.967,
+   "card": {
+    "role": "disgruntled_citizen",
+    "k": 0,
+    "model": "walker_disgruntled_citizen_0",
+    "name": "Eirene",
+    "sex": "f",
+    "age": 28,
+    "band": "adult",
+    "height": 1.656,
+    "status": "poor",
+    "wear": [
+     "peplos"
+    ],
+    "head": "",
+    "skin": "skin_light",
+    "hair": "hair",
+    "style": "long",
+    "beard": false,
+    "colours": [
+     "linen",
+     "wool_grey"
+    ],
+    "barefoot": false,
+    "prop": "",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Eirene, 28 lat, ma dość wysokich cen i pustych spichrzy. Wychowała się w porcie. Zimą sypia przy piecu piekarza. Chce, żeby syn uczył się w kolegium."
+   }
+  },
+  {
+   "model": "walker_disgruntled_citizen_1",
+   "stride": 0.656,
+   "cycle": 0.967,
+   "card": {
+    "role": "disgruntled_citizen",
+    "k": 1,
+    "model": "walker_disgruntled_citizen_1",
+    "name": "Iole",
+    "sex": "f",
+    "age": 40,
+    "band": "adult",
+    "height": 1.585,
+    "status": "poor",
+    "wear": [
+     "peplos"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair_brown",
+    "style": "long",
+    "beard": false,
+    "colours": [
+     "wool_grey",
+     "wool_grey"
+    ],
+    "barefoot": true,
+    "prop": "",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Iole, 40 lat, ma dość wysokich cen i pustych spichrzy. Urodziła się w tym mieście. Spłaca dług u kupca zboża. Wieczorami słucha rapsodów na agorze."
+   }
+  }
+ ],
+ "healer": [
+  {
+   "model": "walker_healer_0",
+   "stride": 0.628,
+   "cycle": 0.967,
+   "card": {
+    "role": "healer",
+    "k": 0,
+    "model": "walker_healer_0",
+    "name": "Thaleia",
+    "sex": "f",
+    "age": 63,
+    "band": "old",
+    "height": 1.516,
+    "status": "common",
+    "wear": [
+     "peplos"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair_grey",
+    "style": "buns",
+    "beard": false,
+    "colours": [
+     "linen",
+     "sky_cloth"
+    ],
+    "barefoot": false,
+    "prop": "staff_bag",
+    "clip": "walk",
+    "bend": 8,
+    "patched": false,
+    "story": "Thaleia, 63 lata, leczy ziołami i chodzi do chorych. Przybyła tu z wybrzeża. Co miesiąc odkłada obola na ofiarę. Zna każdą plotkę z agory."
+   }
+  },
+  {
+   "model": "walker_healer_1",
+   "stride": 0.805,
+   "cycle": 1.033,
+   "card": {
+    "role": "healer",
+    "k": 1,
+    "model": "walker_healer_1",
+    "name": "Nikias",
+    "sex": "m",
+    "age": 49,
+    "band": "old",
+    "height": 1.716,
+    "status": "common",
+    "wear": [
+     "chiton_long"
+    ],
+    "head": "",
+    "skin": "skin_light",
+    "hair": "hair_grey",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "sky_cloth",
+     "saffron_cloth"
+    ],
+    "barefoot": false,
+    "prop": "staff_bag",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Nikias, 49 lat, leczy ziołami i chodzi do chorych. Wychował się w porcie. Ma żonę i dwoje dzieci. Zawsze ma przy sobie amulet od matki."
+   }
+  }
+ ],
+ "nobleman": [
+  {
+   "model": "walker_nobleman_0",
+   "stride": 0.783,
+   "cycle": 1.033,
+   "card": {
+    "role": "nobleman",
+    "k": 0,
+    "model": "walker_nobleman_0",
+    "name": "Dion",
+    "sex": "m",
+    "age": 39,
+    "band": "adult",
+    "height": 1.67,
+    "status": "wealthy",
+    "wear": [
+     "chiton_long",
+     "himation"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "sky_cloth",
+     "sky_cloth"
+    ],
+    "barefoot": false,
+    "prop": "staff",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Dion, 39 lat, zasiada w radzie miasta. Pochodzi z rodu właścicieli winnic. Finansuje chór na święto. Zna każdą plotkę z agory."
+   }
+  },
+  {
+   "model": "walker_nobleman_1",
+   "stride": 0.823,
+   "cycle": 1.033,
+   "card": {
+    "role": "nobleman",
+    "k": 1,
+    "model": "walker_nobleman_1",
+    "name": "Glaukos",
+    "sex": "m",
+    "age": 53,
+    "band": "old",
+    "height": 1.755,
+    "status": "wealthy",
+    "wear": [
+     "chiton_long",
+     "himation"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair_grey",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "saffron_cloth",
+     "purple_cloth"
+    ],
+    "barefoot": false,
+    "prop": "staff",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Glaukos, 53 lata, zasiada w radzie miasta. Pochodzi z rodu właścicieli winnic. Utrzymuje kilka rodzin z dzierżawy ziemi. Marzy o podróży do wyroczni."
+   }
+  }
+ ],
+ "outlaw": [
+  {
+   "model": "walker_outlaw_0",
+   "stride": 1.419,
+   "cycle": 0.7,
+   "card": {
+    "role": "outlaw",
+    "k": 0,
+    "model": "walker_outlaw_0",
+    "name": "Menon",
+    "sex": "m",
+    "age": 25,
+    "band": "young",
+    "height": 1.68,
+    "status": "poor",
+    "wear": [
+     "exomis"
+    ],
+    "head": "pilos",
+    "skin": "skin",
+    "hair": "hair_brown",
+    "style": "parted",
+    "beard": true,
+    "colours": [
+     "dark_cloth",
+     "dark_cloth"
+    ],
+    "barefoot": true,
+    "prop": "club",
+    "clip": "run",
+    "bend": 0,
+    "patched": true,
+    "story": "Menon, 25 lat, napada na spichrze i kupców. Przybył tu z wybrzeża. Zimą sypia przy piecu piekarza. Chodzi co rano do fontanny przed świtem."
+   }
+  },
+  {
+   "model": "walker_outlaw_1",
+   "stride": 1.48,
+   "cycle": 0.7,
+   "card": {
+    "role": "outlaw",
+    "k": 1,
+    "model": "walker_outlaw_1",
+    "name": "Euthymos",
+    "sex": "m",
+    "age": 31,
+    "band": "adult",
+    "height": 1.752,
+    "status": "poor",
+    "wear": [
+     "exomis"
+    ],
+    "head": "pilos",
+    "skin": "skin_dark",
+    "hair": "hair",
+    "style": "buzzed",
+    "beard": false,
+    "colours": [
+     "dark_cloth",
+     "dark_cloth"
+    ],
+    "barefoot": true,
+    "prop": "club",
+    "clip": "run",
+    "bend": 0,
+    "patched": true,
+    "story": "Euthymos, 31 lat, napada na spichrze i kupców. Pochodzi z górskiej wioski. Zimą sypia przy piecu piekarza. Wieczorami słucha rapsodów na agorze."
+   }
+  }
+ ],
+ "peddler": [
+  {
+   "model": "walker_peddler_0",
+   "stride": 0.69,
+   "cycle": 0.967,
+   "card": {
+    "role": "peddler",
+    "k": 0,
+    "model": "walker_peddler_0",
+    "name": "Theano",
+    "sex": "f",
+    "age": 25,
+    "band": "young",
+    "height": 1.666,
+    "status": "poor",
+    "wear": [
+     "peplos"
+    ],
+    "head": "kerchief",
+    "skin": "skin",
+    "hair": "hair_brown",
+    "style": "buns",
+    "beard": false,
+    "colours": [
+     "wool_grey",
+     "wool_grey"
+    ],
+    "barefoot": true,
+    "prop": "hip_basket",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Theano, 25 lat, obnosi towar od domu do domu. Wychowała się w porcie. Żyje z dnia na dzień. Zna każdą plotkę z agory."
+   }
+  },
+  {
+   "model": "walker_peddler_1",
+   "stride": 0.648,
+   "cycle": 0.967,
+   "card": {
+    "role": "peddler",
+    "k": 1,
+    "model": "walker_peddler_1",
+    "name": "Kleo",
+    "sex": "f",
+    "age": 31,
+    "band": "adult",
+    "height": 1.564,
+    "status": "common",
+    "wear": [
+     "peplos"
+    ],
+    "head": "kerchief",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "long",
+    "beard": false,
+    "colours": [
+     "linen",
+     "sky_cloth"
+    ],
+    "barefoot": false,
+    "prop": "hip_basket",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Kleo, 31 lat, obnosi towar od domu do domu. Jest z rodziny osadników z wyspy. Oszczędza na własny warsztat. Marzy o podróży do wyroczni."
+   }
+  }
+ ],
+ "superintendent": [
+  {
+   "model": "walker_superintendent_0",
+   "stride": 0.802,
+   "cycle": 1.033,
+   "card": {
+    "role": "superintendent",
+    "k": 0,
+    "model": "walker_superintendent_0",
+    "name": "Euthymos",
+    "sex": "m",
+    "age": 56,
+    "band": "old",
+    "height": 1.71,
+    "status": "common",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "petasos",
+    "skin": "skin",
+    "hair": "hair_grey",
+    "style": "buzzed",
+    "beard": false,
+    "colours": [
+     "linen",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "rod",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Euthymos, 56 lat, pilnuje stanu budynków i dróg. Pochodzi z górskiej wioski. Oszczędza na własny warsztat. Zawsze ma przy sobie amulet od matki."
+   }
+  },
+  {
+   "model": "walker_superintendent_1",
+   "stride": 0.822,
+   "cycle": 1.033,
+   "card": {
+    "role": "superintendent",
+    "k": 1,
+    "model": "walker_superintendent_1",
+    "name": "Kleon",
+    "sex": "m",
+    "age": 57,
+    "band": "old",
+    "height": 1.753,
+    "status": "common",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "petasos",
+    "skin": "skin_dark",
+    "hair": "hair_grey",
+    "style": "short",
+    "beard": false,
+    "colours": [
+     "saffron_cloth",
+     "sage_cloth"
+    ],
+    "barefoot": false,
+    "prop": "rod",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Kleon, 57 lat, pilnuje stanu budynków i dróg. Urodził się w tym mieście. Oszczędza na własny warsztat. Nie opuścił żadnego święta od lat."
+   }
+  }
+ ],
+ "watchman": [
+  {
+   "model": "walker_watchman_0",
+   "stride": 0.79,
+   "cycle": 1.033,
+   "card": {
+    "role": "watchman",
+    "k": 0,
+    "model": "walker_watchman_0",
+    "name": "Menon",
+    "sex": "m",
+    "age": 22,
+    "band": "young",
+    "height": 1.684,
+    "status": "common",
+    "wear": [
+     "chiton_short",
+     "cuirass_hide"
+    ],
+    "head": "",
+    "skin": "skin_dark",
+    "hair": "hair",
+    "style": "short",
+    "beard": false,
+    "colours": [
+     "linen",
+     "saffron_cloth"
+    ],
+    "barefoot": false,
+    "prop": "spear_torch",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Menon, 22 lata, gasi pożary i pilnuje porządku. Pochodzi z górskiej wioski. Ma żonę i dwoje dzieci. Kłóci się z sąsiadem o miedzę."
+   }
+  },
+  {
+   "model": "walker_watchman_1",
+   "stride": 0.803,
+   "cycle": 1.033,
+   "card": {
+    "role": "watchman",
+    "k": 1,
+    "model": "walker_watchman_1",
+    "name": "Charmides",
+    "sex": "m",
+    "age": 43,
+    "band": "adult",
+    "height": 1.712,
+    "status": "poor",
+    "wear": [
+     "chiton_short",
+     "cuirass_hide"
+    ],
+    "head": "",
+    "skin": "skin_dark",
+    "hair": "hair",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "linen",
+     "wool_grey"
+    ],
+    "barefoot": false,
+    "prop": "spear_torch",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Charmides, 43 lata, gasi pożary i pilnuje porządku. Jest z rodziny osadników z wyspy. Zimą sypia przy piecu piekarza. Zna każdą plotkę z agory."
+   }
+  }
+ ],
+ "arms_vendor": [
+  {
+   "model": "walker_arms_vendor_0",
+   "stride": 0.755,
+   "cycle": 1.367,
+   "card": {
+    "role": "arms_vendor",
+    "k": 0,
+    "model": "walker_arms_vendor_0",
+    "name": "Menon",
+    "sex": "m",
+    "age": 47,
+    "band": "old",
+    "height": 1.758,
+    "status": "wealthy",
+    "wear": [
+     "chiton_short",
+     "apron_linen"
+    ],
+    "head": "",
+    "skin": "skin_light",
+    "hair": "hair_grey",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "sky_cloth",
+     "purple_cloth"
+    ],
+    "barefoot": false,
+    "prop": "shield_spears",
+    "clip": "hold",
+    "bend": 0,
+    "patched": false,
+    "story": "Menon, 47 lat, sprzedaje broń na agorze. Urodził się w tym mieście. Utrzymuje kilka rodzin z dzierżawy ziemi. Zawsze ma przy sobie amulet od matki."
+   }
+  },
+  {
+   "model": "walker_arms_vendor_1",
+   "stride": 0.732,
+   "cycle": 1.367,
+   "card": {
+    "role": "arms_vendor",
+    "k": 1,
+    "model": "walker_arms_vendor_1",
+    "name": "Timon",
+    "sex": "m",
+    "age": 27,
+    "band": "adult",
+    "height": 1.703,
+    "status": "wealthy",
+    "wear": [
+     "chiton_short",
+     "apron_linen"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "parted",
+    "beard": false,
+    "colours": [
+     "cloth",
+     "sky_cloth"
+    ],
+    "barefoot": false,
+    "prop": "shield_spears",
+    "clip": "hold",
+    "bend": 0,
+    "patched": false,
+    "story": "Timon, 27 lat, sprzedaje broń na agorze. Przybył tu z bogatego miasta na wybrzeżu. Finansuje chór na święto. Zawsze ma przy sobie amulet od matki."
+   }
+  }
+ ],
+ "artisan": [
+  {
+   "model": "walker_artisan_0",
+   "stride": 0.722,
+   "cycle": 1.367,
+   "card": {
+    "role": "artisan",
+    "k": 0,
+    "model": "walker_artisan_0",
+    "name": "Philon",
+    "sex": "m",
+    "age": 24,
+    "band": "young",
+    "height": 1.68,
+    "status": "poor",
+    "wear": [
+     "chiton_short",
+     "apron_hide"
+    ],
+    "head": "pilos",
+    "skin": "skin_dark",
+    "hair": "hair",
+    "style": "parted",
+    "beard": true,
+    "colours": [
+     "wool_grey",
+     "linen"
+    ],
+    "barefoot": true,
+    "prop": "toolbox",
+    "clip": "hold",
+    "bend": 0,
+    "patched": true,
+    "story": "Philon, 24 lata, naprawia i stawia budynki. Urodził się w tym mieście. Zimą sypia przy piecu piekarza. Nie opuścił żadnego święta od lat."
+   }
+  },
+  {
+   "model": "walker_artisan_1",
+   "stride": 0.764,
+   "cycle": 1.367,
+   "card": {
+    "role": "artisan",
+    "k": 1,
+    "model": "walker_artisan_1",
+    "name": "Philon",
+    "sex": "m",
+    "age": 59,
+    "band": "old",
+    "height": 1.778,
+    "status": "poor",
+    "wear": [
+     "chiton_short",
+     "apron_hide"
+    ],
+    "head": "pilos",
+    "skin": "skin_dark",
+    "hair": "hair_grey",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "linen",
+     "linen"
+    ],
+    "barefoot": true,
+    "prop": "toolbox",
+    "clip": "hold",
+    "bend": 0,
+    "patched": true,
+    "story": "Philon, 59 lat, naprawia i stawia budynki. Jest z rodziny osadników z wyspy. Żyje z dnia na dzień. Marzy o podróży do wyroczni."
+   }
+  }
+ ],
+ "deliveryman": [
+  {
+   "model": "walker_deliveryman_0",
+   "stride": 0.771,
+   "cycle": 1.033,
+   "card": {
+    "role": "deliveryman",
+    "k": 0,
+    "model": "walker_deliveryman_0",
+    "name": "Timon",
+    "sex": "m",
+    "age": 21,
+    "band": "young",
+    "height": 1.645,
+    "status": "common",
+    "wear": [
+     "exomis"
+    ],
+    "head": "",
+    "skin": "skin_light",
+    "hair": "hair",
+    "style": "short",
+    "beard": false,
+    "colours": [
+     "sky_cloth",
+     "saffron_cloth"
+    ],
+    "barefoot": false,
+    "prop": "shoulder_amphora",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Timon, 21 lat, nosi towar z magazynów na agorę. Przyszedł tu za pracą. Mieszka w domu z małym podwórzem. Kłóci się z sąsiadem o miedzę."
+   }
+  },
+  {
+   "model": "walker_deliveryman_1",
+   "stride": 0.827,
+   "cycle": 1.033,
+   "card": {
+    "role": "deliveryman",
+    "k": 1,
+    "model": "walker_deliveryman_1",
+    "name": "Dion",
+    "sex": "m",
+    "age": 28,
+    "band": "adult",
+    "height": 1.763,
+    "status": "poor",
+    "wear": [
+     "exomis"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "parted",
+    "beard": true,
+    "colours": [
+     "wool_grey",
+     "wool_grey"
+    ],
+    "barefoot": true,
+    "prop": "shoulder_amphora",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Dion, 28 lat, nosi towar z magazynów na agorę. Urodził się w tym mieście. Żyje z dnia na dzień. Marzy o podróży do wyroczni."
+   }
+  }
+ ],
+ "food_vendor": [
+  {
+   "model": "walker_food_vendor_0",
+   "stride": 0.673,
+   "cycle": 1.367,
+   "card": {
+    "role": "food_vendor",
+    "k": 0,
+    "model": "walker_food_vendor_0",
+    "name": "Chloe",
+    "sex": "f",
+    "age": 32,
+    "band": "adult",
+    "height": 1.558,
+    "status": "poor",
+    "wear": [
+     "peplos"
+    ],
+    "head": "kerchief",
+    "skin": "skin",
+    "hair": "hair_brown",
+    "style": "long",
+    "beard": false,
+    "colours": [
+     "wool_grey",
+     "linen"
+    ],
+    "barefoot": true,
+    "prop": "bread_basket",
+    "clip": "hold",
+    "bend": 0,
+    "patched": true,
+    "story": "Chloe, 32 lata, sprzedaje chleb i jedzenie na agorze. Przyszła tu za pracą. Spłaca dług u kupca zboża. Zna każdą plotkę z agory."
+   }
+  },
+  {
+   "model": "walker_food_vendor_1",
+   "stride": 0.707,
+   "cycle": 1.367,
+   "card": {
+    "role": "food_vendor",
+    "k": 1,
+    "model": "walker_food_vendor_1",
+    "name": "Korinna",
+    "sex": "f",
+    "age": 52,
+    "band": "old",
+    "height": 1.635,
+    "status": "common",
+    "wear": [
+     "peplos"
+    ],
+    "head": "kerchief",
+    "skin": "skin_light",
+    "hair": "hair_grey",
+    "style": "long",
+    "beard": false,
+    "colours": [
+     "linen",
+     "cloth"
+    ],
+    "barefoot": false,
+    "prop": "bread_basket",
+    "clip": "hold",
+    "bend": 0,
+    "patched": false,
+    "story": "Korinna, 52 lata, sprzedaje chleb i jedzenie na agorze. Przybyła tu z wybrzeża. Mieszka w domu z małym podwórzem. Chodzi co rano do fontanny przed świtem."
+   }
+  }
+ ],
+ "fleece_vendor": [
+  {
+   "model": "walker_fleece_vendor_0",
+   "stride": 0.676,
+   "cycle": 1.367,
+   "card": {
+    "role": "fleece_vendor",
+    "k": 0,
+    "model": "walker_fleece_vendor_0",
+    "name": "Melissa",
+    "sex": "f",
+    "age": 33,
+    "band": "adult",
+    "height": 1.564,
+    "status": "common",
+    "wear": [
+     "chiton_long"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair_brown",
+    "style": "buns",
+    "beard": false,
+    "colours": [
+     "cloth",
+     "saffron_cloth"
+    ],
+    "barefoot": false,
+    "prop": "wool_bale",
+    "clip": "hold",
+    "bend": 0,
+    "patched": false,
+    "story": "Melissa, 33 lata, sprzedaje runo na agorze. Urodziła się w tym mieście. Oszczędza na własny warsztat. Zna każdą plotkę z agory."
+   }
+  },
+  {
+   "model": "walker_fleece_vendor_1",
+   "stride": 0.67,
+   "cycle": 1.367,
+   "card": {
+    "role": "fleece_vendor",
+    "k": 1,
+    "model": "walker_fleece_vendor_1",
+    "name": "Chloe",
+    "sex": "f",
+    "age": 34,
+    "band": "adult",
+    "height": 1.551,
+    "status": "common",
+    "wear": [
+     "peplos"
+    ],
+    "head": "",
+    "skin": "skin_light",
+    "hair": "hair",
+    "style": "buns",
+    "beard": false,
+    "colours": [
+     "linen",
+     "sage_cloth"
+    ],
+    "barefoot": false,
+    "prop": "wool_bale",
+    "clip": "hold",
+    "bend": 0,
+    "patched": false,
+    "story": "Chloe, 34 lata, sprzedaje runo na agorze. Jest z rodziny osadników z wyspy. Mieszka w domu z małym podwórzem. Marzy o podróży do wyroczni."
+   }
+  }
+ ],
+ "goatherd": [
+  {
+   "model": "walker_goatherd_0",
+   "stride": 0.68,
+   "cycle": 0.967,
+   "card": {
+    "role": "goatherd",
+    "k": 0,
+    "model": "walker_goatherd_0",
+    "name": "Glykera",
+    "sex": "f",
+    "age": 19,
+    "band": "young",
+    "height": 1.641,
+    "status": "poor",
+    "wear": [
+     "peplos"
+    ],
+    "head": "kerchief",
+    "skin": "skin_dark",
+    "hair": "hair_brown",
+    "style": "long",
+    "beard": false,
+    "colours": [
+     "wool_grey",
+     "wool_grey"
+    ],
+    "barefoot": true,
+    "prop": "crook",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Glykera, 19 lat, pasie kozy na zboczach. Wychowała się w porcie. Zimą sypia przy piecu piekarza. Chodzi co rano do fontanny przed świtem."
+   }
+  },
+  {
+   "model": "walker_goatherd_1",
+   "stride": 0.79,
+   "cycle": 1.033,
+   "card": {
+    "role": "goatherd",
+    "k": 1,
+    "model": "walker_goatherd_1",
+    "name": "Theron",
+    "sex": "m",
+    "age": 17,
+    "band": "young",
+    "height": 1.686,
+    "status": "poor",
+    "wear": [
+     "exomis"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "parted",
+    "beard": false,
+    "colours": [
+     "wool_grey",
+     "linen"
+    ],
+    "barefoot": true,
+    "prop": "crook",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Theron, 17 lat, pasie kozy na zboczach. Jest z rodziny osadników z wyspy. Dzieli izbę z bratem i jego rodziną. Zawsze ma przy sobie amulet od matki."
+   }
+  }
+ ],
+ "horse_trainer": [
+  {
+   "model": "walker_horse_trainer_0",
+   "stride": 0.799,
+   "cycle": 1.033,
+   "card": {
+    "role": "horse_trainer",
+    "k": 0,
+    "model": "walker_horse_trainer_0",
+    "name": "Polemon",
+    "sex": "m",
+    "age": 40,
+    "band": "adult",
+    "height": 1.705,
+    "status": "common",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "petasos",
+    "skin": "skin_dark",
+    "hair": "hair",
+    "style": "parted",
+    "beard": false,
+    "colours": [
+     "cloth",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "bridle",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Polemon, 40 lat, ujeżdża i sprzedaje konie. Pochodzi z górskiej wioski. Ma żonę i dwoje dzieci. Zna każdą plotkę z agory."
+   }
+  },
+  {
+   "model": "walker_horse_trainer_1",
+   "stride": 0.776,
+   "cycle": 1.033,
+   "card": {
+    "role": "horse_trainer",
+    "k": 1,
+    "model": "walker_horse_trainer_1",
+    "name": "Thrasyllos",
+    "sex": "m",
+    "age": 35,
+    "band": "adult",
+    "height": 1.655,
+    "status": "common",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "petasos",
+    "skin": "skin_dark",
+    "hair": "hair",
+    "style": "parted",
+    "beard": true,
+    "colours": [
+     "cloth",
+     "saffron_cloth"
+    ],
+    "barefoot": false,
+    "prop": "bridle",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Thrasyllos, 35 lat, ujeżdża i sprzedaje konie. Wychował się w porcie. Mieszka w domu z małym podwórzem. Wieczorami słucha rapsodów na agorze."
+   }
+  }
+ ],
+ "oil_vendor": [
+  {
+   "model": "walker_oil_vendor_0",
+   "stride": 0.734,
+   "cycle": 1.367,
+   "card": {
+    "role": "oil_vendor",
+    "k": 0,
+    "model": "walker_oil_vendor_0",
+    "name": "Xanthos",
+    "sex": "m",
+    "age": 28,
+    "band": "adult",
+    "height": 1.709,
+    "status": "common",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "",
+    "skin": "skin_light",
+    "hair": "hair",
+    "style": "short",
+    "beard": false,
+    "colours": [
+     "saffron_cloth",
+     "sage_cloth"
+    ],
+    "barefoot": false,
+    "prop": "oil_amphora",
+    "clip": "hold",
+    "bend": 0,
+    "patched": false,
+    "story": "Xanthos, 28 lat, sprzedaje oliwę na agorze. Wychował się w porcie. Oszczędza na własny warsztat. Zna każdą plotkę z agory."
+   }
+  },
+  {
+   "model": "walker_oil_vendor_1",
+   "stride": 0.707,
+   "cycle": 1.367,
+   "card": {
+    "role": "oil_vendor",
+    "k": 1,
+    "model": "walker_oil_vendor_1",
+    "name": "Dion",
+    "sex": "m",
+    "age": 55,
+    "band": "old",
+    "height": 1.646,
+    "status": "common",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "",
+    "skin": "skin_light",
+    "hair": "hair_grey",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "sage_cloth",
+     "cloth"
+    ],
+    "barefoot": false,
+    "prop": "oil_amphora",
+    "clip": "hold",
+    "bend": 0,
+    "patched": false,
+    "story": "Dion, 55 lat, sprzedaje oliwę na agorze. Jest z rodziny osadników z wyspy. Oszczędza na własny warsztat. Wieczorami słucha rapsodów na agorze."
+   }
+  }
+ ],
+ "shepherd": [
+  {
+   "model": "walker_shepherd_0",
+   "stride": 0.793,
+   "cycle": 1.033,
+   "card": {
+    "role": "shepherd",
+    "k": 0,
+    "model": "walker_shepherd_0",
+    "name": "Hippon",
+    "sex": "m",
+    "age": 33,
+    "band": "adult",
+    "height": 1.692,
+    "status": "common",
+    "wear": [
+     "exomis",
+     "himation"
+    ],
+    "head": "petasos",
+    "skin": "skin_dark",
+    "hair": "hair",
+    "style": "buzzed",
+    "beard": true,
+    "colours": [
+     "sage_cloth",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "crook",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Hippon, 33 lata, pasie owce i strzyże je wiosną. Przyszedł tu za pracą. Ma żonę i dwoje dzieci. Zawsze ma przy sobie amulet od matki."
+   }
+  },
+  {
+   "model": "walker_shepherd_1",
+   "stride": 0.843,
+   "cycle": 1.033,
+   "card": {
+    "role": "shepherd",
+    "k": 1,
+    "model": "walker_shepherd_1",
+    "name": "Theron",
+    "sex": "m",
+    "age": 27,
+    "band": "adult",
+    "height": 1.797,
+    "status": "poor",
+    "wear": [
+     "exomis",
+     "himation"
+    ],
+    "head": "petasos",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "linen",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "crook",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Theron, 27 lat, pasie owce i strzyże je wiosną. Przyszedł tu za pracą. Zimą sypia przy piecu piekarza. Kłóci się z sąsiadem o miedzę."
+   }
+  }
+ ],
+ "wine_vendor": [
+  {
+   "model": "walker_wine_vendor_0",
+   "stride": 0.747,
+   "cycle": 1.367,
+   "card": {
+    "role": "wine_vendor",
+    "k": 0,
+    "model": "walker_wine_vendor_0",
+    "name": "Ariston",
+    "sex": "m",
+    "age": 41,
+    "band": "adult",
+    "height": 1.739,
+    "status": "common",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair_brown",
+    "style": "parted",
+    "beard": false,
+    "colours": [
+     "linen",
+     "saffron_cloth"
+    ],
+    "barefoot": false,
+    "prop": "wine_jug",
+    "clip": "hold",
+    "bend": 0,
+    "patched": false,
+    "story": "Ariston, 41 lat, sprzedaje wino na agorze. Wychował się w porcie. Ma żonę i dwoje dzieci. Chodzi co rano do fontanny przed świtem."
+   }
+  },
+  {
+   "model": "walker_wine_vendor_1",
+   "stride": 0.732,
+   "cycle": 1.367,
+   "card": {
+    "role": "wine_vendor",
+    "k": 1,
+    "model": "walker_wine_vendor_1",
+    "name": "Ariston",
+    "sex": "m",
+    "age": 34,
+    "band": "adult",
+    "height": 1.703,
+    "status": "common",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair_brown",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "cloth",
+     "sky_cloth"
+    ],
+    "barefoot": false,
+    "prop": "wine_jug",
+    "clip": "hold",
+    "bend": 0,
+    "patched": false,
+    "story": "Ariston, 34 lata, sprzedaje wino na agorze. Przybył tu z wybrzeża. Ma żonę i dwoje dzieci. Kłóci się z sąsiadem o miedzę."
+   }
+  }
+ ],
+ "priest": [
+  {
+   "model": "walker_priest_0",
+   "stride": 0.783,
+   "cycle": 1.033,
+   "card": {
+    "role": "priest",
+    "k": 0,
+    "model": "walker_priest_0",
+    "name": "Thrasyllos",
+    "sex": "m",
+    "age": 30,
+    "band": "adult",
+    "height": 1.671,
+    "status": "wealthy",
+    "wear": [
+     "chiton_long"
+    ],
+    "head": "wreath",
+    "skin": "skin_light",
+    "hair": "hair",
+    "style": "parted",
+    "beard": true,
+    "colours": [
+     "linen",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "phiale",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Thrasyllos, 30 lat, składa ofiary w sanktuarium. Pochodzi z rodu właścicieli winnic. Finansuje chór na święto. Zawsze ma przy sobie amulet od matki."
+   }
+  },
+  {
+   "model": "walker_priest_1",
+   "stride": 0.807,
+   "cycle": 1.033,
+   "card": {
+    "role": "priest",
+    "k": 1,
+    "model": "walker_priest_1",
+    "name": "Theron",
+    "sex": "m",
+    "age": 57,
+    "band": "old",
+    "height": 1.721,
+    "status": "wealthy",
+    "wear": [
+     "chiton_long"
+    ],
+    "head": "wreath",
+    "skin": "skin",
+    "hair": "hair_grey",
+    "style": "short",
+    "beard": false,
+    "colours": [
+     "linen",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "phiale",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Theron, 57 lat, składa ofiary w sanktuarium. Przybył tu z bogatego miasta na wybrzeżu. Ma dom z dziedzińcem blisko agory. Marzy o podróży do wyroczni."
+   }
+  }
+ ],
+ "philosopher": [
+  {
+   "model": "walker_philosopher_0",
+   "stride": 0.775,
+   "cycle": 1.033,
+   "card": {
+    "role": "philosopher",
+    "k": 0,
+    "model": "walker_philosopher_0",
+    "name": "Bion",
+    "sex": "m",
+    "age": 39,
+    "band": "adult",
+    "height": 1.653,
+    "status": "wealthy",
+    "wear": [
+     "himation"
+    ],
+    "head": "",
+    "skin": "skin_dark",
+    "hair": "hair",
+    "style": "buzzed",
+    "beard": true,
+    "colours": [
+     "linen",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "scroll",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Bion, 39 lat, naucza na podium. Urodził się w tym mieście. Jego ród od trzech pokoleń zasiada w radzie. Marzy o podróży do wyroczni."
+   }
+  },
+  {
+   "model": "walker_philosopher_1",
+   "stride": 0.834,
+   "cycle": 1.033,
+   "card": {
+    "role": "philosopher",
+    "k": 1,
+    "model": "walker_philosopher_1",
+    "name": "Straton",
+    "sex": "m",
+    "age": 56,
+    "band": "old",
+    "height": 1.779,
+    "status": "common",
+    "wear": [
+     "himation"
+    ],
+    "head": "",
+    "skin": "skin_dark",
+    "hair": "hair_grey",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "linen",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "scroll",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Straton, 56 lat, naucza na podium. Jest z rodziny osadników z wyspy. Ma żonę i dwoje dzieci. Nie opuścił żadnego święta od lat."
+   }
+  }
+ ],
+ "actor": [
+  {
+   "model": "walker_actor_0",
+   "stride": 0.786,
+   "cycle": 1.033,
+   "card": {
+    "role": "actor",
+    "k": 0,
+    "model": "walker_actor_0",
+    "name": "Xanthos",
+    "sex": "m",
+    "age": 50,
+    "band": "old",
+    "height": 1.676,
+    "status": "wealthy",
+    "wear": [
+     "chiton_long"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair_grey",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "purple_cloth",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "mask",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Xanthos, 50 lat, gra w teatrze. Urodził się w tym mieście. Ma dom z dziedzińcem blisko agory. Chce, żeby syn uczył się w kolegium."
+   }
+  },
+  {
+   "model": "walker_actor_1",
+   "stride": 0.775,
+   "cycle": 1.033,
+   "card": {
+    "role": "actor",
+    "k": 1,
+    "model": "walker_actor_1",
+    "name": "Pasion",
+    "sex": "m",
+    "age": 31,
+    "band": "adult",
+    "height": 1.653,
+    "status": "common",
+    "wear": [
+     "chiton_long"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "short",
+    "beard": false,
+    "colours": [
+     "saffron_cloth",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "mask",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Pasion, 31 lat, gra w teatrze. Urodził się w tym mieście. Co miesiąc odkłada obola na ofiarę. Zna każdą plotkę z agory."
+   }
+  }
+ ],
+ "competitor": [
+  {
+   "model": "walker_competitor_0",
+   "stride": 1.487,
+   "cycle": 0.7,
+   "card": {
+    "role": "competitor",
+    "k": 0,
+    "model": "walker_competitor_0",
+    "name": "Hippon",
+    "sex": "m",
+    "age": 28,
+    "band": "adult",
+    "height": 1.761,
+    "status": "poor",
+    "wear": [
+     "loincloth"
+    ],
+    "head": "",
+    "skin": "skin_dark",
+    "hair": "hair_brown",
+    "style": "parted",
+    "beard": false,
+    "colours": [
+     "wool_grey",
+     "linen"
+    ],
+    "barefoot": true,
+    "prop": "discus",
+    "clip": "run",
+    "bend": 0,
+    "patched": true,
+    "story": "Hippon, 28 lat, startuje w igrzyskach. Przybył tu z wybrzeża. Żyje z dnia na dzień. Wieczorami słucha rapsodów na agorze."
+   }
+  },
+  {
+   "model": "walker_competitor_1",
+   "stride": 1.424,
+   "cycle": 0.7,
+   "card": {
+    "role": "competitor",
+    "k": 1,
+    "model": "walker_competitor_1",
+    "name": "Zenon",
+    "sex": "m",
+    "age": 23,
+    "band": "young",
+    "height": 1.686,
+    "status": "wealthy",
+    "wear": [
+     "loincloth"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "cloth",
+     "sky_cloth"
+    ],
+    "barefoot": true,
+    "prop": "discus",
+    "clip": "run",
+    "bend": 0,
+    "patched": false,
+    "story": "Zenon, 23 lata, startuje w igrzyskach. Przybył tu z bogatego miasta na wybrzeżu. Ma dom z dziedzińcem blisko agory. Kłóci się z sąsiadem o miedzę."
+   }
+  }
+ ],
+ "stonecutter": [
+  {
+   "model": "walker_stonecutter_0",
+   "stride": 0.79,
+   "cycle": 1.033,
+   "card": {
+    "role": "stonecutter",
+    "k": 0,
+    "model": "walker_stonecutter_0",
+    "name": "Hippon",
+    "sex": "m",
+    "age": 23,
+    "band": "young",
+    "height": 1.684,
+    "status": "common",
+    "wear": [
+     "exomis",
+     "apron_hide"
+    ],
+    "head": "",
+    "skin": "skin_dark",
+    "hair": "hair",
+    "style": "short",
+    "beard": false,
+    "colours": [
+     "cloth",
+     "sage_cloth"
+    ],
+    "barefoot": false,
+    "prop": "hammer_chisel",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Hippon, 23 lata, łupie marmur w kamieniołomie. Wychował się w porcie. Oszczędza na własny warsztat. Chodzi co rano do fontanny przed świtem."
+   }
+  },
+  {
+   "model": "walker_stonecutter_1",
+   "stride": 0.795,
+   "cycle": 1.033,
+   "card": {
+    "role": "stonecutter",
+    "k": 1,
+    "model": "walker_stonecutter_1",
+    "name": "Ariston",
+    "sex": "m",
+    "age": 27,
+    "band": "adult",
+    "height": 1.696,
+    "status": "poor",
+    "wear": [
+     "exomis",
+     "apron_hide"
+    ],
+    "head": "",
+    "skin": "skin_dark",
+    "hair": "hair",
+    "style": "short",
+    "beard": false,
+    "colours": [
+     "wool_grey",
+     "wool_grey"
+    ],
+    "barefoot": true,
+    "prop": "hammer_chisel",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Ariston, 27 lat, łupie marmur w kamieniołomie. Pochodzi z górskiej wioski. Zimą sypia przy piecu piekarza. Chodzi co rano do fontanny przed świtem."
+   }
+  }
+ ],
+ "miner": [
+  {
+   "model": "walker_miner_0",
+   "stride": 0.805,
+   "cycle": 1.033,
+   "card": {
+    "role": "miner",
+    "k": 0,
+    "model": "walker_miner_0",
+    "name": "Glaukos",
+    "sex": "m",
+    "age": 44,
+    "band": "adult",
+    "height": 1.718,
+    "status": "poor",
+    "wear": [
+     "loincloth"
+    ],
+    "head": "cap",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "linen",
+     "wool_grey"
+    ],
+    "barefoot": true,
+    "prop": "pickaxe",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Glaukos, 44 lata, kopie rudę w kopalni. Przyszedł tu za pracą. Spłaca dług u kupca zboża. Nie opuścił żadnego święta od lat."
+   }
+  },
+  {
+   "model": "walker_miner_1",
+   "stride": 0.809,
+   "cycle": 1.033,
+   "card": {
+    "role": "miner",
+    "k": 1,
+    "model": "walker_miner_1",
+    "name": "Nikias",
+    "sex": "m",
+    "age": 49,
+    "band": "old",
+    "height": 1.725,
+    "status": "poor",
+    "wear": [
+     "loincloth"
+    ],
+    "head": "cap",
+    "skin": "skin",
+    "hair": "hair_grey",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "wool_grey",
+     "linen"
+    ],
+    "barefoot": true,
+    "prop": "pickaxe",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Nikias, 49 lat, kopie rudę w kopalni. Pochodzi z górskiej wioski. Żyje z dnia na dzień. Zawsze ma przy sobie amulet od matki."
+   }
+  }
+ ],
+ "lumberjack": [
+  {
+   "model": "walker_lumberjack_0",
+   "stride": 0.805,
+   "cycle": 1.033,
+   "card": {
+    "role": "lumberjack",
+    "k": 0,
+    "model": "walker_lumberjack_0",
+    "name": "Timon",
+    "sex": "m",
+    "age": 36,
+    "band": "adult",
+    "height": 1.716,
+    "status": "common",
+    "wear": [
+     "exomis"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "parted",
+    "beard": false,
+    "colours": [
+     "linen",
+     "saffron_cloth"
+    ],
+    "barefoot": false,
+    "prop": "axe",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Timon, 36 lat, ścina drzewa w lesie. Urodził się w tym mieście. Mieszka w domu z małym podwórzem. Wieczorami słucha rapsodów na agorze."
+   }
+  },
+  {
+   "model": "walker_lumberjack_1",
+   "stride": 0.809,
+   "cycle": 1.033,
+   "card": {
+    "role": "lumberjack",
+    "k": 1,
+    "model": "walker_lumberjack_1",
+    "name": "Theron",
+    "sex": "m",
+    "age": 46,
+    "band": "old",
+    "height": 1.726,
+    "status": "poor",
+    "wear": [
+     "exomis"
+    ],
+    "head": "",
+    "skin": "skin_dark",
+    "hair": "hair_grey",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "linen",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "axe",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Theron, 46 lat, ścina drzewa w lesie. Wychował się w porcie. Dzieli izbę z bratem i jego rodziną. Zawsze ma przy sobie amulet od matki."
+   }
+  }
+ ],
+ "hunter": [
+  {
+   "model": "walker_hunter_0",
+   "stride": 0.78,
+   "cycle": 1.033,
+   "card": {
+    "role": "hunter",
+    "k": 0,
+    "model": "walker_hunter_0",
+    "name": "Sostratos",
+    "sex": "m",
+    "age": 29,
+    "band": "adult",
+    "height": 1.663,
+    "status": "poor",
+    "wear": [
+     "chiton_short",
+     "leg_wraps"
+    ],
+    "head": "petasos",
+    "skin": "skin_light",
+    "hair": "hair",
+    "style": "short",
+    "beard": false,
+    "colours": [
+     "wool_grey",
+     "wool_grey"
+    ],
+    "barefoot": true,
+    "prop": "javelin",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Sostratos, 29 lat, poluje na zwierzynę. Urodził się w tym mieście. Zimą sypia przy piecu piekarza. Wieczorami słucha rapsodów na agorze."
+   }
+  },
+  {
+   "model": "walker_hunter_1",
+   "stride": 0.799,
+   "cycle": 1.033,
+   "card": {
+    "role": "hunter",
+    "k": 1,
+    "model": "walker_hunter_1",
+    "name": "Polemon",
+    "sex": "m",
+    "age": 38,
+    "band": "adult",
+    "height": 1.705,
+    "status": "poor",
+    "wear": [
+     "chiton_short",
+     "leg_wraps"
+    ],
+    "head": "petasos",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "wool_grey",
+     "wool_grey"
+    ],
+    "barefoot": false,
+    "prop": "javelin",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Polemon, 38 lat, poluje na zwierzynę. Przybył tu z wybrzeża. Żyje z dnia na dzień. Nie opuścił żadnego święta od lat."
+   }
+  }
+ ],
+ "fisherman": [
+  {
+   "model": "walker_fisherman_0",
+   "stride": 0.732,
+   "cycle": 1.367,
+   "card": {
+    "role": "fisherman",
+    "k": 0,
+    "model": "walker_fisherman_0",
+    "name": "Xanthos",
+    "sex": "m",
+    "age": 57,
+    "band": "old",
+    "height": 1.704,
+    "status": "common",
+    "wear": [
+     "loincloth"
+    ],
+    "head": "pilos",
+    "skin": "skin",
+    "hair": "hair_grey",
+    "style": "parted",
+    "beard": true,
+    "colours": [
+     "saffron_cloth",
+     "linen"
+    ],
+    "barefoot": true,
+    "prop": "net_basket",
+    "clip": "hold",
+    "bend": 0,
+    "patched": false,
+    "story": "Xanthos, 57 lat, łowi ryby z łodzi. Urodził się w tym mieście. Ma żonę i dwoje dzieci. Kłóci się z sąsiadem o miedzę."
+   }
+  },
+  {
+   "model": "walker_fisherman_1",
+   "stride": 0.726,
+   "cycle": 1.367,
+   "card": {
+    "role": "fisherman",
+    "k": 1,
+    "model": "walker_fisherman_1",
+    "name": "Kleon",
+    "sex": "m",
+    "age": 47,
+    "band": "old",
+    "height": 1.689,
+    "status": "poor",
+    "wear": [
+     "loincloth"
+    ],
+    "head": "pilos",
+    "skin": "skin_dark",
+    "hair": "hair_grey",
+    "style": "parted",
+    "beard": true,
+    "colours": [
+     "wool_grey",
+     "linen"
+    ],
+    "barefoot": true,
+    "prop": "net_basket",
+    "clip": "hold",
+    "bend": 0,
+    "patched": true,
+    "story": "Kleon, 47 lat, łowi ryby z łodzi. Jest z rodziny osadników z wyspy. Spłaca dług u kupca zboża. Chodzi co rano do fontanny przed świtem."
+   }
+  }
+ ],
+ "urchin_gatherer": [
+  {
+   "model": "walker_urchin_gatherer_0",
+   "stride": 0.738,
+   "cycle": 1.367,
+   "card": {
+    "role": "urchin_gatherer",
+    "k": 0,
+    "model": "walker_urchin_gatherer_0",
+    "name": "Euthymos",
+    "sex": "m",
+    "age": 44,
+    "band": "adult",
+    "height": 1.717,
+    "status": "poor",
+    "wear": [
+     "loincloth"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair_brown",
+    "style": "short",
+    "beard": false,
+    "colours": [
+     "wool_grey",
+     "wool_grey"
+    ],
+    "barefoot": true,
+    "prop": "urchin_basket",
+    "clip": "hold",
+    "bend": 0,
+    "patched": true,
+    "story": "Euthymos, 44 lata, wyławia jeżowce przy brzegu. Pochodzi z górskiej wioski. Zimą sypia przy piecu piekarza. Kłóci się z sąsiadem o miedzę."
+   }
+  },
+  {
+   "model": "walker_urchin_gatherer_1",
+   "stride": 0.711,
+   "cycle": 1.367,
+   "card": {
+    "role": "urchin_gatherer",
+    "k": 1,
+    "model": "walker_urchin_gatherer_1",
+    "name": "Kleon",
+    "sex": "m",
+    "age": 43,
+    "band": "adult",
+    "height": 1.654,
+    "status": "poor",
+    "wear": [
+     "loincloth"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "wool_grey",
+     "wool_grey"
+    ],
+    "barefoot": true,
+    "prop": "urchin_basket",
+    "clip": "hold",
+    "bend": 0,
+    "patched": true,
+    "story": "Kleon, 43 lata, wyławia jeżowce przy brzegu. Pochodzi z górskiej wioski. Żyje z dnia na dzień. Wieczorami słucha rapsodów na agorze."
+   }
+  }
+ ],
+ "sentry": [
+  {
+   "model": "walker_sentry_0",
+   "stride": 0.703,
+   "cycle": 1.1,
+   "card": {
+    "role": "sentry",
+    "k": 0,
+    "model": "walker_sentry_0",
+    "name": "Kallias",
+    "sex": "m",
+    "age": 31,
+    "band": "adult",
+    "height": 1.674,
+    "status": "common",
+    "wear": [
+     "chiton_short",
+     "cuirass_linen"
+    ],
+    "head": "helmet",
+    "skin": "skin_dark",
+    "hair": "hair_brown",
+    "style": "short",
+    "beard": false,
+    "colours": [
+     "linen",
+     "cloth"
+    ],
+    "barefoot": false,
+    "prop": "spear_shield",
+    "clip": "march",
+    "bend": 0,
+    "patched": false,
+    "story": "Kallias, 31 lat, strzeże pałacu. Jest z rodziny osadników z wyspy. Co miesiąc odkłada obola na ofiarę. Chodzi co rano do fontanny przed świtem."
+   }
+  },
+  {
+   "model": "walker_sentry_1",
+   "stride": 0.751,
+   "cycle": 1.1,
+   "card": {
+    "role": "sentry",
+    "k": 1,
+    "model": "walker_sentry_1",
+    "name": "Dion",
+    "sex": "m",
+    "age": 35,
+    "band": "adult",
+    "height": 1.789,
+    "status": "common",
+    "wear": [
+     "chiton_short",
+     "cuirass_linen"
+    ],
+    "head": "helmet",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "sky_cloth",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "spear_shield",
+    "clip": "march",
+    "bend": 0,
+    "patched": false,
+    "story": "Dion, 35 lat, strzeże pałacu. Przybył tu z wybrzeża. Oszczędza na własny warsztat. Zna każdą plotkę z agory."
+   }
+  }
+ ],
+ "scholar": [
+  {
+   "model": "walker_scholar_0",
+   "stride": 0.764,
+   "cycle": 1.033,
+   "card": {
+    "role": "scholar",
+    "k": 0,
+    "model": "walker_scholar_0",
+    "name": "Nikias",
+    "sex": "m",
+    "age": 70,
+    "band": "old",
+    "height": 1.629,
+    "status": "common",
+    "wear": [
+     "himation"
+    ],
+    "head": "",
+    "skin": "skin_dark",
+    "hair": "hair_grey",
+    "style": "buzzed",
+    "beard": true,
+    "colours": [
+     "cloth",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "scrolls",
+    "clip": "walk",
+    "bend": 8,
+    "patched": false,
+    "story": "Nikias, 70 lat, pisze i uczy na uniwersytecie. Jest z rodziny osadników z wyspy. Ma żonę i dwoje dzieci. Chce, żeby syn uczył się w kolegium."
+   }
+  },
+  {
+   "model": "walker_scholar_1",
+   "stride": 0.804,
+   "cycle": 1.033,
+   "card": {
+    "role": "scholar",
+    "k": 1,
+    "model": "walker_scholar_1",
+    "name": "Bion",
+    "sex": "m",
+    "age": 62,
+    "band": "old",
+    "height": 1.714,
+    "status": "wealthy",
+    "wear": [
+     "himation"
+    ],
+    "head": "",
+    "skin": "skin_dark",
+    "hair": "hair_grey",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "sky_cloth",
+     "sky_cloth"
+    ],
+    "barefoot": false,
+    "prop": "scrolls",
+    "clip": "walk",
+    "bend": 8,
+    "patched": false,
+    "story": "Bion, 62 lata, pisze i uczy na uniwersytecie. Urodził się w tym mieście. Ma dom z dziedzińcem blisko agory. Chce, żeby syn uczył się w kolegium."
+   }
+  }
+ ],
+ "astronomer": [
+  {
+   "model": "walker_astronomer_0",
+   "stride": 0.758,
+   "cycle": 1.367,
+   "card": {
+    "role": "astronomer",
+    "k": 0,
+    "model": "walker_astronomer_0",
+    "name": "Philon",
+    "sex": "m",
+    "age": 44,
+    "band": "adult",
+    "height": 1.764,
+    "status": "wealthy",
+    "wear": [
+     "chiton_long",
+     "himation"
+    ],
+    "head": "",
+    "skin": "skin_dark",
+    "hair": "hair_grey",
+    "style": "buzzed",
+    "beard": true,
+    "colours": [
+     "dark_cloth",
+     "wool_grey"
+    ],
+    "barefoot": false,
+    "prop": "armillary",
+    "clip": "hold",
+    "bend": 0,
+    "patched": false,
+    "story": "Philon, 44 lata, liczy ruchy gwiazd w obserwatorium. Jest z rodziny osadników z wyspy. Finansuje chór na święto. Kłóci się z sąsiadem o miedzę."
+   }
+  },
+  {
+   "model": "walker_astronomer_1",
+   "stride": 0.763,
+   "cycle": 1.367,
+   "card": {
+    "role": "astronomer",
+    "k": 1,
+    "model": "walker_astronomer_1",
+    "name": "Xanthos",
+    "sex": "m",
+    "age": 56,
+    "band": "old",
+    "height": 1.777,
+    "status": "wealthy",
+    "wear": [
+     "chiton_long",
+     "himation"
+    ],
+    "head": "",
+    "skin": "skin_dark",
+    "hair": "hair_grey",
+    "style": "buzzed",
+    "beard": true,
+    "colours": [
+     "dark_cloth",
+     "wool_grey"
+    ],
+    "barefoot": false,
+    "prop": "armillary",
+    "clip": "hold",
+    "bend": 0,
+    "patched": false,
+    "story": "Xanthos, 56 lat, liczy ruchy gwiazd w obserwatorium. Jest z rodziny osadników z wyspy. Finansuje chór na święto. Marzy o podróży do wyroczni."
+   }
+  }
+ ],
+ "inventor": [
+  {
+   "model": "walker_inventor_0",
+   "stride": 0.739,
+   "cycle": 1.367,
+   "card": {
+    "role": "inventor",
+    "k": 0,
+    "model": "walker_inventor_0",
+    "name": "Xanthos",
+    "sex": "m",
+    "age": 37,
+    "band": "adult",
+    "height": 1.72,
+    "status": "common",
+    "wear": [
+     "chiton_short",
+     "apron_linen"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "sage_cloth",
+     "cloth"
+    ],
+    "barefoot": false,
+    "prop": "gear",
+    "clip": "hold",
+    "bend": 0,
+    "patched": false,
+    "story": "Xanthos, 37 lat, buduje maszyny w warsztacie. Pochodzi z górskiej wioski. Oszczędza na własny warsztat. Chce, żeby syn uczył się w kolegium."
+   }
+  },
+  {
+   "model": "walker_inventor_1",
+   "stride": 0.744,
+   "cycle": 1.367,
+   "card": {
+    "role": "inventor",
+    "k": 1,
+    "model": "walker_inventor_1",
+    "name": "Demos",
+    "sex": "m",
+    "age": 32,
+    "band": "adult",
+    "height": 1.732,
+    "status": "wealthy",
+    "wear": [
+     "chiton_short",
+     "apron_linen"
+    ],
+    "head": "",
+    "skin": "skin_light",
+    "hair": "hair",
+    "style": "buzzed",
+    "beard": true,
+    "colours": [
+     "cloth",
+     "saffron_cloth"
+    ],
+    "barefoot": false,
+    "prop": "gear",
+    "clip": "hold",
+    "bend": 0,
+    "patched": false,
+    "story": "Demos, 32 lata, buduje maszyny w warsztacie. Urodził się w tym mieście. Jego ród od trzech pokoleń zasiada w radzie. Chodzi co rano do fontanny przed świtem."
+   }
+  }
+ ],
+ "curator": [
+  {
+   "model": "walker_curator_0",
+   "stride": 0.801,
+   "cycle": 1.033,
+   "card": {
+    "role": "curator",
+    "k": 0,
+    "model": "walker_curator_0",
+    "name": "Hippon",
+    "sex": "m",
+    "age": 50,
+    "band": "old",
+    "height": 1.708,
+    "status": "common",
+    "wear": [
+     "chiton_long"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair_grey",
+    "style": "parted",
+    "beard": true,
+    "colours": [
+     "saffron_cloth",
+     "sage_cloth"
+    ],
+    "barefoot": false,
+    "prop": "tablet",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Hippon, 50 lat, opiekuje się zbiorami muzeum. Jest z rodziny osadników z wyspy. Ma żonę i dwoje dzieci. Zna każdą plotkę z agory."
+   }
+  },
+  {
+   "model": "walker_curator_1",
+   "stride": 0.684,
+   "cycle": 0.967,
+   "card": {
+    "role": "curator",
+    "k": 1,
+    "model": "walker_curator_1",
+    "name": "Phila",
+    "sex": "f",
+    "age": 47,
+    "band": "old",
+    "height": 1.652,
+    "status": "common",
+    "wear": [
+     "peplos"
+    ],
+    "head": "kerchief",
+    "skin": "skin_light",
+    "hair": "hair_grey",
+    "style": "buns",
+    "beard": false,
+    "colours": [
+     "sage_cloth",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "tablet",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Phila, 47 lat, opiekuje się zbiorami muzeum. Wychowała się w porcie. Ma męża i troje dzieci. Kłóci się z sąsiadem o miedzę."
+   }
+  }
+ ],
+ "rancher": [
+  {
+   "model": "walker_rancher_0",
+   "stride": 0.777,
+   "cycle": 1.033,
+   "card": {
+    "role": "rancher",
+    "k": 0,
+    "model": "walker_rancher_0",
+    "name": "Kritias",
+    "sex": "m",
+    "age": 37,
+    "band": "adult",
+    "height": 1.657,
+    "status": "poor",
+    "wear": [
+     "exomis"
+    ],
+    "head": "petasos",
+    "skin": "skin",
+    "hair": "hair_brown",
+    "style": "parted",
+    "beard": true,
+    "colours": [
+     "wool_grey",
+     "wool_grey"
+    ],
+    "barefoot": false,
+    "prop": "stick",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Kritias, 37 lat, hoduje bydło w zagrodzie. Urodził się w tym mieście. Dzieli izbę z bratem i jego rodziną. Marzy o podróży do wyroczni."
+   }
+  },
+  {
+   "model": "walker_rancher_1",
+   "stride": 0.796,
+   "cycle": 1.033,
+   "card": {
+    "role": "rancher",
+    "k": 1,
+    "model": "walker_rancher_1",
+    "name": "Kritias",
+    "sex": "m",
+    "age": 21,
+    "band": "young",
+    "height": 1.697,
+    "status": "common",
+    "wear": [
+     "exomis"
+    ],
+    "head": "petasos",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "short",
+    "beard": false,
+    "colours": [
+     "saffron_cloth",
+     "sage_cloth"
+    ],
+    "barefoot": false,
+    "prop": "stick",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Kritias, 21 lat, hoduje bydło w zagrodzie. Przybył tu z wybrzeża. Mieszka w domu z małym podwórzem. Nie opuścił żadnego święta od lat."
+   }
+  }
+ ],
+ "metallurgist": [
+  {
+   "model": "walker_metallurgist_0",
+   "stride": 0.771,
+   "cycle": 1.367,
+   "card": {
+    "role": "metallurgist",
+    "k": 0,
+    "model": "walker_metallurgist_0",
+    "name": "Philon",
+    "sex": "m",
+    "age": 35,
+    "band": "adult",
+    "height": 1.794,
+    "status": "poor",
+    "wear": [
+     "loincloth",
+     "apron_hide"
+    ],
+    "head": "",
+    "skin": "skin_dark",
+    "hair": "hair_brown",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "wool_grey",
+     "linen"
+    ],
+    "barefoot": true,
+    "prop": "ore_basket",
+    "clip": "hold",
+    "bend": 0,
+    "patched": true,
+    "story": "Philon, 35 lat, wytapia metal w rafinerii. Jest z rodziny osadników z wyspy. Spłaca dług u kupca zboża. Chodzi co rano do fontanny przed świtem."
+   }
+  },
+  {
+   "model": "walker_metallurgist_1",
+   "stride": 0.728,
+   "cycle": 1.367,
+   "card": {
+    "role": "metallurgist",
+    "k": 1,
+    "model": "walker_metallurgist_1",
+    "name": "Timon",
+    "sex": "m",
+    "age": 42,
+    "band": "adult",
+    "height": 1.695,
+    "status": "poor",
+    "wear": [
+     "loincloth",
+     "apron_hide"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair_grey",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "wool_grey",
+     "linen"
+    ],
+    "barefoot": true,
+    "prop": "ore_basket",
+    "clip": "hold",
+    "bend": 0,
+    "patched": true,
+    "story": "Timon, 42 lata, wytapia metal w rafinerii. Przyszedł tu za pracą. Dzieli izbę z bratem i jego rodziną. Zawsze ma przy sobie amulet od matki."
+   }
+  }
+ ],
+ "tender": [
+  {
+   "model": "walker_tender_0",
+   "stride": 0.714,
+   "cycle": 1.367,
+   "card": {
+    "role": "tender",
+    "k": 0,
+    "model": "walker_tender_0",
+    "name": "Agathon",
+    "sex": "m",
+    "age": 26,
+    "band": "adult",
+    "height": 1.662,
+    "status": "common",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "straw_hat",
+    "skin": "skin_light",
+    "hair": "hair",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "linen",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "orange_basket",
+    "clip": "hold",
+    "bend": 0,
+    "patched": false,
+    "story": "Agathon, 26 lat, zbiera pomarańcze w sadzie. Pochodzi z górskiej wioski. Ma żonę i dwoje dzieci. Nie opuścił żadnego święta od lat."
+   }
+  },
+  {
+   "model": "walker_tender_1",
+   "stride": 0.704,
+   "cycle": 1.367,
+   "card": {
+    "role": "tender",
+    "k": 1,
+    "model": "walker_tender_1",
+    "name": "Korinna",
+    "sex": "f",
+    "age": 55,
+    "band": "old",
+    "height": 1.628,
+    "status": "poor",
+    "wear": [
+     "chiton_long"
+    ],
+    "head": "straw_hat",
+    "skin": "skin_dark",
+    "hair": "hair_grey",
+    "style": "buns",
+    "beard": false,
+    "colours": [
+     "wool_grey",
+     "wool_grey"
+    ],
+    "barefoot": false,
+    "prop": "orange_basket",
+    "clip": "hold",
+    "bend": 0,
+    "patched": true,
+    "story": "Korinna, 55 lat, zbiera pomarańcze w sadzie. Wychowała się w porcie. Spłaca dług u kupca zboża. Zna każdą plotkę z agory."
+   }
+  }
+ ],
+ "hippodrome_handler": [
+  {
+   "model": "walker_hippodrome_handler_0",
+   "stride": 0.829,
+   "cycle": 1.033,
+   "card": {
+    "role": "hippodrome_handler",
+    "k": 0,
+    "model": "walker_hippodrome_handler_0",
+    "name": "Charmides",
+    "sex": "m",
+    "age": 37,
+    "band": "adult",
+    "height": 1.768,
+    "status": "poor",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "",
+    "skin": "skin_light",
+    "hair": "hair",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "wool_grey",
+     "linen"
+    ],
+    "barefoot": true,
+    "prop": "bridle",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Charmides, 37 lat, prowadzi konie na hipodrom. Urodził się w tym mieście. Spłaca dług u kupca zboża. Zna każdą plotkę z agory."
+   }
+  },
+  {
+   "model": "walker_hippodrome_handler_1",
+   "stride": 0.839,
+   "cycle": 1.033,
+   "card": {
+    "role": "hippodrome_handler",
+    "k": 1,
+    "model": "walker_hippodrome_handler_1",
+    "name": "Philon",
+    "sex": "m",
+    "age": 26,
+    "band": "adult",
+    "height": 1.79,
+    "status": "common",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "short",
+    "beard": false,
+    "colours": [
+     "saffron_cloth",
+     "cloth"
+    ],
+    "barefoot": false,
+    "prop": "bridle",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Philon, 26 lat, prowadzi konie na hipodrom. Przyszedł tu za pracą. Co miesiąc odkłada obola na ofiarę. Wieczorami słucha rapsodów na agorze."
+   }
+  }
+ ],
+ "hostler": [
+  {
+   "model": "walker_hostler_0",
+   "stride": 0.812,
+   "cycle": 1.033,
+   "card": {
+    "role": "hostler",
+    "k": 0,
+    "model": "walker_hostler_0",
+    "name": "Pasion",
+    "sex": "m",
+    "age": 37,
+    "band": "adult",
+    "height": 1.732,
+    "status": "poor",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair_brown",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "wool_grey",
+     "wool_grey"
+    ],
+    "barefoot": true,
+    "prop": "bridle",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Pasion, 37 lat, dogląda koni w stajni. Urodził się w tym mieście. Żyje z dnia na dzień. Marzy o podróży do wyroczni."
+   }
+  },
+  {
+   "model": "walker_hostler_1",
+   "stride": 0.834,
+   "cycle": 1.033,
+   "card": {
+    "role": "hostler",
+    "k": 1,
+    "model": "walker_hostler_1",
+    "name": "Glaukos",
+    "sex": "m",
+    "age": 26,
+    "band": "adult",
+    "height": 1.778,
+    "status": "poor",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair_brown",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "wool_grey",
+     "wool_grey"
+    ],
+    "barefoot": true,
+    "prop": "bridle",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Glaukos, 26 lat, dogląda koni w stajni. Wychował się w porcie. Żyje z dnia na dzień. Zawsze ma przy sobie amulet od matki."
+   }
+  }
+ ],
+ "chariot_vendor": [
+  {
+   "model": "walker_chariot_vendor_0",
+   "stride": 0.764,
+   "cycle": 1.367,
+   "card": {
+    "role": "chariot_vendor",
+    "k": 0,
+    "model": "walker_chariot_vendor_0",
+    "name": "Straton",
+    "sex": "m",
+    "age": 36,
+    "band": "adult",
+    "height": 1.778,
+    "status": "common",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "",
+    "skin": "skin_dark",
+    "hair": "hair",
+    "style": "buzzed",
+    "beard": false,
+    "colours": [
+     "saffron_cloth",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "wheel",
+    "clip": "hold",
+    "bend": 0,
+    "patched": false,
+    "story": "Straton, 36 lat, sprzedaje rydwany. Przyszedł tu za pracą. Oszczędza na własny warsztat. Zawsze ma przy sobie amulet od matki."
+   }
+  },
+  {
+   "model": "walker_chariot_vendor_1",
+   "stride": 0.718,
+   "cycle": 1.367,
+   "card": {
+    "role": "chariot_vendor",
+    "k": 1,
+    "model": "walker_chariot_vendor_1",
+    "name": "Sostratos",
+    "sex": "m",
+    "age": 38,
+    "band": "adult",
+    "height": 1.671,
+    "status": "common",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair_brown",
+    "style": "parted",
+    "beard": true,
+    "colours": [
+     "sky_cloth",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "wheel",
+    "clip": "hold",
+    "bend": 0,
+    "patched": false,
+    "story": "Sostratos, 38 lat, sprzedaje rydwany. Urodził się w tym mieście. Co miesiąc odkłada obola na ofiarę. Zna każdą plotkę z agory."
+   }
+  }
+ ],
+ "plagued_citizen": [
+  {
+   "model": "walker_plagued_citizen_0",
+   "stride": 0.817,
+   "cycle": 1.033,
+   "card": {
+    "role": "plagued_citizen",
+    "k": 0,
+    "model": "walker_plagued_citizen_0",
+    "name": "Eudoros",
+    "sex": "m",
+    "age": 37,
+    "band": "adult",
+    "height": 1.742,
+    "status": "common",
+    "wear": [
+     "chiton_long"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair_brown",
+    "style": "parted",
+    "beard": true,
+    "colours": [
+     "wool_grey",
+     "wool_grey"
+    ],
+    "barefoot": false,
+    "prop": "",
+    "clip": "walk",
+    "bend": 24,
+    "patched": false,
+    "story": "Eudoros, 37 lat, choruje i szuka pomocy. Urodził się w tym mieście. Co miesiąc odkłada obola na ofiarę. Wieczorami słucha rapsodów na agorze."
+   }
+  },
+  {
+   "model": "walker_plagued_citizen_1",
+   "stride": 0.675,
+   "cycle": 0.967,
+   "card": {
+    "role": "plagued_citizen",
+    "k": 1,
+    "model": "walker_plagued_citizen_1",
+    "name": "Iole",
+    "sex": "f",
+    "age": 31,
+    "band": "adult",
+    "height": 1.63,
+    "status": "poor",
+    "wear": [
+     "chiton_long"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "long",
+    "beard": false,
+    "colours": [
+     "wool_grey",
+     "wool_grey"
+    ],
+    "barefoot": true,
+    "prop": "",
+    "clip": "walk",
+    "bend": 24,
+    "patched": true,
+    "story": "Iole, 31 lat, choruje i szuka pomocy. Przybyła tu z wybrzeża. Zimą sypia przy piecu piekarza. Zawsze ma przy sobie amulet od matki."
+   }
+  }
+ ],
+ "immigrant": [
+  {
+   "model": "walker_immigrant_0",
+   "stride": 0.681,
+   "cycle": 0.967,
+   "card": {
+    "role": "immigrant",
+    "k": 0,
+    "model": "walker_immigrant_0",
+    "name": "Thaleia",
+    "sex": "f",
+    "age": 31,
+    "band": "adult",
+    "height": 1.645,
+    "status": "common",
+    "wear": [
+     "chiton_long",
+     "himation"
+    ],
+    "head": "petasos",
+    "skin": "skin_dark",
+    "hair": "hair",
+    "style": "long",
+    "beard": false,
+    "colours": [
+     "sage_cloth",
+     "sage_cloth"
+    ],
+    "barefoot": false,
+    "prop": "bundle",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Thaleia, 31 lat, przybywa szukać pracy w mieście. Urodziła się w tym mieście. Co miesiąc odkłada obola na ofiarę. Nie opuścił żadnego święta od lat."
+   }
+  },
+  {
+   "model": "walker_immigrant_1",
+   "stride": 0.659,
+   "cycle": 0.967,
+   "card": {
+    "role": "immigrant",
+    "k": 1,
+    "model": "walker_immigrant_1",
+    "name": "Thaleia",
+    "sex": "f",
+    "age": 35,
+    "band": "adult",
+    "height": 1.591,
+    "status": "poor",
+    "wear": [
+     "chiton_long",
+     "himation"
+    ],
+    "head": "petasos",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "long",
+    "beard": false,
+    "colours": [
+     "wool_grey",
+     "wool_grey"
+    ],
+    "barefoot": true,
+    "prop": "bundle",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Thaleia, 35 lat, przybywa szukać pracy w mieście. Pochodzi z górskiej wioski. Spłaca dług u kupca zboża. Chodzi co rano do fontanny przed świtem."
+   }
+  }
+ ],
+ "emigrant": [
+  {
+   "model": "walker_emigrant_0",
+   "stride": 0.821,
+   "cycle": 1.033,
+   "card": {
+    "role": "emigrant",
+    "k": 0,
+    "model": "walker_emigrant_0",
+    "name": "Philon",
+    "sex": "m",
+    "age": 23,
+    "band": "young",
+    "height": 1.751,
+    "status": "poor",
+    "wear": [
+     "chiton_short",
+     "himation"
+    ],
+    "head": "",
+    "skin": "skin_dark",
+    "hair": "hair",
+    "style": "short",
+    "beard": false,
+    "colours": [
+     "linen",
+     "wool_grey"
+    ],
+    "barefoot": false,
+    "prop": "bundle",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Philon, 23 lata, opuszcza miasto. Pochodzi z górskiej wioski. Żyje z dnia na dzień. Zawsze ma przy sobie amulet od matki."
+   }
+  },
+  {
+   "model": "walker_emigrant_1",
+   "stride": 0.809,
+   "cycle": 1.033,
+   "card": {
+    "role": "emigrant",
+    "k": 1,
+    "model": "walker_emigrant_1",
+    "name": "Charmides",
+    "sex": "m",
+    "age": 44,
+    "band": "adult",
+    "height": 1.726,
+    "status": "poor",
+    "wear": [
+     "chiton_short",
+     "himation"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair_brown",
+    "style": "buzzed",
+    "beard": true,
+    "colours": [
+     "wool_grey",
+     "linen"
+    ],
+    "barefoot": true,
+    "prop": "bundle",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Charmides, 44 lata, opuszcza miasto. Wychował się w porcie. Spłaca dług u kupca zboża. Chce, żeby syn uczył się w kolegium."
+   }
+  }
+ ],
+ "rabble": [
+  {
+   "model": "walker_rabble_0",
+   "stride": 0.696,
+   "cycle": 1.1,
+   "card": {
+    "role": "rabble",
+    "k": 0,
+    "model": "walker_rabble_0",
+    "name": "Zenon",
+    "sex": "m",
+    "age": 17,
+    "band": "young",
+    "height": 1.659,
+    "status": "poor",
+    "wear": [
+     "exomis"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "buzzed",
+    "beard": false,
+    "colours": [
+     "wool_grey",
+     "linen"
+    ],
+    "barefoot": true,
+    "prop": "club_wicker",
+    "clip": "march",
+    "bend": 0,
+    "patched": true,
+    "story": "Zenon, 17 lat, stanął do obrony miasta. Przybył tu z wybrzeża. Spłaca dług u kupca zboża. Zawsze ma przy sobie amulet od matki."
+   }
+  },
+  {
+   "model": "walker_rabble_1",
+   "stride": 0.719,
+   "cycle": 1.1,
+   "card": {
+    "role": "rabble",
+    "k": 1,
+    "model": "walker_rabble_1",
+    "name": "Dion",
+    "sex": "m",
+    "age": 26,
+    "band": "adult",
+    "height": 1.712,
+    "status": "poor",
+    "wear": [
+     "exomis"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "wool_grey",
+     "wool_grey"
+    ],
+    "barefoot": true,
+    "prop": "club_wicker",
+    "clip": "march",
+    "bend": 0,
+    "patched": true,
+    "story": "Dion, 26 lat, stanął do obrony miasta. Jest z rodziny osadników z wyspy. Zimą sypia przy piecu piekarza. Nie opuścił żadnego święta od lat."
+   }
+  }
+ ],
+ "hoplite": [
+  {
+   "model": "walker_hoplite_0",
+   "stride": 0.706,
+   "cycle": 1.1,
+   "card": {
+    "role": "hoplite",
+    "k": 0,
+    "model": "walker_hoplite_0",
+    "name": "Theron",
+    "sex": "m",
+    "age": 32,
+    "band": "adult",
+    "height": 1.682,
+    "status": "wealthy",
+    "wear": [
+     "chiton_short",
+     "cuirass_linen",
+     "greaves"
+    ],
+    "head": "helmet_crest",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "short",
+    "beard": true,
+    "colours": [
+     "purple_cloth",
+     "saffron_cloth"
+    ],
+    "barefoot": false,
+    "prop": "spear_shield",
+    "clip": "march",
+    "bend": 0,
+    "patched": false,
+    "story": "Theron, 32 lata, walczy w szyku hoplitów. Pochodzi z rodu właścicieli winnic. Utrzymuje kilka rodzin z dzierżawy ziemi. Kłóci się z sąsiadem o miedzę."
+   }
+  },
+  {
+   "model": "walker_hoplite_1",
+   "stride": 0.73,
+   "cycle": 1.1,
+   "card": {
+    "role": "hoplite",
+    "k": 1,
+    "model": "walker_hoplite_1",
+    "name": "Lysias",
+    "sex": "m",
+    "age": 31,
+    "band": "adult",
+    "height": 1.74,
+    "status": "common",
+    "wear": [
+     "chiton_short",
+     "cuirass_linen",
+     "greaves"
+    ],
+    "head": "helmet_crest",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "parted",
+    "beard": false,
+    "colours": [
+     "sky_cloth",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "spear_shield",
+    "clip": "march",
+    "bend": 0,
+    "patched": false,
+    "story": "Lysias, 31 lat, walczy w szyku hoplitów. Przybył tu z wybrzeża. Mieszka w domu z małym podwórzem. Kłóci się z sąsiadem o miedzę."
+   }
+  }
+ ],
+ "archer": [
+  {
+   "model": "walker_archer_0",
+   "stride": 0.832,
+   "cycle": 1.033,
+   "card": {
+    "role": "archer",
+    "k": 0,
+    "model": "walker_archer_0",
+    "name": "Sostratos",
+    "sex": "m",
+    "age": 25,
+    "band": "young",
+    "height": 1.775,
+    "status": "common",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "cap",
+    "skin": "skin",
+    "hair": "hair_brown",
+    "style": "parted",
+    "beard": false,
+    "colours": [
+     "sage_cloth",
+     "sky_cloth"
+    ],
+    "barefoot": false,
+    "prop": "bow_quiver",
+    "clip": "walk",
+    "bend": 0,
+    "patched": false,
+    "story": "Sostratos, 25 lat, strzela z łuku w oddziale. Urodził się w tym mieście. Co miesiąc odkłada obola na ofiarę. Zawsze ma przy sobie amulet od matki."
+   }
+  },
+  {
+   "model": "walker_archer_1",
+   "stride": 0.801,
+   "cycle": 1.033,
+   "card": {
+    "role": "archer",
+    "k": 1,
+    "model": "walker_archer_1",
+    "name": "Demos",
+    "sex": "m",
+    "age": 27,
+    "band": "adult",
+    "height": 1.708,
+    "status": "poor",
+    "wear": [
+     "chiton_short"
+    ],
+    "head": "cap",
+    "skin": "skin_dark",
+    "hair": "hair",
+    "style": "parted",
+    "beard": false,
+    "colours": [
+     "wool_grey",
+     "wool_grey"
+    ],
+    "barefoot": true,
+    "prop": "bow_quiver",
+    "clip": "walk",
+    "bend": 0,
+    "patched": true,
+    "story": "Demos, 27 lat, strzela z łuku w oddziale. Przybył tu z wybrzeża. Zimą sypia przy piecu piekarza. Zna każdą plotkę z agory."
+   }
+  }
+ ],
+ "spearman": [
+  {
+   "model": "walker_spearman_0",
+   "stride": 0.75,
+   "cycle": 1.1,
+   "card": {
+    "role": "spearman",
+    "k": 0,
+    "model": "walker_spearman_0",
+    "name": "Kallias",
+    "sex": "m",
+    "age": 27,
+    "band": "adult",
+    "height": 1.786,
+    "status": "common",
+    "wear": [
+     "chiton_short",
+     "cuirass_hide"
+    ],
+    "head": "",
+    "skin": "skin",
+    "hair": "hair",
+    "style": "short",
+    "beard": false,
+    "colours": [
+     "linen",
+     "linen"
+    ],
+    "barefoot": false,
+    "prop": "spear_small_shield",
+    "clip": "march",
+    "bend": 0,
+    "patched": false,
+    "story": "Kallias, 27 lat, walczy włócznią w oddziale. Jest z rodziny osadników z wyspy. Mieszka w domu z małym podwórzem. Chodzi co rano do fontanny przed świtem."
+   }
+  },
+  {
+   "model": "walker_spearman_1",
+   "stride": 0.691,
+   "cycle": 1.1,
+   "card": {
+    "role": "spearman",
+    "k": 1,
+    "model": "walker_spearman_1",
+    "name": "Sostratos",
+    "sex": "m",
+    "age": 36,
+    "band": "adult",
+    "height": 1.647,
+    "status": "common",
+    "wear": [
+     "chiton_short",
+     "cuirass_hide"
+    ],
+    "head": "",
+    "skin": "skin_light",
+    "hair": "hair_brown",
+    "style": "short",
+    "beard": false,
+    "colours": [
+     "saffron_cloth",
+     "sky_cloth"
+    ],
+    "barefoot": false,
+    "prop": "spear_small_shield",
+    "clip": "march",
+    "bend": 0,
+    "patched": false,
+    "story": "Sostratos, 36 lat, walczy włócznią w oddziale. Jest z rodziny osadników z wyspy. Mieszka w domu z małym podwórzem. Nie opuścił żadnego święta od lat."
+   }
+  }
+ ]
+}

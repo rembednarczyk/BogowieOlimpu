@@ -227,8 +227,8 @@ let current = null;
 
 function renderMenu() {
   $("doneCount").textContent = D.figures.length;
-  $("done").innerHTML = D.figures.map((f, i) => `<button data-fig="${i}" aria-current="${i === state.fig}">${esc(f.role)}<small>${esc(f.id)}</small></button>`).join("");
-  const done = new Set(D.figures.map(f => f.id));
+  $("done").innerHTML = D.figures.map((f, i) => `<button data-fig="${i}" aria-current="${i === state.fig}">${esc(f.role)}<small>${esc(f.model)}</small></button>`).join("");
+  const done = new Set(D.figures.map(f => f.walker));
   const todo = D.roster.filter(r => !done.has(r.id));
   $("todoCount").textContent = todo.length;
   $("todo").innerHTML = todo.map(r => `<li>${esc(r.role)}<span>${esc(r.look)}${r.prop && r.prop !== "–" ? "; " + esc(r.prop) : ""}</span></li>`).join("");

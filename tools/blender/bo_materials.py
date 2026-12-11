@@ -163,6 +163,7 @@ MATERIALS = {
     "hair_brown": dict(cls="body", thickness=0.01, density=1050, coat=False, only="person", shape="a person's brown hair (STYL-POSTACI ch. 12)"),
     "hair_grey": dict(cls="body", thickness=0.01, density=1050, coat=False, only="person", shape="an old person's grey hair (STYL-POSTACI ch. 12)"),
     "wool_grey": dict(cls="soft", thickness=0.004, density=500, coat=False, only="cloth", tears=True, shape="undyed grey-brown wool cloth: a poor person's clothes (STYL-POSTACI ch. 12)"),
+    "bread": dict(cls="food", thickness=0.08, density=250, coat=False, only="food", shape="a baked loaf, its crust: in a vendor's basket (STYL-POSTACI ch. 12) [ZAŁOŻENIE density]"),
     "molten_orichalc": dict(cls="liquid", thickness=0.0, density=8900, coat=False, only="fire", shape="molten orichalc poured from the furnace into a mould, glowing red; only at work"),
     "molten_bronze": dict(cls="liquid", thickness=0.0, density=8700, coat=False, only="fire", shape="molten bronze poured from the furnace into a mould, glowing; only at work"),
     "antler": dict(cls="wood", thickness=0.01, density=1800, coat=False, shape="a deer's antler: bone, a beam and tines, pale, the points ivory"),

@@ -1795,23 +1795,25 @@ func _build_view() -> void:
 				node.cam_target = Vector3(13, 0, 37)
 				node.cam.size = 26.0
 				node._place_camera()
-	elif build_view == 90:  # the people (docs/STYL-POSTACI.md): per walker eight points of his walk in a row
-		# going east, then the four headings, by a fountain and a house for the scale; a row each (water bearer, grower)
+	elif build_view == 90:  # the people (docs/STYL-POSTACI.md ch. 12): every person of models/people.json in rows
+		# of 14 going east, each at another point of the walk, by a fountain and a house for the scale
 		node.ui.visible = false
-		for n in 24:
-			var wm: String = node.PEOPLE_WALKERS[["water_bearer", "grower"][n / 12]]
-			var row: float = 4.5 * (n / 12)
-			var i: int = n % 12
+		node.load_people(node.models_dir)
+		var all_people: Array = []
+		for role in node.people:
+			for p in node.people[role]:
+				all_people.append(p["model"])
+		for n in all_people.size():
+			var wm: String = all_people[n]
 			var pm := MeshInstance3D.new()
 			pm.mesh = node._model(wm)
 			pm.material_override = node._model_material(wm)
-			var dir: int = 1 if i < 8 else i - 8
-			var b := Basis(Vector3.UP, node.boat_heading(dir))
-			var spot := Vector3(2.0 + i * 1.1, 0, 36.5 + row) if i < 8 else Vector3(4.0 + (i - 8) * 1.6, 0, 38.5 + row)
+			var b := Basis(Vector3.UP, node.boat_heading(1))
+			var spot := Vector3(1.0 + (n % 14) * 1.0, 0, 36.0 + (n / 14) * 1.5)
 			pm.transform = Transform3D(b, spot - b * Vector3(node.WALKER_MIDDLE, 0, node.WALKER_MIDDLE))
 			pm.set_instance_shader_parameter("build", 1.0)
 			pm.set_instance_shader_parameter("working", 1.0)
-			pm.set_instance_shader_parameter("loop_at", node.WALKER_CYCLE[wm] * (i % 8) / 8.0 if i < 8 else 0.25)
+			pm.set_instance_shader_parameter("loop_at", node.walker_cycle[wm] * (n % 8) / 8.0)
 			node.add_child(pm)
 		for k in 2:  # a fountain and a house behind them
 			var fm := MeshInstance3D.new()
@@ -1822,8 +1824,8 @@ func _build_view() -> void:
 			node.add_child(fm)
 			node._set_look(fm, {"age_days": 40, "workers": 100, "type": fname})
 		if zoom == 0.0:
-			node.cam_target = Vector3(6.5, 0, 38.0)
-			node.cam.size = 12.0
+			node.cam_target = Vector3(7.5, 0, 40.0)
+			node.cam.size = 16.0
 			node._place_camera()
 	elif build_view == 1:
 		node.ui._show_tab("husbandry")

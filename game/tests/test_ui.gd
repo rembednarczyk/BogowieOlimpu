@@ -768,33 +768,52 @@ func _process(_d: float) -> bool:
 		and game._model_material("trade_ship").get_shader_parameter("loop_len") == 72, "the merchant ship, her far view, her sail in 72 frames")
 	check(game.BOAT_WALKERS.get("trade_ship", "") == "trade_ship" and game.BOAT_MIDDLE["trade_ship"] == 2.0
 		and "trade_ship" in game.WHOLE_BOATS, "the trade ship walker sails whole as her model, her middle on the 4 x 4 plot's")
-	# The people (docs/STYL-POSTACI.md): each one's model and walk (frames at 24 a second: the water bearer 1.033 s,
-	# the grower 1.367 s), played by the distance walked: half a stride is half the cycle, a whole stride the start.
-	for pw in [["water_bearer", "walker_water_bearer", 25], ["grower", "walker_grower", 33]]:
-		var wbm: String = game.PEOPLE_WALKERS.get(pw[0], "")
-		check(wbm == pw[1] and game._model(wbm) != null and game._model(wbm + "_lod1") != null
-			and game._model_material(wbm).get_shader_parameter("loop_len") == pw[2],
-			"the %s: his model, his far view, his walk in %d frames" % [pw[0], pw[2]])
-		check(is_equal_approx(game.walk_second(wbm, game.WALKER_STRIDE[wbm] * 0.5), game.WALKER_CYCLE[wbm] * 0.5)
-			and is_equal_approx(game.walk_second(wbm, game.WALKER_STRIDE[wbm] * 3.0), 0.0),
-			"the %s's walk follows the distance walked" % pw[0])
-		# His body is skinned (bo_people.py): vertices that follow a second bone carry it and its weight in UV2.y
-		# (1 - UV2.y = bone + weight, the weight at most 0.5), read by building.gdshader.
-		var blended := 0
-		var bad_skin := 0
-		var wmesh: Mesh = game._model(wbm)
-		for si in wmesh.get_surface_count():
-			var uv2s: PackedVector2Array = wmesh.surface_get_arrays(si)[Mesh.ARRAY_TEX_UV2]
-			for uv in uv2s:
-				var second := 1.0 - uv.y
-				if second > 0.5:
-					blended += 1
-					if second - floor(second) > 0.505 or floor(second) < 1.0:
-						bad_skin += 1
-		check(blended > 500 and bad_skin == 0, "the %s's body bends at the joints: %d vertices on two bones" % [pw[0], blended])
+	# The people (docs/STYL-POSTACI.md ch. 12): models/people.json lists per walker role the people built from the
+	# generator's cards; each one's model, far view and walk (24 frames a second), played by the distance walked:
+	# half a stride is half the cycle, a whole stride the start.
+	game.load_people(game.models_dir)
+	var walker_types := {}
+	for w in JSON.parse_string(FileAccess.get_file_as_string("res://data/walkers.json")):
+		walker_types[w["id"]] = true
+	var n_people := 0
+	var people_bad: Array = []
+	for role in game.people:
+		if not walker_types.has(role) or game.people[role].size() != 2:
+			people_bad.append(role)
+		for person in game.people[role]:
+			n_people += 1
+			var wbm: String = person["model"]
+			var frames: int = roundi(float(person["cycle"]) * 24.0)
+			if game._model(wbm) == null or game._model(wbm + "_lod1") == null \
+					or game._model_material(wbm).get_shader_parameter("loop_len") != frames:
+				people_bad.append(wbm)
+				continue
+			if not (is_equal_approx(game.walk_second(wbm, game.walker_stride[wbm] * 0.5), game.walker_cycle[wbm] * 0.5)
+					and fposmod(game.walk_second(wbm, game.walker_stride[wbm] * 3.0) + 0.001, game.walker_cycle[wbm]) < 0.002):
+				people_bad.append(wbm + " walk")
+			# The body is skinned (bo_people.py): vertices that follow a second bone carry it and its weight in
+			# UV2.y (1 - UV2.y = bone + weight, the weight at most 0.5), read by building.gdshader.
+			var blended := 0
+			var bad_skin := 0
+			var wmesh: Mesh = game._model(wbm)
+			for si in wmesh.get_surface_count():
+				var uv2s: PackedVector2Array = wmesh.surface_get_arrays(si)[Mesh.ARRAY_TEX_UV2]
+				for uv in uv2s:
+					var second := 1.0 - uv.y
+					if second > 0.5:
+						blended += 1
+						if second - floor(second) > 0.505 or floor(second) < 1.0:
+							bad_skin += 1
+			if blended <= 500 or bad_skin != 0:
+				people_bad.append("%s skin %d/%d" % [wbm, blended, bad_skin])
+	check(n_people == 98 and people_bad.is_empty(),
+		"98 people of 49 walker roles, each a model, a far view, a walk played by the distance and a body bent at the joints (%s)" % [people_bad])
+	var wb1: String = game.person_model("water_bearer", 987654)
+	check(wb1 != "" and wb1 == game.person_model("water_bearer", 987654) and game.person_model("water_bearer", 987655) != wb1,
+		"a walker's id picks one person of its role, the same each time")
 	game._add_walker(987654, "water_bearer")
 	var wbn: MeshInstance3D = game.walker_nodes[987654]
-	check(wbn.mesh == game._model("walker_water_bearer") and wbn.has_meta("person"), "a water bearer walks as his model, not a capsule")
+	check(wbn.mesh == game._model(wb1) and wbn.has_meta("person"), "a water bearer walks as his model, not a capsule")
 	wbn.queue_free()
 	game.walker_nodes.erase(987654)
 	# The trading post (ch. 54): three stories, each with its far view and ruin; the steelyard weighs in 240 frames; it

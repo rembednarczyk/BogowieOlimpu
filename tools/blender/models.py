@@ -1517,14 +1517,31 @@ def trade_ship(b, rng):
 import bo_people as _PE
 
 
-@model("walker_water_bearer", "walker", "nosiwoda (spacerujący `water_bearer`): młody mężczyzna w krótkim przepasanym chitonie i sandałach, hydria na głowie na zwiniętej szmatce, lewa ręka ją podtrzymuje; ciało Quaternius UBC (S-016, CC0) ze skórowaniem na dwie kości, chód Mixamo „walking” (S-015, R-017) przeniesiony na jego szkielet i wypieczony do pętli")
-def walker_water_bearer(b, rng):
-    _PE.water_bearer(b, rng)
+import bo_people_gen as _PG  # noqa: E402
+import bo_person as _PS  # noqa: E402
 
 
-@model("walker_grower", "walker", "ogrodnik (spacerujący `grower`, z chaty ogrodników do gaju oliwnego): mężczyzna w krótkim przepasanym chitonie, sandałach i szerokim słomkowym kapeluszu, w prawej ręce okrągły kosz z trzciny pełen oliwek; ciało Quaternius UBC (S-016, CC0) ze skórowaniem na dwie kości, chód Mixamo „holding walk” (S-015, R-017) przeniesiony na jego szkielet i wypieczony do pętli")
-def walker_grower(b, rng):
-    _PE.grower(b, rng)
+def _write_people(provenance):
+    """game/models/people.json: per walker role its people built (model, tiles a cycle, the cycle in seconds,
+    the card), read by boot.gd (a walker takes one by its id) and the people viewer."""
+    people = {}
+    for card in _PG.cards():
+        walk = provenance.get(card["model"] + ".glb", {}).get("walk")
+        if walk:
+            people.setdefault(card["role"], []).append(dict(model=card["model"], stride=walk["stride"],
+                                                            cycle=walk["cycle"], card=card))
+    (A.REPO / "game" / "models" / "people.json").write_text(json.dumps(people, ensure_ascii=False, indent=1) + "\n")
+
+
+def _person_model(card):
+    def fn(b, rng):
+        _PS.build(b, card)
+    return fn
+
+
+# The people (STYL-POSTACI ch. 4 and 12): bo_people_gen.VARIANTS persons a walker role, each from its card.
+for _card in _PG.cards():
+    model(_card["model"], "walker", _PS.note(_card))(_person_model(_card))
 
 
 @model("fishery_boat", "fishery", "łódź rybacka na połowie (spacerujący rybak): kadłub, maszt z reją, żagiel rozwijany pasami i wypełniany wiatrem w pętli")
@@ -2291,6 +2308,9 @@ def main():
                                                       "license": "własny (R-017)", "note": note}
                 if getattr(b, "animation", None):  # a person's walk: the motion is Mixamo's (bo_people.py)
                     provenance[name + suffix + ".glb"]["animation"] = b.animation
+                if getattr(b, "stride", None) and detail:  # a walker: tiles a cycle and the cycle (boot.gd, people.json)
+                    provenance[name + suffix + ".glb"]["walk"] = {"stride": round(b.stride, 3),
+                                                                  "cycle": round(b.cycle, 3)}
             except ValueError as e:
                 if not os.environ.get("BO_KEEP_GOING"):
                     raise
@@ -2313,6 +2333,7 @@ def main():
                                               "license": "własny (R-017)", "note": "ruina po zawaleniu, " + note}
     if out_dir.resolve() == (A.REPO / "game" / "models").resolve() and not os.environ.get("BO_AUDIT"):
         provenance_path.write_text(json.dumps(dict(sorted(provenance.items())), ensure_ascii=False, indent=1) + "\n")
+        _write_people(provenance)
 
 
 main()

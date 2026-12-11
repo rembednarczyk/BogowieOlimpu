@@ -22,9 +22,7 @@ def gd_dict(name):
     return {k: v for k, v in re.findall(r'"([^"]+)":\s*"?([^",}]+)"?', m.group(1))}
 
 
-walkers = gd_dict("PEOPLE_WALKERS")  # walker -> model
-stride = {k: float(v) for k, v in gd_dict("WALKER_STRIDE").items()}
-cycle = {k: float(v) for k, v in gd_dict("WALKER_CYCLE").items()}
+people = json.load(open(os.path.join(M, "people.json"), encoding="utf-8"))  # role -> its people (models.py)
 block = shader[shader.index("const vec3 PALETTE["):]
 block = block[:block.index(");")]
 palette = [[float(x) for x in t] for t in re.findall(r"vec3\(([-\d.]+),\s*([-\d.]+),\s*([-\d.]+)\)", block)]
@@ -50,22 +48,47 @@ def b64(path):
     return base64.b64encode(open(path, "rb").read()).decode("ascii")
 
 
+WEAR = {"chiton_short": "krótki chiton", "chiton_long": "długi chiton", "exomis": "exomis",
+        "loincloth": "przepaska", "himation": "himation", "peplos": "peplos", "cuirass_hide": "skórzany pancerz",
+        "cuirass_linen": "lniany pancerz", "apron_hide": "skórzany fartuch", "apron_linen": "lniany fartuch",
+        "greaves": "nagolenniki", "leg_wraps": "owijacze"}
+HEAD = {"straw_hat": "słomkowy kapelusz", "petasos": "petasos", "pilos": "pilos", "kerchief": "chusta",
+        "wreath": "wieniec", "cap": "czapka", "helmet": "hełm", "helmet_crest": "hełm z grzebieniem"}
+STATUS = {"poor": "ubogi", "common": "średniozamożny", "wealthy": "zamożny"}
+
+
+def look(c):
+    who = ("kobieta" if c["sex"] == "f" else "mężczyzna") + ", %d lat, %.2f m, %s" % (c["age"], c["height"],
+                                                                                     STATUS[c["status"]])
+    if c["sex"] == "f":
+        who = who.replace("ubogi", "uboga").replace("średniozamożny", "średniozamożna").replace("zamożny", "zamożna")
+    parts = [who, ", ".join(WEAR.get(w, w) for w in c["wear"])]
+    if c["head"]:
+        parts.append(HEAD.get(c["head"], c["head"]))
+    if c["beard"]:
+        parts.append("broda")
+    parts.append("boso" if c["barefoot"] else "sandały")
+    return "; ".join(parts)
+
+
 figures = []
-for walker, model in walkers.items():
-    f = os.path.join(M, model + ".glb")
-    if not os.path.exists(f):
-        continue
-    loop = open(os.path.join(M, model + "_loop.bin"), "rb").read()
-    frames, chunks, fps = struct.unpack_from("<iii", loop, 4)
-    pv = P.get(model + ".glb", {})
+for walker, persons in people.items():
     r = next((x for x in roster if x["id"] == walker), {})
-    figures.append({"id": walker, "model": model, "role": r.get("role", walker), "look": r.get("look", ""),
-                    "note": pv.get("note", ""), "animation": pv.get("animation", ""),
-                    "tris": tris(f), "tris_far": tris(os.path.join(M, model + "_lod1.glb")),
-                    "frames": frames, "groups": chunks - 1, "fps": fps,
-                    "cycle": cycle[model], "stride": stride[model],
-                    "glb": b64(f), "far": b64(os.path.join(M, model + "_lod1.glb")),
-                    "loop": base64.b64encode(loop).decode("ascii")})
+    for person in persons:
+        model, c = person["model"], person["card"]
+        f = os.path.join(M, model + ".glb")
+        if not os.path.exists(f):
+            continue
+        loop = open(os.path.join(M, model + "_loop.bin"), "rb").read()
+        frames, chunks, fps = struct.unpack_from("<iii", loop, 4)
+        pv = P.get(model + ".glb", {})
+        figures.append({"id": model, "walker": walker, "model": model, "role": "%s: %s" % (r.get("role", walker), c["name"]),
+                        "look": look(c), "note": c["story"], "animation": pv.get("animation", ""),
+                        "tris": tris(f), "tris_far": tris(os.path.join(M, model + "_lod1.glb")),
+                        "frames": frames, "groups": chunks - 1, "fps": fps,
+                        "cycle": person["cycle"], "stride": person["stride"],
+                        "glb": b64(f), "far": b64(os.path.join(M, model + "_lod1.glb")),
+                        "loop": base64.b64encode(loop).decode("ascii")})
 
 data = json.dumps({"figures": figures, "roster": roster, "palette": palette}, ensure_ascii=False).replace("</", "<\\/")
 page = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "viewer.template.html"), encoding="utf-8").read()

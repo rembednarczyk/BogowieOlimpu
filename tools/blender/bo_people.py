@@ -241,6 +241,9 @@ def hydria(fig, z):
 # after a fixed turn C taking the UBC bone's rest direction to the Mixamo one; the joints follow by forward
 # kinematics down the UBC skeleton, the hips by the Mixamo hips' motion scaled by the hip heights.
 UBC_FILE = "Base Characters/Godot - UE/Superhero_Male_FullBody.gltf"
+UBC_FILES = {"m": UBC_FILE, "f": "Base Characters/Godot - UE/Superhero_Female_FullBody.gltf"}
+UBC_TOPS = {"m": 1.81, "f": 1.767}  # m, the top of the head (the female body measured 2026-12-11; its Head joint
+# 1.55 m against the male's 1.60, its soles 8.4 mm under the ground, so the same 10 mm lift serves both)
 UBC_MAP = {"pelvis": "Hips", "spine_01": "Spine", "spine_02": "Spine1", "spine_03": "Spine2", "neck_01": "Neck",
            "Head": "Head"}
 for _s, _S in (("l", "Left"), ("r", "Right")):
@@ -282,17 +285,23 @@ def _ubc_bone(name):
     return name if name in UBC_MAP else "pelvis"
 
 
-def _ubc_load(ratio):
-    """The UBC male body: rest joints (bone heads and tails, metres) and the decimated mesh's triangles, each with
+_UBC_CACHE = {}
+
+
+def _ubc_load(ratio, sex="m"):
+    """The UBC body (male or female): rest joints (bone heads and tails, metres) and the decimated mesh's triangles, each with
     its bone; the pack's objects removed again."""
+    if (ratio, sex) in _UBC_CACHE:  # the same import for every person of a sex and view (a fresh copy each time)
+        joints, verts, normals, tris, skin = _UBC_CACHE[ratio, sex]
+        return (dict(joints), [v.copy() for v in verts], [n.copy() for n in normals], list(tris), list(skin))
     before = set(bpy.data.objects)
     meshes, mats, imgs = set(bpy.data.meshes), set(bpy.data.materials), set(bpy.data.images)
-    bpy.ops.import_scene.gltf(filepath=str(quaternius_dir() / UBC_FILE))
+    bpy.ops.import_scene.gltf(filepath=str(quaternius_dir() / UBC_FILES[sex]))
     new = [o for o in bpy.data.objects if o not in before]
     arm = next(o for o in new if o.type == "ARMATURE")
     joints = {n: (arm.matrix_world @ arm.data.bones[n].head_local, arm.matrix_world @ arm.data.bones[n].tail_local)
               for n in UBC_MAP}
-    body = next(o for o in new if o.type == "MESH" and o.name.startswith("SuperHero"))
+    body = next(o for o in new if o.type == "MESH" and o.name.lower().startswith("superhero"))
     for m in list(body.modifiers):
         body.modifiers.remove(m)
     dec = body.modifiers.new("dec", "DECIMATE")
@@ -333,7 +342,8 @@ def _ubc_load(ratio):
             coll.remove(x)
     for a in list(bpy.data.armatures):
         bpy.data.armatures.remove(a)
-    return joints, verts, normals, tris, skin
+    _UBC_CACHE[ratio, sex] = (joints, verts, normals, tris, skin)
+    return _ubc_load(ratio, sex)
 
 
 def _bones_of(fig, b1, b2, w2):
@@ -359,9 +369,10 @@ def _metres(fig, co):
 
 
 @A.makes("person")
-def ubc_body(fig, verts, tris, skin):
+def ubc_body(fig, verts, tris, skin, skin_part="skin", hair_part="hair", head_dz=0.0):
     """The whole UBC body, skinned to two bones a vertex: skin, the hair painted on the head. Nothing cut away:
-    the clothes go over it (owner, 2026-12-11: first the whole figure, then its clothes, so the model has no gaps)."""
+    the clothes go over it (owner, 2026-12-11: first the whole figure, then its clothes, so the model has no gaps).
+    head_dz: the head's height against the male body's (the female's is 0.05 m lower)."""
     b = fig.b
     made = {}
     for bone in UBC_ORDER:
@@ -377,7 +388,8 @@ def ubc_body(fig, verts, tris, skin):
     faces = []
     for idx, owner in tris:
         c = sum((verts[i] for i in idx), Vector()) / len(idx)
-        part = "hair" if owner == "Head" and c.z > 1.6875 - 0.575 * c.y else "skin"  # the hairline: low behind
+        part = hair_part if owner == "Head" and c.z - head_dz > 1.6875 - 0.575 * c.y else skin_part  # the
+        # hairline: low behind
         try:
             f = b.bm.faces.new([v(i) for i in idx])
         except ValueError:  # a face the decimation left twice
@@ -392,90 +404,6 @@ def ubc_body(fig, verts, tris, skin):
 CHITON_GAP = 0.012  # m, the chiton's bodice off the skin
 
 
-@A.makes("cloth", "hide")
-def chiton(fig, joints, verts, normals, tris, skin):
-    """The clothes over the body: the chiton's bodice a shell of the chest and the back (the torso's faces above
-    the belt, CHITON_GAP out along the skin's normals, on the same bones), a belt on the hips, and the skirt, a tube open at
-    the hem, its vertices on the hips and, the lower and the further out, on the thigh of their side, so it
-    swings with the legs."""
-    b = fig.b
-    d = b.detail
-    made = {}
-
-    def v(i):
-        if i not in made:
-            q = fig.place(verts[i] + normals[i] * CHITON_GAP)
-            made[i] = b.bm.verts.new((q[0], -q[1], q[2]))
-            made[made[i]] = i
-        return made[i]
-
-    faces = []
-    for idx, owner in tris:
-        c = sum((verts[i] for i in idx), Vector()) / len(idx)
-        if owner not in UBC_TORSO or c.z < 1.05:  # its lower edge inside the belt (1.02-1.09 m)
-            continue
-        try:
-            f = b.bm.faces.new([v(i) for i in idx])
-        except ValueError:
-            continue
-        with fig.on(owner):
-            b._tag([f], "linen", A.WALLS, False, False, A.STILL, (0, 0))
-        faces.append(f)
-        b.smooth.add(f)
-    _skin_faces(fig, faces, lambda vert: skin[made[vert]])
-    s = fig.s * A.M
-    # The waist is an oval (1.05 m: 0.156 m to the side, 0.119 m front and back about y 0.018, measured
-    # 2026-12-11), so the belt and the skirt's top are ovals too; the belt 1.7 cm over the bodice, which turns
-    # with the chest under it.
-    cx, cy = 0.0, 0.018
-    with fig.on("pelvis"):  # the belt goes with the skirt's top under it (on spine_01 the two crossed)
-        c = fig.place((cx, cy, 0.0))
-        bx, by = 1.0, 0.148 / 0.186  # the belt's radius across the body, and front to back, as a share of it
-
-        def oval(a):  # the builder's angle: cos along the walk (the body's front-back), sin across
-            return 1.0 / math.sqrt((math.cos(a) / by) ** 2 + (math.sin(a) / bx) ** 2)
-        b.lathe(c[0], c[1], 0.0, [(0.172 * s, 1.02 * s), (0.186 * s, 1.03 * s), (0.186 * s, 1.08 * s),
-                                  (0.172 * s, 1.09 * s)], "hide", sides=20 if d else 10, shape=oval)  # the belt
-    # the skirt: from under the belt to above the knees, open at the hem, two-sided (the inside seen from below);
-    # each ring (across, front to back, height): the top an oval under the belt, the lower ones round
-    prof = [(0.27, 0.27, 0.58), (0.26, 0.26, 0.66), (0.235, 0.235, 0.8), (0.205, 0.19, 0.95), (0.165, 0.128, 1.05)]
-    sides = 20 if d else 10
-    rings = [[Vector((cx + rx * math.cos(2 * math.pi * k / sides), cy + ry * math.sin(2 * math.pi * k / sides), z))
-              for k in range(sides)] for rx, ry, z in prof]
-    hip = joints["thigh_l"][0].z
-    knee = joints["calf_l"][0].z
-
-    def bones_at(vert):
-        p = _metres(fig, vert.co)
-        side = "l" if p.x > 0 else "r"
-        down = min(max((hip + 0.05 - p.z) / (hip + 0.05 - knee), 0.0), 1.0)
-        w = min(0.9, down ** 0.7 * (0.45 + 0.45 * min(abs(p.x) / 0.1, 1.0)))
-        return ("thigh_" + side, "pelvis", 1.0 - w) if w > 0.5 else ("pelvis", "thigh_" + side, w)
-
-    def ring_verts(inset):
-        out = []
-        for ring in rings:
-            out.append([])
-            for p in ring:
-                rad = Vector((p.x - cx, p.y - cy, 0.0)).normalized() * inset
-                q = fig.place(p - rad)
-                out[-1].append(b.bm.verts.new((q[0], -q[1], q[2])))
-        return out
-    outer, inner = ring_verts(0.0), ring_verts(0.003)  # the inside 3 mm in: the cloth's own back
-    faces = []
-    for k in range(sides):
-        k1 = (k + 1) % sides
-        for r0, r1 in zip(outer, outer[1:]):
-            faces.append(b.bm.faces.new((r0[k], r0[k1], r1[k1], r1[k])))
-        for r0, r1 in zip(inner, inner[1:]):
-            faces.append(b.bm.faces.new((r1[k], r1[k1], r0[k1], r0[k])))
-        faces.append(b.bm.faces.new((inner[0][k], inner[0][k1], outer[0][k1], outer[0][k])))  # the hem's edge
-    with fig.on("pelvis"):
-        b._tag(faces, "linen", A.WALLS, False, False, A.STILL, (0, 0))
-    b.smooth.update(faces)
-    _skin_faces(fig, faces, bones_at)
-
-
 @A.makes("hide")
 def sandals(fig, joints):
     for side in ("l", "r"):
@@ -486,8 +414,12 @@ def sandals(fig, joints):
             fig.ellipsoid((x, -0.14, 0.007), (0, -1, 0), 0.05, 0.08, 0.006, "hide", rings=4, segs=8)
 
 
-def _ubc_pose(fig, joints):
-    """The loop: per UBC bone, T(joint now) @ R(Mixamo bone) @ C @ T(-joint at rest), in the builder's space."""
+BEND = {"spine_01": 0.4}  # the share of a stoop each bone takes (the rest above spine_01: all of it)
+
+
+def _ubc_pose(fig, joints, bend=0.0):
+    """The loop: per UBC bone, T(joint now) @ R(Mixamo bone) @ C @ T(-joint at rest), in the builder's space.
+    bend: degrees the body stoops forward from the waist up (the sick, the old), on top of the clip."""
     clip = fig.clip
     W = fig.to_bm()
     Wi = W.inverted()
@@ -503,8 +435,14 @@ def _ubc_pose(fig, joints):
     k = joints["pelvis"][0].z / mix_hips.z
     groups = dict(fig.groups)
 
+    lower = ("pelvis", "thigh_l", "calf_l", "foot_l", "ball_l", "thigh_r", "calf_r", "foot_r", "ball_r")
+    stoop = {n: Quaternion((1.0, 0.0, 0.0), math.radians(bend) * BEND.get(n, 1.0)) for n in UBC_MAP
+             if n not in lower}  # a turn about +X tips the top towards -Y, the front
+
     def pose(time):
         Q = {n: clip.at(time, m).to_quaternion() @ C[n] for n, m in UBC_MAP.items()}
+        if bend:
+            Q = {n: stoop[n] @ q if n in stoop else q for n, q in Q.items()}
         J = {"pelvis": joints["pelvis"][0] + (clip.at(time, "Hips") @ mix_hips - mix_hips) * k}
         for n in UBC_ORDER[1:]:
             p = UBC_PARENT[n]
@@ -517,34 +455,8 @@ def _ubc_pose(fig, joints):
     return clip.seconds, pose, k
 
 
-def water_bearer(b, rng):
-    fig = _figure(b, JAR_HOLD)
-    fig.s = HEIGHT / UBC_TOP
-    joints, verts, normals, tris, skin = _ubc_load(0.25 if b.detail else 0.08)
-    ubc_body(fig, verts, tris, skin)  # first the whole body, then its clothes over it
-    chiton(fig, joints, verts, normals, tris, skin)
-    sandals(fig, joints)
-    hydria(fig, UBC_TOP + 0.003)
-    s = fig.s * A.M
-    b.prop("water_bearer", MIDDLE[0] - 0.4, MIDDLE[1] - 0.4, 0.0, MIDDLE[0] + 0.4, MIDDLE[1] + 0.4, 2.3 * s)
-    seconds, pose, k = _ubc_pose(fig, joints)
-    b.loop_anim = (seconds, pose)
-    b.loop_allow = ("water_bearer",)
-    b.animation = ("Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC "
-                   "(S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017)")
-    b.stride = fig.clip.stride * k * fig.s * A.M
-    print("WALKER", b.name, "cycle %.3f s, stride %.3f tiles" % (seconds, b.stride))
-
-
-# The grower (walker `grower`, from the growers' lodge to the olive trees and back, off the roads, Z:26, Z:42): a
-# man in a short belted chiton and a wide straw hat, a round reed basket of olives in his right hand at his side.
-# Wzorzec (wiedza ogólna, domena publiczna): zbiór oliwek na wazach attyckich VI w. p.n.e. (kosze, kapelusze od
-# słońca); kosz taki sam jak w chacie ogrodników (bo_growers.basket). The walk: Mixamo "holding walk" (Farm Pack),
-# the arms low at the sides, as with a load in each hand.
-GROWER_CLIP = "mx_farm/holding walk.fbx"
-GRIP_R = Vector((-0.80, 0.045, 1.43))  # m, the rest pose: the right hand's middle, where the handle is held
-
-
+# The straw hat (the grower's and the tender's, bo_person.headwear): wzorzec (wiedza ogólna, domena publiczna):
+# zbiór oliwek na wazach attyckich VI w. p.n.e., kapelusze od słońca.
 @A.makes("straw")
 def straw_hat(fig):
     """A wide hat of plaited straw on the head (on the Head bone): a flat brim 0.22 m round, a low round crown."""
@@ -568,63 +480,6 @@ def _mean_matrix(pose, seconds, group, n=24):
         if q.dot(q0) < 0:
             q.negate()
         acc += Vector(q)
-    q = Quaternion(acc.normalized())
+    q = Quaternion(tuple(acc)).normalized()  # a Quaternion's own norm: Vector.normalized() of a 4D vector leaves w
+    # out (mathutils, found 2026-12-11; the grower's mean turn was a little off scale)
     return Matrix.Translation(loc) @ q.to_matrix().to_4x4()
-
-
-@A.makes("food", "reed")
-def olive_basket(fig, pose, seconds):
-    """A round reed basket of olives hanging from the right hand by its arched handle (on hand_r). Built hanging
-    straight down where the hand is on average over the walk, then taken back to the rest pose by that average
-    matrix, so it hangs and swings with the hand."""
-    import bo_growers as G
-    b = fig.b
-    d = b.detail
-    s = fig.s * A.M
-    g = fig.group("hand_r")
-    M = _mean_matrix(pose, seconds, g)
-    q = fig.place(GRIP_R)
-    grip = M @ Vector((q[0], -q[1], q[2]))  # the builder's mesh space (y north)
-    gx, gy, gz = grip.x, -grip.y, grip.z  # the plot (y south), tiles
-    first = len(b.bm.verts)
-    top = gz - 0.15 * s  # the rim: the handle rises 0.15 m over it
-    z0 = top - 0.18 * s
-    with fig.on("hand_r"):
-        b.lathe(gx, gy, z0, [(0.085 * s, 0.0), (0.11 * s, 0.13 * s), (0.12 * s, 0.18 * s), (0.105 * s, 0.18 * s),
-                             (0.085 * s, 0.03 * s)], "thatch", sides=16 if d else 6, tint=0.45)
-        b.lathe(gx, gy, z0 + 0.14 * s, [(0.1 * s, 0.0), (0.075 * s, 0.035 * s), (0.0, 0.05 * s)], "olive_ripe",
-                sides=14 if d else 5, tint=0.45, shape=lambda a: 1.0 + 0.05 * math.sin(7 * a))
-        arc = [(gx + 0.112 * s * math.cos(math.pi * k / 8), gy, top + 0.15 * s * math.sin(math.pi * k / 8))
-               for k in range(9)]  # the handle: an arch front to back (x is the walk)
-        b.tube_path(arc, 0.008 * s, "thatch", sides=6 if d else 3)
-        if d:
-            rng = __import__("random").Random("grower basket")
-            for k in range(12):
-                a, r = rng.uniform(0, 2 * math.pi), 0.075 * math.sqrt(rng.random())
-                zz = z0 + 0.14 * s + 0.05 * s * (1 - (r / 0.1) ** 2) - 0.006 * s
-                G.berry(b, (gx + r * s * math.cos(a)) / A.M, (gy + r * s * math.sin(a)) / A.M, zz / A.M,
-                        0.012 * fig.s, ("olive_ripe", "olive")[k % 3 == 0], tint=rng.uniform(0.3, 0.7))
-    Mi = M.inverted()
-    b.bm.verts.ensure_lookup_table()
-    for v in b.bm.verts[first:]:
-        v.co = Mi @ v.co
-
-
-def grower(b, rng):
-    fig = _figure(b, None, GROWER_CLIP)
-    fig.s = HEIGHT / UBC_TOP
-    joints, verts, normals, tris, skin = _ubc_load(0.25 if b.detail else 0.08)
-    ubc_body(fig, verts, tris, skin)  # first the whole body, then its clothes over it
-    chiton(fig, joints, verts, normals, tris, skin)
-    sandals(fig, joints)
-    straw_hat(fig)
-    seconds, pose, k = _ubc_pose(fig, joints)
-    olive_basket(fig, pose, seconds)
-    s = fig.s * A.M
-    b.prop("grower", MIDDLE[0] - 0.4, MIDDLE[1] - 0.4, 0.0, MIDDLE[0] + 0.4, MIDDLE[1] + 0.4, 2.3 * s)
-    b.loop_anim = (seconds, pose)
-    b.loop_allow = ("grower",)
-    b.animation = ("Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), "
-                   "wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017)")
-    b.stride = fig.clip.stride * k * fig.s * A.M
-    print("WALKER", b.name, "cycle %.3f s, stride %.3f tiles" % (seconds, b.stride))

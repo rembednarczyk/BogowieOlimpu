@@ -2196,18 +2196,41 @@ const BOAT_MIDDLE := {"fishery_boat": 1.0, "trireme": 1.5, "frigate": 1.5, "trad
 const WHOLE_BOATS := ["trireme", "frigate", "trade_ship"]
 const SAIL_UNFURL_S := 2.5
 
-# People with a body (tools/blender/bo_people.py, docs/STYL-POSTACI.md): the model faces +x as a boat does
+# People with a body (tools/blender/bo_person.py, docs/STYL-POSTACI.md): the model faces +x as a boat does
 # and turns to the heading; its walk is the model's work loop, held at the second that matches the distance walked
-# (WALKER_STRIDE tiles a cycle of WALKER_CYCLE seconds, both printed by bo_people.water_bearer), so the feet do
-# not slide; the model's middle lies at 1 tile (the 2 x 2 plot it is built on).
-const PEOPLE_WALKERS := {"water_bearer": "walker_water_bearer", "grower": "walker_grower"}
-const WALKER_STRIDE := {"walker_water_bearer": 0.820, "walker_grower": 0.752}
-const WALKER_CYCLE := {"walker_water_bearer": 1.033, "walker_grower": 1.367}
+# (stride tiles a cycle of `cycle` seconds, both from the export), so the feet do not slide; the model's middle lies
+# at 1 tile (the 2 x 2 plot it is built on). models/people.json (tools/blender/models.py) lists per walker role its
+# people from the generator's cards (bo_people_gen.py: sex, age, standing, looks, story); a walker is the person its
+# id picks, the same one every time.
 const WALKER_MIDDLE := 1.0
+static var people := {}  # walker role -> Array of {model, stride, cycle, card}
+static var walker_stride := {}  # model -> tiles a cycle
+static var walker_cycle := {}  # model -> seconds a cycle
+
+static func load_people(dir: String) -> void:
+	people = {}
+	walker_stride = {}
+	walker_cycle = {}
+	var f := FileAccess.open(dir + "people.json", FileAccess.READ)
+	if f == null:
+		return
+	var parsed = JSON.parse_string(f.get_as_text())
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return
+	people = parsed
+	for role in people:
+		for p in people[role]:
+			walker_stride[p["model"]] = float(p["stride"])
+			walker_cycle[p["model"]] = float(p["cycle"])
+
+# The model of walker `id` of a role ("" if the role has no body yet).
+static func person_model(type: String, id: int) -> String:
+	var list: Array = people.get(type, [])
+	return "" if list.is_empty() else String(list[posmod(id, list.size())]["model"])
 
 # The second of a person's walk after `walked` tiles: one cycle per stride.
 static func walk_second(model: String, walked: float) -> float:
-	return fposmod(walked / WALKER_STRIDE[model], 1.0) * WALKER_CYCLE[model]
+	return fposmod(walked / walker_stride[model], 1.0) * walker_cycle[model]
 
 func _add_walker(id: int, type: String) -> void:
 	if BOAT_WALKERS.has(type) and _model(BOAT_WALKERS[type]) != null:
@@ -2222,13 +2245,16 @@ func _add_walker(id: int, type: String) -> void:
 		add_child(boat)
 		walker_nodes[id] = boat
 		return
-	if PEOPLE_WALKERS.has(type) and _model(PEOPLE_WALKERS[type]) != null:
+	if people.is_empty():
+		load_people(models_dir)
+	var pm := person_model(type, id)
+	if pm != "" and _model(pm) != null:
 		var person := MeshInstance3D.new()
-		person.mesh = _model(PEOPLE_WALKERS[type])
-		person.material_override = _model_material(PEOPLE_WALKERS[type])
+		person.mesh = _model(pm)
+		person.material_override = _model_material(pm)
 		person.set_instance_shader_parameter("build", 1.0)
 		person.set_instance_shader_parameter("working", 1.0)
-		person.set_meta("person", PEOPLE_WALKERS[type])
+		person.set_meta("person", pm)
 		person.set_meta("walked", 0.0)
 		add_child(person)
 		walker_nodes[id] = person

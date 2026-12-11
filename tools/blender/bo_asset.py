@@ -158,6 +158,7 @@ PALETTE = [  # warm and saturated, the light of a summer afternoon (stage 1a, 20
     ("hair_brown", (0.36, 0.23, 0.13)),  # a person's brown hair (STYL-POSTACI ch. 12)
     ("hair_grey", (0.66, 0.64, 0.60)),  # an old person's grey hair (STYL-POSTACI ch. 12)
     ("wool_grey", (0.58, 0.53, 0.46)),  # undyed grey-brown wool: a poor person's clothes (STYL-POSTACI ch. 12)
+    ("bread", (0.74, 0.50, 0.26)),  # a baked loaf's crust: the food vendor's basket (STYL-POSTACI ch. 12)
 ]
 PALETTE_INDEX = {name: i for i, (name, _) in enumerate(PALETTE)}
 
