@@ -1522,6 +1522,11 @@ def walker_water_bearer(b, rng):
     _PE.water_bearer(b, rng)
 
 
+@model("walker_grower", "walker", "ogrodnik (spacerujący `grower`, z chaty ogrodników do gaju oliwnego): mężczyzna w krótkim przepasanym chitonie, sandałach i szerokim słomkowym kapeluszu, w prawej ręce okrągły kosz z trzciny pełen oliwek; ciało Quaternius UBC (S-016, CC0) ze skórowaniem na dwie kości, chód Mixamo „holding walk” (S-015, R-017) przeniesiony na jego szkielet i wypieczony do pętli")
+def walker_grower(b, rng):
+    _PE.grower(b, rng)
+
+
 @model("fishery_boat", "fishery", "łódź rybacka na połowie (spacerujący rybak): kadłub, maszt z reją, żagiel rozwijany pasami i wypełniany wiatrem w pętli")
 def fishery_boat(b, rng):
     _FI.fishing_boat(b, rng)

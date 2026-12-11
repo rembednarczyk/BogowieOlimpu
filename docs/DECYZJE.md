@@ -910,6 +910,11 @@ Właściciel: „Robimy przegląd sanktuariów. Zdecydowanie mają się wyróżn
 - Powód: polecenie właściciela z 2026-12-10 („Dodaj wszystkie modele do dem i zbuduj apk”). Koszt pomników (ok. 2800 marmuru) przekracza zapas każdego z istniejących dem.
 - Bez modelu w żadnym demie zostają typy rysowane inaczej: `road`, `clear_land`, `bridge`, `sanctuary`, `abandoned_residence`, `ruins`.
 
+### 2026-12-11: Ogrodnik, druga postać; poprawka chitonu
+- Decyzja: na prośbę „Zrób rolnika” powstał ogrodnik (`grower`, robotnik gaju oliwnego; w spisie nie ma wiersza „rolnik”, ogrodnik jest jego odpowiednikiem): ciało UBC, chiton, słomkowy kapelusz, kosz oliwek w prawej dłoni, klip Mixamo „holding walk”. Kosz zbudowany wiszący według średniej macierzy dłoni w cyklu. Wyższy krok klipu odsłonił skórę biodra i uda przy spódnicy oraz tkaninę przez pas; chiton dostał owalną górę spódnicy, większe wagi ud, pas owalny na miednicy. Poprawka objęła nosiwodę (wspólna funkcja).
+- Powód: wiersz spisu przyjęty przez właściciela; lista odbioru STYL-POSTACI rozdz. 9.
+- Skutek: `bo_people.grower`, `straw_hat`, `olive_basket`, `_mean_matrix`; model `walker_grower`; `boot.gd` krok 0,752 pola, cykl 1,367 s; nosiwoda przebudowana; `build_view=90` z dwoma rzędami; STYL-POSTACI rozdz. 4-6, 8 (błędy 9-10), 10.
+
 ### 2026-12-11: Osobny przewodnik i przeglądarka postaci
 - Decyzja: postacie mają własny przewodnik `docs/STYL-POSTACI.md` (reguła R-025: najpierw całe ciało, potem ubranie warstwami) ze spisem 49 ludzi spacerujących, rozdziałem ubrań, rekwizytów, ruchu, znanych błędów i listą odbioru, oraz własną przeglądarkę `tools/people` (artefakt: chód po polach i w miejscu, z bliska i z daleka, widok kości). Katalog budynków pomija modele `walker`. Rozdział 87 STYL-BUDOWLI odsyła do nowego przewodnika.
 - Powód: właściciel „Zrób oddzielną przeglądarkę dla modeli i oddzielny styl modelowania z przewodnikiem wypracowany dla reszty modeli”.

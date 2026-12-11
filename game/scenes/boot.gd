@@ -2200,9 +2200,9 @@ const SAIL_UNFURL_S := 2.5
 # and turns to the heading; its walk is the model's work loop, held at the second that matches the distance walked
 # (WALKER_STRIDE tiles a cycle of WALKER_CYCLE seconds, both printed by bo_people.water_bearer), so the feet do
 # not slide; the model's middle lies at 1 tile (the 2 x 2 plot it is built on).
-const PEOPLE_WALKERS := {"water_bearer": "walker_water_bearer"}
-const WALKER_STRIDE := {"walker_water_bearer": 0.820}
-const WALKER_CYCLE := {"walker_water_bearer": 1.033}
+const PEOPLE_WALKERS := {"water_bearer": "walker_water_bearer", "grower": "walker_grower"}
+const WALKER_STRIDE := {"walker_water_bearer": 0.820, "walker_grower": 0.752}
+const WALKER_CYCLE := {"walker_water_bearer": 1.033, "walker_grower": 1.367}
 const WALKER_MIDDLE := 1.0
 
 # The second of a person's walk after `walked` tiles: one cycle per stride.

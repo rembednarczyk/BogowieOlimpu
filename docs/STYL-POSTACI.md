@@ -62,7 +62,7 @@ Ludzie z `data/walkers.json`. Wygląd i rekwizyt to nasz projekt z wiedzy ogóln
 | `food_vendor` | Sprzedawca żywności | krótki chiton | kosz z chlebem | mx_farm/holding walk | do zrobienia |
 | `fleece_vendor` | Sprzedawca runa | krótki chiton | bela wełny | mx_farm/holding walk | do zrobienia |
 | `goatherd` | Kozopas | exomis z koziej skóry | kij pasterski | mx_action/walking | do zrobienia |
-| `grower` | Ogrodnik | krótki chiton, słomkowy kapelusz | kosz z oliwkami | mx_farm/holding walk | do zrobienia |
+| `grower` | Ogrodnik | krótki chiton, słomkowy kapelusz | kosz z oliwkami | mx_farm/holding walk | gotowa |
 | `horse_trainer` | Sprzedawca koni | krótki chiton, petasos | uzda | mx_action/walking | do zrobienia |
 | `oil_vendor` | Sprzedawca oliwy | krótki chiton | amfora z oliwą | mx_farm/holding walk | do zrobienia |
 | `shepherd` | Pasterz | wełniany himation, petasos | kij pasterski | mx_action/walking | do zrobienia |
@@ -104,11 +104,11 @@ Warstwy od skóry na zewnątrz. Odsunięcie mierzone wzdłuż normalnych skóry;
 
 | Część | Budowa | Odsunięcie | Kości | Materiał |
 |---|---|---|---|---|
-| Góra chitonu, peplosu | powłoka trójkątów tułowia (`pelvis`, `spine_01..03`) nad pasem | 12 mm (`CHITON_GAP`) | jak skóra | `linen` (wełna: osobny materiał przy pierwszej postaci) |
-| Spódnica chitonu krótkiego | rura otwarta u dołu, dwustronna (spód 3 mm głębiej), od pasa do 0,58 m | promień 0,15-0,25 m | biodra i udo swojej strony: waga uda rośnie w dół od stawu biodra do kolana i na boki, do 80% przy brzegu | `linen` |
+| Góra chitonu, peplosu | powłoka trójkątów tułowia (`pelvis`, `spine_01..03`) od 1,05 m w górę (dolny brzeg pod pasem) | 12 mm (`CHITON_GAP`) | jak skóra | `linen` (wełna: osobny materiał przy pierwszej postaci) |
+| Spódnica chitonu krótkiego | rura otwarta u dołu, dwustronna (spód 3 mm głębiej), od pasa do 0,58 m; góra owalna pod pasem (0,165 × 0,128 m), niżej okrągła | promień 0,165-0,27 m | biodra i udo swojej strony: waga uda rośnie od 5 cm nad stawem biodra do kolana i na boki, do 90% przy brzegu | `linen` |
 | Szata długa (kobiety, kapłani, starsi) | rura jak spódnica do kostek | jak spódnica, szersza u dołu o krok | jak spódnica; poniżej kolana waga łydki zamiast uda `[ZAŁOŻENIE]` do próby | `linen` |
 | Himation | powłoka tułowia i jednego ramienia, brzeg ukośny przez pierś | 20 mm (nad chitonem) | jak skóra | barwna tkanina |
-| Pas | pierścień w talii (1,03-1,09 m) | 15 mm nad górą chitonu | `spine_01`, sztywny | `hide` |
+| Pas | owalny pierścień w talii (1,02-1,09 m, 0,186 × 0,148 m) | 17 mm nad górą chitonu | `pelvis`, sztywny, razem z górą spódnicy | `hide` |
 | Pancerz lniany, skórzany | powłoka tułowia | 15 mm nad chitonem | jak skóra | `linen` lub `hide` |
 | Nagolenniki, owijacze | powłoka łydki | 6 mm | `calf_*` | `bronze`, `hide` |
 | Sandały | podeszwa pod stopą i palcami, rzemienie opcjonalnie | podeszwa 6 mm | `foot_*`, `ball_*` | `hide` |
@@ -123,9 +123,10 @@ Zasady:
 ## 6. Rekwizyty
 
 1. Rekwizyt jest sztywny na jednej kości: na głowie `Head`, w ręce `hand_l` lub `hand_r`, na plecach `spine_03`, na ramieniu kość ramienia.
-2. Ręka trzymająca rekwizyt dostaje trzymanie (`hold`: kierunki ramienia, przedramienia i dłoni w układzie kości nadrzędnej, np. `JAR_HOLD` w układzie głowy), więc ręka idzie za tym, co trzyma.
-3. Wymiary z rzeczy prawdziwej: hydria 0,4 m wysokości, brzusiec r = 0,155 m; włócznia hoplity ok. 2,5 m; tarcza ok. 0,9 m średnicy `[ZAŁOŻENIE]` do potwierdzenia przy hoplicie.
-4. Rekwizyt ma pudełko (`b.prop`) i jest w `loop_allow` postaci; pętla nie wchodzi w cudze pudełka (`bo_loop.check`).
+2. Rekwizyt niesiony w opuszczonej dłoni (kosz ogrodnika) budujemy wiszący pionowo tam, gdzie dłoń jest średnio w cyklu, i cofamy go do pozy spoczynkowej przez średnią macierz dłoni (`_mean_matrix`); wtedy wisi i kołysze się z dłonią.
+3. Ręka trzymająca rekwizyt dostaje trzymanie (`hold`: kierunki ramienia, przedramienia i dłoni w układzie kości nadrzędnej, np. `JAR_HOLD` w układzie głowy), więc ręka idzie za tym, co trzyma.
+4. Wymiary z rzeczy prawdziwej: hydria 0,4 m wysokości, brzusiec r = 0,155 m; włócznia hoplity ok. 2,5 m; tarcza ok. 0,9 m średnicy `[ZAŁOŻENIE]` do potwierdzenia przy hoplicie.
+5. Rekwizyt ma pudełko (`b.prop`) i jest w `loop_allow` postaci; pętla nie wchodzi w cudze pudełka (`bo_loop.check`).
 
 ## 7. Ruch
 
@@ -147,6 +148,8 @@ Zasady:
 | 6 | Inny krok w widoku z daleka | podniesienie liczone z dziesiątkowanej siatki | stała wartość podniesienia |
 | 7 | Stopy ślizgają się w grze | krok w `boot.gd` inny niż wydrukowany przy eksporcie | `WALKER_STRIDE` z wydruku eksportu |
 | 8 | `face already exists` przy budowie | ściana wewnętrzna na tych samych wierzchołkach co zewnętrzna | osobne wierzchołki spodu, 3 mm głębiej |
+| 9 | Skóra biodra między pasem a spódnicą, udo przez przód spódnicy (ogrodnik, wyższy krok) | okrągła, ciasna góra spódnicy na owalnej talii; za małe wagi uda | owalna góra spódnicy, wagi uda do 90%, szerszy dół (0,27 m) |
+| 10 | Tkanina wychodzi przez pas | pas sztywny na `spine_01`, spódnica pod nim na `pelvis`; góra chitonu za blisko pasa | pas na `pelvis`, 17 mm nad górą chitonu, dolny brzeg góry chitonu pod pasem |
 
 ## 9. Lista odbioru
 
@@ -159,7 +162,7 @@ Każda postać, punkt po punkcie, wynik w raporcie:
 5. Rola czytelna z kamery gry (zasada 6): zrzut `build_view` z postacią obok domu i fontanny.
 6. Rekwizyt na kości, ręka trzyma go we wszystkich fazach kroku.
 7. Podeszwy na ziemi, nic pod ziemią (`check_models.py`: 0 naruszeń).
-8. Budżet: z bliska do 6 000 trójkątów, z daleka do 2 000 (nosiwoda: 5 797 i 1 836).
+8. Budżet: z bliska do 6 000 trójkątów, z daleka do 2 000 (nosiwoda: 5 805 i 1 848, ogrodnik: 5 629 i 1 888).
 9. Widok z daleka (`_lod1`) z tymi samymi warstwami, mniej ścian; `check_lod_fit.py`: 0 naruszeń.
 10. Materiały według rzeczy, `@makes` dla domen, spis materiałów `check_models.py . --write-materials`.
 11. Pętla: krok i cykl w `boot.gd` równe wydrukowi eksportu; w przeglądarce w trybie „Po polach” stopy stoją na polach bez ślizgania.
@@ -174,12 +177,24 @@ Każda postać, punkt po punkcie, wynik w raporcie:
 Mechanika: z fontanny, wędrowny, 27 pól zasięgu, 54,4 pola na miesiąc (Z:26, Z:91; `data/walkers.json`). Wzorzec rzeczywisty (wiedza ogólna, domena publiczna): attyckie hydrie z VI w. p.n.e. ze scenami przy miejskiej studni; dzban noszony na głowie na zwiniętej szmatce.
 
 - Ciało: mężczyzna UBC, 1,75 m, skóra `skin`, krótkie włosy malowane `hair`.
-- Ubranie: góra chitonu powłoką 12 mm nad tułowiem powyżej pasa, pas 1,03-1,09 m, spódnica do 0,58 m z wagami do ud, sandały.
+- Ubranie: góra chitonu powłoką 12 mm nad tułowiem od 1,05 m, owalny pas 1,02-1,09 m na biodrach, spódnica do 0,58 m z wagami do ud, sandały.
 - Rekwizyt: szmatka w wałek (`linen`) i hydria (`orange_clay`, 0,4 m, dwa uchwyty boczne i tylny) na `Head`; lewa ręka trzyma dzban (`JAR_HOLD`).
 - Ruch: mx_action/walking, cykl 1,033 s, krok 0,820 pola (1,64 m).
-- Trójkąty: 5 797 z bliska, 1 836 z daleka.
+- Trójkąty: 5 805 z bliska, 1 848 z daleka (po poprawkach chitonu z ogrodnikiem 2026-12-11).
 - Odbiór: punkty 1-13 spełnione (2026-12-11; kontrole: `check_models` 0, `check_lod_fit` 0, `test_ui` i `test_shaders` przechodzą); punkt 5 na zrzucie `build_view=90`.
 - Historia: 2026-12-10 ciało z naszych brył na szkielecie Mixamo; próba ciała Quaternius pociętego na sztywne części (szczeliny, błąd 1); 2026-12-11 przejście na Quaternius ze skórowaniem; to samo dnia ciało w całości z ubraniem warstwami (błąd 2).
+
+### Ogrodnik (`grower`, model `walker_grower`)
+
+Mechanika: z chaty ogrodników do drzew oliwnych i z powrotem, poza drogami, 54,4 pola na miesiąc (Z:26, Z:42; `data/walkers.json`). Wzorzec rzeczywisty (wiedza ogólna, domena publiczna): zbiór oliwek na wazach attyckich VI w. p.n.e., kosze i kapelusze od słońca; kosz taki jak w chacie ogrodników (`bo_growers.basket`).
+
+- Ciało: mężczyzna UBC, 1,75 m, jak nosiwoda.
+- Ubranie: chiton jak u nosiwody (wspólna funkcja `chiton`), szeroki kapelusz słomkowy (`straw`, rondo 0,22 m, na `Head`), sandały.
+- Rekwizyt: okrągły kosz z trzciny (`thatch`, 0,12 m promienia, 0,18 m wysokości) z kopcem oliwek (`olive_ripe`, `olive`), z kabłąkiem w prawej dłoni (`hand_r`), wiszący według średniej macierzy dłoni (rozdz. 6 pkt 2).
+- Ruch: mx_farm/holding walk (ręce nisko po bokach, jak przy ciężarze w obu dłoniach), cykl 1,367 s, krok 0,752 pola (1,50 m).
+- Trójkąty: 5 629 z bliska, 1 888 z daleka.
+- Odbiór: zob. raport 2026-12-11 (rozdz. 9 punkt po punkcie).
+- Historia: 2026-12-11 pierwsza postać po nosiwodzie („Zrób rolnika”; rolnikiem w spisie jest ogrodnik). Wyższy krok klipu pokazał błędy 9 i 10; poprawki chitonu objęły też nosiwodę.
 
 ## 11. Przeglądarka postaci
 

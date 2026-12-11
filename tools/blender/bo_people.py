@@ -204,8 +204,8 @@ MIDDLE = (1.0, 1.0)  # tiles: the middle of the 2 x 2 plot (the fountain's), whe
 JAR_HOLD = {"LeftArm": (0.55, 0.0, 0.62), "LeftForeArm": (-0.42, 0.0, 0.9), "LeftHand": (-0.1, 0.0, 1.0)}
 
 
-def _figure(b, hold):
-    clip = Clip(mixamo_dir() / WATER_BEARER_CLIP, WALK_BONES, hold=hold, hold_frame="Head")
+def _figure(b, hold, clip=WATER_BEARER_CLIP):
+    clip = Clip(mixamo_dir() / clip, WALK_BONES, hold=hold, hold_frame="Head")
     return Figure(b, clip, HEIGHT, MIDDLE)
 
 
@@ -395,7 +395,7 @@ CHITON_GAP = 0.012  # m, the chiton's bodice off the skin
 @A.makes("cloth", "hide")
 def chiton(fig, joints, verts, normals, tris, skin):
     """The clothes over the body: the chiton's bodice a shell of the chest and the back (the torso's faces above
-    the belt, CHITON_GAP out along the skin's normals, on the same bones), a belt, and the skirt, a tube open at
+    the belt, CHITON_GAP out along the skin's normals, on the same bones), a belt on the hips, and the skirt, a tube open at
     the hem, its vertices on the hips and, the lower and the further out, on the thigh of their side, so it
     swings with the legs."""
     b = fig.b
@@ -412,7 +412,7 @@ def chiton(fig, joints, verts, normals, tris, skin):
     faces = []
     for idx, owner in tris:
         c = sum((verts[i] for i in idx), Vector()) / len(idx)
-        if owner not in UBC_TORSO or c.z < 1.03:
+        if owner not in UBC_TORSO or c.z < 1.05:  # its lower edge inside the belt (1.02-1.09 m)
             continue
         try:
             f = b.bm.faces.new([v(i) for i in idx])
@@ -424,24 +424,32 @@ def chiton(fig, joints, verts, normals, tris, skin):
         b.smooth.add(f)
     _skin_faces(fig, faces, lambda vert: skin[made[vert]])
     s = fig.s * A.M
-    with fig.on("spine_01"):
-        c = fig.place((0.0, 0.0, 0.0))
-        b.lathe(c[0], c[1], 0.0, [(0.156 * s, 1.03 * s), (0.166 * s, 1.04 * s), (0.166 * s, 1.08 * s),
-                                  (0.156 * s, 1.09 * s)], "hide", sides=16 if d else 8)  # the belt
-    # the skirt: from under the belt to above the knees, open at the hem, two-sided (the inside seen from below)
-    cx, cy = 0.0, 0.02
-    prof = [(0.25, 0.58), (0.245, 0.66), (0.225, 0.8), (0.19, 0.95), (0.15, 1.05)]
+    # The waist is an oval (1.05 m: 0.156 m to the side, 0.119 m front and back about y 0.018, measured
+    # 2026-12-11), so the belt and the skirt's top are ovals too; the belt 1.7 cm over the bodice, which turns
+    # with the chest under it.
+    cx, cy = 0.0, 0.018
+    with fig.on("pelvis"):  # the belt goes with the skirt's top under it (on spine_01 the two crossed)
+        c = fig.place((cx, cy, 0.0))
+        bx, by = 1.0, 0.148 / 0.186  # the belt's radius across the body, and front to back, as a share of it
+
+        def oval(a):  # the builder's angle: cos along the walk (the body's front-back), sin across
+            return 1.0 / math.sqrt((math.cos(a) / by) ** 2 + (math.sin(a) / bx) ** 2)
+        b.lathe(c[0], c[1], 0.0, [(0.172 * s, 1.02 * s), (0.186 * s, 1.03 * s), (0.186 * s, 1.08 * s),
+                                  (0.172 * s, 1.09 * s)], "hide", sides=20 if d else 10, shape=oval)  # the belt
+    # the skirt: from under the belt to above the knees, open at the hem, two-sided (the inside seen from below);
+    # each ring (across, front to back, height): the top an oval under the belt, the lower ones round
+    prof = [(0.27, 0.27, 0.58), (0.26, 0.26, 0.66), (0.235, 0.235, 0.8), (0.205, 0.19, 0.95), (0.165, 0.128, 1.05)]
     sides = 20 if d else 10
-    rings = [[Vector((cx + r * math.cos(2 * math.pi * k / sides), cy + r * math.sin(2 * math.pi * k / sides), z))
-              for k in range(sides)] for r, z in prof]
+    rings = [[Vector((cx + rx * math.cos(2 * math.pi * k / sides), cy + ry * math.sin(2 * math.pi * k / sides), z))
+              for k in range(sides)] for rx, ry, z in prof]
     hip = joints["thigh_l"][0].z
     knee = joints["calf_l"][0].z
 
     def bones_at(vert):
         p = _metres(fig, vert.co)
         side = "l" if p.x > 0 else "r"
-        down = min(max((hip - p.z) / (hip - knee), 0.0), 1.0)
-        w = down * (0.3 + 0.5 * min(abs(p.x) / 0.15, 1.0))
+        down = min(max((hip + 0.05 - p.z) / (hip + 0.05 - knee), 0.0), 1.0)
+        w = min(0.9, down ** 0.7 * (0.45 + 0.45 * min(abs(p.x) / 0.1, 1.0)))
         return ("thigh_" + side, "pelvis", 1.0 - w) if w > 0.5 else ("pelvis", "thigh_" + side, w)
 
     def ring_verts(inset):
@@ -524,5 +532,99 @@ def water_bearer(b, rng):
     b.loop_allow = ("water_bearer",)
     b.animation = ("Mixamo, Action Adventure Pack, walking (S-015): przeniesiona na szkielet Quaternius UBC "
                    "(S-016), wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017)")
+    b.stride = fig.clip.stride * k * fig.s * A.M
+    print("WALKER", b.name, "cycle %.3f s, stride %.3f tiles" % (seconds, b.stride))
+
+
+# The grower (walker `grower`, from the growers' lodge to the olive trees and back, off the roads, Z:26, Z:42): a
+# man in a short belted chiton and a wide straw hat, a round reed basket of olives in his right hand at his side.
+# Wzorzec (wiedza ogólna, domena publiczna): zbiór oliwek na wazach attyckich VI w. p.n.e. (kosze, kapelusze od
+# słońca); kosz taki sam jak w chacie ogrodników (bo_growers.basket). The walk: Mixamo "holding walk" (Farm Pack),
+# the arms low at the sides, as with a load in each hand.
+GROWER_CLIP = "mx_farm/holding walk.fbx"
+GRIP_R = Vector((-0.80, 0.045, 1.43))  # m, the rest pose: the right hand's middle, where the handle is held
+
+
+@A.makes("straw")
+def straw_hat(fig):
+    """A wide hat of plaited straw on the head (on the Head bone): a flat brim 0.22 m round, a low round crown."""
+    d = fig.b.detail
+    s = fig.s * A.M
+    c = fig.place((0.0, 0.007, 0.0))
+    prof = [(0.112, 0.0), (0.215, 0.0), (0.222, 0.007), (0.205, 0.015), (0.12, 0.022), (0.113, 0.07),
+            (0.088, 0.113), (0.0, 0.128)]
+    with fig.on("Head"):
+        fig.b.lathe(c[0], c[1], 1.722 * s, [(r * s, h * s) for r, h in prof], "straw", sides=24 if d else 8)
+
+
+def _mean_matrix(pose, seconds, group, n=24):
+    """A group's matrix averaged over the cycle: the mean place, the mean turn."""
+    ms = [pose(seconds * k / n)[group] for k in range(n)]
+    loc = sum((m.to_translation() for m in ms), Vector()) / n
+    q0 = ms[0].to_quaternion()
+    acc = Vector((0.0, 0.0, 0.0, 0.0))
+    for m in ms:
+        q = m.to_quaternion()
+        if q.dot(q0) < 0:
+            q.negate()
+        acc += Vector(q)
+    q = Quaternion(acc.normalized())
+    return Matrix.Translation(loc) @ q.to_matrix().to_4x4()
+
+
+@A.makes("food", "reed")
+def olive_basket(fig, pose, seconds):
+    """A round reed basket of olives hanging from the right hand by its arched handle (on hand_r). Built hanging
+    straight down where the hand is on average over the walk, then taken back to the rest pose by that average
+    matrix, so it hangs and swings with the hand."""
+    import bo_growers as G
+    b = fig.b
+    d = b.detail
+    s = fig.s * A.M
+    g = fig.group("hand_r")
+    M = _mean_matrix(pose, seconds, g)
+    q = fig.place(GRIP_R)
+    grip = M @ Vector((q[0], -q[1], q[2]))  # the builder's mesh space (y north)
+    gx, gy, gz = grip.x, -grip.y, grip.z  # the plot (y south), tiles
+    first = len(b.bm.verts)
+    top = gz - 0.15 * s  # the rim: the handle rises 0.15 m over it
+    z0 = top - 0.18 * s
+    with fig.on("hand_r"):
+        b.lathe(gx, gy, z0, [(0.085 * s, 0.0), (0.11 * s, 0.13 * s), (0.12 * s, 0.18 * s), (0.105 * s, 0.18 * s),
+                             (0.085 * s, 0.03 * s)], "thatch", sides=16 if d else 6, tint=0.45)
+        b.lathe(gx, gy, z0 + 0.14 * s, [(0.1 * s, 0.0), (0.075 * s, 0.035 * s), (0.0, 0.05 * s)], "olive_ripe",
+                sides=14 if d else 5, tint=0.45, shape=lambda a: 1.0 + 0.05 * math.sin(7 * a))
+        arc = [(gx + 0.112 * s * math.cos(math.pi * k / 8), gy, top + 0.15 * s * math.sin(math.pi * k / 8))
+               for k in range(9)]  # the handle: an arch front to back (x is the walk)
+        b.tube_path(arc, 0.008 * s, "thatch", sides=6 if d else 3)
+        if d:
+            rng = __import__("random").Random("grower basket")
+            for k in range(12):
+                a, r = rng.uniform(0, 2 * math.pi), 0.075 * math.sqrt(rng.random())
+                zz = z0 + 0.14 * s + 0.05 * s * (1 - (r / 0.1) ** 2) - 0.006 * s
+                G.berry(b, (gx + r * s * math.cos(a)) / A.M, (gy + r * s * math.sin(a)) / A.M, zz / A.M,
+                        0.012 * fig.s, ("olive_ripe", "olive")[k % 3 == 0], tint=rng.uniform(0.3, 0.7))
+    Mi = M.inverted()
+    b.bm.verts.ensure_lookup_table()
+    for v in b.bm.verts[first:]:
+        v.co = Mi @ v.co
+
+
+def grower(b, rng):
+    fig = _figure(b, None, GROWER_CLIP)
+    fig.s = HEIGHT / UBC_TOP
+    joints, verts, normals, tris, skin = _ubc_load(0.25 if b.detail else 0.08)
+    ubc_body(fig, verts, tris, skin)  # first the whole body, then its clothes over it
+    chiton(fig, joints, verts, normals, tris, skin)
+    sandals(fig, joints)
+    straw_hat(fig)
+    seconds, pose, k = _ubc_pose(fig, joints)
+    olive_basket(fig, pose, seconds)
+    s = fig.s * A.M
+    b.prop("grower", MIDDLE[0] - 0.4, MIDDLE[1] - 0.4, 0.0, MIDDLE[0] + 0.4, MIDDLE[1] + 0.4, 2.3 * s)
+    b.loop_anim = (seconds, pose)
+    b.loop_allow = ("grower",)
+    b.animation = ("Mixamo, Farm Pack, holding walk (S-015): przeniesiona na szkielet Quaternius UBC (S-016), "
+                   "wypieczona do pętli; ciało Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017)")
     b.stride = fig.clip.stride * k * fig.s * A.M
     print("WALKER", b.name, "cycle %.3f s, stride %.3f tiles" % (seconds, b.stride))
