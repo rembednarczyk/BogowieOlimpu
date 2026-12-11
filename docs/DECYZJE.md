@@ -910,6 +910,11 @@ Właściciel: „Robimy przegląd sanktuariów. Zdecydowanie mają się wyróżn
 - Powód: polecenie właściciela z 2026-12-10 („Dodaj wszystkie modele do dem i zbuduj apk”). Koszt pomników (ok. 2800 marmuru) przekracza zapas każdego z istniejących dem.
 - Bez modelu w żadnym demie zostają typy rysowane inaczej: `road`, `clear_land`, `bridge`, `sanctuary`, `abandoned_residence`, `ruins`.
 
+### 2026-12-11: Postój spacerujących
+- Decyzja: stojący spacerujący (0,3 s bez ruchu, także w pauzie) gra klip postoju zamiast zastygać w pół kroku. Postój to druga część pętli osoby (po chodzie), klatki co 2/24 s; klipy `mx_fem/idle` i `mx_farm/holding idle` (S-015), ręka z rekwizytem ustawiona jak w chodzie. Symulacja bez zmian.
+- Powód: właściciel „Tak” na propozycję klipu postoju po zrobieniu 98 osób.
+- Skutek: `bo_person.IDLE_CLIPS`, `IDLE_STEP`, `Clip(hold_turns=...)`; `people.json` z `frames`, `idle_at`, `idle`, `idle_frames`; `boot.gd person_second`, `idle_second`, `WALKER_STILL`; przeglądarka postaci z trybem „Postój”; pętle osób 12 MB (było ok. 2,5 MB); STYL-POSTACI rozdz. 7 pkt 5, błędy 16-17.
+
 ### 2026-12-11: Osoby z generatora kart, 98 spacerujących
 - Decyzja: każdy spacerujący z ciałem to osoba z karty deterministycznego generatora (`tools/blender/bo_people_gen.py`): płeć, wiek, wzrost, status, wygląd (skóra, włosy, broda, kolory stroju, obuwie) i historia z SHA-256 napisu rola:numer. 49 ról ze spisu po 2 osoby; model z karty buduje `bo_person.build` na ciele mężczyzny lub kobiety UBC. Gra wybiera osobę po id spacerującego (`people.json`, `boot.gd person_model`); symulacja bez zmian. Skrót kart pilnuje `check_people.py` w CI.
 - Powód: właściciel „rób resztę - proponuję, aby postacie te tworzył deterministyczny generator - z ich historią, wyglądem, płcią, wiekiem i statusem społecznym”.

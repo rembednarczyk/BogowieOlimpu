@@ -103,7 +103,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
         <h3>Ruch</h3>
         <button class="play" id="play">Zatrzymaj</button>
         <div class="seg" role="group" aria-label="Tryb">
-          <button data-mode="walk" aria-pressed="true">Po polach</button><button data-mode="spot">W miejscu</button>
+          <button data-mode="walk" aria-pressed="true">Po polach</button><button data-mode="spot">W miejscu</button><button data-mode="idle">Postój</button>
         </div>
         <div class="ctl"><label for="t">Chwila kroku</label><output id="tOut"></output><input type="range" id="t" min="0" max="1" step="0.001" value="0"></div>
         <div class="ctl"><label for="speed">Tempo</label><output id="speedOut">1×</output><input type="range" id="speed" min="0.1" max="1.5" step="0.05" value="1"></div>
@@ -234,6 +234,8 @@ async function loopTexture(f) {
   return { tex, fr, ch, fps };
 }
 
+// Seconds of the part shown: the walk's frames, or the idle (standing) part.
+const period = f => state.mode === "idle" && f.idle > 0 ? f.idle : f.walk_frames / 24;
 const state = { fig: 0, lod: "near", paint: "color", mode: "walk", cam: "side", playing: true, t: 0, speed: 1 };
 let current = null;
 
@@ -264,10 +266,10 @@ async function show() {
   const facts = [
     ["Trójkąty z bliska", num(f.tris, 0)], ["Trójkąty z daleka", num(f.tris_far, 0)], ["Kości (grupy pętli)", f.groups],
     ["Cykl chodu", num(f.cycle, 3) + " s"], ["Krok na cykl", num(f.stride, 3) + " pola (" + num(f.stride * 2, 2) + " m)"],
-    ["Prędkość marszu", num(f.stride * 2 / f.cycle, 2) + " m/s"], ["Klatki pętli", f.frames + " przy " + f.fps + " kl./s"]];
+    ["Prędkość marszu", num(f.stride * 2 / f.cycle, 2) + " m/s"], ["Postój", f.idle > 0 ? num(f.idle, 2) + " s" : "brak"], ["Klatki pętli", f.frames + " przy " + f.fps + " kl./s"]];
   $("facts").innerHTML = facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
   $("anim").textContent = f.animation;
-  $("t").max = f.cycle;
+  $("t").max = period(f);
   statusEl.hidden = true;
   renderMenu();
 }
@@ -292,11 +294,15 @@ function frame(now) {
   const dt = Math.min((now - last) / 1000, 0.1); last = now;
   if (current) {
     const { f, L } = current;
-    if (state.playing) state.t = (state.t + dt * state.speed) % f.cycle;
-    uni.uF.value = (state.t * L.fps) % L.fr;
-    gUni.uOff.value = state.mode === "walk" ? (state.t / f.cycle) * f.stride : 0;
+    const T = period(f);
+    if (state.playing) state.t = (state.t + dt * state.speed) % T;
+    // the loop holds the walk's frames, then the idle's (bo_person.build): each part plays inside its own frames
+    uni.uF.value = state.mode === "idle" ? f.idle_at * L.fps + (state.t / f.idle) * f.idle_frames
+      : (state.t / T) * f.walk_frames;
+    gUni.uOff.value = state.mode === "walk" ? (state.t / T) * f.stride : 0;
+    $("t").max = T;
     $("t").value = state.t;
-    $("tOut").textContent = num(state.t, 2) + " s z " + num(f.cycle, 2) + " s";
+    $("tOut").textContent = num(state.t, 2) + " s z " + num(T, 2) + " s";
   }
   controls.update();
   renderer.render(scene, camera);
@@ -309,7 +315,7 @@ document.addEventListener("click", e => {
   if (b.dataset.cam) setCam(b.dataset.cam);
   if (b.dataset.lod) { state.lod = b.dataset.lod; document.querySelectorAll("[data-lod]").forEach(x => x.setAttribute("aria-pressed", x === b)); show(); }
   if (b.dataset.paint) { state.paint = b.dataset.paint; uni.uBones.value = b.dataset.paint === "bones" ? 1 : 0; document.querySelectorAll("[data-paint]").forEach(x => x.setAttribute("aria-pressed", x === b)); }
-  if (b.dataset.mode) { state.mode = b.dataset.mode; document.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x === b)); }
+  if (b.dataset.mode) { state.mode = b.dataset.mode; state.t = 0; document.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x === b)); }
   if (b.id === "play") { state.playing = !state.playing; b.textContent = state.playing ? "Zatrzymaj" : "Odtwórz"; }
 });
 $("t").addEventListener("input", e => { state.t = +e.target.value; state.playing = false; $("play").textContent = "Odtwórz"; });

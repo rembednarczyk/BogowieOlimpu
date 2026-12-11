@@ -1523,13 +1523,15 @@ import bo_person as _PS  # noqa: E402
 
 def _write_people(provenance):
     """game/models/people.json: per walker role its people built (model, tiles a cycle, the cycle in seconds,
-    the card), read by boot.gd (a walker takes one by its id) and the people viewer."""
+    the walk's frames in the loop, where the idle part starts, its length in seconds and its frames, the card), read by boot.gd (a walker takes one by its id) and the people viewer."""
     people = {}
     for card in _PG.cards():
         walk = provenance.get(card["model"] + ".glb", {}).get("walk")
         if walk:
-            people.setdefault(card["role"], []).append(dict(model=card["model"], stride=walk["stride"],
-                                                            cycle=walk["cycle"], card=card))
+            people.setdefault(card["role"], []).append(dict(
+                model=card["model"], stride=walk["stride"], cycle=walk["cycle"], frames=walk.get("frames", 0),
+                idle_at=walk.get("idle_at", 0.0), idle=walk.get("idle", 0.0),
+                idle_frames=walk.get("idle_frames", 0), card=card))
     (A.REPO / "game" / "models" / "people.json").write_text(json.dumps(people, ensure_ascii=False, indent=1) + "\n")
 
 
@@ -2311,6 +2313,10 @@ def main():
                 if getattr(b, "stride", None) and detail:  # a walker: tiles a cycle and the cycle (boot.gd, people.json)
                     provenance[name + suffix + ".glb"]["walk"] = {"stride": round(b.stride, 3),
                                                                   "cycle": round(b.cycle, 3)}
+                    if getattr(b, "walk_frames", None):  # the loop's walk frames and its idle part (bo_person)
+                        provenance[name + suffix + ".glb"]["walk"].update(
+                            frames=b.walk_frames, idle_at=round(b.idle_at, 6), idle=round(b.idle, 6),
+                            idle_frames=b.idle_frames)
             except ValueError as e:
                 if not os.environ.get("BO_KEEP_GOING"):
                     raise

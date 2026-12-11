@@ -29,12 +29,25 @@ import bo_people as P
 import bo_people_gen as G
 
 MIDDLE = P.MIDDLE
+LOOP_FPS = 24  # bo_loop.FPS
 
 CLIPS = {("walk", "m"): "mx_action/walking.fbx", ("walk", "f"): "mx_fem/walking.fbx",
          ("hold", "m"): "mx_farm/holding walk.fbx", ("hold", "f"): "mx_farm/holding walk.fbx",
          ("run", "m"): "mx_action/running.fbx", ("run", "f"): "mx_fem/running.fbx",
          ("march", "m"): "mx_sword/sword and shield walk.fbx", ("march", "f"): "mx_sword/sword and shield walk.fbx"}
-CLIP_NAMES = {"mx_action/walking.fbx": "Action Adventure Pack, walking",
+# Standing (STYL-POSTACI ch. 7 point 5): the idle clip that goes with each walk, played while the walker stands.
+IDLE_CLIPS = {("walk", "m"): "mx_fem/idle.fbx", ("walk", "f"): "mx_fem/idle.fbx",
+              ("hold", "m"): "mx_farm/holding idle.fbx", ("hold", "f"): "mx_farm/holding idle.fbx",
+              ("run", "m"): "mx_fem/idle.fbx", ("run", "f"): "mx_fem/idle.fbx",
+              ("march", "m"): "mx_fem/idle.fbx", ("march", "f"): "mx_fem/idle.fbx"}
+# Chosen 2026-12-11 from the packs' 11 idles by their motion and a look: only the Female Locomotion idle (feet
+# 0.21 m apart, the chest turning 3 degrees) and the Farm holding idle stand calmly; the Action and Sword packs'
+# idles are fighting stances (the body side on, knees bent, feet 0.5-0.9 m apart). The female idle suits a man too.
+IDLE_STEP = 2  # the idle's frames every 2/24 s: a slow motion, half the file (boot.gd idle_second)
+CLIP_NAMES = {"mx_action/idle (5).fbx": "Action Adventure Pack, idle (5)", "mx_fem/idle.fbx": "Female Locomotion Pack, idle",
+              "mx_farm/holding idle.fbx": "Farm Pack, holding idle",
+              "mx_sword/sword and shield idle (4).fbx": "Sword and Shield Pack, sword and shield idle (4)",
+              "mx_action/walking.fbx": "Action Adventure Pack, walking",
               "mx_fem/walking.fbx": "Female Locomotion Pack, walking",
               "mx_farm/holding walk.fbx": "Farm Pack, holding walk",
               "mx_action/running.fbx": "Action Adventure Pack, running",
@@ -58,7 +71,8 @@ PROP_HOLD = {"hydria": "jar", "shoulder_amphora": "shoulder_r", "pickaxe": "shou
              "bundle": "shoulder_r", "tablets": "forward_l", "phiale": "forward_l", "scroll": "forward_l",
              "scrolls": "forward_l", "tablet": "forward_l", "hip_basket": "hip_l", "staff": "staff_r",
              "staff_bag": "staff_r", "rod": "staff_r", "stick": "staff_r", "crook": "staff_r",
-             "spear_torch": "staff_r", "javelin": "staff_r"}
+             "spear_torch": "staff_r", "javelin": "staff_r", "spear_shield": "staff_r",
+             "spear_small_shield": "staff_r"}
 
 # The hips' rings (height, across, front to back) of a skirt laid over the body, from the waist down (measured
 # 2026-12-11 on both bodies with the gap for the cloth; the female hips 3 cm wider); centre y and the belt's oval.
@@ -89,6 +103,8 @@ class Person:
         hold_key = PROP_HOLD.get(card["prop"])
         hold, frame = (P.JAR_HOLD, "Head") if hold_key == "jar" else (HOLDS.get(hold_key), "Spine2")
         self.clip_file = CLIPS[card["clip"], self.sex]
+        self.idle_file = IDLE_CLIPS[card["clip"], self.sex]
+        self.hold, self.hold_frame = hold, frame
         self.fig = P.Figure(b, _clip(self.clip_file, hold, frame), 1.0, MIDDLE)
         self.top = P.UBC_TOPS[self.sex]
         self.fig.s = card["height"] / self.top
@@ -250,10 +266,14 @@ def _frame(o, z, x=(1.0, 0.0, 0.0)):
 _CLIPS = {}
 
 
-def _clip(name, hold, frame):
-    key = (name, repr(sorted((hold or {}).items())), frame)
+def _clip(name, hold, frame, turns_of=None, world=False):
+    """A clip, cached; turns_of: another clip whose held bones' turns this one keeps (the idle as the walk), relative
+    to the chest or (world) to the world."""
+    key = (name, repr(sorted((hold or {}).items())), frame, turns_of and id(turns_of), world)
     if key not in _CLIPS:
-        _CLIPS[key] = P.Clip(P.mixamo_dir() / name, P.WALK_BONES, hold=hold, hold_frame=frame)
+        turns = (turns_of.held_world if world else turns_of.held) if turns_of and turns_of.held else None
+        _CLIPS[key] = P.Clip(P.mixamo_dir() / name, P.WALK_BONES, hold=hold, hold_frame=frame, hold_turns=turns,
+                             turns_in_world=world)
     return _CLIPS[key]
 
 
@@ -851,14 +871,33 @@ def build(b, card):
     budget = BUDGET[b.detail]
     if tris > budget:  # STYL-POSTACI ch. 9 point 8
         raise ValueError("%s: %d triangles, the budget is %d (STYL-POSTACI ch. 9 point 8)" % (b.name, tris, budget))
-    b.loop_anim = (seconds, pose)
+    # The loop: the walk (n frames) and its first frame again, then the idle (m frames) and its first frame again;
+    # each part plays inside its own frames, so the mix of two frames never crosses from one into the other.
+    walk_clip = fig.clip
+    fig.clip = _clip(pp.idle_file, pp.hold, pp.hold_frame, turns_of=walk_clip,  # the held arm as in the walk
+                     world=PROP_HOLD.get(card["prop"]) == "staff_r")  # a staff upright
+    idle_seconds, idle_pose, _ = P._ubc_pose(fig, pp.joints, bend=card["bend"])
+    fig.clip = walk_clip
+    n = int(round(seconds * LOOP_FPS))
+    m = int(round(idle_seconds * LOOP_FPS / IDLE_STEP))
+
+    def both(t):
+        f = int(round(t * LOOP_FPS))
+        if f < n:
+            return pose(f / LOOP_FPS)
+        if f == n:
+            return pose(0.0)
+        return idle_pose(((f - n - 1) % m) * IDLE_STEP / LOOP_FPS)
+
+    b.loop_anim = ((n + m + 2) / LOOP_FPS, both)
+    b.walk_frames, b.idle_at, b.idle, b.idle_frames = n, (n + 1) / LOOP_FPS, m * IDLE_STEP / LOOP_FPS, m
     b.loop_allow = (card["model"][len("walker_"):],)
     b.animation = ("Mixamo, %s (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało "
                    "Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci "
-                   "(bo_people_gen.py)" % CLIP_NAMES[pp.clip_file])
+                   "(bo_people_gen.py); postój: %s" % (CLIP_NAMES[pp.clip_file], CLIP_NAMES[pp.idle_file]))
     b.stride = fig.clip.stride * k * fig.s * A.M
     b.cycle = seconds
-    print("WALKER", b.name, "cycle %.3f s, stride %.3f tiles" % (seconds, b.stride))
+    print("WALKER", b.name, "cycle %.3f s, stride %.3f tiles, idle %.3f s" % (seconds, b.stride, b.idle))
 
 
 def note(card):

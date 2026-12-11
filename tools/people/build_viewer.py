@@ -102,6 +102,8 @@ for walker, persons in people.items():
                         "tris": tris(f), "tris_far": tris(os.path.join(M, model + "_lod1.glb")),
                         "frames": frames, "groups": chunks - 1, "fps": fps,
                         "cycle": person["cycle"], "stride": person["stride"],
+                        "walk_frames": person.get("frames") or frames, "idle_at": person.get("idle_at", 0.0),
+                        "idle": person.get("idle", 0.0), "idle_frames": person.get("idle_frames", 0),
                         **(ship(model) if FILES else {
                             "glb": b64(f), "far": b64(os.path.join(M, model + "_lod1.glb")),
                             "loop": base64.b64encode(loop).decode("ascii")})})

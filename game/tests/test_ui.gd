@@ -769,8 +769,9 @@ func _process(_d: float) -> bool:
 	check(game.BOAT_WALKERS.get("trade_ship", "") == "trade_ship" and game.BOAT_MIDDLE["trade_ship"] == 2.0
 		and "trade_ship" in game.WHOLE_BOATS, "the trade ship walker sails whole as her model, her middle on the 4 x 4 plot's")
 	# The people (docs/STYL-POSTACI.md ch. 12): models/people.json lists per walker role the people built from the
-	# generator's cards; each one's model, far view and walk (24 frames a second), played by the distance walked:
-	# half a stride is half the cycle, a whole stride the start.
+	# generator's cards; each one's model, far view and loop (24 frames a second): the walk's frames, its first again,
+	# the idle's (every 2/24 s), its first again. The walk is played by the distance walked (half a stride is half
+	# the walk, a whole stride the start), the idle while standing, inside its own frames.
 	game.load_people(game.models_dir)
 	var walker_types := {}
 	for w in JSON.parse_string(FileAccess.get_file_as_string("res://data/walkers.json")):
@@ -783,7 +784,7 @@ func _process(_d: float) -> bool:
 		for person in game.people[role]:
 			n_people += 1
 			var wbm: String = person["model"]
-			var frames: int = roundi(float(person["cycle"]) * 24.0)
+			var frames: int = int(person["frames"]) + int(person["idle_frames"]) + 2
 			if game._model(wbm) == null or game._model(wbm + "_lod1") == null \
 					or game._model_material(wbm).get_shader_parameter("loop_len") != frames:
 				people_bad.append(wbm)
@@ -791,6 +792,14 @@ func _process(_d: float) -> bool:
 			if not (is_equal_approx(game.walk_second(wbm, game.walker_stride[wbm] * 0.5), game.walker_cycle[wbm] * 0.5)
 					and fposmod(game.walk_second(wbm, game.walker_stride[wbm] * 3.0) + 0.001, game.walker_cycle[wbm]) < 0.002):
 				people_bad.append(wbm + " walk")
+			var idle_at := float(person["idle_at"])
+			var idle_end := idle_at + int(person["idle_frames"]) / 24.0
+			if not (is_equal_approx(game.walker_cycle[wbm], int(person["frames"]) / 24.0)
+					and is_equal_approx(idle_at, (int(person["frames"]) + 1) / 24.0)
+					and game.idle_second(wbm, 0.0, 5) >= idle_at and game.idle_second(wbm, 0.0, 5) < idle_end
+					and game.idle_second(wbm, float(person["idle"]) * 0.999, 5) < idle_end
+					and is_equal_approx(game.idle_second(wbm, 1.0, 5), game.idle_second(wbm, 1.0 + float(person["idle"]), 5))):
+				people_bad.append(wbm + " idle")
 			# The body is skinned (bo_people.py): vertices that follow a second bone carry it and its weight in
 			# UV2.y (1 - UV2.y = bone + weight, the weight at most 0.5), read by building.gdshader.
 			var blended := 0
@@ -814,6 +823,11 @@ func _process(_d: float) -> bool:
 	game._add_walker(987654, "water_bearer")
 	var wbn: MeshInstance3D = game.walker_nodes[987654]
 	check(wbn.mesh == game._model(wb1) and wbn.has_meta("person"), "a water bearer walks as his model, not a capsule")
+	# Standing (STYL-POSTACI ch. 7 point 5): a walker that has not moved for WALKER_STILL seconds plays the idle.
+	var still_at: float = game.person_second(wb1, 0.25, 5.0, 987654)
+	check(game.person_second(wb1, 0.25, 0.1, 987654) == game.walk_second(wb1, 0.25)
+		and still_at == game.idle_second(wb1, 5.0 - game.WALKER_STILL, 987654)
+		and still_at >= float(game.walker_idle[wb1][0]), "a standing walker plays the idle part of its loop")
 	wbn.queue_free()
 	game.walker_nodes.erase(987654)
 	# The trading post (ch. 54): three stories, each with its far view and ruin; the steelyard weighs in 240 frames; it

@@ -44,9 +44,12 @@ class Clip:
     """One Mixamo clip: the rest pose (bone -> head, tail in metres) and, per frame, each bone's deformation
     (posed world @ rest world inverted) with the walk's drift taken out. `hold` = {bone: direction}: the bone
     points that way in the frame of `hold_frame` (a bone up the chain: the arm stays where it holds a jar while
-    the chest turns), the clip's own motion of those bones replaced."""
+    the chest turns), the clip's own motion of those bones replaced. `hold_turns` = {bone: quaternion}: the held bones turned whole (their
+    roll too) as in another clip, relative to `hold_frame` (the idle's arm as the walk's: a staff upright in both);
+    `self.held` gives this clip's, at its first frame; with `turns_in_world` they are the world's turns instead (a
+    staff stays upright when the chest leans: the march leans forward, the idle stands up)."""
 
-    def __init__(self, path, bones, hold=None, hold_frame="Spine2"):
+    def __init__(self, path, bones, hold=None, hold_frame="Spine2", hold_turns=None, turns_in_world=False):
         before = set(bpy.data.objects)
         bpy.ops.import_scene.fbx(filepath=str(path))
         new = [o for o in bpy.data.objects if o not in before]
@@ -65,9 +68,20 @@ class Clip:
         scene = bpy.context.scene
         hips = []
         posed = []
+        self.held = {}
         for f in range(first, last + 1):
             scene.frame_set(f)
-            for n, d in hold.items():  # in chain order: the parent first
+            for n, q in (hold_turns or {}).items():  # in chain order: the parent first
+                pb = arm.pose.bones[PREFIX + n]
+                frame_q = Quaternion() if turns_in_world else \
+                    (mw @ arm.pose.bones[PREFIX + hold_frame].matrix).to_quaternion()
+                world = mw @ pb.matrix
+                head = mw @ pb.head
+                world = Matrix.Translation(head) @ (frame_q @ q).to_matrix().to_4x4() @ \
+                    Matrix.Diagonal(world.to_scale()).to_4x4()
+                pb.matrix = mw.inverted() @ world
+                bpy.context.view_layer.update()
+            for n, d in ({} if hold_turns else hold).items():  # in chain order: the parent first
                 pb = arm.pose.bones[PREFIX + n]
                 frame_rot = (mw @ arm.pose.bones[PREFIX + hold_frame].matrix).to_quaternion() @ \
                     (mw @ arm.data.bones[PREFIX + hold_frame].matrix_local).to_quaternion().inverted()
@@ -79,6 +93,12 @@ class Clip:
                 world = Matrix.Translation(head) @ r @ Matrix.Translation(-head) @ world
                 pb.matrix = mw.inverted() @ world
                 bpy.context.view_layer.update()
+            if f == first:
+                frame_q = (mw @ arm.pose.bones[PREFIX + hold_frame].matrix).to_quaternion()
+                self.held = {n: frame_q.inverted() @ (mw @ arm.pose.bones[PREFIX + n].matrix).to_quaternion()
+                             for n in (hold_turns or hold)}
+                self.held_world = {n: (mw @ arm.pose.bones[PREFIX + n].matrix).to_quaternion()
+                                   for n in (hold_turns or hold)}
             posed.append({n: mw @ arm.pose.bones[PREFIX + n].matrix for n in bones})
             hips.append((mw @ arm.pose.bones[PREFIX + "Hips"].head).copy())
         # The drift: a straight line from the first frame's hips to the last's (the same pose a cycle on).

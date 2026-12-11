@@ -2205,12 +2205,15 @@ const SAIL_UNFURL_S := 2.5
 const WALKER_MIDDLE := 1.0
 static var people := {}  # walker role -> Array of {model, stride, cycle, card}
 static var walker_stride := {}  # model -> tiles a cycle
-static var walker_cycle := {}  # model -> seconds a cycle
+static var walker_cycle := {}  # model -> seconds of the walk's frames in its loop
+static var walker_idle := {}  # model -> [the loop's second where standing starts, its real seconds, its frames]
+const WALKER_STILL := 0.3  # s without a step before a walker stands (STYL-POSTACI ch. 7 point 5)
 
 static func load_people(dir: String) -> void:
 	people = {}
 	walker_stride = {}
 	walker_cycle = {}
+	walker_idle = {}
 	var f := FileAccess.open(dir + "people.json", FileAccess.READ)
 	if f == null:
 		return
@@ -2221,7 +2224,11 @@ static func load_people(dir: String) -> void:
 	for role in people:
 		for p in people[role]:
 			walker_stride[p["model"]] = float(p["stride"])
-			walker_cycle[p["model"]] = float(p["cycle"])
+			# the loop holds the walk's frames, then the idle's (bo_person.build): the walk plays inside its own
+			var frames := int(p.get("frames", 0))
+			walker_cycle[p["model"]] = frames / 24.0 if frames > 0 else float(p["cycle"])
+			if float(p.get("idle", 0.0)) > 0.0:
+				walker_idle[p["model"]] = [float(p["idle_at"]), float(p["idle"]), int(p["idle_frames"])]
 
 # The model of walker `id` of a role ("" if the role has no body yet).
 static func person_model(type: String, id: int) -> String:
@@ -2231,6 +2238,19 @@ static func person_model(type: String, id: int) -> String:
 # The second of a person's walk after `walked` tiles: one cycle per stride.
 static func walk_second(model: String, walked: float) -> float:
 	return fposmod(walked / walker_stride[model], 1.0) * walker_cycle[model]
+
+# The second of a person's loop while standing `still` seconds: the idle part (its frames stored every 2/24 s,
+# bo_person.IDLE_STEP, so it plays at half the loop's pace), each walker at its own point.
+static func idle_second(model: String, still: float, id: int) -> float:
+	var idle: Array = walker_idle[model]
+	var part := fposmod(still / idle[1] + float(posmod(id * 7919, 1000)) / 1000.0, 1.0)
+	return idle[0] + part * idle[2] / 24.0
+
+# The second of a person's loop: the walk by the distance, or the idle after WALKER_STILL seconds without a step.
+static func person_second(model: String, walked: float, still: float, id: int) -> float:
+	if still > WALKER_STILL and walker_idle.has(model):
+		return idle_second(model, still - WALKER_STILL, id)
+	return walk_second(model, walked)
 
 func _add_walker(id: int, type: String) -> void:
 	if BOAT_WALKERS.has(type) and _model(BOAT_WALKERS[type]) != null:
@@ -2296,11 +2316,16 @@ func _sync_walkers() -> void:
 		if node.has_meta("person"):  # facing its heading, its middle at the point, its walk by the distance
 			var pb := Basis(Vector3.UP, boat_heading(int(w["dir"])))
 			var here := Vector3(p.x, crossing_height(p), p.y)
-			if node.has_meta("at"):
-				node.set_meta("walked", float(node.get_meta("walked")) + minf((here - node.get_meta("at")).length(), 1.0))
+			var pm: String = node.get_meta("person")
+			var now := Time.get_ticks_msec() / 1000.0
+			if not node.has_meta("at") or (here - node.get_meta("at")).length() > 0.0001:
+				if node.has_meta("at"):
+					node.set_meta("walked", float(node.get_meta("walked")) + minf((here - node.get_meta("at")).length(), 1.0))
+				node.set_meta("moved", now)
 			node.set_meta("at", here)
 			node.transform = Transform3D(pb, here - pb * Vector3(WALKER_MIDDLE, 0, WALKER_MIDDLE))
-			node.set_instance_shader_parameter("loop_at", walk_second(node.get_meta("person"), node.get_meta("walked")))
+			node.set_instance_shader_parameter("loop_at", person_second(pm, node.get_meta("walked"),
+				now - float(node.get_meta("moved")), int(w["id"])))
 			continue
 		node.position = Vector3(p.x, 0.35 + crossing_height(p), p.y)
 

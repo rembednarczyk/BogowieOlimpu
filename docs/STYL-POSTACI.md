@@ -130,7 +130,7 @@ Zasady:
 3. Ręka trzymająca rekwizyt dostaje trzymanie (`hold`: kierunki ramienia, przedramienia i dłoni w układzie kości nadrzędnej, np. `JAR_HOLD` w układzie głowy), więc ręka idzie za tym, co trzyma.
 4. Wymiary z rzeczy prawdziwej: hydria 0,4 m wysokości, brzusiec r = 0,155 m; włócznia hoplity ok. 2,25 m (1,0 m pod dłonią, 1,25 m nad nią); tarcza hoplity 0,9 m średnicy (`_disc` promień 0,45 m), tarcza lekka 0,6 m `[ZAŁOŻENIE]` z wiedzy ogólnej o hoplonie.
 5. Rekwizyt ma pudełko (`b.prop`) i jest w `loop_allow` postaci; pętla nie wchodzi w cudze pudełka (`bo_loop.check`).
-6. Chwyty (`bo_person.HOLDS`, kierunki w układzie `Spine2`; przypisanie rekwizytu do chwytu: `PROP_HOLD`): `shoulder_r` (dłoń przy prawym barku: amfora, kilof, topór, wiązka), `forward_l` (przedramię wysunięte w talii: tabliczki, czara, zwoje), `hip_l` (ramię wokół kosza na lewym biodrze), `staff_r` (dłoń nieruchomo przed biodrem, kij pionowo: laska, pręt, kij pasterski, włócznia z pochodnią, oszczep), `jar` (nosiwoda, w układzie głowy). Rekwizyt bez chwytu wisi w dłoni, która macha (kosz, wiadro, pałka).
+6. Chwyty (`bo_person.HOLDS`, kierunki w układzie `Spine2`; przypisanie rekwizytu do chwytu: `PROP_HOLD`): `shoulder_r` (dłoń przy prawym barku: amfora, kilof, topór, wiązka), `forward_l` (przedramię wysunięte w talii: tabliczki, czara, zwoje), `hip_l` (ramię wokół kosza na lewym biodrze), `staff_r` (dłoń nieruchomo przed biodrem, kij pionowo: laska, pręt, kij pasterski, włócznia z pochodnią, oszczep, włócznia z tarczą), `jar` (nosiwoda, w układzie głowy). Rekwizyt bez chwytu wisi w dłoni, która macha (kosz, wiadro, pałka).
 7. Kij długi trzymany w machającej dłoni przechyla się z ręką do ok. 45°; każdy kij stojący pionowo dostaje chwyt `staff_r` (rozdz. 8, błąd 15).
 
 ## 7. Ruch
@@ -139,7 +139,8 @@ Zasady:
 2. **Przeniesienie na UBC** (`_ubc_pose`): każda kość UBC obraca się jak jej kość Mixamo (obrót od pozy spoczynkowej) po stałym obrocie C z kierunku kości UBC na kierunek kości Mixamo; stawy liczone łańcuchem po szkielecie UBC (`UBC_PARENT`); biodra ruchem bioder Mixamo w skali wysokości bioder. Mapa kości: `UBC_MAP` (20 kości).
 3. **Ruch korzenia zdjęty**: prosta przez biodra od pierwszej do ostatniej klatki; kołysanie i podskok zostają. Krok na cykl (`b.stride`) idzie do `boot.gd WALKER_STRIDE`.
 4. **Pętla**: 24 kl./s, jedna macierz 3 × 4 na kość na klatkę (`_loop.bin`, „BORU”); wierzchołek z drugą kością miesza dwie macierze.
-5. **Stanie i praca** (do zrobienia): klip postoju (`idle`) jako druga pętla przy zatrzymaniu; dziś stojąca postać zatrzymuje się w fazie kroku.
+5. **Postój** (2026-12-11): pętla osoby to chód (n klatek), jego pierwsza klatka jeszcze raz, postój (m klatek co 2/24 s, `IDLE_STEP`) i jego pierwsza klatka jeszcze raz; każda część gra w swoich klatkach, więc mieszanie dwóch klatek nie przechodzi z chodu w postój. Klip postoju według klipu chodu (`bo_person.IDLE_CLIPS`): `mx_fem/idle` (8,3 s; stopy 0,21 m, tułów skręca się o 3°, pasuje też do ciała mężczyzny) dla chodu, biegu i marszu, `mx_farm/holding idle` (6 s) dla niosących. Postoje z paczek Action i Sword to postawy bojowe (ciało bokiem, ugięte kolana, stopy 0,5-0,9 m) i nie nadają się do miasta. Ręka z chwytem stoi w postoju tak jak w chodzie: pełny obrót kości (z obrotem wokół własnej osi) względem klatki piersiowej, a dla kijów (`staff_r`) względem świata, bo marsz pochyla tułów. `people.json` podaje `frames`, `idle_at`, `idle`, `idle_frames`. Gra (`boot.gd person_second`): po 0,3 s bez ruchu (`WALKER_STILL`, także w pauzie) spacerujący gra postój, każdy od innego miejsca (`idle_second`).
+6. **Praca** (do zrobienia): klip pracy przy celu (np. czerpanie wody) jako trzecia część pętli.
 
 ## 8. Znane błędy
 
@@ -160,6 +161,8 @@ Zasady:
 | 13 | Budżet trójkątów przekroczony (aktor z bliska 6 502 i 7 389, imigrant z daleka 2 044) | maska z pełnym detalem; 10 boków rury z daleka | maska bez detalu, 8 boków rury z daleka, ciało z daleka 6% trójkątów |
 | 14 | Dłoń tragarza przy twarzy, amfora na głowie | przedramię chwytu `shoulder_r` zbyt w górę; amfora w osi barku | przedramię (0,3; -0,9; 0,3), amfora 0,1 m na zewnątrz, 0,12 m w górę, stałe pochylenie 0,45 rad |
 | 15 | Kije, laski i włócznia strażnika kołyszą się do ok. 45° | kij w dłoni, która macha w klipie chodu | chwyt `staff_r` dla kijów (rozdz. 6 pkt 6) |
+| 16 | Postój jak do walki: ciało bokiem, szeroki rozkrok, przysiad z tarczą | postoje z paczek Action i Sword (S-015) to postawy bojowe | `mx_fem/idle` i `holding idle`, wybrane pomiarem 11 postojów (stopy, skręt tułowia, ruch bioder) i okiem (rozdz. 7 pkt 5) |
+| 17 | Kij i włócznia ukośnie w postoju | chwyt ustawia kierunek kości, obrót dłoni wokół osi i pochylenie tułowia biorą się z klipu | w postoju pełny obrót kości ręki z chodu: względem klatki piersiowej, dla kijów względem świata |
 
 ## 9. Lista odbioru
 
@@ -192,7 +195,7 @@ Przegląd 98 osób na arkuszach z boku i z przodu (2026-12-11, okiem): dzbany, k
 
 ## 11. Przeglądarka postaci
 
-Osobna strona dla postaci, obok katalogu budynków (`tools/catalog`). Pokazuje każdą gotową postać: z bliska i z daleka, chód w miejscu albo po polach (siatka przesuwa się o krok na cykl), kamerę z boku, z przodu i jak w grze, barwy albo kości, oraz spis postaci do zrobienia z rozdz. 4.
+Osobna strona dla postaci, obok katalogu budynków (`tools/catalog`). Pokazuje każdą gotową postać: z bliska i z daleka, chód w miejscu albo po polach, postój (siatka przesuwa się o krok na cykl), kamerę z boku, z przodu i jak w grze, barwy albo kości, oraz spis postaci do zrobienia z rozdz. 4.
 
 ```
 python3 tools/people/build_viewer.py . <wyjście>/postacie.html <wyjście>
@@ -210,4 +213,4 @@ Właściciel 2026-12-11: „proponuję, aby postacie te tworzył deterministyczn
 4. **Gra**: osoba roli to `people[rola][id mod liczba]` (`boot.gd person_model`), więc ten sam spacerujący wygląda tak samo po wczytaniu zapisu; symulacja niczego nie wie o osobach (zasada 5).
 5. **Teksty**: historie i imiona są dla przeglądarki i dokumentów. Pokazane graczowi przejdą do katalogów języków (CLAUDE.md, zasada 7).
 6. **Wynik 2026-12-11**: 98 osób, 83 mężczyzn i 15 kobiet (role z kobietami: handlarka, sprzedawcy, imigranci i inne według `f`), 41 biednych, 41 zwykłych, 16 zamożnych, wiek 17-70 lat.
-7. **Rozmiar**: ok. 0,3 MB na osobę w `game/models` (z bliska, z daleka, pętla), 30 MB dla 98 osób w paczce gry.
+7. **Rozmiar**: ok. 0,4 MB na osobę w `game/models` (z bliska, z daleka, pętla z postojem), ok. 40 MB dla 98 osób w paczce gry; pętle razem 12 MB, z czego postój ok. 10 MB.
