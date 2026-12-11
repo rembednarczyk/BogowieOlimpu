@@ -921,7 +921,22 @@ def build(b, card):
     headwear(pp)
     seconds, pose, k = P._ubc_pose(fig, pp.joints, bend=card["bend"])
     pp.pose, pp.seconds = pose, seconds
+    first_face = len(b.bm.faces)
     prop(pp)
+    b.bm.faces.ensure_lookup_table()
+    held = {}  # the prop's faces by loop group (bo_grips): its points at rest and its polygons
+    for f in b.bm.faces[first_face:]:
+        g = int(round(f.loops[0][b.pivot].uv[0]))
+        if g not in fig.groups.values():
+            continue
+        pts, polys, at = held.setdefault(g, ([], [], {}))
+        idx = []
+        for v in f.verts:
+            if v not in at:
+                at[v] = len(pts)
+                pts.append(v.co.copy())
+            idx.append(at[v])
+        polys.append(idx)
     s = pp.s
     b.prop(card["model"][len("walker_"):], MIDDLE[0] - 0.55, MIDDLE[1] - 0.55, 0.0, MIDDLE[0] + 0.55,
            MIDDLE[1] + 0.55, 2.9 * s)
@@ -961,6 +976,11 @@ def build(b, card):
     if work:
         b.work_at, b.work, b.work_frames = (n + m + 2) / LOOP_FPS, r * WORK_STEP / LOOP_FPS, r
     b.loop_allow = (card["model"][len("walker_"):],)
+    if b.detail and held:  # the grip over the loop (STYL-POSTACI ch. 6), printed and kept for grips.py
+        import bo_grips as G
+        b.grips = G.measure(pp, fig.hand_rest, [(g, pts, polys) for g, (pts, polys, _) in sorted(held.items())])
+        for rec in b.grips:
+            print(G.line(b.name, card["prop"], rec))
     b.animation = ("Mixamo, %s (S-015): przeniesiona na szkielet Quaternius UBC (S-016), wypieczona do pętli; ciało "
                    "Quaternius UBC (S-016, CC0); surowe pliki poza repo (R-017); karta z generatora postaci "
                    "(bo_people_gen.py); postój: %s%s" % (CLIP_NAMES[pp.clip_file], CLIP_NAMES[pp.idle_file],

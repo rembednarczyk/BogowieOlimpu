@@ -132,6 +132,12 @@ Zasady:
 5. Rekwizyt ma pudełko (`b.prop`) i jest w `loop_allow` postaci; pętla nie wchodzi w cudze pudełka (`bo_loop.check`).
 6. Chwyty (`bo_person.HOLDS`, kierunki w układzie `Spine2`; przypisanie rekwizytu do chwytu: `PROP_HOLD`): `shoulder_r` (dłoń przy prawym barku: amfora, kilof, topór, wiązka), `forward_l` (przedramię wysunięte w talii: tabliczki, czara, zwoje), `hip_l` (ramię wokół kosza na lewym biodrze), `staff_r` (dłoń nieruchomo przed biodrem, kij pionowo: laska, pręt, kij pasterski, włócznia z pochodnią, oszczep, włócznia z tarczą), `jar` (nosiwoda, w układzie głowy). Rekwizyt bez chwytu wisi w dłoni, która macha (kosz, wiadro, pałka).
 7. Kij długi trzymany w machającej dłoni przechyla się z ręką do ok. 45°; każdy kij stojący pionowo dostaje chwyt `staff_r` (rozdz. 8, błąd 15).
+8. **Pomiar chwytu** (2026-12-11, `tools/blender/bo_grips.py`, `tools/blender/grips.py`): sama geometria, bez renderu, 98 osób w ok. 20 s. Każda część rekwizytu (ściany na jednej grupie pętli) i każda dłoń w co drugiej klatce chodu i pracy i co czwartej postoju: skóra dłoni przeniesiona do układu części, odległości do jej powierzchni z drzewa BVH (normalne przeliczone na kopii, bo rury i bryły obrotowe mają różny obrót ścian). Cztery liczby, każda z najgorszą chwilą (część pętli i sekunda, do obejrzenia w przeglądarce postaci):
+   - `gap`: dłoń odstaje od rzeczy (najbliższa skóra, gdy żadna nie jest w środku); granica 10 mm.
+   - `depth`: rzecz wchodzi w dłoń (najgłębsza skóra pod ścianą, tylko pod ścianą, nie za krawędzią otwartej rury, do 0,1 m); granica 15 mm.
+   - `fist`: środek pięści (`Person.grip`) do powierzchni, ze znakiem (w środku ujemny): trzonek trzymany w pięści przechodzi przez nią; granica 15 mm.
+   - `wrap`: na ile stopni wokół trzonka zamyka się dłoń (oś trzonka z najdłuższej krawędzi ściany przy chwycie, skóra do 12 mm od powierzchni i 50 mm wzdłuż osi, najszerszy łuk kierunków); dolna granica 200°. Liczy się razem z `depth`: płaska dłoń przebita trzonkiem też otacza go skórą z obu stron.
+   Część, do której żadna dłoń nie zbliża się na 0,12 m (mediana w pętli), nie jest trzymana (kołczan na plecach). Wynik: wiersz `GRIP` na część przy eksporcie i w `grips.py`, podsumowanie `GRIPS`; całość porównana z bazą (`grips.py BASE`, zapadka: liczby tylko spadają). Baza 2026-12-11 (112 trzymanych części): `gap` 16, `depth` 39, `fist` 30, `wrap` 37. Najgorsze: amfora oliwy i dzban wina (rzecz w dłoni na 82 i 67 mm), lewa dłoń nosiwody w dzbanie (60 mm) i odchodząca od niego w postoju (67 mm), kosze na łuku (dłoń zamknięta na 18°, kosz w dłoni 45-47 mm), wędzidło (52 mm), amfora na barku (dłoń odchodzi na 102 mm), tarcze na przedramieniu (38-40 mm od dłoni), strigil (393 mm).
 
 ## 7. Ruch
 
@@ -164,6 +170,7 @@ Zasady:
 | 16 | Postój jak do walki: ciało bokiem, szeroki rozkrok, przysiad z tarczą | postoje z paczek Action i Sword (S-015) to postawy bojowe | `mx_fem/idle` i `holding idle`, wybrane pomiarem 11 postojów (stopy, skręt tułowia, ruch bioder) i okiem (rozdz. 7 pkt 5) |
 | 17 | Kij i włócznia ukośnie w postoju | chwyt ustawia kierunek kości, obrót dłoni wokół osi i pochylenie tułowia biorą się z klipu | w postoju pełny obrót kości ręki z chodu: względem klatki piersiowej, dla kijów względem świata |
 | 18 | Kilof górnika kończy cios poziomo na wysokości pasa | trzonek leży ok. 50° nad kierunkiem dłoni, klucz ciosu ustawiał dłoń jak trzonek | dłoń w ciosie prawie pionowo w dół (`_PICK`); poziomy cios został drwalowi (`_CHOP`, ostrze w pniu) |
+| 19 | Dłoń płaska na trzonku, trzonek przebija dłoń | palce ciała UBC są proste i jadą z dłonią (sztywne), rekwizyt stawiany w punkcie chwytu bez pięści | do zrobienia: zgięte palce (pięść z otworem na trzonek) i trzonek przez otwór; pomiar rozdz. 6 pkt 8 |
 
 ## 9. Lista odbioru
 
@@ -174,7 +181,7 @@ Każda postać, punkt po punkcie, wynik w raporcie:
 3. Ubranie warstwami (rozdz. 5), bez skóry przebijającej tkaninę w żadnej z 8 faz kroku.
 4. Spódnice i szaty otwarte u dołu, ruszają się z nogami.
 5. Rola czytelna z kamery gry (zasada 6): zrzut `build_view` z postacią obok domu i fontanny.
-6. Rekwizyt na kości, ręka trzyma go we wszystkich fazach kroku.
+6. Rekwizyt na kości, ręka trzyma go we wszystkich fazach kroku; `grips.py` bez wzrostu ponad bazę (rozdz. 6 pkt 8).
 7. Podeszwy na ziemi, nic pod ziemią (`check_models.py`: 0 naruszeń).
 8. Budżet: z bliska do 6 000 trójkątów, z daleka do 2 000; eksport przerywa budowę przy przekroczeniu (`bo_person.BUDGET`). Przykłady: atleta 3 691 i 1 371, poborca 5 199 i 1 996, hoplita 5 571 z bliska.
 9. Widok z daleka (`_lod1`) z tymi samymi warstwami, mniej ścian; `check_lod_fit.py`: 0 naruszeń.

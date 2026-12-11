@@ -435,6 +435,9 @@ def ubc_body(fig, verts, tris, skin, skin_part="skin", hair_part="hair", head_dz
         faces.append(f)
         b.smooth.add(f)
     _skin_faces(fig, faces, lambda vert: skin[made[vert]])
+    # the hands' skin at rest (the fingers ride on the hand): what bo_grips measures a prop against
+    fig.hand_rest = {sd: [made[i].co.copy() for i in made if isinstance(i, int) and skin[i][0] == "hand_" + sd]
+                     for sd in ("l", "r")}
 
 
 CHITON_GAP = 0.012  # m, the chiton's bodice off the skin
