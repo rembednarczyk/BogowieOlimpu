@@ -17,6 +17,8 @@ B = {b["id"]: b for b in json.load(open(os.path.join(R, "data/buildings.json")))
 H = {h["level"]: h for h in json.load(open(os.path.join(R, "data/housing.json"))) if h.get("class") == "common"}
 groups = collections.OrderedDict()
 for k, v in P.items():
+    if v.get("building") == "walker":  # people have their own viewer (tools/people, docs/STYL-POSTACI.md)
+        continue
     if v.get("lod") == 0 and not v.get("ruin"):
         groups.setdefault(v["building"], []).append(k[:-4])
 PICK = {"wall": "wall_straight_new", "tower": "tower_new", "gatehouse": "gatehouse_new",

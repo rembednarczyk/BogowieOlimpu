@@ -910,6 +910,11 @@ Właściciel: „Robimy przegląd sanktuariów. Zdecydowanie mają się wyróżn
 - Powód: polecenie właściciela z 2026-12-10 („Dodaj wszystkie modele do dem i zbuduj apk”). Koszt pomników (ok. 2800 marmuru) przekracza zapas każdego z istniejących dem.
 - Bez modelu w żadnym demie zostają typy rysowane inaczej: `road`, `clear_land`, `bridge`, `sanctuary`, `abandoned_residence`, `ruins`.
 
+### 2026-12-11: Osobny przewodnik i przeglądarka postaci
+- Decyzja: postacie mają własny przewodnik `docs/STYL-POSTACI.md` (reguła R-025: najpierw całe ciało, potem ubranie warstwami) ze spisem 49 ludzi spacerujących, rozdziałem ubrań, rekwizytów, ruchu, znanych błędów i listą odbioru, oraz własną przeglądarkę `tools/people` (artefakt: chód po polach i w miejscu, z bliska i z daleka, widok kości). Katalog budynków pomija modele `walker`. Rozdział 87 STYL-BUDOWLI odsyła do nowego przewodnika.
+- Powód: właściciel „Zrób oddzielną przeglądarkę dla modeli i oddzielny styl modelowania z przewodnikiem wypracowany dla reszty modeli”.
+- Skutek: `docs/STYL-POSTACI.md`, `docs/10-REGULY.md` R-025, `tools/people/` (`build_viewer.py`, `viewer.template.html`, `README.md`), `tools/catalog/build_catalog.py`, CLAUDE.md, BUILD.md.
+
 ### 2026-12-11: Nosiwoda na ciele Quaternius, skórowanie na dwie kości
 - Decyzja: nosiwoda w grze ma ciało Quaternius UBC (S-016, CC0); ciało z naszych brył usunięte. Wierzchołek idzie za dwiema kośćmi o największej wadze (mieszanie liniowe macierzy w `building.gdshader`); druga kość i jej waga w UV2.y (`1 - UV2.y` = kość + waga, waga do 0,5), więc plik pętli i shader zostają te same, bez formatu VAT. Próba `walker_water_bearer_q` i zrzut `build_view=91` usunięte.
 - Powód: właściciel „Tak przejść na Quaternius” po zrzucie porównawczym; sztywne części dawały szczeliny na stawach i poszarpany bark.

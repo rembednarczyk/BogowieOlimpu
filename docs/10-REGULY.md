@@ -243,3 +243,12 @@ Reguły destylujemy ze źródeł (`09-ZRODLA.md`) i z decyzji autora. Reguła "o
 - Kontrola: `core/tests/test_atlantis.cpp` („shrines: only for a god whose sanctuary the city has”), `game/tests/test_ui.gd` (przycisk boga).
 - Wpływ na: `data/buildings.json` (`for_god`), komenda `PlaceBuilding` (`god`, zapis v53), `core/src/sanctuary.cpp` `shrine_gods`, `core/src/simulation_world.cpp` `apply_place`, `Building.monument` (bóg kaplicy), gdext `get_shrine_gods`, `is_for_god`, `game/scenes/ui/build_ui.gd` (przycisk boga), posąg boga na kaplicy (`bo_shrine.statue_model`, 42 modele `shrine_<rozmiar>_statue_<bóg>`, `boot.gd` `_put_statue`, gdext `dedication`), `docs/STYL-BUDOWLI.md` rozdz. 79.
 - Historia: 2026-12-10 utworzona
+
+### R-025 [OPRAWA] Postać: najpierw całe ciało, potem ubranie
+- Status: obowiązuje
+- Źródło: decyzje właściciela 2026-12-11 („Tak przejść na Quaternius”; „Najpierw dodaj całą postać, a później daj jej ubranie aby uniknąć przerw w modelu”; „oddzielny styl modelowania z przewodnikiem wypracowany dla reszty modeli”).
+- Treść: Ludzie spacerujący mają ciało Quaternius UBC (S-016, CC0) w całości, skórowane na dwie kości; ubranie, włosy, obuwie i rekwizyty to nasze warstwy nad skórą, bez wycinania ciała. Ruch z klipów Mixamo (S-015) wypiekany do pętli (R-017). Szczegóły, spis postaci i lista odbioru: `docs/STYL-POSTACI.md`.
+- Uzasadnienie: sztywne części dawały szczeliny na stawach, wycinanie ciała pod ubraniem przerwy w modelu (STYL-POSTACI rozdz. 8).
+- Kontrola: lista odbioru STYL-POSTACI rozdz. 9; `test_ui.gd` (wierzchołki na dwóch kościach); przeglądarka postaci (`tools/people`), widok „Kości”.
+- Wpływ na: `tools/blender/bo_people.py`, `game/shaders/building.gdshader` (druga kość w UV2.y), `boot.gd` `PEOPLE_WALKERS`, `tools/people/`.
+- Historia: 2026-12-11 utworzona

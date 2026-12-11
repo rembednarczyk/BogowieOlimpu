@@ -768,7 +768,7 @@ func _process(_d: float) -> bool:
 		and game._model_material("trade_ship").get_shader_parameter("loop_len") == 72, "the merchant ship, her far view, her sail in 72 frames")
 	check(game.BOAT_WALKERS.get("trade_ship", "") == "trade_ship" and game.BOAT_MIDDLE["trade_ship"] == 2.0
 		and "trade_ship" in game.WHOLE_BOATS, "the trade ship walker sails whole as her model, her middle on the 4 x 4 plot's")
-	# The water bearer (docs/STYL-BUDOWLI.md ch. 87): his model and his walk (25 frames, 1.033 s at 24 a second),
+	# The water bearer (docs/STYL-POSTACI.md): his model and his walk (25 frames, 1.033 s at 24 a second),
 	# played by the distance walked: half a stride is half the cycle, a whole stride the start again.
 	var wbm: String = game.PEOPLE_WALKERS.get("water_bearer", "")
 	check(wbm == "walker_water_bearer" and game._model(wbm) != null

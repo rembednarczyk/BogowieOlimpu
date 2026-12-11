@@ -14,6 +14,8 @@ Przeczytaj w tej kolejności:
 
 Praca nad modelami budynków, ich oprawą lub historiami, w tym **sprawdzanie istniejącego budynku**: najpierw `docs/STYL-BUDOWLI.md` (styl, kroki budowy, znane błędy, historie, materiały, animacja pracy; reguły R-018, R-019 i R-020). Czytamy rozdziały 2-5, 12-15 i 20 (kolizje i spis materiałów) oraz rozdział kategorii budynku (np. 14 magazyny, 16 fontanna); odbiór budynku to przejście punkt po punkcie listy z rozdziału 3, wynik w raporcie.
 
+Praca nad postaciami (ludzie spacerujący, ich ubranie, rekwizyty i ruch): najpierw `docs/STYL-POSTACI.md` (reguła R-025), rozdziały 1-3 i 8-9 oraz wiersz postaci w rozdz. 4; odbiór to lista z rozdz. 9 punkt po punkcie. Postacie oglądamy w przeglądarce postaci (`tools/people`).
+
 Czerwony main jest pierwszą pracą sesji.
 
 ## Czym jest projekt
@@ -34,10 +36,11 @@ Citybuilder w mitologii greckiej na telefon (oraz tablet i PC). **Mechanika 1:1 
 | `docs/SILNIK.md` | plan rozbudowy silnika na Godocie, moduły A-F, potok Blendera |
 | `docs/ASSETY.md` | inwentarz assetów do wyprodukowania, uwagi właściciela do modeli |
 | `docs/STYL-BUDOWLI.md` | przewodnik stylu budowli (R-018): liczby, kroki budowy, znane błędy, historie; materiały (R-019, tabela `tools/blender/bo_materials.py`) |
+| `docs/STYL-POSTACI.md` | przewodnik stylu postaci (R-025): ciało Quaternius, ubranie warstwami, ruch Mixamo, spis postaci, lista odbioru |
 | `core/` | rdzeń symulacji C++17 bez Godota: `include/bo/core/*.h`, `src/`, `tests/` (doctest) |
 | `gdext/` | GDExtension: klasa `BoSimulation` (jedyne miejsce łączące rdzeń z Godotem) |
 | `game/` | projekt Godota (renderer Mobile): `scenes/`, `tests/` (test bez okna, zrzuty); `game/data/` generowane z `data/` |
-| `tools/` | `checks/check_core.py` (strażnik rdzenia), `sync_game_data.py`, `blender/` (potok assetów) |
+| `tools/` | `checks/check_core.py` (strażnik rdzenia), `sync_game_data.py`, `blender/` (potok assetów), `catalog/` (katalog budynków), `people/` (przeglądarka postaci) |
 | `third_party/` | doctest, nlohmann/json, godot-cpp (submoduł); rejestr w `third_party/README.md` |
 | `BUILD.md` | polecenia budowania i testów |
 

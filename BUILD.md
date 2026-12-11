@@ -54,6 +54,8 @@ python3 tools/catalog/build_catalog.py . <katalog_wyjściowy>
 
 Generator pakuje z `game/models` każdy budynek (z bliska, z daleka, ruina z upadkiem, pętla pracy) i składa strony z `tools/catalog/index.template.html`. Części katalogu są w `tools/catalog/parts.json`. Budynek raz przypisany zostaje w swojej części. Nowy budynek trafia do ostatniej części, a gdy nie mieści się w 240 MB i 500 plikach (limit wersji artefaktu to 256 MB i 511 plików), generator zakłada nową część. Każdą część `<wyjście>/partN/` publikujemy jako osobny artefakt: `index.html` z `models/` w paczkach do 64 MB i 255 plików pod ten sam adres. Adres nowej części wpisujemy do `parts.json`, generujemy ponownie i publikujemy jeszcze raz same strony `index.html` wszystkich części, żeby miały linki do siebie nawzajem. Próba bez zmiany rejestru: `BO_CATALOG_PARTS=<kopia parts.json> BO_CATALOG_MB=<mniejszy limit>`.
 
+Przeglądarka postaci (osobno od katalogu budynków, `docs/STYL-POSTACI.md` rozdz. 11): `python3 tools/people/build_viewer.py . <wyjście>/postacie.html`, publikacja pod adresem z `tools/people/README.md`. Postacie wymagają przy eksporcie `BO_MIXAMO` i `BO_QUATERNIUS` (paczki poza repo).
+
 ## Zrzut ekranu (renderer Mobile, Vulkan programowy)
 
 ```bash

@@ -1,5 +1,5 @@
 """People walking the streets (owner, 2026-12-10: "nosiwoda", the first walker with a body; docs/ASSETY.md
-"Animacje postaci", STYL-BUDOWLI ch. 87). The body is the Quaternius Universal Base Characters male (S-016, CC0),
+"Animacje postaci", docs/STYL-POSTACI.md, R-025). The body is the Quaternius Universal Base Characters male (S-016, CC0),
 read from the owner's pack outside the repository (BO_QUATERNIUS), decimated, skinned to two bones a vertex; the
 clothes, the hair, the sandals and what a walker carries are ours. The motion is Mixamo's (S-015, R-017): a clip
 read from the owner's files outside the repository (BO_MIXAMO, a folder of the packs unpacked), sampled per bone,

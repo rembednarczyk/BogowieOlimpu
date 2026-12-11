@@ -1795,7 +1795,7 @@ func _build_view() -> void:
 				node.cam_target = Vector3(13, 0, 37)
 				node.cam.size = 26.0
 				node._place_camera()
-	elif build_view == 90:  # the water bearer (docs/STYL-BUDOWLI.md ch. 87): eight points of his walk in a row
+	elif build_view == 90:  # the water bearer (docs/STYL-POSTACI.md): eight points of his walk in a row
 		# going east, then the four headings, by a fountain and a house for the scale
 		node.ui.visible = false
 		var wm: String = node.PEOPLE_WALKERS["water_bearer"]

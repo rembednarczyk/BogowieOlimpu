@@ -1,0 +1,314 @@
+<title>Przeglądarka postaci</title>
+<meta name="claude:search" content="Przeglądarka modeli postaci do gry o mieście w mitologii greckiej. Wybierasz postać z listy i oglądasz ją w 3D, jak idzie w miejscu albo po polach, z bliska i z daleka, w kolorach albo z kośćmi zaznaczonymi barwą. Obok dane modelu i spis postaci do zrobienia, podobnie jak w katalogu lub ławie modelarza.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a model bench for the owner, sibling of the building catalogue
+   IDEA a figure on the street tiles of the game: it walks, the tiles pass under its feet, the bones show on demand
+   PICTURE the 3D figure on the 2 m tiles, side, front or the game's own angle
+   COLOUR limestone ground, ink, Aegean blue for what is chosen (as the building catalogue)
+   TYPE Archivo + Inter
+   LAYOUT laptop: list | stage | sheet; 720px: stage and sheet, list above; phone: title, stage, controls, sheet */
+:root {
+  --bg: #eef1f3; --panel: #ffffff; --ink: #1b2430; --muted: #5d6b7a; --line: #d5dce3;
+  --accent: #2c5f8d; --accent-ink: #ffffff; --stage-top: #9fcbea; --stage-bottom: #eef2dc; --hover: #e3eaf1;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121820; --panel: #1a222c; --ink: #e6ecf2; --muted: #93a2b2; --line: #2b3643; --hover: #233040;
+    --accent: #7fb0e0; --accent-ink: #0c1620; --stage-top: #223040; --stage-bottom: #18211b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121820; --panel: #1a222c; --ink: #e6ecf2; --muted: #93a2b2; --line: #2b3643; --hover: #233040;
+  --accent: #7fb0e0; --accent-ink: #0c1620; --stage-top: #223040; --stage-bottom: #18211b; color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); margin: 0; overflow-x: clip;
+  padding-left: max(16px, 2vw, env(safe-area-inset-left, 0px)); padding-right: max(16px, 2vw, env(safe-area-inset-right, 0px)); padding-block: 20px 28px; }
+.wrap { max-width: 1400px; margin: 0 auto; display: grid; gap: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; }
+h1 { font: 800 clamp(28px, 4vw, 40px)/1.05 var(--display); letter-spacing: -0.02em; margin: 0; }
+.lede { color: var(--muted); margin: 0; max-width: 70ch; }
+.bench { display: grid; grid-template-columns: 260px minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+.menu { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; max-height: min(82vh, 860px); overflow-y: auto; position: sticky; top: 12px; padding-bottom: 8px; }
+.menu h2 { font: 600 13px/1.2 var(--body); color: var(--muted); margin: 14px 12px 4px; display: flex; justify-content: space-between; }
+.menu button { display: block; width: 100%; text-align: left; font: 14px/1.3 var(--body); color: var(--ink); background: none; border: 0; padding: 8px 12px; cursor: pointer; }
+.menu button:hover { background: var(--hover); }
+.menu button[aria-current="true"] { background: var(--accent); color: var(--accent-ink); }
+.menu button small { display: block; color: inherit; opacity: 0.7; font-size: 13px; }
+.todo { list-style: none; margin: 0; padding: 0 12px; font-size: 14px; }
+.todo li { padding: 6px 0; border-top: 1px solid var(--line); }
+.todo li span { display: block; color: var(--muted); font-size: 13px; }
+.stage { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(var(--stage-top), var(--stage-bottom)); aspect-ratio: 4 / 3; }
+.stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.stage .status { position: absolute; left: 12px; bottom: 10px; font: 500 13px/1.4 var(--body); background: color-mix(in srgb, var(--panel) 85%, transparent); padding: 4px 8px; border-radius: 4px; max-width: calc(100% - 24px); }
+.stage .cams { position: absolute; left: 10px; top: 10px; }
+.hint { color: var(--muted); font-size: 13px; margin: 6px 2px 0; }
+.sheet { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 16px; }
+.sheet h2 { font: 700 22px/1.15 var(--display); margin: 0; letter-spacing: -0.01em; }
+.sheet .note { margin: 0; color: var(--muted); font-size: 14px; }
+dl.facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: 14px; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+.group { display: grid; gap: 10px; }
+.group h3 { font: 600 14px/1 var(--body); color: var(--muted); margin: 0; }
+.ctl { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+.ctl label { font-size: 14px; }
+.ctl output { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); min-height: 28px; }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: color-mix(in srgb, var(--panel) 90%, transparent); }
+.seg button { flex: 1; font: 500 13px/1 var(--body); color: var(--ink); background: transparent; border: 0; padding: 10px 10px; cursor: pointer; min-height: 42px; white-space: nowrap; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.play { font: 600 14px/1 var(--body); background: var(--ink); color: var(--panel); border: 0; border-radius: 6px; padding: 12px; cursor: pointer; min-height: 44px; }
+.src { font-size: 13px; color: var(--muted); margin: 0; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.foot { color: var(--muted); font-size: 13px; max-width: 90ch; margin: 0; }
+@media (max-width: 1100px) { .bench { grid-template-columns: minmax(0, 1fr) 300px; } .menu { grid-column: 1 / -1; position: static; max-height: 280px; } }
+@media (max-width: 720px) { .bench { grid-template-columns: minmax(0, 1fr); } .menu { order: 3; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Przeglądarka postaci</h1>
+    <p class="lede">Spacerujący z ciałem, tak jak gra je pokazuje: chód z pętli, skóra na dwóch kościach, ubranie na wierzchu. Siatka to pola gry (1 pole = 2 m).</p>
+  </header>
+  <div class="bench">
+    <nav class="menu" aria-label="Postacie">
+      <h2><span>Gotowe</span><span id="doneCount"></span></h2>
+      <div id="done"></div>
+      <h2><span>Do zrobienia</span><span id="todoCount"></span></h2>
+      <ul class="todo" id="todo"></ul>
+    </nav>
+    <div>
+      <div class="stage">
+        <canvas id="view" aria-label="Model postaci w 3D"></canvas>
+        <div class="cams seg" role="group" aria-label="Kamera">
+          <button data-cam="side" aria-pressed="true">Z boku</button><button data-cam="front">Z przodu</button><button data-cam="game">Jak w grze</button>
+        </div>
+        <div class="status" id="status">Wczytywanie modelu…</div>
+      </div>
+      <p class="hint">Przeciągnij, żeby obrócić; kółko lub dwa palce przybliżają.</p>
+    </div>
+    <aside class="sheet">
+      <div>
+        <h2 id="name">…</h2>
+        <p class="note" id="look"></p>
+      </div>
+      <div class="group">
+        <h3>Ruch</h3>
+        <button class="play" id="play">Zatrzymaj</button>
+        <div class="seg" role="group" aria-label="Tryb">
+          <button data-mode="walk" aria-pressed="true">Po polach</button><button data-mode="spot">W miejscu</button>
+        </div>
+        <div class="ctl"><label for="t">Chwila kroku</label><output id="tOut"></output><input type="range" id="t" min="0" max="1" step="0.001" value="0"></div>
+        <div class="ctl"><label for="speed">Tempo</label><output id="speedOut">1×</output><input type="range" id="speed" min="0.1" max="1.5" step="0.05" value="1"></div>
+      </div>
+      <div class="group">
+        <h3>Widok</h3>
+        <div class="seg" role="group" aria-label="Odległość">
+          <button data-lod="near" aria-pressed="true">Z bliska</button><button data-lod="far">Z daleka</button>
+        </div>
+        <div class="seg" role="group" aria-label="Barwy">
+          <button data-paint="color" aria-pressed="true">Kolory</button><button data-paint="bones">Kości</button>
+        </div>
+      </div>
+      <dl class="facts" id="facts"></dl>
+      <p class="src" id="anim"></p>
+    </aside>
+  </div>
+  <p class="foot">Zasady modelowania postaci: docs/STYL-POSTACI.md. Widok „Kości” barwi każdy wierzchołek kolorem jego kości, a na stawach mieszanką dwóch kości z wagami z pakietu; wyraźna granica barw na stawie oznacza brak skórowania.</p>
+</div>
+
+<script id="people" type="application/json">/*PEOPLE*/</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const D = JSON.parse(document.getElementById("people").textContent);
+const $ = id => document.getElementById(id);
+const statusEl = $("status");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const num = (v, d) => v.toLocaleString("pl-PL", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+// The game's shading, simplified: palette colour from uv.x, tint from uv.y; the work loop with two bones a vertex
+// (building.gdshader: group in uv2.x, second group + its weight in 1 - uv2.y).
+const PAL = D.palette.length;
+const VERT = `precision highp float;
+attribute vec3 position; attribute vec3 normal; attribute vec2 uv; attribute vec2 uv2; attribute vec4 color;
+uniform mat4 modelMatrix; uniform mat4 modelViewMatrix; uniform mat4 projectionMatrix;
+uniform sampler2D uLoop; uniform float uLen; uniform float uW; uniform float uF;
+varying vec3 vN; varying vec2 vUv; varying vec3 vBone;
+mat4 rows(float c, float f) {
+  vec4 r0 = texture2D(uLoop, vec2(c * 3.0 + 0.5, f + 0.5) / vec2(uW, uLen));
+  vec4 r1 = texture2D(uLoop, vec2(c * 3.0 + 1.5, f + 0.5) / vec2(uW, uLen));
+  vec4 r2 = texture2D(uLoop, vec2(c * 3.0 + 2.5, f + 0.5) / vec2(uW, uLen));
+  return mat4(r0.x, r1.x, r2.x, 0.0, r0.y, r1.y, r2.y, 0.0, r0.z, r1.z, r2.z, 0.0, r0.w, r1.w, r2.w, 1.0);
+}
+mat4 at(float c) { float f0 = floor(uF); float t = uF - f0; return rows(c, f0) * (1.0 - t) + rows(c, mod(f0 + 1.0, uLen)) * t; }
+vec3 hue(float c) { return 0.55 + 0.45 * cos(6.2832 * (vec3(0.0, 0.33, 0.67) + c * 0.618)); }
+void main() {
+  vec3 p = position; vec3 n = normal; vBone = vec3(0.8);
+  if (uLen > 0.5 && abs(color.a - 0.25) < 0.1) {
+    float c = floor(uv2.x + 0.5); mat4 m = at(c); vBone = hue(c);
+    float s = 1.0 - uv2.y;
+    if (s > 0.5) { float w = fract(s); m = m * (1.0 - w) + at(floor(s)) * w; vBone = mix(vBone, hue(floor(s)), w); }
+    p = (m * vec4(p, 1.0)).xyz; n = mat3(m) * n;
+  }
+  vN = normalize(mat3(modelMatrix) * n); vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+}`;
+const FRAG = `precision highp float;
+uniform vec3 uPal[${PAL}]; uniform float uBones;
+varying vec3 vN; varying vec2 vUv; varying vec3 vBone;
+void main() {
+  int part = int(floor(vUv.x * 128.0)); vec3 base = uPal[0];
+  for (int i = 0; i < ${PAL}; i++) { if (i == part) base = uPal[i]; }
+  base *= 0.84 + 0.32 * vUv.y;
+  if (uBones > 0.5) base = vBone;
+  vec3 n = normalize(vN); vec3 sun = normalize(vec3(0.55, 0.8, 0.35));
+  float l = max(dot(n, sun), 0.0); float sky = 0.5 + 0.5 * n.y;
+  vec3 c = base * (0.32 + 0.22 * sky + 0.62 * l) + vec3(0.06, 0.05, 0.03) * pow(1.0 - abs(n.y), 3.0);
+  gl_FragColor = vec4(c, 1.0);
+}`;
+
+let renderer;
+const canvas = $("view");
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
+catch (e) { statusEl.textContent = "Ta przeglądarka nie pokazuje grafiki WebGL."; }
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(28, 4 / 3, 0.05, 80);
+const controls = renderer ? new THREE.OrbitControls(camera, canvas) : null;
+const uni = { uLoop: { value: null }, uLen: { value: 0 }, uW: { value: 1 }, uF: { value: 0 }, uBones: { value: 0 },
+  uPal: { value: D.palette.map(c => new THREE.Vector3(...c)) } };
+const mat = new THREE.RawShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: uni });
+
+// The street: 2 m tiles (1 unit) passing under the feet at the stride's pace.
+const GROUND = `precision highp float; uniform float uOff; varying vec2 vP;
+void main() { vec2 g = abs(fract(vP + vec2(uOff, 0.0)) - 0.5); float line = smoothstep(0.485, 0.497, max(g.x, g.y));
+  float fade = clamp(1.0 - length(vP) / 6.0, 0.0, 1.0); float shadow = smoothstep(0.42, 0.0, length(vP * vec2(1.0, 1.6)));
+  vec3 c = mix(vec3(0.80, 0.76, 0.66), vec3(0.58, 0.54, 0.46), line) * (1.0 - 0.35 * shadow);
+  gl_FragColor = vec4(c, fade); }`;
+const gUni = { uOff: { value: 0 } };
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.RawShaderMaterial({
+  vertexShader: `precision highp float; attribute vec3 position; uniform mat4 modelViewMatrix; uniform mat4 projectionMatrix; varying vec2 vP;
+  void main() { vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: GROUND, uniforms: gUni, transparent: true, depthWrite: false }));
+ground.rotation.x = -Math.PI / 2;
+scene.add(ground);
+
+const holder = new THREE.Group();
+holder.position.set(-1, 0, -1);  // the model's middle at (1, 1) of its 2 x 2 plot (bo_people.MIDDLE)
+scene.add(holder);
+const loader = renderer ? new THREE.GLTFLoader() : null;
+const bytes = s => { const b = atob(s); const a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };
+const cache = {};
+function parse(b64) {
+  return new Promise((ok, bad) => loader.parse(bytes(b64), "", g => {
+    const meshes = []; g.scene.traverse(o => { if (o.isMesh) { o.material = mat; o.frustumCulled = false; meshes.push(o); } });
+    ok(g.scene);
+  }, bad));
+}
+function loopTexture(f) {
+  const buf = bytes(f.loop); const dv = new DataView(buf);
+  const fr = dv.getInt32(4, true), ch = dv.getInt32(8, true), fps = dv.getInt32(12, true);
+  const tex = new THREE.DataTexture(new Float32Array(buf, 16, fr * ch * 12), ch * 3, fr, THREE.RGBAFormat, THREE.FloatType);
+  tex.magFilter = tex.minFilter = THREE.NearestFilter; tex.needsUpdate = true;
+  return { tex, fr, ch, fps };
+}
+
+const state = { fig: 0, lod: "near", paint: "color", mode: "walk", cam: "side", playing: true, t: 0, speed: 1 };
+let current = null;
+
+function renderMenu() {
+  $("doneCount").textContent = D.figures.length;
+  $("done").innerHTML = D.figures.map((f, i) => `<button data-fig="${i}" aria-current="${i === state.fig}">${esc(f.role)}<small>${esc(f.id)}</small></button>`).join("");
+  const done = new Set(D.figures.map(f => f.id));
+  const todo = D.roster.filter(r => !done.has(r.id));
+  $("todoCount").textContent = todo.length;
+  $("todo").innerHTML = todo.map(r => `<li>${esc(r.role)}<span>${esc(r.look)}${r.prop && r.prop !== "–" ? "; " + esc(r.prop) : ""}</span></li>`).join("");
+}
+
+async function show() {
+  const f = D.figures[state.fig];
+  if (!f || !renderer) return;
+  statusEl.hidden = false; statusEl.textContent = "Wczytywanie modelu…";
+  const key = f.model + state.lod;
+  try {
+    if (!cache[key]) cache[key] = await parse(state.lod === "near" ? f.glb : f.far);
+    if (!cache[f.model + "loop"]) cache[f.model + "loop"] = loopTexture(f);
+  } catch (e) { statusEl.textContent = "Nie udało się wczytać modelu."; return; }
+  holder.clear(); holder.add(cache[key]);
+  const L = cache[f.model + "loop"];
+  uni.uLoop.value = L.tex; uni.uLen.value = L.fr; uni.uW.value = L.ch * 3;
+  current = { f, L };
+  $("name").textContent = f.role;
+  $("look").textContent = f.look || f.note;
+  const facts = [
+    ["Trójkąty z bliska", num(f.tris, 0)], ["Trójkąty z daleka", num(f.tris_far, 0)], ["Kości (grupy pętli)", f.groups],
+    ["Cykl chodu", num(f.cycle, 3) + " s"], ["Krok na cykl", num(f.stride, 3) + " pola (" + num(f.stride * 2, 2) + " m)"],
+    ["Prędkość marszu", num(f.stride * 2 / f.cycle, 2) + " m/s"], ["Klatki pętli", f.frames + " przy " + f.fps + " kl./s"]];
+  $("facts").innerHTML = facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+  $("anim").textContent = f.animation;
+  $("t").max = f.cycle;
+  statusEl.hidden = true;
+  renderMenu();
+}
+
+const CAMS = { side: [0, 0.62, 4.2], front: [4.2, 0.62, 0], game: [10.5, 11.5, 10.5] };
+function setCam(k) {
+  state.cam = k; const p = CAMS[k];
+  camera.fov = k === "game" ? 12 : 28; camera.updateProjectionMatrix();
+  camera.position.set(...p); controls.target.set(0, 0.5, 0); controls.update();
+  document.querySelectorAll("[data-cam]").forEach(b => b.setAttribute("aria-pressed", b.dataset.cam === k));
+}
+
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 0.1); last = now;
+  if (current) {
+    const { f, L } = current;
+    if (state.playing) state.t = (state.t + dt * state.speed) % f.cycle;
+    uni.uF.value = (state.t * L.fps) % L.fr;
+    gUni.uOff.value = state.mode === "walk" ? (state.t / f.cycle) * f.stride : 0;
+    $("t").value = state.t;
+    $("tOut").textContent = num(state.t, 2) + " s z " + num(f.cycle, 2) + " s";
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.fig) { state.fig = +b.dataset.fig; state.t = 0; show(); }
+  if (b.dataset.cam) setCam(b.dataset.cam);
+  if (b.dataset.lod) { state.lod = b.dataset.lod; document.querySelectorAll("[data-lod]").forEach(x => x.setAttribute("aria-pressed", x === b)); show(); }
+  if (b.dataset.paint) { state.paint = b.dataset.paint; uni.uBones.value = b.dataset.paint === "bones" ? 1 : 0; document.querySelectorAll("[data-paint]").forEach(x => x.setAttribute("aria-pressed", x === b)); }
+  if (b.dataset.mode) { state.mode = b.dataset.mode; document.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x === b)); }
+  if (b.id === "play") { state.playing = !state.playing; b.textContent = state.playing ? "Zatrzymaj" : "Odtwórz"; }
+});
+$("t").addEventListener("input", e => { state.t = +e.target.value; state.playing = false; $("play").textContent = "Odtwórz"; });
+$("speed").addEventListener("input", e => { state.speed = +e.target.value; $("speedOut").textContent = num(state.speed, 2) + "×"; });
+
+renderMenu();
+if (renderer) {
+  setCam("side");
+  new ResizeObserver(resize).observe(canvas); resize();
+  if (D.figures.length) show(); else statusEl.textContent = "Brak gotowych postaci.";
+  requestAnimationFrame(frame);
+}
+}
+</script>
